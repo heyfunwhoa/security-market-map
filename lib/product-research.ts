@@ -1,5 +1,6 @@
 import { catalog } from "./catalog";
 import { isCiamProduct } from "./data/ciam-profiles";
+import { isSecopsProduct } from "./data/secops-profiles";
 import { evidenceCell } from "./compare";
 import { developerEndpointCapabilities } from "./data/developer-endpoint-comparison";
 import { agenticEndpointCapabilities } from "./data/agentic-endpoint-comparison";
@@ -24,6 +25,7 @@ const AGENTIC_RUNTIME_SLUGS = new Set<string>([
 
 export function productResearchCategory(slug: ProductResearchSlug): { href: string; label: string } {
   if (isCiamProduct(slug)) return { href: "/categories/ciam", label: "Customer identity (CIAM)" };
+  if (isSecopsProduct(slug)) return { href: "/use-cases/alert-file-investigation", label: "Alert enrichment and file investigation" };
   if (slug === "kingfisher") {
     return { href: "/categories/secrets-detection", label: "Secrets detection" };
   }
@@ -47,7 +49,7 @@ export function productResearchSections(slug: ProductResearchSlug): SectionLink[
   }
   return [
     { id: "how-it-works", label: "How it works" },
-    ...(isCiamProduct(slug) ? [{ id: "market-context", label: "Buyer and economics" }] : []),
+    ...(isCiamProduct(slug) || isSecopsProduct(slug) ? [{ id: "market-context", label: "Buyer and economics" }] : []),
     { id: "limitations", label: "Limitations" },
     { id: "evidence", label: "Evidence" },
     { id: "investigate", label: "Pilot questions" },
@@ -61,7 +63,7 @@ export function productResearchSections(slug: ProductResearchSlug): SectionLink[
  * Kingfisher is not an endpoint-comparison product; its detector coverage stays not_evaluated for KRU-189.
  */
 export function unknownControlBoundaries(productId: string, asOf: string): string[] {
-  if (isCiamProduct(productId) || productId === "kingfisher") return [];
+  if (isCiamProduct(productId) || isSecopsProduct(productId) || productId === "kingfisher") return [];
   // Use the capability set that matches the buyer question for this product.
   const product = catalog.products.find((item) => item.id === productId);
   const capabilities = product?.useCaseIds.includes("uc-agentic-endpoint") ? agenticEndpointCapabilities : developerEndpointCapabilities;
