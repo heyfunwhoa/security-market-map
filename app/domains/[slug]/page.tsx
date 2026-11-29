@@ -82,7 +82,7 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
           {categories.map((category) => (
             <article key={category.id} className="rounded-xl border border-border bg-card p-4">
               <h3 className="text-xl">
-                <Link href={`/categories/${category.slug}`} className="text-primary hover:underline">
+                <Link href={`/categories/${category.slug}`} className="text-primary underline underline-offset-4">
                   {category.name}
                 </Link>
               </h3>
@@ -166,7 +166,7 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
                     <div key={item.heading} className="rounded-lg border border-border p-3">
                       <dt className="font-semibold">
                         {item.href ? (
-                          <Link href={item.href} className="text-primary hover:underline">
+                          <Link href={item.href} className="text-primary underline underline-offset-4">
                             {item.heading}
                           </Link>
                         ) : (
@@ -182,7 +182,7 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
                     <h4 className="font-semibold">Endpoint control labels</h4>
                     <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
                       <a
-                        className="text-primary hover:underline"
+                        className="text-primary underline underline-offset-4"
                         href="https://softwareanalyst.io/reports/the-ciso-guide-to-endpoint-control-and-prevention-ecp-the-next-architecture-for-endpoint-security"
                       >
                         SACR&apos;s 22 Jul 2026 report
@@ -243,14 +243,14 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
             {terms.map((term) => (
               <li key={term.id} className="rounded-xl border border-border bg-card p-4">
                 <h3 className="text-lg">
-                  <Link href={`/learn#${term.id}`} className="text-primary hover:underline">
+                  <Link href={`/learn#${term.id}`} className="text-primary underline underline-offset-4">
                     {term.term}
                   </Link>
                 </h3>
                 <p className="mt-2 text-sm leading-6">{term.definition}</p>
                 {claimsForGlossaryTerm(term.id, catalog.claims).map((claim) => (
                   <p key={claim.id} className="mt-3 text-sm leading-6">
-                    <a href={claim.sourceUrl} className="text-primary hover:underline">
+                    <a href={claim.sourceUrl} className="text-primary underline underline-offset-4">
                       {sourceById(claim.sourceId)?.title ?? "Source"}
                     </a>
                   </p>
@@ -279,14 +279,14 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
               company published it. Verified means an independent or primary public source. A blank cell is Unknown.
             </p>
             <p className="mt-3">
-              <Link href="/learn" className="text-primary hover:underline">
+              <Link href="/learn" className="text-primary underline underline-offset-4">
                 Open the learn page
               </Link>
             </p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               {catalog.scenarios.map((scenario) => (
                 <li key={scenario.id}>
-                  <Link href={`/learn?scenario=${scenario.id}#scenarios`} className="text-primary hover:underline">
+                  <Link href={`/learn?scenario=${scenario.id}#scenarios`} className="text-primary underline underline-offset-4">
                     {scenario.title}
                   </Link>
                 </li>
@@ -313,7 +313,7 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
                 {aiIntersections.map((row) => (
                   <tr key={row.domain} className="border-t border-border align-top">
                     <td className="p-3">
-                      <Link href={row.href} className="text-primary hover:underline">
+                      <Link href={row.href} className="text-primary underline underline-offset-4">
                         {row.domain}
                       </Link>
                     </td>

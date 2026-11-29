@@ -15,7 +15,7 @@ export function AgentCoverage() {
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
         Taken from one recorded claim per product, usually the vendor&apos;s own page. &ldquo;Listed&rdquo; means the claim names the agent; a blank means it does not, which is not proof of no support. Scope says what the claim is about.
       </p>
-      <div className="mt-4 overflow-x-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label="Agent coverage table, scrolls sideways">
+      <div className="mt-4 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Agent coverage table, scrolls sideways">
         <table className="w-full min-w-[64rem] border-collapse text-sm">
           <caption className="sr-only">AI agents named in each product&apos;s recorded claim</caption>
           <thead>
