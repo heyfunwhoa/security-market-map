@@ -1,8 +1,9 @@
 import type { CatalogEvent, Claim, Source, Vendor } from "../schema";
+import { sources as baseSources } from "./sources";
 
 // AI agent security market structure, 2026-11-25. Research candidates only.
-// Adds platform moves (CrowdStrike–Zscaler, Palo Alto Cortex Agentic Endpoint Security), two vendors
-// (Backslash Security, WitnessAI) and a second source on Bay. No direct-competitor or parity claims:
+// Adds claims on CrowdStrike–Zscaler (reusing src-crowdstrike-zscaler-agree), a Palo Alto Cortex AES event,
+// one vendor (WitnessAI), a Backslash scope claim (vendor record lives in agentic-endpoint.ts) and a second source on Bay. No direct-competitor or parity claims:
 // a competitor list published by a news outlet or a rival vendor is recorded as what that source said.
 // See docs/market-research/ai-agent-security-market-structure-2026-11.md.
 
@@ -12,20 +13,6 @@ type V = Omit<Vendor, "verificationStatus" | "formerNames" | "identityScopes"> &
 const vendor = (v: V): Vendor => ({ formerNames: [], identityScopes: ["agent"], verificationStatus: "research_candidate", ...v });
 
 export const aiAgentMarketVendors: Vendor[] = [
-  vendor({
-    id: "backslash-security",
-    slug: "backslash-security",
-    name: "Backslash Security",
-    website: "https://www.backslash.security/",
-    positioning:
-      "Backslash markets security for the agents on developer and workforce devices (Claude Code, Cursor, Codex, GitHub Copilot) and for the MCP servers, skills, plugins, hooks, rules and local models that shape what those agents do.",
-    primaryCategoryIds: ["agentic-runtime"],
-    adjacentCategoryIds: ["endpoint-security", "mcp-security"],
-    openQuestions: [
-      "Positioning is taken from the vendor's own comparison post, which ranks Backslash first; treat it as vendor-published.",
-      "Funding, customers and on-device enforcement depth were not checked on an independent source.",
-    ],
-  }),
   vendor({
     id: "witnessai",
     slug: "witnessai",
@@ -46,17 +33,6 @@ export const aiAgentMarketVendors: Vendor[] = [
 const src = (x: Omit<Source, "canonicalUrl" | "retrievedAt">): Source => ({ ...x, canonicalUrl: x.url, retrievedAt: CHECKED });
 
 export const aiAgentMarketSources: Source[] = [
-  src({
-    id: "src-aim-crowdstrike-zscaler",
-    title: "CrowdStrike — CrowdStrike to acquire Zscaler, bringing network security and zero trust to the Falcon platform",
-    url: "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-acquire-zscaler-bringing-network-security-and-zero",
-    publisher: "CrowdStrike (investor relations)",
-    sourceType: "press_release",
-    publishedAt: "2026-11-23",
-    volatility: "moderate",
-    excerpt:
-      "All-stock deal valuing Zscaler at about $43.9B enterprise value, expected to close in the second half of CrowdStrike's fiscal 2028. The release frames it as Zero Trust for AI safety, with Zscaler sitting inline between every user, agent and application.",
-  }),
   src({
     id: "src-aim-panw-endpoint-ai",
     title: "Palo Alto Networks blog — Securing AI tools at the endpoint",
@@ -103,6 +79,7 @@ export const aiAgentMarketSources: Source[] = [
   }),
 ];
 
+const zscalerAgree = baseSources.find((x) => x.id === "src-crowdstrike-zscaler-agree")!;
 const s = Object.fromEntries(aiAgentMarketSources.map((x) => [x.id, x])) as Record<string, Source>;
 
 function claim(id: string, statement: string, subjectType: Claim["subjectType"], subjectId: string, source: Source, notes: string, confidence: Claim["confidence"] = "medium"): Claim {
@@ -116,8 +93,8 @@ function claim(id: string, statement: string, subjectType: Claim["subjectType"],
 }
 
 export const aiAgentMarketClaims: Claim[] = [
-  claim("claim-aim-crowdstrike-zscaler", "CrowdStrike announced an all-stock agreement to acquire Zscaler at about $43.9B enterprise value on 23 Nov 2026, expected to close in the second half of its fiscal 2028.", "vendor", "crowdstrike", s["src-aim-crowdstrike-zscaler"], "Acquirer press release. Pending; not closed.", "high"),
-  claim("claim-aim-crowdstrike-zscaler-ai", "CrowdStrike says that after closing it will offer Zscaler's Zero Trust SASE, security for AI and data protection as part of the Falcon platform, positioning the deal around securing AI agents' connections.", "vendor", "crowdstrike", s["src-aim-crowdstrike-zscaler"], "Stated rationale, not delivered capability."),
+  claim("claim-aim-crowdstrike-zscaler", "CrowdStrike announced an all-stock agreement to acquire Zscaler at about $43.9B enterprise value on 23 Nov 2026, expected to close in the second half of its fiscal 2028.", "vendor", "crowdstrike", zscalerAgree, "Acquirer press release. Pending; not closed.", "high"),
+  claim("claim-aim-crowdstrike-zscaler-ai", "CrowdStrike says that after closing it will offer Zscaler's Zero Trust SASE, security for AI and data protection as part of the Falcon platform, positioning the deal around securing AI agents' connections.", "vendor", "crowdstrike", zscalerAgree, "Stated rationale, not delivered capability."),
   claim("claim-aim-panw-aes", "Palo Alto Networks describes Cortex Agentic Endpoint Security integrated with Prisma AIRS to discover and control AI agents on endpoints, including Cursor, Claude Code, Codex and MCP servers.", "vendor", "palo-alto-networks", s["src-aim-panw-endpoint-ai"], "Vendor blog, 24 Nov 2026. Edition and licensing not checked."),
   claim("claim-aim-backslash-scope", "Backslash says it secures agents on developer and workforce devices and the MCP servers, skills, plugins, hooks, rules and local models around them.", "vendor", "backslash-security", s["src-aim-backslash-endpoint"], "Vendor-published comparison post."),
   claim("claim-aim-witnessai-round", "WitnessAI raised $58M; it detects employee use of unapproved AI tools, blocks attacks and supports compliance.", "vendor", "witnessai", s["src-aim-witnessai-techcrunch"], "News coverage, Jan 2026."),
@@ -126,15 +103,6 @@ export const aiAgentMarketClaims: Claim[] = [
 ];
 
 export const aiAgentMarketEvents: CatalogEvent[] = [
-  {
-    id: "evt-crowdstrike-zscaler-agree",
-    vendorId: "crowdstrike",
-    date: "2026-11-23",
-    kind: "acquisition",
-    title: "CrowdStrike agrees to acquire Zscaler",
-    summary: "All-stock deal at about $43.9B enterprise value, framed around securing AI agents' connections. Expected to close in the second half of CrowdStrike's fiscal 2028; not closed.",
-    sourceId: "src-aim-crowdstrike-zscaler",
-  },
   {
     id: "evt-panw-agentic-endpoint",
     vendorId: "palo-alto-networks",

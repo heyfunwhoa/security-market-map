@@ -2,7 +2,7 @@
 
 As of **2026-11-25**. Status: researched and proposed. Human review is pending. Next review: **2026-12-25**, or sooner after any large deal closes.
 
-Typed records added with this note: [ai-agent-security-market.ts](../../lib/data/ai-agent-security-market.ts) (two vendors, five sources, seven claims, two events). Everything else below links to records that already exist, or is research text that has **not** been promoted to typed claims. Neighboring notes: [Bay and GhostEye profiles](bay-ghosteye-profiles-2026-11.md), [MCP and agent security platforms](mcp-security-scanners-2026-11.md), [industry and category foundation](industry-category-foundation.md).
+Typed records added with this note: [ai-agent-security-market.ts](../../lib/data/ai-agent-security-market.ts) (one new vendor, four new sources, seven claims, one event; the CrowdStrike–Zscaler claims reuse the existing `src-crowdstrike-zscaler-agree` source and event, and Backslash reuses its existing vendor record). Everything else below links to records that already exist, or is research text that has **not** been promoted to typed claims. Neighboring notes: [Bay and GhostEye profiles](bay-ghosteye-profiles-2026-11.md), [MCP and agent security platforms](mcp-security-scanners-2026-11.md), [industry and category foundation](industry-category-foundation.md).
 
 Zoom level: domain (AI security) → categories (agentic runtime, MCP and tools, agent identity, AI governance, AI data security) → player types → one worked placement (Bay). No navigation change is proposed.
 
@@ -36,7 +36,7 @@ Shared category membership does not make two vendors direct competitors. The buy
 
 | Incumbent | AI/agent move | Source in this repo |
 | --- | --- | --- |
-| CrowdStrike | Agreed to acquire Zscaler (~$43.9B, all stock, 23 Nov 2026, pending), framed as "Zero Trust for AI safety" inline between users, agents and apps. Earlier bought Pangea (2025, reported). | `evt-crowdstrike-zscaler-agree` |
+| CrowdStrike | Agreed to acquire Zscaler (~$43.9B, all stock, 23 Nov 2026, pending), framed as "Zero Trust for AI safety" inline between users, agents and apps. Earlier bought Pangea (2025, reported). | `evt-crowdstrike-zscaler-agree`, `claim-aim-crowdstrike-zscaler-ai` |
 | Palo Alto Networks | Closed CyberArk (11 Feb 2026, now Idira); Prisma AIRS; Cortex Agentic Endpoint Security for coding agents and MCP servers (24 Nov 2026 blog). Coverage attributes the endpoint piece to the 2026 Koi acquisition and model security to Protect AI (2025). | `evt-panw-close`, `evt-panw-agentic-endpoint` |
 | SentinelOne | Prompt Security (2025): employee AI use visibility, MCP gateway. | existing Prompt Security record |
 | Cisco | Robust Intelligence (2024); Astrix (closed 29 Jun 2026). | `evt-astrix-cisco-close` |
