@@ -18,13 +18,16 @@ function WithCatalogOrigin({ render }: { render: RenderWithOrigin }) {
   return <Suspense fallback={render(null)}><CatalogOrigin render={render} /></Suspense>;
 }
 
-export function ProfileBreadcrumbs({ current, category, catalogFallback }: {
+export function ProfileBreadcrumbs({ current, category, catalogFallback, trail = [] }: {
   current: string; category?: Crumb; catalogFallback?: Crumb;
+  /** Market levels above this page (domain, category). Shown in place of the catalog fallback. */
+  trail?: Crumb[];
 }) {
   return <WithCatalogOrigin render={(origin) => {
     const parents = [{ href: "/", label: "Home" }];
-    const catalog = origin ? { href: origin, label: "Back to results" } : catalogFallback;
+    const catalog = origin ? { href: origin, label: "Back to results" } : trail.length ? undefined : catalogFallback;
     if (catalog) parents.push(catalog);
+    parents.push(...trail);
     if (category) parents.push(category);
     return <Breadcrumbs parents={parents} current={current} />;
   }} />;

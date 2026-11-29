@@ -8,6 +8,7 @@ import { ProfileBreadcrumbs, ProfileLink } from "@/components/catalog-profile-na
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { correctionUrl } from "@/lib/corrections";
+import { capabilitiesWithoutClaims, relationshipGroups, vendorTrail } from "@/lib/vendor-wayfinding";
 import { pageMetadata } from "@/lib/page-metadata";
 import { ClaimList } from "@/components/claims";
 import { PageIntro, StatusPill } from "@/components/chrome";
@@ -55,10 +56,13 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
   );
   const monitor = vendor.id === "hashicorp" ? await previewHashicorpMonitor() : null;
   const summary = evidenceSummary([...vendorClaims, ...productClaims], catalog.capabilities);
+  const unknownCapabilities = capabilitiesWithoutClaims(products, [...vendorClaims, ...productClaims], catalog.capabilities);
+  const related = relationshipGroups(products.flatMap((product) => relationshipsForProduct(product.id)));
+  const productFor = (edgeProductIds: string[]) => products.find((product) => edgeProductIds.includes(product.id));
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <ProfileBreadcrumbs catalogFallback={{ href: landscapeFilterUrl(initialLandscapeFilters, vendor.name), label: "Catalog results" }} current={vendor.name} />
+      <ProfileBreadcrumbs catalogFallback={{ href: landscapeFilterUrl(initialLandscapeFilters, vendor.name), label: "Catalog results" }} trail={vendorTrail(vendor, catalog.categories, catalog.domains)} current={vendor.name} />
       <PageIntro kicker="Company" title={vendor.name} lede={vendor.positioning} />
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <StatusPill status={vendor.verificationStatus} />
@@ -116,6 +120,26 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
             )}
           </>
         )}
+        {unknownCapabilities.length > 0 ? (
+          <div className="mt-4 border-t border-border pt-4">
+            <h3 className="text-sm font-semibold">Unknown: no source found yet</h3>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              Capabilities in this company&apos;s categories with no recorded claim. Unknown is not the same as not supported.
+            </p>
+            <ul aria-label="Capabilities without a claim" className="mt-3 flex flex-wrap gap-2">
+              {unknownCapabilities.map((capability) => (
+                <li key={capability.id} className="rounded-full border border-dashed border-stone-500 px-3 py-1 text-sm">{capability.name}</li>
+              ))}
+            </ul>
+            <a
+              className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4"
+              href={correctionUrl({ path: `/vendors/${vendor.slug}`, title: `Source for ${vendor.name}`, record: `vendor:${vendor.id}` })}
+              data-print="hide"
+            >
+              Know a source? Suggest it
+            </a>
+          </div>
+        ) : null}
       </section>
       {monitor ? <ResearchPanelLive initial={monitor} /> : null}
 
@@ -167,17 +191,23 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
         </section>
       )}
 
-      <section className="mt-10">
-        <h2 className="text-2xl">Related products by use case</h2>
-        <ul className="mt-3 space-y-3">
-          {products.flatMap((product) =>
-            relationshipsForProduct(product.id).map((edge) => {
-              const otherId =
-                edge.fromProductId === product.id ? edge.toProductId : edge.fromProductId;
-              const other = productById(otherId);
-              const otherVendor = other && vendorById(other.vendorId);
-              const source = edge.sourceId && sourceById(edge.sourceId);
-              const useCase = catalog.useCases.find((item) => item.id === edge.useCaseId);
+      <section className="mt-10" aria-labelledby="related-heading">
+        <h2 id="related-heading" className="text-2xl">Related products by use case</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Only links recorded with a reason, in a named buyer scenario. Products are never paired because they share a category.</p>
+        {related.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">No related product is recorded yet.</p> : null}
+        {related.map((group) => (
+          <div key={group.heading} className="mt-5">
+            <h3 className="text-lg font-semibold">{group.heading}</h3>
+            {group.note ? <p className="mt-1 text-sm text-muted-foreground">{group.note}</p> : null}
+            <ul className="mt-3 space-y-3">
+              {group.edges.map((edge) => {
+                const product = productFor([edge.fromProductId, edge.toProductId]);
+                if (!product) return null;
+                const otherId = edge.fromProductId === product.id ? edge.toProductId : edge.fromProductId;
+                const other = productById(otherId);
+                const otherVendor = other && vendorById(other.vendorId);
+                const source = edge.sourceId && sourceById(edge.sourceId);
+                const useCase = catalog.useCases.find((item) => item.id === edge.useCaseId);
               return (
                 <li key={`${product.id}-${edge.id}`} className="rounded-xl border border-border p-4 text-sm leading-6">
                   <StatusPill status={edge.type} />
@@ -202,9 +232,10 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                   )}
                 </li>
               );
-            }),
-          )}
-        </ul>
+              })}
+            </ul>
+          </div>
+        ))}
       </section>
 
       <section className="mt-10">
