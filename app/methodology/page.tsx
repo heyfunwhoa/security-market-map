@@ -5,6 +5,7 @@ import { PageIntro, StatusPill } from "@/components/chrome";
 import { catalog } from "@/lib/catalog";
 import { domainClaimCounts } from "@/lib/domain-evidence";
 import { formatDate } from "@/lib/format";
+import { TRUST_FAMILIES, TRUST_MEANINGS, type TrustFamily, type TrustLabel } from "@/lib/evidence-labels";
 
 export const metadata: Metadata = {
   title: "Methodology",
@@ -18,6 +19,25 @@ const SOURCE_TYPES: { status: string; meaning: string }[] = [
   { status: "conflicting", meaning: "Two sources disagree. Both stay on the page." },
   { status: "needs_review", meaning: "Saved for a person to check. Not treated as fact." },
 ];
+
+/** A status code that renders each trust label, for the legend. */
+const LABEL_STATUS: Record<TrustLabel, string> = {
+  Verified: "verified",
+  Sourced: "evidenced",
+  "Vendor said this": "vendor_published",
+  "Needs review": "needs_review",
+  Lead: "research_candidate",
+  Conflicting: "conflicting",
+  Outdated: "superseded",
+  Unknown: "unknown",
+};
+
+const FAMILY_NOTES: Record<TrustFamily, string> = {
+  Checked: "Green. Someone checked it against an independent or primary source.",
+  "Has a source": "Blue. It cites a source, but nobody has checked it independently.",
+  "Not settled": "Amber. Don't rely on it yet: it needs review, sources disagree, or it was replaced.",
+  "No evidence": "Gray and dashed. No source found. Not a verdict either way.",
+};
 
 export default function MethodologyPage() {
   const counts = domainClaimCounts(catalog);
@@ -43,6 +63,27 @@ export default function MethodologyPage() {
             <AnnotatedText text="This is not an official Gartner, Forrester, IDC, SACR, or vendor classification." seen={new Set()} />
           </li>
         </ul>
+      </section>
+
+      <section className="mt-10" aria-labelledby="trust-labels">
+        <h2 id="trust-labels" className="text-2xl">Trust labels</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Every claim carries one of eight labels in three colour groups. Colour on a label means trust and nothing else.</p>
+        <div className="mt-4 space-y-5">
+          {(Object.keys(FAMILY_NOTES) as TrustFamily[]).map((family) => (
+            <div key={family}>
+              <h3 className="font-semibold">{family}</h3>
+              <p className="text-sm text-muted-foreground">{FAMILY_NOTES[family]}</p>
+              <dl className="mt-2 space-y-2 text-sm leading-6">
+                {(Object.keys(TRUST_FAMILIES) as TrustLabel[]).filter((label) => TRUST_FAMILIES[label] === family).map((label) => (
+                  <div key={label} className="flex flex-wrap items-baseline gap-x-3">
+                    <dt><StatusPill status={LABEL_STATUS[label]} /></dt>
+                    <dd>{TRUST_MEANINGS[label]}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="mt-10" aria-labelledby="status">

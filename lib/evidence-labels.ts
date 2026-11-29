@@ -35,14 +35,33 @@ export const TRUST_LABELS: Record<string, TrustLabel> = {
   unknown: "Unknown",
 };
 
+/**
+ * Three colour families so a reader can scan trust at a glance: green means checked,
+ * blue means it has a source that nobody has checked, amber means it is not settled.
+ * Unknown stays neutral and dashed because it is the absence of evidence, not a grade.
+ * Labels inside a family differ by fill and border, and always by their words.
+ */
+export type TrustFamily = "Checked" | "Has a source" | "Not settled" | "No evidence";
+
+export const TRUST_FAMILIES: Record<TrustLabel, TrustFamily> = {
+  Verified: "Checked",
+  Sourced: "Has a source",
+  "Vendor said this": "Has a source",
+  "Needs review": "Not settled",
+  Lead: "Not settled",
+  Conflicting: "Not settled",
+  Outdated: "Not settled",
+  Unknown: "No evidence",
+};
+
 export const TRUST_TONES: Record<TrustLabel, string> = {
   Verified: "border-emerald-700/25 bg-emerald-50 text-emerald-950 dark:border-emerald-400/30 dark:bg-emerald-950 dark:text-emerald-100",
-  Sourced: "border-indigo-800/20 bg-indigo-50 text-indigo-950 dark:border-indigo-400/30 dark:bg-indigo-950 dark:text-indigo-100",
+  Sourced: "border-sky-700/50 bg-transparent text-sky-950 dark:border-sky-400/50 dark:text-sky-100",
   "Vendor said this": "border-sky-800/20 bg-sky-50 text-sky-950 dark:border-sky-400/30 dark:bg-sky-950 dark:text-sky-100",
   "Needs review": "border-amber-800/25 bg-amber-50 text-amber-950 dark:border-amber-400/30 dark:bg-amber-950 dark:text-amber-100",
   Lead: "border-dashed border-amber-800/40 bg-transparent text-amber-950 dark:border-amber-400/40 dark:text-amber-100",
-  Conflicting: "border-rose-800/25 bg-rose-50 text-rose-950 dark:border-rose-400/30 dark:bg-rose-950 dark:text-rose-100",
-  Outdated: "border-stone-300 bg-stone-100 text-stone-600 line-through decoration-stone-400 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300",
+  Conflicting: "border-amber-700 bg-amber-100 font-semibold text-amber-950 dark:border-amber-300 dark:bg-amber-900 dark:text-amber-50",
+  Outdated: "border-amber-800/25 bg-transparent text-amber-900 line-through decoration-amber-700/60 dark:border-amber-400/30 dark:text-amber-200",
   Unknown: "border-dashed border-stone-500 bg-transparent text-stone-700 dark:border-stone-400 dark:text-stone-200",
 };
 
