@@ -1,4 +1,5 @@
 import { clientSideProducts, clientSideEvidence, includeClientSideCategory } from "./data/client-side-web-security";
+import { checkoutReleasePath } from "./data/appsec-checkout";
 import { appsecExamplesPath, appsecExampleTopics, appsecLibraryExamples } from "./data/appsec-examples";
 import { domainBuyerGuides, examplesForGuide } from "./data/domain-buyer-guides";
 import { practiceReferences } from "./data/practice-references";
@@ -646,6 +647,11 @@ export function searchIndex(): SearchHit[] {
     text: `${appsecExampleTopics[example.topicId].label} ${example.evidence} ${example.limitation}`,
     domainIds: ["appsec"],
   }));
+  guides.push({
+    href: checkoutReleasePath, kind: "Worked example", title: "Secure a checkout release",
+    text: "Follow a checkout release from design to production. Technology comparisons, sample coverage, checkout scripts and browser security vendor pilot.",
+    domainIds: ["appsec"],
+  });
   const referenceDomains = new Map<string, Set<string>>();
   const claimDomains = new Map<string, string[]>();
   for (const domain of catalog.domains) {

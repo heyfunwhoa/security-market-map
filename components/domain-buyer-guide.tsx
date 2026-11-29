@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { checkoutReleasePath } from "@/lib/data/appsec-checkout";
 import { appsecExamplesPath } from "@/lib/data/appsec-examples";
 import { AppsecWorkflowPicker } from "./appsec-workflow-picker";
 import { BuyerExampleCard, GuidanceLinks } from "./practice-guidance";
@@ -127,6 +128,7 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
         {[["Workflows", "study-categories"], ["Products", "study-products"], ["Guidance", "study-guidance"], ["Evidence", "study-evidence"]].map(([label, id]) =>
           <a key={id} href={`#${id}`}>{label}</a>)}
         <Link href={appsecExamplesPath}>Example library</Link>
+        <Link href={checkoutReleasePath}>Checkout release</Link>
       </nav>
       <section aria-labelledby="study-categories" className="mt-6 sm:mt-9">
         <div id="study-examples" tabIndex={-1} className={anchor}>
