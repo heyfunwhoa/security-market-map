@@ -10,6 +10,9 @@ import { notFound } from "next/navigation";
 import { correctionUrl } from "@/lib/corrections";
 import { capabilitiesWithoutClaims, relationshipGroups, vendorTrail } from "@/lib/vendor-wayfinding";
 import { vendorTimeline } from "@/lib/vendor-timeline";
+import { VendorPrintBrief } from "@/components/vendor-print-brief";
+import { vendorBrief } from "@/lib/vendor-brief";
+import { SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-metadata";
 import { ClaimList } from "@/components/claims";
 import { PageIntro, StatusPill } from "@/components/chrome";
@@ -59,9 +62,30 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
   const related = relationshipGroups(products.flatMap((product) => relationshipsForProduct(product.id)));
   const productFor = (edgeProductIds: string[]) => products.find((product) => edgeProductIds.includes(product.id));
 
+  const trail = vendorTrail(vendor, catalog.categories, catalog.domains);
+  const briefScenario = related.map((group) => ({
+    heading: group.heading,
+    lines: [...new Set(group.edges.flatMap((edge) => {
+      const product = productFor([edge.fromProductId, edge.toProductId]);
+      const other = product && productById(edge.fromProductId === product.id ? edge.toProductId : edge.fromProductId);
+      return other ? [other.name] : [];
+    }))],
+  }));
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <ProfileBreadcrumbs catalogFallback={{ href: landscapeFilterUrl(initialLandscapeFilters, vendor.name), label: "Catalog results" }} trail={vendorTrail(vendor, catalog.categories, catalog.domains)} current={vendor.name} />
+      <VendorPrintBrief
+        name={vendor.name}
+        trail={trail.map((crumb) => crumb.label)}
+        positioning={vendor.positioning}
+        brief={vendorBrief(products.flatMap((product) => product.primaryCategoryIds), [...vendorClaims, ...productClaims], catalog)}
+        scenario={briefScenario}
+        questions={vendor.openQuestions}
+        changes={events.filter((event) => event.date).slice(0, 4).map((event) => `${formatDate(event.date)} ${event.title}`)}
+        asOf={catalog.asOf}
+        url={`${SITE_URL.replace(/^https:\/\//, "")}/vendors/${vendor.slug}`}
+      />
+      <ProfileBreadcrumbs catalogFallback={{ href: landscapeFilterUrl(initialLandscapeFilters, vendor.name), label: "Catalog results" }} trail={trail} current={vendor.name} />
       <PageIntro kicker="Company" title={vendor.name} lede={vendor.positioning} />
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <StatusPill status={vendor.verificationStatus} />
