@@ -3,7 +3,7 @@ id: "endpoint-security"
 type: "category"
 name: "Endpoint security"
 layer: "core"
-vendors: 22
+vendors: 23
 ---
 
 # Endpoint security
@@ -53,6 +53,7 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Neo Security
 - Fortra
 - Binalyze
+- Elastic
 - Bay
 - Backslash Security
 - Origin
