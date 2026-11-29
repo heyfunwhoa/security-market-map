@@ -441,9 +441,11 @@
     "industry": "technology",
     "rationale": "AVB Disc Soft, the developer whose installers were trojanized, is a software company. Industry describes the organization the source names, not the victims of a wider campaign.",
     "basedOnSourceIds": ["source:securelist-daemon-tools-2026"],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-11-26"
+    "proposedOn": "2026-11-26",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-11-28"
   },
   {
     "id": "industry:asyncapi-npm-miasma-2026:technology",
@@ -454,9 +456,11 @@
       "source:microsoft-asyncapi-npm-2026",
       "source:asyncapi-miasma-postmortem-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-11-26"
+    "proposedOn": "2026-11-26",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-11-28"
   },
   {
     "id": "industry:openai-models-hugging-face-intrusion-2026:technology",
@@ -467,9 +471,11 @@
       "source:huggingface-security-incident-july-2026",
       "source:openai-hugging-face-evaluation-incident-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-11-26"
+    "proposedOn": "2026-11-26",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-11-28"
   },
   {
     "id": "industry:openapi-react-query-codegen-npm-mini-shai-hulud-2026:technology",
@@ -477,9 +483,11 @@
     "industry": "technology",
     "rationale": "The compromised package is an open-source code generator maintained on GitHub. Industry describes the organization the source names, not the victims of a wider campaign.",
     "basedOnSourceIds": ["source:socket-openapi-react-query-codegen-2026"],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-11-26"
+    "proposedOn": "2026-11-26",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-11-28"
   },
   {
     "id": "industry:aomei-backupper-update-servers-2026:technology",
@@ -487,9 +495,11 @@
     "industry": "technology",
     "rationale": "AOMEI Technology, whose update servers were tampered with, is a software company. Industry describes the organization the source names, not the victims of a wider campaign.",
     "basedOnSourceIds": ["source:manageengine-aomei-backupper-2026"],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-11-26"
+    "proposedOn": "2026-11-26",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-11-28"
   },
   {
     "id": "industry:dosu-invitation-rls-takeover-2026:technology",
@@ -497,9 +507,11 @@
     "industry": "technology",
     "rationale": "Dosu, which published the post-mortem, is a software company. Industry describes the organization the source names, not the victims of a wider campaign.",
     "basedOnSourceIds": ["source:dosu-incident-2026-11-02"],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-11-26"
+    "proposedOn": "2026-11-26",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-11-28"
   },
   {
     "id": "industry:microsoft-agent-framework-pypi-2026:technology",
@@ -507,8 +519,10 @@
     "industry": "technology",
     "rationale": "Microsoft, whose PyPI package was compromised, is a technology company. Industry describes the organization the source names, not the victims of a wider campaign.",
     "basedOnSourceIds": ["source:stepsecurity-agent-framework-pypi-2026"],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-11-26"
+    "proposedOn": "2026-11-26",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-11-28"
   }
 ]
