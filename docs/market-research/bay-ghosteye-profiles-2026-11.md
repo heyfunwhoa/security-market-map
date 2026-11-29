@@ -41,6 +41,10 @@ Primary: agentic runtime enforcement. Adjacent: endpoint security (it runs on th
 
 For how Bay's MDM/EDR rollout and native-hook enforcement compare with other agentic endpoint vendors, see [deployment models](agentic-endpoint-deployment-models-2026-11.md).
 
+### Market context
+
+For incumbents, M&A, funding and an ICP hypothesis around Bay, see [AI agent security market structure](ai-agent-security-market-structure-2026-11.md) (25 Nov 2026).
+
 ### Unknowns
 
 - No public docs, supported-agent list or pricing found. SACR's ECP report (22 Jul 2026) says Bay covers Windows, Mac, Linux, cloud endpoints and containers through an ephemeral collector over existing EDR/MDM, and that collector-only deployments run in detection mode. That is analyst-restated vendor information, not tested (see [deployment models](agentic-endpoint-deployment-models-2026-11.md)).

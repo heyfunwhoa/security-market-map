@@ -3,7 +3,7 @@ id: "ai-data-security"
 type: "category"
 name: "AI data security"
 layer: "core"
-vendors: 9
+vendors: 10
 ---
 
 # AI data security
@@ -38,6 +38,7 @@ Sensitive data entering a prompt, retrieved by an agent, or leaving through a to
 - Concentric AI
 - Sentra
 - Bold Security
+- WitnessAI
 
 ## What buyers do instead
 
