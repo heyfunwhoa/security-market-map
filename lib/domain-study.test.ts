@@ -47,6 +47,20 @@ describe("domain study path", () => {
     expect(destinations).toEqual(expect.arrayContaining(["close-exposure", "trace-component", "secure-defaults", "api-traffic", "review-business-rule", "mobile-data"]));
   });
 
+  it("routes release reviews to Cloud and browser-side checkout to named AppSec products", () => {
+    const examples = domainBuyerGuides.appsec!.groups.flatMap((group) => group.examples ?? []);
+    const tools = (exampleId: string) => examples.find((item) => item.id === exampleId)?.tools?.map((tool) => tool.categoryId);
+    expect(tools("compare-sast-dast")).toEqual(["sast", "dast"]);
+    expect(tools("infrastructure-and-image")).toEqual(["iac-security", "container-security"]);
+    expect(tools("checkout-scripts")).toEqual(["client-side-web-security"]);
+    const products = catalog.products.filter((product) => product.primaryCategoryIds.includes("client-side-web-security"));
+    expect(products.map((product) => product.vendorId).sort()).toEqual(["akamai", "cloudflare"]);
+    for (const product of products) {
+      const claims = catalog.claims.filter((claim) => claim.subjectType === "product" && claim.subjectId === product.id);
+      expect(claims.some((claim) => claim.verificationStatus === "vendor_published" && claim.sourceUrl === product.officialUrl)).toBe(true);
+    }
+  });
+
   it("keeps cloud, endpoint and identity terms on the right lessons", () => {
     expect(questionsForDomain("identity").map((item) => item.question)).toEqual([
       "Who or what can access a system?",

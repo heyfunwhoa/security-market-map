@@ -8,6 +8,9 @@ import type { AlternativeInput } from "../schema";
 const h = "hypothesis" as const;
 
 export const alternatives: AlternativeInput[] = [
+  { id: "alt-browser-scripts-in-house", categoryId: "client-side-web-security", kind: "manual-process", name: "Maintain script approvals and browser change monitoring in house",
+    whenItWins: "A web team owns a small set of checkout pages, can observe what customers receive and can review its own change alerts.",
+    whenItBreaks: "Third-party scripts change faster than the team can reconcile inventories, investigate alerts or maintain evidence across storefronts.", evidence: h },
   // Credentials
   { id: "alt-secrets-detection-oss", categoryId: "secrets-detection", kind: "open-source", name: "Open-source scanners in CI", whenItWins: "A few repos, one team, and someone who owns tuning and triage.", whenItBreaks: "Coverage spreads past git (tickets, chat, logs, images) or nobody can tell which hits are live.", evidence: h },
   { id: "alt-secrets-detection-platform", categoryId: "secrets-detection", kind: "platform-bundle", name: "Secret scanning bundled in the code host or AppSec suite", whenItWins: "Code lives in one host and the team only needs push protection on new commits.", whenItBreaks: "History, non-code sources, or verification of whether a credential still works matter.", adjacentCategoryId: "aspm", evidence: h },

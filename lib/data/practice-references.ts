@@ -2,9 +2,9 @@ import type { Source } from "../schema";
 
 // Source IDs join to the existing research ledger. Editions and section labels live here
 // so a domain and a use case can cite the same publication independently.
-function officialSource(id: string, title: string, url: string, publisher: string, excerpt: string): Source {
+function officialSource(id: string, title: string, url: string, publisher: string, excerpt: string, sourceType: Source["sourceType"] = "standard"): Source {
   return {
-    id, title, url, canonicalUrl: url, publisher, excerpt, sourceType: "standard",
+    id, title, url, canonicalUrl: url, publisher, excerpt, sourceType,
     retrievedAt: "2026-11-29", publishedAt: null, volatility: "moderate",
   };
 }
@@ -14,6 +14,30 @@ export const sammSource = officialSource("src-owasp-samm-model", "OWASP SAMM", "
 
 export const practiceSources = [
   sammSource,
+  officialSource("src-samm-security-testing-baseline", "OWASP SAMM, Scalable Baseline",
+    "https://owaspsamm.org/model/verification/security-testing/stream-a/", "OWASP",
+    "The practice covers static analysis of code and dynamic testing of running software."),
+  officialSource("src-samm-education-guidance", "OWASP SAMM, Education and Guidance",
+    "https://owaspsamm.org/model/governance/education-and-guidance/", "OWASP",
+    "The practice covers developer education and the role of security champions."),
+  officialSource("src-owasp-api-top-10-2023", "OWASP Top 10 API Security Risks, 2023",
+    "https://api-security.owasp.org/editions/2023/en/0x11-t10/", "OWASP",
+    "The API risk list covers authorization, abuse of business flows and management of API inventories."),
+  officialSource("src-owasp-api6-2023", "OWASP API6, Unrestricted Access to Sensitive Business Flows",
+    "https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/", "OWASP",
+    "Automated use of a sensitive business function can cause harm even when the individual actions are allowed."),
+  officialSource("src-owasp-api9-2023", "OWASP API9, Improper Inventory Management",
+    "https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management/", "OWASP",
+    "An API inventory should account for hosts, versions and endpoints throughout their lifecycle."),
+  officialSource("src-openssf-malicious-packages", "OpenSSF Malicious Packages",
+    "https://openssf.org/projects/malicious-packages/", "OpenSSF",
+    "The project publishes reports identifying malicious packages in open source repositories.", "official_docs"),
+  officialSource("src-slsa-verifying-artifacts-1-2", "SLSA Build, Verifying artifacts",
+    "https://slsa.dev/spec/v1.2/verifying-artifacts", "SLSA",
+    "Artifact verification checks provenance against the artifact and the consumer's expected build properties."),
+  officialSource("src-pci-payment-page-guidance", "PCI SSC guidance on payment page security and e-skimming",
+    "https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming", "PCI Security Standards Council",
+    "The Council explains how requirements 6.4.3 and 11.6.1 apply to payment page script management and detection of unauthorized changes.", "official_docs"),
   officialSource("src-owasp-masvs-storage", "OWASP MASVS, Storage",
     "https://mas.owasp.org/MASVS/05-MASVS-STORAGE/", "OWASP",
     "The storage controls address secure storage and unintended leakage of sensitive data on mobile devices."),
@@ -37,7 +61,7 @@ export const practiceSources = [
 type PracticeReference = {
   name: string;
   edition: string;
-  kind: "Maturity model" | "Practice guide" | "Verification standard" | "Risk awareness" | "Compliance standard";
+  kind: "Maturity model" | "Practice guide" | "Verification standard" | "Risk awareness" | "Compliance standard" | "Public dataset";
   scope: string;
   sourceId: string;
   sections: Record<string, string>;
@@ -47,7 +71,19 @@ export const practiceReferences = {
   samm: {
     name: sammSource.title, edition: "2.0", kind: "Maturity model", sourceId: sammSource.id,
     scope: "Assess how teams govern, design, build, verify and operate secure software.",
-    sections: { requirementsTesting: "Verification · Requirements-driven testing" },
+    sections: {
+      requirementsTesting: "Verification · Requirements-driven testing",
+      securityTesting: "Verification · Scalable security testing",
+      education: "Governance · Education and guidance",
+    },
+  },
+  "openssf-packages": {
+    name: "OpenSSF Malicious Packages", edition: "Continuously updated", kind: "Public dataset", sourceId: "src-openssf-malicious-packages",
+    scope: "Look up published reports about a package and version when reviewing a dependency.", sections: {},
+  },
+  "slsa-build": {
+    name: "SLSA Build verification", edition: "1.2", kind: "Practice guide", sourceId: "src-slsa-verifying-artifacts-1-2",
+    scope: "Verify that an artifact came from the expected build process before accepting it for a release.", sections: {},
   },
   ssdf: {
     name: "NIST Secure Software Development Framework", edition: "SP 800-218 v1.1", kind: "Practice guide", sourceId: "src-nist-ssdf-1-1",
@@ -68,14 +104,14 @@ export const practiceReferences = {
     sections: { authorization: "8.2.2 and 8.4.1 · Record access and tenant isolation" },
   },
   "api-top-10": {
-    name: "OWASP API Security Top 10", edition: "2023", kind: "Risk awareness", sourceId: "src-owasp-api1-2023",
-    scope: "Recognize broken access control when an API serves individual records.",
-    sections: { access: "API1:2023 · Broken object level authorization" },
+    name: "OWASP API Security Top 10", edition: "2023", kind: "Risk awareness", sourceId: "src-owasp-api-top-10-2023",
+    scope: "Review API authorization, abuse of business functions and inventory of deployed API versions.",
+    sections: { access: "API1:2023 · Broken object level authorization", businessFlows: "API6:2023 · Sensitive business flows", inventory: "API9:2023 · Improper inventory management" },
   },
   "pci-dss": {
     name: "PCI DSS", edition: "4.0.1", kind: "Compliance standard", sourceId: "src-pci-dss-4-0-1",
-    scope: "Applies to production changes when the system is within the organization's PCI DSS assessment scope.",
-    sections: { change: "6.5.1 · Production change control" },
+    scope: "Confirm the payment integration and assessment scope with the payments team before mapping the applicable requirements.",
+    sections: { change: "6.5.1 · Production change control", scripts: "6.4.3 · Authorization, integrity and inventory of payment page scripts", tampering: "11.6.1 · Detection of payment page and HTTP header changes" },
   },
   masvs: {
     name: "OWASP Mobile Application Security Verification Standard", edition: "2.1.0", kind: "Verification standard", sourceId: "src-owasp-masvs-storage",
@@ -94,6 +130,18 @@ export const practiceReferences = {
 } satisfies Record<string, PracticeReference>;
 
 export type ReferenceId = keyof typeof practiceReferences;
+// Each optional section link points to an existing source ledger record.
+export const practiceSectionSources: { [Id in ReferenceId]?: Partial<Record<keyof (typeof practiceReferences)[Id]["sections"], string>> } = {
+  samm: { securityTesting: "src-samm-security-testing-baseline", education: "src-samm-education-guidance" },
+  "api-top-10": { access: "src-owasp-api1-2023", businessFlows: "src-owasp-api6-2023", inventory: "src-owasp-api9-2023" },
+  "pci-dss": { scripts: "src-pci-payment-page-guidance", tampering: "src-pci-payment-page-guidance" },
+};
+
+export function sourceForPracticeSection(id: ReferenceId, key: string) {
+  const sections: Record<string, string | undefined> | undefined = practiceSectionSources[id];
+  return sections?.[key];
+}
+
 export type GuidanceLink = {
   [Id in ReferenceId]: { id: Id; section?: keyof (typeof practiceReferences)[Id]["sections"] }
 }[ReferenceId];

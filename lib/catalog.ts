@@ -1,3 +1,4 @@
+import { clientSideProducts, clientSideEvidence, includeClientSideCategory } from "./data/client-side-web-security";
 import { domainBuyerGuides, examplesForGuide } from "./data/domain-buyer-guides";
 import { practiceReferences } from "./data/practice-references";
 import { claimsForDomain } from "./domain-study";
@@ -175,14 +176,14 @@ function parseCatalog(): Catalog {
   const workforce = registerProductEvidence(workforceGuideResearch);
   const management = registerProductEvidence(secretsManagementResearch);
   const workstation = registerProductEvidence(workstationResearch);
-  const parsedClaims = z.array(claimSchema).parse([...claims, ...secretsSweepClaims, ...expandedClaims, ...developerEndpointClaims, ...categoryFillClaims, ...gapBatch2Claims, ...bayGhosteyeClaims, ...agenticEndpointClaims, ...agenticEndpointSacrClaims, ...agenticEndpointCapabilityClaims, ...runtimeHumanClaims, ...mcpSecurityClaims, ...agentSecurityClaims, ...appsecGapClaims, ...ispmWimClaims, ...identityAnalystClaims, ...publicMonitoringClaims, ...monitoringModeEvidence.claims, ...management.claims, ...workstation.claims, ...workforce.claims, ...ciam.claims, ...ciamWorkflowEvidence.claims, ...appsecAnalystClaims, ...secopsDataAnalystClaims, ...cloudCorpAnalystClaims, ...standardsClaims, ...secopsWorkflowEvidence.claims, ...aiAgentMarketClaims]);
+  const parsedClaims = z.array(claimSchema).parse([...claims, ...secretsSweepClaims, ...expandedClaims, ...developerEndpointClaims, ...categoryFillClaims, ...gapBatch2Claims, ...bayGhosteyeClaims, ...agenticEndpointClaims, ...agenticEndpointSacrClaims, ...agenticEndpointCapabilityClaims, ...runtimeHumanClaims, ...mcpSecurityClaims, ...agentSecurityClaims, ...appsecGapClaims, ...clientSideEvidence.claims, ...ispmWimClaims, ...identityAnalystClaims, ...publicMonitoringClaims, ...monitoringModeEvidence.claims, ...management.claims, ...workstation.claims, ...workforce.claims, ...ciam.claims, ...ciamWorkflowEvidence.claims, ...appsecAnalystClaims, ...secopsDataAnalystClaims, ...cloudCorpAnalystClaims, ...standardsClaims, ...secopsWorkflowEvidence.claims, ...aiAgentMarketClaims]);
   return {
     // Generated from the data so the header matches the newest claim card. AS_OF is only a fallback.
     asOf: latestClaimDate(parsedClaims) ?? AS_OF,
     domains: z.array(domainSchema).parse(domains),
     categories: z.array(categorySchema).parse(allCategories),
-    vendors: z.array(vendorSchema).parse([...vendors, ...ecosystemVendors, ...secretsSweepVendors, ...expandedVendors, ...categoryFillVendors, ...gapBatch2Vendors, ...bayGhosteyeVendors, ...agenticEndpointVendors, ...runtimeHumanVendors, ...mcpSecurityVendors, ...agentSecurityVendors, ...appsecGapVendors, ...ispmWimVendors, ...publicMonitoringVendors, ...secretsManagementVendors, ...workforceGuideVendors, ...workstationVendors, ...emailSecurityVendors, ...aiAgentMarketVendors].map(includeSecretsDetection).map(includeExpandedDspm)),
-    products: z.array(productSchema).parse([...products, ...ecosystemProducts, ...secretsSweepProducts, ...expandedProducts, ...developerEndpointProducts, ...categoryFillProducts, ...gapBatch2Products, ...bayGhosteyeProducts, ...agenticEndpointProducts, ...runtimeHumanProducts, ...mcpSecurityProducts, ...agentSecurityProducts, ...appsecGapProducts, ...ispmWimProducts, ...publicMonitoringProducts, ...secretsManagementProducts, ...workforceGuideProducts, ...workstationProducts, ...emailSecurityProducts]),
+    vendors: z.array(vendorSchema).parse([...vendors, ...ecosystemVendors, ...secretsSweepVendors, ...expandedVendors, ...categoryFillVendors, ...gapBatch2Vendors, ...bayGhosteyeVendors, ...agenticEndpointVendors, ...runtimeHumanVendors, ...mcpSecurityVendors, ...agentSecurityVendors, ...appsecGapVendors, ...ispmWimVendors, ...publicMonitoringVendors, ...secretsManagementVendors, ...workforceGuideVendors, ...workstationVendors, ...emailSecurityVendors, ...aiAgentMarketVendors].map(includeSecretsDetection).map(includeExpandedDspm).map(includeClientSideCategory)),
+    products: z.array(productSchema).parse([...products, ...ecosystemProducts, ...secretsSweepProducts, ...expandedProducts, ...developerEndpointProducts, ...categoryFillProducts, ...gapBatch2Products, ...bayGhosteyeProducts, ...agenticEndpointProducts, ...runtimeHumanProducts, ...mcpSecurityProducts, ...agentSecurityProducts, ...appsecGapProducts, ...clientSideProducts, ...ispmWimProducts, ...publicMonitoringProducts, ...secretsManagementProducts, ...workforceGuideProducts, ...workstationProducts, ...emailSecurityProducts]),
     capabilities: z.array(capabilitySchema).parse([...capabilities, ...ecosystemCapabilities, ...developerEndpointCapabilities, ...workstationEvidenceCapabilities, ...agenticEndpointCapabilities, ...emailSecurityCapabilities]),
     useCases: z.array(useCaseSchema).parse([...useCases, ...ecosystemUseCases, ...developerEndpointUseCases, ...agenticEndpointUseCases, ...emailSecurityUseCases]),
     personas: z.array(personaSchema).parse([...personas, ...ecosystemPersonas]).map(withOrphanCategories),
@@ -201,7 +202,7 @@ function parseCatalog(): Catalog {
     buyingTriggers: z.array(buyingTriggerSchema).parse(buyingTriggers),
     qualificationQuestions: z.array(qualificationQuestionSchema).parse(qualificationQuestions),
     vendorSeatTargeting: z.array(vendorSeatTargetingSchema).parse(vendorSeatTargeting),
-    sources: z.array(sourceSchema).parse([...sources, ...secretsSweepSources, ...expandedSources, ...developerEndpointSources, ...personaSources, ...categoryFillSources, ...gapBatch2Sources, ...bayGhosteyeSources, ...agenticEndpointSources, ...runtimeHumanSources, ...mcpSecuritySources, ...agentSecuritySources, ...appsecGapSources, ...ispmWimSources, ...identityAnalystSources, ...industryIdentitySources, ...publicMonitoringSources, ...monitoringModeEvidence.sources, ...management.sources, ...workstation.sources, ...workforce.sources, ...ciam.sources, ...ciamWorkflowEvidence.sources, ...ciamProfileSources, ...issuerReferenceSources, ...accessScenarioSources, ...appsecAnalystSources, ...secopsDataAnalystSources, ...cloudCorpAnalystSources, ...standardsSources, ...emailSecuritySources, ...secopsWorkflowEvidence.sources, ...secopsProfileSources, ...aiAgentMarketSources]),
+    sources: z.array(sourceSchema).parse([...sources, ...secretsSweepSources, ...expandedSources, ...developerEndpointSources, ...personaSources, ...categoryFillSources, ...gapBatch2Sources, ...bayGhosteyeSources, ...agenticEndpointSources, ...runtimeHumanSources, ...mcpSecuritySources, ...agentSecuritySources, ...appsecGapSources, ...clientSideEvidence.sources, ...ispmWimSources, ...identityAnalystSources, ...industryIdentitySources, ...publicMonitoringSources, ...monitoringModeEvidence.sources, ...management.sources, ...workstation.sources, ...workforce.sources, ...ciam.sources, ...ciamWorkflowEvidence.sources, ...ciamProfileSources, ...issuerReferenceSources, ...accessScenarioSources, ...appsecAnalystSources, ...secopsDataAnalystSources, ...cloudCorpAnalystSources, ...standardsSources, ...emailSecuritySources, ...secopsWorkflowEvidence.sources, ...secopsProfileSources, ...aiAgentMarketSources]),
     claims: parsedClaims,
     relationships: z.array(relationshipSchema).parse([...relationships, ...ecosystemRelationships, ...ciamSsoRelationships, ...agenticEndpointRelationships]),
     stories: z.array(customerStorySchema).parse([...customerStories, ...ciamStories, ...secopsStories]),
@@ -660,9 +661,10 @@ export function searchIndex(): SearchHit[] {
     }
     const examples = examplesForGuide(guide);
     for (const example of examples) {
+      const toolTerms = example.tools?.map((tool) => `${tool.categoryId} ${tool.reason}`).join(" ") ?? "";
       guides.push({
         href: base + example.id, kind: "Worked example", title: example.title,
-        text: `${domain.name} ${domain.id} ${example.question} ${example.task} ${example.owner} ${example.evidence}`, domainIds,
+        text: `${domain.name} ${domain.id} ${example.question} ${example.task} ${example.owner} ${example.evidence} ${toolTerms}`, domainIds,
       });
     }
     for (const link of [...guide.overviewGuidance, ...examples.flatMap((example) => example.guidance)]) {

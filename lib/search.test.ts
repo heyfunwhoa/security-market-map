@@ -98,6 +98,20 @@ describe("domain and whole-map search", () => {
     expect(catalogSearch("leaked API key").some((hit) => hit.href === "/domains/appsec#close-exposure")).toBe(true);
   });
 
+  it("finds the new buyer scenarios using domain search", () => {
+    const cases = [
+      ["SAST vs DAST", "compare-sast-dast"], ["security champions", "security-champions"],
+      ["malicious package", "malicious-package"], ["build provenance", "verify-release-artifact"],
+      ["container image", "infrastructure-and-image"], ["shadow APIs", "retire-forgotten-api"],
+      ["reservation", "reservation-abuse"], ["third-party scripts", "checkout-scripts"],
+    ];
+    const scoped = index.filter((hit) => hit.domainIds?.includes("appsec"));
+    for (const [query, id] of cases) {
+      const displayed = groupSearchHits(catalogSearch(query, scoped)).flatMap((group) => group.hits);
+      expect(displayed.map((result) => result.href), query).toContain(`/domains/appsec#${id}`);
+    }
+  });
+
   it("uses linked references in scope and finds exact sections anywhere", () => {
     expect(hrefs("PCI DSS 6.5.1", "appsec")).toContain("/standards#pci-dss-change");
     expect(hrefs("PCI DSS 6.5.1", "identity")).not.toContain("/standards#pci-dss-change");

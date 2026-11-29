@@ -12,7 +12,7 @@ export type BuyerExample = {
   evidence: string;
   guidance: GuidanceLink[];
   useCaseId?: string;
-  categoryId?: string;
+  tools?: { categoryId: string; reason: string }[];
 };
 
 export type DomainBuyerGuide = {
@@ -61,6 +61,14 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             evidence: "A service created from the template passes the baseline checks. The team can identify older services that still need the change.",
             guidance: [{ id: "ssdf", section: "defaults" }, { id: "samm" }],
           },
+          {
+            id: "security-champions", title: "Use security champions to prevent repeat findings",
+            question: "When several teams make the same mistake, how do they learn the safer pattern?",
+            task: "Use a recurring finding to write a short coding example. Have a security champion try it with another team and bring feedback to the developer who maintains the shared template.",
+            owner: "AppSec develops the guidance with a champion. Engineering owns the shared code and its adoption.",
+            evidence: "For teams adopting the pattern, compare repeat findings of that class per 100 reviewed changes before and after adoption. Record any change in scanning coverage alongside the result.",
+            guidance: [{ id: "samm", section: "education" }],
+          },
         ],
       },
       {
@@ -69,12 +77,25 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
         categoryIds: ["sast", "dast", "iast", "secrets-detection"],
         examples: [
           {
+            id: "compare-sast-dast", title: "Choose between SAST and DAST for a release",
+            question: "Can we catch detailed error messages in a pull request, and what does a customer actually see in staging?",
+            task: "For a change to checkout error handling, inspect the source and observe the same build in staging with synthetic order data. Agree on the customer-facing message in advance.",
+            owner: "The checkout team fixes the code. AppSec helps interpret the results and records which routes the staging check covered.",
+            evidence: "A static finding points to the code that returns internal details. A dynamic test record shows the customer-facing response from that build after the fix. Keep the commit, build and tested route together.",
+            guidance: [{ id: "samm", section: "securityTesting" }],
+            tools: [
+              { categoryId: "sast", reason: "Inspect the changed code and give the developer a file and line to review." },
+              { categoryId: "dast", reason: "Check the behavior of a running test deployment and record the response the customer receives." },
+            ],
+          },
+          {
             id: "close-exposure", title: "Close an exposed credential",
             question: "A live key appeared in a repository. How does the owner prove the exposure is closed?",
             task: "Replace the credential with its service owner, revoke the exposed value at the issuer and review its activity during the exposure window.",
             owner: "AppSec coordinates the finding. The credential owner handles replacement and revocation.",
             evidence: "The issuer records revocation, the workload uses the replacement, and the case records the exposure window and review.",
             guidance: [{ id: "secrets-lifecycle", section: "revocation" }], useCaseId: "uc-detect",
+            tools: [{ categoryId: "secrets-detection", reason: "Find where the credential appeared. Ask which sources are covered and whether the tool verifies credential status." }],
           },
           {
             id: "review-business-rule", title: "Review a sensitive business rule",
@@ -82,7 +103,8 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             task: "Have the product owner define the approval rule. Use a manual review and role-based tests to check the application enforces it.",
             owner: "Product engineering owns the rule. AppSec or a testing partner independently reviews the outcome.",
             evidence: "The review records the expected roles, allowed and denied outcomes, and a test that protects the rule in future releases.",
-            guidance: [{ id: "samm", section: "requirementsTesting" }], categoryId: "pentest-program",
+            guidance: [{ id: "samm", section: "requirementsTesting" }],
+            tools: [{ categoryId: "pentest-program", reason: "Scope a manual review of the approval rule and the roles involved." }],
           },
           {
             id: "mobile-data", title: "Check mobile apps for unintended data exposure",
@@ -106,13 +128,44 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             owner: "Build engineering maintains release records. Each service owner decides and tracks remediation.",
             evidence: "A sample release links the package and version to the artifact, running service and owner. Unmatched deployments are visible.",
             guidance: [{ id: "ssdf", section: "components" }],
+            tools: [{ categoryId: "sca", reason: "Match the affected package and version to release component records." }],
+          },
+          {
+            id: "malicious-package", title: "Review a dependency reported as a malicious package",
+            question: "A package we want to add has been reported as malicious. Should we let this version into the build?",
+            task: "Match the package ecosystem, name and version to the published report. Ask the dependency owner to record the decision and choose a replacement if necessary.",
+            owner: "The service owner owns the dependency choice. Platform engineering enforces the package policy.",
+            evidence: "A dependency review links the package version to the report and records its disposition. Test results show whether the approved policy blocked it. An empty report lookup leaves the package's safety unknown.",
+            guidance: [{ id: "openssf-packages" }],
+            tools: [{ categoryId: "software-supply-chain", reason: "Ask for evidence of package screening before admission and how a review decision is enforced." }],
+          },
+          {
+            id: "verify-release-artifact", title: "Verify build provenance before promoting an artifact",
+            question: "Did production receive the exact artifact our approved build produced?",
+            task: "Compare the artifact digest with authenticated build provenance. Check the builder and source revision against the release policy before promotion.",
+            owner: "Release engineering operates verification. The service owner approves the release.",
+            evidence: "The release record ties the deployed digest to the expected builder and source revision. A controlled mismatch produces a recorded rejection.",
+            guidance: [{ id: "slsa-build" }],
+            tools: [{ categoryId: "software-supply-chain", reason: "Ask where provenance is produced, how it is authenticated and what happens if verification fails." }],
+          },
+          {
+            id: "infrastructure-and-image", title: "Review the infrastructure plan and container image",
+            question: "What infrastructure will this release create, and which image will run on it?",
+            task: "Review the proposed infrastructure configuration and the image being promoted. Connect both results to the release before approving deployment.",
+            owner: "Platform engineering owns the infrastructure change. The service team owns the image and its dependencies.",
+            evidence: "The approval links a reviewed infrastructure plan and a scan of the exact image digest to the same release, with owners for outstanding findings.",
+            guidance: [{ id: "ssdf", section: "checks" }],
+            tools: [
+              { categoryId: "iac-security", reason: "Review configuration changes in the infrastructure-as-code plan before deployment." },
+              { categoryId: "container-security", reason: "Assess the container image selected for release. Ask how the scan follows that digest into deployment." },
+            ],
           },
         ],
       },
       {
         workflowId: "workflow-protect", title: "How do we protect the app once it’s live?",
         question: "Decide where a control belongs and watch what it does to real traffic.",
-        categoryIds: ["api-security", "waf-waap", "app-runtime"],
+        categoryIds: ["api-security", "waf-waap", "app-runtime", "client-side-web-security"],
         examples: [
           {
             id: "api-traffic", title: "Protect an API without disrupting customers",
@@ -121,6 +174,36 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             owner: "The API owner sets the expected behavior with AppSec and the team operating the gateway.",
             evidence: "A review shows which requests were limited, the impact on legitimate traffic and who can adjust or roll back the policy.",
             guidance: [{ id: "api-protection", section: "limits" }],
+          },
+          {
+            id: "retire-forgotten-api", title: "Find and retire a forgotten API version",
+            question: "Our inventory marks the old API as retired. Is it still serving customers?",
+            task: "Compare gateway or service traffic with the API catalog. Flag undocumented shadow APIs and check retired versions for remaining traffic. Ask the owner to identify remaining clients, migrate them and retire the old route.",
+            owner: "The API owner coordinates the migration with client teams. Platform engineering confirms retirement.",
+            evidence: "An observed endpoint is linked to its owner, version and last-seen traffic. After migration, a dated check confirms retirement and continued availability of the supported version.",
+            guidance: [{ id: "api-top-10", section: "inventory" }],
+            tools: [{ categoryId: "api-security", reason: "Compare observed endpoints and versions with the published API inventory." }],
+          },
+          {
+            id: "reservation-abuse", title: "Protect reservations from automated abuse",
+            question: "Can legitimate customers still reserve inventory when automated accounts make large numbers of valid reservations?",
+            task: "Define fair reservation and expiry rules with the product owner. In a representative test, compare suspicious holds with successful bookings by ordinary customers.",
+            owner: "The product owner defines acceptable use. AppSec and the edge team tune the controls and monitor customer impact.",
+            evidence: "A trial of the bot controls records which holds were refused or expired, how many legitimate bookings completed and who can adjust the rule if customers are affected.",
+            guidance: [{ id: "api-top-10", section: "businessFlows" }],
+            tools: [
+              { categoryId: "api-security", reason: "Connect API activity to the business action and the inventory being reserved." },
+              { categoryId: "waf-waap", reason: "Evaluate available bot controls at the edge and measure their effect on legitimate customers." },
+            ],
+          },
+          {
+            id: "checkout-scripts", title: "Monitor third-party scripts on checkout",
+            question: "Which scripts run in the customer's browser on our payment page, who approved them, and who notices an unexpected change?",
+            task: "Reconcile the observed scripts with their owners and justifications. Review integrity controls and the alert for a controlled change to the payment page or its security-impacting headers.",
+            owner: "E-commerce engineering owns checkout. AppSec reviews changes with the payments team, which confirms assessment scope.",
+            evidence: "For a sampled payment page, request a dated script inventory, approvals, integrity evidence and a reviewed change alert. Confirm which pages, headers and scripts the monitoring covers.",
+            guidance: [{ id: "pci-dss", section: "scripts" }, { id: "pci-dss", section: "tampering" }],
+            tools: [{ categoryId: "client-side-web-security", reason: "Evaluate what the product observes in the customer's browser, how it detects changes and what evidence it retains." }],
           },
         ],
       },
@@ -145,7 +228,8 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             owner: "The service team delivers the fix. AppSec verifies it and Product Security coordinates disclosure when needed.",
             evidence: "The case records affected versions, deployment and retest results, plus a regression check or a change to prevent recurrence.",
             guidance: [{ id: "ssdf", section: "recurrence" }],
-            useCaseId: "uc-finding-route", categoryId: "vulnerability-disclosure",
+            useCaseId: "uc-finding-route",
+            tools: [{ categoryId: "vulnerability-disclosure", reason: "Receive the external report and coordinate updates with the reporter." }],
           },
         ],
       },

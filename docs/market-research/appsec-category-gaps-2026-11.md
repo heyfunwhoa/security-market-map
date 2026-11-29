@@ -26,3 +26,15 @@ To zoom back out, open each category page, then its domain.
 - Snyk IaC and Checkov edition limits, and Wiz's IaC packaging inside Wiz Code, were not checked.
 - Security Compass's SD Elements is not profiled.
 - Not added: Bridgecrew as its own vendor (now Prisma Cloud), and other threat-modeling tools (ThreatModeler, OWASP Threat Dragon, Threagile) that turned up in research but weren't sourced here.
+
+## Browser-side web security review, 2026-11-29
+
+The Security Market Map maintainer owns this review. Human review is pending. Recheck product names, editions and sources by 2026-12-29.
+
+The buyer decision is whether checkout engineering can identify browser-loaded scripts, account for approvals and investigate a change to a protected payment page. The AppSec guide links its checkout example to the new client-side web security category. Its product evidence uses the existing Cloudflare and Akamai vendor records. The use of PCI guidance depends on the payment integration and assessment scope. Monitoring coverage, plan entitlement, customer outcomes and compliance remain buyer-specific.
+
+- Cloudflare documents resource monitoring and identifies Page Shield as the earlier name. [Client-side security documentation](https://developers.cloudflare.com/client-side-security/)
+- Akamai describes instrumenting protected pages, inventorying payment page scripts and generating alerts. [Client-Side Protection & Compliance brief](https://www.akamai.com/site/en/documents/brief/2023/client-side-protection-compliance.pdf)
+- PCI SSC discusses payment page script authorization, integrity and change detection. [Council guidance on requirements 6.4.3 and 11.6.1](https://blog.pcisecuritystandards.org/new-information-supplement-payment-page-security-and-preventing-e-skimming)
+
+Both product statements are vendor-published. Product records and evidence appear in the [catalog data](../../lib/data/client-side-web-security.ts). The [reference catalog](../../lib/data/practice-references.ts) supplies official guidance and individual sections to the buyer examples.

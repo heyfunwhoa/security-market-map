@@ -1297,6 +1297,24 @@ export const ecosystemCategories: Category[] = [
     },
   }),
   category({
+    id: "client-side-web-security",
+    name: "Client-side web security",
+    group: "appsec", domainIds: ["appsec"],
+    definition: "Visibility into scripts and other resources that execute in a visitor’s browser. Teams concerned about e-skimming use these controls to inventory third-party checkout scripts and detect unexpected changes to a protected page.",
+    buyerQuestion: "Which scripts does the customer's browser load on checkout, who approved them, and how quickly would the team notice a change?",
+    buyerOwner: "AppSec and the e-commerce engineering team, with payments and compliance owners for in-scope pages.",
+    triggers: ["A new third-party checkout script", "Review of payment page controls", "An unexplained browser-side change"],
+    budgetSource: "Application protection or e-commerce security.",
+    outcomes: ["Script inventory with owners and approvals", "Change alerts with page context and a review record"],
+    adjacentCategoryIds: ["waf-waap", "software-supply-chain"],
+    exampleWorkflow: "Checkout engineering approves a third-party script. AppSec compares the inventory with a sample page as received by a customer and reviews the alert from a controlled change.",
+    flow: {
+      actor: "Checkout engineering and AppSec", credential: "Monitoring access for the protected site",
+      permission: "Observe the designated pages", decision: "Does the observed script or change have approval?",
+      action: "Investigate the change with the page owner", evidence: "Page, script, inventory entry and dated review",
+    },
+  }),
+  category({
     id: "waf-waap",
     name: "Web application and API protection",
     group: "appsec",
@@ -1308,7 +1326,7 @@ export const ecosystemCategories: Category[] = [
     budgetSource: "Application edge. Often a different renewal from the scanner.",
     triggers: ["A public application", "Credential stuffing", "WAF renewal"],
     outcomes: ["A named policy in front of production"],
-    adjacentCategoryIds: ["api-security", "dast", "app-runtime"],
+    adjacentCategoryIds: ["api-security", "dast", "app-runtime", "client-side-web-security"],
     exampleWorkflow: "The edge blocks a stuffing attempt. The application finding from a scanner is a separate ticket.",
     flow: {
       actor: "Caller at the edge",

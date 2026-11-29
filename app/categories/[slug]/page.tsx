@@ -1,6 +1,7 @@
 import { CiamEvaluationGuide } from "@/components/ciam-evaluation-guide";
 import { EndpointEvaluationGuide } from "@/components/endpoint-evaluation-guide";
 import { SacrMarketGroups } from "@/components/sacr-market-groups";
+import { domainBuyerGuides, examplesForGuide } from "@/lib/data/domain-buyer-guides";
 import { productDestination } from "@/lib/product-destination";
 import { AwsSecurityHubGuide } from "@/components/aws-security-hub-guide";
 import { CredentialExposureHandoff, WorkforceIdentityGuide } from "@/components/identity-response-guides";
@@ -52,6 +53,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const useCases = catalog.useCases.filter((useCase) => useCase.categoryIds.includes(category.id));
   const primaryVendors = [...new Set(products.map((product) => product.vendorId))]
     .flatMap((id) => { const vendor = vendorById(id); return vendor ? [vendor] : []; });
+  const examples = catalog.domains.flatMap((domain) => {
+    const guide = domainBuyerGuides[domain.id];
+    if (!guide) return [];
+    return examplesForGuide(guide).filter((example) => example.tools?.some((tool) => tool.categoryId === category.id))
+      .map((example) => ({ title: example.title, href: `/domains/${domain.slug}#${example.id}` }));
+  });
   const categoryClaims = claimsForSubject("category", category.id);
   const requirements = identityRequirementsForCategory(category.id);
   const relatedIncidents = incidentsForCategory(category.id);
@@ -125,6 +132,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
       ) : null}
+      {examples.length > 0 && <section className="mt-4" aria-labelledby="category-examples">
+        <h2 id="category-examples" className="text-xl">Buyer examples</h2>
+        <ul className="flex flex-wrap gap-x-5">{examples.map((example) => <li key={example.href}>
+          <Link className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4" href={example.href}>{example.title}</Link>
+        </li>)}</ul>
+      </section>}
       <section className="mt-4" aria-labelledby="category-products">
         <h2 id="category-products" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">Primary products</h2>
         {products.length === 0 ? (

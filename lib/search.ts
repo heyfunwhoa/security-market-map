@@ -54,6 +54,7 @@ export function aliasesFromGlossary(
 
 /** Common market wording that the glossary doesn't spell out. Edit freely. */
 export const EXTRA_ALIASES: AliasGroups = [
+  ["sast vs dast", "sast vs. dast", "sast and dast", "static vs dynamic testing"],
   ["pam", "privileged access management", "privileged access"],
   ["iga", "identity governance", "identity governance and administration"],
   ["cspm", "cloud security posture management"],

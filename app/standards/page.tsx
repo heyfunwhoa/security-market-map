@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
 import { catalog, sourceById } from "@/lib/catalog";
 import { domainBuyerGuides, examplesForGuide } from "@/lib/data/domain-buyer-guides";
-import { practiceReferences, type ReferenceId } from "@/lib/data/practice-references";
+import { practiceReferences, sourceForPracticeSection, type ReferenceId } from "@/lib/data/practice-references";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -50,7 +50,13 @@ export default function StandardsPage() {
           <h2 id={id} tabIndex={-1} className={`mt-1 text-xl ${target}`}>{ref.name}</h2>
           <p className="mt-2">{ref.scope}</p>
           {sections.length > 0 && <ul className="mt-3 space-y-1 border-l-2 border-border pl-3">
-            {sections.map(([key, label]) => <li key={key} id={`${id}-${key}`} tabIndex={-1} className={target}>{label}</li>)}
+            {sections.map(([key, label]) => {
+              const sourceId = sourceForPracticeSection(id, key);
+              const sectionSource = sourceId && sourceById(sourceId);
+              return <li key={key} id={`${id}-${key}`} tabIndex={-1} className={target}>
+                {sectionSource ? <a className={textLink} href={sectionSource.canonicalUrl}>{label}</a> : label}
+              </li>;
+            })}
           </ul>}
           <p className="mt-3"><a href={source.canonicalUrl} className={textLink}>Read the {source.publisher} source</a></p>
           <p className="text-muted-foreground"><Link href={`/sources?source=${source.id}`} className={textLink}>Source record</Link> · Retrieved {formatDate(source.retrievedAt)}</p>

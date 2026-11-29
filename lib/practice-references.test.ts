@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { catalog, sourceById } from "./catalog";
 import { domainBuyerGuides, examplesForGuide } from "./data/domain-buyer-guides";
-import { practiceReferences, resolveGuidance, type GuidanceLink } from "./data/practice-references";
+import { practiceReferences, sourceForPracticeSection, resolveGuidance, type GuidanceLink } from "./data/practice-references";
 
 describe("shared practice references", () => {
   it("resolves each entry to a unique source record with an official URL", () => {
@@ -21,7 +21,7 @@ describe("shared practice references", () => {
       const links: GuidanceLink[] = [...guide!.overviewGuidance];
       for (const example of examples) {
         if (example.useCaseId) expect(catalog.useCases.some((item) => item.id === example.useCaseId)).toBe(true);
-        if (example.categoryId) expect(catalog.categories.some((item) => item.id === example.categoryId)).toBe(true);
+        for (const tool of example.tools ?? []) expect(catalog.categories.some((item) => item.id === tool.categoryId)).toBe(true);
         expect(example.evidence.trim()).not.toBe("");
         links.push(...example.guidance);
       }
@@ -37,7 +37,11 @@ describe("shared practice references", () => {
     }
     for (const [id, ref] of Object.entries(practiceReferences)) {
       expect(used.has(id)).toBe(true);
-      for (const section of Object.keys(ref.sections)) expect(used.has(`${id}-${section}`)).toBe(true);
+      for (const section of Object.keys(ref.sections)) {
+        expect(used.has(`${id}-${section}`)).toBe(true);
+        const source = sourceForPracticeSection(id as keyof typeof practiceReferences, section);
+        if (source) expect(sourceById(source)?.canonicalUrl).toMatch(/^https:/);
+      }
     }
   });
 });
