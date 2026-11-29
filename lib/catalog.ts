@@ -662,9 +662,13 @@ export function searchIndex(): SearchHit[] {
     const examples = examplesForGuide(guide);
     for (const example of examples) {
       const toolTerms = example.tools?.map((tool) => `${tool.categoryId} ${tool.reason}`).join(" ") ?? "";
+      const technologyTerms = (example.technology ?? []).map(({ termId, sample, question }) => {
+        const term = catalog.glossary.find((item) => item.id === termId);
+        return `${term?.term ?? ""} ${term?.definition ?? ""} ${sample} ${question}`;
+      }).join(" ");
       guides.push({
         href: base + example.id, kind: "Worked example", title: example.title,
-        text: `${domain.name} ${domain.id} ${example.question} ${example.task} ${example.owner} ${example.evidence} ${toolTerms}`, domainIds,
+        text: `${domain.name} ${domain.id} ${example.question} ${example.task} ${example.owner} ${example.evidence} ${toolTerms} ${technologyTerms}`, domainIds,
       });
     }
     for (const link of [...guide.overviewGuidance, ...examples.flatMap((example) => example.guidance)]) {

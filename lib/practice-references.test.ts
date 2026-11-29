@@ -22,6 +22,10 @@ describe("shared practice references", () => {
       for (const example of examples) {
         if (example.useCaseId) expect(catalog.useCases.some((item) => item.id === example.useCaseId)).toBe(true);
         for (const tool of example.tools ?? []) expect(catalog.categories.some((item) => item.id === tool.categoryId)).toBe(true);
+        for (const technology of example.technology ?? []) {
+          const term = catalog.glossary.find((item) => item.id === technology.termId);
+          expect(term?.sourceId && sourceById(term.sourceId)?.canonicalUrl).toMatch(/^https:/);
+        }
         expect(example.evidence.trim()).not.toBe("");
         links.push(...example.guidance);
       }

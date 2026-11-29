@@ -112,6 +112,20 @@ describe("domain and whole-map search", () => {
     }
   });
 
+  it("finds AppSec concepts and their worked examples by acronym or buyer language", () => {
+    const scoped = index.filter((hit) => hit.domainIds?.includes("appsec"));
+    for (const [query, term, example] of [
+      ["IAST", "iast", "compare-sast-dast"],
+      ["VEX", "vex", "trace-component"],
+      ["SRI", "sri", "checkout-scripts"],
+      ["customer can see another customer’s invoice", "bola", "customer-isolation"],
+    ]) {
+      const hits = catalogSearch(query, scoped);
+      expect(hits.map((hit) => hit.href), query).toContain(`/learn#${term}`);
+      expect(hits.map((hit) => hit.href), query).toContain(`/domains/appsec#${example}`);
+    }
+  });
+
   it("uses linked references in scope and finds exact sections anywhere", () => {
     expect(hrefs("PCI DSS 6.5.1", "appsec")).toContain("/standards#pci-dss-change");
     expect(hrefs("PCI DSS 6.5.1", "identity")).not.toContain("/standards#pci-dss-change");

@@ -1,3 +1,4 @@
+import type { AppSecTermId } from "./appsec-terms";
 import type { GuidanceLink } from "./practice-references";
 
 type CategoryGroup = { workflowId?: string; title: string; question: string; categoryIds: string[]; examples?: BuyerExample[] };
@@ -11,6 +12,7 @@ export type BuyerExample = {
   owner: string;
   evidence: string;
   guidance: GuidanceLink[];
+  technology?: { termId: AppSecTermId; sample: string; question: string }[];
   useCaseId?: string;
   tools?: { categoryId: string; reason: string }[];
 };
@@ -52,6 +54,9 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             owner: "Billing engineering owns the fix. AppSec helps define the checks.",
             evidence: "Tests for this release show that the customer can read their own invoice and that another customer is denied access to it.",
             guidance: [{ id: "asvs", section: "authorization" }, { id: "api-top-10", section: "access" }],
+            technology: [
+              { termId: "bola", sample: "A staging test records that a signed-in customer can view their own invoice and is denied access to a synthetic invoice owned by a different customer.", question: "Which other operations, such as downloads and exports, enforce the same invoice-level rule?" },
+            ],
           },
           {
             id: "secure-defaults", title: "Give developers secure defaults",
@@ -86,6 +91,11 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             tools: [
               { categoryId: "sast", reason: "Inspect the changed code and give the developer a file and line to review." },
               { categoryId: "dast", reason: "Check the behavior of a running test deployment and record the response the customer receives." },
+            ],
+            technology: [
+              { termId: "sast", sample: "A pull-request finding points to the checkout error handler and the code that returns internal details.", question: "Which checkout code and languages did the scan cover?" },
+              { termId: "dast", sample: "A staging test records the customer-facing response from the deployed checkout build.", question: "Which authenticated routes and error conditions did the test reach?" },
+              { termId: "iast", sample: "An instrumented staging run records which checkout handler and branch the test exercised.", question: "Which code paths were exercised, and does the instrumentation support this runtime?" },
             ],
           },
           {
@@ -129,6 +139,11 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             evidence: "A sample release links the package and version to the artifact, running service and owner. Unmatched deployments are visible.",
             guidance: [{ id: "ssdf", section: "components" }],
             tools: [{ categoryId: "sca", reason: "Match the affected package and version to release component records." }],
+            technology: [
+              { termId: "sca", sample: "A dependency report matches a library version to a published vulnerability advisory.", question: "Which dependency sources did the scanner cover, including transitive dependencies?" },
+              { termId: "sbom", sample: "A component inventory for the deployed release lists that library and version. The release record ties the inventory to the deployed artifact.", question: "How do you verify that the inventory describes the artifact actually running?" },
+              { termId: "vex", sample: "A supplier statement for the same product version and advisory gives an affected status and any applicable supporting justification. The buyer checks the statement's author, scope and date.", question: "What supports the stated status, and does it apply to our version and deployment?" },
+            ],
           },
           {
             id: "malicious-package", title: "Review a dependency reported as a malicious package",
@@ -204,6 +219,10 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             evidence: "For a sampled payment page, request a dated script inventory, approvals, integrity evidence and a reviewed change alert. Confirm which pages, headers and scripts the monitoring covers.",
             guidance: [{ id: "pci-dss", section: "scripts" }, { id: "pci-dss", section: "tampering" }],
             tools: [{ categoryId: "client-side-web-security", reason: "Evaluate what the product observes in the customer's browser, how it detects changes and what evidence it retains." }],
+            technology: [
+              { termId: "csp", sample: "In a staging checkout, browser policy evidence shows whether an unapproved script source was blocked or only reported.", question: "Which pages enforce the policy, and who reviews violations or approves exceptions?" },
+              { termId: "sri", sample: "A controlled staging change alters the contents of a script with a pinned hash. The browser test records that the changed file was rejected.", question: "Which external scripts can be pinned, and who reviews hash updates when a dependency changes?" },
+            ],
           },
         ],
       },

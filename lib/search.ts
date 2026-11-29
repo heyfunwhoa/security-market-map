@@ -29,7 +29,7 @@ const MAX_CLAIMS = 2;
 /** Groups of equivalent words, e.g. ["nhi", "non-human identity"]. */
 export type AliasGroups = string[][];
 
-const normalize = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
+const normalize = (value: string) => value.trim().toLowerCase().replaceAll("’", "'").replace(/\s+/g, " ");
 
 /**
  * Builds alias groups from glossary terms: the id, the term, the term without a
@@ -54,6 +54,7 @@ export function aliasesFromGlossary(
 
 /** Common market wording that the glossary doesn't spell out. Edit freely. */
 export const EXTRA_ALIASES: AliasGroups = [
+  ["bola", "customer can see another customer's invoice", "cross-tenant invoice access"],
   ["sast vs dast", "sast vs. dast", "sast and dast", "static vs dynamic testing"],
   ["pam", "privileged access management", "privileged access"],
   ["iga", "identity governance", "identity governance and administration"],

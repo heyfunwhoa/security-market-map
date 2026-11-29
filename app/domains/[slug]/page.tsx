@@ -248,6 +248,9 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
             </Link>
           </h3>
           <p className="mt-2 text-sm leading-6">{term.definition}</p>
+              {term.sourceId && <a className="mt-2 inline-block text-sm text-primary underline underline-offset-4" href={sourceById(term.sourceId)?.canonicalUrl}>
+                {sourceById(term.sourceId)?.title}
+              </a>}
           {claimsForGlossaryTerm(term.id, catalog.claims).map((claim) => (
             <p key={claim.id} className="mt-3 text-sm leading-6">
               <a href={claim.sourceUrl} className="text-primary underline underline-offset-4">

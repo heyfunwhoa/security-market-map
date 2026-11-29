@@ -5,7 +5,7 @@ import { cedarRidgeId } from "@/lib/data/cedar-ridge";
 import { DistinctionCards } from "@/components/claims";
 import { PageIntro } from "@/components/chrome";
 import { ScenarioPlayer, type ScenarioView } from "@/components/scenario-player";
-import { catalog, vendorById } from "@/lib/catalog";
+import { catalog, sourceById, vendorById } from "@/lib/catalog";
 import { evidenceCell } from "@/lib/compare";
 
 export const metadata = { title: "Learn" };
@@ -73,6 +73,9 @@ export default async function LearnPage({
             >
               <h3 className="text-xl">{term.term}</h3>
               <p className="mt-2 text-sm leading-6">{term.definition}</p>
+              {term.sourceId && <a className="mt-2 inline-block text-sm text-primary underline underline-offset-4" href={sourceById(term.sourceId)?.canonicalUrl}>
+                {sourceById(term.sourceId)?.title}
+              </a>}
             </article>
           ))}
         </div>
