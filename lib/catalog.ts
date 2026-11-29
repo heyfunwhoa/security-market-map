@@ -1,4 +1,5 @@
 import { clientSideProducts, clientSideEvidence, includeClientSideCategory } from "./data/client-side-web-security";
+import { appsecExamplesPath, appsecExampleTopics, appsecLibraryExamples } from "./data/appsec-examples";
 import { domainBuyerGuides, examplesForGuide } from "./data/domain-buyer-guides";
 import { practiceReferences } from "./data/practice-references";
 import { claimsForDomain } from "./domain-study";
@@ -640,7 +641,11 @@ export function domainIdsForCategories(ids: readonly string[]): string[] {
 }
 
 export function searchIndex(): SearchHit[] {
-  const guides: SearchHit[] = [];
+  const guides: SearchHit[] = appsecLibraryExamples.map((example) => ({
+    href: `${appsecExamplesPath}#${example.id}`, kind: "Worked example", title: example.decision,
+    text: `${appsecExampleTopics[example.topicId].label} ${example.evidence} ${example.limitation}`,
+    domainIds: ["appsec"],
+  }));
   const referenceDomains = new Map<string, Set<string>>();
   const claimDomains = new Map<string, string[]>();
   for (const domain of catalog.domains) {

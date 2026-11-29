@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { appsecExamplesPath } from "@/lib/data/appsec-examples";
 import { AppsecWorkflowPicker } from "./appsec-workflow-picker";
 import { BuyerExampleCard, GuidanceLinks } from "./practice-guidance";
 import { PageIntro } from "@/components/chrome";
@@ -125,12 +126,14 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
       <nav aria-label="On this page" className="appsec-jumps">
         {[["Workflows", "study-categories"], ["Products", "study-products"], ["Guidance", "study-guidance"], ["Evidence", "study-evidence"]].map(([label, id]) =>
           <a key={id} href={`#${id}`}>{label}</a>)}
+        <Link href={appsecExamplesPath}>Example library</Link>
       </nav>
       <section aria-labelledby="study-categories" className="mt-6 sm:mt-9">
         <div id="study-examples" tabIndex={-1} className={anchor}>
           <h2 id="study-categories" tabIndex={-1} className={`text-2xl sm:text-3xl ${anchor}`}>What are you trying to do?</h2>
         </div>
         <AppsecWorkflowPicker workflows={workflows} />
+        <Link className={`${textLink} mt-3 inline-flex min-h-11 items-center text-sm font-semibold`} href={appsecExamplesPath}>Browse all AppSec worked examples</Link>
         {additional.length > 0 && <section className="mt-4"><h3 className="text-xl">More categories</h3><CategoryLinks categories={additional} /></section>}
       </section>
       <div className="mt-8 grid items-start gap-4 sm:grid-cols-2">{productsPanel}{useCasesPanel}</div>

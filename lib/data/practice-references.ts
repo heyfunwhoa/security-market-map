@@ -14,6 +14,9 @@ export const sammSource = officialSource("src-owasp-samm-model", "OWASP SAMM", "
 
 export const practiceSources = [
   sammSource,
+  officialSource("src-owasp-wstg", "OWASP Web Security Testing Guide",
+    "https://owasp.org/projects/web-security-testing-guide", "OWASP",
+    "Provides a testing framework and coverage areas for web applications and services.", "official_docs"),
   officialSource("src-owasp-iast", "OWASP Interactive Application Security Testing",
     "https://github.com/OWASP/www-project-devsecops-verification-standard/blob/main/document/TEST-003-Interactive-Application-Security-Testing-IAST.md", "OWASP",
     "Describes observing instrumented code while tests exercise the running application."),
