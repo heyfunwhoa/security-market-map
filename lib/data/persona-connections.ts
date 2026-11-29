@@ -23,6 +23,21 @@ export const useCaseSeats: UseCaseSeatsInput[] = [
     likelyBudgetSeatIds: ["pam-owner", "identity-security"],
   },
   {
+    useCaseId: "uc-retrospective-threat-hunting",
+    seatIds: ["threat-hunter", "threat-intel", "soc-lead"],
+    likelyBudgetSeatIds: ["soc-lead"],
+  },
+  {
+    useCaseId: "uc-file-incident-scoping",
+    seatIds: ["incident-response", "digital-forensics", "soc-lead"],
+    likelyBudgetSeatIds: ["soc-lead"],
+  },
+  {
+    useCaseId: "uc-alert-investigation",
+    seatIds: ["soc-lead", "soc-analyst", "incident-response", "threat-intel", "detection-engineer"],
+    likelyBudgetSeatIds: ["soc-lead"],
+  },
+  {
     useCaseId: "uc-detect",
     seatIds: ["appsec", "developer", "platform", "cloud-sec"],
     likelyBudgetSeatIds: ["appsec"],
@@ -99,6 +114,11 @@ export const useCaseSeats: UseCaseSeatsInput[] = [
     useCaseId: "uc-developer-endpoint",
     seatIds: ["appsec", "it-security", "platform-security", "soc-lead"],
     likelyBudgetSeatIds: ["appsec", "it-security", "platform-security"],
+  },
+  {
+    useCaseId: "uc-agentic-endpoint",
+    seatIds: ["ciso", "it-security", "appsec", "platform-security", "ai-owner", "soc-lead"],
+    likelyBudgetSeatIds: ["ciso", "it-security"],
   },
 ];
 
