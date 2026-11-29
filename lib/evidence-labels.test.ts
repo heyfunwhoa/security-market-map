@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { pillLabel } from "../components/chrome";
 import { catalog } from "./catalog";
 import { claimNeedsRecheck, isSourceStale } from "./coverage";
-import { readableStatus, trustLabel } from "./evidence-labels";
+import { readableStatus, TRUST_FAMILIES, TRUST_TONES, trustLabel, type TrustLabel } from "./evidence-labels";
 import { verificationLabel } from "./format";
 import { sourceTypeSchema, verificationStatusSchema } from "./schema";
 
@@ -26,5 +26,14 @@ describe("evidence badges", () => {
       expect(claimNeedsRecheck(claim, catalog.sources, catalog.asOf)).toBe(source ? isSourceStale(source, catalog.asOf) : false);
     }
     expect(claimNeedsRecheck({ sourceId: "source:missing" }, catalog.sources, catalog.asOf)).toBe(false);
+  });
+
+  it("groups the eight labels into three colour families plus a neutral Unknown", () => {
+    const hue: Record<string, string> = { Checked: "emerald", "Has a source": "sky", "Not settled": "amber", "No evidence": "stone" };
+    for (const [label, family] of Object.entries(TRUST_FAMILIES) as [TrustLabel, string][]) {
+      expect(TRUST_TONES[label], label).toContain(`${hue[family]}-`);
+      for (const other of Object.values(hue).filter((name) => name !== hue[family])) expect(TRUST_TONES[label], label).not.toContain(`${other}-`);
+    }
+    expect(new Set(Object.values(TRUST_TONES)).size).toBe(8);
   });
 });
