@@ -1,9 +1,13 @@
 import { seatsForUseCase } from "@/lib/persona-graph";
 import { productDestination } from "@/lib/product-destination";
 import Link from "next/link";
+import { DiscoveryQuestions } from "@/components/discovery-questions";
+import { DecisionGuide } from "@/components/decision-guide";
+import { AgentCoverage } from "@/components/agent-coverage";
 import { notFound } from "next/navigation";
 import { PageIntro, StatusPill } from "@/components/chrome";
 import { catalog, findUseCase, vendorById } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/page-metadata";
 import { shortlistUrl } from "@/lib/landscape-shortlist";
 import { relationshipLabel } from "@/lib/format";
 
@@ -14,7 +18,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const useCase = findUseCase(slug);
-  return { title: useCase?.name ?? "Use case" };
+  if (!useCase) return { title: "Use case" };
+  return pageMetadata({ title: useCase.name, description: `${useCase.buyerQuestion} ${useCase.problem}`, path: `/use-cases/${useCase.slug}` });
 }
 
 export default async function UseCasePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,11 +46,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
           </section>
           <section>
             <h2 className="text-2xl">Discovery questions</h2>
-            <ul className="mt-2 list-disc space-y-2 pl-5">
-              {useCase.discoveryQuestions.map((question) => (
-                <li key={question}>{question}</li>
-              ))}
-            </ul>
+            <DiscoveryQuestions useCase={useCase} />
           </section>
         </div>
         <aside className="space-y-4 rounded-xl border border-border bg-card p-4 text-sm">
@@ -80,12 +81,40 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
         </aside>
       </div>
 
+      <DecisionGuide useCaseId={useCase.id} />
+      {useCase.id === "uc-agentic-endpoint" ? <AgentCoverage /> : null}
+
       <section className="mt-10">
         <h2 className="text-2xl">Candidates</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           These products are mapped to this buyer question. Compare their documented capabilities and research gaps.
         </p>
         <Link href={`/landscape?useCase=${encodeURIComponent(useCase.id)}`} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">Build a shortlist for this use case</Link>
+        {useCase.comparisonShortlists && (
+          <nav aria-labelledby="comparison-shortlists" className="my-4">
+            <h3 id="comparison-shortlists" className="text-lg font-semibold">{useCase.comparisonShortlists.title}</h3>
+            <ul className="mt-1">
+              {useCase.comparisonShortlists.options.map(({ label, productIds }) => (
+                <li key={label}>
+                  <Link href={shortlistUrl(productIds, useCase.id)} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {useCase.comparisonShortlists.worksheets && (
+              <ul aria-label="Evaluation worksheets" className="flex flex-wrap gap-x-5">
+                {useCase.comparisonShortlists.worksheets.map(({ label, path }) => (
+                  <li key={path}>
+                    <a href={path} download className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </nav>
+        )}
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {candidates.map((product) => (
             <li key={product.id}>
