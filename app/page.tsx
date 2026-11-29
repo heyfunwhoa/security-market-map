@@ -13,6 +13,9 @@ import { claimSubject, domainProductCounts, featuredUseCases, recentlyChecked, S
 import { INCIDENT_KIND_LABELS, incidentFeed, latestIncidents } from "@/lib/incident-feed";
 import { productDestination } from "@/lib/product-destination";
 
+/** Domain tiles shown on phones before "See all"; tablet and desktop show every domain. */
+const PHONE_DOMAIN_TILES = 6;
+
 const FAMILY_BAR: Record<TrustFamily, string> = {
   Checked: "bg-emerald-700 dark:bg-emerald-400",
   "Has a source": "bg-sky-700 dark:bg-sky-400",
@@ -85,8 +88,10 @@ export default function HomePage() {
           </div>
         </div>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {catalog.domains.map((domain) => (
-            <li key={domain.id}>
+          {catalog.domains.map((domain, index) => (
+            // Phones show the first few domains and a link to the rest, to shorten the scroll
+            // before use cases. Hidden tiles stay out of the tab order with display: none.
+            <li key={domain.id} className={index >= PHONE_DOMAIN_TILES ? "hidden sm:block" : undefined}>
               <Link href={`/domains/${domain.slug}`} className="flex h-full min-h-11 flex-col gap-1 rounded-xl border border-border bg-card px-4 py-3 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                 <span className="font-medium">{domain.name}</span>
                 <span className="text-sm text-muted-foreground">{domain.categoryIds.length} categories · {productCounts[domain.id]} products</span>
@@ -94,6 +99,11 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+        {catalog.domains.length > PHONE_DOMAIN_TILES ? (
+          <Link href="/domains" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4 sm:hidden">
+            See all {catalog.domains.length} domains
+          </Link>
+        ) : null}
       </section>
 
       <section className="mt-14" aria-labelledby="questions-heading">

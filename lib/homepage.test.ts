@@ -64,4 +64,10 @@ describe("attack path flow", () => {
     expect(html.match(/<button[^>]*aria-pressed="false"/g)).toHaveLength(ATTACK_PATH.length);
     expect(html).toContain('aria-live="polite"');
   });
+
+  it("shows six domains on phones with a link to the rest, and every domain from tablet up", () => {
+    const html = home();
+    expect(html.match(/class="hidden sm:block"/g)).toHaveLength(catalog.domains.length - 6);
+    expect(html).toContain(`See all ${catalog.domains.length} domains`);
+  });
 });
