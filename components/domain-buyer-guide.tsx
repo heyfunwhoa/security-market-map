@@ -97,12 +97,12 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
       panel: <>
         <h3 className="text-2xl sm:text-3xl">{group.title}</h3>
         <p className="mt-2 max-w-prose text-base leading-6 text-muted-foreground">{group.question}</p>
+        <h4 className="mt-5 text-sm font-semibold">{group.examples?.length === 1 ? "Worked example" : "Worked examples"}</h4>
+        <div className="mt-1 text-sm leading-6">{group.examples?.map((example, index) =>
+          <BuyerExampleCard key={example.id} example={example} variant={index === 0 ? "lead" : "compact"} />,
+        )}</div>
         <h4 className="mt-6 text-sm font-semibold">Tool categories</h4>
         <CategoryLinks categories={resolve(group.categoryIds)} />
-        <h4 className="mt-5 text-sm font-semibold">What to verify</h4>
-        <div className="mt-1 text-sm leading-6">{group.examples?.map((example) =>
-          <BuyerExampleCard key={example.id} example={example} compact />,
-        )}</div>
         {group.categoryIds.includes("aspm") && evaluation && guide.evaluation && <aside className="mt-4 border-t border-border pt-3 text-sm leading-6">
           <p>{guide.evaluation.question}</p><Link className={textLink} href={`/categories/${evaluation.slug}`}>{evaluation.name}</Link>
         </aside>}
@@ -113,6 +113,7 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
         <div>
           <h1 id="study-question" tabIndex={-1} className="font-heading text-4xl tracking-tight sm:text-5xl">{domain.name}</h1>
           <p id="study-charter" tabIndex={-1} className="mt-3 max-w-prose text-lg leading-7">{domain.charter}</p>
+          <p className="mt-2 max-w-prose leading-6 text-muted-foreground">A signed-in customer should be able to read their own invoice. AppSec helps the team design that rule, test that another customer is denied access, and verify the fix if the rule fails.</p>
           <details className="mt-2 text-sm leading-6">
             <summary className={`w-fit min-h-11 cursor-pointer py-2.5 ${textLink}`}>Ownership and budget</summary>
             <dl className="space-y-1"><div><dt className="font-semibold">Typical owner</dt><dd>{domain.typicalOwner}</dd></div>
@@ -127,7 +128,7 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
       </nav>
       <section aria-labelledby="study-categories" className="mt-6 sm:mt-9">
         <div id="study-examples" tabIndex={-1} className={anchor}>
-          <h2 id="study-categories" tabIndex={-1} className={`text-2xl sm:text-3xl ${anchor}`}>Explore AppSec workflows</h2>
+          <h2 id="study-categories" tabIndex={-1} className={`text-2xl sm:text-3xl ${anchor}`}>What are you trying to do?</h2>
         </div>
         <AppsecWorkflowPicker workflows={workflows} />
         {additional.length > 0 && <section className="mt-4"><h3 className="text-xl">More categories</h3><CategoryLinks categories={additional} /></section>}

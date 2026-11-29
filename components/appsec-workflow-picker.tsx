@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 
 type Workflow = { id: string; title: string; exampleIds: string[]; panel: ReactNode };
 
@@ -57,9 +57,13 @@ export function AppsecWorkflowPicker({ workflows }: { workflows: Workflow[] }) {
     </nav>
     {active && <label className="workflow-select">
       <span className="text-sm font-semibold">Choose a workflow</span>
-      <select value={active} onChange={(event) => choose(event.target.value)} className="mt-1 block min-h-11 w-full rounded-lg border border-input bg-background px-3 text-base">{workflows.map((item) =>
-        <option value={item.id} key={item.id}>{item.title}</option>,
-      )}</select>
+      <span className="relative mt-1 flex min-h-11 items-center justify-between gap-3 rounded-lg border border-input bg-background px-3 py-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring">
+        <span aria-hidden="true">{workflows.find((item) => item.id === active)?.title}</span>
+        <ChevronDown aria-hidden="true" size={16} className="shrink-0" />
+        <select value={active} onChange={(event) => choose(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">
+          {workflows.map((item) => <option value={item.id} key={item.id}>{item.title}</option>)}
+        </select>
+      </span>
     </label>}
     <div className="min-w-0">
       {workflows.map((item) => <section id={item.id} key={item.id} aria-label={item.title} tabIndex={-1}

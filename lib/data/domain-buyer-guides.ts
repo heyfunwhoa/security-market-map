@@ -32,8 +32,8 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
     question: "Where can risk enter the software we build, ship and run?",
     overviewGuidance: [{ id: "samm" }, { id: "ssdf" }],
     startingExample: {
-      id: "coverage-ownership", title: "Understand your coverage",
-      question: "Which production applications and APIs have an owner, a repository and the security checks they need?",
+      id: "coverage-ownership", title: "Which apps and APIs do we own?",
+      question: "For each production app or API, can we name its owner, find its repository, and see which security checks ran?",
       task: "Reconcile deployed services with engineering ownership and the checks running against each release.",
       owner: "AppSec and platform engineering, with each service owner confirming their entries.",
       evidence: "A dated inventory shows the scope, missing owners and missing checks. Every gap has a named follow-up.",
@@ -41,7 +41,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
     },
     groups: [
       {
-        workflowId: "workflow-design", title: "Design securely",
+        workflowId: "workflow-design", title: "How do we design this feature safely?",
         question: "Build access rules and safe defaults into the feature before it ships.",
         categoryIds: ["threat-modeling"],
         examples: [
@@ -50,7 +50,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             question: "Can one customer read another customer's invoice?",
             task: "Verify that the billing application enforces access to each invoice and isolates customer accounts.",
             owner: "Billing engineering owns the fix. AppSec helps define the checks.",
-            evidence: "Tests for the release show the authorized customer can read the invoice and a user from another tenant is denied.",
+            evidence: "Tests for this release show that the customer can read their own invoice and that another customer is denied access to it.",
             guidance: [{ id: "asvs", section: "authorization" }, { id: "api-top-10", section: "access" }],
           },
           {
@@ -64,7 +64,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
         ],
       },
       {
-        workflowId: "workflow-test", title: "Find flaws and exposed secrets",
+        workflowId: "workflow-test", title: "How do we find weaknesses in our code or a running app?",
         question: "Review source code, test a running application and route exposed credentials to an owner.",
         categoryIds: ["sast", "dast", "iast", "secrets-detection"],
         examples: [
@@ -95,7 +95,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
         ],
       },
       {
-        workflowId: "workflow-build", title: "Secure dependencies and builds",
+        workflowId: "workflow-build", title: "Can we trust what goes into this release?",
         question: "Connect what went into a release with what actually reached production.",
         categoryIds: ["sca", "software-supply-chain"],
         examples: [
@@ -110,7 +110,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
         ],
       },
       {
-        workflowId: "workflow-protect", title: "Protect applications and APIs",
+        workflowId: "workflow-protect", title: "How do we protect the app once it’s live?",
         question: "Decide where a control belongs and watch what it does to real traffic.",
         categoryIds: ["api-security", "waf-waap", "app-runtime"],
         examples: [
@@ -125,7 +125,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
         ],
       },
       {
-        workflowId: "workflow-remediate", title: "Prioritize and fix findings",
+        workflowId: "workflow-remediate", title: "What should we fix first, and how do we know it’s fixed?",
         question: "Decide what should block a release, verify the fix and prevent a repeat.",
         categoryIds: ["aspm"],
         examples: [

@@ -18,25 +18,34 @@ export function GuidanceLinks({ links, showScope = false }: { links: GuidanceLin
   </ul>;
 }
 
-export function BuyerExampleCard({ example, currentUseCaseId, compact = false, heading: Heading = "h3" }: {
-  compact?: boolean;
+export function BuyerExampleCard({ example, currentUseCaseId, variant = "card", heading: Heading = "h3" }: {
+  variant?: "card" | "compact" | "lead";
   example: BuyerExample;
   currentUseCaseId?: string;
   heading?: "h2" | "h3";
 }) {
   const workflow = example.useCaseId && example.useCaseId !== currentUseCaseId && catalog.useCases.find((item) => item.id === example.useCaseId);
   const category = example.categoryId && catalog.categories.find((item) => item.id === example.categoryId);
+  const evidence = <div><dt className="font-semibold">Evidence of success</dt><dd>{example.evidence}</dd></div>;
   const detail = <div>
     <p>{example.task}</p>
     <dl className="my-3 space-y-2">
-      <div><dt className="font-semibold">Evidence of success</dt><dd>{example.evidence}</dd></div>
+      {variant !== "lead" && evidence}
       <div><dt className="font-semibold">Example owner</dt><dd>{example.owner}</dd></div>
       <div><dt className="font-semibold">Relevant guidance</dt><dd><GuidanceLinks links={example.guidance} /></dd></div>
     </dl>
     {workflow && <Link className={`mr-4 inline-block py-2 ${textLink}`} href={`/use-cases/${workflow.slug}`}>{workflow.name}</Link>}
     {category && <Link className={`inline-block py-2 ${textLink}`} href={`/categories/${category.slug}`}>{category.name}</Link>}
   </div>;
-  if (compact) return <article id={example.id} tabIndex={-1} className="workflow-example scroll-mt-20">
+  if (variant === "lead") return <article id={example.id} tabIndex={-1} className="workflow-example scroll-mt-20 py-3">
+    <h5 className="font-semibold">{example.question}</h5>
+    <dl className="mt-2">{evidence}</dl>
+    <details>
+      <summary><span>Verification steps, owner and guidance</span><ChevronDown aria-hidden="true" size={17} /></summary>
+      {detail}
+    </details>
+  </article>;
+  if (variant === "compact") return <article id={example.id} tabIndex={-1} className="workflow-example scroll-mt-20">
     <details>
       <summary><span>{example.title}</span><ChevronDown aria-hidden="true" size={17} /></summary>
       <div className="pb-3"><p className="mb-2 font-semibold">{example.question}</p>{detail}</div>

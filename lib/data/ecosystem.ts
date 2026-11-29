@@ -39,7 +39,7 @@ export const domainSeeds: DomainSeed[] = [
     slug: "appsec",
     name: "Application security",
     charter:
-      "AppSec helps engineering teams design safe features, find weaknesses in code and dependencies, and protect applications and APIs in production.",
+      "Application security helps teams prevent, find, and fix weaknesses in the software they build and run.",
     typicalOwner: "AppSec or product-security engineering, depending on the company",
     budget: "Application security tooling, often inside engineering or a central AppSec team.",
     depth: "mapped",
