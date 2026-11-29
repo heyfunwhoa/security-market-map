@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
 import { claimsForDomain, claimsForGlossaryTerm, glossaryForDomain, questionsForDomain } from "./domain-study";
+import { domainBuyerGuides } from "./data/domain-buyer-guides";
 import { domainQuestions } from "./data/domain-questions";
 
 describe("domain study path", () => {
@@ -20,6 +21,19 @@ describe("domain study path", () => {
       "grc",
     ]);
     for (const area of domainQuestions) expect(domainIds.has(area.domainId)).toBe(true);
+  });
+
+  it.each(["appsec", "identity"])("routes each %s category once and links existing workflows", (domainId) => {
+    const guide = domainBuyerGuides[domainId]!;
+    const domain = catalog.domains.find((item) => item.id === domainId)!;
+    const ids = [...guide.groups, ...guide.related].flatMap((group) => group.categoryIds);
+    if (guide.evaluation) ids.push(guide.evaluation.categoryId);
+    expect(ids.sort()).toEqual([...domain.categoryIds].sort());
+    for (const entry of guide.related) {
+      const neighbor = catalog.domains.find((item) => item.id === entry.domainId);
+      expect(neighbor?.categoryIds).toEqual(expect.arrayContaining(entry.categoryIds));
+    }
+    for (const id of guide.useCaseIds) expect(catalog.useCases.some((item) => item.id === id)).toBe(true);
   });
 
   it("keeps cloud, endpoint and identity terms on the right lessons", () => {

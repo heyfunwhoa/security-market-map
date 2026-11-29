@@ -1,3 +1,7 @@
+import { formatDate, verificationLabel } from "@/lib/format";
+import type { Category, Domain, Product } from "@/lib/schema";
+import { DomainBuyerGuide } from "@/components/domain-buyer-guide";
+import { domainBuyerGuides } from "@/lib/data/domain-buyer-guides";
 import { productDestination } from "@/lib/product-destination";
 import { SecOpsBuyerGuide } from "@/components/secops-buyer-guide";
 import { PageJourney } from "@/components/page-journey";
@@ -25,39 +29,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: domainBySlug(slug)?.name ?? "Domain" };
 }
 
-export default async function DomainPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const domain = domainBySlug(slug);
-  if (!domain) notFound();
-
-  const categories = catalog.categories.filter((category) => domain.categoryIds.includes(category.id));
+function StandardDomainOverview({ domain, categories, products, seen }: {
+  domain: Domain; categories: Category[]; products: Product[]; seen: Set<string>;
+}) {
   const questions = questionsForDomain(domain.id);
-  const terms = glossaryForDomain(domain.categoryIds, catalog.glossary);
-  const claims = claimsForDomain(domain.categoryIds, catalog.claims, catalog.products, catalog.vendors);
   const subAreas = subAreasForDomain(domain.id);
-  const seen = new Set<string>();
-  const neighbors = catalog.domains.filter((item) => domain.neighborIds.includes(item.id));
-  const products = catalog.products.filter((product) =>
-    product.primaryCategoryIds.some((id) => domain.categoryIds.includes(id)),
-  );
-
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
-      <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/domains", label: "Domains" }]} current={domain.name} />
+    <>
       <PageIntro
         kicker={domainStatusLabel(domain.depth)}
         title={domain.name}
         lede="Choose a category to explore its products and sources, or jump to the use cases for this domain."
       />
       {domain.id === "secops" && <p className="mt-4 text-sm"><a href="#secops-buyer-guide" className="text-primary underline underline-offset-4">Compare seven SecOps buying decisions</a></p>}
-      {domain.id === "identity" ? (
-        <p className="mt-4 max-w-3xl text-sm leading-6">
-          <Link href="/evidence-graph" className="text-primary underline underline-offset-4">
-            Open the identity, secrets, and non-human identity evidence graph
-          </Link>
-          . It is a bounded slice of this domain, not a new set of capability claims.
-        </p>
-      ) : null}
       <PageJourney steps={[
         { href: "#study-categories", title: "Explore categories", description: "Choose a category to narrow the map and find relevant tools." },
         { href: "#study-question", title: "Understand the problem", description: "Start with the buyer question and domain charter." },
@@ -234,6 +218,33 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
           </ul>
         )}
       </section>
+    </>
+  );
+}
+
+export default async function DomainPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const domain = domainBySlug(slug);
+  if (!domain) notFound();
+
+  const categories = catalog.categories.filter((category) => domain.categoryIds.includes(category.id));
+  const guide = domainBuyerGuides[domain.id];
+  const terms = glossaryForDomain(domain.categoryIds, catalog.glossary);
+  const claims = claimsForDomain(domain.categoryIds, catalog.claims, catalog.products, catalog.vendors);
+  const seen = new Set<string>();
+  const neighbors = catalog.domains.filter((item) => domain.neighborIds.includes(item.id));
+  const products = catalog.products.filter((product) =>
+    product.primaryCategoryIds.some((id) => domain.categoryIds.includes(id)),
+  );
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-10">
+      <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/domains", label: "Domains" }]} current={domain.name} />
+      {guide ? (
+        <DomainBuyerGuide domain={domain} guide={guide} categories={categories} primaryProducts={products} claimCount={claims.length} />
+      ) : (
+        <StandardDomainOverview domain={domain} categories={categories} products={products} seen={seen} />
+      )}
       <section className="mt-8" aria-labelledby="study-words">
         <h2 id="study-words" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">
           Words
@@ -295,7 +306,28 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
           </div>
         )}
         <div className="mt-4">
-          <ClaimList claims={claims} />
+          {guide && claims.length > 2 ? (
+            <>
+              <ClaimList claims={claims.slice(0, 2)} />
+              <details className="mt-4 rounded-xl border border-border bg-card p-4">
+                <summary className="min-h-11 cursor-pointer py-3 font-medium focus-visible:outline-2 focus-visible:outline-ring">
+                  Browse the remaining {claims.length - 2} claims
+                </summary>
+                <ul className="divide-y divide-border">
+                  {claims.slice(2).map((claim) => (
+                    <li key={claim.id} className="py-3">
+                      <p className="text-xs text-muted-foreground">
+                        {verificationLabel(claim.verificationStatus)} · {sourceById(claim.sourceId)?.publisher} · Checked {formatDate(claim.lastCheckedAt)}
+                      </p>
+                      <Link href={`/sources?claim=${encodeURIComponent(claim.id)}`} className="block min-h-11 py-2 text-sm leading-6 text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+                        {claim.statement}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </>
+          ) : <ClaimList claims={claims} />}
         </div>
       </section>
       {domain.id === "ai" ? (
@@ -341,7 +373,11 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
           ))}
         </ul>
       </section>
-      <CloudAppShortlist domainId={domain.id} />
+      {domain.id === "appsec" ? (
+        <div id="study-shortlist" tabIndex={-1} className="scroll-mt-24 focus-visible:outline-2 focus-visible:outline-ring">
+          <CloudAppShortlist domainId={domain.id} />
+        </div>
+      ) : <CloudAppShortlist domainId={domain.id} />}
       <DataSecurityShortlist domainId={domain.id} />
 
     </main>
