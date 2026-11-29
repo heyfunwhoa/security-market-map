@@ -12,7 +12,7 @@ export function shareDescription(text: string): string {
 
 /**
  * Per-page title, description and canonical link for search and link previews. The share
- * image comes from app/opengraph-image.tsx, which file-based metadata applies to every page.
+ * image comes from app/opengraph-image.tsx unless a route has its own (company pages do).
  */
 export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
   const text = shareDescription(description);

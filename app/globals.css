@@ -228,3 +228,16 @@
     background: #fff !important;
   }
 }
+
+@media print {
+  /* A company page prints its one-page brief instead of the full page. */
+  main:has([data-print-brief]) > :not([data-print-brief]) {
+    display: none !important;
+  }
+  [data-print-brief] a::after {
+    content: none !important;
+  }
+  [data-print-brief] {
+    break-inside: avoid;
+  }
+}
