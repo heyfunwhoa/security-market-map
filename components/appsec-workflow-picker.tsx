@@ -24,6 +24,7 @@ export function AppsecWorkflowPicker({ workflows }: { workflows: Workflow[] }) {
           if (details) details.open = true;
         }
         target?.scrollIntoView({ block: "start", behavior: "instant" });
+        if (match) target?.focus({ preventScroll: true });
       });
     }
     followFragment();

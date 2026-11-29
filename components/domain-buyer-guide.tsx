@@ -165,7 +165,7 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
         <section aria-labelledby="study-categories">
           <h2 id="study-categories" tabIndex={-1} className={`text-2xl ${anchor}`}>Explore by buyer question</h2>
           <div className="mt-2 divide-y divide-border border-y border-border">
-            {guide.groups.map((group) => <section key={group.title} className="py-4">
+            {guide.groups.map((group) => <section key={group.title} id={group.workflowId} tabIndex={-1} className={`py-4 ${anchor}`}>
               <h3 className="text-xl">{group.title}</h3>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">{group.question}</p>
               <CategoryLinks categories={resolve(group.categoryIds)} />

@@ -26,6 +26,10 @@ A market describes demand, suppliers and alternatives around a buying problem. A
 
 Explain differences across segments. Separate purchaser, user, economic buyer and approver. Never assume all organizations place the same budget under the same executive.
 
+### Search from a domain
+
+The header searches the whole map. **Search this domain** opens the same search with the current domain selected. Readers can switch scope without retyping. Give each workflow and worked example a stable fragment ID and a title that names the buyer's question or task. Search uses those records and their linked standards directly. A standard section appears in a domain search when the guide links that specific section.
+
 ### Publish a buyer example and its references
 
 For each domain example, write the buyer question, task, example owner and evidence of success. Describe what a reader could inspect in a pilot, such as a release record or a test result. When an existing workflow covers that example, link its use-case ID so the workflow can display the same card.

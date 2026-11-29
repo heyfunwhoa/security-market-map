@@ -1,5 +1,6 @@
 import { formatDate, verificationLabel } from "@/lib/format";
 import type { Category, Domain, Product } from "@/lib/schema";
+import { DomainSearchButton } from "@/components/search-panel";
 import { DomainBuyerGuide } from "@/components/domain-buyer-guide";
 import { domainBuyerGuides } from "@/lib/data/domain-buyer-guides";
 import { productDestination } from "@/lib/product-destination";
@@ -265,7 +266,10 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/domains", label: "Domains" }]} current={domain.name} />
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/domains", label: "Domains" }]} current={domain.name} />
+        <DomainSearchButton />
+      </div>
       {guide ? (
         <DomainBuyerGuide domain={domain} guide={guide} categories={categories} primaryProducts={products} claimCount={claims.length} />
       ) : (

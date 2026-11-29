@@ -3,7 +3,7 @@ import { productComparisonUrl } from "@/lib/landscape-shortlist";
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
-import { catalog, searchAliases, searchIndex } from "@/lib/catalog";
+import { catalog, domainIdsForCategories, searchAliases, searchIndex } from "@/lib/catalog";
 import { incidentSearchHits } from "@/lib/incident-feed";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <SiteHeader profileComparisons={profileComparisons} hits={[...searchIndex(), ...incidentSearchHits()]} aliases={searchAliases()} asOf={catalog.asOf} />
+          <SiteHeader profileComparisons={profileComparisons} hits={[...searchIndex(), ...incidentSearchHits(domainIdsForCategories)]} aliases={searchAliases()} asOf={catalog.asOf} />
           <PrintPrep />
           <div id="content" tabIndex={-1}>{children}</div>
           <SiteFooter asOf={catalog.asOf} />

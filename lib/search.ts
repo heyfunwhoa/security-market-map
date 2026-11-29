@@ -3,6 +3,7 @@ export type SearchHit = {
   kind: string;
   title: string;
   text: string;
+  domainIds?: string[];
 };
 
 export type SearchGroup = { label: string; hits: SearchHit[] };
@@ -10,6 +11,8 @@ export type SearchGroup = { label: string; hits: SearchHit[] };
 /** Display order for grouped results. Kinds not listed here sort after these. */
 export const SEARCH_GROUPS: { label: string; kinds: string[] }[] = [
   { label: "Vendors and products", kinds: ["Vendor", "Product"] },
+  { label: "Buyer workflows and examples", kinds: ["Workflow", "Worked example"] },
+  { label: "Standards and practices", kinds: ["Reference", "Reference section"] },
   { label: "Use cases", kinds: ["Use case"] },
   { label: "Categories and domains", kinds: ["Category", "Domain"] },
   { label: "Buyer seats", kinds: ["Buyer seat"] },
@@ -57,7 +60,7 @@ export const EXTRA_ALIASES: AliasGroups = [
   ["cnapp", "cloud-native application protection platform"],
   ["sso", "single sign-on"],
   ["mfa", "multi-factor authentication"],
-  ["leaked key", "leaked secret", "exposed secret", "leaked credential", "exposed credential"],
+  ["leaked key", "leaked secret", "exposed secret", "leaked credential", "exposed credential", "leaked api key", "exposed api key"],
 ];
 
 function expand(needle: string, aliases: AliasGroups): string[] {
@@ -88,11 +91,12 @@ function score(hit: SearchHit, needle: string): number {
  * anywhere in the title, then the description. Alias matches score a little lower than
  * the typed word. An exact glossary acronym stays first, and claims are capped.
  */
-export function searchHits(query: string, hits: SearchHit[], aliases: AliasGroups = []): SearchHit[] {
+export function searchHits(query: string, hits: SearchHit[], aliases: AliasGroups = [], domainId?: string): SearchHit[] {
   const needle = normalize(query);
   if (needle.length < 2) return [];
   const needles = expand(needle, aliases);
-  const ranked = hits
+  const eligible = domainId ? hits.filter((hit) => hit.domainIds?.includes(domainId)) : hits;
+  const ranked = eligible
     .map((hit, index) => {
       const best = Math.max(
         ...needles.map((word) => score(hit, word) - (word === needle ? 0 : 5)),

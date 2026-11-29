@@ -1,3 +1,6 @@
+import { domainBuyerGuides, examplesForGuide } from "./data/domain-buyer-guides";
+import { practiceReferences } from "./data/practice-references";
+import { claimsForDomain } from "./domain-study";
 import { productDestination } from "./product-destination";
 import { z } from "zod";
 import { identityProblems, provenanceProblems } from "./catalog-integrity";
@@ -631,7 +634,54 @@ export function vendorById(id: string): Vendor | undefined {
 
 export type { SearchHit };
 
+export function domainIdsForCategories(ids: readonly string[]): string[] {
+  return catalog.domains.filter((domain) => ids.some((id) => domain.categoryIds.includes(id))).map((domain) => domain.id);
+}
+
 export function searchIndex(): SearchHit[] {
+  const guides: SearchHit[] = [];
+  const referenceDomains = new Map<string, Set<string>>();
+  const claimDomains = new Map<string, string[]>();
+  for (const domain of catalog.domains) {
+    for (const claim of claimsForDomain(domain.categoryIds, catalog.claims, catalog.products, catalog.vendors)) {
+      const domains = claimDomains.get(claim.id) ?? [];
+      domains.push(domain.id);
+      claimDomains.set(claim.id, domains);
+    }
+    const guide = domainBuyerGuides[domain.id];
+    if (!guide) continue;
+    const base = `/domains/${domain.slug}#`;
+    const domainIds = [domain.id];
+    for (const group of guide.groups) {
+      if (group.workflowId) guides.push({
+        href: base + group.workflowId, kind: "Workflow", title: group.title,
+        text: `${domain.name} ${domain.id} ${group.question} ${group.categoryIds.join(" ")}`, domainIds,
+      });
+    }
+    const examples = examplesForGuide(guide);
+    for (const example of examples) {
+      guides.push({
+        href: base + example.id, kind: "Worked example", title: example.title,
+        text: `${domain.name} ${domain.id} ${example.question} ${example.task} ${example.owner} ${example.evidence}`, domainIds,
+      });
+    }
+    for (const link of [...guide.overviewGuidance, ...examples.flatMap((example) => example.guidance)]) {
+      for (const key of [link.id, ...(link.section ? [`${link.id}-${link.section}`] : [])]) {
+        if (!referenceDomains.has(key)) referenceDomains.set(key, new Set());
+        referenceDomains.get(key)!.add(domain.id);
+      }
+    }
+  }
+  const references = Object.entries(practiceReferences).flatMap(([id, ref]): SearchHit[] => {
+    const text = `${id.replaceAll("-", " ")} ${ref.kind} ${ref.edition} ${ref.scope}`;
+    return [
+      { href: `/standards#${id}`, kind: "Reference", title: ref.name, text, domainIds: [...(referenceDomains.get(id) ?? [])] },
+      ...Object.entries(ref.sections).map(([section, label]) => ({
+        href: `/standards#${id}-${section}`, kind: "Reference section", title: `${ref.name} · ${label}`,
+        text, domainIds: [...(referenceDomains.get(`${id}-${section}`) ?? [])],
+      })),
+    ];
+  });
   return [
     {
       href: "/evidence-graph",
@@ -639,7 +689,15 @@ export function searchIndex(): SearchHit[] {
       title: "Identity, secrets, and NHI evidence graph",
       text: "Taxonomy mappings, unknown comparisons, sourced claims, and research-candidate vendors",
     },
+    ...guides,
+    {
+      href: "/standards", kind: "Reference", title: "Standards & practices",
+      text: "Compliance frameworks, security standards and industry best practices. Browse the shared reference catalog.",
+      domainIds: Object.keys(domainBuyerGuides),
+    },
+    ...references,
     ...catalog.domains.map((item) => ({
+      domainIds: [item.id],
       href: `/domains/${item.slug}`,
       kind: "Domain",
       title: item.name,
@@ -648,42 +706,49 @@ export function searchIndex(): SearchHit[] {
     ...catalog.categories.map((item) => ({
       href: `/categories/${item.slug}`,
       kind: "Category",
+      domainIds: item.domainIds,
       title: item.name,
-      text: `${item.definition} ${item.buyerQuestion}`,
+      text: `${item.id} ${item.definition} ${item.buyerQuestion}`,
     })),
     ...catalog.vendors.map((item) => ({
       href: `/vendors/${item.slug}`,
       kind: "Vendor",
+      domainIds: domainIdsForCategories([...item.primaryCategoryIds, ...item.adjacentCategoryIds]),
       title: item.name,
       text: `${item.positioning} ${item.formerNames.join(" ")}`,
     })),
     ...catalog.products.map((item) => ({
       href: productDestination(item, vendorById(item.vendorId)!.slug),
       kind: "Product",
+      domainIds: domainIdsForCategories([...item.primaryCategoryIds, ...item.adjacentCategoryIds]),
       title: item.name,
       text: item.positioning,
     })),
     ...catalog.useCases.map((item) => ({
       href: `/use-cases/${item.slug}`,
       kind: "Use case",
+      domainIds: domainIdsForCategories(item.categoryIds),
       title: item.name,
       text: `${item.problem} ${item.buyerQuestion}`,
     })),
     ...catalog.personas.map((item) => ({
       href: `/personas/${item.id}`,
       kind: "Buyer seat",
+      domainIds: domainIdsForCategories(item.categoryIds),
       title: item.name,
       text: `${item.title} ${item.caresAbout} ${item.questions.join(" ")}`,
     })),
     ...catalog.glossary.map((item) => ({
       href: `/learn#${item.id}`,
       kind: "Glossary",
+      domainIds: item.categoryId ? domainIdsForCategories([item.categoryId]) : [],
       title: item.term,
       text: item.definition,
     })),
     ...catalog.claims.map((item) => ({
       href: `/sources?claim=${encodeURIComponent(item.id)}`,
       kind: "Claim",
+      domainIds: claimDomains.get(item.id),
       title: item.statement.slice(0, 90),
       text: item.statement,
     })),

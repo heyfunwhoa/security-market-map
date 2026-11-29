@@ -79,3 +79,37 @@ describe("multi-word and common aliases", () => {
     expect(catalogSearch("privileged access").some((h) => h.kind === "Category" && /PAM/.test(h.title))).toBe(true);
   });
 });
+
+describe("domain and whole-map search", () => {
+  const index = searchIndex();
+  const find = (query: string, scope?: string) => searchHits(query, index, [], scope);
+  const hrefs = (query: string, scope?: string) => find(query, scope).map((hit) => hit.href);
+
+  it("finds AppSec examples and guide workflows from either entry point", () => {
+    for (const scope of ["appsec", undefined]) {
+      expect(hrefs("customer isolation", scope)).toContain("/domains/appsec#customer-isolation");
+      expect(hrefs("vulnerable dependency", scope)).toContain("/domains/appsec#trace-component");
+      expect(hrefs("can we trust", scope)).toContain("/domains/appsec#workflow-build");
+    }
+    expect(hrefs("govern access and privilege", "identity")).toContain("/domains/identity#workflow-govern-access");
+  });
+
+  it("connects a buyer's wording to the credential example", () => {
+    expect(catalogSearch("leaked API key").some((hit) => hit.href === "/domains/appsec#close-exposure")).toBe(true);
+  });
+
+  it("uses linked references in scope and finds exact sections anywhere", () => {
+    expect(hrefs("PCI DSS 6.5.1", "appsec")).toContain("/standards#pci-dss-change");
+    expect(hrefs("PCI DSS 6.5.1", "identity")).not.toContain("/standards#pci-dss-change");
+    expect(hrefs("PCI DSS 6.5.1")).toContain("/standards#pci-dss-change");
+    expect(hrefs("OWASP ASVS", "appsec")).toContain("/standards#asvs");
+  });
+
+  it("filters by catalog relationships before ranking and capping results", () => {
+    const many = Array.from({ length: 30 }, (_, i) => ({ ...hit("Vendor", "Outside " + i), domainIds: ["identity"] }));
+    const local = { ...hit("Category", "One local record", "outside"), domainIds: ["appsec"] };
+    expect(searchHits("outside", [...many, local], [], "appsec")).toEqual([local]);
+    expect(hrefs("customer isolation", "identity")).not.toContain("/domains/appsec#customer-isolation");
+    expect(find("SAST", "appsec").some((hit) => hit.kind === "Category")).toBe(true);
+  });
+});
