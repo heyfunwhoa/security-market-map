@@ -9,6 +9,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { correctionUrl } from "@/lib/corrections";
 import { capabilitiesWithoutClaims, relationshipGroups, vendorTrail } from "@/lib/vendor-wayfinding";
+import { vendorTimeline } from "@/lib/vendor-timeline";
 import { pageMetadata } from "@/lib/page-metadata";
 import { ClaimList } from "@/components/claims";
 import { PageIntro, StatusPill } from "@/components/chrome";
@@ -51,9 +52,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
   const stories = catalog.stories.filter((story) => story.vendorId === vendor.id);
   const prices = catalog.pricing.filter((price) => products.some((product) => product.id === price.productId));
-  const changelog = [...vendorClaims, ...productClaims].sort((a, b) =>
-    (b.publishedAt ?? b.observedAt).localeCompare(a.publishedAt ?? a.observedAt),
-  );
+  const timeline = vendorTimeline(events, [...vendorClaims, ...productClaims], catalog.sources);
   const monitor = vendor.id === "hashicorp" ? await previewHashicorpMonitor() : null;
   const summary = evidenceSummary([...vendorClaims, ...productClaims], catalog.capabilities);
   const unknownCapabilities = capabilitiesWithoutClaims(products, [...vendorClaims, ...productClaims], catalog.capabilities);
@@ -307,11 +306,24 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
         )}
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-2xl">Change log</h2>
-        <div className="mt-3">
-          <ClaimList claims={changelog} />
-        </div>
+      <section className="mt-10" aria-labelledby="change-log">
+        <h2 id="change-log" className="text-2xl">What changed</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Built from the dates on this company&apos;s events and claims. Nothing here is added by hand. The full claims are above.</p>
+        {timeline.length === 0 ? (
+          <p className="mt-3 text-sm text-muted-foreground">No dated change yet.</p>
+        ) : (
+          <ol className="mt-4 space-y-4 border-l-2 border-border pl-5">
+            {timeline.slice(0, 12).map((entry, index) => (
+              <li key={`${entry.date}-${entry.kind}-${index}`} className="relative text-sm leading-6">
+                <span aria-hidden="true" className={`absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-background ${entry.kind === "checked" ? "bg-stone-400" : "bg-primary"}`} />
+                <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{formatDate(entry.date)} · {entry.label}</p>
+                <p className="mt-0.5 line-clamp-3">{entry.text}</p>
+                {entry.href ? <a href={entry.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source</a> : null}
+              </li>
+            ))}
+          </ol>
+        )}
+        {timeline.length > 12 ? <p className="mt-3 text-sm text-muted-foreground">Showing the 12 most recent of {timeline.length} entries.</p> : null}
       </section>
     </main>
   );
