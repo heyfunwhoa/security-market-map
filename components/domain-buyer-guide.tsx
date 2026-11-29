@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BuyerExampleCard, GuidanceLinks } from "./practice-guidance";
 import { PageIntro } from "@/components/chrome";
 import { catalog, vendorById } from "@/lib/catalog";
 import type { DomainBuyerGuide as Guide } from "@/lib/data/domain-buyer-guides";
@@ -42,6 +43,14 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
   );
   const useCases = guide.useCaseIds.flatMap((id) => catalog.useCases.find((item) => item.id === id) ?? []);
 
+  const sections = [
+    ...(guide.startingExample ? [["Coverage", guide.startingExample.id]] : []),
+    ["Categories", "study-categories"],
+    ...(guide.examples?.length ? [["Examples", "study-examples"]] : []),
+    ["Products", "study-products"], ["Use cases", "study-use-cases"], ["Standards", "study-guidance"],
+    ["Related markets", "study-related"], ["Evidence", "study-evidence"],
+  ];
+
   return <>
     <div id="study-question" tabIndex={-1} className={anchor}>
       <PageIntro title={domain.name} kicker={domainStatusLabel(domain.depth)} lede={guide.question} />
@@ -53,22 +62,30 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
     <p id="study-charter" tabIndex={-1} className={`mt-2 max-w-3xl text-sm leading-6 text-muted-foreground ${anchor}`}>{domain.charter}</p>
 
     <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-x-5 border-y border-border lg:hidden">
-      {[["Categories", "study-categories"], ["Products", "study-products"], ["Use cases", "study-use-cases"], ["Related markets", "study-related"], ["Evidence", "study-evidence"]].map(([label, id]) => (
+      {sections.map(([label, id]) => (
         <a key={id} href={`#${id}`} className={`inline-flex min-h-11 items-center text-sm ${textLink}`}>{label}</a>
       ))}
     </nav>
     <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-      <section aria-labelledby="study-categories">
-        <h2 id="study-categories" tabIndex={-1} className={`text-2xl ${anchor}`}>Explore by buyer question</h2>
-        <div className="mt-2 divide-y divide-border border-y border-border">
-          {guide.groups.map((group) => <section key={group.title} className="py-4">
-            <h3 className="text-xl">{group.title}</h3>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{group.question}</p>
-            <CategoryLinks categories={resolve(group.categoryIds)} />
-          </section>)}
-          {additional.length > 0 && <section className="py-4"><h3 className="text-xl">More categories</h3><CategoryLinks categories={additional} /></section>}
-        </div>
-      </section>
+      <div className="min-w-0 space-y-6">
+        {guide.startingExample && <BuyerExampleCard example={guide.startingExample} heading="h2" />}
+        <section aria-labelledby="study-categories">
+          <h2 id="study-categories" tabIndex={-1} className={`text-2xl ${anchor}`}>Explore by buyer question</h2>
+          <div className="mt-2 divide-y divide-border border-y border-border">
+            {guide.groups.map((group) => <section key={group.title} className="py-4">
+              <h3 className="text-xl">{group.title}</h3>
+              <p className="mt-1 text-sm leading-6 text-muted-foreground">{group.question}</p>
+              <CategoryLinks categories={resolve(group.categoryIds)} />
+            </section>)}
+            {additional.length > 0 && <section className="py-4"><h3 className="text-xl">More categories</h3><CategoryLinks categories={additional} /></section>}
+          </div>
+        </section>
+
+        {guide.examples && <section aria-labelledby="study-examples">
+          <h2 id="study-examples" tabIndex={-1} className={`text-2xl ${anchor}`}>{domain.name} in practice</h2>
+          <div className="mt-3 grid gap-3">{guide.examples.map((example) => <BuyerExampleCard key={example.id} example={example} />)}</div>
+        </section>}
+      </div>
 
       <div className="grid gap-4">
         <section className={panel}>
@@ -91,6 +108,11 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
           <h2 id="study-use-cases" tabIndex={-1} className={`text-xl ${anchor}`}>Use cases</h2>
           <ul className="mt-2">{useCases.map((item) => <li key={item.id}><Link href={`/use-cases/${item.slug}`} className={`inline-flex min-h-11 items-center text-sm ${textLink}`}>{item.name}</Link></li>)}</ul>
         </section>}
+        <section aria-labelledby="study-guidance" className={panel}>
+          <h2 id="study-guidance" tabIndex={-1} className={`text-xl ${anchor}`}>Standards &amp; practices</h2>
+          <div className="mt-3 text-sm leading-6"><GuidanceLinks links={guide.overviewGuidance} showScope /></div>
+          <Link href="/standards" className={`mt-2 inline-flex min-h-11 items-center text-sm ${textLink}`}>Browse all standards and practices</Link>
+        </section>
         <section className={panel}>
           <h2 id="study-related" tabIndex={-1} className={`text-xl ${anchor}`}>Related markets</h2>
           {guide.related.map((entry) => {

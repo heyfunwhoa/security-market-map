@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { catalog } from "@/lib/catalog";
+import type { BuyerExample } from "@/lib/data/domain-buyer-guides";
+import { resolveGuidance, type GuidanceLink } from "@/lib/data/practice-references";
+
+const textLink = "text-primary underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+export function GuidanceLinks({ links, showScope = false }: { links: GuidanceLink[]; showScope?: boolean }) {
+  return <ul className="space-y-1">
+    {links.map((link) => {
+      const { reference, href, label } = resolveGuidance(link);
+      return <li key={href}>
+        <Link className={textLink} href={href}>{label}</Link>
+        {(showScope || reference.kind === "Compliance standard") && <p className="mt-1 text-muted-foreground">{reference.scope}</p>}
+      </li>;
+    })}
+  </ul>;
+}
+
+export function BuyerExampleCard({ example, currentUseCaseId, heading: Heading = "h3" }: {
+  example: BuyerExample;
+  currentUseCaseId?: string;
+  heading?: "h2" | "h3";
+}) {
+  const workflow = example.useCaseId && example.useCaseId !== currentUseCaseId && catalog.useCases.find((item) => item.id === example.useCaseId);
+  const category = example.categoryId && catalog.categories.find((item) => item.id === example.categoryId);
+  return <article id={example.id} tabIndex={-1} className="scroll-mt-16 rounded-xl border border-border bg-card p-4 text-sm leading-6 focus-visible:outline-2 focus-visible:outline-ring">
+    <Heading className="text-lg">{example.title}</Heading>
+    <p className="mt-1">{example.question}</p>
+    <details className="mt-1">
+      <summary className={`w-fit min-h-11 cursor-pointer py-2.5 ${textLink}`}>Evidence of success and guidance</summary>
+      <p>{example.task}</p>
+      <dl className="my-3 space-y-2">
+        <div><dt className="font-semibold">Example owner</dt><dd>{example.owner}</dd></div>
+        <div><dt className="font-semibold">Evidence of success</dt><dd>{example.evidence}</dd></div>
+        <div><dt className="font-semibold">Relevant guidance</dt><dd><GuidanceLinks links={example.guidance} /></dd></div>
+      </dl>
+      {workflow && <Link className={`mr-4 inline-block py-2 ${textLink}`} href={`/use-cases/${workflow.slug}`}>{workflow.name}</Link>}
+      {category && <Link className={`inline-block py-2 ${textLink}`} href={`/categories/${category.slug}`}>{category.name}</Link>}
+    </details>
+  </article>;
+}

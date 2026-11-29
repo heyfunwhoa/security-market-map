@@ -1,4 +1,5 @@
 import type { Claim, Source } from "../schema";
+import { practiceSources } from "./practice-references";
 
 // Standards and regulation claims (2026-11-18): NIST publications, OWASP projects, and the EU
 // Cyber Resilience Act and AI Act, preferring 2024-2026 texts. Category-level framing only. Each
@@ -8,6 +9,7 @@ import type { Claim, Source } from "../schema";
 const RETRIEVED = "2026-11-18";
 
 export const standardsSources: Source[] = [
+  ...practiceSources,
   {
     id: "src-nist-sp800-228-upd1",
     title: "NIST SP 800-228 (update 1), Guidelines for API Protection for Cloud-Native Systems",

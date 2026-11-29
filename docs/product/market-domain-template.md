@@ -26,6 +26,12 @@ A market describes demand, suppliers and alternatives around a buying problem. A
 
 Explain differences across segments. Separate purchaser, user, economic buyer and approver. Never assume all organizations place the same budget under the same executive.
 
+### Publish a buyer example and its references
+
+For each domain example, write the buyer question, task, example owner and evidence of success. Describe what a reader could inspect in a pilot, such as a release record or a test result. When an existing workflow covers that example, link its use-case ID so the workflow can display the same card.
+
+The shared catalog at `/standards` reads the editions, sections and scope in [practice references](../../lib/data/practice-references.ts). Reuse an existing source ID from the research ledger. For a new publication, record the publisher, official URL and retrieval date once. Add the reference ID, and section key when appropriate, to the [domain buyer guide](../../lib/data/domain-buyer-guides.ts). The catalog builds its links back to domains and workflows from these mappings. For compliance standards, explain the assessment scope in the reference.
+
 ## Structure and boundaries
 
 | Existing domain/category ID | Role in this scope | Included job and exclusions | Adjacent/complementary relationship | Evidence/status |
