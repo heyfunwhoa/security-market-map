@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { correctionUrl } from "@/lib/corrections";
+import { RecheckBadge } from "@/components/recheck-badge";
 import { SourceBadge } from "@/components/source-badge";
-import { sourceById } from "@/lib/catalog";
+import { catalog, sourceById } from "@/lib/catalog";
+import { claimNeedsRecheck } from "@/lib/coverage";
 import { noteWithoutCaveat } from "@/lib/claim-basis";
 import { formatDate, sourceTypeLabel } from "@/lib/format";
 import type { Claim, Distinction } from "@/lib/schema";
 
-export function ClaimList({ claims, labels }: { claims: Claim[]; labels?: Record<string, string> }) {
+export function ClaimList({ claims, labels, linkable = false }: { claims: Claim[]; labels?: Record<string, string>; linkable?: boolean }) {
   if (claims.length === 0) {
     return (
       <p className="rounded-lg border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
@@ -17,9 +20,10 @@ export function ClaimList({ claims, labels }: { claims: Claim[]; labels?: Record
   return (
     <ul className="space-y-3">
       {claims.map((claim) => (
-        <li key={claim.id} className="rounded-xl border border-border bg-card p-4">
+        <li key={claim.id} id={linkable ? claim.id : undefined} tabIndex={linkable ? -1 : undefined} className="min-w-0 scroll-mt-24 [overflow-wrap:anywhere] rounded-xl border border-border bg-card p-4 target:ring-2 target:ring-ring">
           <div className="flex flex-wrap items-center gap-2">
             <SourceBadge claim={claim} />
+            {claimNeedsRecheck(claim, catalog.sources, catalog.asOf) ? <RecheckBadge asOf={catalog.asOf} /> : null}
             {labels?.[claim.id] ? (
               <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium">{labels[claim.id]}</span>
             ) : null}
@@ -33,6 +37,13 @@ export function ClaimList({ claims, labels }: { claims: Claim[]; labels?: Record
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{noteWithoutCaveat(claim.notes)}</p>
           ) : null}
           <ClaimSource claim={claim} />
+          <a
+            href={correctionUrl({ path: `/sources?claim=${encodeURIComponent(claim.id)}`, title: claim.statement.slice(0, 60), record: `${claim.subjectType}:${claim.subjectId}`, claimId: claim.id })}
+            className="mt-2 inline-flex min-h-11 items-center text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            data-print="hide"
+          >
+            Suggest a correction
+          </a>
         </li>
       ))}
     </ul>

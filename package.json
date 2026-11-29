@@ -17,9 +17,11 @@
     "context:md": "UPDATE_CONTEXT_MD=1 vitest run lib/context-md.test.ts",
     "context:mcp": "node scripts/context-mcp-server.mjs",
     "export:stix": "node --experimental-strip-types scripts/export-stix.ts",
-    "export:feed": "UPDATE_INCIDENT_FEED_EXPORT=1 vitest run lib/incident-feed-export.test.ts"
+    "export:feed": "UPDATE_INCIDENT_FEED_EXPORT=1 vitest run lib/incident-feed-export.test.ts",
+    "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",

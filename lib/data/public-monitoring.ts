@@ -316,6 +316,7 @@ export type ProductEvidence = {
   url: string;
   type: Source["sourceType"];
   publishedAt?: string;
+  checkedAt?: string;
   author?: string;
   section: string;
   statement: string;
@@ -342,6 +343,7 @@ const evidence: ProductEvidence[] = [
     caveat: "The provider handling the site can affect whether and when it is removed.",
   }, {
     key: "searchlight-credentials", productId: "searchlight-threat", publisher: "Searchlight Cyber", title: "Searchlight Threat",
+    checkedAt: "2026-11-26",
     url: "https://www.slcyber.io/threat", type: "vendor_marketing", section: "Organization-linked activity and credential alerts",
     statement: "Searchlight says it connects credentials circulating on external sources to an organization and surfaces alerts with context for an analyst.",
     caveat: "The cited material leaves current password validity, successful account use and identity-provider remediation unconfirmed.",
@@ -438,6 +440,7 @@ const evidence: ProductEvidence[] = [
   },
   {
     key: "recorded-future-threat", productId: "recorded-future", publisher: "Recorded Future", title: "Threat Intelligence",
+    checkedAt: "2026-11-26",
     url: "https://www.recordedfuture.com/products/threat-intelligence",
     type: "vendor_marketing", section: "Threat actors and intelligence reporting",
     statement: "Recorded Future describes reporting on threat actors and campaigns, with context for assessing which threats matter to an organization.",
@@ -592,10 +595,25 @@ const evidence: ProductEvidence[] = [
   },
   {
     key: "google-threat-intelligence", productId: "google-threat-intelligence", publisher: "Google Cloud", title: "Google Threat Intelligence",
+    checkedAt: "2026-11-26",
     url: "https://cloud.google.com/security/products/threat-intelligence", type: "vendor_marketing",
     section: "Threat intelligence workbench and intelligence sources",
     statement: "Google Threat Intelligence combines Mandiant intelligence, VirusTotal data and Google visibility in a workbench for investigating threats and their relevance.",
     caveat: "Confirm entitlement to the required intelligence and corroborate any suspected impact in customer telemetry.",
+  },
+  {
+    key: "stairwell-threat-reports", productId: "stairwell-platform", publisher: "Stairwell", title: "What Is a Threat Report?",
+    url: "https://docs.stairwell.com/docs/what-is-a-threat-report", type: "official_docs", checkedAt: "2026-11-26",
+    section: "Threat reports and environment subscriptions",
+    statement: "When an environment subscribes to a threat report, Stairwell checks its indicators against files already collected and files collected afterward.",
+    caveat: "Record the collection scope and search period. Establishing execution or impact requires additional evidence.",
+  },
+  {
+    key: "binalyze-case-timeline", productId: "binalyze-air", publisher: "Binalyze", title: "Timeline",
+    url: "https://kb.binalyze.com/air/features/timeline", type: "official_docs", checkedAt: "2026-11-26",
+    section: "Timeline and key timeline features",
+    statement: "For cases created in AIR 5 or later, the Investigation Hub builds a timeline from timestamped case evidence that investigators can filter by asset, time or event details.",
+    caveat: "The timeline covers evidence available to that case. A responder still needs to establish which events are related and what impact they support.",
   },
   {
     key: "netcraft-phishing", productId: "netcraft-phishing-protection", publisher: "Netcraft", title: "Phishing Protection",
@@ -628,14 +646,14 @@ export function registerProductEvidence({ prefix, checked, entries }: {
   const sources: Source[] = entries.map((row) => ({
     id: `src-${prefix}-${row.key}`, title: row.title, publisher: row.publisher, author: row.author,
     url: row.url, canonicalUrl: row.url, sourceType: row.type, publishedAt: row.publishedAt ?? null,
-    retrievedAt: checked, volatility: "fast", excerpt: row.section + ". " + row.statement,
+    retrievedAt: row.checkedAt ?? checked, volatility: "fast", excerpt: row.section + ". " + row.statement,
   }));
 
   const claims: Claim[] = entries.map((row) => ({
     id: `claim-${prefix}-${row.key}`, subjectType: "product", subjectId: row.productId,
     capabilityId: row.capabilityId ?? null, polarity: "asserts", statement: row.statement,
     sourceId: `src-${prefix}-${row.key}`, sourceUrl: row.url, sourceType: row.type, publishedAt: row.publishedAt ?? null,
-    observedAt: checked, lastCheckedAt: checked, effectiveFrom: null, effectiveTo: null,
+    observedAt: row.checkedAt ?? checked, lastCheckedAt: row.checkedAt ?? checked, effectiveFrom: null, effectiveTo: null,
     confidence: "medium", verificationStatus: "vendor_published", conflictsWith: [], notes: row.caveat,
   }));
   return { sources, claims };
@@ -643,4 +661,37 @@ export function registerProductEvidence({ prefix, checked, entries }: {
 
 export const { sources: publicMonitoringSources, claims: publicMonitoringClaims } = registerProductEvidence({
   prefix: "public", checked: publicMonitoringChecked, entries: evidence,
+});
+
+export const monitoringModeEvidence = registerProductEvidence({
+  prefix: "monitoring-mode", checked: "2026-11-22", entries: [
+    {
+      key: "gitguardian-integration", productId: "gitguardian", publisher: "GitGuardian",
+      title: "Integrate your first repositories", url: "https://docs.gitguardian.com/platform/getting-started/integrate",
+      type: "official_docs", section: "GitHub integration",
+      statement: "Internal Monitoring starts with a source integration. For GitHub, an authorized user installs the GitGuardian app and selects the repositories it can access.",
+      caveat: "Access depends on the installation and monitored repositories.",
+    },
+    {
+      key: "gitguardian-visibility", productId: "gitguardian", publisher: "GitGuardian",
+      title: "Investigate incidents", url: "https://docs.gitguardian.com/internal-monitoring/remediate/investigate-incidents",
+      type: "official_docs", section: "Public exposure types",
+      statement: "An internal incident can come from a publicly visible integrated repository. GitGuardian distinguishes that occurrence from a linked incident discovered through Public Monitoring.",
+      caveat: "A public repository alone does not establish that a second incident exists.",
+    },
+    {
+      key: "gitguardian-public-incident", productId: "gitguardian", publisher: "GitGuardian",
+      title: "Investigate public incidents", url: "https://docs.gitguardian.com/public-monitoring/remediate/understand-incident-properties",
+      type: "official_docs", section: "Attachment reasons",
+      statement: "Public incidents show how a finding was associated with a company. A developer match can involve a personal credential.",
+      caveat: "Confirm which account issued the credential and which team has authority to revoke it.",
+    },
+    {
+      key: "forager-editions", productId: "truffle-security-forager", publisher: "Truffle Security",
+      title: "TruffleHog Forager on AWS Marketplace", url: "https://aws.amazon.com/marketplace/pp/prodview-3wvp2fwzcn6gm",
+      type: "vendor_marketing", section: "Overview and Highlights",
+      statement: "Truffle Security offers Forager Community and an Enterprise add-on. Enterprise can associate a verified public finding with a customer using cloud account IDs and organization membership as well as domains.",
+      caveat: "The seller describes available signals. Which signals exist for a particular exposure and whether a notification reaches the customer require separate evidence.",
+    },
+  ],
 });
