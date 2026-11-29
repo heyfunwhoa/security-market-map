@@ -60,7 +60,8 @@ export const TRUST_TONES: Record<TrustLabel, string> = {
   "Vendor said this": "border-sky-800/20 bg-sky-50 text-sky-950 dark:border-sky-400/30 dark:bg-sky-950 dark:text-sky-100",
   "Needs review": "border-amber-800/25 bg-amber-50 text-amber-950 dark:border-amber-400/30 dark:bg-amber-950 dark:text-amber-100",
   Lead: "border-dashed border-amber-800/40 bg-transparent text-amber-950 dark:border-amber-400/40 dark:text-amber-100",
-  Conflicting: "border-amber-700 bg-amber-100 font-semibold text-amber-950 dark:border-amber-300 dark:bg-amber-900 dark:text-amber-50",
+  // Red on purpose: disagreement between sources is the one "not settled" state that should stand out.
+  Conflicting: "border-rose-800/25 bg-rose-50 text-rose-950 dark:border-rose-400/30 dark:bg-rose-950 dark:text-rose-100",
   Outdated: "border-amber-800/25 bg-transparent text-amber-900 line-through decoration-amber-700/60 dark:border-amber-400/30 dark:text-amber-200",
   Unknown: "border-dashed border-stone-500 bg-transparent text-stone-700 dark:border-stone-400 dark:text-stone-200",
 };

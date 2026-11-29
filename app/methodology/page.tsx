@@ -35,7 +35,7 @@ const LABEL_STATUS: Record<TrustLabel, string> = {
 const FAMILY_NOTES: Record<TrustFamily, string> = {
   Checked: "Green. Someone checked it against an independent or primary source.",
   "Has a source": "Blue. It cites a source, but nobody has checked it independently.",
-  "Not settled": "Amber. Don't rely on it yet: it needs review, sources disagree, or it was replaced.",
+  "Not settled": "Amber, or red when sources disagree. Don't rely on it yet: it needs review, sources disagree, or it was replaced.",
   "No evidence": "Gray and dashed. No source found. Not a verdict either way.",
 };
 
