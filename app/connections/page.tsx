@@ -28,7 +28,7 @@ function SeedLinks({ items }: { items: SeedLink[] }) {
         <span key={`${item.label}-${item.href ?? "plain"}`}>
           {index > 0 ? ", " : null}
           {item.href ? (
-            <Link href={item.href} className="text-primary hover:underline">
+            <Link href={item.href} className="text-primary underline underline-offset-4">
               {item.label}
             </Link>
           ) : (
@@ -81,7 +81,7 @@ export default function ConnectionsPage() {
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
           TruffleHog and Akeyless can be bought together. Detection does not replace issuance, and a
           vault does not prove who owns the identity.{" "}
-          <Link href="/categories/secrets-management" className="text-primary hover:underline">
+          <Link href="/categories/secrets-management" className="text-primary underline underline-offset-4">
             Gartner&apos;s 12 Aug 2024 public abstract
           </Link>{" "}
           says secrets management is part of machine identity management and is not the same thing. It
@@ -164,27 +164,27 @@ export default function ConnectionsPage() {
         </div>
         <ul className="mt-4 space-y-2 text-sm leading-6">
           <li>
-            <a className="text-primary hover:underline" href="https://softwareanalyst.substack.com/p/the-complete-guide-to-the-growing">
+            <a className="text-primary underline underline-offset-4" href="https://softwareanalyst.substack.com/p/the-complete-guide-to-the-growing">
               NHI guide, September 2024
             </a>
           </li>
           <li>
-            <a className="text-primary hover:underline" href="https://softwareanalyst.substack.com/p/runtime-security-for-ai-agents-an">
+            <a className="text-primary underline underline-offset-4" href="https://softwareanalyst.substack.com/p/runtime-security-for-ai-agents-an">
               Runtime security for AI agents, March 2026
             </a>
           </li>
           <li>
-            <a className="text-primary hover:underline" href="https://softwareanalyst.substack.com/p/the-ciso-guide-to-endpoint-control">
+            <a className="text-primary underline underline-offset-4" href="https://softwareanalyst.substack.com/p/the-ciso-guide-to-endpoint-control">
               Endpoint control and prevention, July 2026
             </a>
           </li>
           <li>
-            <a className="text-primary hover:underline" href="https://softwareanalyst.substack.com/p/fast-take-cyeras-acquisition-of-oasis">
+            <a className="text-primary underline underline-offset-4" href="https://softwareanalyst.substack.com/p/fast-take-cyeras-acquisition-of-oasis">
               Cyera and Oasis, July 2026
             </a>
           </li>
           <li>
-            <a className="text-primary hover:underline" href="https://softwareanalyst.substack.com/p/arise-agentic-runtime-identity-security">
+            <a className="text-primary underline underline-offset-4" href="https://softwareanalyst.substack.com/p/arise-agentic-runtime-identity-security">
               ARISE, September 2026
             </a>
           </li>
@@ -200,7 +200,7 @@ export default function ConnectionsPage() {
 
       <section className="mt-12">
         <h2 className="text-3xl tracking-tight">What counts as a non-human identity</h2>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="What counts as a non-human identity (scrollable table)">
           <table className="w-full min-w-[40rem] text-left text-sm">
             <thead className="bg-muted/60">
               <tr>
@@ -252,7 +252,7 @@ export default function ConnectionsPage() {
             />
           ))}
         </div>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Segments, and where they overlap (scrollable table)">
           <table className="w-full min-w-[52rem] text-left text-sm">
             <thead className="bg-muted/60">
               <tr>
@@ -266,7 +266,7 @@ export default function ConnectionsPage() {
                 <tr key={segment.name} className="border-t border-border align-top">
                   <td className="p-3 font-medium">
                     {segment.href ? (
-                      <Link href={segment.href} className="text-primary hover:underline">
+                      <Link href={segment.href} className="text-primary underline underline-offset-4">
                         {segment.name}
                       </Link>
                     ) : (
@@ -302,7 +302,7 @@ export default function ConnectionsPage() {
 
       <section className="mt-12">
         <h2 id="where-to-start" tabIndex={-1} className="scroll-mt-24 text-3xl tracking-tight focus-visible:outline-2 focus-visible:outline-ring">Where to look first</h2>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Where to look first (scrollable table)">
           <table className="w-full min-w-[48rem] text-left text-sm">
             <thead className="bg-muted/60">
               <tr>
@@ -315,7 +315,7 @@ export default function ConnectionsPage() {
               {companyLenses.map((row) => (
                 <tr key={row.company} className="border-t border-border align-top">
                   <td className="p-3 font-medium">
-                    <Link href={row.href} className="text-primary hover:underline">
+                    <Link href={row.href} className="text-primary underline underline-offset-4">
                       {row.company}
                     </Link>
                   </td>
@@ -333,7 +333,7 @@ export default function ConnectionsPage() {
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
           Retrieved from the{" "}
           <a
-            className="text-primary hover:underline"
+            className="text-primary underline underline-offset-4"
             href="https://owasp.org/www-project-non-human-identities-top-10/2025/table-of-contents/"
           >
             OWASP table of contents
@@ -341,7 +341,7 @@ export default function ConnectionsPage() {
           . Each risk points at the closest category or use case in this atlas. The link is a place to
           look, not a statement that a product on that page solves the risk.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="OWASP NHI Top 10, 2025 (scrollable table)">
           <table className="w-full min-w-[48rem] text-left text-sm">
             <thead className="bg-muted/60">
               <tr>
@@ -358,7 +358,7 @@ export default function ConnectionsPage() {
                   </td>
                   <td className="p-3 text-muted-foreground">{risk.meaning}</td>
                   <td className="p-3">
-                    <Link href={risk.href} className="text-primary hover:underline">
+                    <Link href={risk.href} className="text-primary underline underline-offset-4">
                       {risk.capability}
                     </Link>
                   </td>

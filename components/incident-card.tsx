@@ -54,7 +54,7 @@ export function IncidentCard({ item }: { item: FeedIncident }) {
             <div className="mt-2">
               <CopyTalkTrack
                 text={talkTrackText(item) ?? ""}
-                accessibleLabel={`Copy talk track with source: ${incident.title}`}
+                accessibleLabel={`Copy with source: ${incident.title} talk track`}
               />
             </div>
           </>

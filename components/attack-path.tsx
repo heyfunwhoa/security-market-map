@@ -31,7 +31,7 @@ export function AttackPath() {
           );
         })}
       </div>
-      <article
+      <div
         role="tabpanel"
         id={`attack-panel-${step.id}`}
         aria-labelledby={`attack-tab-${step.id}`}
@@ -67,7 +67,7 @@ export function AttackPath() {
               {step.controls.map((control) => (
                 <tr key={control.name} className="border-t border-border align-top">
                   <td className="p-3">
-                    <Link href={control.href} className="text-primary hover:underline">
+                    <Link href={control.href} className="text-primary underline underline-offset-4">
                       {control.name}
                     </Link>
                   </td>
@@ -114,7 +114,7 @@ export function AttackPath() {
             Next
           </button>
         </div>
-      </article>
+      </div>
     </div>
   );
 }

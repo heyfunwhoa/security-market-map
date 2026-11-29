@@ -181,7 +181,7 @@ export default function HomePage() {
               <span className="font-semibold">{queue.length} claims</span> are in the review queue, and{" "}
               <span className="font-semibold">{stale.length} sources</span> are past their recrawl
               window.{" "}
-              <Link href="/sources?view=review" className="text-primary underline-offset-4 hover:underline">
+              <Link href="/sources?view=review" className="text-primary underline underline-offset-4">
                 Open the source ledger
               </Link>
               .

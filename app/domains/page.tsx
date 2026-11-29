@@ -51,12 +51,12 @@ export default function DomainsPage() {
         <h2 className="text-3xl tracking-tight">The question each domain answers</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
           Vendor names in the table are examples this map chose. They are not a ranking. A{" "}
-          <Link href="/categories/cnapp" className="text-primary hover:underline">
+          <Link href="/categories/cnapp" className="text-primary underline underline-offset-4">
             5 Aug 2025 public abstract
           </Link>{" "}
           describes cloud-native application protection as life-cycle protection from development to
           production. It does not list the modules in a named product. A{" "}
-          <Link href="/categories/network-edge" className="text-primary hover:underline">
+          <Link href="/categories/network-edge" className="text-primary underline underline-offset-4">
             28 Aug 2025 public abstract
           </Link>{" "}
           is a procurement guide for security service edge. It does not define web gateways or
@@ -80,7 +80,7 @@ export default function DomainsPage() {
               ).map(({ area, domain }) => (
                 <tr key={area.id} className="border-t border-border align-top">
                   <td className="p-3 font-medium">
-                    <Link href={`/domains/${domain.slug}`} className="text-primary hover:underline">
+                    <Link href={`/domains/${domain.slug}`} className="text-primary underline underline-offset-4">
                       {domain.name}
                     </Link>
                     {area.name !== domain.name ? (
@@ -103,7 +103,7 @@ export default function DomainsPage() {
           Secrets security crosses markets with different buyers. A scanner, a vault, an identity
           governance platform, and a cloud platform may all say “secrets.” They enter the problem at
           different points. A buyer may need more than one. A{" "}
-          <Link href="/categories/secrets-management" className="text-primary hover:underline">
+          <Link href="/categories/secrets-management" className="text-primary underline underline-offset-4">
             12 Aug 2024 public abstract
           </Link>{" "}
           says secrets management is part of machine identity management and is not the same thing. It
@@ -137,7 +137,7 @@ export default function DomainsPage() {
         <ul className="mt-4 grid gap-3 text-sm leading-6 md:grid-cols-2">
           <li className="rounded-xl border border-border bg-card p-4">
             <span className="font-semibold">Extended detection and response.</span>{" "}
-            <Link href="/categories/xdr" className="text-primary hover:underline">
+            <Link href="/categories/xdr" className="text-primary underline underline-offset-4">
               Gartner&apos;s 23 Oct 2024 public abstract
             </Link>{" "}
             says those products offer unified threat prevention, detection, and response. It does not
@@ -145,7 +145,7 @@ export default function DomainsPage() {
           </li>
           <li className="rounded-xl border border-border bg-card p-4">
             <span className="font-semibold">SaaS posture.</span>{" "}
-            <Link href="/categories/sspm" className="text-primary hover:underline">
+            <Link href="/categories/sspm" className="text-primary underline underline-offset-4">
               Forrester&apos;s 19 Aug 2022 public summary
             </Link>{" "}
             says these solutions allow configuration management and access-anomaly detection and
@@ -153,7 +153,7 @@ export default function DomainsPage() {
           </li>
           <li className="rounded-xl border border-border bg-card p-4">
             <span className="font-semibold">A live agent action.</span>{" "}
-            <Link href="/categories/agentic-runtime" className="text-primary hover:underline">
+            <Link href="/categories/agentic-runtime" className="text-primary underline underline-offset-4">
               SACR&apos;s 3 Sep 2026 report
             </Link>{" "}
             says directory, governance, privileged access, and gateway controls remain necessary and

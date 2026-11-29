@@ -218,7 +218,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                         {other.name}
                       </ProfileLink>
                     ) : other?.name} for{" "}
-                    <Link href={`/use-cases/${useCase?.slug ?? ""}`} className="text-primary hover:underline">
+                    <Link href={`/use-cases/${useCase?.slug ?? ""}`} className="text-primary underline underline-offset-4">
                       {useCase?.name}
                     </Link>
                     .
@@ -249,7 +249,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                 <p className="text-xs text-muted-foreground">{formatDate(event.date)}</p>
                 <p className="font-semibold">{event.title}</p>
                 <p className="mt-1">{event.summary}</p>
-                <a className="text-primary hover:underline" href={sourceById(event.sourceId)?.url}>
+                <a className="text-primary underline underline-offset-4" href={sourceById(event.sourceId)?.url}>
                   Source
                 </a>
               </li>
