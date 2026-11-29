@@ -19,7 +19,7 @@ Security operations (`secops`) → threat intelligence (`threat-intelligence`) �
 | Digital risk protection | Identify external impersonation and coordinate disruption | digital-risk-protection |
 | Threat hunting and retained evidence | Proactively query current or historical enterprise data | detection-engineering; malware-analysis; threat-intelligence |
 | Automated investigation | Correlate evidence and establish scope; distinguish alert triage from independent detection | ai-soc-investigation |
-| Digital forensics and incident response | Acquire and analyze evidence under incident requirements | candidate DFIR placement in open PR #240; do not invent a duplicate ID |
+| Digital forensics and incident response | Acquire and analyze evidence under incident requirements | dfir-collection (added in #240) |
 | Security control validation | Test whether controls detect or prevent defined behaviors | breach-simulation |
 
 These are editorial groupings, not mutually exclusive markets. Do not create an acronym, vendor, category or capability solely for navigation.
@@ -43,7 +43,7 @@ Each row is a candidate use case or cross-link to reconcile against existing Use
 | Threat-informed detection engineering | Detection engineer / SOC | TTP → detection logic → test → deploy → monitor | Validated detection coverage | detection-engineering; breach-simulation |
 | Detection assurance | SOC / endpoint security | Controlled test or independently sourced finding → compare telemetry → investigate gap | Confirmed incremental coverage | endpoint-security; breach-simulation; malware-analysis |
 | Campaign reconstruction | IR / SOC | Seed indicator → related evidence → chronology and scope | Time to verified scope | ai-soc-investigation; malware-analysis |
-| Forensic acquisition | DFIR / incident readiness | Authorized acquisition → integrity verification → analysis | Acquisition completeness and integrity | DFIR candidate in #240 |
+| Forensic acquisition | DFIR / incident readiness | Authorized acquisition → integrity verification → analysis | Acquisition completeness and integrity | dfir-collection |
 | Alert investigation | SOC / SecOps | Alert → contextual evidence → verdict → authorized escalation | Quality, time, escalation accuracy | ai-soc-investigation |
 | Credential exposure response | IAM / identity security | Exposure → ownership/validity → revoke or reset → verify | Time to containment | threat-intelligence; identity domain |
 | Impersonation disruption | Brand protection / risk | Detect → validate → authorized takedown → confirm | Time to verified removal | digital-risk-protection |
@@ -51,7 +51,7 @@ Each row is a candidate use case or cross-link to reconcile against existing Use
 
 ## Vendor discovery, not new claims
 
-Reuse the six buyer-need groupings and 22 offerings already documented in research/easm-cti.json. Existing examples include Recorded Future (recorded-future), Group-IB (group-ib), Flashpoint (flashpoint), Intel 471 (intel471), Searchlight Cyber (searchlight-cyber), Bitsight (bitsight), SOCRadar (socradar), Censys (censys), Google (google), CrowdStrike (crowdstrike), Microsoft (microsoft), Palo Alto Networks (palo-alto-networks), Securonix (securonix). Preserve product/parent distinction. Additional candidates from existing directory: KELA, DomainTools, Silent Push, Filigran, Anomali, Dataminr, VulnCheck, GreyNoise. File-analysis candidates and sources already live in the linked file-analysis note. Future research queue: ThreatConnect, Cyware, Team Cymru, Hunt.io, Flare, SpyCloud, Hudson Rock, ANY.RUN, VMRay, Binalyze (coordinate #272). Do not infer parity or direct substitution.
+Reuse the six buyer-need groupings and 22 offerings already documented in research/easm-cti.json. Examples with existing vendor records: Recorded Future (recorded-future), Group-IB (group-ib), Flashpoint (flashpoint), Searchlight Cyber (searchlight-cyber), Bitsight (bitsight), SOCRadar (socradar), Censys (censys), Google (google), CrowdStrike (crowdstrike), Microsoft (microsoft), Palo Alto Networks (palo-alto-networks), Securonix (securonix). Preserve product/parent distinction. Named in research/easm-cti.json but with no vendor record yet: Intel 471, KELA, DomainTools, Silent Push, Filigran, Anomali, Dataminr, VulnCheck, GreyNoise. File-analysis candidates and sources already live in the linked file-analysis note. Future research queue: ThreatConnect, Cyware, Team Cymru, Hunt.io, Flare, SpyCloud, Hudson Rock, ANY.RUN, VMRay, Binalyze (vendor record added in #272). Do not infer parity or direct substitution.
 
 Existing evidence links: [Google Threat Intelligence](https://cloud.google.com/security/products/threat-intelligence), [OpenCTI](https://filigran.io/products/opencti), [DomainTools Iris](https://docs.domaintools.com/iris/), [VulnCheck](https://docs.vulncheck.com/products/exploit-and-vulnerability-intelligence/vulnerability-intelligence). These links are reused from existing research, not freshly inspected for this submission; publication and current verification dates unknown here. Reuse original claims/source IDs at promotion. No copied source text; rights remain with publishers. New product positioning, editions, commercial terms, ownership and feature coverage remain Unknown until reviewed.
 
@@ -60,8 +60,8 @@ Standards/source review queue: [MITRE ATT&CK](https://attack.mitre.org/), [OASIS
 ## Navigation and delivery
 
 - Reuse /landscape, /categories/threat-intelligence, /compare and /vendors/[slug]. Category → use case → evidence-linked product; return via breadcrumb or related category. No new routes.
-- Reconcile open #240 (DFIR), #256 (SecOps products), #257 (navigation), #261 (Stairwell use cases), #268/#269 (framework/practitioner views), #272 (Binalyze). No private interview evidence.
+- Build on merged work: #240 (DFIR collection category), #256 (SecOps products), #257 (navigation), #261 (Stairwell use cases), #268/#269 (framework and practitioner views), #272 (Binalyze). No private interview evidence.
 - Next PR after reconciliation: add only missing UseCase records in lib/data/use-cases.ts with valid category/capability IDs; reuse existing records and link to current personas. Do not add unsupported capability claims. Then review category sub-areas and source-backed vendor profiles.
 - Acceptance: every proposed grouping maps to a canonical category or explicitly pending candidate; every promoted use case has buyer problem, stakeholders, triggers, budget hypothesis, architecture, metrics, discovery questions and valid references; product claims retain provenance and Unknowns; no new duplicate vendors; breadcrumb and sideways navigation tested when UI changes.
-- Run repository research-integrity, tests, typegen, typecheck, lint and build before ready-for-review app changes; this docs-only draft has not run local checks. No merge/deploy.
+- Run repository research-integrity, tests, typegen, typecheck, lint and build before ready-for-review app changes; this docs-only change passed lint, tests and research-integrity on 2026-11-28. No merge/deploy.
 - Respect [shared evidence boundary](https://github.com/heyfunwhoa/technical-docs-platform/blob/main/architecture/ADR-001-research-evidence-boundary.md): collection belongs to Research Hub; only approved public evidence can be consumed. No new scraper or automatic publication.
