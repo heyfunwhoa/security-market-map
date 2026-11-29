@@ -43,13 +43,13 @@ export function AppSecExampleLibrary({ examples, topics, workflows }: {
   return (
     <section aria-label="Worked examples">
       <div className="mt-6 grid gap-3 rounded-xl border border-border bg-card p-4 md:grid-cols-[2fr_1fr_1fr]">
-        <label className="text-sm font-medium">
-          Search examples
-          <input type="search" className={field} placeholder="Try VEX, authenticated routes or checkout" value={query} onChange={(event) => setQuery(event.target.value)} />
-        </label>
-        <label className="text-sm font-medium">
-          Workflow
-          <select className={field} value={workflow} onChange={(event) => {
+        <div className="min-w-0">
+          <label className="text-sm font-medium" htmlFor="example-search">Search examples</label>
+          <input id="example-search" type="search" className={field} placeholder="Try VEX, staging or checkout" value={query} onChange={(event) => setQuery(event.target.value)} />
+        </div>
+        <div className="min-w-0">
+          <label className="text-sm font-medium" htmlFor="example-workflow">Workflow</label>
+          <select id="example-workflow" className={field} value={workflow} onChange={(event) => {
             const next = event.target.value;
             setWorkflow(next);
             if (next && topics.find((item) => item.id === topic)?.workflow !== next) setTopic("");
@@ -57,14 +57,14 @@ export function AppSecExampleLibrary({ examples, topics, workflows }: {
             <option value="">All workflows</option>
             {workflows.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
-        </label>
-        <label className="text-sm font-medium">
-          Technology or topic
-          <select className={field} value={topic} onChange={(event) => setTopic(event.target.value)}>
+        </div>
+        <div className="min-w-0">
+          <label className="text-sm font-medium" htmlFor="example-topic">Technology or topic</label>
+          <select id="example-topic" className={field} value={topic} onChange={(event) => setTopic(event.target.value)}>
             <option value="">All topics</option>
             {availableTopics.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
-        </label>
+        </div>
       </div>
       <div className="mt-3 flex min-h-11 items-center justify-between gap-4 text-sm">
         <p role="status" className="text-muted-foreground">{count} of {examples.length} examples</p>
