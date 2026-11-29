@@ -56,7 +56,7 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
   return (
     <header data-site-chrome className="relative z-40 border-b border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-        <Link href="/" aria-label="Security Market Map home" className="min-w-0 flex-1 rounded-sm py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+        <Link href="/" className="min-w-0 flex-1 rounded-sm py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
           <span className="block font-heading text-lg leading-snug tracking-tight">Security Market Map</span>
           <span className="block text-xs text-muted-foreground">Research notes · as of {formatDate(asOf)}</span>
         </Link>

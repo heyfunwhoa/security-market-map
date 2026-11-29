@@ -11,7 +11,7 @@ export function DecisionGuide({ useCaseId }: { useCaseId: string }) {
     <section aria-labelledby="decision-guide" className="mt-10 min-w-0">
       <h2 id="decision-guide" className="text-2xl">{guide.title}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{guide.intro}</p>
-      <div className="mt-4 overflow-x-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label="Decision guide table, scrolls sideways">
+      <div className="mt-4 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Decision guide table, scrolls sideways">
         <table className="w-full min-w-[56rem] border-collapse text-sm">
           <caption className="sr-only">{guide.title}</caption>
           <thead>

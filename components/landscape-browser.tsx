@@ -253,7 +253,7 @@ export function LandscapeBrowser({
                   <Link href={withCatalogReturn(row.detailHref, catalogUrl)} className="text-lg font-semibold hover:underline">
                     {row.productName}
                   </Link>
-                  <Link href={withCatalogReturn(`/vendors/${row.vendorSlug}`, catalogUrl)} aria-label={`${row.vendorName} company profile`} className="inline-flex min-h-11 items-center text-sm text-primary underline">Company · {row.vendorName}</Link>
+                  <Link href={withCatalogReturn(`/vendors/${row.vendorSlug}`, catalogUrl)} className="inline-flex min-h-11 items-center text-sm text-primary underline">Company · {row.vendorName}</Link>
                   <StatusPill status={row.availability} />
                 </div>
                 <p className="mt-2 text-sm leading-6">{row.positioning}</p>

@@ -36,7 +36,7 @@ function Shortlist({
                 {related.map((category, index) => (
                   <span key={category.id}>
                     {index > 0 ? " · " : null}
-                    <Link href={`/categories/${category.slug}`} className="text-primary hover:underline">
+                    <Link href={`/categories/${category.slug}`} className="text-primary underline underline-offset-4">
                       {category.name}
                     </Link>
                   </span>
