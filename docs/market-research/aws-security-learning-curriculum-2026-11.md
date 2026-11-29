@@ -69,7 +69,7 @@ Cedar Ridge has ECS tasks that must read from `s3://cedar-ridge-reporting/approv
 - **Security Market Map:** maintain canonical public concept/vendor/category relationships, sourced product research and reusable scenario architecture. Do not duplicate an AWS vendor record. Existing `/learn` is a **reference/prototype learning experience**, not proof of implemented cross-repo Builder Academy integration.
 - **Builder Academy:** later own formal curricula, persistent learner progress, assessment and hands-on labs, referencing stable market-map IDs. No cross-repo write in this change.
 - **GTM Revenue OS:** later own private commercial exercises; keep private employer and prospect notes out of this public repository.
-- **Detector Coverage Atlas:** later own actual testable detection details, not inference from this conceptual incident.
+- **Secret Scanning Atlas:** later own actual testable detection details, not inference from this conceptual incident.
 - **Next software slice:** validate current Cedar Ridge interaction and the eight-module data model, then choose a single reusable lesson structure and link to existing `/learn` rather than create a new application.
 
 ### Review checklist

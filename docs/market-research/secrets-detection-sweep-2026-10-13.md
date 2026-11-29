@@ -155,7 +155,7 @@ Do not run scanners against third-party accounts or test discovered credentials 
 
 - Security Market Map: proposed typed catalog update with explicit source status; category membership alone never fills comparison cells.
 - Joy Index: read-only reference and learning notes, linked to this canonical sweep rather than copied vendor data.
-- Detector Coverage Atlas: no changes; provider/detector-level comparison is separate future work.
+- Secret Scanning Atlas: no changes; provider/detector-level comparison is separate future work.
 - Interview, CRM, employer, and revenue-model stores: no changes; no private facts used.
 - Shared Research Intelligence Lifecycle reference returned 404 during this pass. Local Competitive Intelligence Playbook and existing catalog provenance rules governed the work.
 

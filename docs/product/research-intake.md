@@ -16,7 +16,7 @@ Start with the buyer problem and broad context, then choose the smallest change 
 | New product or product enrichment | [Product Research Page Template v1](product-research-page-template-v1.md) | Reuse the vendor; qualify edition/version, deployment, capabilities, limitations and evidence. |
 | Executive priority or buyer decision | [Decision-brief template](decision-briefs/template.md) | A public priority is not an approved customer project, budget or buying signal. |
 | Source, claim, relationship or correction | [Research review record](../market-research/review-template.md) and [playbook](../market-research/competitive-intelligence-playbook.md) | Attribute each scoped assertion; preserve Unknown, contradictions, source rights and dates. |
-| Technical detector evidence | [Product-to-Atlas handoff](product-research-page-template-v1.md#research-to-atlas-evidence-handoff) | Rule-level implementations belong in Detector Coverage Atlas; category membership does not establish coverage. |
+| Technical detector evidence | [Product-to-Atlas handoff](product-research-page-template-v1.md#research-to-atlas-evidence-handoff) | Rule-level implementations belong in Secret Scanning Atlas; category membership does not establish coverage. |
 
 The product template has implemented baseline examples, not automatic adoption for every page. The category contract remains an independently reviewed proposal. Decision briefs and this router are editorial documents. A linked template does not mean its schema or UI is shipped.
 

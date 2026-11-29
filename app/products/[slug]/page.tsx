@@ -159,7 +159,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <p className="mt-2 text-sm leading-6 text-muted-foreground">Five distinct stages, not one universal control. Provider-specific support and the active release must be checked in upstream documentation.</p>
               <p className="mt-4 text-sm leading-6"><strong>Open source:</strong> Rust-based, Apache-2.0 according to the upstream project. Its stated benchmarks and feature coverage are publisher reports, not independently tested results.</p>
               <a href="https://github.com/mongodb/kingfisher" className="mt-3 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Read Kingfisher source and documentation</a>
-              <p className="mt-4 text-sm leading-6"><strong>Detector coverage:</strong> not evaluated. Technical rule and analyzer coverage stays in Detector Coverage Atlas until its separate pinned-source parser is implemented. This page does not treat an imported scanner report as native Kingfisher detector coverage.</p>
+              <p className="mt-4 text-sm leading-6"><strong>Detector coverage:</strong> not evaluated. Technical rule and analyzer coverage stays in Secret Scanning Atlas until its separate pinned-source parser is implemented. This page does not treat an imported scanner report as native Kingfisher detector coverage.</p>
             </section>
           ) : null}
         />
@@ -221,9 +221,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {slug === "kingfisher" ? (
         <aside className="mt-10 border-t border-border pt-6">
-          <h2 className="text-xl font-semibold">Technical detector coverage lives in Detector Coverage Atlas</h2>
+          <h2 className="text-xl font-semibold">Technical detector coverage lives in Secret Scanning Atlas</h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">The Atlas registers Kingfisher as not evaluated. Rule-level and optional analyzer comparisons will appear only after a pinned-source parser and provenance review. An imported TruffleHog report is not proof of native Kingfisher detector coverage.</p>
-          <a href="https://github.com/heyfunwhoa/detector-coverage-atlas" className="mt-3 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Open Detector Coverage Atlas repository</a>
+          <a href="https://github.com/heyfunwhoa/detector-coverage-atlas" className="mt-3 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Open Secret Scanning Atlas repository</a>
         </aside>
       ) : ciam || secops ? null : (
         <aside className="mt-10 border-t border-border pt-6">

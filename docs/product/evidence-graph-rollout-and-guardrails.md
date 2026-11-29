@@ -81,7 +81,7 @@ Pass targets (not achieved): zero dangling or duplicate IDs; zero unsupported ca
 | Account Signal Engine | Public account/source acquisition, change signals, entity matching proposals and approved exports | Does not write reviewed SMM claims directly |
 | GTM Revenue OS | Private account qualification, decisions, action handoff and outcomes | Does not expose private deal context in public graph |
 | Channel Marketing | Partner/event/campaign-specific relationships and authorized outcomes | No guessed attendees, intent or sponsorship |
-| Detector Coverage Atlas | Detector/technique/control evidence and measured coverage claims | No automatic equivalence between vendor assertions and proven detection |
+| Secret Scanning Atlas | Detector/technique/control evidence and measured coverage claims | No automatic equivalence between vendor assertions and proven detection |
 
 Use bounded read-only contracts and exact provenance across boundaries. Require per-consumer approval and access classification. Public market graph must never join confidential employer, customer, prospect, personal or CRM data into public search, autocomplete, analytics, AI context or exports.
 

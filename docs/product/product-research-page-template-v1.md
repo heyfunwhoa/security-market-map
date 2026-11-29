@@ -5,7 +5,7 @@ Status: reusable product onboarding contract, implemented baseline is Kingfisher
 ## Ownership
 - Canonical vendor/product/category records and claims live in the Market Map catalog.
 - `app/products/[slug]/page.tsx` currently owns presentation and an explicit supported-slug registry in `lib/product-research.ts`; do not insert unreviewed product names without a page review.
-- Technical detector implementations and analyzer relationships live in Detector Coverage Atlas. Comparison is a secondary journey and cannot infer feature support from vendor or category membership.
+- Technical detector implementations and analyzer relationships live in Secret Scanning Atlas. Comparison is a secondary journey and cannot infer feature support from vendor or category membership.
 
 ## Intake decision
 1. Search existing vendor/product IDs, aliases, issue, PR and source records first.
@@ -36,7 +36,7 @@ Status: reusable product onboarding contract, implemented baseline is Kingfisher
 - [ ] Record tests passed / failed / not run; review PR, human approval before merge or deploy; smoke test after release
 
 ## Reuse constraints
-Use already installed shadcn/Radix components; do not introduce a second primitive library. Borrow *patterns* from Portfolio breadcrumb, Detector Atlas evidence explorer, Account Signal Engine source reviews. Preserve existing local design tokens and licenses. A source link is not a license to duplicate code unreviewed.
+Use already installed shadcn/Radix components; do not introduce a second primitive library. Borrow *patterns* from Portfolio breadcrumb, Secret Scanning Atlas evidence explorer, Account Signal Engine source reviews. Preserve existing local design tokens and licenses. A source link is not a license to duplicate code unreviewed.
 
 ## Definition of Done
 The product's own page communicates its job, boundaries, source evidence and next evaluation action without the comparison table. All supported claims have source provenance; missing evidence stays Unknown. A reviewer can follow the page and its links by keyboard and at mobile widths. PR CI and deploy status must be verified independently.

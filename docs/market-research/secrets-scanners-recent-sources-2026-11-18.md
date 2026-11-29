@@ -9,7 +9,7 @@ This note gathers primary sources published from 2026-09-01 to 2026-11-18 for th
 Market → **Secrets detection** (category `secrets-detection`) → buyer use case **detect exposed credentials** (`uc-detect`) → the existing product records `gitleaks`, `betterleaks`, `kingfisher` → the dated release evidence below.
 
 - **Navigation:** no change. The existing secrets sweep ([2026-10-13](secrets-detection-sweep-2026-10-13.md)) and the [Kingfisher deep dive](kingfisher-oss-deep-dive-2026-10-30.md) are the entry points.
-- **Rule-level coverage:** belongs in the Detector Coverage Atlas, not here. Its Betterleaks v2 preview (`docs/review/betterleaks-v2-preview.md` on the atlas `claude/vigilant-volta-b65gar` branch) holds the rule counts.
+- **Rule-level coverage:** belongs in the Secret Scanning Atlas, not here. Its Betterleaks v2 preview (`docs/review/betterleaks-v2-preview.md` on the atlas `claude/vigilant-volta-b65gar` branch) holds the rule counts.
 - **Relationship:** the three are related, not three independent options. Betterleaks is maintained by the people who made Gitleaks, and Kingfisher's bundled catalog is built mainly from Betterleaks-format rules. Sharing a category doesn't make them direct substitutes for any particular buyer.
 
 ## How sources were checked
@@ -107,7 +107,7 @@ Each page was downloaded directly and read as text. Dates are the page's own `da
   - The post compares its density with Truffle Security's 5.6M-repository GitLab scan.
   - TruffleHog-only findings work out to 1.76 per 1,000 repositories, against 3.64 combined.
   - It concludes TruffleHog's detector library leans toward Western providers.
-  - This is a concrete, sourced detector gap (Chinese AI and cloud providers) that the Detector Coverage Atlas could check.
+  - This is a concrete, sourced detector gap (Chinese AI and cloud providers) that the Secret Scanning Atlas could check.
 - **Limits:**
   - Both tools ran from `:latest` images, so versions aren't recorded.
   - The research was done with Kingfisher's team and published by MongoDB.
@@ -143,12 +143,12 @@ Each page was downloaded directly and read as text. Dates are the page's own `da
 ## Consumer disposition
 
 - **Security Market Map catalog:** Betterleaks vendor/publisher correction applied (owner request, 2026-11-18). The other three corrections are deferred to reviewer decisions.
-- **Detector Coverage Atlas:** no change from this note. The v2 preview already covers rule-level impact.
+- **Secret Scanning Atlas:** no change from this note. The v2 preview already covers rule-level impact.
 - **TruffleHog positioning (owner's call):**
   - Kingfisher's comparison page marks TruffleHog OSS ❌ for built-in revocation and reports more network requests during scans.
   - Aikido's page lists TruffleHog weaknesses.
   - These are competitors' claims, recorded as such. Whether to respond is a separate decision.
-- **Detector Coverage Atlas, follow-up done 2026-11-18:** TruffleHog (pinned catalog and current `main`) has no detector for Z.ai/Zhipu, Kimi/Moonshot or MiniMax. Betterleaks and Kingfisher detect and validate all three. Details are in the atlas note `docs/market-research/trufflehog-gaps-chinese-ai-providers.md` (branch `claude/vigilant-volta-b65gar`). TruffleHog does have Alibaba, DeepSeek, OpenAI and HuggingFace detectors, so the post's lower TruffleHog counts for those are coverage differences, not missing detectors.
+- **Secret Scanning Atlas, follow-up done 2026-11-18:** TruffleHog (pinned catalog and current `main`) has no detector for Z.ai/Zhipu, Kimi/Moonshot or MiniMax. Betterleaks and Kingfisher detect and validate all three. Details are in the atlas note `docs/market-research/trufflehog-gaps-chinese-ai-providers.md` (branch `claude/vigilant-volta-b65gar`). TruffleHog does have Alibaba, DeepSeek, OpenAI and HuggingFace detectors, so the post's lower TruffleHog counts for those are coverage differences, not missing detectors.
 - **Other consumers** (sales, revenue): no update. Nothing here is account-specific.
 
 Rights: quotes come from MIT (Gitleaks, Betterleaks) and Apache-2.0 (Kingfisher) repositories, with links. Third-party web pages are paraphrased. Recheck 2026-11-28: Gitleaks newest tag still v8.30.1; Betterleaks newest stable still v1.10.1, pre-releases now at v2.0.0-rc.16, no v2.0.0. Next review: when Betterleaks v2.0.0 ships, when Gitleaks tags a release, or by 2026-12-18.

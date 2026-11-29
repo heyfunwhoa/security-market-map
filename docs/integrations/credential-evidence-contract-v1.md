@@ -1,6 +1,6 @@
 # Cross-project credential evidence contract — v1 draft
 
-**Consumers:** Builder Academy (educational), Detector Coverage Atlas (scanner source facts), Security Market Map (sourced market claims). **Status:** proposed interoperability contract, **not an active integration**. Do not introduce an independent production database, API, scraper, or LLM secret ingestion merely for this.
+**Consumers:** Builder Academy (educational), Secret Scanning Atlas (scanner source facts), Security Market Map (sourced market claims). **Status:** proposed interoperability contract, **not an active integration**. Do not introduce an independent production database, API, scraper, or LLM secret ingestion merely for this.
 
 ## Invariants
 
@@ -61,7 +61,7 @@ type EvidenceReferenceV1 = {
 
 ## Producer adapters: no new backend
 
-- **Detector Atlas** retains its SHA-pinned `data/snapshots/trufflehog.json`. Its optional **static, public-safe projection** emits only source-supported detector metadata; no credential findings. A `Verify()` implementation fact means *verification code exists*, not that a leaked credential was tested.
+- **Secret Scanning Atlas** retains its SHA-pinned `data/snapshots/trufflehog.json`. Its optional **static, public-safe projection** emits only source-supported detector metadata; no credential findings. A `Verify()` implementation fact means *verification code exists*, not that a leaked credential was tested.
 - **Security Market Map** retains its `lib/data/sources.ts`, `claims.ts`, Zod verification status and freshness model. Its optional projection emits sourced market claims, *not inferred feature parity*. It must keep vendor marketing labeled vendor-published and Unknown for unevidenced cells.
 - **Builder Academy** retains purely synthetic labs. It may show canonical public links to producer facts, with source dates. No automatic cross-project fetch is necessary until the contracts are tested.
 

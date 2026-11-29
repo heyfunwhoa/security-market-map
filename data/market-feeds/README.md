@@ -33,7 +33,7 @@ Promote an item when it changes what a buyer can do or buy: a new product or cap
 
 Add one entry to `feeds.json` with the vendor's catalog id, its official feed URL, and `rss` or `atom`. Use the note to record why it's watched and how often it posts. The first run only picks up items from the last 30 days.
 
-GitGuardian publishes seven feeds ([list](https://docs.gitguardian.com/platform/feeds)). Only SaaS is watched here. Self-Hosted mostly repeats the SaaS features each month, and ggshield, Py-GitGuardian, the VS Code extension and the ggscout Helm charts post release tags. The detection-engine feed is watched daily by Detector Atlas.
+GitGuardian publishes seven feeds ([list](https://docs.gitguardian.com/platform/feeds)). Only SaaS is watched here. Self-Hosted mostly repeats the SaaS features each month, and ggshield, Py-GitGuardian, the VS Code extension and the ggscout Helm charts post release tags. The detection-engine feed is watched daily by Secret Scanning Atlas.
 
 ### Vendors checked without a usable feed (2026-11-23)
 

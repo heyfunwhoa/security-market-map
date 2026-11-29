@@ -22,7 +22,7 @@ These are concrete editorial applications of the [intake guide](research-intake.
 
 **Evaluation:** In an authorized future test, specify supported installation routes, expected block/allow outcomes, exception recovery and developer disruption. Baseline, target and result: Unknown. No software installed or evaluated here.
 
-**Consumer disposition:** Market Map: defer typed enrichment pending source and editorial review. Detector Atlas: no change, no rule-level evidence collected. ASE/GTM OS: no account-specific signal or financial update.
+**Consumer disposition:** Market Map: defer typed enrichment pending source and editorial review. Secret Scanning Atlas: no change, no rule-level evidence collected. ASE/GTM OS: no account-specific signal or financial update.
 
 ## 2. Category proposal: enrich AI governance
 
