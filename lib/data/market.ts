@@ -12,6 +12,23 @@ const unknown = "Packaging, general availability, and which identity types are i
 
 export const vendors: Vendor[] = [
   vendor({
+    id: "anzenna",
+    slug: "anzenna",
+    name: "Anzenna",
+    formerNames: [],
+    website: "https://www.anzenna.ai/",
+    positioning:
+      "Anzenna helps security teams control what employees send to AI tools and investigate unusual data movement when someone leaves the company.",
+    primaryCategoryIds: ["dlp", "insider-risk"],
+    adjacentCategoryIds: ["ai-data-security"],
+    identityScopes: ["human", "agent"],
+    verificationStatus: "research_candidate",
+    openQuestions: [
+      "Which AI clients and channels can the deployed policy block, and which only record activity?",
+      "Who can see HR details in an investigation, and how long does the case retain them?",
+    ],
+  }),
+  vendor({
     id: "c1",
     slug: "c1",
     name: "C1",
@@ -121,7 +138,7 @@ export const vendors: Vendor[] = [
     website: "https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-id",
     positioning: "Entra ID is the workforce directory for many accounts. ID Governance, PIM, Workload ID, and Agent ID are separate documented capabilities. Do not treat a single Entra logo as IGA, PAM, NHI, and agent authorization at once. Microsoft documents Purview DSPM for discovering, protecting and investigating sensitive-data risks; some non-Microsoft coverage depends on partner integrations. Vendor-reported DSPM scope reviewed 2026-10-13. Completed the Protect AI acquisition; Guardian model scanning is sold under Prisma AIRS (reviewed 2026-11-09).",
     primaryCategoryIds: ["workforce-identity", "iga"],
-    adjacentCategoryIds: ["pam", "nhi", "itdr", "wim", "agent-identity", "secrets-management", "siem", "dspm", "dlp"],
+    adjacentCategoryIds: ["pam", "nhi", "itdr", "wim", "agent-identity", "secrets-management", "siem", "dspm", "dlp", "endpoint-security"],
     identityScopes: ["human", "nhi", "agent"],
     verificationStatus: "research_candidate",
     openQuestions: [
@@ -252,7 +269,7 @@ export const vendors: Vendor[] = [
     website: "https://www.paloaltonetworks.com/",
     positioning: "Closed the CyberArk acquisition on 11 Feb 2026 and introduced Idira on 12 May 2026. Brand changes toward Idira began 31 May 2026. Prisma Cloud remains a cloud-security product. Do not merge Idira, secrets, and CNAPP into one capability row. Palo Alto Networks markets Cortex DSPM for cloud and AI data exposure. Vendor-reported DSPM scope reviewed 2026-10-13.",
     primaryCategoryIds: ["pam", "secrets-management"],
-    adjacentCategoryIds: ["nhi", "agent-identity", "ciem", "adjacent-security", "network-edge", "dspm", "model-security"],
+    adjacentCategoryIds: ["nhi", "agent-identity", "ciem", "adjacent-security", "network-edge", "dspm", "model-security", "endpoint-control", "iac-security", "enterprise-browser", "soar", "xdr"],
     identityScopes: ["human", "nhi", "agent"],
     verificationStatus: "research_candidate",
     openQuestions: [
@@ -409,7 +426,7 @@ export const vendors: Vendor[] = [
     formerNames: [],
     website: "https://www.hashicorp.com/products/vault",
     positioning:
-      "Vault is the reference product for dynamic secrets and PKI in this atlas. IBM completed the acquisition on 27 Feb 2025. Vault competes in a secrets-management evaluation and complements IGA when the question is issuance.",
+      "Vault is the reference product for dynamic secrets and PKI in this atlas. IBM completed the acquisition on 27 Feb 2025. On 12 Nov 2026 IBM said it acquired AuthMind to show how Vault-issued credentials are used afterward. Vault competes in a secrets-management evaluation and complements IGA when the question is issuance.",
     primaryCategoryIds: ["secrets-management"],
     adjacentCategoryIds: ["nhi", "pam", "wim"],
     identityScopes: ["nhi", "human"],
@@ -456,10 +473,10 @@ export const vendors: Vendor[] = [
     positioning:
       "Google Secret Manager is the cloud secret store on GCP. Same boundary as the other cloud secret stores: issuance and storage, not governance of every identity.",
     primaryCategoryIds: ["secrets-management"],
-    adjacentCategoryIds: ["nhi", "wim"],
+    adjacentCategoryIds: ["nhi", "wim", "siem", "soar", "malware-analysis", "threat-intelligence"],
     identityScopes: ["nhi"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Is GCP the only place secrets need to live?"],
+    openQuestions: ["Is GCP the only place secrets need to live?", "Google SecOps (SIEM/SOAR) and VirusTotal (file analysis) are separate buyers and budgets from Secret Manager."],
   }),
   vendor({
     id: "doppler",
@@ -618,7 +635,7 @@ export const vendors: Vendor[] = [
     website: "https://www.wiz.io/",
     positioning: "CNAPP vendor. Cloud entitlement conversations often happen here. That is adjacent budget to IGA, not a certification suite, unless a sourced claim says otherwise. Wiz markets a DSPM solution for cloud data security. Vendor-reported DSPM scope reviewed 2026-10-13.",
     primaryCategoryIds: ["cnapp", "cspm", "ciem"],
-    adjacentCategoryIds: ["nhi", "itdr", "adjacent-security", "cloud-vulnerability", "cloud-detection", "dspm"],
+    adjacentCategoryIds: ["acsp", "nhi", "itdr", "adjacent-security", "cloud-vulnerability", "cloud-detection", "dspm", "iac-security"],
     identityScopes: ["human", "nhi"],
     verificationStatus: "research_candidate",
     openQuestions: ["Is CIEM already entitled in the Wiz agreement?"],
@@ -632,7 +649,7 @@ export const vendors: Vendor[] = [
     positioning:
       "Endpoint and XDR vendor. The Falcon homepage retrieved 26 Oct 2026 describes endpoint detection and response as detecting and prioritizing malicious activity. Identity Protection is a module name on that page, so no ITDR cell is filled.",
     primaryCategoryIds: ["itdr", "endpoint-security"],
-    adjacentCategoryIds: ["workforce-identity", "itdr"],
+    adjacentCategoryIds: ["workforce-identity", "itdr", "xdr"],
     identityScopes: ["human"],
     verificationStatus: "research_candidate",
     openQuestions: ["Which identity SKU is on the quote, and is response in scope or only detection?"],
@@ -688,7 +705,7 @@ export const vendors: Vendor[] = [
     positioning:
       "Homepage retrieved 26 Oct 2026 describes endpoint and identity protection in one agent, and says the platform detects, contains, and responds. That detection sentence is not an endpoint-only cell and not an ITDR cell.",
     primaryCategoryIds: ["itdr", "endpoint-security"],
-    adjacentCategoryIds: ["adjacent-security"],
+    adjacentCategoryIds: ["adjacent-security", "xdr"],
     identityScopes: ["human"],
     verificationStatus: "research_candidate",
     openQuestions: ["Which SKU mentions identity, and is it on the current order form?"],
@@ -696,6 +713,22 @@ export const vendors: Vendor[] = [
 ];
 
 export const products: Product[] = [
+  product({
+    id: "anzenna-platform",
+    slug: "anzenna-platform",
+    vendorId: "anzenna",
+    name: "Anzenna AI DLP and Insider Risk",
+    positioning:
+      "Anzenna says its endpoint agent can block a sensitive prompt in Claude Desktop before it leaves the device. For insider investigations, the platform uses HR and activity data to show analysts how a file transfer compares with the employee’s history and peers.",
+    primaryCategoryIds: ["dlp", "insider-risk"],
+    adjacentCategoryIds: ["ai-data-security"],
+    deployment: ["unknown"],
+    identityScopes: ["human", "agent"],
+    availability: "unknown",
+    availabilityNote: "Anzenna describes both workflows publicly. Edition requirements and regional availability are unconfirmed.",
+    officialUrl: "https://www.anzenna.ai/",
+    useCaseIds: ["uc-sensitive-data"],
+  }),
   {
     id: "rapid7-mdr",
     slug: "rapid7-mdr",
@@ -1412,9 +1445,9 @@ export const products: Product[] = [
     deployment: ["open_source"],
     identityScopes: ["nhi"],
     availability: "generally_available",
-    availabilityNote: "The open-source scanner is documented. A commercial offering is not described in this seed.",
+    availabilityNote: "The open-source scanner is documented. The provider lists the Enterprise edition separately.",
     officialUrl: "https://github.com/trufflesecurity/trufflehog",
-    useCaseIds: ["uc-detect"],
+    useCaseIds: ["uc-detect", "uc-developer-endpoint"],
   }),
   product({
     id: "gitguardian",
@@ -1533,7 +1566,7 @@ export const products: Product[] = [
     name: "Wiz",
     positioning: "CNAPP. Cloud entitlement is a neighboring use case, not an IGA checklist.",
     primaryCategoryIds: ["cnapp", "cspm", "ciem"],
-    adjacentCategoryIds: ["nhi", "adjacent-security", "cloud-vulnerability", "cloud-detection"],
+    adjacentCategoryIds: ["nhi", "adjacent-security", "cloud-vulnerability", "cloud-detection", "acsp"],
     deployment: ["saas"],
     identityScopes: ["human", "nhi"],
     availability: "unknown",
@@ -1660,6 +1693,51 @@ export const events: CatalogEvent[] = [
     title: "Workday agrees to acquire C1",
     summary: "Workday signed a definitive agreement to acquire C1.ai (ConductorOne, Inc.) on 12 Oct 2026 and announced it on 13 Oct 2026. Expected to close by 31 Jan 2027, subject to customary closing conditions. Not the close; price not disclosed.",
     sourceId: "src-workday-c1-agree",
+  },
+  {
+    id: "evt-zscaler-crowdstrike-agree",
+    vendorId: "zscaler",
+    date: "2026-11-23",
+    kind: "acquisition",
+    title: "CrowdStrike agrees to acquire Zscaler",
+    summary: "Definitive all-stock agreement valuing Zscaler at about $43.9B. Expected to close in the second half of CrowdStrike's fiscal 2028, subject to Zscaler shareholder and regulatory approval. Not the close.",
+    sourceId: "src-crowdstrike-zscaler-agree",
+  },
+  {
+    id: "evt-crowdstrike-zscaler-agree",
+    vendorId: "crowdstrike",
+    date: "2026-11-23",
+    kind: "acquisition",
+    title: "Agreement to acquire Zscaler",
+    summary: "Definitive all-stock agreement, about $43.9B. Adds security service edge to Falcon once closed. Not the close.",
+    sourceId: "src-crowdstrike-zscaler-agree",
+  },
+  {
+    id: "evt-crowdstrike-fiddler-intent",
+    vendorId: "crowdstrike",
+    date: "2026-11-03",
+    kind: "acquisition",
+    title: "Intent to acquire Fiddler",
+    summary: "AI agent observability, planned as Falcon Observe (GA Q4 FY27 per CrowdStrike). Intent announced; no price or close disclosed.",
+    sourceId: "src-crowdstrike-fiddler",
+  },
+  {
+    id: "evt-hashicorp-authmind",
+    vendorId: "hashicorp",
+    date: "2026-11-12",
+    kind: "acquisition",
+    title: "IBM acquires AuthMind for Vault",
+    summary: "IBM says the AuthMind acquisition extends Vault to watch how credentials are used after issuance, aimed at AI agents. Close date and price not stated.",
+    sourceId: "src-ibm-authmind",
+  },
+  {
+    id: "evt-panw-applied-compute-agree",
+    vendorId: "palo-alto-networks",
+    date: "2026-11-18",
+    kind: "acquisition",
+    title: "Agreement to acquire Applied Compute",
+    summary: "Open-weight AI post-training and inference platform. All stock, $4.5B. Expected to close in PANW's fiscal Q3 2027. Not the close.",
+    sourceId: "src-panw-applied-compute",
   },
   {
     id: "evt-panw-agree",

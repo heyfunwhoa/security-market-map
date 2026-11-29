@@ -1,3 +1,4 @@
+import { readShortlist } from "./landscape-shortlist";
 import type { Category, Product, UseCase } from "./schema";
 
 /** Category membership never establishes capability support. */
@@ -9,6 +10,26 @@ export const SECRETS_COMPARISON_URL =
 
 export const DEVELOPER_ENDPOINT_COMPARISON_URL =
   "/compare?category=endpoint-control&use=uc-developer-endpoint&products=gitguardian-developer-endpoint,aikido-device-protection";
+
+/** Agentic endpoint products with recorded capability claims, in the order peers are offered. */
+const AGENTIC_ENDPOINT_PEERS = [
+  "bay-platform",
+  "crowdstrike-falcon-guardian",
+  "island-agentic-endpoint-posture",
+  "palo-alto-koi",
+  "knostic-kirin",
+  "backslash-agentic-endpoint",
+  "zenity-platform",
+] as const;
+
+/** Agentic endpoint comparison that starts with the given product; the compare page shows at most four. */
+export function agenticEndpointComparisonUrl(productId: string): string {
+  const ids = [productId, ...AGENTIC_ENDPOINT_PEERS.filter((id) => id !== productId)].slice(0, 4);
+  return `/compare?category=agentic-runtime&use=uc-agentic-endpoint&products=${ids.join(",")}`;
+}
+
+/** Agentic endpoint peers for the Bay product page, on the agentic endpoint capability set. */
+export const AGENTIC_ENDPOINT_COMPARISON_URL = agenticEndpointComparisonUrl("bay-platform");
 
 export function productsInCategory(products: Product[], categoryId: string) {
   return products.filter(
@@ -34,18 +55,11 @@ export function comparisonSelection(
   );
   const useCaseId =
     useCases.find((item) => item.id === params.use)?.id ??
-    useCases[0]?.id ??
+    (categoryId ? useCases[0]?.id : undefined) ??
     "";
   const candidates = productsInCategory(catalog.products, categoryId);
-  const raw =
-    typeof params.products === "string"
-      ? params.products
-      : categoryId
-        ? ""
-        : "c1-platform,opal-platform,sailpoint-isc,saviynt-eic";
-  const productIds = [...new Set(raw.split(",").map((id) => id.trim()))]
-    .filter((id) => candidates.some((product) => product.id === id))
-    .slice(0, 4);
+  const raw = typeof params.products === "string" ? params.products : "";
+  const productIds = readShortlist(raw, candidates.map((product) => product.id));
   return { categoryId, useCaseId, productIds };
 }
 
