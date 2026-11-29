@@ -18,6 +18,8 @@ import { notFound } from "next/navigation";
 import { AreaDiagram } from "@/components/area-diagram";
 import { CloudAppShortlist, DataSecurityShortlist } from "@/components/cloud-app-shortlist";
 import { ClaimList } from "@/components/claims";
+import { categoryHasNoSourcedClaims } from "@/lib/category-evidence";
+import { correctionUrl } from "@/lib/corrections";
 import { FlowStrip } from "@/components/category-map";
 import { PageIntro } from "@/components/chrome";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -65,6 +67,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     const current = claimsForSubject("product", productId).filter((claim) => claim.verificationStatus !== "superseded");
     return current.length === 0 ? "No sourced claim yet" : `${current.length} ${current.length === 1 ? "claim" : "claims"}`;
   };
+  const noSourcedClaims = categoryHasNoSourcedClaims(category.id, products, catalog.claims);
   const sourcingLabel = categoryClaims.length > 0
     ? "The description, buyer question, owner, budget, triggers, outcomes, workflow, and illustrative flow are the map's wording. The sourced sentences are the claims below."
     : "The description, buyer question, owner, budget, triggers, outcomes, workflow, and illustrative flow are the map's wording. No source is attached to them yet.";
@@ -89,6 +92,39 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       </nav>
       {category.id === "endpoint-security" && <EndpointEvaluationGuide />}
       {category.id === "ciam" && <CiamEvaluationGuide />}
+      {noSourcedClaims ? (
+        <section aria-labelledby="category-empty" className="mt-6 grid overflow-hidden rounded-xl border border-dashed border-stone-500 md:grid-cols-2">
+          <div className="p-5">
+            <h2 id="category-empty" className="text-xl font-semibold">No sourced claims here yet</h2>
+            <p className="mt-2 text-sm leading-6">
+              The map lists {products.length} {products.length === 1 ? "product" : "products"} in this category but has no sourced claim for any of them. Every capability is Unknown until someone adds a source.
+            </p>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              The definition and buyer question above are the map&apos;s own framing. They don&apos;t depend on any vendor.
+            </p>
+            <a
+              href={correctionUrl({ path: `/categories/${category.slug}`, title: `Source for ${category.name}`, record: `category:${category.id}` })}
+              className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              data-print="hide"
+            >
+              Suggest a source
+            </a>
+          </div>
+          <div className="border-t border-dashed border-stone-500 bg-card p-5 md:border-t-0 md:border-l">
+            <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Meanwhile, nearby categories</h3>
+            <ul className="mt-2">
+              {adjacent.slice(0, 4).map((item) => (
+                <li key={item.id}>
+                  <Link href={`/categories/${item.slug}`} className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">{item.name}</Link>
+                </li>
+              ))}
+            </ul>
+            {domains[0] ? (
+              <Link href={`/domains/${domains[0].slug}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">Back to {domains[0].name}</Link>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
       <section className="mt-4" aria-labelledby="category-products">
         <h2 id="category-products" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">Primary products</h2>
         {products.length === 0 ? (
