@@ -89,7 +89,7 @@ Merged comparison preset `secrets-three` only opens `/compare` for `infisical`, 
 | Security Market Map | Add this candidate research brief | Evidence and requirements for subsequent manual typed-catalog review |
 | Joy Index | Add a linked learning/research reference | Reuse concepts and original sources without a second vendor database |
 | Builder Academy | Defer lesson implementation | Potential storage/rotation/detection teaching topic; owner review first |
-| Detector Coverage Atlas | Defer | No detector-level methodology or tested coverage in this research |
+| Secret Scanning Atlas | Defer | No detector-level methodology or tested coverage in this research |
 | Career Command Center | Defer | Public reference available; no private interview-store changes |
 | Account Signal Engine | No change | Vendor capability does not establish account-specific buying intent |
 | GTM Revenue OS | No change | No validated segment economics or forecast inputs |

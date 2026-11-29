@@ -76,7 +76,7 @@ Every AWS concept/product card should include:
 - **Current /learn route:** already supports Cedar Ridge guided/reference views. The references above can deepen it after editorial and schema review.
 - **Builder Academy:** proposed future owner of sequenced lessons, exercises and progress; link canonical evidence, don't clone a vendor catalog. Repository connection/path still needs confirmation.
 - **GTM Revenue OS:** proposed future owner of fictional CISO discovery, account plans, business-case exercises.
-- **Detector Coverage Atlas:** only reviewed detector/analyzer behavior, not untested product marketing assertions.
+- **Secret Scanning Atlas:** only reviewed detector/analyzer behavior, not untested product marketing assertions.
 
 ## Smallest next increments
 

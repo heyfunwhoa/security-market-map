@@ -25,7 +25,7 @@
 - [ ] OCSF-compatible synthetic event schema for lab telemetry (not raw customer logs)
 - [ ] RSS/source ingestion with explicit domain and licensing allowlist; CISA KEV, OSV, NVD, GHSA adapters and alias resolution
 - [ ] RAG with grounded citations, confidence and refusal to fill unknown gaps
-- [ ] Read consumers: Detector Coverage Atlas, research console, GTM Revenue OS and Account Signal Engine through explicit contracts
+- [ ] Read consumers: Secret Scanning Atlas, research console, GTM Revenue OS and Account Signal Engine through explicit contracts
 - [ ] Rate-limited notifications for meaningful source changes; review before publication
 - [ ] Evaluation harness for incorrect links, stale claims, actor attribution and generated summaries
 

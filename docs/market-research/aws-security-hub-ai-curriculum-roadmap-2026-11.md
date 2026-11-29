@@ -134,7 +134,7 @@ These weeks describe a **curriculum sequencing model**, not a commitment or asyn
 
 **Builder Academy** (future approved owner): lesson UI, practice mode, checkpoints, assessments, review schedule, labs; consume stable catalog IDs and source links after auditing its current conventions, with no automatic cross-repo writes in this phase.
 
-**Detector Coverage Atlas:** only specific detector behavior measured/tested, not marketing equivalence; link to appropriate reviewed evidence.
+**Secret Scanning Atlas:** only specific detector behavior measured/tested, not marketing equivalence; link to appropriate reviewed evidence.
 
 **GTM Revenue OS:** fictional CISO discovery, sales play, competitive objection, proof-of-value and economics exercises; avoid private accounts here.
 

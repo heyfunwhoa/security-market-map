@@ -1,6 +1,6 @@
 # Kingfisher: open-source secrets detection and credential response
 
-Reviewed: 2026-10-30. **Evidence level: upstream publisher documentation, not independently evaluated.** Canonical vendor `mongodb`, product `kingfisher`, already present in the Market Map secrets sweep. Do not create another vendor/product entry. Technical detector and rule coverage belongs in Detector Coverage Atlas.
+Reviewed: 2026-10-30. **Evidence level: upstream publisher documentation, not independently evaluated.** Canonical vendor `mongodb`, product `kingfisher`, already present in the Market Map secrets sweep. Do not create another vendor/product entry. Technical detector and rule coverage belongs in Secret Scanning Atlas.
 
 ## Product identity and positioning
 MongoDB-maintained Kingfisher is an Apache-2.0-licensed, Rust-based open-source secrets scanner. Its current upstream README documents a broader end-to-end workflow: **Detect → Validate → Map → Triage → Revoke**. This is a workflow of distinct controls, not proof that every provider and credential supports every stage.
@@ -40,7 +40,7 @@ Source: https://github.com/mongodb/kingfisher
 
 ## Cross-repository ownership contract
 - **Security Market Map** owns `mongodb` vendor and `kingfisher` product identity, architecture overview, buyers, ownership, categories, source links and high-level positioning.
-- **Detector Coverage Atlas** owns pinned upstream rule inventory, individual detector signatures/IDs, analyzer connections, validation evidence, scanner versions, comparable scan surfaces and explicit Unknown/not_evaluated states.
+- **Secret Scanning Atlas** owns pinned upstream rule inventory, individual detector signatures/IDs, analyzer connections, validation evidence, scanner versions, comparable scan surfaces and explicit Unknown/not_evaluated states.
 - Cross-links use canonical IDs `mongodb` / `kingfisher`; no duplicated editable rule catalog, no invented side-by-side coverage.
 - The Atlas currently has Kingfisher registered with `not_evaluated` scanner coverage. Do not silently promote it to supported when only a doc or source registry is added.
 

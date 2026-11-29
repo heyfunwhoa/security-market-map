@@ -17,7 +17,7 @@ Create one independently owned **Security Intelligence service** after this cont
 
 - **Security Market Map:** enriches security-category explanations using sourced incidents and controls; owns market categories and vendor comparisons, not incidents.
 - **Builder Academy / labs:** receives public, reviewed evidence and builds synthetic teaching exercises; no live malware, exploits or customer data.
-- **Detector Coverage Atlas:** optional later linkage from incident behaviors to *documented* detectors, not claims of prevention.
+- **Secret Scanning Atlas:** optional later linkage from incident behaviors to *documented* detectors, not claims of prevention.
 - **Account Signal Engine:** optional downstream company-event relevance; never convert public breaches to buying intent without separate judgment and identity resolution.
 - **Research Command Center, competitive intelligence, GTM Revenue OS:** optional later read consumers, each with its own interpretation layer.
 - **Joy Index:** private progress/reflections, completely outside public ingestion and publishing.
