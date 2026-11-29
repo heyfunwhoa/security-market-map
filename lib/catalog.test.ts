@@ -28,6 +28,48 @@ describe("catalog integrity", () => {
     expect(catalogProblems(catalog)).toEqual([]);
   });
 
+  it("keeps the workstation shortlist attached to its product providers and scoped evidence", () => {
+    const expected = {
+      "limacharlie-binlib": "limacharlie",
+      "reversinglabs-spectra-analyze": "reversinglabs",
+      "carbon-black-cloud-enterprise-edr": "broadcom",
+      "microsoft-defender-for-endpoint": "microsoft",
+      "cisco-secure-endpoint": "cisco",
+      "crowdstrike-platform": "crowdstrike",
+      "cortex-aes": "palo-alto-networks",
+      "socket-firewall": "socket",
+      "stairwell-platform": "stairwell",
+      "aikido-device-protection": "aikido",
+      "aikido-safe-chain": "aikido",
+      "trufflehog": "truffle-security",
+      "trufflehog-enterprise": "truffle-security",
+    };
+    const candidates = catalog.products.filter((product) => product.useCaseIds.includes("uc-developer-endpoint"));
+    for (const [id, provider] of Object.entries(expected)) {
+      expect(candidates.find((product) => product.id === id)?.vendorId).toBe(provider);
+      expect(catalog.claims.some((claim) => claim.subjectType === "product" && claim.subjectId === id)).toBe(true);
+    }
+    expect(evidenceCell(catalog.claims, "socket-firewall", "cap-file-retrohunt", catalog.asOf).status).toBe("unknown");
+    expect(evidenceCell(catalog.claims, "limacharlie-binlib", "cap-file-retrohunt", catalog.asOf).status).toBe("evidenced");
+    expect(catalog.events.find((event) => event.id === "evt-binlib-general-availability")?.date).toBe("2023-08-08");
+  });
+
+  it("keeps a package lookback distinct from stored files and device sightings", () => {
+    const cell = (product: string, capability: string) =>
+      evidenceCell(catalog.claims, product, capability, catalog.asOf, catalog.sources);
+    expect(cell("crowdstrike-platform", "cap-dev-package-lookback").status).toBe("evidenced");
+    expect(cell("crowdstrike-platform", "cap-file-retrieval").status).toBe("unknown");
+    expect(cell("aikido-device-protection", "cap-dev-package-lookback").status).toBe("unknown");
+    for (const product of ["microsoft-defender-for-endpoint", "reversinglabs-spectra-analyze"]) {
+      expect(cell(product, "cap-file-retrieval").status).toBe("evidenced");
+    }
+    expect(cell("carbon-black-cloud-enterprise-edr", "cap-file-device-history").status).toBe("evidenced");
+    const prior = cell("limacharlie-binlib", "cap-file-retrieval").claims[0];
+    const added = cell("microsoft-defender-for-endpoint", "cap-file-retrieval").claims[0];
+    expect(prior.lastCheckedAt).toBe("2026-11-23");
+    expect(added.lastCheckedAt).toBe("2026-11-24");
+  });
+
   it("reserves verified for an independent public standard", () => {
     const verified = catalog.claims.filter((claim) => claim.verificationStatus === "verified");
     expect(verified.map((claim) => claim.id).sort()).toEqual(["claim-owasp-nhi", "claim-owasp-nhi-top10"]);
@@ -166,6 +208,19 @@ describe("catalog integrity", () => {
     expect(byId["soc-lead"].id).not.toBe(byId["soc-analyst"].id);
     expect(byId["data-security"].id).not.toBe(byId.privacy.id);
     expect(byId["digital-forensics"].id).not.toBe(byId["incident-response"].id);
+    expect(byId["detection-engineer"].aliases).toEqual(
+      expect.arrayContaining(["Security automation engineer", "LC-PER-04"]),
+    );
+    expect(byId["soc-lead"].aliases).toEqual(expect.arrayContaining(["LC-AUD-03 (ops seat)"]));
+    expect(byId["detection-engineer"].aliases).toEqual(
+      expect.arrayContaining(["Lead SecOps", "LC use case: SecOps engineering"]),
+    );
+    expect(byId.appsec.aliases).toEqual(expect.arrayContaining(["LC use case: code security"]));
+    expect(byId["cloud-sec"].aliases).toEqual(expect.arrayContaining(["LC use case: cloud security"]));
+    expect(byId["incident-response"].aliases).toEqual(
+      expect.arrayContaining(["LC use case: incident response"]),
+    );
+    expect(byId["threat-hunter"].aliases).toEqual(expect.arrayContaining(["LC use case: threat hunting"]));
     expect(new Set(catalog.personas.map((persona) => persona.id)).size).toBe(catalog.personas.length);
   });
 
@@ -244,12 +299,18 @@ describe("catalog integrity", () => {
       "cap-cspm",
       "cap-endpoint-detect",
       "cap-backup-restore",
+      "cap-dlp",
       // Developer endpoint research slice (PR #111): vendor-published claims only.
       "cap-dev-local-secret-scan",
       "cap-dev-package-install-policy",
+      "cap-dev-package-lookback",
       "cap-dev-ai-tool-hook",
       "cap-dev-ai-usage-inventory",
       "cap-dev-honeytoken",
+      "cap-file-retrohunt",
+      "cap-file-retrieval",
+      "cap-file-device-history",
+      "cap-workstation-packages",
     ]);
     const outside = catalog.capabilities.filter((capability) => {
       const category = catalog.categories.find((item) => item.id === capability.categoryId);
@@ -273,6 +334,7 @@ describe("catalog integrity", () => {
     );
     expect(evidenceCell(catalog.claims, "crowdstrike-identity", "cap-itdr", "2026-10-26").status).toBe("unknown");
     expect(evidenceCell(catalog.claims, "proofpoint", "cap-dlp", "2026-10-26").status).toBe("unknown");
+    expect(evidenceCell(catalog.claims, "anzenna-platform", "cap-dlp", "2026-11-27").status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "gitguardian-developer-endpoint", "cap-dev-local-secret-scan", "2026-10-30").status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "gitguardian-developer-endpoint", "cap-dev-package-install-policy", "2026-10-30").status).toBe("unknown");
     expect(evidenceCell(catalog.claims, "kingfisher", "cap-dev-local-secret-scan", "2026-10-30").status).toBe("unknown");
@@ -510,7 +572,7 @@ describe("catalog integrity", () => {
     expect(evidenceCell(catalog.claims, "tenable", "cap-vm", "2026-10-26").status).toBe("unknown");
     expect(evidenceCell(catalog.claims, "snyk", "cap-sca", "2026-10-26").status).toBe("unknown");
     expect(evidenceCell(catalog.claims, "qualys", "cap-vm", "2026-10-26").status).toBe("unknown");
-    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(35);
+    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(41);
   });
 
   it("keeps newly sourced field sentences off product cells, rosters, and statistics", () => {
@@ -597,7 +659,7 @@ describe("catalog integrity", () => {
       ).toBe(false);
     }
     expect(evidenceCell(catalog.claims, "tenable", "cap-vm", "2026-10-27").status).toBe("unknown");
-    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(35);
+    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(41);
   });
 
   it("keeps the next retrieved field sentences off rosters, scores, and statistics", () => {
@@ -675,7 +737,7 @@ describe("catalog integrity", () => {
       expect(bounded, banned).not.toContain(banned);
     }
     expect(evidenceCell(catalog.claims, "tenable", "cap-vm", "2026-10-27").status).toBe("unknown");
-    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(35);
+    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(41);
   });
 
   it("keeps the identity, exposure, and AppSec sentences off cells, rosters, and prices", () => {
@@ -743,7 +805,7 @@ describe("catalog integrity", () => {
     }
     expect(evidenceCell(catalog.claims, "snyk", "cap-sca", "2026-10-27").status).toBe("unknown");
     expect(evidenceCell(catalog.claims, "tenable", "cap-vm", "2026-10-27").status).toBe("unknown");
-    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(35);
+    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(41);
     for (const subjectId of ["endpoint-security", "security-ratings", "dast"]) {
       expect(
         catalog.claims.some((claim) => claim.subjectType === "category" && claim.subjectId === subjectId),
@@ -790,7 +852,7 @@ describe("catalog integrity", () => {
     for (const banned of ["magic quadrant", "snyk", "checkmarx", "semgrep", "wiz", "orca", "illumio"]) {
       expect(bounded, banned).not.toContain(banned);
     }
-    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(35);
+    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(41);
   });
 
   it("keeps the workforce, simulation, and posture sentences off cells, scores, and prices", () => {
@@ -804,7 +866,10 @@ describe("catalog integrity", () => {
       "claim-forrester-sspm-20220819",
     ];
     expect(catalog.claims.find((claim) => claim.id === "claim-gartner-workforce-am-20250424")?.confidence).toBe("low");
-    expect(catalog.claims.filter((claim) => claim.subjectType === "category" && claim.subjectId === "workforce-identity")).toHaveLength(2);
+    const originalWorkforceIds = catalog.claims
+      .filter((claim) => claim.subjectType === "category" && claim.subjectId === "workforce-identity" && claim.lastCheckedAt === "2026-10-27")
+      .map((claim) => claim.id);
+    expect(new Set(originalWorkforceIds)).toEqual(new Set(ids.slice(0, 2)));
     for (const id of ids) {
       const claim = catalog.claims.find((item) => item.id === id);
       expect(claim, id).toBeDefined();
@@ -831,7 +896,7 @@ describe("catalog integrity", () => {
     }
     expect(catalog.claims.filter((claim) => claim.subjectType === "category" && claim.subjectId === "dast")).toHaveLength(0);
     expect(catalog.claims.filter((claim) => claim.subjectType === "category" && claim.subjectId === "security-ratings")).toHaveLength(0);
-    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(35);
+    expect(catalog.relationships.filter((relationship) => relationship.type === "direct_competitor")).toHaveLength(41);
   });
 });
 
@@ -984,10 +1049,12 @@ describe("budget and territory", () => {
 });
 
 describe("staleness", () => {
-  it("flags the KuppingerCole NHI note as stale", () => {
+  // Tests the rule with fixed dates, so rechecking the source (which refreshes retrievedAt) cannot break it.
+  it("flags the KuppingerCole NHI note as stale once its review window passes", () => {
     const source = catalog.sources.find((item) => item.id === "src-kc-nhi");
     expect(source).toBeTruthy();
-    expect(isSourceStale(source!, catalog.asOf)).toBe(true);
+    expect(isSourceStale(source!, source!.retrievedAt)).toBe(false);
+    expect(isSourceStale(source!, "2099-01-01")).toBe(true);
   });
 });
 

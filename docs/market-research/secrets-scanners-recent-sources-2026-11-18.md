@@ -86,39 +86,39 @@ The Atlas counts 456 *reported* Kingfisher rules at v2.19.1, excluding 47 hidden
 
 | Record | Today | Evidence | Proposal |
 | --- | --- | --- | --- |
-| `betterleaks.vendorId` = `aikido`; `src-secrets-sweep-betterleaks.publisher` = "Aikido Security" | Aikido shown as vendor and publisher | README: maintained by the Gitleaks makers, development *supported by* Aikido. LICENSE copyright: Zachary Rice. **Aikido's own page:** "governed independently, sponsored by Aikido without being dependent on it", and Aikido's platform "runs the Betterleaks engine". | Model Betterleaks as an independent project with Aikido as **sponsor and commercial user**, not an Aikido product. Publisher should be the Betterleaks project. Still unknown: who owns the `betterleaks` GitHub org. |
+| `betterleaks.vendorId` = `aikido`; `src-secrets-sweep-betterleaks.publisher` = "Aikido Security" | Aikido shown as vendor and publisher | README: maintained by the Gitleaks makers, development *supported by* Aikido. LICENSE copyright: Zachary Rice. **Aikido's own page:** independently governed and sponsored by Aikido, and Aikido's platform uses the Betterleaks engine. | Model Betterleaks as an independent project with Aikido as **sponsor and commercial user**, not an Aikido product. Publisher should be the Betterleaks project. Still unknown: who owns the `betterleaks` GitHub org. |
 | `gitleaks` | "Review maintenance status separately" | README since 2026-05-21: feature complete, security patches only. No tag since 2026-03-12. | Record maintenance status with this source and date. |
 | `betterleaks.positioning` | "Configurable scanner for exposed secrets." | Validation is already in v1.x (229 rules in v1.10.1). Analysis and revocation exist only in v2 pre-releases. | Mention v1 validation. Keep analysis and revocation out of published capabilities until v2.0.0 is stable. |
 | `kingfisher-oss-deep-dive-2026-10-30.md` | No rule lineage | v2.0.0 CHANGELOG (catalog built on Betterleaks plus Veles) | Add lineage, so overlap with Betterleaks isn't read as independent confirmation. |
 
 ## Third-party and press sources (read 2026-11-18)
 
-Each page was downloaded directly and read as text. Dates are the page's own `datePublished`. Quotes are verbatim and 25 words or fewer. None of these is a neutral source: each row says who published it and why that matters.
+Each page was downloaded directly and read as text. Dates are the page's own `datePublished`. Reuse rights for these pages are unknown, so they are paraphrased and linked, with at most one short quote per source. None of these is a neutral source: each row says who published it and why that matters. Figures rechecked 2026-11-28.
 
 ### MongoDB guest post: Gitee scan with TruffleHog and Kingfisher
 
 [Scanning 7.25 Million Public Repositories on China's Largest Git Platform for Secrets](https://www.mongodb.com/company/blog/technical/scanning-7-point-25-million-public-repositories-chinas-largest-git-platform-for-secrets). MongoDB blog, published 2026-10-28.
 
-- **Who:** "This guest post by independent security researcher Ben Zimmermann was developed in collaboration with the Kingfisher team at MongoDB." Compute was paid by "the $5,000 compute-credit sponsorship from Modal".
-- **What:** 7,256,531 public Gitee repositories, scanned with both tools, over "roughly one month". Each tool kept only credentials it confirmed live (TruffleHog `--only-verified`, Kingfisher `--only-valid`).
-- **Result:** "26,400 unique verified-live credentials", deduplicated by secret value. "TruffleHog 12,737 / Kingfisher 14,664 / Caught by both 1,001" (the totals reconcile: 12,737 + 14,664 − 1,001 = 26,400).
-- **Coverage was complementary.** The post says "Either scanner alone would have caught only about half of these credentials." TruffleHog led on Alibaba Cloud keys (9,428 vs 993). Kingfisher led on DeepSeek, OpenAI, HuggingFace and "Chinese-AI services like Zhipu (1,489 vs. 0) that TruffleHog has no detector for."
+- **Who:** a guest post by independent researcher Ben Zimmermann, written with MongoDB's Kingfisher team. Modal sponsored $5,000 of compute.
+- **What:** 7,256,531 public Gitee repositories, scanned with both tools, over about a month. Each tool kept only credentials it confirmed live (TruffleHog `--only-verified`, Kingfisher `--only-valid`).
+- **Result:** 26,400 unique verified-live credentials, deduplicated by secret value: TruffleHog 12,737, Kingfisher 14,664, both 1,001 (12,737 + 14,664 − 1,001 = 26,400).
+- **Coverage was complementary.** The post says either scanner alone would have caught about half. TruffleHog led on Alibaba Cloud keys (9,428 vs 993). Kingfisher led on DeepSeek, OpenAI, HuggingFace and Chinese AI services such as Zhipu (1,489 vs 0), which the post says TruffleHog has no detector for.
 - **TruffleHog relevance:**
   - The post compares its density with Truffle Security's 5.6M-repository GitLab scan.
-  - It notes "stripping our findings to TruffleHog-only puts Gitee at 1.76 per 1,000 repos" (vs 3.64 combined).
-  - It concludes TruffleHog's library "skews toward Western vendors".
+  - TruffleHog-only findings work out to 1.76 per 1,000 repositories, against 3.64 combined.
+  - It concludes TruffleHog's detector library leans toward Western providers.
   - This is a concrete, sourced detector gap (Chinese AI and cloud providers) that the Detector Coverage Atlas could check.
 - **Limits:**
   - Both tools ran from `:latest` images, so versions aren't recorded.
-  - The research was done "in collaboration with" Kingfisher's team and published by MongoDB.
-  - Disclosure: vendors were emailed; "revocation status for the disclosed credentials has not yet been confirmed."
+  - The research was done with Kingfisher's team and published by MongoDB.
+  - Disclosure: affected vendors were emailed; revocation had not been confirmed at publication.
 
 ### Hands-on tests (planted fake keys, verification off)
 
 | Source | Published / run | Versions | Result | Limits |
 | --- | --- | --- | --- | --- |
-| [CybeDefend](https://www.cybedefend.com/en/blog/open-source-secret-scanning-tools) | 2026-10-29 / run "On 29 October 2026" | Betterleaks 1.9.0, Gitleaks 8.30.1, Kingfisher 2.14.0, TruffleHog 3.99.7 | Of 12 planted: Betterleaks 12, Gitleaks 10, Kingfisher 10, TruffleHog 9. TruffleHog missed "Google API key, JWT signing secret, Django password". | One small repo, default rules. "Live verification, the feature TruffleHog and Kingfisher are built around, cannot be tested with fake keys." CybeDefend sells AppSec tooling but "is not one of the six scanners". |
-| [DevToolLab](https://devtoollab.com/blog/best-secret-scanning-tools) | 2026-09-24 | Betterleaks 1.8.1, Kingfisher 2.7.0, Gitleaks 8.30.1, TruffleHog 3.97.9 | Of 10 planted: TruffleHog 10, the other three 9 each. "TruffleHog from Truffle Security was the only scanner to catch all ten secrets." | One small repo; no affiliation statement found |
+| [CybeDefend](https://www.cybedefend.com/en/blog/open-source-secret-scanning-tools) | 2026-10-29 / run the same day | Betterleaks 1.9.0, Gitleaks 8.30.1, Kingfisher 2.14.0, TruffleHog 3.99.7 | Of 12 planted: Betterleaks 12, Gitleaks 10, Kingfisher 10, TruffleHog 9. TruffleHog missed a Google API key, a JWT signing secret and a Django password. | One small repo, default rules. The authors note fake keys can't test live verification. CybeDefend sells AppSec tooling but isn't one of the scanners tested. |
+| [DevToolLab](https://devtoollab.com/blog/best-secret-scanning-tools) | 2026-09-24 | Betterleaks 1.8.1, Kingfisher 2.7.0, Gitleaks 8.30.1, TruffleHog 3.97.9 | Of 10 planted: TruffleHog 10, the other three 9 each. | One small repo; no affiliation statement found |
 
 **The two tests rank TruffleHog last and first.** With 10–12 fake keys, one or two misses decide the order. Neither test is evidence of general detection quality, and neither can test live verification. Record both, or neither.
 
@@ -126,14 +126,13 @@ Each page was downloaded directly and read as text. Dates are the page's own `da
 
 | Source | Published | Passage | Note |
 | --- | --- | --- | --- |
-| [Aikido, "Best Secret Scanning Tools in 2026"](https://www.aikido.dev/blog/top-secret-scanning-tools) | modified 2026-09-27 (no published date in page metadata) | "It's MIT-licensed, governed independently, sponsored by Aikido without being dependent on it, and maintained by Rice alongside three other engineers" | **Aikido's own statement** that it sponsors, not owns, Betterleaks |
-| same | same | Aikido's platform "runs the Betterleaks engine for detection" | Aikido is a commercial **user** of Betterleaks as well as its sponsor |
-| [Stéphane Robert, Betterleaks guide](https://www.stephane-robert.info/en/docs/devsecops/code-dependencies/betterleaks/) | 2026-10-29 | "written by the Gitleaks team … its development is backed by Aikido Security" | Independent technical guide (a free training site), consistent with the README |
-| [CybeDefend](https://www.cybedefend.com/en/blog/open-source-secret-scanning-tools) | 2026-10-29 | Betterleaks is "a new MIT project created in February 2026 by the people who made Gitleaks, whose development is supported by Aikido Security" | Consistent |
+| [Aikido, "Best Secret Scanning Tools in 2026"](https://www.aikido.dev/blog/top-secret-scanning-tools) | modified 2026-09-27 (no published date in page metadata) | Betterleaks is MIT-licensed and "governed independently", sponsored by Aikido but not dependent on it | **Aikido's own statement** that it sponsors, not owns, Betterleaks |
+| same | same | Aikido's platform uses the Betterleaks engine for detection | Aikido is a commercial **user** of Betterleaks as well as its sponsor |
+| [Stéphane Robert, Betterleaks guide](https://www.stephane-robert.info/en/docs/devsecops/code-dependencies/betterleaks/) | 2026-10-29 | Written by the Gitleaks team, with development backed by Aikido | Independent technical guide (a free training site), consistent with the README |
+| [CybeDefend](https://www.cybedefend.com/en/blog/open-source-secret-scanning-tools) | 2026-10-29 | A new MIT project from February 2026, by the Gitleaks makers, with development supported by Aikido | Consistent |
 
 **Competitor statements that name Truffle Security.** These are recorded, not verified; the owner should review them.
-- **Rice's employment:** Aikido's page says "Rice joined Truffle Security in 2023, where his focus shifted to TruffleHog". It also says he "lost full control over the repo and name" of Gitleaks. DevToolLab reports the same, citing a 12 March 2026 post by Rice. This note doesn't record Rice's current employer: search summaries elsewhere call him Aikido's "Head of Secrets Scanning", and BleepingComputer, which would settle it, returned HTTP 403 to automated download.
-- **TruffleHog weaknesses:** Aikido's page lists, among others, "Entropy-based filtering produces more noise" and "Generic and custom credential types aren't detected by default". Aikido is a competitor. These claims weren't checked against TruffleHog's documentation.
+- **TruffleHog weaknesses:** Aikido's page says TruffleHog's entropy filtering is noisier and that generic and custom credential types aren't detected by default. Aikido is a competitor. These claims weren't checked against TruffleHog's documentation.
 
 ## Gaps and leads
 
@@ -147,9 +146,9 @@ Each page was downloaded directly and read as text. Dates are the page's own `da
 - **Detector Coverage Atlas:** no change from this note. The v2 preview already covers rule-level impact.
 - **TruffleHog positioning (owner's call):**
   - Kingfisher's comparison page marks TruffleHog OSS ❌ for built-in revocation and reports more network requests during scans.
-  - Aikido's page lists TruffleHog "pain points" and states Rice's 2023 move to Truffle Security.
+  - Aikido's page lists TruffleHog weaknesses.
   - These are competitors' claims, recorded as such. Whether to respond is a separate decision.
 - **Detector Coverage Atlas, follow-up done 2026-11-18:** TruffleHog (pinned catalog and current `main`) has no detector for Z.ai/Zhipu, Kimi/Moonshot or MiniMax. Betterleaks and Kingfisher detect and validate all three. Details are in the atlas note `docs/market-research/trufflehog-gaps-chinese-ai-providers.md` (branch `claude/vigilant-volta-b65gar`). TruffleHog does have Alibaba, DeepSeek, OpenAI and HuggingFace detectors, so the post's lower TruffleHog counts for those are coverage differences, not missing detectors.
-- **Other consumers** (interview prep, sales, revenue): no update. Nothing here is account-specific.
+- **Other consumers** (sales, revenue): no update. Nothing here is account-specific.
 
-Rights: short quotes (25 words or fewer) from MIT (Gitleaks, Betterleaks) and Apache-2.0 (Kingfisher) repositories, with links. Next review: when Betterleaks v2.0.0 ships, when Gitleaks tags a release, or by 2026-12-18.
+Rights: quotes come from MIT (Gitleaks, Betterleaks) and Apache-2.0 (Kingfisher) repositories, with links. Third-party web pages are paraphrased. Recheck 2026-11-28: Gitleaks newest tag still v8.30.1; Betterleaks newest stable still v1.10.1, pre-releases now at v2.0.0-rc.16, no v2.0.0. Next review: when Betterleaks v2.0.0 ships, when Gitleaks tags a release, or by 2026-12-18.

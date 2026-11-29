@@ -3,7 +3,7 @@ id: "secrets-detection"
 type: "category"
 name: "Secrets detection and remediation"
 layer: "core"
-vendors: 65
+vendors: 66
 ---
 
 # Secrets detection and remediation
@@ -33,9 +33,9 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-- Truffle Security: TruffleHog finds secrets and can verify whether detectors recognize them as live. That is detection, not vaulting and not NHI governance.
-- GitGuardian: Secrets detection vendor. On the detection shortlist beside TruffleHog and GitHub secret scanning. No capability is checked in this seed.
-- GitHub: GitHub secret scanning and push protection are source-control controls. GitHub is part of Microsoft, and this product is still not Entra ID Governance.
+- Truffle Security: Truffle Security builds TruffleHog for secrets detection. Forager lets a company review verified API keys associated with its email domain from public GitHub commits and npm releases.
+- GitGuardian: GitGuardian helps security teams find exposed credentials. Public Monitoring connects findings in public developer activity to the company using its developer, organization and other attribution signals.
+- GitHub: GitHub, part of Microsoft, offers secret scanning and push protection. Its enterprise public monitoring can link credentials found elsewhere on public GitHub to the company through membership or a verified email domain.
 - Gitleaks: Open-source secret scanner. Detection only in this map. Validity verification is not asserted.
 - Cycode: Application security platform often shortlisted for secrets detection and ASPM. Scanner behavior is unverified in this seed.
 - GitLab: Publisher or maintainer of GitLab Secret Detection. Research candidate; see product-level evidence and scope.
@@ -54,7 +54,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - CodeAnt AI: Publisher or maintainer of CodeAnt AI secrets detection. Research candidate; see product-level evidence and scope.
 - ripsecrets project: Publisher or maintainer of ripsecrets. Research candidate; see product-level evidence and scope.
 - shhgit project: Publisher or maintainer of shhgit. Research candidate; see product-level evidence and scope.
-- ReversingLabs: Publisher or maintainer of ReversingLabs secrets detection. Research candidate; see product-level evidence and scope.
+- ReversingLabs: ReversingLabs provides secrets detection in software artifacts and Spectra Analyze for malware analysis and retrospective file hunting.
 - Postman: Publisher or maintainer of Postman Secret Scanner. Research candidate; see product-level evidence and scope.
 - Black Duck: Publisher of a secrets-scanning datasheet for source code and infrastructure-as-code. The catalog still has a separate synopsys shortlist record. This pass does not merge those names.
 - OpenText: Publisher of the OpenText SAST documentation that describes a secrets analyzer. The product name on that documentation set is Fortify. This record does not establish a rename history.
@@ -101,6 +101,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Teleskope
 - Sentra
 - Strac
+- Thinkst Applied Research
 
 ## What buyers do instead
 

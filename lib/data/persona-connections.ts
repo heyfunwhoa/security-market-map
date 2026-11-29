@@ -7,6 +7,11 @@ import type { UseCaseSeatsInput } from "../schema";
  */
 export const useCaseSeats: UseCaseSeatsInput[] = [
   {
+    useCaseId: "uc-email-fraud-response",
+    seatIds: ["it-security", "soc-analyst", "incident-response", "it-operations", "security-architect", "procurement"],
+    likelyBudgetSeatIds: ["it-security", "soc-lead"],
+  },
+  {
     useCaseId: "uc-jml",
     seatIds: ["iga-owner", "security-architect", "grc-owner", "hr-people"],
     likelyBudgetSeatIds: ["iga-owner", "grc-owner"],
@@ -16,6 +21,21 @@ export const useCaseSeats: UseCaseSeatsInput[] = [
     useCaseId: "uc-jit",
     seatIds: ["pam-owner", "it-operations", "soc-lead", "iga-owner"],
     likelyBudgetSeatIds: ["pam-owner", "identity-security"],
+  },
+  {
+    useCaseId: "uc-retrospective-threat-hunting",
+    seatIds: ["threat-hunter", "threat-intel", "soc-lead"],
+    likelyBudgetSeatIds: ["soc-lead"],
+  },
+  {
+    useCaseId: "uc-file-incident-scoping",
+    seatIds: ["incident-response", "digital-forensics", "soc-lead"],
+    likelyBudgetSeatIds: ["soc-lead"],
+  },
+  {
+    useCaseId: "uc-alert-investigation",
+    seatIds: ["soc-lead", "soc-analyst", "incident-response", "threat-intel", "detection-engineer"],
+    likelyBudgetSeatIds: ["soc-lead"],
   },
   {
     useCaseId: "uc-detect",
@@ -94,6 +114,11 @@ export const useCaseSeats: UseCaseSeatsInput[] = [
     useCaseId: "uc-developer-endpoint",
     seatIds: ["appsec", "it-security", "platform-security", "soc-lead"],
     likelyBudgetSeatIds: ["appsec", "it-security", "platform-security"],
+  },
+  {
+    useCaseId: "uc-agentic-endpoint",
+    seatIds: ["ciso", "it-security", "appsec", "platform-security", "ai-owner", "soc-lead"],
+    likelyBudgetSeatIds: ["ciso", "it-security"],
   },
 ];
 
