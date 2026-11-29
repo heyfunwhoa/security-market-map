@@ -8,7 +8,7 @@ Full product research pages for four products in the alert-investigation use cas
 
 | Product | Role in the alert path | Customer story | What drives the bill |
 | --- | --- | --- | --- |
-| Stairwell | File history and re-analysis beside the EDR | FOX | Says no extra storage or ingestion fees; per-asset model not re-read |
+| Stairwell | File history and re-analysis beside the EDR | FOX | One price per asset, billed annually; no storage, data-cap, search or per-investigation fees; quoted by fleet size |
 | Google SecOps | SIEM and SOAR that open and work the case | Pasco Sheriff's Office | Packages priced on ingestion volume |
 | Cortex XSOAR | SOAR playbooks | Sitecore | Yearly license per user |
 | Tines | Workflow automation | R3 | Free Community Edition; paid editions; usage-based AI credits |
@@ -22,5 +22,5 @@ Full product research pages for four products in the alert-investigation use cas
 
 - Every URL was re-read in full on 2026-11-24. Corrections: Google's product page no longer says "formerly Chronicle", Tines' security page doesn't describe containment or remediation, and Google's Respond page says "hundreds of tools" (300+ is in the pricing table).
 - Buyer, trigger, control, evidence, limitation and pilot questions are editorial. They aren't vendor claims and haven't been tested.
-- Stairwell's pricing page (per asset, billed annually) wasn't found, so the profile cites the storage page, which confirms the no-ingestion-fee wording and doesn't mention per-asset pricing.
+- Stairwell's pricing entry now cites its pricing page (read 2026-11-28): one price per asset, billed annually, everything included, no storage charges or metered usage, rate quoted by fleet size. The store page no longer carries the earlier no-ingestion-fee wording after its 2026-11-26 update.
 - Customer stories are vendor-published. The figures in them aren't independently verified.

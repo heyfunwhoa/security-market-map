@@ -34,10 +34,10 @@ export const secopsProfiles = {
       caveat: "Collection scope depends on the file formats chosen and the machines enrolled. Check coverage before treating a no-match as an all-clear.",
     },
     pricing: {
-      url: "https://stairwell.com/store/",
-      section: "How it works",
-      statement: "Stairwell says its file storage requires no additional log storage costs or ingestion fees.",
-      caveat: "That says what is not billed, not what is. The per-asset model on Stairwell's pricing page was not re-read here. Get a quote on asset count and any high-load servers.",
+      url: "https://stairwell.com/pricing/",
+      section: "Pricing",
+      statement: "Stairwell says it charges one price per asset, billed annually, with every capability included and no storage charges, data caps, metered searches or per-investigation fees.",
+      caveat: "No rate is published; Stairwell quotes it from fleet size. Get a quote on asset count and any high-load servers.",
     },
     customer: {
       title: "Case study: FOX Corporation",
