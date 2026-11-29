@@ -1,67 +1,82 @@
 import Link from "next/link";
-import { CategoryMap } from "@/components/category-map";
-import { ClaimList } from "@/components/claims";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { catalog } from "@/lib/catalog";
+import { StatusPill } from "@/components/chrome";
+import { HeroSearch } from "@/components/hero-search";
+import { catalog, productById, sourceById, vendorById } from "@/lib/catalog";
 import {
-  capabilitiesWithoutStrongEvidence,
   productsWithoutCapabilityEvidence,
   reviewQueue,
   staleSources,
 } from "@/lib/coverage";
-import { AnnotatedText } from "@/components/annotated-text";
-import { claimDomainLabel } from "@/lib/domain-evidence";
-import { formatDate } from "@/lib/format";
+import { TRUST_FAMILIES, type TrustFamily } from "@/lib/evidence-labels";
+import { formatDate, verificationLabel } from "@/lib/format";
+import { claimSubject, domainProductCounts, featuredUseCases, recentlyChecked, SAMPLE_CLAIM_ID, trustBreakdown } from "@/lib/home-sections";
 import { INCIDENT_KIND_LABELS, incidentFeed, latestIncidents } from "@/lib/incident-feed";
+import { productDestination } from "@/lib/product-destination";
+
+const FAMILY_BAR: Record<TrustFamily, string> = {
+  Checked: "bg-emerald-700 dark:bg-emerald-400",
+  "Has a source": "bg-sky-700 dark:bg-sky-400",
+  "Not settled": "bg-amber-600 dark:bg-amber-400",
+  "No evidence": "bg-stone-400",
+};
+
+function productHref(productId: string): string | undefined {
+  const product = productById(productId);
+  const vendor = product && vendorById(product.vendorId);
+  return product && vendor ? productDestination(product, vendor.slug) : undefined;
+}
 
 export default function HomePage() {
-  const recent = [...catalog.claims]
-    .sort((a, b) => (b.publishedAt ?? b.observedAt).localeCompare(a.publishedAt ?? a.observedAt))
-    .slice(0, 4);
-  const thin = capabilitiesWithoutStrongEvidence(catalog.capabilities, catalog.claims);
+  const sample = catalog.claims.find((claim) => claim.id === SAMPLE_CLAIM_ID);
+  const sampleSource = sample && sourceById(sample.sourceId);
+  const sampleSubject = sample && claimSubject(sample, catalog, productHref);
+  const featured = featuredUseCases(catalog);
+  const productCounts = domainProductCounts(catalog);
+  const breakdown = trustBreakdown(catalog.claims);
+  const totalClaims = breakdown.reduce((sum, item) => sum + item.count, 0);
+  const recent = recentlyChecked(catalog.claims, 4);
   const unsourcedProducts = productsWithoutCapabilityEvidence(catalog.products, catalog.claims);
   const stale = staleSources(catalog.sources, catalog.asOf);
   const queue = reviewQueue(catalog.claims);
-  const labels = Object.fromEntries(recent.map((claim) => [claim.id, claimDomainLabel(claim, catalog)]));
-  const seen = new Set<string>();
   const newestIncidents = latestIncidents(3);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-        For AEs, SEs, and analysts preparing customer conversations
-      </p>
-      <h1 className="mt-3 max-w-3xl text-4xl tracking-tight text-balance sm:text-5xl">
-        Security Market Map
-      </h1>
-      <p className="mt-4 max-w-3xl text-lg leading-8 text-muted-foreground">
-        Browse security domains and categories, or find a company and follow the sources behind its product profile. Identity and secrets have the deepest coverage.
-      </p>
-      <nav aria-label="Start exploring" className="mt-6 flex flex-wrap gap-3">
-        <Button asChild>
-          <Link href="#market-domains">Browse by domain</Link>
-        </Button>
-        <Button asChild variant="outline">
-          <Link href="/landscape">Browse products</Link>
-        </Button>
-      </nav>
-      <form action="/landscape" role="search" aria-label="Find a product or company" className="mt-5 max-w-xl">
-        <label htmlFor="home-product" className="text-sm font-semibold">Find a product or company</label>
-        <div className="mt-1 flex gap-2">
-          <Input type="search" name="q" id="home-product" placeholder="e.g. WorkOS" className="min-h-11 min-w-0 bg-card" />
-          <Button type="submit" variant="outline" className="min-h-11">Search</Button>
-        </div>
-      </form>
-      <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground">
-        As of {formatDate(catalog.asOf)}. {catalog.domains.length} domains, {catalog.categories.length} categories,{" "}
-        {catalog.claims.length} cited claims. Not a ranking, and Unknown stays Unknown.{" "}
-        <Link href="/methodology" className="text-primary underline underline-offset-4">
-          How to read this map
-        </Link>
-      </p>
+      <section aria-labelledby="home-title" className="max-w-3xl">
+        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+          For AEs, SEs, and analysts preparing customer conversations
+        </p>
+        <h1 id="home-title" className="mt-3 text-4xl tracking-tight text-balance sm:text-5xl">
+          Start with a vendor, a problem or a term
+        </h1>
+        <HeroSearch />
+        <nav aria-label="Popular starting points" className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-muted-foreground">Popular:</span>
+          {featured.slice(0, 3).map(({ useCase }) => (
+            <Link key={useCase.id} href={`/use-cases/${useCase.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+              {useCase.name}
+            </Link>
+          ))}
+        </nav>
 
-      <section className="mt-8" aria-labelledby="market-domains">
+        {sample && sampleSubject ? (
+          <figure aria-labelledby="sample-claim" className="mt-6 rounded-xl border border-border border-l-4 border-l-sky-700 bg-card p-5 dark:border-l-sky-400">
+            <figcaption id="sample-claim" className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              What every claim here looks like
+            </figcaption>
+            <p className="mt-2 text-base leading-7">{sample.statement}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+              <StatusPill status={sample.verificationStatus} />
+              {sampleSubject.href ? <Link href={sampleSubject.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{sampleSubject.name}</Link> : <span>{sampleSubject.name}</span>}
+              <a href={sample.sourceUrl} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source{sampleSource ? `: ${sampleSource.publisher}` : ""}</a>
+              <span>Checked {formatDate(sample.lastCheckedAt)}</span>
+              <Link href="/methodology" className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">What the labels mean</Link>
+            </div>
+          </figure>
+        ) : null}
+      </section>
+
+      <section className="mt-14" aria-labelledby="market-domains">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <h2 id="market-domains" tabIndex={-1} className="scroll-mt-24 text-3xl tracking-tight">Security domains</h2>
           <div className="flex flex-wrap gap-x-4 text-sm text-primary">
@@ -69,126 +84,105 @@ export default function HomePage() {
             <Link href="/categories" className="inline-flex min-h-11 items-center underline">Categories A–Z</Link>
           </div>
         </div>
-        <ul className="mt-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {catalog.domains.map((domain) => (
-            <li key={domain.id} className="border-b border-border">
-              <Link href={`/domains/${domain.slug}`} className="flex min-h-11 items-center justify-between gap-2 py-2 text-sm hover:underline">
+            <li key={domain.id}>
+              <Link href={`/domains/${domain.slug}`} className="flex h-full min-h-11 flex-col gap-1 rounded-xl border border-border bg-card px-4 py-3 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                 <span className="font-medium">{domain.name}</span>
-                <span className="shrink-0 text-xs text-muted-foreground">{domain.categoryIds.length} categories</span>
+                <span className="text-sm text-muted-foreground">{domain.categoryIds.length} categories · {productCounts[domain.id]} products</span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-12" aria-labelledby="questions-heading">
-        <h2 id="questions-heading" className="text-3xl tracking-tight">
-          Use cases
-        </h2>
-        <Link href="/use-cases" className="inline-flex min-h-11 items-center text-sm text-primary underline">Browse all use cases</Link>
-        <ul className="mt-2 grid gap-3 md:grid-cols-3">
-          {[
-            { href: "/use-cases/customer-auth", title: "How do customers sign in to our product?", context: "Customer identity" },
-            { href: "/domains/secops#secops-buyer-guide", title: "Who investigates a security finding?", context: "Security operations" },
-            { href: "/use-cases/secrets-detection", title: "What happens after a live secret is exposed?", context: "Secrets detection and remediation" },
-          ].map(({ href, title, context }) => (
-            <li key={href}><Link href={href} className="block h-full rounded-xl border border-border bg-card p-4 hover:bg-muted">
-              <span className="text-sm text-muted-foreground">{context}</span>
-              <span className="mt-1 block font-heading text-xl">{title}</span>
-            </Link></li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-12" aria-labelledby="incidents-heading">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="incidents-heading" className="text-3xl tracking-tight">
-            Latest incidents
-          </h2>
-          <Link href="/incidents" className="text-sm text-primary underline underline-offset-4">
-            All {incidentFeed.length} reviewed incidents, with talk tracks
-          </Link>
+      <section className="mt-14" aria-labelledby="questions-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+          <h2 id="questions-heading" className="text-3xl tracking-tight">Use cases</h2>
+          <Link href="/use-cases" className="inline-flex min-h-11 items-center text-sm text-primary underline">All {catalog.useCases.length} use cases</Link>
         </div>
-        <ul className="mt-4 grid gap-3 md:grid-cols-3">
-          {newestIncidents.map((item) => (
-            <li key={item.slug} className="min-w-0 rounded-xl border border-border bg-card p-4 text-sm">
-              <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">
-                {INCIDENT_KIND_LABELS[item.incident.kind]} · {formatDate(item.incident.disclosedOn)}
-              </p>
-              <Link
-                href={`/incidents/${item.slug}`}
-                className="mt-2 block font-semibold leading-6 underline-offset-4 hover:underline"
-              >
-                {item.incident.title}
+        <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {featured.map(({ useCase, category }) => (
+            <li key={useCase.id}>
+              <Link href={`/use-cases/${useCase.slug}`} className="flex h-full flex-col gap-2 rounded-xl border border-border bg-card p-4 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                {category ? <span className="text-sm text-muted-foreground">{category}</span> : null}
+                <span className="font-heading text-xl leading-snug">{useCase.buyerQuestion}</span>
+                <span className="mt-auto text-sm text-primary">{useCase.name} →</span>
               </Link>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Source: {item.sources.map((source) => source.publisher).join(", ")}
-              </p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-12">
-        <h2 className="text-3xl tracking-tight">Featured research in identity and secrets</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          These piles overlap. A vault complements governance on credential issuance and competes with another
-          vault on secrets management.
-        </p>
-        <div className="mt-4">
-          <CategoryMap
-            categories={catalog.categories.filter((category) => category.domainIds.includes("identity"))}
-          />
-        </div>
-      </section>
-
-      <section className="mt-12 rounded-xl border border-border bg-card p-5" aria-labelledby="learn-heading">
-        <p className="text-xs font-semibold tracking-wide text-primary uppercase">New to identity?</p>
-        <h2 id="learn-heading" className="mt-1 text-2xl tracking-tight">
-          Secret, <AnnotatedText text="NHI" seen={seen} />, entitlement, privileged session
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          The glossary and the difference between detection, vaulting, and NHI governance are on the learn page.
-        </p>
-        <Link href="/learn" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline">
-          Open the learn page
-        </Link>
-      </section>
-
-      <section className="mt-12 grid gap-8 lg:grid-cols-2">
-        <div>
-          <h2 className="text-3xl tracking-tight">Recently dated claims</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Newest first, across all domains. Each card names its domain and how the claim was checked.
-          </p>
-          <div className="mt-4">
-            <ClaimList claims={recent} labels={labels} />
+      <section className="mt-14 rounded-xl border border-border bg-card p-5" aria-labelledby="evidence-heading">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <h2 id="evidence-heading" className="text-lg font-semibold">{totalClaims} claims, each labelled</h2>
+          <div role="img" aria-label={breakdown.map((item) => `${item.count} ${item.label}`).join(", ")} className="flex h-2.5 min-w-48 flex-1 overflow-hidden rounded-full bg-muted">
+            {breakdown.map((item) => (
+              <span key={item.label} className={FAMILY_BAR[TRUST_FAMILIES[item.label]]} style={{ width: `${(item.count / totalClaims) * 100}%` }} />
+            ))}
           </div>
         </div>
-        <div>
-          <h2 className="text-3xl tracking-tight">Coverage gaps</h2>
-          <ul className="mt-4 space-y-3 text-sm leading-6">
-            <li className="rounded-xl border border-border bg-card p-4">
-              <span className="font-semibold">{thin.length} capabilities</span> have no verified or
-              vendor-published assertion. <AnnotatedText text="Session control and ITDR detection are in that set on purpose." seen={seen} />
-            </li>
-            <li className="rounded-xl border border-border bg-card p-4">
-              <span className="font-semibold">{unsourcedProducts.length} products</span> have no
-              capability claim. They stay on the map as research candidates. SailPoint and Saviynt are
-              examples: shortlist them, do not check a feature.
-            </li>
-            <li className="rounded-xl border border-border bg-card p-4">
-              <span className="font-semibold">{queue.length} claims</span> are in the review queue, and{" "}
-              <span className="font-semibold">{stale.length} sources</span> are past their recrawl
-              window.{" "}
-              <Link href="/sources?view=review" className="text-primary underline underline-offset-4">
-                Open the source ledger
-              </Link>
-              .
-            </li>
-          </ul>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          {breakdown.map((item) => `${item.count} ${item.label}`).join(" · ")}. As of {formatDate(catalog.asOf)}. Not a ranking, and Unknown stays Unknown.
+        </p>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+          {unsourcedProducts.length} products have no capability claim yet, {queue.length} claims are waiting for review, and {stale.length} sources are past their recrawl window.
+        </p>
+        <div className="mt-2 flex flex-wrap gap-x-5 text-sm">
+          <Link href="/methodology" className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">How to read this map</Link>
+          <Link href="/sources?view=review" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Open the source ledger</Link>
+          <Link href="/learn" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Glossary</Link>
         </div>
       </section>
+
+      <div className="mt-14 grid gap-10 lg:grid-cols-2">
+        <section aria-labelledby="checked-heading">
+          <h2 id="checked-heading" className="text-3xl tracking-tight">Recently checked</h2>
+          <p className="mt-2 text-sm text-muted-foreground">The claims whose sources were checked most recently.</p>
+          <ul className="mt-3">
+            {recent.map((claim) => {
+              const subject = claimSubject(claim, catalog, productHref);
+              return (
+                <li key={claim.id} className="border-b border-border py-3 text-sm leading-6">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className="text-muted-foreground">Checked {formatDate(claim.lastCheckedAt)}</span>
+                    <StatusPill status={claim.verificationStatus} />
+                    <span className="sr-only">{verificationLabel(claim.verificationStatus)}</span>
+                  </div>
+                  <p className="mt-1">
+                    {subject.href ? <Link href={subject.href} className="font-semibold text-primary underline underline-offset-4">{subject.name}</Link> : <span className="font-semibold">{subject.name}</span>}
+                    {" · "}
+                    <span className="line-clamp-2 inline">{claim.statement}</span>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section aria-labelledby="incidents-heading">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="incidents-heading" className="text-3xl tracking-tight">Latest incidents</h2>
+            <Link href="/incidents" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">
+              All {incidentFeed.length} reviewed incidents, with talk tracks
+            </Link>
+          </div>
+          <ul className="mt-3">
+            {newestIncidents.map((item) => (
+              <li key={item.slug} className="min-w-0 border-b border-border py-3 text-sm">
+                <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">
+                  {INCIDENT_KIND_LABELS[item.incident.kind]} · {formatDate(item.incident.disclosedOn)}
+                </p>
+                <Link href={`/incidents/${item.slug}`} className="mt-1 block font-semibold leading-6 underline-offset-4 hover:underline">
+                  {item.incident.title}
+                </Link>
+                <p className="mt-1 text-xs text-muted-foreground">Source: {item.sources.map((source) => source.publisher).join(", ")}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </main>
   );
 }

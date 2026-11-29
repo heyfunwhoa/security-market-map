@@ -17,13 +17,15 @@ import {
 
 export const OPEN_SEARCH_EVENT = "atlas-search-open";
 
-export function openSearch() {
-  window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
+/** Opens the site search from anywhere, optionally with text already typed. */
+export function openSearch(query?: string) {
+  window.dispatchEvent(new CustomEvent<string | undefined>(OPEN_SEARCH_EVENT, { detail: typeof query === "string" ? query : undefined }));
 }
 
 export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; aliases?: AliasGroups }) {
   const router = useRouter();
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const navigating = useRef(false);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -51,7 +53,10 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
         setOpen((current) => !current);
       }
     }
-    function onOpen() {
+    function onOpen(event: Event) {
+      const detail = (event as CustomEvent<string | undefined>).detail;
+      openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      if (typeof detail === "string") setQuery(detail);
       setOpen(true);
     }
     window.addEventListener("keydown", onKey);
@@ -86,10 +91,20 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
       </Button>
       <CommandDialog
         open={open}
+        onOpenAutoFocus={(event) => {
+          // Put the caret after any text carried over from the home search, instead of
+          // selecting it, so the next key adds to the query rather than replacing it.
+          const input = (event.currentTarget as HTMLElement | null)?.querySelector("input");
+          if (!input) return;
+          event.preventDefault();
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
-          if (!navigating.current) triggerRef.current?.focus();
+          if (!navigating.current) (openerRef.current ?? triggerRef.current)?.focus();
           navigating.current = false;
+          openerRef.current = null;
         }}
         onOpenChange={(next) => {
           setOpen(next);
@@ -137,7 +152,7 @@ export function SearchPanel() {
       <p className="mt-1 text-sm leading-6 text-muted-foreground">
         Vendors, products, use cases, categories, buyer seats, terms and incidents. The same search is in the header.
       </p>
-      <Button type="button" variant="outline" className="mt-3" onClick={openSearch}>
+      <Button type="button" variant="outline" className="mt-3" onClick={() => openSearch()}>
         <Search />
         Search
         <span className="text-xs text-muted-foreground">Ctrl K</span>

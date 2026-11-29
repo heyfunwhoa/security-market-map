@@ -9,25 +9,31 @@ import { domainClaimCounts } from "./domain-evidence";
 const home = () => renderToStaticMarkup(createElement(HomePage));
 
 describe("homepage", () => {
-  it("shows one hero with at most two calls to action", () => {
+  it("leads with one search and a sample claim instead of competing calls to action", () => {
     const html = home();
     expect(html.match(/<h1/g)).toHaveLength(1);
-    const nav = html.match(/<nav aria-label="Start exploring"[^]*?<\/nav>/)?.[0] ?? "";
-    expect(nav.match(/<a /g)).toHaveLength(2);
-    expect(nav).toContain(">Browse by domain<");
-    expect(nav).toContain('href="/landscape"');
+    expect(html).toContain("Start with a vendor, a problem or a term");
+    expect(html.match(/role="search"/g)).toHaveLength(1);
     expect(html).toContain('action="/landscape"');
+    expect(html).not.toContain('aria-label="Start exploring"');
+    expect(html).toContain("What every claim here looks like");
   });
 
-  it("links every domain on the homepage before the existing buyer questions", () => {
+  it("links every domain before the use cases, so the page starts broad", () => {
     const html = home();
-    expect(html).toContain('href="/domains/secops#secops-buyer-guide"');
-    expect(html).toContain('href="/use-cases/customer-auth"');
     for (const domain of catalog.domains) expect(html).toContain(`href="/domains/${domain.slug}"`);
     expect(html.indexOf('id="market-domains"')).toBeLessThan(html.indexOf('id="questions-heading"'));
+    expect(html).toContain(`All ${catalog.useCases.length} use cases`);
     expect(html).not.toContain("Market areas");
     expect(html).not.toContain("Nine buyer views");
     expect(html).not.toContain("/markets/");
+  });
+
+  it("keeps every section capped so the page does not grow with the catalog", () => {
+    const html = home();
+    expect(html.match(/href="\/use-cases\/[^"#]+"/g)!.length).toBeLessThanOrEqual(9);
+    expect(html).toContain('id="checked-heading"');
+    expect(html).toContain('id="incidents-heading"');
   });
 
   it("links the methodology once instead of repeating disclaimers", () => {
@@ -37,7 +43,7 @@ describe("homepage", () => {
     expect(html).not.toContain("does not indicate rank");
   });
 
-  it("keeps a teaser to the glossary instead of the full distinctions", () => {
+  it("keeps a link to the glossary instead of the full distinctions", () => {
     const html = home();
     expect(html).toContain('href="/learn"');
     expect(html).not.toContain('id="distinctions"');
