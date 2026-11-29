@@ -43,14 +43,14 @@ Places to look for new incidents. These are discovery sources, not entries in `s
 
 | Source | Role | Good for | Link |
 | --- | --- | --- | --- |
-| [SEC EDGAR full-text search](https://efts.sec.gov/LATEST/search-index?q=%22Item%201.05%22&forms=8-K) | primary | US public-company 8-K filings. Search Item 1.05 (material) **and** Item 8.01 (voluntary or not-yet-material disclosures); some incidents start in 8.01 and move to 1.05 | unchecked (EDGAR itself seen) |
-| [Texas AG data breach reports](https://texasattorneygeneral.gov/consumer-protection/data-breach-reporting) | primary | Breaches affecting 250+ Texans; public listing kept up to one year | seen |
-| [California AG data breach list](https://oag.ca.gov/privacy/databreach/list) | primary | Breach notices with sample letters | unchecked |
-| [Maine AG breach notices](https://www.maine.gov/agviewer/content/ag/985235c7-cb95-4be2-8792-a1252b4f8318/list.html) | primary | Notices with total people affected nationwide | unchecked |
-| [Washington AG data breach notifications](https://www.atg.wa.gov/data-breach-notifications) | primary | Notices affecting 500+ residents | unchecked |
-| [HHS OCR breach portal](https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf) | primary | US healthcare breaches affecting 500+ people | unchecked |
-| [HHS HC3](https://www.hhs.gov/hc3) | primary (advisories) | Health-sector threat products | seen |
-| [FBI IC3 advisories](https://www.ic3.gov/CSA) | primary | FBI Flash and joint advisories | unchecked |
+| [SEC EDGAR full-text search](https://efts.sec.gov/LATEST/search-index?q=%22Item%201.05%22&forms=8-K) ([browser view](https://www.sec.gov/edgar/search/#/q=%22Item%201.05%22&forms=8-K)) | primary | US public-company 8-K filings. Search Item 1.05 (material) **and** Item 8.01 (voluntary or not-yet-material disclosures); some incidents start in 8.01 and move to 1.05 | unchecked (EDGAR itself seen) |
+| [Texas AG data breach reports](https://texasattorneygeneral.gov/consumer-protection/data-breach-reporting) ([listing](https://oag.my.site.com/datasecuritybreachreport/apex/DataSecurityReportsPage)) | primary | Breaches affecting 250+ Texans; public listing kept up to one year | checked 2026-11-28 |
+| [California AG data breach list](https://oag.ca.gov/privacy/databreach/list) | primary | Breach notices with sample letters | checked 2026-11-28 |
+| [Maine AG breach notices](https://www.maine.gov/ag/consumer-protection/data-security-breaches) | primary | Notices with total people affected nationwide. **Public database offline** as of 2026-11-28 (the AG cites abuse of the system); recheck before relying on it | checked 2026-11-28 |
+| [Washington AG data breach notifications](https://www.atg.wa.gov/data-breach-notifications) | primary | Notices affecting 500+ residents | checked 2026-11-28 |
+| [HHS OCR breach portal](https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf) | primary | US healthcare breaches affecting 500+ people | checked 2026-11-28 |
+| HHS HC3 (`hhs.gov/hc3`) | primary (advisories) | Health-sector threat products. **The URL now redirects to the HHS CIO site, not HC3** (2026-11-28); find HC3's current home before using | moved |
+| [FBI IC3 advisories](https://www.ic3.gov/CSA) | primary | FBI Flash and joint advisories | checked 2026-11-28 |
 | [CERT-FR (ANSSI)](https://www.cert.ssi.gouv.fr/) | primary | French alerts and reports; context for EU incidents such as Arkéa | unchecked |
 | [UK NCSC](https://www.ncsc.gov.uk/) / [ACSC](https://www.cyber.gov.au/) / [CCCS](https://www.cyber.gc.ca/) | primary | National advisories outside the US | unchecked |
 | Company newsrooms, investor pages, GlobeNewswire/RNS | primary | The company's own statement; prefer the company-hosted copy | per incident |
