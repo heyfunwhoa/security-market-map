@@ -2,9 +2,12 @@ import { seatsForUseCase } from "@/lib/persona-graph";
 import { productDestination } from "@/lib/product-destination";
 import Link from "next/link";
 import { DiscoveryQuestions } from "@/components/discovery-questions";
+import { DecisionGuide } from "@/components/decision-guide";
+import { AgentCoverage } from "@/components/agent-coverage";
 import { notFound } from "next/navigation";
 import { PageIntro, StatusPill } from "@/components/chrome";
 import { catalog, findUseCase, vendorById } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/page-metadata";
 import { shortlistUrl } from "@/lib/landscape-shortlist";
 import { relationshipLabel } from "@/lib/format";
 
@@ -15,7 +18,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const useCase = findUseCase(slug);
-  return { title: useCase?.name ?? "Use case" };
+  if (!useCase) return { title: "Use case" };
+  return pageMetadata({ title: useCase.name, description: `${useCase.buyerQuestion} ${useCase.problem}`, path: `/use-cases/${useCase.slug}` });
 }
 
 export default async function UseCasePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -76,6 +80,9 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
           </nav>
         </aside>
       </div>
+
+      <DecisionGuide useCaseId={useCase.id} />
+      {useCase.id === "uc-agentic-endpoint" ? <AgentCoverage /> : null}
 
       <section className="mt-10">
         <h2 className="text-2xl">Candidates</h2>
