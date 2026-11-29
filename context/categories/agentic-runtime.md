@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 43
+vendors: 44
 ---
 
 # Agentic runtime enforcement
@@ -73,6 +73,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - AIR Security
 - Panguard AI
 - Pillar Security
+- WitnessAI
 
 ## What buyers do instead
 

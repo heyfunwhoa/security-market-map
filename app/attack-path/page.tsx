@@ -16,7 +16,7 @@ export default function AttackPathPage() {
       <p className="mt-4 text-sm text-muted-foreground">
         Reviewed {REVIEWED}. Chain: secrets detection, non-human identity, a vault or PAM broker, agent
         runtime, then data security.{" "}
-        <Link href="/control-map" className="text-primary hover:underline">
+        <Link href="/control-map" className="text-primary underline underline-offset-4">
           Control map
         </Link>
       </p>

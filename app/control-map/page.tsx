@@ -22,7 +22,7 @@ export default function ControlMapPage() {
         lede="Use the six dimensions on any category. A product can be strong at inventory and still be unable to block the call in front of you."
       />
       <p className="mt-4 text-sm text-muted-foreground">Reviewed {REVIEWED}.</p>
-      <div className="mt-6 overflow-x-auto rounded-xl border border-border">
+      <div className="mt-6 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Six control dimensions (scrollable table)">
         <table className="w-full min-w-[36rem] text-left text-sm">
           <thead className="bg-muted/60">
             <tr>
@@ -74,7 +74,7 @@ export default function ControlMapPage() {
           before it completes. Neither sentence lists these six rows, and neither sentence is a
           verified capability matrix.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Agent runtime, from rules to a block (scrollable table)">
           <table className="w-full min-w-[40rem] text-left text-sm">
             <thead className="bg-muted/60">
               <tr>
@@ -95,7 +95,7 @@ export default function ControlMapPage() {
           </table>
         </div>
         <p className="mt-4 text-sm">
-          <Link href="/frameworks" className="text-primary hover:underline">
+          <Link href="/frameworks" className="text-primary underline underline-offset-4">
             Gateway versus direct access
           </Link>
         </p>

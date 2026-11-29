@@ -76,7 +76,7 @@ export default function CyeraOasisPage() {
         <ul className="mt-3 space-y-3 text-sm leading-6">
           {sources.map((source) => (
             <li key={source.id}>
-              <a className="text-primary hover:underline" href={source.url}>
+              <a className="text-primary underline underline-offset-4" href={source.url}>
                 {source.title}
               </a>
               <p className="text-muted-foreground">
@@ -88,11 +88,11 @@ export default function CyeraOasisPage() {
         </ul>
       </section>
       <p className="mt-8 text-sm">
-        <Link href="/vendors/cyera" className="text-primary hover:underline">
+        <Link href="/vendors/cyera" className="text-primary underline underline-offset-4">
           Cyera
         </Link>
         {" · "}
-        <Link href="/vendors/oasis" className="text-primary hover:underline">
+        <Link href="/vendors/oasis" className="text-primary underline underline-offset-4">
           Oasis
         </Link>
       </p>
