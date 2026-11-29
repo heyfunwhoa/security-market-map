@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AppsecWorkflowPicker } from "./appsec-workflow-picker";
 import { BuyerExampleCard, GuidanceLinks } from "./practice-guidance";
 import { PageIntro } from "@/components/chrome";
 import { catalog, vendorById } from "@/lib/catalog";
@@ -43,10 +44,101 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
   );
   const useCases = guide.useCaseIds.flatMap((id) => catalog.useCases.find((item) => item.id === id) ?? []);
 
+  const productsPanel = <section className={panel}>
+    <h2 id="study-products" tabIndex={-1} className={`text-xl ${anchor}`}>{domain.id === "appsec" ? "Explore products" : "Products and evidence"}</h2>
+    <p className="mt-1 text-sm text-muted-foreground">Map as of {formatDate(catalog.asOf)}</p>
+    <details className="mt-2">
+      <summary className={`min-h-11 cursor-pointer py-3 text-sm font-medium ${textLink}`}>{primaryProducts.length} primary product placements</summary>
+      {primaryProducts.length > 0 && <ul className="mb-3 max-h-72 overflow-y-auto border-l border-border pl-3">
+        {primaryProducts.map((product) => <li key={product.id}><Link className={`inline-flex min-h-11 items-center text-sm ${textLink}`} href={productDestination(product, vendorById(product.vendorId)!.slug)}>{product.name}</Link></li>)}
+      </ul>}
+    </details>
+    <Link className={`flex min-h-11 items-center text-sm ${textLink}`} href={landscapeFilterUrl({ ...initialLandscapeFilters, domain: domain.id })}>
+      Browse {matches.length} primary or adjacent product matches
+    </Link>
+    <a className={`flex min-h-11 items-center text-sm ${textLink}`} href="#study-evidence">Inspect {claimCount} linked claims</a>
+    {domain.id === "identity" && <Link href="/evidence-graph" className={`flex min-h-11 items-center text-sm ${textLink}`}>Open the identity, secrets and non-human identity evidence graph</Link>}
+    {domain.id === "appsec" && <a href="#study-shortlist" className={`flex min-h-11 items-center text-sm ${textLink}`}>Explore the cloud and application security shortlist</a>}
+  </section>;
+  const useCasesPanel = useCases.length > 0 && <section className={panel}>
+    <h2 id="study-use-cases" tabIndex={-1} className={`text-xl ${anchor}`}>Use cases</h2>
+    <ul className="mt-2">{useCases.map((item) => <li key={item.id}><Link href={`/use-cases/${item.slug}`} className={`inline-flex min-h-11 items-center text-sm ${textLink}`}>{item.name}</Link></li>)}</ul>
+  </section>;
+  const guidancePanel = <section aria-labelledby="study-guidance" className={panel}>
+    <h2 id="study-guidance" tabIndex={-1} className={`text-xl ${anchor}`}>Standards &amp; practices</h2>
+    <div className="mt-3 text-sm leading-6"><GuidanceLinks links={guide.overviewGuidance} showScope /></div>
+    <Link href="/standards" className={`mt-2 inline-flex min-h-11 items-center text-sm ${textLink}`}>Browse all standards and practices</Link>
+  </section>;
+  const relatedPanel = <section className={panel}>
+    <h2 id="study-related" tabIndex={-1} className={`text-xl ${anchor}`}>Related markets</h2>
+    {guide.related.map((entry) => {
+      const neighbor = catalog.domains.find((item) => item.id === entry.domainId);
+      return neighbor && <div key={entry.domainId} className="mt-3 border-t border-border pt-1">
+        <Link href={`/domains/${neighbor.slug}`} className={`inline-flex min-h-11 items-center font-semibold ${textLink}`}>{neighbor.name}</Link>
+        <p className="text-sm leading-6 text-muted-foreground">{entry.reason}</p>
+        <CategoryLinks categories={resolve(entry.categoryIds)} />
+      </div>;
+    })}
+    {domain.id === "appsec" && <ul className="mt-3 flex flex-wrap gap-x-4 border-t border-border">
+      {catalog.domains.filter((item) => domain.neighborIds.includes(item.id) && !guide.related.some((entry) => entry.domainId === item.id)).map((item) =>
+        <li key={item.id}><Link href={`/domains/${item.slug}`} className={`inline-flex min-h-11 items-center text-sm ${textLink}`}>{item.name}</Link></li>)}
+    </ul>}
+  </section>;
+  const evaluationPanel = evaluation && guide.evaluation && <section className="rounded-xl border border-border bg-accent p-4 text-accent-foreground">
+    <h2 className="text-xl">Evaluation question</h2>
+    <p className="mt-2 text-sm leading-6">{guide.evaluation.question}</p>
+    <Link href={`/categories/${evaluation.slug}`} className={`mt-1 inline-flex min-h-11 items-center text-sm ${textLink}`}>{evaluation.name}</Link>
+  </section>;
+
+  if (domain.id === "appsec" && guide.startingExample) {
+    const workflows = guide.groups.map((group) => ({
+      id: group.workflowId!, title: group.title,
+      exampleIds: (group.examples ?? []).map((example) => example.id),
+      panel: <>
+        <h3 className="text-2xl sm:text-3xl">{group.title}</h3>
+        <p className="mt-2 max-w-prose text-base leading-6 text-muted-foreground">{group.question}</p>
+        <h4 className="mt-6 text-sm font-semibold">Tool categories</h4>
+        <CategoryLinks categories={resolve(group.categoryIds)} />
+        <h4 className="mt-5 text-sm font-semibold">What to verify</h4>
+        <div className="mt-1 text-sm leading-6">{group.examples?.map((example) =>
+          <BuyerExampleCard key={example.id} example={example} compact />,
+        )}</div>
+        {group.categoryIds.includes("aspm") && evaluation && guide.evaluation && <aside className="mt-4 border-t border-border pt-3 text-sm leading-6">
+          <p>{guide.evaluation.question}</p><Link className={textLink} href={`/categories/${evaluation.slug}`}>{evaluation.name}</Link>
+        </aside>}
+      </>,
+    }));
+    return <>
+      <div className="appsec-hero">
+        <div>
+          <h1 id="study-question" tabIndex={-1} className="font-heading text-4xl tracking-tight sm:text-5xl">{domain.name}</h1>
+          <p id="study-charter" tabIndex={-1} className="mt-3 max-w-prose text-lg leading-7">{domain.charter}</p>
+          <details className="mt-2 text-sm leading-6">
+            <summary className={`w-fit min-h-11 cursor-pointer py-2.5 ${textLink}`}>Ownership and budget</summary>
+            <dl className="space-y-1"><div><dt className="font-semibold">Typical owner</dt><dd>{domain.typicalOwner}</dd></div>
+              <div><dt className="font-semibold">Budget</dt><dd>{domain.budget}</dd></div></dl>
+          </details>
+        </div>
+        <BuyerExampleCard example={guide.startingExample} heading="h2" />
+      </div>
+      <nav aria-label="On this page" className="appsec-jumps">
+        {[["Workflows", "study-categories"], ["Products", "study-products"], ["Guidance", "study-guidance"], ["Evidence", "study-evidence"]].map(([label, id]) =>
+          <a key={id} href={`#${id}`}>{label}</a>)}
+      </nav>
+      <section aria-labelledby="study-categories" className="mt-6 sm:mt-9">
+        <div id="study-examples" tabIndex={-1} className={anchor}>
+          <h2 id="study-categories" tabIndex={-1} className={`text-2xl sm:text-3xl ${anchor}`}>Explore AppSec workflows</h2>
+        </div>
+        <AppsecWorkflowPicker workflows={workflows} />
+        {additional.length > 0 && <section className="mt-4"><h3 className="text-xl">More categories</h3><CategoryLinks categories={additional} /></section>}
+      </section>
+      <div className="mt-8 grid items-start gap-4 sm:grid-cols-2">{productsPanel}{useCasesPanel}</div>
+      <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">{guidancePanel}{relatedPanel}</div>
+    </>;
+  }
   const sections = [
     ...(guide.startingExample ? [["Coverage", guide.startingExample.id]] : []),
     ["Categories", "study-categories"],
-    ...(guide.examples?.length ? [["Examples", "study-examples"]] : []),
     ["Products", "study-products"], ["Use cases", "study-use-cases"], ["Standards", "study-guidance"],
     ["Related markets", "study-related"], ["Evidence", "study-evidence"],
   ];
@@ -80,56 +172,9 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
             {additional.length > 0 && <section className="py-4"><h3 className="text-xl">More categories</h3><CategoryLinks categories={additional} /></section>}
           </div>
         </section>
-
-        {guide.examples && <section aria-labelledby="study-examples">
-          <h2 id="study-examples" tabIndex={-1} className={`text-2xl ${anchor}`}>{domain.name} in practice</h2>
-          <div className="mt-3 grid gap-3">{guide.examples.map((example) => <BuyerExampleCard key={example.id} example={example} />)}</div>
-        </section>}
       </div>
 
-      <div className="grid gap-4">
-        <section className={panel}>
-          <h2 id="study-products" tabIndex={-1} className={`text-xl ${anchor}`}>Products and evidence</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Map as of {formatDate(catalog.asOf)}</p>
-          <details className="mt-2">
-            <summary className={`min-h-11 cursor-pointer py-3 text-sm font-medium ${textLink}`}>{primaryProducts.length} primary product placements</summary>
-            {primaryProducts.length > 0 && <ul className="mb-3 max-h-72 overflow-y-auto border-l border-border pl-3">
-              {primaryProducts.map((product) => <li key={product.id}><Link className={`inline-flex min-h-11 items-center text-sm ${textLink}`} href={productDestination(product, vendorById(product.vendorId)!.slug)}>{product.name}</Link></li>)}
-            </ul>}
-          </details>
-          <Link className={`flex min-h-11 items-center text-sm ${textLink}`} href={landscapeFilterUrl({ ...initialLandscapeFilters, domain: domain.id })}>
-            Browse {matches.length} primary or adjacent product matches
-          </Link>
-          <a className={`flex min-h-11 items-center text-sm ${textLink}`} href="#study-evidence">Inspect {claimCount} linked claims</a>
-          {domain.id === "identity" && <Link href="/evidence-graph" className={`flex min-h-11 items-center text-sm ${textLink}`}>Open the identity, secrets and non-human identity evidence graph</Link>}
-          {domain.id === "appsec" && <a href="#study-shortlist" className={`flex min-h-11 items-center text-sm ${textLink}`}>Explore the cloud and application security shortlist</a>}
-        </section>
-        {useCases.length > 0 && <section className={panel}>
-          <h2 id="study-use-cases" tabIndex={-1} className={`text-xl ${anchor}`}>Use cases</h2>
-          <ul className="mt-2">{useCases.map((item) => <li key={item.id}><Link href={`/use-cases/${item.slug}`} className={`inline-flex min-h-11 items-center text-sm ${textLink}`}>{item.name}</Link></li>)}</ul>
-        </section>}
-        <section aria-labelledby="study-guidance" className={panel}>
-          <h2 id="study-guidance" tabIndex={-1} className={`text-xl ${anchor}`}>Standards &amp; practices</h2>
-          <div className="mt-3 text-sm leading-6"><GuidanceLinks links={guide.overviewGuidance} showScope /></div>
-          <Link href="/standards" className={`mt-2 inline-flex min-h-11 items-center text-sm ${textLink}`}>Browse all standards and practices</Link>
-        </section>
-        <section className={panel}>
-          <h2 id="study-related" tabIndex={-1} className={`text-xl ${anchor}`}>Related markets</h2>
-          {guide.related.map((entry) => {
-            const neighbor = catalog.domains.find((item) => item.id === entry.domainId);
-            return neighbor && <div key={entry.domainId} className="mt-3 border-t border-border pt-1">
-              <Link href={`/domains/${neighbor.slug}`} className={`inline-flex min-h-11 items-center font-semibold ${textLink}`}>{neighbor.name}</Link>
-              <p className="text-sm leading-6 text-muted-foreground">{entry.reason}</p>
-              <CategoryLinks categories={resolve(entry.categoryIds)} />
-            </div>;
-          })}
-        </section>
-        {evaluation && guide.evaluation && <section className="rounded-xl border border-border bg-accent p-4 text-accent-foreground">
-          <h2 className="text-xl">Evaluation question</h2>
-          <p className="mt-2 text-sm leading-6">{guide.evaluation.question}</p>
-          <Link href={`/categories/${evaluation.slug}`} className={`mt-1 inline-flex min-h-11 items-center text-sm ${textLink}`}>{evaluation.name}</Link>
-        </section>}
-      </div>
+      <div className="grid gap-4">{productsPanel}{useCasesPanel}{guidancePanel}{relatedPanel}{evaluationPanel}</div>
     </div>
   </>;
 }

@@ -14,6 +14,12 @@ export const sammSource = officialSource("src-owasp-samm-model", "OWASP SAMM", "
 
 export const practiceSources = [
   sammSource,
+  officialSource("src-owasp-masvs-storage", "OWASP MASVS, Storage",
+    "https://mas.owasp.org/MASVS/05-MASVS-STORAGE/", "OWASP",
+    "The storage controls address secure storage and unintended leakage of sensitive data on mobile devices."),
+  officialSource("src-owasp-secrets-cheat-sheet", "OWASP Secrets Management Cheat Sheet",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", "OWASP",
+    "The guidance covers creation, rotation, revocation and expiry across the secret lifecycle."),
   officialSource("src-nist-ssdf-1-1", "NIST SP 800-218, Secure Software Development Framework v1.1",
     "https://csrc.nist.gov/pubs/sp/800/218/final", "NIST",
     "Practices include setting criteria for security checks and addressing the causes of recurring vulnerabilities."),
@@ -40,16 +46,21 @@ type PracticeReference = {
 export const practiceReferences = {
   samm: {
     name: sammSource.title, edition: "2.0", kind: "Maturity model", sourceId: sammSource.id,
-    scope: "Assess how teams govern, design, build, verify and operate secure software.", sections: {},
+    scope: "Assess how teams govern, design, build, verify and operate secure software.",
+    sections: { requirementsTesting: "Verification · Requirements-driven testing" },
   },
   ssdf: {
     name: "NIST Secure Software Development Framework", edition: "SP 800-218 v1.1", kind: "Practice guide", sourceId: "src-nist-ssdf-1-1",
     scope: "Select secure development practices and assess evidence across the software lifecycle.",
-    sections: { checks: "PO.4 · Criteria for security checks", recurrence: "RV.3 · Address root causes" },
+    sections: {
+      defaults: "PW.9.1 · Secure default settings", components: "PS.3.2 · Release component provenance",
+      checks: "PO.4 · Criteria for security checks", recurrence: "RV.3 · Address root causes",
+    },
   },
   "api-protection": {
     name: "NIST API protection guidelines", edition: "SP 800-228, update 1", kind: "Practice guide", sourceId: "src-nist-sp800-228-upd1",
-    scope: "Inventory and protect APIs in cloud-native systems.", sections: {},
+    scope: "Inventory and protect APIs in cloud-native systems.",
+    sections: { limits: "REC-API-16 · Rate limiting" },
   },
   asvs: {
     name: "OWASP Application Security Verification Standard", edition: "5.0.0", kind: "Verification standard", sourceId: "src-owasp-asvs5-v8",
@@ -65,6 +76,16 @@ export const practiceReferences = {
     name: "PCI DSS", edition: "4.0.1", kind: "Compliance standard", sourceId: "src-pci-dss-4-0-1",
     scope: "Applies to production changes when the system is within the organization's PCI DSS assessment scope.",
     sections: { change: "6.5.1 · Production change control" },
+  },
+  masvs: {
+    name: "OWASP Mobile Application Security Verification Standard", edition: "2.1.0", kind: "Verification standard", sourceId: "src-owasp-masvs-storage",
+    scope: "Verify how mobile applications store sensitive data on a device and prevent it from leaking.",
+    sections: { storage: "MASVS-STORAGE-1 and 2 · Sensitive data on devices" },
+  },
+  "secrets-lifecycle": {
+    name: "OWASP Secrets Management Cheat Sheet", edition: "Living guide", kind: "Practice guide", sourceId: "src-owasp-secrets-cheat-sheet",
+    scope: "Manage credentials throughout their lifecycle and respond when a secret is exposed.",
+    sections: { revocation: "2.7.3 · Revocation" },
   },
   authentication: {
     name: "NIST Digital Identity Guidelines", edition: "SP 800-63B-4", kind: "Practice guide", sourceId: "src-nist-sp800-63b-4",

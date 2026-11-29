@@ -36,6 +36,17 @@ describe("domain study path", () => {
     for (const id of guide.useCaseIds) expect(catalog.useCases.some((item) => item.id === id)).toBe(true);
   });
 
+  it("gives each AppSec workflow its own address and evidence examples", () => {
+    const groups = domainBuyerGuides.appsec!.groups;
+    const destinations = groups.flatMap((group) => {
+      expect(group.workflowId).toMatch(/^workflow-/);
+      expect(group.examples?.length).toBeGreaterThan(0);
+      return [group.workflowId, ...group.examples!.map((example) => example.id)];
+    });
+    expect(new Set(destinations).size).toBe(destinations.length);
+    expect(destinations).toEqual(expect.arrayContaining(["close-exposure", "trace-component", "secure-defaults", "api-traffic", "review-business-rule", "mobile-data"]));
+  });
+
   it("keeps cloud, endpoint and identity terms on the right lessons", () => {
     expect(questionsForDomain("identity").map((item) => item.question)).toEqual([
       "Who or what can access a system?",

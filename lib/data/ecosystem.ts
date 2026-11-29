@@ -39,7 +39,7 @@ export const domainSeeds: DomainSeed[] = [
     slug: "appsec",
     name: "Application security",
     charter:
-      "Finding and fixing weaknesses in code, dependencies, APIs, and running applications. Secrets detection sits here and in identity. A SAST finding is not a cloud misconfiguration and not an IGA review.",
+      "AppSec helps engineering teams design safe features, find weaknesses in code and dependencies, and protect applications and APIs in production.",
     typicalOwner: "AppSec or product-security engineering, depending on the company",
     budget: "Application security tooling, often inside engineering or a central AppSec team.",
     depth: "mapped",

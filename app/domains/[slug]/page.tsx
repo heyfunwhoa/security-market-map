@@ -237,6 +237,32 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
     product.primaryCategoryIds.some((id) => domain.categoryIds.includes(id)),
   );
 
+  const glossary = terms.length > 0 ? (
+    <ul className="mt-3 grid gap-3 md:grid-cols-2">
+      {terms.map((term) => (
+        <li key={term.id} className="rounded-xl border border-border bg-card p-4">
+          <h3 className="text-lg">
+            <Link href={`/learn#${term.id}`} className="text-primary underline underline-offset-4">
+              {term.term}
+            </Link>
+          </h3>
+          <p className="mt-2 text-sm leading-6">{term.definition}</p>
+          {claimsForGlossaryTerm(term.id, catalog.claims).map((claim) => (
+            <p key={claim.id} className="mt-3 text-sm leading-6">
+              <a href={claim.sourceUrl} className="text-primary underline underline-offset-4">
+                {sourceById(claim.sourceId)?.title ?? "Source"}
+              </a>
+            </p>
+          ))}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p className="mt-3 max-w-3xl rounded-xl border border-border bg-card p-4 text-sm leading-6">
+      Words for this area are not written yet.
+    </p>
+  );
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/domains", label: "Domains" }]} current={domain.name} />
@@ -245,36 +271,17 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
       ) : (
         <StandardDomainOverview domain={domain} categories={categories} products={products} seen={seen} />
       )}
-      <section className="mt-8" aria-labelledby="study-words">
-        <h2 id="study-words" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">
-          Words
-        </h2>
-        {terms.length > 0 ? (
-          <ul className="mt-3 grid gap-3 md:grid-cols-2">
-            {terms.map((term) => (
-              <li key={term.id} className="rounded-xl border border-border bg-card p-4">
-                <h3 className="text-lg">
-                  <Link href={`/learn#${term.id}`} className="text-primary underline underline-offset-4">
-                    {term.term}
-                  </Link>
-                </h3>
-                <p className="mt-2 text-sm leading-6">{term.definition}</p>
-                {claimsForGlossaryTerm(term.id, catalog.claims).map((claim) => (
-                  <p key={claim.id} className="mt-3 text-sm leading-6">
-                    <a href={claim.sourceUrl} className="text-primary underline underline-offset-4">
-                      {sourceById(claim.sourceId)?.title ?? "Source"}
-                    </a>
-                  </p>
-                ))}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-3 max-w-3xl rounded-xl border border-border bg-card p-4 text-sm leading-6">
-            Words for this area are not written yet.
-          </p>
-        )}
-      </section>
+      {domain.id === "appsec" ? (
+        <details id="study-words" className="mt-6 scroll-mt-20 border-y border-border">
+          <summary className="min-h-11 cursor-pointer py-3 font-semibold">AppSec glossary ({terms.length})</summary>
+          {glossary}
+        </details>
+      ) : (
+        <section className="mt-8" aria-labelledby="study-words">
+          <h2 id="study-words" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">Words</h2>
+          {glossary}
+        </section>
+      )}
       <section className="mt-8" aria-labelledby="study-evidence">
         <h2 id="study-evidence" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">
           Evidence
@@ -358,7 +365,7 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
         </section>
       ) : null}
 
-      <section className="mt-8">
+      {domain.id !== "appsec" && <section className="mt-8">
         <h2 className="text-2xl">Neighboring domains</h2>
         <ul className="mt-3 flex flex-wrap gap-2">
           {neighbors.map((item) => (
@@ -372,11 +379,12 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
       {domain.id === "appsec" ? (
-        <div id="study-shortlist" tabIndex={-1} className="scroll-mt-24 focus-visible:outline-2 focus-visible:outline-ring">
+        <details id="study-shortlist" tabIndex={-1} className="mt-6 scroll-mt-20 border-y border-border">
+          <summary className="min-h-11 cursor-pointer py-3 font-semibold">Cloud and application security shortlist</summary>
           <CloudAppShortlist domainId={domain.id} />
-        </div>
+        </details>
       ) : <CloudAppShortlist domainId={domain.id} />}
       <DataSecurityShortlist domainId={domain.id} />
 

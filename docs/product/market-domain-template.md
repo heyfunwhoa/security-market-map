@@ -30,6 +30,8 @@ Explain differences across segments. Separate purchaser, user, economic buyer an
 
 For each domain example, write the buyer question, task, example owner and evidence of success. Describe what a reader could inspect in a pilot, such as a release record or a test result. When an existing workflow covers that example, link its use-case ID so the workflow can display the same card.
 
+For an interactive workflow guide, place each example in the workflow that owns the decision. Give each workflow and example a stable anchor so a reader arriving from a standard can open the right example directly.
+
 The shared catalog at `/standards` reads the editions, sections and scope in [practice references](../../lib/data/practice-references.ts). Reuse an existing source ID from the research ledger. For a new publication, record the publisher, official URL and retrieval date once. Add the reference ID, and section key when appropriate, to the [domain buyer guide](../../lib/data/domain-buyer-guides.ts). The catalog builds its links back to domains and workflows from these mappings. For compliance standards, explain the assessment scope in the reference.
 
 ## Structure and boundaries
