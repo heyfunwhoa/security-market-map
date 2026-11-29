@@ -133,7 +133,7 @@ async function ResearchReview() {
         <ul className="mt-3 space-y-2 text-sm">
           {stale.map((source) => (
             <li key={source.id}>
-              <a className="text-primary hover:underline" href={source.url}>
+              <a className="text-primary underline underline-offset-4" href={source.url}>
                 {source.title}
               </a>{" "}
               <span className="text-muted-foreground">

@@ -19,7 +19,7 @@ export default function FrameworksPage() {
         <h2 className="text-2xl tracking-tight">NHI lifecycle</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
           Source: SACR, 27 Sep 2024,{" "}
-          <a className="text-primary hover:underline" href="https://softwareanalyst.substack.com/p/the-complete-guide-to-the-growing">
+          <a className="text-primary underline underline-offset-4" href="https://softwareanalyst.substack.com/p/the-complete-guide-to-the-growing">
             The complete guide to the growing impact of non-human identities
           </a>
           . Author byline: SACR.
@@ -55,7 +55,7 @@ export default function FrameworksPage() {
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
           Source re-read 27 Oct 2026: SACR, 18 Mar 2026, updated 29 Jul 2026,{" "}
-          <a className="text-primary hover:underline" href="https://softwareanalyst.io/reports/the-runtime-enforcement-challenge-and-the-emerging-vendor-landscape">
+          <a className="text-primary underline underline-offset-4" href="https://softwareanalyst.io/reports/the-runtime-enforcement-challenge-and-the-emerging-vendor-landscape">
             The runtime enforcement challenge
           </a>
           . The page does not name shadow agents, and it does not fill a block cell. An earlier Substack URL was not the page re-read that day.
@@ -80,7 +80,7 @@ export default function FrameworksPage() {
         </ol>
         <p className="mt-3 text-sm text-muted-foreground">
           Source re-read 27 Oct 2026: SACR, Francis Odum and Lawrence Pingree, 22 Jul 2026, updated 29 Jul 2026,{" "}
-          <a className="text-primary hover:underline" href="https://softwareanalyst.io/reports/the-ciso-guide-to-endpoint-control-and-prevention-ecp-the-next-architecture-for-endpoint-security">
+          <a className="text-primary underline underline-offset-4" href="https://softwareanalyst.io/reports/the-ciso-guide-to-endpoint-control-and-prevention-ecp-the-next-architecture-for-endpoint-security">
             The CISO guide to endpoint control and prevention
           </a>
           . The sentence kept from that page is on the endpoint-control category. An earlier Substack URL was not the page re-read that day.
@@ -88,7 +88,7 @@ export default function FrameworksPage() {
       </section>
 
       <p className="mt-8 text-sm">
-        <Link href="/case-studies/cyera-oasis" className="text-primary hover:underline">
+        <Link href="/case-studies/cyera-oasis" className="text-primary underline underline-offset-4">
           Cyera and Oasis case study
         </Link>
       </p>
