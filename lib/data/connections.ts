@@ -202,7 +202,7 @@ export const segments: Segment[] = [
   {
     name: "Machine IAM and workload identity",
     problem: "Authenticating workloads and managing machine access",
-    href: "/categories/nhi",
+    href: "/categories/wim",
     examples: [
       vendor("Aembit", "aembit"),
       vendor("Akeyless", "akeyless"),
@@ -773,9 +773,17 @@ export const estateAreas: { name: string; problem: string; href: string; example
       vendor("Palo Alto Networks", "palo-alto-networks"),
       vendor("Cyberhaven", "cyberhaven"),
       vendor("Neo Security", "neo-security"),
-      vendor("Bay Security", null),
-      vendor("Bloom Security", null),
-      vendor("Glow Security", null),
+      vendor("Bay Security", "bay-security"),
+      vendor("Bloom Security", "bloom-security"),
+      vendor("Glow Security", "glow"),
+      vendor("Pluto Security", "pluto-security"),
+      vendor("Origin", "origin-technology"),
+      vendor("Ent", "ent"),
+      vendor("Bold Security", "bold-security"),
+      vendor("NeuralTrust", "neuraltrust"),
+      vendor("Harmonic Security", "harmonic-security"),
+      vendor("Backslash Security", "backslash-security"),
+      vendor("Knostic", "knostic"),
     ],
   },
 ];
@@ -836,8 +844,8 @@ export const nhiEcosystem: { name: string; note: string; href: string; examples:
   },
   {
     name: "NHI authentication",
-    note: "SACR's 2024 split: who is the machine, and may it connect.",
-    href: "/categories/nhi",
+    note: "SACR's 2024 split: who is the machine, and may it connect. Mapped here to workload identity management.",
+    href: "/categories/wim",
     examples: [vendor("Aembit", "aembit"), vendor("Corsha", "corsha")],
   },
   {

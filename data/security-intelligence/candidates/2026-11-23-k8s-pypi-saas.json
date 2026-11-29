@@ -1,0 +1,95 @@
+{
+  "batch": "2026-11-23-k8s-pypi-saas",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "Found during the November 23, 2026 account-signal sweep for credential and secrets incidents disclosed November 9-23. Checked against data/security-intelligence/incidents.seed.json, every existing candidate batch and the open bot/market-feed-candidates branch; none of the three appeared. Dosu and StepSecurity pages were read directly; Rackspace is secondary-only. Third-party text was paraphrased.",
+  "excludedFromIncidents": [
+    "Railway full incident report (Nov 10): update to seeded incident:railway-env-vars-2026, not a new incident",
+    "Northflank full incident report (Nov 16): update to the existing Northflank record, not a new incident",
+    "Trigger.dev full incident report (no publication date shown): update to the existing Trigger.dev record",
+    "Fireworks AI downstream disclosures (Notion, Cursor): already in seed or candidates",
+    "Uber driver-license data via Fireworks AI: not verified against a source this run; license data, not credentials"
+  ],
+  "excludedReason": "Updates to existing records, already covered, or not verified this run.",
+  "candidates": [
+    {
+      "incidentId": "incident:rackspace-spot-leaked-credentials-2026",
+      "title": "Rackspace Spot: leaked credentials let an attacker read customer Kubernetes Secrets for about 22 hours",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "BleepingComputer",
+          "canonicalUrl": "https://www.bleepingcomputer.com/news/security/rackspace-spot-breach-let-hackers-access-customer-kubernetes-secrets/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-11-23T12:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "SC Media",
+          "canonicalUrl": "https://www.scworld.com/brief/rackspace-discloses-security-breach-of-spot-cloud-platform",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-11-23T12:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate shares this identity. Distinct from Rackspace's 2022 Exchange ransomware and 2024 ScienceLogic zero-day incidents.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:rackspace-spot-leaked-credentials-2026:1",
+          "statement": "BleepingComputer reports that Rackspace told customers an unauthorized party used leaked credentials to access parts of Rackspace Spot on November 17, 2026, between about 00:20 and 22:00 UTC.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.bleepingcomputer.com/news/security/rackspace-spot-breach-let-hackers-access-customer-kubernetes-secrets/"
+        },
+        {
+          "id": "claim:rackspace-spot-leaked-credentials-2026:2",
+          "statement": "Acting as legitimate users, the attacker created pods, read Kubernetes Secrets, listed nodes and volumes, and could obtain Spot API or refresh tokens held by affected users.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.bleepingcomputer.com/news/security/rackspace-spot-breach-let-hackers-access-customer-kubernetes-secrets/"
+        },
+        {
+          "id": "claim:rackspace-spot-leaked-credentials-2026:3",
+          "statement": "Rackspace revoked affected tokens and sessions, removed unauthorized pods and rotated keys; customers were told to reissue Spot API tokens, replace refresh tokens in automation, download new kubeconfig files, rotate credentials stored in cluster Secrets, and review logs for connected databases, registries, Git repositories, storage and third-party services from November 17.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.bleepingcomputer.com/news/security/rackspace-spot-breach-let-hackers-access-customer-kubernetes-secrets/"
+        },
+        {
+          "id": "claim:rackspace-spot-leaked-credentials-2026:4",
+          "statement": "SC Media, citing BleepingComputer, reports the incident caused a temporary outage while Rackspace cleaned the environment and shared indicators of compromise.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.scworld.com/brief/rackspace-discloses-security-breach-of-spot-cloud-platform"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: no Rackspace statement, status page or customer notice was fetched; facts come from BleepingComputer's account of the customer notification.",
+        "Unknown: whose credentials leaked and how they leaked.",
+        "Unknown: number of affected customers and clusters."
+      ]
+    }
+  ]
+}

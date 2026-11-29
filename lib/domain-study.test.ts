@@ -1,33 +1,46 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
 import { claimsForDomain, claimsForGlossaryTerm, glossaryForDomain, questionsForDomain } from "./domain-study";
-import { marketAreas } from "./market-areas";
+import { domainQuestions } from "./data/domain-questions";
 
 describe("domain study path", () => {
-  it("opens a domain lesson from every market area", () => {
-    expect(marketAreas.map((area) => area.href)).toEqual([
-      "/domains/corporate",
-      "/domains/identity",
-      "/domains/corporate",
-      "/domains/ai",
-      "/domains/appsec",
-      "/domains/corporate",
-      "/domains/offensive",
-      "/domains/cloud",
-      "/domains/secops",
-      "/domains/data",
-      "/domains/grc",
+  it("keys every buyer question to a canonical catalog domain", () => {
+    const domainIds = new Set(catalog.domains.map((domain) => domain.id));
+    expect(domainQuestions.map((area) => area.domainId)).toEqual([
+      "corporate",
+      "identity",
+      "corporate",
+      "ai",
+      "appsec",
+      "corporate",
+      "corporate",
+      "cloud",
+      "secops",
+      "data",
+      "grc",
     ]);
+    for (const area of domainQuestions) expect(domainIds.has(area.domainId)).toBe(true);
   });
 
-  it("uses the identity question and the full glossary", () => {
+  it("keeps cloud, endpoint and identity terms on the right lessons", () => {
     expect(questionsForDomain("identity").map((item) => item.question)).toEqual([
       "Who or what can access a system?",
     ]);
     const identity = catalog.domains.find((domain) => domain.id === "identity");
-    expect(glossaryForDomain(identity?.categoryIds ?? [], catalog.glossary)).toHaveLength(
-      catalog.glossary.length,
-    );
+    const cloud = catalog.domains.find((domain) => domain.id === "cloud");
+    const identityTerms = glossaryForDomain(identity?.categoryIds ?? [], catalog.glossary).map((term) => term.id);
+    const cloudTerms = glossaryForDomain(cloud?.categoryIds ?? [], catalog.glossary).map((term) => term.id);
+    expect(identityTerms).toContain("ciem");
+    expect(identityTerms).toContain("itdr");
+    expect(identityTerms).not.toContain("csie");
+    expect(identityTerms).not.toContain("epp");
+    expect(identityTerms).not.toContain("edr");
+    expect(cloudTerms).toContain("csie");
+    for (const domainId of ["corporate", "secops"]) {
+      const domain = catalog.domains.find((item) => item.id === domainId);
+      const terms = glossaryForDomain(domain?.categoryIds ?? [], catalog.glossary).map((term) => term.id);
+      expect(terms).toEqual(expect.arrayContaining(["epp", "edr"]));
+    }
   });
 
   it("has no written words for data security", () => {

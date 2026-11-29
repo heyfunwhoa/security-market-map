@@ -6,6 +6,13 @@ import { join, dirname } from 'node:path';
 import test from 'node:test';
 import { decide, shouldSkip } from './vercel-ignore.mjs';
 
+// Git sets these when it runs a hook (for example pre-push), and they win over `cwd`. Left in
+// place, the synthetic repository below would run `git init`, `config` and `commit` against the
+// real repository instead. Clear them so this file only ever touches its own temp repository.
+for (const name of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_PREFIX']) {
+  delete process.env[name];
+}
+
 const policy = JSON.parse(readFileSync(new URL('./policy.json', import.meta.url), 'utf8'));
 test('internal allowlist does not swallow content, config, data or mixed changes', () => {
   assert.equal(shouldSkip(['RELEASE.md'], policy), true);
@@ -28,6 +35,11 @@ test('real git history covers cumulative changes, renames, missing history and n
     put('RELEASE.md', 'internal'); const second = commit();
     const env = (a,b) => ({VERCEL_GIT_PREVIOUS_SHA:a,VERCEL_GIT_COMMIT_SHA:b});
     assert.equal(decide(env(first,second),root).code,0);
+    // Vercel may omit current SHA metadata even though the checked-out Git HEAD is valid.
+    assert.equal(decide({VERCEL_GIT_PREVIOUS_SHA:first},root).code,0,'missing current metadata still skips operational diff');
+    assert.equal(decide({VERCEL_GIT_PREVIOUS_SHA:first,VERCEL_GIT_COMMIT_SHA:'f'.repeat(40)},root).code,1,'conflicting provided current SHA fails open');
+    assert.equal(decide({VERCEL_GIT_COMMIT_SHA:second},root).code,1,'missing previous successful deployment SHA fails open');
+
     assert.equal(decide({...env(first,second),RELEASE_FORCE_BUILD:'1'},root).code,1);
     put('app/page.tsx','app'); const third=commit();
     put('RELEASE.md','later internal'); const fourth=commit();

@@ -1,9 +1,15 @@
+import { isProductResearchSlug } from "@/lib/product-destination";
+import { productComparisonUrl } from "@/lib/landscape-shortlist";
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
-import { searchIndex } from "@/lib/catalog";
+import { catalog, searchAliases, searchIndex } from "@/lib/catalog";
+import { incidentSearchHits } from "@/lib/incident-feed";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
+import { PrintPrep } from "@/components/print-prep";
+import { Analytics } from "@vercel/analytics/next";
 
 const sourceSans = Source_Sans_3({
   subsets: ["latin"],
@@ -15,14 +21,34 @@ const fraunces = Fraunces({
   variable: "--font-serif",
 });
 
+const DESCRIPTION =
+  "Browse security domains, categories and product profiles. Follow the source and date behind each claim. Identity and secrets have the deepest coverage.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Security Market Map",
     template: "%s · Security Market Map",
   },
-  description:
-    "A cybersecurity analyst's coverage map across identity, corporate IT, application security, product security, and neighboring domains. Identity is the evidenced slice. Unknown stays unknown.",
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Security Market Map",
+    title: "Security Market Map | Domains, categories and products",
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Security Market Map | Domains, categories and products",
+    description: DESCRIPTION,
+  },
 };
+
+const profileComparisons = Object.fromEntries(
+  catalog.products.filter((product) => isProductResearchSlug(product.slug))
+    .map((product) => [`/products/${product.slug}`, productComparisonUrl(product)]),
+);
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -38,11 +64,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <SiteHeader hits={searchIndex()} />
+          <SiteHeader profileComparisons={profileComparisons} hits={[...searchIndex(), ...incidentSearchHits()]} aliases={searchAliases()} asOf={catalog.asOf} />
+          <PrintPrep />
           <div id="content" tabIndex={-1}>{children}</div>
-          <SiteFooter />
+          <SiteFooter asOf={catalog.asOf} />
         </TooltipProvider>
-      </body>
+        <Analytics />
+        </body>
     </html>
   );
 }

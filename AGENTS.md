@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -41,3 +41,24 @@ For scoped agent work, use the proposed [focused-session procedure](https://gith
 ## Release handoff
 
 For preview, merge and deployment work, read [RELEASE.md](RELEASE.md). Batch related changes into review checkpoints, preserve required tests and private/local-only boundaries, and hand off the exact PR head and evidence to the designated release operator. Do not introduce a second deploy pipeline or treat a successful preflight as merge authorization.
+
+## Vendor-agnostic foundation before competitor analysis
+
+Standing owner direction (2026-11-06): repository knowledge must start with a reusable vendor-agnostic base, then layer vendor and competitor research on top.
+
+1. Establish concepts, category definitions, buyer problems, personas, budgets, workflows, architecture, economics and evaluation criteria independently of a named vendor.
+2. Add attributed vendor/product evidence against that shared framework. Use consistent criteria, preserve Unknown and distinguish alternatives from complements in a defined buyer scenario.
+3. Add clearly labeled company-specific positioning, competitive hypotheses or GTM applications last. Any single company is one application of the foundation, not the organizing center of the market.
+4. Treat SACR and other analyst taxonomies as attributed reference lenses, not the sole or universal definition of a category.
+5. Reuse and link the foundational material across research. Do not duplicate it for each competitor or let company-specific conclusions silently alter neutral definitions.
+
+For each research addition, verify that the foundational section remains useful if all vendor names are removed. Keep public market knowledge separate from private account, employer and interview information. Apply this direction to future repository work; this local rule does not claim other repositories have already been edited.
+
+Clarification (2026-11-06): prioritize industry/category depth and standalone vendor profiles. Do not automatically turn vendor enrichment into competitor comparisons, battlecards or a matrix centered on one vendor. Brief differences or overlap notes may be added when useful; deeper comparisons require a specific buyer decision or user request. Use [the industry/category foundation](docs/market-research/industry-category-foundation.md) as the reusable starting point.
+
+## Working rules for AI coding assistants
+
+- **Open pull requests as drafts** while you're still working. CI skips drafts; mark the PR ready for review when the work is done and the local checks pass. Don't push a stream of small commits to a ready PR — each push to a ready PR bills CI minutes.
+- **Let the git hooks run.** Never use `--no-verify` (or `-n`) on `git commit` or `git push`. If a hook fails, fix the cause. If the secret scan blocks a commit, remove the secret; don't work around the scan.
+- **Never put a secret in the repo, a commit, a chat message, a ticket, a log, or agent settings** (such as `.mcp.json` or `.env` files that get committed). Read keys from the secret manager or environment variables. If a real key was ever written somewhere it shouldn't be, say so — it has to be rotated, not just deleted.
+- **Run the repo's local checks before pushing**, since draft PRs get no CI run.
