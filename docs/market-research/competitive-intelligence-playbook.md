@@ -44,6 +44,8 @@ Use explicit relationship values for each buyer decision:
 
 No sourced evidence means **candidate** or **unknown**, never an asserted direct competitor.
 
+In the typed catalog (`relationshipTypeSchema`) these map to `direct_competitor`, `partial_overlap`, `complement`, `bundled_alternative` (an incumbent platform's included option) and `adjacent_budget` (a different budget line touches the same problem). Use `partial_overlap` when two products share scope in one buyer scenario but sit in different primary categories (for example AI data protection and agentic runtime enforcement both governing MCP tool calls). State the shared scope and what stays different in the rationale; shared scope is not feature parity.
+
 ### Place one product in several categories
 
 Keep one vendor record and reuse the same product ID everywhere that offering appears. Give the vendor a plain-language summary of its portfolio. Classify each product against a buyer question and a documented action. A suite can span several markets through different products, editions or modules.
