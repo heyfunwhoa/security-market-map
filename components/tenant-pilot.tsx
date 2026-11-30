@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ArrowDown, ArrowRight, Check, CircleHelp, X } from "lucide-react";
 import { assessFixture, tenantPilotChecks, type PilotStatus } from "@/lib/data/tenant-pilot";
 
 const field = "block w-full min-h-11 rounded border border-input bg-background p-2 focus-visible:outline-2 focus-visible:outline-ring";
@@ -10,7 +11,20 @@ const metadataFields = ["Product and edition", "Environment and build", "Reviewe
 export function TenantPilot() {
   const [fixture, setFixture] = useState("revoked");
   const [overrides, setOverrides] = useState<Record<string, string>>({});
-  const [run, setRun] = useState<ReturnType<typeof assessFixture>[] | null>(null);
+  const [granted, setGranted] = useState(false);
+  const [selected, setSelected] = useState<typeof tenantPilotChecks[number]["id"]>("app");
+
+  const results = tenantPilotChecks.map((check) => {
+    const override = overrides[check.id];
+    const observed = override
+      ? (override === "missing" ? null : override === "allowed")
+      : (fixture === "missing" && check.id === "export" ? null : fixture === "allowed" || (fixture === "mismatch" && check.id === "retrieval"));
+    return { ...check, observed, status: assessFixture({ layer: check.id, permitted: granted, observed }) };
+  });
+  const active = results.find((result) => result.id === selected)!;
+  const counts = (["Pass", "Fail", "Untested"] as const).map((status) =>
+    `${results.filter((result) => result.status === status).length} ${status.toLowerCase()}`,
+  );
 
   function exportScorecard(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,42 +47,75 @@ export function TenantPilot() {
   }
 
   return <>
-    <section id="checker" className="mt-8 scroll-mt-24 rounded-xl border border-border bg-card p-4" aria-labelledby="checker-title">
-      <h2 id="checker-title" className="text-xl font-semibold">Synthetic evidence checker</h2>
-      <p className="my-2">Run sample records through a check that compares expected and observed access. Results describe the selected fixture. The checker runs in your browser.</p>
-      <label htmlFor="fixture" className="font-medium">Sample fixture</label>
-      <select id="fixture" className={field} value={fixture} onChange={(event) => { setFixture(event.target.value); setOverrides({}); setRun(null); }}>
-        <option value="allowed">Authorized baseline</option>
-        <option value="revoked">Revoked access with matching observations</option>
-        <option value="missing">Revoked access with an incomplete evidence record</option>
-        <option value="mismatch">Revoked access with an inconsistent sample result</option>
-      </select>
+    <section id="checker" className="mt-6 scroll-mt-24 rounded-xl border border-border bg-card p-4 sm:p-5" aria-labelledby="checker-title">
+      <h2 id="checker-title" className="text-xl font-semibold">Explore the access path</h2>
+      <p className="my-2 max-w-3xl text-sm">Select a layer to inspect its evidence. Change the expected access separately from the saved synthetic observations to see where they disagree.</p>
+      <div className="my-4 grid items-start gap-4 md:grid-cols-2">
+        <fieldset>
+          <legend className="font-medium">Expected access</legend>
+          <div className="mt-1 grid grid-cols-2 gap-1 rounded-lg border border-input p-1">
+            {([true, false] as const).map((value) => <label key={String(value)} className="cursor-pointer">
+              <input className="peer sr-only" type="radio" name="expected-access" checked={granted === value} onChange={() => setGranted(value)} />
+              <span className="flex min-h-11 items-center justify-center rounded px-2 text-center text-sm peer-checked:bg-primary peer-checked:font-semibold peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-ring motion-safe:transition-colors">
+                {value ? "Access granted" : "Access revoked"}
+              </span>
+            </label>)}
+          </div>
+        </fieldset>
+        <div>
+          <label htmlFor="fixture" className="font-medium">Observed sample fixture</label>
+          <select id="fixture" className={field + " mt-1"} value={fixture} onChange={(event) => { setFixture(event.target.value); setOverrides({}); }}>
+            <option value="allowed">Authorized baseline</option>
+            <option value="revoked">Revoked access with matching observations</option>
+            <option value="missing">Revoked access with missing export evidence</option>
+            <option value="mismatch">Revoked access with a retrieval mismatch</option>
+          </select>
+        </div>
+      </div>
+      <p role="status" className="mb-2 text-sm font-medium">{counts.join(" · ")}</p>
+      <ol className="grid gap-5 lg:grid-cols-6" aria-label="Access path layers">
+        {results.map(({ id, layer, status }, index) => {
+          const Icon = status === "Pass" ? Check : status === "Fail" ? X : CircleHelp;
+          return <li key={id} className="relative min-w-0">
+            <button type="button" aria-pressed={selected === id} aria-controls="access-layer-detail"
+              onClick={() => setSelected(id)}
+              className="flex min-h-14 w-full items-center justify-between gap-2 rounded-lg border border-border bg-background p-2.5 text-left text-sm hover:border-primary aria-pressed:border-primary aria-pressed:bg-muted aria-pressed:ring-1 aria-pressed:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:transition-colors lg:min-h-24 lg:flex-col lg:items-start">
+              <span className="font-semibold">{layer}</span>
+              <span className={`flex items-center gap-1 ${status === "Fail" ? "font-semibold text-destructive" : "text-muted-foreground"}`}><Icon size={16} aria-hidden="true" />{status}</span>
+            </button>
+            {index < results.length - 1 && <>
+              <ArrowDown className="absolute -bottom-[18px] left-3 lg:hidden" size={15} aria-hidden="true" />
+              <ArrowRight className="absolute -right-[18px] top-1/2 hidden -translate-y-1/2 lg:block" size={15} aria-hidden="true" />
+            </>}
+          </li>;
+        })}
+      </ol>
+      <div id="access-layer-detail" className="mt-4 rounded-lg border border-border bg-background p-4" aria-live="polite">
+        <h3 className="text-lg font-semibold">{active.layer}</h3>
+        <dl className="mt-2 grid gap-3 text-sm sm:grid-cols-3">
+          <div><dt className="font-semibold">Expected access</dt><dd>{granted ? "Allowed" : "Denied"}</dd></div>
+          <div><dt className="font-semibold">Observed access</dt><dd>{active.observed === null ? "No observation" : active.observed ? "Allowed" : "Denied"}</dd></div>
+          <div><dt className="font-semibold">Fixture result</dt><dd>{active.status}</dd></div>
+          <div><dt className="font-semibold">Typical owner</dt><dd>{active.owner}</dd></div>
+          <div className="sm:col-span-2"><dt className="font-semibold">Evidence to request</dt><dd>{active.evidence}</dd></div>
+        </dl>
+      </div>
       <details className="mt-3">
         <summary className="min-h-11 cursor-pointer py-2">Edit synthetic observations</summary>
         <div className="grid gap-2 sm:grid-cols-2">
-          {tenantPilotChecks.map(({ id, layer }) => <label key={id}>{layer}
-            <select className={field} value={overrides[id] ?? ""} onChange={(event) => {
+          {tenantPilotChecks.map(({ id, layer }) => <div key={id}>
+            <label htmlFor={`observation-${id}`}>{layer}</label>
+            <select id={`observation-${id}`} className={field} value={overrides[id] ?? ""} onChange={(event) => {
               setOverrides({ ...overrides, [id]: event.target.value });
-              setRun(null);
             }}>
               <option value="">Use fixture observation</option>
               <option value="allowed">Access allowed</option>
               <option value="denied">Access denied</option>
               <option value="missing">No recorded observation</option>
             </select>
-          </label>)}
+          </div>)}
         </div>
       </details>
-      <button type="button" className={button + " mt-3"} onClick={() => setRun(tenantPilotChecks.map(({ id }) => {
-        const override = overrides[id];
-        const observed = override
-          ? (override === "missing" ? null : override === "allowed")
-          : (fixture === "missing" && id === "export" ? null : fixture === "allowed" || (fixture === "mismatch" && id === "retrieval"));
-        return assessFixture({ layer: id, permitted: fixture === "allowed", observed });
-      }))}>Check fixture</button>
-      <div aria-live="polite" className="mt-2">
-        {run && <ul>{tenantPilotChecks.map(({ id, layer }, index) => <li key={id}>{layer} · {run[index]}</li>)}</ul>}
-      </div>
     </section>
     <section id="scorecard" className="mt-8 scroll-mt-24" aria-labelledby="scorecard-title">
       <h2 id="scorecard-title" className="text-xl font-semibold">Editable pilot scorecard</h2>

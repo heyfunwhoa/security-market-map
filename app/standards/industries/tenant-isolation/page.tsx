@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
 import { TenantPilot } from "@/components/tenant-pilot";
-import { tenantPilotChecks, tenantPilotPath } from "@/lib/data/tenant-pilot";
+import { tenantPilotPath } from "@/lib/data/tenant-pilot";
 import { pageMetadata } from "@/lib/page-metadata";
 
 const title = "Evaluate tenant isolation in SaaS AI search";
@@ -15,17 +15,13 @@ export default function TenantIsolationPage() {
     <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/standards/industries#saas", label: "B2B SaaS" }]} current={title} />
     <PageIntro kicker="Security Market Map" title={title} lede={description} />
     <nav aria-label="Pilot sections" className="my-5 flex flex-wrap gap-4">
-      <a className={link} href="#architecture">Architecture</a><a className={link} href="#checker">Checker</a>
+      <a className={link} href="#architecture">Architecture</a><a className={link} href="#checker">Access path</a>
       <a className={link} href="#scorecard">Scorecard</a><a className={link} href="#decision">Build or buy</a>
       <a className={link} href="#exercise">Hands-on exercise</a>
     </nav>
     <section id="architecture" className="scroll-mt-24">
       <h2 className="text-xl font-semibold">Follow the access decision</h2>
       <p className="my-2">Use two synthetic tenants. Establish an authorized baseline, then review how a revoked permission is reflected at each layer. Record the agreed time for the change to take effect.</p>
-      <ol className="grid gap-3 sm:grid-cols-2">{tenantPilotChecks.map(({ id, layer, owner, evidence }) =>
-        <li key={id} className="rounded-xl border border-border p-4">
-          <h3 className="font-semibold">{layer}</h3><p>{owner}</p><p>{evidence}</p>
-        </li>)}</ol>
       <p className="mt-3"><Link className={link} href="/standards#asvs-authorization">OWASP authorization guidance</Link>{" · "}
       <a className={link} href="https://doi.org/10.6028/NIST.AI.600-1">NIST Generative AI Profile</a>{" · "}
       <Link className={link} href="/standards/industries#data-access">Product evidence for row-level access</Link></p>
