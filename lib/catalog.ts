@@ -1,3 +1,4 @@
+import { industryDataControls } from "./data/industry-data-controls";
 import { industryAiReferences, industrySecurity, industrySecurityDomains, industrySecurityPath } from "./data/industry-security";
 import { clientSideProducts, clientSideEvidence, includeClientSideCategory } from "./data/client-side-web-security";
 import { appsecSsdlcPath, appsecSsdlcStages } from "./data/appsec-ssdlc";
@@ -676,6 +677,13 @@ export function searchIndex(): SearchHit[] {
     text: industryAiReferences.map(({ sourceId, scope }) => `${sourceById(sourceId)?.title ?? ""} ${scope}`).join(" "),
     domainIds: industrySecurityDomains,
   });
+  for (const control of industryDataControls) {
+    guides.push({
+      href: `${industrySecurityPath}#data-${control.id}`, kind: "Reference", title: control.name,
+      text: [control.practice, control.evidence, ...control.references.map(({ scope }) => scope)].join(" "),
+      domainIds: industrySecurityDomains,
+    });
+  }
   const referenceDomains = new Map<string, Set<string>>();
   const claimDomains = new Map<string, string[]>();
   for (const domain of catalog.domains) {

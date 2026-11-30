@@ -14,6 +14,15 @@ export const sammSource = officialSource("src-owasp-samm-model", "OWASP SAMM", "
 
 export const practiceSources = [
   sammSource,
+  officialSource("src-nist-sp800-53-r5", "NIST SP 800-53 Revision 5 Security and Privacy Controls",
+    "https://doi.org/10.6028/NIST.SP.800-53r5", "NIST",
+    "A catalog of security and privacy controls for information systems and organizations."),
+  officialSource("src-nist-privacy-framework", "NIST Privacy Framework",
+    "https://www.nist.gov/privacy-framework", "NIST",
+    "A voluntary framework for identifying and managing privacy risk."),
+  officialSource("src-eu-gdpr-2016-679", "General Data Protection Regulation (EU) 2016/679",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679", "European Union",
+    "Official text of the EU regulation on personal data processing."),
   officialSource("src-fedramp", "FedRAMP program",
     "https://www.fedramp.gov/", "FedRAMP",
     "The official federal cloud security authorization program site.", "official_docs"),

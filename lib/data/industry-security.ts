@@ -1,5 +1,5 @@
 export const industrySecurityPath = "/standards/industries";
-export const industrySecurityDomains = ["appsec", "cloud", "ai"];
+export const industrySecurityDomains = ["appsec", "cloud", "ai", "data"];
 
 type Industry = {
   id: string;

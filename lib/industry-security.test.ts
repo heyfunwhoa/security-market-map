@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { catalog, searchHits, searchIndex, sourceById } from "./catalog";
+import { industryDataControls, industryDataPriorities } from "./data/industry-data-controls";
 import { industryAiReferences, industrySecurity, industrySecurityDomains, industrySecurityPath } from "./data/industry-security";
 
 describe("Industry AppSec, cloud and AI guidance", () => {
@@ -13,6 +14,23 @@ describe("Industry AppSec, cloud and AI guidance", () => {
       expect(sourceById(reference.sourceId)?.canonicalUrl, reference.sourceId).toMatch(/^https:\/\//);
     }
     for (const id of industrySecurityDomains) expect(catalog.domains.some((domain) => domain.id === id)).toBe(true);
+  });
+
+  it("links every industry to sourced data controls and indexes them in Data Security", () => {
+    const controlIds = new Set(industryDataControls.map((control) => control.id));
+    expect(controlIds.size).toBe(industryDataControls.length);
+    for (const industry of industrySecurity) {
+      const priorities = industryDataPriorities[industry.id];
+      expect(priorities.length).toBeGreaterThan(0);
+      for (const id of priorities) expect(controlIds.has(id)).toBe(true);
+    }
+    for (const control of industryDataControls) {
+      expect(control.owner && control.evidence).toBeTruthy();
+      for (const entry of control.references) expect(sourceById(entry.sourceId)?.canonicalUrl).toMatch(/^https:/);
+    }
+    const scoped = searchIndex().filter((hit) => hit.domainIds?.includes("data"));
+    expect(searchHits("verify data boundaries in AI features", scoped).map((hit) => hit.href))
+      .toContain(`${industrySecurityPath}#data-ai-exposure`);
   });
 
   it("finds industry overlays and AI guidance from AppSec, Cloud and AI search", () => {

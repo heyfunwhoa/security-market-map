@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
 import { sourceById } from "@/lib/catalog";
+import { industryDataControls, industryDataPriorities } from "@/lib/data/industry-data-controls";
 import { appsecSsdlcPath } from "@/lib/data/appsec-ssdlc";
 import { industryAiReferences, industrySecurity, industrySecurityPath } from "@/lib/data/industry-security";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -27,14 +28,16 @@ export default function IndustrySecurityPage() {
   return <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
     <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/standards", label: "Standards & practices" }]} current={title} />
     <PageIntro kicker="Standards & practices" title={title} lede={description} />
-    <nav aria-label="Industries and AI guidance" className="my-5 flex flex-wrap gap-x-5 border-y border-border text-sm">
+    <nav aria-label="Industries and shared controls" className="my-5 flex flex-wrap gap-x-5 border-y border-border text-sm">
       {industrySecurity.map(({ id, name }) => <a key={id} className={link} href={`#${id}`}>{name}</a>)}
+      <a className={link} href="#data-controls">Data security and governance</a>
       <a className={link} href="#ai-guidance">Shared AI guidance</a>
     </nav>
     <p className="max-w-3xl text-sm leading-6">Begin with the system, data and intended use. Apply the shared control baseline, then check whether the organization, product and deployment fall within each requirement. The scenarios and evidence below are illustrative.</p>
     <div className="mt-2 flex flex-wrap gap-x-5 text-sm">
       <Link className={link} href={appsecSsdlcPath}>Secure development crosswalk</Link>
       <Link className={link} href="/domains/cloud">Cloud security</Link>
+      <Link className={link} href="/domains/data">Data security</Link>
       <Link className={link} href="/domains/ai">AI security</Link>
     </div>
     {industrySecurity.map(({ id, name, scenario, references, app, cloud, ai, evidence }) => (
@@ -45,11 +48,34 @@ export default function IndustrySecurityPage() {
           {[["AppSec", app], ["Cloud", cloud], ["AI", ai]].map(([label, detail]) => <div key={label} className="rounded border border-border p-3">
             <dt className="font-semibold">{label}</dt><dd>{detail}</dd>
           </div>)}
+          <div className="md:col-span-3">
+            <dt className="font-semibold">Data controls to review</dt>
+            <dd><ul className="flex flex-wrap gap-x-4">{industryDataPriorities[id].map((controlId) => (
+              <li key={controlId}><a className={link} href={`#data-${controlId}`}>{industryDataControls.find((control) => control.id === controlId)?.name}</a></li>
+            ))}</ul></dd>
+          </div>
           <div className="md:col-span-3"><dt className="font-semibold">Evidence to retain</dt><dd>{evidence}</dd></div>
           <div className="md:col-span-3"><dt className="font-semibold">Applicability and publisher guidance</dt><dd><PublisherReferences entries={references} /></dd></div>
         </dl>
       </section>
     ))}
+    <section aria-labelledby="data-controls" className="mt-8">
+      <h2 id="data-controls" className="scroll-mt-24 text-xl font-semibold">Data security and governance</h2>
+      <p className="my-2 max-w-3xl text-sm leading-6">Use these shared controls to choose tests and evidence. Confirm the framework edition, system boundary and applicability before treating a reference as an assessment requirement.</p>
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
+        {industryDataControls.map(({ id, name, practice, evidence, owner, references }) => (
+          <article key={id} id={`data-${id}`} className="scroll-mt-24 rounded-xl border border-border bg-card p-4 text-sm leading-6 target:outline-2 target:outline-ring">
+            <h3 className="text-base font-semibold">{name}</h3>
+            <p className="mt-2">{practice}</p>
+            <dl className="mt-3 space-y-2">
+              <div><dt className="font-semibold">Typical owner</dt><dd>{owner}</dd></div>
+              <div><dt className="font-semibold">Illustrative evidence to retain</dt><dd>{evidence}</dd></div>
+              <div><dt className="font-semibold">Control and requirement references</dt><dd><PublisherReferences entries={references} /></dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
     <section aria-labelledby="ai-guidance" className="mt-8 text-sm leading-6">
       <h2 id="ai-guidance" className="scroll-mt-24 text-xl font-semibold">Shared AI guidance</h2>
       <p className="my-2">Record the intended use, data sources, provider and deployment roles, approval authority, evaluation results and review triggers. Apply sector requirements alongside the AI review where both are in scope.</p>
