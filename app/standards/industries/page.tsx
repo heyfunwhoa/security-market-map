@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { tenantPilotPath } from "@/lib/data/tenant-pilot";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
 import { catalog, productById, sourceById, vendorById } from "@/lib/catalog";
@@ -75,6 +76,7 @@ export default function IndustrySecurityPage() {
       <section key={id} aria-labelledby={id} className="mt-7 rounded-xl border border-border bg-card p-4 sm:p-5">
         <h2 id={id} className="scroll-mt-24 text-xl font-semibold">{name}</h2>
         <p className="mt-2">{scenario}</p>
+        {id === "saas" && <Link className={link} href={tenantPilotPath}>Run the SaaS AI search pilot</Link>}
         <dl className="mt-4 grid gap-3 text-sm leading-6 md:grid-cols-3">
           {[["AppSec", app], ["Cloud", cloud], ["AI", ai]].map(([label, detail]) => <div key={label} className="rounded border border-border p-3">
             <dt className="font-semibold">{label}</dt><dd>{detail}</dd>
