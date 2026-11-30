@@ -1,4 +1,5 @@
 import { clientSideProducts, clientSideEvidence, includeClientSideCategory } from "./data/client-side-web-security";
+import { appsecSsdlcPath, appsecSsdlcStages } from "./data/appsec-ssdlc";
 import { checkoutReleasePath } from "./data/appsec-checkout";
 import { appsecExamplesPath, appsecExampleTopics, appsecLibraryExamples } from "./data/appsec-examples";
 import { domainBuyerGuides, examplesForGuide } from "./data/domain-buyer-guides";
@@ -652,6 +653,15 @@ export function searchIndex(): SearchHit[] {
     text: "Follow a checkout release from design to production. Technology comparisons, sample coverage, checkout scripts and browser security vendor pilot.",
     domainIds: ["appsec"],
   });
+  for (const stage of appsecSsdlcStages) {
+    for (const control of stage.controls) {
+      guides.push({
+        href: `${appsecSsdlcPath}#control-${control.exampleId}`, kind: "Worked example", title: control.problem,
+        text: `SSDLC secure development crosswalk ${stage.title} ${control.practice} ${control.evidence}`,
+        domainIds: ["appsec"],
+      });
+    }
+  }
   const referenceDomains = new Map<string, Set<string>>();
   const claimDomains = new Map<string, string[]>();
   for (const domain of catalog.domains) {

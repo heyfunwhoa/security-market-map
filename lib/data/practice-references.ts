@@ -14,6 +14,12 @@ export const sammSource = officialSource("src-owasp-samm-model", "OWASP SAMM", "
 
 export const practiceSources = [
   sammSource,
+  officialSource("src-aicpa-tsc", "AICPA Trust Services Criteria",
+    "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022", "AICPA",
+    "Describes the criteria used to evaluate controls in relevant attestation engagements."),
+  officialSource("src-iso-27001-2022", "ISO/IEC 27001:2022",
+    "https://www.iso.org/standard/27001", "ISO",
+    "Describes requirements for an information security management system."),
   officialSource("src-owasp-wstg", "OWASP Web Security Testing Guide",
     "https://owasp.org/projects/web-security-testing-guide", "OWASP",
     "Provides a testing framework and coverage areas for web applications and services.", "official_docs"),

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { appsecSsdlcPath } from "@/lib/data/appsec-ssdlc";
 import { checkoutReleasePath } from "@/lib/data/appsec-checkout";
 import { appsecExamplesPath } from "@/lib/data/appsec-examples";
 import { AppsecWorkflowPicker } from "./appsec-workflow-picker";
@@ -129,6 +130,7 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
           <a key={id} href={`#${id}`}>{label}</a>)}
         <Link href={appsecExamplesPath}>Example library</Link>
         <Link href={checkoutReleasePath}>Checkout release</Link>
+        <Link href={appsecSsdlcPath}>Secure development crosswalk</Link>
       </nav>
       <section aria-labelledby="study-categories" className="mt-6 sm:mt-9">
         <div id="study-examples" tabIndex={-1} className={anchor}>

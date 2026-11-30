@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
 import { catalog, sourceById } from "@/lib/catalog";
+import { appsecSsdlcPath, appsecSsdlcStages } from "@/lib/data/appsec-ssdlc";
 import { domainBuyerGuides, examplesForGuide } from "@/lib/data/domain-buyer-guides";
 import { practiceReferences, sourceForPracticeSection, type ReferenceId } from "@/lib/data/practice-references";
 import { formatDate } from "@/lib/format";
@@ -14,7 +15,10 @@ const textLink = "text-primary underline underline-offset-4 hover:decoration-2 f
 const target = "scroll-mt-16 focus-visible:outline-2 focus-visible:outline-ring";
 
 function usedIn(id: ReferenceId) {
-  return catalog.domains.flatMap((domain) => {
+  const appsecControls = appsecSsdlcStages.flatMap((stage) => stage.controls)
+    .filter((control) => [...control.guidance, ...(control.paymentRequirements ?? [])].some((link) => link.id === id))
+    .map((control) => ({ href: `${appsecSsdlcPath}#control-${control.exampleId}`, label: control.problem }));
+  return [...appsecControls, ...catalog.domains.flatMap((domain) => {
     const guide = domainBuyerGuides[domain.id];
     if (!guide) return [];
     const domainPath = `/domains/${domain.slug}`;
@@ -28,7 +32,7 @@ function usedIn(id: ReferenceId) {
       if (workflow) links.push({ href: `/use-cases/${workflow.slug}#${example.id}`, label: workflow.name });
     }
     return links;
-  });
+  })];
 }
 
 export default function StandardsPage() {
