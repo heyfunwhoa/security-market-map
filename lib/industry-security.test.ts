@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { catalog, searchHits, searchIndex, sourceById } from "./catalog";
+import { catalog, productById, searchHits, searchIndex, sourceById } from "./catalog";
+import { industryProductPilots } from "./data/industry-product-evidence";
 import { industryDataControls, industryDataPriorities } from "./data/industry-data-controls";
 import { industryAiReferences, industrySecurity, industrySecurityDomains, industrySecurityPath } from "./data/industry-security";
 
@@ -31,6 +32,21 @@ describe("Industry AppSec, cloud and AI guidance", () => {
     const scoped = searchIndex().filter((hit) => hit.domainIds?.includes("data"));
     expect(searchHits("verify data boundaries in AI features", scoped).map((hit) => hit.href))
       .toContain(`${industrySecurityPath}#data-ai-exposure`);
+  });
+
+  it("uses curated product claims and provides a pilot for each data control", () => {
+    expect(Object.keys(industryProductPilots).sort()).toEqual(industryDataControls.map((item) => item.id).sort());
+    for (const pilot of Object.values(industryProductPilots)) {
+      expect(catalog.categories.some((item) => item.id === pilot.categoryId)).toBe(true);
+      expect(pilot.check.trim()).not.toBe("");
+      for (const id of pilot.claimIds ?? []) {
+        const claim = catalog.claims.find((item) => item.id === id);
+        expect(claim?.subjectType, id).toBe("product");
+        expect(claim?.verificationStatus, id).toBe("vendor_published");
+        expect(productById(claim!.subjectId), id).toBeDefined();
+        expect(sourceById(claim!.sourceId)?.canonicalUrl, id).toBe(claim!.sourceUrl);
+      }
+    }
   });
 
   it("finds industry overlays and AI guidance from AppSec, Cloud and AI search", () => {

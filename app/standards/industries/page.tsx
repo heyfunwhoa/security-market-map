@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
-import { sourceById } from "@/lib/catalog";
+import { catalog, productById, sourceById, vendorById } from "@/lib/catalog";
 import { industryDataControls, industryDataPriorities } from "@/lib/data/industry-data-controls";
+import { industryProductPilots } from "@/lib/data/industry-product-evidence";
+import { productDestination } from "@/lib/product-destination";
+import { formatDate } from "@/lib/format";
 import { appsecSsdlcPath } from "@/lib/data/appsec-ssdlc";
 import { industryAiReferences, industrySecurity, industrySecurityPath } from "@/lib/data/industry-security";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -22,6 +25,34 @@ function PublisherReferences({ entries }: { entries: { sourceId: string; scope: 
       </li>;
     })}
   </ul>;
+}
+
+function ProductPilot({ controlId }: { controlId: string }) {
+  const pilot = industryProductPilots[controlId];
+  const category = catalog.categories.find((item) => item.id === pilot.categoryId);
+  const claims = (pilot.claimIds ?? []).flatMap((id) => {
+    const claim = catalog.claims.find((item) => item.id === id && item.subjectType === "product" && item.verificationStatus === "vendor_published");
+    const product = claim && productById(claim.subjectId);
+    const vendor = product && vendorById(product.vendorId);
+    const source = claim && sourceById(claim.sourceId);
+    return claim && product && vendor && source ? [{ claim, product, vendor, source }] : [];
+  });
+  return <details className="mt-3 border-t border-border pt-1">
+    <summary className="min-h-11 cursor-pointer py-2.5 font-semibold focus-visible:outline-2 focus-visible:outline-ring">
+      Product evidence and pilot
+    </summary>
+    <p><strong>Pilot check.</strong> {pilot.check}</p>
+    {claims.length === 0 && <p className="mt-2 text-muted-foreground"><strong>Unknown.</strong> This check has no product-specific evidence linked in the map yet.</p>}
+    {claims.map(({ claim, product, vendor, source }) => <section key={claim.id} className="mt-3 rounded-lg border border-border p-3">
+      <h4 className="font-semibold"><Link className={link} href={productDestination(product, vendor.slug)}>{product.name}</Link></h4>
+      <p><strong>Vendor-published.</strong> {claim.statement}</p>
+      {claim.notes && <p className="mt-2">{claim.notes}</p>}
+      <p className="mt-2"><strong>Buyer-specific edition, scope and pilot result.</strong> Unknown until verified.</p>
+      <a className={link} href={source.canonicalUrl}>{source.title}</a>
+      <p className="text-xs text-muted-foreground">Source checked {formatDate(claim.lastCheckedAt)}</p>
+    </section>)}
+    {category && <Link className={`${link} mt-1`} href={`/categories/${category.slug}#category-products`}>Explore {category.name.toLowerCase()} products</Link>}
+  </details>;
 }
 
 export default function IndustrySecurityPage() {
@@ -72,6 +103,7 @@ export default function IndustrySecurityPage() {
               <div><dt className="font-semibold">Illustrative evidence to retain</dt><dd>{evidence}</dd></div>
               <div><dt className="font-semibold">Control and requirement references</dt><dd><PublisherReferences entries={references} /></dd></div>
             </dl>
+            <ProductPilot controlId={id} />
           </article>
         ))}
       </div>
