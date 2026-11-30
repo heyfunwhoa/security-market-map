@@ -14,6 +14,15 @@ export const sammSource = officialSource("src-owasp-samm-model", "OWASP SAMM", "
 
 export const practiceSources = [
   sammSource,
+  officialSource("src-fedramp", "FedRAMP program",
+    "https://www.fedramp.gov/", "FedRAMP",
+    "The official federal cloud security authorization program site.", "official_docs"),
+  officialSource("src-nist-ai-rmf", "NIST AI Risk Management Framework",
+    "https://www.nist.gov/itl/ai-risk-management-framework", "NIST",
+    "A voluntary framework to incorporate trustworthiness into AI design, development, use and evaluation."),
+  officialSource("src-nist-genai-profile", "NIST AI 600-1 Generative AI Profile",
+    "https://doi.org/10.6028/NIST.AI.600-1", "NIST",
+    "A companion to the AI Risk Management Framework for generative AI."),
   officialSource("src-aicpa-tsc", "AICPA Trust Services Criteria",
     "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022", "AICPA",
     "Describes the criteria used to evaluate controls in relevant attestation engagements."),

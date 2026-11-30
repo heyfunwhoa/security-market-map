@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { industrySecurityPath } from "@/lib/data/industry-security";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
 import { catalog, sourceById } from "@/lib/catalog";
@@ -40,6 +41,7 @@ export default function StandardsPage() {
   return <main className="mx-auto max-w-5xl px-4 py-10">
     <Breadcrumbs parents={[{ href: "/", label: "Home" }]} current={title} />
     <PageIntro title={title} kicker="Research" lede={description} />
+    <Link className={`mt-3 inline-flex min-h-11 items-center ${textLink}`} href={industrySecurityPath}>Compare industry security and AI requirements</Link>
     <nav aria-label="Reference index" className="my-6 flex flex-wrap gap-x-5 border-y border-border py-2 text-sm">
       {ids.map((id) => <a key={id} className={`inline-flex min-h-11 items-center ${textLink}`} href={`#${id}`}>{practiceReferences[id].name}</a>)}
     </nav>

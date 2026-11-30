@@ -1,3 +1,4 @@
+import { industrySecurityDomains, industrySecurityPath } from "@/lib/data/industry-security";
 import { formatDate, verificationLabel } from "@/lib/format";
 import type { Category, Domain, Product } from "@/lib/schema";
 import { DomainSearchButton } from "@/components/search-panel";
@@ -273,6 +274,9 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
         <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/domains", label: "Domains" }]} current={domain.name} />
         <DomainSearchButton />
       </div>
+      {industrySecurityDomains.includes(domain.id) && <p className="mb-4">
+        <Link href={industrySecurityPath} className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Compare industry security and AI requirements</Link>
+      </p>}
       {guide ? (
         <DomainBuyerGuide domain={domain} guide={guide} categories={categories} primaryProducts={products} claimCount={claims.length} />
       ) : (

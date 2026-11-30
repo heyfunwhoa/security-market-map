@@ -1,3 +1,4 @@
+import { industryAiReferences, industrySecurity, industrySecurityDomains, industrySecurityPath } from "./data/industry-security";
 import { clientSideProducts, clientSideEvidence, includeClientSideCategory } from "./data/client-side-web-security";
 import { appsecSsdlcPath, appsecSsdlcStages } from "./data/appsec-ssdlc";
 import { checkoutReleasePath } from "./data/appsec-checkout";
@@ -662,6 +663,19 @@ export function searchIndex(): SearchHit[] {
       });
     }
   }
+  for (const industry of industrySecurity) {
+    const references = industry.references.map(({ sourceId, scope }) => `${sourceById(sourceId)?.title ?? ""} ${scope}`);
+    guides.push({
+      href: `${industrySecurityPath}#${industry.id}`, kind: "Reference", title: `${industry.name} security and AI requirements`,
+      text: [industry.scenario, industry.app, industry.cloud, industry.ai, ...references].join(" "),
+      domainIds: industrySecurityDomains,
+    });
+  }
+  guides.push({
+    href: `${industrySecurityPath}#ai-guidance`, kind: "Reference", title: "Shared AI governance guidance",
+    text: industryAiReferences.map(({ sourceId, scope }) => `${sourceById(sourceId)?.title ?? ""} ${scope}`).join(" "),
+    domainIds: industrySecurityDomains,
+  });
   const referenceDomains = new Map<string, Set<string>>();
   const claimDomains = new Map<string, string[]>();
   for (const domain of catalog.domains) {
