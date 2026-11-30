@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { track } from "@vercel/analytics";
 import { Search } from "lucide-react";
 import { groupSearchHits, searchHits, type AliasGroups, type SearchHit } from "@/lib/search";
@@ -18,18 +18,31 @@ import {
 export const OPEN_SEARCH_EVENT = "atlas-search-open";
 
 /** Opens the site search from anywhere, optionally with text already typed. */
-export function openSearch(query?: string) {
-  window.dispatchEvent(new CustomEvent<string | undefined>(OPEN_SEARCH_EVENT, { detail: typeof query === "string" ? query : undefined }));
+type SearchRequest = { query?: string; inDomain?: boolean };
+
+export function openSearch(query?: string, inDomain = false) {
+  window.dispatchEvent(new CustomEvent<SearchRequest>(OPEN_SEARCH_EVENT, { detail: { query, inDomain } }));
+}
+
+export function DomainSearchButton() {
+  return <Button type="button" variant="outline" size="sm" className="mb-5 min-h-11" onClick={() => openSearch("", true)}>
+    <Search aria-hidden="true" />Search this domain
+  </Button>;
 }
 
 export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; aliases?: AliasGroups }) {
   const router = useRouter();
+  const pathname = usePathname();
+  const domain = useMemo(() => hits.find((hit) => hit.kind === "Domain" && hit.href === pathname), [hits, pathname]);
+  const [inDomain, setInDomain] = useState(false);
+  const domainId = inDomain ? domain?.domainIds?.[0] : undefined;
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const navigating = useRef(false);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const ranked = useMemo(() => searchHits(query, hits, aliases), [query, hits, aliases]);
+  const ranked = useMemo(() => searchHits(query, hits, aliases, domainId), [query, hits, aliases, domainId]);
   const groups = useMemo(() => groupSearchHits(ranked), [ranked]);
   const lastTracked = useRef("");
 
@@ -50,13 +63,21 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
     function onKey(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((current) => !current);
+        if (open) {
+          setOpen(false);
+          setQuery("");
+        } else {
+          openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          setInDomain(false);
+          setOpen(true);
+        }
       }
     }
     function onOpen(event: Event) {
-      const detail = (event as CustomEvent<string | undefined>).detail;
+      const detail = (event as CustomEvent<SearchRequest>).detail;
       openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      if (typeof detail === "string") setQuery(detail);
+      setQuery(detail?.query ?? "");
+      setInDomain(detail?.inDomain ?? false);
       setOpen(true);
     }
     window.addEventListener("keydown", onKey);
@@ -65,12 +86,23 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
       window.removeEventListener("keydown", onKey);
       window.removeEventListener(OPEN_SEARCH_EVENT, onOpen);
     };
-  }, []);
+  }, [open]);
 
   function choose(href: string) {
     navigating.current = true;
     setOpen(false);
     setQuery("");
+    const target = new URL(href, window.location.href);
+    if (target.hash && target.pathname === window.location.pathname && target.search === window.location.search) {
+      // A native fragment change also reveals results inside an inactive workflow.
+      if (window.location.hash === target.hash) {
+        const element = document.getElementById(decodeURIComponent(target.hash.slice(1)));
+        element?.scrollIntoView({ block: "start" });
+        element?.focus({ preventScroll: true });
+        window.dispatchEvent(new Event("hashchange"));
+      } else window.location.assign(target.href);
+      return;
+    }
     router.push(href);
   }
 
@@ -82,7 +114,7 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
         variant="outline"
         size="sm"
         className="min-h-11 min-w-11 px-3"
-        onClick={() => setOpen(true)}
+        onClick={() => openSearch()}
         aria-label="Search the map"
         aria-keyshortcuts="Control+K Meta+K"
       >
@@ -111,17 +143,26 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
           if (!next) setQuery("");
         }}
         title="Search the map"
-        description="Search vendors, products, use cases, categories, buyer seats, terms, incidents and claims."
+        description="Find products, categories, buyer workflows, worked examples, standards and evidence across the map."
       >
         <CommandInput
+          ref={inputRef}
           value={query}
           onValueChange={setQuery}
-          placeholder="Try a vendor, a problem, or a term like NHI"
+          placeholder="Search a problem, product or standard"
           aria-label="Search the map"
         />
+        {domain && <div role="group" aria-label="Search scope" className="flex shrink-0 flex-wrap gap-1 border-b border-border px-2 py-1">
+          {[{ label: domain.title, local: true }, { label: "Whole map", local: false }].map(({ label, local }) => (
+            <Button key={label} type="button" size="sm" variant={inDomain === local ? "secondary" : "ghost"}
+              className="min-h-11" aria-pressed={inDomain === local}
+              onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") event.stopPropagation(); }}
+              onClick={() => { setInDomain(local); inputRef.current?.focus(); }}>{label}</Button>
+          ))}
+        </div>}
         <CommandList aria-label="Search results">
           <CommandEmpty>
-            {query.trim().length < 2 ? "Type at least two letters." : "Nothing in the seed matches that."}
+            {query.trim().length < 2 ? "Type at least two letters." : domainId ? "No matches in this domain. Try Whole map or another term." : "No matches. Try another name, acronym or problem."}
           </CommandEmpty>
           {groups.map((group) => (
             <CommandGroup key={group.label} heading={group.label}>
@@ -132,7 +173,7 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
                   onSelect={() => choose(hit.href)}
                 >
                   <span className="min-w-0 font-medium">{hit.title}</span>
-                  {["Vendors and products", "Categories and domains", "Claims and graph", "Other"].includes(group.label) && (
+                  {["Vendors and products", "Categories and domains", "Buyer workflows and examples", "Standards and practices", "Claims and graph", "Other"].includes(group.label) && (
                     <span className="ml-auto shrink-0 text-xs text-muted-foreground">{hit.kind}</span>
                   )}
                 </CommandItem>
@@ -150,7 +191,7 @@ export function SearchPanel() {
     <div className="rounded-xl border border-border bg-card p-4">
       <p className="text-sm font-semibold">Search the map</p>
       <p className="mt-1 text-sm leading-6 text-muted-foreground">
-        Vendors, products, use cases, categories, buyer seats, terms and incidents. The same search is in the header.
+        Find vendors, products, buyer workflows, worked examples and standards from any page.
       </p>
       <Button type="button" variant="outline" className="mt-3" onClick={() => openSearch()}>
         <Search />

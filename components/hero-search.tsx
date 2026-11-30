@@ -30,7 +30,7 @@ export function HeroSearch() {
       }}
     >
       <label htmlFor="home-search" className="sr-only">
-        Search vendors, products, use cases, categories, buyer seats and terms
+        Search vendors, products, buyer workflows, examples and standards
       </label>
       <div className="flex min-h-14 items-center gap-2 rounded-xl border border-input bg-card pr-2 pl-4 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/30">
         <Search aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />

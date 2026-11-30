@@ -514,6 +514,7 @@ export const glossaryTermSchema = z.object({
   definition: z.string().min(1),
   categoryId: z.string().nullable(),
   relatedTermIds: z.array(z.string()),
+  sourceId: z.string().min(1).optional(),
 });
 
 export const scenarioStepSchema = z.object({

@@ -1,3 +1,13 @@
+import { industryProductEvidence } from "./data/industry-product-evidence";
+import { industryDataControls } from "./data/industry-data-controls";
+import { industryAiReferences, industrySecurity, industrySecurityDomains, industrySecurityPath } from "./data/industry-security";
+import { clientSideProducts, clientSideEvidence, includeClientSideCategory } from "./data/client-side-web-security";
+import { appsecSsdlcPath, appsecSsdlcStages } from "./data/appsec-ssdlc";
+import { checkoutReleasePath } from "./data/appsec-checkout";
+import { appsecExamplesPath, appsecExampleTopics, appsecLibraryExamples } from "./data/appsec-examples";
+import { domainBuyerGuides, examplesForGuide } from "./data/domain-buyer-guides";
+import { practiceReferences } from "./data/practice-references";
+import { claimsForDomain } from "./domain-study";
 import { productDestination } from "./product-destination";
 import { z } from "zod";
 import { identityProblems, provenanceProblems } from "./catalog-integrity";
@@ -172,14 +182,14 @@ function parseCatalog(): Catalog {
   const workforce = registerProductEvidence(workforceGuideResearch);
   const management = registerProductEvidence(secretsManagementResearch);
   const workstation = registerProductEvidence(workstationResearch);
-  const parsedClaims = z.array(claimSchema).parse([...claims, ...secretsSweepClaims, ...expandedClaims, ...developerEndpointClaims, ...categoryFillClaims, ...gapBatch2Claims, ...bayGhosteyeClaims, ...agenticEndpointClaims, ...agenticEndpointSacrClaims, ...agenticEndpointCapabilityClaims, ...runtimeHumanClaims, ...mcpSecurityClaims, ...agentSecurityClaims, ...appsecGapClaims, ...ispmWimClaims, ...identityAnalystClaims, ...publicMonitoringClaims, ...monitoringModeEvidence.claims, ...management.claims, ...workstation.claims, ...workforce.claims, ...ciam.claims, ...ciamWorkflowEvidence.claims, ...appsecAnalystClaims, ...secopsDataAnalystClaims, ...cloudCorpAnalystClaims, ...standardsClaims, ...secopsWorkflowEvidence.claims, ...aiAgentMarketClaims]);
+  const parsedClaims = z.array(claimSchema).parse([...claims, ...secretsSweepClaims, ...expandedClaims, ...developerEndpointClaims, ...categoryFillClaims, ...gapBatch2Claims, ...bayGhosteyeClaims, ...agenticEndpointClaims, ...agenticEndpointSacrClaims, ...agenticEndpointCapabilityClaims, ...runtimeHumanClaims, ...mcpSecurityClaims, ...agentSecurityClaims, ...appsecGapClaims, ...clientSideEvidence.claims, ...industryProductEvidence.claims, ...ispmWimClaims, ...identityAnalystClaims, ...publicMonitoringClaims, ...monitoringModeEvidence.claims, ...management.claims, ...workstation.claims, ...workforce.claims, ...ciam.claims, ...ciamWorkflowEvidence.claims, ...appsecAnalystClaims, ...secopsDataAnalystClaims, ...cloudCorpAnalystClaims, ...standardsClaims, ...secopsWorkflowEvidence.claims, ...aiAgentMarketClaims]);
   return {
     // Generated from the data so the header matches the newest claim card. AS_OF is only a fallback.
     asOf: latestClaimDate(parsedClaims) ?? AS_OF,
     domains: z.array(domainSchema).parse(domains),
     categories: z.array(categorySchema).parse(allCategories),
-    vendors: z.array(vendorSchema).parse([...vendors, ...ecosystemVendors, ...secretsSweepVendors, ...expandedVendors, ...categoryFillVendors, ...gapBatch2Vendors, ...bayGhosteyeVendors, ...agenticEndpointVendors, ...runtimeHumanVendors, ...mcpSecurityVendors, ...agentSecurityVendors, ...appsecGapVendors, ...ispmWimVendors, ...publicMonitoringVendors, ...secretsManagementVendors, ...workforceGuideVendors, ...workstationVendors, ...emailSecurityVendors, ...aiAgentMarketVendors].map(includeSecretsDetection).map(includeExpandedDspm)),
-    products: z.array(productSchema).parse([...products, ...ecosystemProducts, ...secretsSweepProducts, ...expandedProducts, ...developerEndpointProducts, ...categoryFillProducts, ...gapBatch2Products, ...bayGhosteyeProducts, ...agenticEndpointProducts, ...runtimeHumanProducts, ...mcpSecurityProducts, ...agentSecurityProducts, ...appsecGapProducts, ...ispmWimProducts, ...publicMonitoringProducts, ...secretsManagementProducts, ...workforceGuideProducts, ...workstationProducts, ...emailSecurityProducts]),
+    vendors: z.array(vendorSchema).parse([...vendors, ...ecosystemVendors, ...secretsSweepVendors, ...expandedVendors, ...categoryFillVendors, ...gapBatch2Vendors, ...bayGhosteyeVendors, ...agenticEndpointVendors, ...runtimeHumanVendors, ...mcpSecurityVendors, ...agentSecurityVendors, ...appsecGapVendors, ...ispmWimVendors, ...publicMonitoringVendors, ...secretsManagementVendors, ...workforceGuideVendors, ...workstationVendors, ...emailSecurityVendors, ...aiAgentMarketVendors].map(includeSecretsDetection).map(includeExpandedDspm).map(includeClientSideCategory)),
+    products: z.array(productSchema).parse([...products, ...ecosystemProducts, ...secretsSweepProducts, ...expandedProducts, ...developerEndpointProducts, ...categoryFillProducts, ...gapBatch2Products, ...bayGhosteyeProducts, ...agenticEndpointProducts, ...runtimeHumanProducts, ...mcpSecurityProducts, ...agentSecurityProducts, ...appsecGapProducts, ...clientSideProducts, ...ispmWimProducts, ...publicMonitoringProducts, ...secretsManagementProducts, ...workforceGuideProducts, ...workstationProducts, ...emailSecurityProducts]),
     capabilities: z.array(capabilitySchema).parse([...capabilities, ...ecosystemCapabilities, ...developerEndpointCapabilities, ...workstationEvidenceCapabilities, ...agenticEndpointCapabilities, ...emailSecurityCapabilities]),
     useCases: z.array(useCaseSchema).parse([...useCases, ...ecosystemUseCases, ...developerEndpointUseCases, ...agenticEndpointUseCases, ...emailSecurityUseCases]),
     personas: z.array(personaSchema).parse([...personas, ...ecosystemPersonas]).map(withOrphanCategories),
@@ -198,7 +208,7 @@ function parseCatalog(): Catalog {
     buyingTriggers: z.array(buyingTriggerSchema).parse(buyingTriggers),
     qualificationQuestions: z.array(qualificationQuestionSchema).parse(qualificationQuestions),
     vendorSeatTargeting: z.array(vendorSeatTargetingSchema).parse(vendorSeatTargeting),
-    sources: z.array(sourceSchema).parse([...sources, ...secretsSweepSources, ...expandedSources, ...developerEndpointSources, ...personaSources, ...categoryFillSources, ...gapBatch2Sources, ...bayGhosteyeSources, ...agenticEndpointSources, ...runtimeHumanSources, ...mcpSecuritySources, ...agentSecuritySources, ...appsecGapSources, ...ispmWimSources, ...identityAnalystSources, ...industryIdentitySources, ...publicMonitoringSources, ...monitoringModeEvidence.sources, ...management.sources, ...workstation.sources, ...workforce.sources, ...ciam.sources, ...ciamWorkflowEvidence.sources, ...ciamProfileSources, ...issuerReferenceSources, ...accessScenarioSources, ...appsecAnalystSources, ...secopsDataAnalystSources, ...cloudCorpAnalystSources, ...standardsSources, ...emailSecuritySources, ...secopsWorkflowEvidence.sources, ...secopsProfileSources, ...aiAgentMarketSources]),
+    sources: z.array(sourceSchema).parse([...sources, ...secretsSweepSources, ...expandedSources, ...developerEndpointSources, ...personaSources, ...categoryFillSources, ...gapBatch2Sources, ...bayGhosteyeSources, ...agenticEndpointSources, ...runtimeHumanSources, ...mcpSecuritySources, ...agentSecuritySources, ...appsecGapSources, ...clientSideEvidence.sources, ...industryProductEvidence.sources, ...ispmWimSources, ...identityAnalystSources, ...industryIdentitySources, ...publicMonitoringSources, ...monitoringModeEvidence.sources, ...management.sources, ...workstation.sources, ...workforce.sources, ...ciam.sources, ...ciamWorkflowEvidence.sources, ...ciamProfileSources, ...issuerReferenceSources, ...accessScenarioSources, ...appsecAnalystSources, ...secopsDataAnalystSources, ...cloudCorpAnalystSources, ...standardsSources, ...emailSecuritySources, ...secopsWorkflowEvidence.sources, ...secopsProfileSources, ...aiAgentMarketSources]),
     claims: parsedClaims,
     relationships: z.array(relationshipSchema).parse([...relationships, ...ecosystemRelationships, ...ciamSsoRelationships, ...agenticEndpointRelationships]),
     stories: z.array(customerStorySchema).parse([...customerStories, ...ciamStories, ...secopsStories]),
@@ -631,7 +641,97 @@ export function vendorById(id: string): Vendor | undefined {
 
 export type { SearchHit };
 
+export function domainIdsForCategories(ids: readonly string[]): string[] {
+  return catalog.domains.filter((domain) => ids.some((id) => domain.categoryIds.includes(id))).map((domain) => domain.id);
+}
+
 export function searchIndex(): SearchHit[] {
+  const guides: SearchHit[] = appsecLibraryExamples.map((example) => ({
+    href: `${appsecExamplesPath}#${example.id}`, kind: "Worked example", title: example.decision,
+    text: `${appsecExampleTopics[example.topicId].label} ${example.evidence} ${example.limitation}`,
+    domainIds: ["appsec"],
+  }));
+  guides.push({
+    href: checkoutReleasePath, kind: "Worked example", title: "Secure a checkout release",
+    text: "Follow a checkout release from design to production. Technology comparisons, sample coverage, checkout scripts and browser security vendor pilot.",
+    domainIds: ["appsec"],
+  });
+  for (const stage of appsecSsdlcStages) {
+    for (const control of stage.controls) {
+      guides.push({
+        href: `${appsecSsdlcPath}#control-${control.exampleId}`, kind: "Worked example", title: control.problem,
+        text: `SSDLC secure development crosswalk ${stage.title} ${control.practice} ${control.evidence}`,
+        domainIds: ["appsec"],
+      });
+    }
+  }
+  for (const industry of industrySecurity) {
+    const references = industry.references.map(({ sourceId, scope }) => `${sourceById(sourceId)?.title ?? ""} ${scope}`);
+    guides.push({
+      href: `${industrySecurityPath}#${industry.id}`, kind: "Reference", title: `${industry.name} security and AI requirements`,
+      text: [industry.scenario, industry.app, industry.cloud, industry.ai, ...references].join(" "),
+      domainIds: industrySecurityDomains,
+    });
+  }
+  guides.push({
+    href: `${industrySecurityPath}#ai-guidance`, kind: "Reference", title: "Shared AI governance guidance",
+    text: industryAiReferences.map(({ sourceId, scope }) => `${sourceById(sourceId)?.title ?? ""} ${scope}`).join(" "),
+    domainIds: industrySecurityDomains,
+  });
+  for (const control of industryDataControls) {
+    guides.push({
+      href: `${industrySecurityPath}#data-${control.id}`, kind: "Reference", title: control.name,
+      text: [control.practice, control.evidence, ...control.references.map(({ scope }) => scope)].join(" "),
+      domainIds: industrySecurityDomains,
+    });
+  }
+  const referenceDomains = new Map<string, Set<string>>();
+  const claimDomains = new Map<string, string[]>();
+  for (const domain of catalog.domains) {
+    for (const claim of claimsForDomain(domain.categoryIds, catalog.claims, catalog.products, catalog.vendors)) {
+      const domains = claimDomains.get(claim.id) ?? [];
+      domains.push(domain.id);
+      claimDomains.set(claim.id, domains);
+    }
+    const guide = domainBuyerGuides[domain.id];
+    if (!guide) continue;
+    const base = `/domains/${domain.slug}#`;
+    const domainIds = [domain.id];
+    for (const group of guide.groups) {
+      if (group.workflowId) guides.push({
+        href: base + group.workflowId, kind: "Workflow", title: group.title,
+        text: `${domain.name} ${domain.id} ${group.question} ${group.categoryIds.join(" ")}`, domainIds,
+      });
+    }
+    const examples = examplesForGuide(guide);
+    for (const example of examples) {
+      const toolTerms = example.tools?.map((tool) => `${tool.categoryId} ${tool.reason}`).join(" ") ?? "";
+      const technologyTerms = (example.technology ?? []).map(({ termId, sample, question }) => {
+        const term = catalog.glossary.find((item) => item.id === termId);
+        return `${term?.term ?? ""} ${term?.definition ?? ""} ${sample} ${question}`;
+      }).join(" ");
+      guides.push({
+        href: base + example.id, kind: "Worked example", title: example.title,
+        text: `${domain.name} ${domain.id} ${example.question} ${example.task} ${example.owner} ${example.evidence} ${toolTerms} ${technologyTerms}`, domainIds,
+      });
+    }
+    for (const link of [...guide.overviewGuidance, ...examples.flatMap((example) => example.guidance)]) {
+      for (const key of [link.id, ...(link.section ? [`${link.id}-${link.section}`] : [])]) {
+        if (!referenceDomains.has(key)) referenceDomains.set(key, new Set());
+        referenceDomains.get(key)!.add(domain.id);
+      }
+    }
+  }
+  const references = Object.entries(practiceReferences).flatMap(([id, ref]): SearchHit[] => {
+    const text = `${id.replaceAll("-", " ")} ${ref.kind} ${ref.edition} ${ref.scope}`;
+    return [
+      { href: `/standards#${id}`, kind: "Reference", title: ref.name, text, domainIds: [...(referenceDomains.get(id) ?? [])] },
+      ...Object.entries(ref.sections).map(([section, label]) => ({
+        href: `/standards#${id}-${section}`, kind: "Reference section", title: `${ref.name} · ${label}`,
+        text, domainIds: [...(referenceDomains.get(`${id}-${section}`) ?? [])],
+      })),
+    ];
+  });
   return [
     {
       href: "/evidence-graph",
@@ -639,7 +739,15 @@ export function searchIndex(): SearchHit[] {
       title: "Identity, secrets, and NHI evidence graph",
       text: "Taxonomy mappings, unknown comparisons, sourced claims, and research-candidate vendors",
     },
+    ...guides,
+    {
+      href: "/standards", kind: "Reference", title: "Standards & practices",
+      text: "Compliance frameworks, security standards and industry best practices. Browse the shared reference catalog.",
+      domainIds: Object.keys(domainBuyerGuides),
+    },
+    ...references,
     ...catalog.domains.map((item) => ({
+      domainIds: [item.id],
       href: `/domains/${item.slug}`,
       kind: "Domain",
       title: item.name,
@@ -648,42 +756,49 @@ export function searchIndex(): SearchHit[] {
     ...catalog.categories.map((item) => ({
       href: `/categories/${item.slug}`,
       kind: "Category",
+      domainIds: item.domainIds,
       title: item.name,
-      text: `${item.definition} ${item.buyerQuestion}`,
+      text: `${item.id} ${item.definition} ${item.buyerQuestion}`,
     })),
     ...catalog.vendors.map((item) => ({
       href: `/vendors/${item.slug}`,
       kind: "Vendor",
+      domainIds: domainIdsForCategories([...item.primaryCategoryIds, ...item.adjacentCategoryIds]),
       title: item.name,
       text: `${item.positioning} ${item.formerNames.join(" ")}`,
     })),
     ...catalog.products.map((item) => ({
       href: productDestination(item, vendorById(item.vendorId)!.slug),
       kind: "Product",
+      domainIds: domainIdsForCategories([...item.primaryCategoryIds, ...item.adjacentCategoryIds]),
       title: item.name,
       text: item.positioning,
     })),
     ...catalog.useCases.map((item) => ({
       href: `/use-cases/${item.slug}`,
       kind: "Use case",
+      domainIds: domainIdsForCategories(item.categoryIds),
       title: item.name,
       text: `${item.problem} ${item.buyerQuestion}`,
     })),
     ...catalog.personas.map((item) => ({
       href: `/personas/${item.id}`,
       kind: "Buyer seat",
+      domainIds: domainIdsForCategories(item.categoryIds),
       title: item.name,
       text: `${item.title} ${item.caresAbout} ${item.questions.join(" ")}`,
     })),
     ...catalog.glossary.map((item) => ({
       href: `/learn#${item.id}`,
       kind: "Glossary",
+      domainIds: item.categoryId ? domainIdsForCategories([item.categoryId]) : [],
       title: item.term,
       text: item.definition,
     })),
     ...catalog.claims.map((item) => ({
       href: `/sources?claim=${encodeURIComponent(item.id)}`,
       kind: "Claim",
+      domainIds: claimDomains.get(item.id),
       title: item.statement.slice(0, 90),
       text: item.statement,
     })),

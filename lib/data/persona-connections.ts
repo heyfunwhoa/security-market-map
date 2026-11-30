@@ -133,6 +133,7 @@ export const orphanCategoryOwners: Record<string, string[]> = {
   "database-security": ["data-security"],
   "endpoint-control": ["it-security"],
   "app-runtime": ["appsec"],
+  "client-side-web-security": ["appsec"],
   "enterprise-browser": ["it-security", "saas-security"],
   "detection-engineering": ["detection-engineer"],
   "identity-orchestration": ["security-architect"],

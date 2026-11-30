@@ -26,6 +26,18 @@ A market describes demand, suppliers and alternatives around a buying problem. A
 
 Explain differences across segments. Separate purchaser, user, economic buyer and approver. Never assume all organizations place the same budget under the same executive.
 
+### Search from a domain
+
+The header searches the whole map. **Search this domain** opens the same search with the current domain selected. Readers can switch scope without retyping. Give each workflow and worked example a stable fragment ID and a title that names the buyer's question or task. Search uses those records and their linked standards directly. A standard section appears in a domain search when the guide links that specific section.
+
+### Publish a buyer example and its references
+
+For each domain example, write the buyer question, task, example owner and evidence of success. Describe what a reader could inspect in a pilot, such as a release record or a test result. When an existing workflow covers that example, link its use-case ID so the workflow can display the same card.
+
+Open a domain guide with a plain-language definition and a concrete example. Phrase the workflow choices as buyer questions. In each workflow, show a worked example and its evidence of success before listing tool categories. Where tool choice is part of the decision, link the specific categories from the example and explain what evidence each provides. The same mapping links the category back to the example. Cross-domain links preserve the category’s original placement. Give each workflow and example a stable anchor so a reader arriving from a standard can open the right example directly.
+
+The shared catalog at `/standards` reads the editions, sections and scope in [practice references](../../lib/data/practice-references.ts). Reuse an existing source ID from the research ledger. For a new publication, record the publisher, official URL and retrieval date once. Add the reference ID, and section key when appropriate, to the [domain buyer guide](../../lib/data/domain-buyer-guides.ts). The catalog builds its links back to domains and workflows from these mappings. For compliance standards, explain the assessment scope in the reference.
+
 ## Structure and boundaries
 
 | Existing domain/category ID | Role in this scope | Included job and exclusions | Adjacent/complementary relationship | Evidence/status |

@@ -1,6 +1,9 @@
 import type { Distinction, GlossaryTerm, Scenario } from "../schema";
 
+import { appsecTerms } from "./appsec-terms";
+
 export const glossary: GlossaryTerm[] = [
+  ...appsecTerms,
   {
     id: "identity",
     term: "Identity",

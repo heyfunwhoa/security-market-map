@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
 import { claimsForDomain, claimsForGlossaryTerm, glossaryForDomain, questionsForDomain } from "./domain-study";
+import { domainBuyerGuides } from "./data/domain-buyer-guides";
 import { domainQuestions } from "./data/domain-questions";
 
 describe("domain study path", () => {
@@ -20,6 +21,44 @@ describe("domain study path", () => {
       "grc",
     ]);
     for (const area of domainQuestions) expect(domainIds.has(area.domainId)).toBe(true);
+  });
+
+  it.each(["appsec", "identity"])("routes each %s category once and links existing workflows", (domainId) => {
+    const guide = domainBuyerGuides[domainId]!;
+    const domain = catalog.domains.find((item) => item.id === domainId)!;
+    const ids = [...guide.groups, ...guide.related].flatMap((group) => group.categoryIds);
+    if (guide.evaluation) ids.push(guide.evaluation.categoryId);
+    expect(ids.sort()).toEqual([...domain.categoryIds].sort());
+    for (const entry of guide.related) {
+      const neighbor = catalog.domains.find((item) => item.id === entry.domainId);
+      expect(neighbor?.categoryIds).toEqual(expect.arrayContaining(entry.categoryIds));
+    }
+    for (const id of guide.useCaseIds) expect(catalog.useCases.some((item) => item.id === id)).toBe(true);
+  });
+
+  it("gives each AppSec workflow its own address and evidence examples", () => {
+    const groups = domainBuyerGuides.appsec!.groups;
+    const destinations = groups.flatMap((group) => {
+      expect(group.workflowId).toMatch(/^workflow-/);
+      expect(group.examples?.length).toBeGreaterThan(0);
+      return [group.workflowId, ...group.examples!.map((example) => example.id)];
+    });
+    expect(new Set(destinations).size).toBe(destinations.length);
+    expect(destinations).toEqual(expect.arrayContaining(["close-exposure", "trace-component", "secure-defaults", "api-traffic", "review-business-rule", "mobile-data"]));
+  });
+
+  it("routes release reviews to Cloud and browser-side checkout to named AppSec products", () => {
+    const examples = domainBuyerGuides.appsec!.groups.flatMap((group) => group.examples ?? []);
+    const tools = (exampleId: string) => examples.find((item) => item.id === exampleId)?.tools?.map((tool) => tool.categoryId);
+    expect(tools("compare-sast-dast")).toEqual(["sast", "dast"]);
+    expect(tools("infrastructure-and-image")).toEqual(["iac-security", "container-security"]);
+    expect(tools("checkout-scripts")).toEqual(["client-side-web-security"]);
+    const products = catalog.products.filter((product) => product.primaryCategoryIds.includes("client-side-web-security"));
+    expect(products.map((product) => product.vendorId).sort()).toEqual(["akamai", "cloudflare"]);
+    for (const product of products) {
+      const claims = catalog.claims.filter((claim) => claim.subjectType === "product" && claim.subjectId === product.id);
+      expect(claims.some((claim) => claim.verificationStatus === "vendor_published" && claim.sourceUrl === product.officialUrl)).toBe(true);
+    }
   });
 
   it("keeps cloud, endpoint and identity terms on the right lessons", () => {

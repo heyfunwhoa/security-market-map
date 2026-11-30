@@ -419,10 +419,11 @@ export function incidentBySlug(slug: string): FeedIncident | undefined {
   return incidentFeed.find((item) => item.slug === slug);
 }
 
-export function incidentSearchHits(): SearchHit[] {
+export function incidentSearchHits(domainsForCategories?: (ids: string[]) => string[]): SearchHit[] {
   return incidentFeed.map((item) => ({
     href: `/incidents/${item.slug}`,
     kind: "Incident",
+    domainIds: domainsForCategories?.(item.categoryLinks.map((link) => link.categoryId)),
     title: item.incident.title,
     text: `${item.incident.summary} ${item.incident.affectedEcosystems.map(ecosystemLabel).join(" ")} ${INCIDENT_KIND_LABELS[item.incident.kind]} ${item.industries.map(industryLabel).join(" ")} ${item.secretTypes.map(secretTypeLabel).join(" ")} ${item.exposureLocations.map(exposureLocationLabel).join(" ")} ${item.incident.techniqueIds.join(" ")}`,
   }));

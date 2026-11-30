@@ -1,6 +1,8 @@
 import { seatsForUseCase } from "@/lib/persona-graph";
 import { productDestination } from "@/lib/product-destination";
 import Link from "next/link";
+import { BuyerExampleCard } from "@/components/practice-guidance";
+import { domainBuyerGuides, examplesForGuide } from "@/lib/data/domain-buyer-guides";
 import { DiscoveryQuestions } from "@/components/discovery-questions";
 import { DecisionGuide } from "@/components/decision-guide";
 import { AgentCoverage } from "@/components/agent-coverage";
@@ -28,6 +30,9 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
   if (!useCase) notFound();
 
   const candidates = catalog.products.filter((product) => product.useCaseIds.includes(useCase.id));
+  const examples = Object.values(domainBuyerGuides).flatMap((guide) =>
+    guide ? examplesForGuide(guide).filter((example) => example.useCaseId === useCase.id) : [],
+  );
   const { seats } = seatsForUseCase(useCase.id);
   const edges = catalog.relationships.filter((relationship) => relationship.useCaseId === useCase.id);
 
@@ -44,6 +49,10 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
             <h2 className="text-2xl">Architecture</h2>
             <p className="mt-2">{useCase.architecture}</p>
           </section>
+          {examples.length > 0 && <section>
+            <h2 className="mb-3 text-2xl">Evidence of success</h2>
+            <div className="grid gap-3">{examples.map((example) => <BuyerExampleCard key={example.id} example={example} currentUseCaseId={useCase.id} />)}</div>
+          </section>}
           <section>
             <h2 className="text-2xl">Discovery questions</h2>
             <DiscoveryQuestions useCase={useCase} />

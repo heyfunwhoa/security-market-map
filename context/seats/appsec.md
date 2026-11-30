@@ -30,6 +30,7 @@ Reduce application risk through testing, triage, developer enablement, and owner
 - Secrets detection and remediation (`secrets-detection`)
 - NHI and workload identity (`nhi`)
 - Application runtime protection (`app-runtime`)
+- Client-side web security (`client-side-web-security`)
 - Runtime-validated application security (`runtime-validated-application-security`)
 - Interactive application testing (`iast`)
 

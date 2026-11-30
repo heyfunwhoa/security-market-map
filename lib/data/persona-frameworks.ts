@@ -1,3 +1,5 @@
+import { sammSource } from "./practice-references";
+
 type PersonaView = {
   label: string;
   sourceName?: string;
@@ -21,8 +23,8 @@ export const personaFrameworks: PersonaView[] = [
   },
   {
     label: "AppSec practitioner · OWASP SAMM",
-    sourceName: "OWASP SAMM",
-    sourceUrl: "https://owaspsamm.org/model/",
+    sourceName: sammSource.title,
+    sourceUrl: sammSource.canonicalUrl,
     topics: [
       { id: "samm-strategy", label: "Governance · Strategy & Metrics", categoryIds: ["product-security-program", "aspm"] },
       { id: "samm-policy", label: "Governance · Policy & Compliance", categoryIds: ["grc-controls", "product-security-program"] },

@@ -1,3 +1,4 @@
+import { appsecTerms } from "./data/appsec-terms";
 import { catalog } from "./catalog";
 
 /**
@@ -8,6 +9,7 @@ import { catalog } from "./catalog";
 type TermSource = { glossaryId: string } | { categoryId: string } | { publisher: string };
 
 const SOURCES: Record<string, TermSource> = {
+  ...Object.fromEntries(appsecTerms.map((entry) => [entry.id.toUpperCase(), { glossaryId: entry.id }])),
   // Glossary entries
   EPP: { glossaryId: "epp" },
   EDR: { glossaryId: "edr" },
@@ -28,9 +30,6 @@ const SOURCES: Record<string, TermSource> = {
   AISOC: { categoryId: "ai-soc-investigation" },
   IGA: { categoryId: "iga" },
   PAM: { categoryId: "pam" },
-  SAST: { categoryId: "sast" },
-  DAST: { categoryId: "dast" },
-  SCA: { categoryId: "sca" },
   ASPM: { categoryId: "aspm" },
   CSPM: { categoryId: "cspm" },
   CWPP: { categoryId: "cwpp" },

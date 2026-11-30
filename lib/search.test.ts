@@ -79,3 +79,65 @@ describe("multi-word and common aliases", () => {
     expect(catalogSearch("privileged access").some((h) => h.kind === "Category" && /PAM/.test(h.title))).toBe(true);
   });
 });
+
+describe("domain and whole-map search", () => {
+  const index = searchIndex();
+  const find = (query: string, scope?: string) => searchHits(query, index, [], scope);
+  const hrefs = (query: string, scope?: string) => find(query, scope).map((hit) => hit.href);
+
+  it("finds AppSec examples and guide workflows from either entry point", () => {
+    for (const scope of ["appsec", undefined]) {
+      expect(hrefs("customer isolation", scope)).toContain("/domains/appsec#customer-isolation");
+      expect(hrefs("vulnerable dependency", scope)).toContain("/domains/appsec#trace-component");
+      expect(hrefs("can we trust", scope)).toContain("/domains/appsec#workflow-build");
+    }
+    expect(hrefs("govern access and privilege", "identity")).toContain("/domains/identity#workflow-govern-access");
+  });
+
+  it("connects a buyer's wording to the credential example", () => {
+    expect(catalogSearch("leaked API key").some((hit) => hit.href === "/domains/appsec#close-exposure")).toBe(true);
+  });
+
+  it("finds the new buyer scenarios using domain search", () => {
+    const cases = [
+      ["SAST vs DAST", "compare-sast-dast"], ["security champions", "security-champions"],
+      ["malicious package", "malicious-package"], ["build provenance", "verify-release-artifact"],
+      ["container image", "infrastructure-and-image"], ["shadow APIs", "retire-forgotten-api"],
+      ["reservation", "reservation-abuse"], ["third-party scripts", "checkout-scripts"],
+    ];
+    const scoped = index.filter((hit) => hit.domainIds?.includes("appsec"));
+    for (const [query, id] of cases) {
+      const displayed = groupSearchHits(catalogSearch(query, scoped)).flatMap((group) => group.hits);
+      expect(displayed.map((result) => result.href), query).toContain(`/domains/appsec#${id}`);
+    }
+  });
+
+  it("finds AppSec concepts and their worked examples by acronym or buyer language", () => {
+    const scoped = index.filter((hit) => hit.domainIds?.includes("appsec"));
+    for (const [query, term, example] of [
+      ["IAST", "iast", "compare-sast-dast"],
+      ["VEX", "vex", "trace-component"],
+      ["SRI", "sri", "checkout-scripts"],
+      ["customer can see another customer’s invoice", "bola", "customer-isolation"],
+    ]) {
+      const hits = catalogSearch(query, scoped);
+      expect(hits.map((hit) => hit.href), query).toContain(`/learn#${term}`);
+      expect(hits.map((hit) => hit.href), query).toContain(`/domains/appsec#${example}`);
+    }
+  });
+
+  it("uses linked references in scope and finds exact sections anywhere", () => {
+    expect(hrefs("PCI DSS 6.5.1", "appsec")).toContain("/standards#pci-dss-change");
+    expect(hrefs("PCI DSS 6.5.1", "identity")).not.toContain("/standards#pci-dss-change");
+    expect(hrefs("PCI DSS 6.5.1")).toContain("/standards#pci-dss-change");
+    expect(hrefs("OWASP ASVS", "appsec")).toContain("/standards#asvs");
+  });
+
+  it("filters by catalog relationships before ranking and capping results", () => {
+    const many = Array.from({ length: 30 }, (_, i) => ({ ...hit("Vendor", "Outside " + i), domainIds: ["identity"] }));
+    const local = { ...hit("Category", "One local record", "outside"), domainIds: ["appsec"] };
+    expect(searchHits("outside", [...many, local], [], "appsec")).toEqual([local]);
+    expect(hrefs("customer isolation", "identity")).not.toContain("/domains/appsec#customer-isolation");
+    expect(find("SAST", "appsec").some((hit) => hit.kind === "Category")).toBe(true);
+  });
+});
