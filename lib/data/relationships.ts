@@ -807,6 +807,18 @@ export const relationships: Relationship[] = [
 
 export const pricingSignals: PricingSignal[] = [
   {
+    id: "price-descope-plans",
+    productId: "descope",
+    signalType: "public_list",
+    statement:
+      "Descope's plans set allowances for monthly active users, monthly active tenants and SSO connections. Free Forever has no overages and requires an upgrade past its limits. Paid plans are billed annually with usage-based overages.",
+    amountLabel: "Growth starts at $799/month, billed annually",
+    asOf: "2026-11-30",
+    sourceId: "src-descope-pricing",
+    caveats:
+      "Count active tenants and SSO connections as well as users. Confirm overage rates and which plan includes the SSO Setup Suite.",
+  },
+  {
     id: "price-opal-zero",
     productId: "opal-zero",
     signalType: "promotional_offer",
