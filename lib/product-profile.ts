@@ -29,7 +29,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
         "claim-bay-wave",
         "claim-ae-bay-agentless",
         "claim-ae-sacr-bay-deploy",
-        "claim-bay-micron-rollout",
+        "claim-bay-micron-rollout-2026-12",
       ],
       check:
         "Confirm OS coverage, the MDM or EDR used for rollout, scan cadence and how fast a newly installed agent appears.",
@@ -102,7 +102,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Policy blocks assets above a risk threshold, allow-lists sanctioned AI clients, removes or updates risky components and locks unsafe settings.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: ["claim-ae-island-enforce", "claim-ae-island-realtime"],
+      claimIds: ["claim-ae-island-enforce", "claim-ae-island-realtime-2026-12"],
       check:
         "Trigger each policy action on a test device, in each deployment mode, and time how long it takes to apply.",
       boundary:
@@ -126,7 +126,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "An endpoint component, rolled out through Palo Alto's deployment portal or as a script through MDM or EDR, inventories agents, packages, extensions, IDE plugins, MCP servers and models.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-koi-deploy", "claim-ae-koi-mdm-script", "claim-ae-sacr-koi-deploy"],
+      claimIds: ["claim-ae-koi-deploy", "claim-ae-koi-cogentrix-script", "claim-ae-sacr-koi-deploy"],
       check:
         "Ask which pieces the pilot needs (endpoint package, registry proxy, SASE routing) and confirm macOS, Windows and Linux coverage on real devices.",
       boundary:

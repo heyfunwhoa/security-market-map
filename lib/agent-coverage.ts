@@ -30,8 +30,8 @@ export const agentCoverage: AgentCoverageRow[] = [
   { productId: "microsoft-defender-for-endpoint", claimId: "claim-ae-cap-msde-hook", scope: "Decides on actions", agents: ["claude-code", "codex", "copilot"] },
   { productId: "palo-alto-koi", claimId: "claim-ae-cap-koi-preexec", scope: "Decides on actions", agents: ["cursor", "claude-code", "antigravity"] },
   { productId: "zenity-platform", claimId: "claim-ae-zenity-agents", scope: "Decides on actions", agents: ["codex", "claude-code", "claude-desktop", "cursor", "copilot"] },
-  { productId: "island-agentic-endpoint-posture", claimId: "claim-ae-island-realtime", scope: "Inventory and posture", agents: ["claude-desktop", "claude-code", "codex", "cursor", "gemini-cli", "copilot"] },
-  { productId: "harmonic-platform", claimId: "claim-ae-harmonic-endpoint", scope: "Data in AI tools", agents: ["claude-desktop", "cursor", "codex"] },
+  { productId: "island-agentic-endpoint-posture", claimId: "claim-ae-island-realtime-2026-12", scope: "Inventory and posture", agents: ["claude-desktop", "claude-code", "codex", "cursor", "gemini-cli", "copilot"] },
+  { productId: "harmonic-platform", claimId: "claim-ae-harmonic-endpoint-2026-12", scope: "Data in AI tools", agents: ["claude-desktop", "claude-code", "cursor", "copilot"] },
 ];
 
 /** Products in the agentic endpoint set with no public agent list in a recorded claim. */
