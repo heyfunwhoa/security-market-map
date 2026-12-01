@@ -3,7 +3,7 @@ id: "workforce-identity"
 type: "category"
 name: "Workforce identity"
 layer: "core"
-vendors: 17
+vendors: 19
 ---
 
 # Workforce identity
@@ -39,6 +39,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - ManageEngine: Mid-market Active Directory administration and privileged access products. Confirm which SKU is installed before comparing it to an enterprise IGA suite.
 - Ping Identity: Workforce and customer identity vendor owned by Thoma Bravo, which combined ForgeRock into Ping in August 2023. For customer identity Ping offers PingOne for Customers and PingOne Advanced Identity Cloud, which Ping deploys as dedicated-tenant SaaS. Not assumed to be an IGA or NHI governance suite in this seed.
 - Cisco: Cisco provides Duo for workforce authentication and Secure Endpoint for endpoint investigation.
+- Monokee: Converged identity platform combining access management, identity governance and visual journey orchestration for workforce and customer identities. Journeys are drawn on a canvas rather than coded.
 
 ## Vendors (adjacent)
 
@@ -53,6 +54,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Island
 - Persona
 - Strata Identity
+- WSO2
 
 ## What buyers do instead
 
