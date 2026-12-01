@@ -288,6 +288,44 @@ export const ciamProfiles = {
       summary: "Okta describes how Purolator let employees of its enterprise customer Xerox Canada reach a shared e-returns portal with their own sign-in. The story predates the Okta Customer Identity name and credits Okta Workforce Identity."
     }
   },
+  "entra-external-id": {
+    vendorId: "microsoft",
+    checked: "2026-12-01",
+    publisher: "Microsoft",
+    buyer: "An organization already on Microsoft Entra that needs sign-up and sign-in for its consumer or business-customer apps, kept in a directory separate from its employees.",
+    action: "The team creates an external tenant, registers the app and adds a user flow that sets the sign-in methods, the profile fields collected and the branding.",
+    control: "Customers sign up, edit their profiles, reset passwords and enroll in MFA without help-desk help. MFA is enforced through Conditional Access policies, which apply after the first sign-in factor.",
+    evidence: "Sign up a test customer through the user flow and require MFA with a Conditional Access policy. Then confirm the account sits in the external tenant, not the workforce directory.",
+    limitation: "Microsoft documents gaps: SMS can't be a first sign-in factor in external tenants, SAML apps register separately as enterprise applications, and machine-to-machine sign-in needs a paid add-on. Azure AD B2C custom policies have no migration path yet.",
+    questions: [
+      "Is this a new build or a move off Azure AD B2C, and does the current setup depend on custom policies?",
+      "Which add-ons (SMS, machine-to-machine, Go-Local) are needed, given add-ons have no free tier?"
+    ],
+    owner: {
+      statement: "Microsoft provides Entra External ID. Its external tenant configuration is exclusively for apps published to consumers or business customers and is separate from employees and organizational resources.",
+      title: "Introduction to Microsoft Entra External ID",
+      publisher: "Microsoft",
+      url: "https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview"
+    },
+    workflow: {
+      title: "Overview: Secure your apps using External ID in an external tenant",
+      url: "https://learn.microsoft.com/en-us/entra/external-id/customers/overview-customers-ciam",
+      section: "Design user flows for self-service sign-up",
+      statement: "Microsoft documents user flows that control sign-in methods, collected attributes and branding, with customer self-service for profiles, password reset and MFA enrollment.",
+      caveat: "MFA runs through Conditional Access after first-factor authentication. Machine-to-machine authentication needs the separate M2M Premium add-on."
+    },
+    pricing: {
+      url: "https://learn.microsoft.com/en-us/entra/external-id/customers/faq-customers",
+      section: "Pricing",
+      statement: "External ID is billed by monthly active users. The core offering is free for the first 50,000 MAU; add-ons such as SMS authentication and machine-to-machine authentication have no free tier and bill separately.",
+      caveat: "Billing needs a linked Azure subscription, and MAU counts combine all linked workforce and external tenants. Per-MAU rates above the free tier were not confirmed on a loaded page."
+    },
+    customer: {
+      title: "Asia’s first case study of Microsoft Entra External ID: How Japan’s bearing pioneer NSK is taking on business DX",
+      url: "https://www.microsoft.com/en/customers/story/24702-nsk-ltd-microsoft-entra-external-id",
+      summary: "Microsoft describes how NSK replaced multiple customer IDs with one account that customers create in NSK’s new apps and use across its services."
+    }
+  },
   "pingone": {
     vendorId: "ping",
     checked: "2026-11-30",
