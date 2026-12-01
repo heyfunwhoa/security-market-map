@@ -8,7 +8,7 @@
     "start": "next start --hostname 0.0.0.0 --port 43123",
     "prepare": "node scripts/install-hooks.mjs",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:research-integrity": "node --experimental-strip-types --test scripts/catalog-integrity.test.mjs",
     "docs:personas": "UPDATE_PERSONA_DOCS=1 vitest run lib/persona-model.test.ts",
