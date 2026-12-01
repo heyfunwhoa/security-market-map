@@ -319,7 +319,7 @@ export const ciamProfiles = {
     pricing: {
       url: "https://www.pingidentity.com/en/support/faq.html",
       section: "Pricing",
-      statement: "Ping sells customer identity as Essential, Plus and Premium cloud packages. It publishes basic package pricing and directs buyers to sales for pricing that fits their needs.",
+      statement: "Ping publishes basic pricing for its Essential and Plus cloud packages for customer identity and directs buyers to sales for pricing that fits their needs.",
       caveat: "A per-user customer-identity rate was not confirmed on Ping’s own pages in this review. Request a quote with the projected user count and package."
     },
     customer: {
