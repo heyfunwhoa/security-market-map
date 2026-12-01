@@ -2,9 +2,23 @@
   "feedId": "gitguardian-saas",
   "vendorId": "gitguardian",
   "feedUrl": "https://docs.gitguardian.com/releases/saas/rss.xml",
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-01",
   "since": "2026-10-27",
   "candidates": [
+    {
+      "title": "Add collaborators to secret incidents, alongside the assignee",
+      "date": "2026-11-27",
+      "url": "https://docs.gitguardian.com/releases/saas/2026/11/27/changelog",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "NHI Governance now accessible on every plan, free for up to 500 secrets",
+      "date": "2026-11-25",
+      "url": "https://docs.gitguardian.com/releases/saas/2026/11/25/changelog",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
     {
       "title": "Invalid secrets no longer block your developers and AI coding agents",
       "date": "2026-11-20",

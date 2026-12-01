@@ -2,9 +2,65 @@
   "feedId": "aikido-blog",
   "vendorId": "aikido",
   "feedUrl": "https://www.aikido.dev/blog/rss.xml",
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-01",
   "since": "2026-10-25",
   "candidates": [
+    {
+      "title": "What we learned from benchmarking ARTEX internally",
+      "date": "2026-11-27",
+      "url": "https://www.aikido.dev/blog/aikido-vs-artex",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Black Friday + Cyber Monday: 50% off AI external network pentests",
+      "date": "2026-11-27",
+      "url": "https://www.aikido.dev/blog/black-friday-cyber-monday-50-off-ai-external-network-pentests",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Preparing for the future AI cryptography break",
+      "date": "2026-11-27",
+      "url": "https://www.aikido.dev/blog/prepare-for-ai-cryptography-break-rsa",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Deep Review: secure every commit",
+      "date": "2026-11-25",
+      "url": "https://www.aikido.dev/blog/deep-review-secure-every-commit",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Response readiness starts before the next 2shell appears",
+      "date": "2026-11-25",
+      "url": "https://www.aikido.dev/blog/vulnerability-response-readiness",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "What the ARTEX attacks tell defenders about AI pentesting",
+      "date": "2026-11-24",
+      "url": "https://www.aikido.dev/blog/artex-ai-pentesting-defenders",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "What is continuous automated red teaming?",
+      "date": "2026-11-24",
+      "url": "https://www.aikido.dev/blog/continuous-automated-red-teaming",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Attackers use Hugging Face’s AI to make phishing pages",
+      "date": "2026-11-24",
+      "url": "https://www.aikido.dev/blog/hugging-face-phishing-pages",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
     {
       "title": "Hardened container images: STIGs, FIPS and FedRAMP explained",
       "date": "2026-11-23",
