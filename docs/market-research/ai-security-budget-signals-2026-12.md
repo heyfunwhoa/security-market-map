@@ -23,6 +23,8 @@ Most survey headlines ("AI is the top priority for new security spend") are abou
 
 ### Gartner: securing AI forecast (August 26, 2026)
 
+Shared reference ID: `gartner-securing-ai-forecast` in the [Technical Docs framework register](https://github.com/heyfunwhoa/technical-docs-platform/blob/main/frameworks/README.md) (proposed; review pending).
+
 - Total securing-AI spending: about $2.84B in 2026, $4.78B in 2027 (+68.7%), and almost $7.7B in 2028.
 - Named segments, 2026 → 2027 (US$ millions):
 
