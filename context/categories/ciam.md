@@ -3,7 +3,7 @@ id: "ciam"
 type: "category"
 name: "Customer identity (CIAM)"
 layer: "core"
-vendors: 10
+vendors: 16
 ---
 
 # Customer identity (CIAM)
@@ -32,12 +32,18 @@ Authentication and account experience for customers, partners, or developers usi
 - Descope: Descope helps product and engineering teams manage how customers and partners sign in to their applications. Its Agentic Identity Hub also lets a customer's identity provider govern which agents can access an application on a user's behalf.
 - Stytch: Stytch, acquired by Twilio in November 2025, provides authentication for customer applications. Its B2B offering organizes users into customer workspaces.
 - Frontegg: Frontegg gives B2B software teams a customer identity service with a portal where tenant administrators can manage their own SSO setup.
+- Transmit Security: Sells Mosaic, a customer identity platform that combines identity management, fraud prevention and identity verification, with no-code journey orchestration across customer, business and workforce contexts.
+- Strivacity: Herndon, Virginia CIAM vendor that puts customer, partner and AI agent identity in one product, with orchestration, fraud prevention, consent and data residency. Describes its SaaS as single-instance rather than shared-tenant.
+- WSO2: Sells identity and access management in three forms: open-source WSO2 Identity Server, the Asgardeo identity-as-a-service, and WSO2 Private Identity Cloud. Positions all three for B2B and B2C customer identity.
+- Widas: German company (Widas ID GmbH, Widas Group) that develops and hosts the cidaas CIAM service in Germany. Analyst reports list it under the company name Widas rather than the product name.
+- Monokee: Converged identity platform combining access management, identity governance and visual journey orchestration for workforce and customer identities. Journeys are drawn on a canvas rather than coded.
 
 ## Vendors (adjacent)
 
 - Okta
 - Amazon Web Services
 - SlashID
+- Thales
 - AuthZed
 
 ## What buyers do instead

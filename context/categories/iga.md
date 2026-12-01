@@ -3,7 +3,7 @@ id: "iga"
 type: "category"
 name: "Identity governance (IGA)"
 layer: "core"
-vendors: 21
+vendors: 22
 ---
 
 # Identity governance (IGA)
@@ -52,6 +52,7 @@ Joiner-mover-leaver, access requests, certifications, role mining, separation of
 - AppOmni
 - Grip Security
 - Orchid Security
+- Monokee
 
 ## What buyers do instead
 
