@@ -125,7 +125,7 @@ Illustrative discovery sequence: identify the business impact → establish the 
 
 A “better detection” project could use existing tools, buy software, improve data, hire specialists or outsource a service. Track those options before assuming a new product category creates a new budget line. Technical champion, economic buyer, procurement and operator may be different people.
 
-For each project capture: trigger, affected business process, existing spend, budget owner, decision date, implementation owner, recurring labor, service costs and success criteria. No budget percentages, market growth rates or historical trends are asserted here; those need dated research with a stated sample and methodology.
+For each project capture: trigger, affected business process, existing spend, budget owner, decision date, implementation owner, recurring labor, service costs and success criteria. No budget percentages, market growth rates or historical trends are asserted here; those need dated research with a stated sample and methodology. Dated evidence for AI-related spending, including where that money sits in the budget, is in [AI security budget signals — December 2026](ai-security-budget-signals-2026-12.md).
 
 ## Reusable category-page structure
 
