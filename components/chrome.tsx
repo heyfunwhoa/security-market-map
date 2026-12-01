@@ -29,6 +29,7 @@ const NAV_GROUPS = [
   ] },
   { title: "Research", links: [
     { href: "/incidents", label: "Incidents", description: "Reviewed, sourced security incidents with talk tracks." },
+    { href: "/deals", label: "Deals & acquisitions", description: "Announced and closed security M&A, with sources." },
     { href: "/learn", label: "Concepts & scenarios", description: "Understand terminology and practical scenarios." },
     { href: "/connections", label: "How tools connect", description: "Explore identity, secrets, and adjacent security jobs." },
     { href: "/evidence-graph", label: "Evidence graph", description: "Inspect sourced identity, secrets, and non-human identity relationships." },

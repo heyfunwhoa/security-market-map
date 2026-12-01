@@ -6,7 +6,7 @@ Follows the [competitive intelligence playbook](competitive-intelligence-playboo
 
 ## Zoom placement
 
-Market → domain → vendor timeline. Each recorded signal sits on an existing vendor's `/vendors/[slug]` page as an event. No new vendor, category, navigation or UI is added. Targets that aren't on the map (AuthMind, Applied Compute, Fiddler, Dreadnode, Pillar) are named only inside the buyer's event, not added as records.
+Market → domain → vendor timeline. Each recorded signal sits on an existing vendor's `/vendors/[slug]` page as an event. No new vendor, category, navigation or UI is added. Targets that aren't on the map (Applied Compute, Fiddler, Dreadnode, Pillar) are named only inside the buyer's event, not added as records. AuthMind already has a vendor record (`authmind`). All recorded deals are listed on [`/deals`](../../app/deals/page.tsx).
 
 ## Recorded in typed data
 

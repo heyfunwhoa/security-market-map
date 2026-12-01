@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import { catalog } from "./catalog";
+import { DEAL_SEEDS, buildDeals, closedDeals, deals, openDeals } from "./deals";
+
+describe("deals and acquisitions", () => {
+  it("only references existing acquisition events", () => {
+    const ids = DEAL_SEEDS.flatMap((seed) => [seed.announcedEventId, seed.closedEventId]).filter(Boolean) as string[];
+    for (const id of ids) {
+      const event = catalog.events.find((item) => item.id === id);
+      expect(event, id).toBeDefined();
+      expect(event?.kind, id).toBe("acquisition");
+    }
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("lists every acquisition event in the catalog under some deal", () => {
+    const listed = new Set(DEAL_SEEDS.flatMap((seed) => [seed.announcedEventId, seed.closedEventId]));
+    // The CrowdStrike copy of the Zscaler agreement and Astrix's undated "part of Cisco" note duplicate listed events.
+    const duplicates = new Set(["evt-crowdstrike-zscaler-agree", "evt-astrix", "event-ciam-auth0-acquisition"]);
+    const missing = catalog.events.filter((event) => event.kind === "acquisition" && !listed.has(event.id) && !duplicates.has(event.id));
+    expect(missing.map((event) => event.id)).toEqual([]);
+  });
+
+  it("marks a deal closed only when a separate close event exists", () => {
+    for (const deal of deals) {
+      expect(deal.status === "closed").toBe(Boolean(deal.closed));
+    }
+    expect(openDeals.map((deal) => deal.id)).toEqual(
+      expect.arrayContaining(["crowdstrike-zscaler", "workday-c1", "panw-applied-compute", "crowdstrike-fiddler", "ibm-authmind"]),
+    );
+    expect(closedDeals.every((deal) => deal.closed?.date)).toBe(true);
+  });
+
+  it("never dates a close before its announcement", () => {
+    for (const deal of deals) {
+      if (deal.announced?.date && deal.closed?.date) expect(deal.closed.date >= deal.announced.date, deal.id).toBe(true);
+    }
+  });
+
+  it("links parties only to vendors on the map and every step to a source", () => {
+    for (const deal of deals) {
+      for (const party of [deal.acquirer, deal.target]) if (party.href) expect(party.href).toMatch(/^\/vendors\//);
+      for (const item of [deal.announced, deal.closed]) if (item) expect(item.sourceUrl, deal.id).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("orders newest first and fails loudly on a missing event", () => {
+    const dates = deals.map((deal) => deal.sortDate);
+    expect(dates).toEqual([...dates].sort().reverse());
+    expect(() => buildDeals([{ id: "x", acquirer: "A", target: "B", announcedEventId: "evt-does-not-exist" }])).toThrow(/missing event/);
+  });
+});
