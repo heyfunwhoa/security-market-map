@@ -32,11 +32,11 @@ Authentication and account experience for customers, partners, or developers usi
 - Descope: Descope helps product and engineering teams manage how customers and partners sign in to their applications. Its Agentic Identity Hub also lets a customer's identity provider govern which agents can access an application on a user's behalf.
 - Stytch: Stytch, acquired by Twilio in November 2025, provides authentication for customer applications. Its B2B offering organizes users into customer workspaces.
 - Frontegg: Frontegg gives B2B software teams a customer identity service with a portal where tenant administrators can manage their own SSO setup.
-- Transmit Security: Sells Mosaic, a customer identity platform that combines identity management, fraud prevention and identity verification, with no-code journey orchestration across customer, business and workforce contexts.
-- Strivacity: Herndon, Virginia CIAM vendor that puts customer, partner and AI agent identity in one product, with orchestration, fraud prevention, consent and data residency. Describes its SaaS as single-instance rather than shared-tenant.
-- WSO2: Sells identity and access management in three forms: open-source WSO2 Identity Server, the Asgardeo identity-as-a-service, and WSO2 Private Identity Cloud. Positions all three for B2B and B2C customer identity.
-- Widas: German company (Widas ID GmbH, Widas Group) that develops and hosts the cidaas CIAM service in Germany. Analyst reports list it under the company name Widas rather than the product name.
-- Monokee: Converged identity platform combining access management, identity governance and visual journey orchestration for workforce and customer identities. Journeys are drawn on a canvas rather than coded.
+- Transmit Security: Sells Mosaic, a platform that combines identity management, fraud prevention and identity verification across customer, business and workforce contexts. Teams design journeys with drag-and-drop tools and natural-language prompts.
+- Strivacity: Herndon, Virginia CIAM vendor that puts customer, partner and AI agent identity in one product, with orchestration, bot and fraud detection, consent and data residency. Sells dedicated single-instance SaaS rather than shared infrastructure.
+- Choreo Labs: Open-source company, renamed from WSO2 on 17 November 2026. Sells identity as open-source WSO2 Identity Server and as Asgardeo, offered as multitenant or private SaaS, for B2C and B2B customer identity. Its newer agent identity product is Choreo Agent ID.
+- Widas: German company (cidaas by Widas ID GmbH, Wimsheim; part of the Widas Group) that makes the cidaas CIAM platform, which it says is made and hosted in Germany. Analyst reports list it under the company name Widas rather than the product name.
+- Monokee: Padova, Italy company with a converged identity platform combining access management, identity governance and visual journey orchestration for workforce and customer identities. Journeys are drawn on a canvas rather than coded.
 
 ## Vendors (adjacent)
 
