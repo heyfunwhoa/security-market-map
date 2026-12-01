@@ -5,6 +5,8 @@ import type { CatalogEvent, Claim, Product, Source, Vendor } from "../schema";
 // Where sources disagree, the claim notes say so. See docs/market-research/bay-ghosteye-profiles-2026-11.md.
 
 const CHECKED = "2026-11-23";
+// Monthly source recheck of the Bay sources (src-bay-*); claims citing them carry this lastCheckedAt.
+const BAY_RECHECKED = "2026-12-01";
 
 export const bayGhosteyeVendors: Vendor[] = [
   {
@@ -22,7 +24,7 @@ export const bayGhosteyeVendors: Vendor[] = [
     openQuestions: [
       "Funding split differs by source: $37M Series A plus a $13M seed (SiliconANGLE, Ynet) versus a $50M Series A (GovInfoSecurity).",
       "Founding date differs by source: January 2026 versus about nine months before the 10 Nov 2026 launch.",
-      "No public docs, supported-agent list or pricing were found. Which coding agents, assistants and OSes does the native hook cover?",
+      "No public docs or supported-agent list were found. As of 2026-12-01 the AWS Marketplace listing names Windows, macOS and Linux and shows contract pricing. Which coding agents and assistants does the native hook cover?",
       "The <1% false-positive and millisecond-verdict figures are vendor claims, not tested.",
       "bay.security now redirects to bay.io; confirm the canonical domain before quoting.",
     ],
@@ -62,7 +64,7 @@ export const bayGhosteyeProducts: Product[] = [
     identityScopes: ["agent"],
     availability: "generally_available",
     availabilityNote:
-      "Purchasable at launch (10 Nov 2026) and listed on AWS Marketplace. Installs through the customer's existing MDM or EDR. Pricing not public.",
+      "Purchasable at launch (10 Nov 2026) and listed on AWS Marketplace. Installs through the customer's existing MDM or EDR. As of 2026-12-01 the AWS Marketplace listing shows 12-month contract pricing per 100 endpoints, 100 cloud workloads or 100 browser licenses; negotiated pricing may differ.",
     officialUrl: "https://aws.amazon.com/marketplace/pp/prodview-2sqtxuxrvfows",
     useCaseIds: ["uc-agentic-endpoint"],
   },
@@ -88,8 +90,8 @@ export const bayGhosteyeSources: Source[] = [
   {
     id: "src-bay-siliconangle-launch",
     title: "SiliconANGLE — AI security startup Bay launches with $50M to vet agent actions before they run",
-    url: "https://siliconangle.com/?p=853606",
-    canonicalUrl: "https://siliconangle.com/?p=853606",
+    url: "https://siliconangle.com/2026/11/10/ai-security-startup-bay-launches-with-50m-to-vet-agent-actions-before-they-run/",
+    canonicalUrl: "https://siliconangle.com/2026/11/10/ai-security-startup-bay-launches-with-50m-to-vet-agent-actions-before-they-run/",
     publisher: "SiliconANGLE",
     sourceType: "news",
     publishedAt: "2026-11-10",
@@ -249,7 +251,7 @@ function claim(
     effectiveTo: null,
     confidence: opts.confidence ?? "medium",
     verificationStatus: source.sourceType === "news" || source.sourceType === "review" ? "needs_review" : "vendor_published",
-    lastCheckedAt: source.retrievedAt,
+    lastCheckedAt: source.id.startsWith("src-bay-") ? BAY_RECHECKED : source.retrievedAt,
     conflictsWith: opts.conflictsWith ?? [],
     notes,
   };
@@ -334,14 +336,30 @@ export const bayGhosteyeClaims: Claim[] = [
     s["src-bay-ismg"],
     "Coverage also mentions token-consumption controls by user and team.",
   ),
-  claim(
-    "claim-bay-micron-rollout",
-    "Bay says it was deployed across 150,000 Micron endpoints in under five minutes through existing MDM or EDR tooling.",
-    "product",
-    "bay-platform",
-    s["src-bay-ismg"],
-    "Vendor-reported customer outcome; not independently confirmed.",
-  ),
+  {
+    ...claim(
+      "claim-bay-micron-rollout",
+      "Bay says it was deployed across 150,000 Micron endpoints in under five minutes through existing MDM or EDR tooling.",
+      "product",
+      "bay-platform",
+      s["src-bay-ismg"],
+      "Vendor-reported customer outcome; not independently confirmed.",
+    ),
+    verificationStatus: "superseded",
+    notes:
+      "Superseded 2026-12-01: GovInfoSecurity gives the Micron figure but does not say the rollout used MDM or EDR tooling. See claim-bay-micron-rollout-2026-12.",
+  },
+  {
+    ...claim(
+      "claim-bay-micron-rollout-2026-12",
+      "Bay says it was deployed across 150,000 Micron endpoints in less than five minutes.",
+      "product",
+      "bay-platform",
+      s["src-bay-ismg"],
+      "Vendor-reported customer outcome quoted in launch coverage; not independently confirmed. The rollout method for Micron is not stated in this source.",
+    ),
+    observedAt: BAY_RECHECKED,
+  },
   // GhostEye — company
   claim(
     "claim-ghosteye-yc",
