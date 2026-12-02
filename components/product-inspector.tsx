@@ -40,7 +40,7 @@ export function ProductInspector({ row, related, categories, useCases, catalogUr
                 primary={categories.filter((category) => row.primaryCategoryIds.includes(category.id))}
                 adjacent={categories.filter((category) => row.categoryIds.includes(category.id) && !row.primaryCategoryIds.includes(category.id))}
               />
-              <Detail label="Identity scope" value={row.scopes.map(scopeLabel).join(" · ")} />
+              {row.scopes.length > 0 ? <Detail label="Identity scope" value={row.scopes.map(scopeLabel).join(" · ")} /> : null}
               <Detail label="Deployment" value={row.deployment.map(deploymentLabel).join(" · ")} />
             </dl>
           </section>

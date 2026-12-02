@@ -105,10 +105,12 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           Suggest a correction
         </a>
       </div>
-      <p className="mt-3 text-sm text-muted-foreground">
-        Scope marked for filtering: {vendor.identityScopes.map(scopeLabel).join(", ")}. Scope is a
-        research starting point, not a certified coverage claim.
-      </p>
+      {vendor.identityScopes.length > 0 ? (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Scope marked for filtering: {vendor.identityScopes.map(scopeLabel).join(", ")}. Scope is a
+          research starting point, not a certified coverage claim.
+        </p>
+      ) : null}
       {gaps && <a href="#research-gaps" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Research gaps</a>}
       {products.length > 1 && <nav aria-label="Find a product on this company page" className="mt-4" data-print="hide">
         <details className="rounded-lg border border-border bg-card px-4">

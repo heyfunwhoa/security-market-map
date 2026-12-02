@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { catalog } from "@/lib/catalog";
+import { catalog, securityDomains } from "@/lib/catalog";
 import { domainClaimCounts } from "@/lib/domain-evidence";
 import { formatDate } from "@/lib/format";
 
@@ -25,7 +25,7 @@ export default function Image() {
           Security domains, categories and products.
         </div>
         <div style={{ marginTop: 40, display: "flex", flexWrap: "wrap", gap: 12 }}>
-          {catalog.domains.map((domain) => (
+          {securityDomains.map((domain) => (
             <div
               key={domain.id}
               style={{
