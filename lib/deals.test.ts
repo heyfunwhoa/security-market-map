@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
-import { DEAL_SEEDS, DEAL_STATUS_LABELS, DEAL_STATUS_MEANINGS, buildDeals, closedDeals, daysOpen, dealSearchHits, deals, dealsForVendor, openDeals, timelineLayout } from "./deals";
+import { DEAL_SEEDS, DEAL_STATUS_LABELS, DEAL_STATUS_MEANINGS, buildDeals, closedDeals, daysOpen, dealSearchHits, deals, dealsForVendor, medianDaysToClose, openDeals, timelineLayout } from "./deals";
 import { groupSearchHits, searchHits } from "./search";
 
 describe("deals and acquisitions", () => {
@@ -106,5 +106,28 @@ describe("deals and acquisitions", () => {
     }
     // IBM/HashiCorp has only a close on record, so it is a point, not a bar.
     expect(layout.rows.find((row) => row.deal.id === "ibm-hashicorp")?.startPct).toBeNull();
+  });
+
+  it("counts announcement-to-close days only when both dates are on record", () => {
+    const byId = Object.fromEntries(deals.map((deal) => [deal.id, deal.daysToClose]));
+    expect(byId["panw-cyberark"]).toBe(196);
+    expect(byId["sailpoint-entro"]).toBe(14);
+    expect(byId["ibm-hashicorp"]).toBeNull();
+    expect(byId["crowdstrike-zscaler"]).toBeNull();
+    expect(medianDaysToClose(deals)).toEqual({ days: 56, count: 5 });
+    expect(medianDaysToClose([])).toBeNull();
+  });
+
+  it("shows a value only with the source that states it", () => {
+    const valued = deals.filter((deal) => deal.value);
+    expect(valued.map((deal) => deal.id).sort()).toEqual(["crowdstrike-zscaler", "cyera-oasis", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
+    for (const deal of valued) {
+      expect(deal.value?.sourceUrl).toMatch(/^https:\/\//);
+      const seed = DEAL_SEEDS.find((item) => item.id === deal.id)!;
+      const source = catalog.sources.find((item) => item.id === seed.value?.sourceId)!;
+      // The figure must appear in the cited source's own excerpt.
+      const figure = deal.value!.amount.match(/\$[\d.]+/)?.[0] ?? deal.value!.detail.match(/\$[\d.]+/)?.[0];
+      expect(source.excerpt, deal.id).toContain(figure!.replace(/B$/, ""));
+    }
   });
 });

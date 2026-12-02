@@ -17,6 +17,7 @@ import {
   closedDeals,
   daysOpen,
   deals,
+  medianDaysToClose,
   openDeals,
   type Deal,
   type DealParty,
@@ -139,6 +140,22 @@ function DealTrack({ deal, withSummaries }: { deal: Deal; withSummaries: boolean
   );
 }
 
+/** The deal value exactly as its cited source states it, linked to that source; otherwise an explicit "not stated". */
+function DealValueLine({ deal, compact = false }: { deal: Deal; compact?: boolean }) {
+  if (!deal.value) return <span className="text-muted-foreground">{compact ? "Not stated" : "Value: not stated in the cited sources"}</span>;
+  return (
+    <span>
+      {compact ? null : <span className="text-muted-foreground">Value: </span>}
+      <a className={cn(linkClass, "font-medium")} href={deal.value.sourceUrl}>
+        {deal.value.amount}
+        <SourceIcon />
+        <span className="sr-only">, source: {deal.value.sourceTitle}</span>
+      </a>
+      {compact ? null : <span className="text-muted-foreground"> · {deal.value.detail}</span>}
+    </span>
+  );
+}
+
 function DealCard({ deal }: { deal: Deal }) {
   const open = daysOpen(deal, asOf);
   return (
@@ -146,9 +163,11 @@ function DealCard({ deal }: { deal: Deal }) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <StatusBadge status={deal.status} />
         {open !== null ? <span className="text-xs text-muted-foreground">Open {open} {open === 1 ? "day" : "days"} as of {formatDate(asOf)}</span> : null}
+        {deal.daysToClose !== null ? <span className="text-xs text-muted-foreground">Closed in {deal.daysToClose} days</span> : null}
       </div>
       <h3 className="mt-1.5 text-base font-semibold"><DealName deal={deal} linkParties /></h3>
       <CategoryChips deal={deal} />
+      <p className="mt-2 text-sm"><DealValueLine deal={deal} /></p>
       {deal.status === "closed" ? (
         <>
           <DealTrack deal={deal} withSummaries={false} />
@@ -200,6 +219,7 @@ function SummaryTable({ rows, label }: { rows: Deal[]; label: string }) {
           <TableHead>Deal</TableHead>
           <TableHead>Status</TableHead>
           <TableHead className="hidden sm:table-cell">Latest step</TableHead>
+          <TableHead className="hidden md:table-cell">Value</TableHead>
           <TableHead className="hidden sm:table-cell">Target&rsquo;s area</TableHead>
         </TableRow>
       </TableHeader>
@@ -216,7 +236,11 @@ function SummaryTable({ rows, label }: { rows: Deal[]; label: string }) {
                 <StatusBadge status={deal.status} />
                 <span className="mt-1 block text-xs text-muted-foreground sm:hidden">{stepText}</span>
               </TableCell>
-              <TableCell className="hidden whitespace-nowrap text-muted-foreground sm:table-cell">{stepText}</TableCell>
+              <TableCell className="hidden whitespace-nowrap text-muted-foreground sm:table-cell">
+                {stepText}
+                {deal.daysToClose !== null ? <span className="block text-xs">{deal.daysToClose} days to close</span> : null}
+              </TableCell>
+              <TableCell className="hidden whitespace-normal md:table-cell"><DealValueLine deal={deal} compact /></TableCell>
               <TableCell className="hidden whitespace-normal text-muted-foreground sm:table-cell">
                 {deal.targetCategories[0]?.name ?? "Not on the map"}
               </TableCell>
@@ -259,6 +283,7 @@ function SummaryTabs() {
 }
 
 export default function DealsPage() {
+  const median = medianDaysToClose(deals);
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
       <Breadcrumbs parents={[{ href: "/", label: "Home" }]} current="Deals & acquisitions" />
@@ -283,6 +308,7 @@ export default function DealsPage() {
         <h2 id="deal-timeline" className="text-2xl">Timeline by year</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Every deal on one calendar, oldest first. Hover or focus a bar for its dates; select it to jump to the deal.
+          {median ? ` Median time from announcement to close: ${median.days} days, across the ${median.count} closed deals with both dates on record.` : null}
         </p>
         <DealTimeline deals={deals} asOf={asOf} />
       </section>

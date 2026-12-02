@@ -25,25 +25,28 @@ type DealSeed = {
   closeNotStated?: boolean;
   /** Short expected-close timing, only as stated in the cited announcement. */
   expectedClose?: string;
+  /** Deal value exactly as a cited source states it. Omitted when no cited source states one. */
+  value?: { amount: string; detail: string; sourceId: string };
 };
 
 const DEAL_SEEDS: DealSeed[] = [
-  { id: "crowdstrike-zscaler", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Zscaler", targetVendorId: "zscaler", announcedEventId: "evt-zscaler-crowdstrike-agree", expectedClose: "2H of CrowdStrike FY2028" },
-  { id: "panw-applied-compute", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Applied Compute", announcedEventId: "evt-panw-applied-compute-agree", expectedClose: "Palo Alto Networks fiscal Q3 2027" },
+  { id: "crowdstrike-zscaler", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Zscaler", targetVendorId: "zscaler", announcedEventId: "evt-zscaler-crowdstrike-agree", expectedClose: "2H of CrowdStrike FY2028", value: { amount: "About $43.9B", detail: "All-stock enterprise value; 1.135 CrowdStrike shares per Zscaler share", sourceId: "src-crowdstrike-zscaler-agree" } },
+  { id: "panw-applied-compute", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Applied Compute", announcedEventId: "evt-panw-applied-compute-agree", expectedClose: "Palo Alto Networks fiscal Q3 2027", value: { amount: "$4.5B", detail: "All stock, subject to adjustments", sourceId: "src-panw-applied-compute" } },
   { id: "ibm-authmind", acquirer: "IBM", acquirerVendorId: "ibm", target: "AuthMind", targetVendorId: "authmind", announcedEventId: "evt-hashicorp-authmind", closeNotStated: true },
   { id: "crowdstrike-fiddler", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Fiddler", announcedEventId: "evt-crowdstrike-fiddler-intent" },
   { id: "workday-c1", acquirer: "Workday", target: "C1", targetVendorId: "c1", announcedEventId: "evt-c1-workday-agree", expectedClose: "By 31 Jan 2027" },
-  { id: "cyera-oasis", acquirer: "Cyera", acquirerVendorId: "cyera", target: "Oasis", targetVendorId: "oasis", announcedEventId: "evt-cyera-oasis", closedEventId: "evt-oasis-cyera" },
+  { id: "cyera-oasis", acquirer: "Cyera", acquirerVendorId: "cyera", target: "Oasis", targetVendorId: "oasis", announcedEventId: "evt-cyera-oasis", closedEventId: "evt-oasis-cyera", value: { amount: "$1B", detail: "Value stated by Cyera at close", sourceId: "src-cyera-oasis-close" } },
   { id: "cisco-astrix", acquirer: "Cisco", acquirerVendorId: "cisco", target: "Astrix", targetVendorId: "astrix", announcedEventId: "evt-astrix-cisco-intent", closedEventId: "evt-astrix-cisco-close" },
   { id: "sailpoint-entro", acquirer: "SailPoint", acquirerVendorId: "sailpoint", target: "Entro", targetVendorId: "entro", announcedEventId: "evt-entro-intent", closedEventId: "evt-entro-close" },
   { id: "panw-koi", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Koi", announcedEventId: "evt-ae-koi-intent", closedEventId: "evt-ae-koi-close" },
-  { id: "panw-cyberark", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "CyberArk", announcedEventId: "evt-panw-agree", closedEventId: "evt-panw-close" },
+  { id: "panw-cyberark", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "CyberArk", announcedEventId: "evt-panw-agree", closedEventId: "evt-panw-close", value: { amount: "Per-share terms only", detail: "$45.00 cash plus 2.2005 Palo Alto Networks shares per CyberArk share; no total stated", sourceId: "src-panw-agree" } },
   { id: "twilio-stytch", acquirer: "Twilio", target: "Stytch", targetVendorId: "stytch", closedEventId: "event-ciam-stytch-acquisition" },
-  { id: "ibm-hashicorp", acquirer: "IBM", acquirerVendorId: "ibm", target: "HashiCorp", targetVendorId: "hashicorp", closedEventId: "evt-ibm-hashicorp" },
+  { id: "ibm-hashicorp", acquirer: "IBM", acquirerVendorId: "ibm", target: "HashiCorp", targetVendorId: "hashicorp", closedEventId: "evt-ibm-hashicorp", value: { amount: "$6.4B", detail: "Enterprise value; $35 per share in cash", sourceId: "src-ibm-hashicorp" } },
 ];
 
 export type DealParty = { name: string; href?: string; vendorId?: string };
 export type DealCategory = { id: string; name: string; href: string };
+export type DealValue = { amount: string; detail: string; sourceUrl: string; sourceTitle: string };
 export type DealStep = { label: string; date: string | null; summary: string; sourceUrl?: string; sourceTitle?: string };
 
 export type Deal = {
@@ -53,6 +56,10 @@ export type Deal = {
   target: DealParty;
   announced?: DealStep;
   closed?: DealStep;
+  /** Value as a cited source states it, with that source's link. */
+  value?: DealValue;
+  /** Whole days from announcement to close, for closed deals with both dates on record. */
+  daysToClose: number | null;
   /** Short expected-close timing from the announcement; open deals only. */
   expectedClose?: string;
   /** Where the target sits on the map: its primary categories, when it has a vendor record. */
@@ -104,6 +111,17 @@ function lookup(id: string): CatalogEvent {
   return event;
 }
 
+function daysBetween(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
+}
+
+function dealValue(seed: DealSeed): DealValue | undefined {
+  if (!seed.value) return undefined;
+  const source = sourceById(seed.value.sourceId);
+  if (!source) throw new Error(`Deal ${seed.id} cites missing source ${seed.value.sourceId}`);
+  return { amount: seed.value.amount, detail: seed.value.detail, sourceUrl: source.url, sourceTitle: source.title };
+}
+
 export function buildDeals(seeds: DealSeed[] = DEAL_SEEDS): Deal[] {
   return seeds
     .map((seed) => {
@@ -118,6 +136,8 @@ export function buildDeals(seeds: DealSeed[] = DEAL_SEEDS): Deal[] {
         announced,
         closed,
         expectedClose: closed ? undefined : seed.expectedClose,
+        value: dealValue(seed),
+        daysToClose: announced?.date && closed?.date ? daysBetween(announced.date, closed.date) : null,
         targetCategories: categoriesFor(seed.targetVendorId),
         sortDate: closed?.date ?? announced?.date ?? "",
       };
@@ -207,3 +227,11 @@ export function timelineLayout(items: Deal[], asOf: string): TimelineLayout {
   return { years, asOfPct: pct(asOf), rows };
 }
 
+/** Median whole days from announcement to close across closed deals with both dates; null when there are none. */
+export function medianDaysToClose(items: Deal[]): { days: number; count: number } | null {
+  const values = items.flatMap((deal) => (deal.daysToClose === null ? [] : [deal.daysToClose])).sort((a, b) => a - b);
+  if (!values.length) return null;
+  const middle = Math.floor(values.length / 2);
+  const days = values.length % 2 ? values[middle] : Math.round((values[middle - 1] + values[middle]) / 2);
+  return { days, count: values.length };
+}

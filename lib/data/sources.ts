@@ -849,10 +849,10 @@ export const sources: Source[] = [
     publisher: "Palo Alto Networks",
     sourceType: "press_release",
     publishedAt: "2025-07-30",
-    retrievedAt: "2026-09-23",
+    retrievedAt: "2026-12-02",
     volatility: "stable",
     excerpt:
-      "30 Jul 2025 announcement of a definitive agreement to acquire CyberArk. This was an agreement, not a closed deal.",
+      "30 Jul 2025 announcement of a definitive agreement to acquire CyberArk. This was an agreement, not a closed deal. Terms: $45.00 in cash and 2.2005 Palo Alto Networks shares for each CyberArk share; the release gives per-share terms, not a total value.",
   },
   {
     id: "src-panw-close",
@@ -927,10 +927,10 @@ export const sources: Source[] = [
     publisher: "IBM",
     sourceType: "press_release",
     publishedAt: "2025-02-27",
-    retrievedAt: "2026-09-23",
+    retrievedAt: "2026-12-02",
     volatility: "stable",
     excerpt:
-      "IBM said on 27 Feb 2025 that it had completed the acquisition of HashiCorp, including Vault.",
+      "IBM said on 27 Feb 2025 that it had completed the acquisition of HashiCorp, including Vault, for $35 per share in cash, representing an enterprise value of $6.4 billion.",
   },
   {
     id: "src-entra-gov",

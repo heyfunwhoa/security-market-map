@@ -26,6 +26,8 @@ function describe(row: TimelineRow): string {
   if (deal.announced) parts.push(`announced ${formatDate(deal.announced.date)}`);
   if (deal.closed) parts.push(`closed ${formatDate(deal.closed.date)}`);
   else parts.push(DEAL_STATUS_LABELS[deal.status].toLowerCase());
+  if (deal.daysToClose !== null) parts.push(`${deal.daysToClose} days to close`);
+  if (deal.value) parts.push(`value ${deal.value.amount}`);
   return parts.join(", ");
 }
 
@@ -62,6 +64,8 @@ function Bar({ row, asOf }: { row: TimelineRow; asOf: string }) {
         {deal.announced ? <span className="block">Announced {formatDate(deal.announced.date)}</span> : null}
         <span className="block">{deal.closed ? `Closed ${formatDate(deal.closed.date)}` : `${DEAL_STATUS_LABELS[deal.status]} as of ${formatDate(asOf)}`}</span>
         {deal.expectedClose ? <span className="block text-muted-foreground">Expected {deal.expectedClose}</span> : null}
+        {deal.daysToClose !== null ? <span className="block">{deal.daysToClose} days from announcement to close</span> : null}
+        {deal.value ? <span className="block">Value: {deal.value.amount}</span> : null}
       </span>
     </a>
   );
