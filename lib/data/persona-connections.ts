@@ -1,4 +1,5 @@
 import type { UseCaseSeatsInput } from "../schema";
+import { observabilityCategoryOwners } from "./observability-pilot";
 
 /**
  * Links each use case to typed seats (security personas and non-security stakeholders).
@@ -127,6 +128,8 @@ export const useCaseSeats: UseCaseSeatsInput[] = [
  * catalog `buyerOwner` text; applied to persona `categoryIds` so they show in the buyer filter.
  */
 export const orphanCategoryOwners: Record<string, string[]> = {
+  // KRU-398 pilot: first categories outside the cybersecurity family.
+  ...observabilityCategoryOwners,
   "agentic-runtime": ["identity-security", "ai-owner"],
   ciam: ["identity-security"],
   "security-ratings": ["grc-owner"],

@@ -115,8 +115,10 @@ describe("catalog integrity", () => {
     );
     expect(identityCategories.length).toBeGreaterThanOrEqual(12);
     expect(catalog.categories.length).toBeGreaterThanOrEqual(40);
-    expect(catalog.domains).toHaveLength(11);
-    expect(catalog.domains.map((domain) => domain.id)).toEqual([
+    // The 11 cybersecurity domains are preserved exactly; other families are added by pilots (KRU-398).
+    const security = catalog.domains.filter((domain) => domain.family === "cybersecurity");
+    expect(security).toHaveLength(11);
+    expect(security.map((domain) => domain.id)).toEqual([
       "identity",
       "corporate",
       "appsec",

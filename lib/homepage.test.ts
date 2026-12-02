@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import HomePage from "../app/page";
 import { ATTACK_PATH, DomainExplorer } from "../components/domain-explorer";
-import { catalog } from "./catalog";
+import { catalog, securityDomains } from "./catalog";
 import { domainClaimCounts } from "./domain-evidence";
 
 const home = () => renderToStaticMarkup(createElement(HomePage));
@@ -21,7 +21,8 @@ describe("homepage", () => {
 
   it("links every domain before the use cases, so the page starts broad", () => {
     const html = home();
-    for (const domain of catalog.domains) expect(html).toContain(`href="/domains/${domain.slug}"`);
+    // Security domains are tiled on the home page; pilot families are reached from /domains (KRU-398).
+    for (const domain of securityDomains) expect(html).toContain(`href="/domains/${domain.slug}"`);
     expect(html.indexOf('id="market-domains"')).toBeLessThan(html.indexOf('id="questions-heading"'));
     expect(html).toContain(`All ${catalog.useCases.length} use cases`);
     expect(html).not.toContain("Market areas");
@@ -67,7 +68,8 @@ describe("attack path flow", () => {
 
   it("shows six domains on phones with a link to the rest, and every domain from tablet up", () => {
     const html = home();
-    expect(html.match(/class="hidden sm:block"/g)).toHaveLength(catalog.domains.length - 6);
-    expect(html).toContain(`See all ${catalog.domains.length} domains`);
+    // The home page tiles are the security domains; pilot families are listed on /domains (KRU-398).
+    expect(html.match(/class="hidden sm:block"/g)).toHaveLength(securityDomains.length - 6);
+    expect(html).toContain(`See all ${securityDomains.length} domains`);
   });
 });

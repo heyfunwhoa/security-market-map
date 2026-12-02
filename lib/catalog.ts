@@ -69,6 +69,13 @@ import {
   type Vendor,
 } from "./schema";
 import { capabilities } from "./data/capabilities";
+import {
+  observabilityCategories,
+  observabilityClaims,
+  observabilityDomainSeeds,
+  observabilityProducts,
+  observabilitySources,
+} from "./data/observability-pilot";
 import { categories } from "./data/categories";
 import { claims } from "./data/claims";
 import {
@@ -138,9 +145,9 @@ import { appsecAnalystSources, appsecAnalystClaims } from "./data/appsec-analyst
 import { secopsDataAnalystSources, secopsDataAnalystClaims } from "./data/secops-data-analyst";
 import { industryIdentitySources } from "./data/industry-identity";
 
-const allCategories = [...categories, ...ecosystemCategories];
+const allCategories = [...categories, ...ecosystemCategories, ...observabilityCategories];
 
-const domains: Domain[] = domainSeeds.map((seed) => ({
+const domains = [...domainSeeds, ...observabilityDomainSeeds].map((seed) => ({
   ...seed,
   categoryIds: allCategories
     .filter((category) => category.domainIds.includes(seed.id))
@@ -182,14 +189,14 @@ function parseCatalog(): Catalog {
   const workforce = registerProductEvidence(workforceGuideResearch);
   const management = registerProductEvidence(secretsManagementResearch);
   const workstation = registerProductEvidence(workstationResearch);
-  const parsedClaims = z.array(claimSchema).parse([...claims, ...secretsSweepClaims, ...expandedClaims, ...developerEndpointClaims, ...categoryFillClaims, ...gapBatch2Claims, ...bayGhosteyeClaims, ...agenticEndpointClaims, ...agenticEndpointSacrClaims, ...agenticEndpointCapabilityClaims, ...runtimeHumanClaims, ...mcpSecurityClaims, ...agentSecurityClaims, ...appsecGapClaims, ...clientSideEvidence.claims, ...industryProductEvidence.claims, ...ispmWimClaims, ...identityAnalystClaims, ...publicMonitoringClaims, ...monitoringModeEvidence.claims, ...management.claims, ...workstation.claims, ...workforce.claims, ...ciam.claims, ...ciamWorkflowEvidence.claims, ...appsecAnalystClaims, ...secopsDataAnalystClaims, ...cloudCorpAnalystClaims, ...standardsClaims, ...secopsWorkflowEvidence.claims, ...aiAgentMarketClaims]);
+  const parsedClaims = z.array(claimSchema).parse([...claims, ...secretsSweepClaims, ...expandedClaims, ...developerEndpointClaims, ...categoryFillClaims, ...gapBatch2Claims, ...bayGhosteyeClaims, ...agenticEndpointClaims, ...agenticEndpointSacrClaims, ...agenticEndpointCapabilityClaims, ...runtimeHumanClaims, ...mcpSecurityClaims, ...agentSecurityClaims, ...appsecGapClaims, ...clientSideEvidence.claims, ...industryProductEvidence.claims, ...ispmWimClaims, ...identityAnalystClaims, ...publicMonitoringClaims, ...monitoringModeEvidence.claims, ...management.claims, ...workstation.claims, ...workforce.claims, ...ciam.claims, ...ciamWorkflowEvidence.claims, ...appsecAnalystClaims, ...secopsDataAnalystClaims, ...cloudCorpAnalystClaims, ...standardsClaims, ...secopsWorkflowEvidence.claims, ...aiAgentMarketClaims, ...observabilityClaims]);
   return {
     // Generated from the data so the header matches the newest claim card. AS_OF is only a fallback.
     asOf: latestClaimDate(parsedClaims) ?? AS_OF,
     domains: z.array(domainSchema).parse(domains),
     categories: z.array(categorySchema).parse(allCategories),
     vendors: z.array(vendorSchema).parse([...vendors, ...ecosystemVendors, ...secretsSweepVendors, ...expandedVendors, ...categoryFillVendors, ...gapBatch2Vendors, ...bayGhosteyeVendors, ...agenticEndpointVendors, ...runtimeHumanVendors, ...mcpSecurityVendors, ...agentSecurityVendors, ...appsecGapVendors, ...ispmWimVendors, ...publicMonitoringVendors, ...secretsManagementVendors, ...workforceGuideVendors, ...workstationVendors, ...emailSecurityVendors, ...aiAgentMarketVendors].map(includeSecretsDetection).map(includeExpandedDspm).map(includeClientSideCategory)),
-    products: z.array(productSchema).parse([...products, ...ecosystemProducts, ...secretsSweepProducts, ...expandedProducts, ...developerEndpointProducts, ...categoryFillProducts, ...gapBatch2Products, ...bayGhosteyeProducts, ...agenticEndpointProducts, ...runtimeHumanProducts, ...mcpSecurityProducts, ...agentSecurityProducts, ...appsecGapProducts, ...clientSideProducts, ...ispmWimProducts, ...publicMonitoringProducts, ...secretsManagementProducts, ...workforceGuideProducts, ...workstationProducts, ...emailSecurityProducts]),
+    products: z.array(productSchema).parse([...products, ...ecosystemProducts, ...secretsSweepProducts, ...expandedProducts, ...developerEndpointProducts, ...categoryFillProducts, ...gapBatch2Products, ...bayGhosteyeProducts, ...agenticEndpointProducts, ...runtimeHumanProducts, ...mcpSecurityProducts, ...agentSecurityProducts, ...appsecGapProducts, ...clientSideProducts, ...ispmWimProducts, ...publicMonitoringProducts, ...secretsManagementProducts, ...workforceGuideProducts, ...workstationProducts, ...emailSecurityProducts, ...observabilityProducts]),
     capabilities: z.array(capabilitySchema).parse([...capabilities, ...ecosystemCapabilities, ...developerEndpointCapabilities, ...workstationEvidenceCapabilities, ...agenticEndpointCapabilities, ...emailSecurityCapabilities]),
     useCases: z.array(useCaseSchema).parse([...useCases, ...ecosystemUseCases, ...developerEndpointUseCases, ...agenticEndpointUseCases, ...emailSecurityUseCases]),
     personas: z.array(personaSchema).parse([...personas, ...ecosystemPersonas]).map(withOrphanCategories),
@@ -208,7 +215,7 @@ function parseCatalog(): Catalog {
     buyingTriggers: z.array(buyingTriggerSchema).parse(buyingTriggers),
     qualificationQuestions: z.array(qualificationQuestionSchema).parse(qualificationQuestions),
     vendorSeatTargeting: z.array(vendorSeatTargetingSchema).parse(vendorSeatTargeting),
-    sources: z.array(sourceSchema).parse([...sources, ...secretsSweepSources, ...expandedSources, ...developerEndpointSources, ...personaSources, ...categoryFillSources, ...gapBatch2Sources, ...bayGhosteyeSources, ...agenticEndpointSources, ...runtimeHumanSources, ...mcpSecuritySources, ...agentSecuritySources, ...appsecGapSources, ...clientSideEvidence.sources, ...industryProductEvidence.sources, ...ispmWimSources, ...identityAnalystSources, ...industryIdentitySources, ...publicMonitoringSources, ...monitoringModeEvidence.sources, ...management.sources, ...workstation.sources, ...workforce.sources, ...ciam.sources, ...ciamWorkflowEvidence.sources, ...ciamProfileSources, ...issuerReferenceSources, ...accessScenarioSources, ...appsecAnalystSources, ...secopsDataAnalystSources, ...cloudCorpAnalystSources, ...standardsSources, ...emailSecuritySources, ...secopsWorkflowEvidence.sources, ...secopsProfileSources, ...aiAgentMarketSources]),
+    sources: z.array(sourceSchema).parse([...sources, ...secretsSweepSources, ...expandedSources, ...developerEndpointSources, ...personaSources, ...categoryFillSources, ...gapBatch2Sources, ...bayGhosteyeSources, ...agenticEndpointSources, ...runtimeHumanSources, ...mcpSecuritySources, ...agentSecuritySources, ...appsecGapSources, ...clientSideEvidence.sources, ...industryProductEvidence.sources, ...ispmWimSources, ...identityAnalystSources, ...industryIdentitySources, ...publicMonitoringSources, ...monitoringModeEvidence.sources, ...management.sources, ...workstation.sources, ...workforce.sources, ...ciam.sources, ...ciamWorkflowEvidence.sources, ...ciamProfileSources, ...issuerReferenceSources, ...accessScenarioSources, ...appsecAnalystSources, ...secopsDataAnalystSources, ...cloudCorpAnalystSources, ...standardsSources, ...emailSecuritySources, ...secopsWorkflowEvidence.sources, ...secopsProfileSources, ...aiAgentMarketSources, ...observabilitySources]),
     claims: parsedClaims,
     relationships: z.array(relationshipSchema).parse([...relationships, ...ecosystemRelationships, ...ciamSsoRelationships, ...agenticEndpointRelationships]),
     stories: z.array(customerStorySchema).parse([...customerStories, ...ciamStories, ...secopsStories]),
@@ -260,6 +267,19 @@ export function catalogProblems(catalog: Catalog): string[] {
     }
     for (const domainId of category.domainIds) {
       if (!domainIds.has(domainId)) problems.push(`Category ${category.id} domain ${domainId} missing`);
+    }
+  }
+  // Security records keep their security-only fields. Other families (KRU-398) may omit them.
+  const securityDomainIds = new Set(catalog.domains.filter((item) => item.family === "cybersecurity").map((item) => item.id));
+  const securityCategoryIds = new Set(
+    catalog.categories.filter((item) => item.domainIds.some((id) => securityDomainIds.has(id))).map((item) => item.id),
+  );
+  for (const category of catalog.categories) {
+    if (securityCategoryIds.has(category.id) && !category.flow) problems.push(`Security category ${category.id} missing flow`);
+  }
+  for (const record of [...catalog.vendors.map((item) => ({ kind: "Vendor", item })), ...catalog.products.map((item) => ({ kind: "Product", item }))]) {
+    if (record.item.primaryCategoryIds.some((id) => securityCategoryIds.has(id)) && record.item.identityScopes.length === 0) {
+      problems.push(`${record.kind} ${record.item.id} in a security category missing identityScopes`);
     }
   }
   for (const domain of catalog.domains) {
@@ -580,6 +600,11 @@ const problems = catalogProblems(catalog);
 if (problems.length > 0) {
   throw new Error(`Catalog integrity failed:\n${problems.join("\n")}`);
 }
+
+/** Domains in the original cybersecurity family. Security-framed pages (home tiles, domain map) use these. */
+export const securityDomains: Domain[] = catalog.domains.filter((item) => item.family === "cybersecurity");
+/** Domains outside security, added one reviewed pilot at a time (KRU-398). */
+export const otherFamilyDomains: Domain[] = catalog.domains.filter((item) => item.family !== "cybersecurity");
 
 export function domainBySlug(slug: string): Domain | undefined {
   return catalog.domains.find((item) => item.slug === slug);
