@@ -29,6 +29,7 @@ import {
 } from "@/lib/catalog";
 import { availabilityLabel, formatDate, scopeLabel } from "@/lib/format";
 import { evidenceSummary } from "@/lib/evidence-summary";
+import { dealsForVendor } from "@/lib/deals";
 import { previewHashicorpMonitor } from "@/lib/research/vendor-monitor";
 
 export function generateStaticParams() {
@@ -54,6 +55,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
     .filter((event) => event.vendorId === vendor.id)
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
   const stories = catalog.stories.filter((story) => story.vendorId === vendor.id);
+  const vendorDeals = dealsForVendor(vendor.id);
   const prices = catalog.pricing.filter((price) => products.some((product) => product.id === price.productId));
   const timeline = vendorTimeline(events, [...vendorClaims, ...productClaims], catalog.sources);
   const monitor = vendor.id === "hashicorp" ? await previewHashicorpMonitor() : null;
@@ -265,6 +267,19 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
 
       <section className="mt-10">
         <h2 className="text-2xl">Acquisitions and renames</h2>
+        {vendorDeals.length ? (
+          <p className="mt-1 text-sm text-muted-foreground">
+            {vendorDeals.map((deal, index) => (
+              <span key={deal.id}>
+                {index ? ", " : null}
+                <a href={`/deals#deal-${deal.id}`} className="text-primary underline underline-offset-4">
+                  {deal.acquirer.name} → {deal.target.name}
+                </a>
+              </span>
+            ))}{" "}
+            · <Link href="/deals" className="text-primary underline underline-offset-4">See all deals and acquisitions</Link>
+          </p>
+        ) : null}
         {events.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">No dated corporate event in this seed.</p>
         ) : (

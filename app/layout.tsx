@@ -5,6 +5,7 @@ import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
 import { catalog, domainIdsForCategories, searchAliases, searchIndex } from "@/lib/catalog";
 import { incidentSearchHits } from "@/lib/incident-feed";
+import { dealSearchHits } from "@/lib/deals";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
@@ -64,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <SiteHeader profileComparisons={profileComparisons} hits={[...searchIndex(), ...incidentSearchHits(domainIdsForCategories)]} aliases={searchAliases()} asOf={catalog.asOf} />
+          <SiteHeader profileComparisons={profileComparisons} hits={[...searchIndex(), ...incidentSearchHits(domainIdsForCategories), ...dealSearchHits(domainIdsForCategories)]} aliases={searchAliases()} asOf={catalog.asOf} />
           <PrintPrep />
           <div id="content" tabIndex={-1}>{children}</div>
           <SiteFooter asOf={catalog.asOf} />

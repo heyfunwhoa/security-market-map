@@ -11,6 +11,7 @@ import { TRUST_FAMILIES, type TrustFamily } from "@/lib/evidence-labels";
 import { formatDate, verificationLabel } from "@/lib/format";
 import { claimSubject, domainProductCounts, featuredUseCases, recentlyChecked, SAMPLE_CLAIM_ID, trustBreakdown } from "@/lib/home-sections";
 import { INCIDENT_KIND_LABELS, incidentFeed, latestIncidents } from "@/lib/incident-feed";
+import { DEAL_STATUS_LABELS, deals, openDeals } from "@/lib/deals";
 import { productDestination } from "@/lib/product-destination";
 
 /** Domain tiles shown on phones before "See all"; tablet and desktop show every domain. */
@@ -194,6 +195,29 @@ export default function HomePage() {
           </ul>
         </section>
       </div>
+
+      <section className="mt-14" aria-labelledby="deals-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="deals-heading" className="text-3xl tracking-tight">Deals in progress</h2>
+          <Link href="/deals" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">
+            All {deals.length} deals and acquisitions
+          </Link>
+        </div>
+        <p className="mt-2 text-sm text-muted-foreground">Acquisitions with no announced close yet. Until a close is announced, treat the target as an independent vendor.</p>
+        <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
+          {openDeals.slice(0, 4).map((deal) => (
+            <li key={deal.id} className="min-w-0 border-b border-border py-3 text-sm">
+              <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">
+                {DEAL_STATUS_LABELS[deal.status]} · {formatDate(deal.announced?.date)}
+              </p>
+              <a href={`/deals#deal-${deal.id}`} className="mt-1 block font-semibold leading-6 underline-offset-4 hover:underline">
+                {deal.acquirer.name} <span aria-hidden="true">→</span><span className="sr-only">: acquisition of</span> {deal.target.name}
+              </a>
+              {deal.targetCategories[0] ? <p className="mt-1 text-xs text-muted-foreground">{deal.targetCategories[0].name}</p> : null}
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
