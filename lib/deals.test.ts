@@ -55,7 +55,8 @@ describe("deals and acquisitions", () => {
     const zscaler = deals.find((deal) => deal.id === "crowdstrike-zscaler");
     expect(zscaler?.targetCategories.map((category) => category.id)).toContain("network-edge");
     for (const deal of deals) {
-      if (!deal.target.vendorId) expect(deal.targetCategories).toEqual([]);
+      const seed = DEAL_SEEDS.find((item) => item.id === deal.id)!;
+      if (!deal.target.vendorId && !seed.targetProductId) expect(deal.targetCategories).toEqual([]);
       for (const category of deal.targetCategories) expect(category.href).toMatch(/^\/categories\//);
     }
   });
@@ -95,6 +96,7 @@ describe("deals and acquisitions", () => {
   it("lays every deal on a calendar-year timeline in date order", () => {
     const layout = timelineLayout(deals, "2026-11-29");
     expect(layout.years.map((year) => year.year)).toEqual([2025, 2026]);
+    expect(deals.find((deal) => deal.id === "menlo-votiro")?.targetCategories.length).toBeGreaterThan(0);
     expect(layout.years.reduce((sum, year) => sum + year.widthPct, 0)).toBeCloseTo(100);
     expect(layout.rows).toHaveLength(deals.length);
     const keys = layout.rows.map((row) => row.deal.announced?.date ?? row.deal.closed?.date ?? "");
@@ -114,7 +116,8 @@ describe("deals and acquisitions", () => {
     expect(byId["sailpoint-entro"]).toBe(14);
     expect(byId["ibm-hashicorp"]).toBeNull();
     expect(byId["crowdstrike-zscaler"]).toBeNull();
-    expect(medianDaysToClose(deals)).toEqual({ days: 56, count: 5 });
+    expect(byId["panw-protect-ai"]).toBe(85);
+    expect(medianDaysToClose(deals)).toEqual({ days: 56, count: 6 });
     expect(medianDaysToClose([])).toBeNull();
   });
 

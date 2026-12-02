@@ -17,6 +17,8 @@ type DealSeed = {
   acquirerVendorId?: string;
   target: string;
   targetVendorId?: string;
+  /** For a target without its own vendor record: the product record it now lives in, used to place it on the map. */
+  targetProductId?: string;
   /** The event that announced the agreement or intent. Omitted only when the map holds just the close. */
   announcedEventId?: string;
   /** The event that records the close. Present only once a close has been announced. */
@@ -39,6 +41,9 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "cisco-astrix", acquirer: "Cisco", acquirerVendorId: "cisco", target: "Astrix", targetVendorId: "astrix", announcedEventId: "evt-astrix-cisco-intent", closedEventId: "evt-astrix-cisco-close" },
   { id: "sailpoint-entro", acquirer: "SailPoint", acquirerVendorId: "sailpoint", target: "Entro", targetVendorId: "entro", announcedEventId: "evt-entro-intent", closedEventId: "evt-entro-close" },
   { id: "panw-koi", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Koi", announcedEventId: "evt-ae-koi-intent", closedEventId: "evt-ae-koi-close" },
+  { id: "s1-prompt-security", acquirer: "SentinelOne", acquirerVendorId: "sentinelone", target: "Prompt Security", targetProductId: "sentinelone-prompt-security", announcedEventId: "evt-s1-prompt-agree", closeNotStated: true },
+  { id: "panw-protect-ai", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Protect AI", targetProductId: "protect-ai-guardian", announcedEventId: "evt-panw-protect-ai-agree", closedEventId: "evt-panw-protect-ai-close" },
+  { id: "menlo-votiro", acquirer: "Menlo Security", acquirerVendorId: "menlo-security", target: "Votiro", targetProductId: "votiro-cdr", announcedEventId: "evt-menlo-votiro", closeNotStated: true },
   { id: "panw-cyberark", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "CyberArk", announcedEventId: "evt-panw-agree", closedEventId: "evt-panw-close", value: { amount: "Per-share terms only", detail: "$45.00 cash plus 2.2005 Palo Alto Networks shares per CyberArk share; no total stated", sourceId: "src-panw-agree" } },
   { id: "twilio-stytch", acquirer: "Twilio", target: "Stytch", targetVendorId: "stytch", closedEventId: "event-ciam-stytch-acquisition" },
   { id: "ibm-hashicorp", acquirer: "IBM", acquirerVendorId: "ibm", target: "HashiCorp", targetVendorId: "hashicorp", closedEventId: "evt-ibm-hashicorp", value: { amount: "$6.4B", detail: "Enterprise value; $35 per share in cash", sourceId: "src-ibm-hashicorp" } },
@@ -89,11 +94,15 @@ function party(name: string, vendorId?: string): DealParty {
 }
 
 /** The target's own primary categories, falling back to its products' when the vendor record lists none on the map. */
-function categoriesFor(vendorId?: string): DealCategory[] {
+function categoriesFor(vendorId?: string, productId?: string): DealCategory[] {
   const vendor = vendorId ? vendorById(vendorId) : undefined;
-  if (!vendor) return [];
-  const productCategoryIds = catalog.products.filter((product) => product.vendorId === vendor.id).flatMap((product) => product.primaryCategoryIds);
-  const ids = [...new Set([...vendor.primaryCategoryIds, ...productCategoryIds])];
+  const product = productId ? catalog.products.find((item) => item.id === productId) : undefined;
+  if (productId && !product) throw new Error(`Deal target product ${productId} is not in the catalog`);
+  if (!vendor && !product) return [];
+  const productCategoryIds = vendor
+    ? catalog.products.filter((item) => item.vendorId === vendor.id).flatMap((item) => item.primaryCategoryIds)
+    : (product?.primaryCategoryIds ?? []);
+  const ids = [...new Set([...(vendor?.primaryCategoryIds ?? []), ...productCategoryIds])];
   return ids.flatMap((id) => {
     const category = catalog.categories.find((item) => item.id === id);
     return category ? [{ id: category.id, name: category.name, href: `/categories/${category.slug}` }] : [];
@@ -138,7 +147,7 @@ export function buildDeals(seeds: DealSeed[] = DEAL_SEEDS): Deal[] {
         expectedClose: closed ? undefined : seed.expectedClose,
         value: dealValue(seed),
         daysToClose: announced?.date && closed?.date ? daysBetween(announced.date, closed.date) : null,
-        targetCategories: categoriesFor(seed.targetVendorId),
+        targetCategories: categoriesFor(seed.targetVendorId, seed.targetProductId),
         sortDate: closed?.date ?? announced?.date ?? "",
       };
     })

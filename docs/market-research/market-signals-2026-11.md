@@ -36,3 +36,15 @@ Market → domain → vendor timeline. Each recorded signal sits on an existing 
 When a deal closes, add a separate close event (the `evt-panw-close` pattern) and update the vendor positioning. Don't edit the agreement event to say it closed.
 
 **Source recheck (2026-11-27):** CrowdStrike/Zscaler (IR release and SEC exhibit), Palo Alto Networks/Applied Compute, IBM/AuthMind and CrowdStrike/Fiddler were opened and match the figures above. Fiddler's date corrected to 2026-11-03.
+
+## Older acquisitions added to /deals (checked 2026-12-02)
+
+The map's own product text already said these targets were "now part of" a buyer, but none had an acquisition event, so `/deals` could not list them.
+
+| Deal | Announced | Close | Value | Primary sources | Event IDs |
+| --- | --- | --- | --- | --- | --- |
+| Palo Alto Networks → Protect AI | 2025-04-28, definitive agreement | 2025-07-22, completion release (85 days) | Not stated | [Intent](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-announces-intent-to-acquire-protect-ai--a-game-changing-security-for-ai-company), [completion](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-completes-acquisition-of-protect-ai) | `evt-panw-protect-ai-agree`, `evt-panw-protect-ai-close` |
+| SentinelOne → Prompt Security | 2025-08-05, definitive agreement (cash and stock) | **Close not stated**: no SentinelOne close release found; secondary reports say it completed | No amount stated | [SentinelOne press release](https://www.sentinelone.com/press/sentinelone-to-acquire-prompt-security-to-advance-genai-security/) | `evt-s1-prompt-agree` |
+| Menlo Security → Votiro | 2025-02-19, blog announces the acquisition | **Close not stated** separately | Not stated | [Menlo blog](https://www.menlosecurity.com/blog/menlo-security-acquires-votiro) | `evt-menlo-votiro` |
+
+Targets keep their existing product records (`protect-ai-guardian`, `sentinelone-prompt-security`, `votiro-cdr`), which place them in their categories on `/deals`. No new vendor records were created.
