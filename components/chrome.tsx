@@ -9,6 +9,7 @@ import { ANSWER_LABELS, readableStatus, TRUST_TONES, trustLabel } from "@/lib/ev
 import type { AliasGroups, SearchHit } from "@/lib/search";
 import { SearchCommand } from "@/components/search-panel";
 import { KristenAingMark, StackAtlasMark } from "@/components/brand-mark";
+import { ThemeSwitch } from "@/components/theme-switch";
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 
 /**
@@ -70,6 +71,7 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
           {HEADER_LINKS.map((link) => <Link key={link.href} href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined} className={cn(navLinkClass, isActive(link.href) ? "bg-muted font-semibold" : "text-muted-foreground")}>{link.label}</Link>)}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
+          <ThemeSwitch />
           <SearchCommand hits={hits} aliases={aliases} />
           <Sheet>
             <SheetTrigger className={`${navLinkClass} gap-2 border border-border`}>

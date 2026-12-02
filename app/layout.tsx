@@ -2,6 +2,7 @@ import { isProductResearchSlug } from "@/lib/product-destination";
 import { productComparisonUrl } from "@/lib/landscape-shortlist";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
 import { catalog, domainIdsForCategories, searchAliases, searchIndex } from "@/lib/catalog";
 import { incidentSearchHits } from "@/lib/incident-feed";
@@ -56,9 +57,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-foreground">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
         <TooltipProvider>
           <a
             href="#content"
@@ -71,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div id="content" tabIndex={-1}>{children}</div>
           <SiteFooter asOf={catalog.asOf} />
         </TooltipProvider>
+        </ThemeProvider>
         <Analytics />
         </body>
     </html>
