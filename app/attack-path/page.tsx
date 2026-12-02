@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { AttackPath } from "@/components/attack-path";
+import { ControlTimingLanes } from "@/components/control-timing-lanes";
 import { PageIntro } from "@/components/chrome";
-import { REVIEWED } from "@/lib/data/brief";
+import { attackSteps, REVIEWED } from "@/lib/data/brief";
 
 export const metadata = { title: "Attack path" };
 
@@ -20,6 +21,9 @@ export default function AttackPathPage() {
           Control map
         </Link>
       </p>
+      <div className="mt-6">
+        <ControlTimingLanes steps={attackSteps} />
+      </div>
       <div className="mt-6">
         <AttackPath />
       </div>
