@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { attackSteps } from "@/lib/data/brief";
 import { TrustDot } from "@/components/evidence-dot-grid";
+import { TRUST_LABELS, type TrustLabel } from "@/lib/evidence-labels";
+import type { Category, Claim } from "@/lib/schema";
 
 type Step = (typeof attackSteps)[number];
 type Timing = Step["controls"][number]["timing"];
@@ -23,11 +25,53 @@ export function controlsInLane(step: Step, timing: Timing) {
   return step.controls.filter((control) => control.timing === timing);
 }
 
+const LABEL_DOT: Partial<Record<TrustLabel, string>> = {
+  Verified: "verified",
+  Sourced: "vendor_published",
+  "Vendor said this": "vendor_published",
+  "Needs review": "unverified",
+  Lead: "unverified",
+  Conflicting: "conflicting",
+};
+const LABEL_ORDER: TrustLabel[] = ["Verified", "Sourced", "Vendor said this", "Needs review", "Lead", "Conflicting"];
+
+export type CategoryEvidence = {
+  owner: string;
+  slug: string;
+  total: number;
+  byLabel: { label: TrustLabel; count: number }[];
+};
+
+/** Owner and sourced statements come from the catalog's category record. Superseded statements are left out. */
+export function categoryEvidence(href: string, categories: Category[], claims: Claim[]): CategoryEvidence | null {
+  const slug = href.startsWith("/categories/") ? href.slice("/categories/".length) : null;
+  const category = slug ? categories.find((item) => item.slug === slug) : undefined;
+  if (!category) return null;
+  const current = claims.filter(
+    (claim) => claim.subjectType === "category" && claim.subjectId === category.id && claim.verificationStatus !== "superseded",
+  );
+  const labels = current.map((claim) => TRUST_LABELS[claim.verificationStatus]).filter((label): label is TrustLabel => Boolean(label));
+  return {
+    owner: category.buyerOwner,
+    slug: category.slug,
+    total: current.length,
+    byLabel: LABEL_ORDER.map((label) => ({ label, count: labels.filter((item) => item === label).length })).filter((item) => item.count > 0),
+  };
+}
+
 /**
  * Overview of the attack path: steps run left to right, controls sit in the lane for when they
  * can act. A table underneath, so screen readers get step and timing headers for every cell.
  */
-export function ControlTimingLanes({ steps }: { steps: readonly Step[] }) {
+export function ControlTimingLanes({
+  steps,
+  categories,
+  claims,
+}: {
+  steps: readonly Step[];
+  categories: Category[];
+  claims: Claim[];
+}) {
   return (
     <section aria-labelledby="timing-lanes-heading" className="rounded-xl border border-border bg-card p-4">
       <h2 id="timing-lanes-heading" className="text-base font-medium">
@@ -35,13 +79,15 @@ export function ControlTimingLanes({ steps }: { steps: readonly Step[] }) {
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         The whole path at once. Open a step below for what each control can see and the question to ask.
+        Owner and sourced statements come from each category&apos;s record. They describe the category, not
+        whether it can act at this exact step.
       </p>
       <p className="mt-1 text-xs text-muted-foreground lg:hidden">Scroll sideways to see every step.</p>
       <div
         role="region"
         aria-label="Controls by step and timing"
         tabIndex={0}
-        className="mt-3 max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="relative mt-3 max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <table className="w-full min-w-[48rem] table-fixed border-collapse text-sm">
           <caption className="sr-only">
@@ -78,6 +124,7 @@ export function ControlTimingLanes({ steps }: { steps: readonly Step[] }) {
                         <ul className="space-y-2">
                           {controls.map((control) => {
                             const dot = EVIDENCE_DOT[control.evidence];
+                            const category = categoryEvidence(control.href, categories, claims);
                             return (
                               <li key={control.name} className="rounded-md border border-border bg-background px-2 py-1.5">
                                 <Link
@@ -86,10 +133,43 @@ export function ControlTimingLanes({ steps }: { steps: readonly Step[] }) {
                                 >
                                   {control.name}
                                 </Link>
-                                <span className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-                                  {dot ? <TrustDot status={dot} /> : null}
-                                  Evidence: {control.evidence}
-                                </span>
+                                <dl className="mt-1 space-y-1 text-xs text-muted-foreground">
+                                  {category ? (
+                                    <div>
+                                      <dt className="sr-only">Usual owner</dt>
+                                      <dd>Owner: {category.owner}</dd>
+                                    </div>
+                                  ) : null}
+                                  <div>
+                                    <dt className="sr-only">Evidence for this step</dt>
+                                    <dd className="flex items-center gap-1.5">
+                                      {dot ? <TrustDot status={dot} /> : null}
+                                      This step: {control.evidence}
+                                    </dd>
+                                  </div>
+                                  {category ? (
+                                    <div>
+                                      <dt className="sr-only">Sourced statements about the category</dt>
+                                      <dd>
+                                        {category.total === 0 ? (
+                                          "Category: no sourced statements yet"
+                                        ) : (
+                                          <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                            <span>
+                                              Category: {category.total} {category.total === 1 ? "statement" : "statements"}
+                                            </span>
+                                            {category.byLabel.map((item) => (
+                                              <span key={item.label} className="inline-flex items-center gap-1">
+                                                {LABEL_DOT[item.label] ? <TrustDot status={LABEL_DOT[item.label]!} /> : null}
+                                                {item.count} {item.label}
+                                              </span>
+                                            ))}
+                                          </span>
+                                        )}
+                                      </dd>
+                                    </div>
+                                  ) : null}
+                                </dl>
                               </li>
                             );
                           })}

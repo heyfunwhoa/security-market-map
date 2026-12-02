@@ -126,7 +126,7 @@ export function EvidenceDotGrid({
         role="region"
         aria-label="Evidence overview"
         tabIndex={0}
-        className="mt-3 max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="relative mt-3 max-w-full overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <table className="w-full min-w-[36rem] border-collapse text-sm">
           <caption className="sr-only">{caption}</caption>

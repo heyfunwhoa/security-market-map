@@ -475,7 +475,11 @@ Status: implemented on branch `design/compare-dot-grid`; draft PR, not merged or
   - *Adapt:* the dense matrix idea from Carbon's data table and dot-matrix summaries. Ideas only; no Carbon, TanStack, React Flow or other package added.
   - *New:* `TrustDot` (one shape per status, so meaning never depends on colour) and the timing lane table.
   - *Not changed:* the cytoscape evidence graph. It shows taxonomy relationships, which a lane layout would misrepresent.
-- **Data honesty.** Lanes use the existing `timing` field (before, during, after). Owner lanes such as security versus engineering were not drawn, because no owner field exists in the data. Attack-path evidence words like "analyst assessed" keep their own wording and get no trust dot.
+- **Data honesty.**
+  - Lanes use the existing `timing` field (before, during, after).
+  - Each control card pulls two things from its catalog category record: the `buyerOwner` text and a count of current category statements by trust label (superseded statements are excluded). Both describe the category, not whether it can act at that exact step.
+  - The step-specific label from `lib/data/brief.ts` stays separate, labelled "This step", and keeps its own wording.
+  - Owners are shown as written and not sorted into security versus engineering lanes, because that grouping would be an editorial call.
 - **Zoom level.** Overview sits above detail on the same page. Each dot links to `#cell-<capability>-<product>`, and the cell highlights with `:target`. Breadcrumbs, "Back to results" and category links are unchanged. No navigation changes.
 - **States.** Uses the workbench's existing empty states (no use case, fewer than two products). No loading or error states are introduced, because rendering is synchronous. Not a score or ranking.
 - **Accessibility.**
@@ -484,8 +488,8 @@ Status: implemented on branch `design/compare-dot-grid`; draft PR, not merged or
   - The legend repeats the labels in words.
   - Scroll regions are labelled and focusable. No motion.
 - **Verification run.**
-  - Vitest: 983 tests pass, including 7 new.
+  - Vitest: 985 tests pass, including 9 new.
   - eslint, `tsc --noEmit`, and a webpack production build with mocked Google fonts all pass.
-  - Playwright Chromium with reduced motion against the built app: compare at 1280, 768 and 375 px plus dark mode; attack path at 1280 and 375 px. No page-level horizontal overflow. Keyboard focus on a dot plus Enter moved to the matching evidence cell.
+  - Playwright Chromium with reduced motion against the built app: compare at 1280, 768 and 375 px plus dark mode; attack path at 1280 and 375 px. No page-level horizontal overflow. An earlier version overflowed on phones, because screen-reader-only labels escaped the scroll box; it is fixed by making the scroll region `relative`. Keyboard focus on a dot plus Enter moved to the matching evidence cell.
 - **Not yet checked.** 200% zoom, a real screen reader, real devices, and a Vercel preview.
 - **Rollback.** Revert the two new components, their tests, the workbench and attack-path call sites, and this record. No data or package changes.

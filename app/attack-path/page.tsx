@@ -3,6 +3,7 @@ import { AttackPath } from "@/components/attack-path";
 import { ControlTimingLanes } from "@/components/control-timing-lanes";
 import { PageIntro } from "@/components/chrome";
 import { attackSteps, REVIEWED } from "@/lib/data/brief";
+import { catalog } from "@/lib/catalog";
 
 export const metadata = { title: "Attack path" };
 
@@ -22,7 +23,7 @@ export default function AttackPathPage() {
         </Link>
       </p>
       <div className="mt-6">
-        <ControlTimingLanes steps={attackSteps} />
+        <ControlTimingLanes steps={attackSteps} categories={catalog.categories} claims={catalog.claims} />
       </div>
       <div className="mt-6">
         <AttackPath />
