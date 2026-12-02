@@ -72,6 +72,20 @@ function CategoryChips({ deal }: { deal: Deal }) {
   );
 }
 
+function SourceLinks({ deal }: { deal: Deal }) {
+  const steps = [deal.announced, deal.closed].filter((step): step is DealStep => Boolean(step?.sourceUrl));
+  return (
+    <>
+      {steps.map((step, index) => (
+        <span key={step.label}>
+          {index ? " · " : null}
+          <a className={linkClass} href={step.sourceUrl}>{step.label} source<span className="sr-only">: {step.sourceTitle}</span></a>
+        </span>
+      ))}
+    </>
+  );
+}
+
 function DealCard({ deal }: { deal: Deal }) {
   const open = daysOpen(deal, asOf);
   return (
@@ -79,16 +93,33 @@ function DealCard({ deal }: { deal: Deal }) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <StatusBadge status={deal.status} />
         {open !== null ? <span className="text-xs text-muted-foreground">Open {open} {open === 1 ? "day" : "days"} as of {formatDate(asOf)}</span> : null}
+        {deal.expectedClose ? <span className="text-xs text-muted-foreground">Expected close: {deal.expectedClose}</span> : null}
       </div>
       <h3 className="mt-1.5 text-base font-semibold">
         <Party party={deal.acquirer} /> <span aria-hidden="true" className="font-normal text-muted-foreground">→</span>
-        <span className="sr-only"> to acquire </span> <Party party={deal.target} />
+        <span className="sr-only">: acquisition of </span> <Party party={deal.target} />
       </h3>
       <CategoryChips deal={deal} />
-      <dl className="mt-3 space-y-2">
-        {deal.announced ? <Step step={deal.announced} /> : null}
-        {deal.closed ? <Step step={deal.closed} /> : null}
-      </dl>
+      {deal.status === "closed" ? (
+        <>
+          <p className="mt-2 text-muted-foreground">
+            {deal.announced ? `Announced ${formatDate(deal.announced.date)} · ` : null}Closed {formatDate(deal.closed?.date)} · <SourceLinks deal={deal} />
+          </p>
+          <details className="group mt-2">
+            <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+              What the sources say
+            </summary>
+            <dl className="mt-1 space-y-2">
+              {deal.announced ? <Step step={deal.announced} /> : null}
+              {deal.closed ? <Step step={deal.closed} /> : null}
+            </dl>
+          </details>
+        </>
+      ) : (
+        <dl className="mt-3 space-y-2">
+          {deal.announced ? <Step step={deal.announced} /> : null}
+        </dl>
+      )}
     </li>
   );
 }
@@ -108,12 +139,12 @@ function SummaryTable() {
       <TableBody>
         {[...openDeals, ...closedDeals].map((deal) => {
           const step = latestStep(deal);
-          const stepText = step ? `${step.label} ${formatDate(step.date)}` : "—";
+          const stepText = step ? `${step.label} ${formatDate(step.date)}` : "Not stated";
           return (
             <TableRow key={deal.id}>
               <TableCell className="whitespace-normal">
                 <a href={`#deal-${deal.id}`} className={linkClass}>
-                  {deal.acquirer.name} <span aria-hidden="true">→</span><span className="sr-only"> to acquire</span> {deal.target.name}
+                  {deal.acquirer.name} <span aria-hidden="true">→</span><span className="sr-only">: acquisition of</span> {deal.target.name}
                 </a>
               </TableCell>
               <TableCell className="whitespace-normal">
@@ -160,7 +191,7 @@ export default function DealsPage() {
 
       <section className="mt-10" aria-labelledby="closed-deals">
         <h2 id="closed-deals" className="text-2xl">Closed</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Newest close first.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Newest close first. Open &ldquo;What the sources say&rdquo; for the full announcement and close wording.</p>
         <ol className="mt-3 space-y-3">{closedDeals.map((deal) => <DealCard key={deal.id} deal={deal} />)}</ol>
       </section>
 

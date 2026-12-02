@@ -22,14 +22,16 @@ type DealSeed = {
   closedEventId?: string;
   /** The announcement says it was acquired, but no close date or completion statement is on record. */
   closeNotStated?: boolean;
+  /** Short expected-close timing, only as stated in the cited announcement. */
+  expectedClose?: string;
 };
 
 const DEAL_SEEDS: DealSeed[] = [
-  { id: "crowdstrike-zscaler", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Zscaler", targetVendorId: "zscaler", announcedEventId: "evt-zscaler-crowdstrike-agree" },
-  { id: "panw-applied-compute", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Applied Compute", announcedEventId: "evt-panw-applied-compute-agree" },
+  { id: "crowdstrike-zscaler", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Zscaler", targetVendorId: "zscaler", announcedEventId: "evt-zscaler-crowdstrike-agree", expectedClose: "2H of CrowdStrike FY2028" },
+  { id: "panw-applied-compute", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Applied Compute", announcedEventId: "evt-panw-applied-compute-agree", expectedClose: "Palo Alto Networks fiscal Q3 2027" },
   { id: "ibm-authmind", acquirer: "IBM", acquirerVendorId: "ibm", target: "AuthMind", targetVendorId: "authmind", announcedEventId: "evt-hashicorp-authmind", closeNotStated: true },
   { id: "crowdstrike-fiddler", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Fiddler", announcedEventId: "evt-crowdstrike-fiddler-intent" },
-  { id: "workday-c1", acquirer: "Workday", target: "C1", targetVendorId: "c1", announcedEventId: "evt-c1-workday-agree" },
+  { id: "workday-c1", acquirer: "Workday", target: "C1", targetVendorId: "c1", announcedEventId: "evt-c1-workday-agree", expectedClose: "By 31 Jan 2027" },
   { id: "cyera-oasis", acquirer: "Cyera", acquirerVendorId: "cyera", target: "Oasis", targetVendorId: "oasis", announcedEventId: "evt-cyera-oasis", closedEventId: "evt-oasis-cyera" },
   { id: "cisco-astrix", acquirer: "Cisco", acquirerVendorId: "cisco", target: "Astrix", targetVendorId: "astrix", announcedEventId: "evt-astrix-cisco-intent", closedEventId: "evt-astrix-cisco-close" },
   { id: "sailpoint-entro", acquirer: "SailPoint", acquirerVendorId: "sailpoint", target: "Entro", targetVendorId: "entro", announcedEventId: "evt-entro-intent", closedEventId: "evt-entro-close" },
@@ -50,6 +52,8 @@ export type Deal = {
   target: DealParty;
   announced?: DealStep;
   closed?: DealStep;
+  /** Short expected-close timing from the announcement; open deals only. */
+  expectedClose?: string;
   /** Where the target sits on the map: its primary categories, when it has a vendor record. */
   targetCategories: DealCategory[];
   /** Latest dated step, used for ordering. */
@@ -105,6 +109,7 @@ export function buildDeals(seeds: DealSeed[] = DEAL_SEEDS): Deal[] {
         target: party(seed.target, seed.targetVendorId),
         announced,
         closed,
+        expectedClose: closed ? undefined : seed.expectedClose,
         targetCategories: categoriesFor(seed.targetVendorId),
         sortDate: closed?.date ?? announced?.date ?? "",
       };

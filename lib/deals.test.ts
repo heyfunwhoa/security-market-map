@@ -72,4 +72,9 @@ describe("deals and acquisitions", () => {
     expect(dealsForVendor("zscaler").map((deal) => deal.id)).toEqual(["crowdstrike-zscaler"]);
     expect(dealsForVendor("no-such-vendor")).toEqual([]);
   });
+
+  it("keeps expected-close timing on open deals only", () => {
+    expect(deals.find((deal) => deal.id === "crowdstrike-zscaler")?.expectedClose).toBe("2H of CrowdStrike FY2028");
+    for (const deal of closedDeals) expect(deal.expectedClose).toBeUndefined();
+  });
 });
