@@ -11,6 +11,7 @@ import { SearchCommand } from "@/components/search-panel";
 import { KristenAingMark, StackAtlasMark } from "@/components/brand-mark";
 import { ThemeChoice } from "@/components/theme-choice";
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 
 /**
@@ -61,6 +62,8 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
   const pathname = usePathname();
   const destination = (href: string) => href === "/compare" ? profileComparisons[pathname] ?? href : href;
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const activeGroups = NAV_GROUPS.filter((group) => group.links.some((link) => isActive(link.href))).map((group) => group.title);
+  const openGroups = activeGroups.length > 0 ? activeGroups : [NAV_GROUPS[0].title];
   return (
     <header data-site-chrome className="relative z-40 border-b border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
@@ -112,15 +115,22 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
               </SheetHeader>
               <nav aria-label="All pages" className="space-y-6 px-5 pb-6">
                 <SheetClose asChild><Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`${navLinkClass} border border-border`}>Home overview</Link></SheetClose>
-                {NAV_GROUPS.map((group) => <section key={group.title} aria-label={group.title}>
-                  <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{group.title}</h2>
-                  <ul className="space-y-1">{group.links.map((link) => <li key={link.href}>
+                {/* Groups fold so the drawer opens short: the group holding the current page starts open (Explore on other pages). */}
+                <Accordion type="multiple" defaultValue={openGroups}>
+                {NAV_GROUPS.map((group) => <AccordionItem key={group.title} value={group.title} className="border-border">
+                  <AccordionTrigger className="min-h-11 items-center py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground hover:no-underline">
+                    {group.title} <span className="ml-2 font-normal normal-case tracking-normal">({group.links.length})</span>
+                  </AccordionTrigger>
+                  <AccordionContent className="[&_a]:no-underline">
+                  <ul aria-label={group.title} className="space-y-1">{group.links.map((link) => <li key={link.href}>
                     <SheetClose asChild><Link href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined} className={cn("block min-h-11 rounded-lg p-3 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", isActive(link.href) && "bg-muted")}>
                       <span className="block font-medium">{link.label}{pathname === link.href && <span className="ml-2 text-xs text-muted-foreground">Current page</span>}</span>
                       <span className="mt-1 block text-sm leading-5 text-muted-foreground">{link.description}</span>
                     </Link></SheetClose>
                   </li>)}</ul>
-                </section>)}
+                  </AccordionContent>
+                </AccordionItem>)}
+                </Accordion>
               </nav>
             </SheetContent>
           </Sheet>
