@@ -13,7 +13,7 @@ const link = "text-primary underline underline-offset-4";
 export default function TenantIsolationPage() {
   return <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
     <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/standards/industries#saas", label: "B2B SaaS" }]} current={title} />
-    <PageIntro kicker="Security Market Map" title={title} lede={description} />
+    <PageIntro kicker="stack atlas" title={title} lede={description} />
     <nav aria-label="Pilot sections" className="my-5 flex flex-wrap gap-4">
       <a className={link} href="#architecture">Architecture</a><a className={link} href="#checker">Access path</a>
       <a className={link} href="#scorecard">Scorecard</a><a className={link} href="#decision">Build or buy</a>

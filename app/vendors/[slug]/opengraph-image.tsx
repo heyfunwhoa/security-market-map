@@ -3,19 +3,19 @@ import { catalog } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
 import { vendorShareCard } from "@/lib/vendor-share";
 
-export const alt = "A company profile on the Security Market Map: where it sits in the market and how its claims are labelled.";
+export const alt = "A company profile on stack atlas: where it sits in the market and how its claims are labelled.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#1f1b16";
-const MUTED = "#5b544b";
-const PAPER = "#faf7f2";
-const ACCENT = "#1f5f4a";
+const INK = "#2E241D";
+const MUTED = "#5F554C";
+const PAPER = "#F9F5ED";
+const ACCENT = "#1A3A48";
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const card = vendorShareCard(slug, catalog);
-  const name = card?.name ?? "Security Market Map";
+  const name = card?.name ?? "stack atlas";
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: PAPER, color: INK, padding: 64, borderTop: `14px solid ${ACCENT}` }}>
@@ -29,7 +29,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             <div key={label} style={{ display: "flex", padding: "8px 18px", borderRadius: 999, border: `2px solid ${MUTED}`, fontSize: 24 }}>{`${count} ${label}`}</div>
           ))}
           <div style={{ marginLeft: "auto", display: "flex", flexDirection: "column", alignItems: "flex-end", fontSize: 22, color: MUTED }}>
-            <div>Security Market Map</div>
+            <div>stack atlas</div>
             <div>{card?.lastChecked ? `Checked ${formatDate(card.lastChecked)}` : `As of ${formatDate(catalog.asOf)}`}</div>
           </div>
         </div>

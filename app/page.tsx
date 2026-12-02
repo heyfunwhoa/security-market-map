@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StatusPill } from "@/components/chrome";
 import { HeroSearch } from "@/components/hero-search";
+import { StackAtlasHero } from "@/components/stack-atlas-hero";
 import { catalog, productById, securityClaims, securityDomains, sourceById, vendorById } from "@/lib/catalog";
 import {
   productsWithoutCapabilityEvidence,
@@ -47,6 +48,7 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
+      <div className="lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-10">
       <section aria-labelledby="home-title" className="max-w-3xl">
         <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
           For AEs, SEs, and analysts preparing customer conversations
@@ -80,6 +82,8 @@ export default function HomePage() {
           </figure>
         ) : null}
       </section>
+      <StackAtlasHero className="hidden w-full lg:mt-6 lg:block" />
+      </div>
 
       <section className="mt-14" aria-labelledby="market-domains">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">

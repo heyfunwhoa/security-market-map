@@ -1,8 +1,12 @@
-# Security Market Map
+# stack atlas
 
-[Explore the live Security Market Map](https://security-market-map.vercel.app/)
+**The security and engineering world, mapped with sources.**
 
-I’m Kristen Aing, an enterprise cybersecurity seller. When two security products sound alike, I want to know which part of the buyer’s problem each one solves. I built this map to connect security categories, buyer roles and products to the public sources behind their claims.
+[Explore stack atlas](https://security-market-map.vercel.app/) · formerly the Security Market Map
+
+I’m Kristen Aing, an enterprise cybersecurity seller. When two products sound alike, I want to know which part of the buyer’s problem each one solves. I built this map to connect security and engineering categories, buyer roles and products to the public sources behind their claims.
+
+Disclosure: I work in enterprise sales at a secrets detection vendor. stack atlas is a personal project, and every vendor, my employer included, goes through the same sourcing and review rules.
 
 ## Start with a question
 
