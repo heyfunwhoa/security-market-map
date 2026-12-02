@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { StatusPill } from "@/components/chrome";
 import { HeroSearch } from "@/components/hero-search";
-import { catalog, productById, sourceById, vendorById } from "@/lib/catalog";
+import { catalog, productById, securityClaims, securityDomains, sourceById, vendorById } from "@/lib/catalog";
 import {
   productsWithoutCapabilityEvidence,
   reviewQueue,
@@ -38,7 +38,8 @@ export default function HomePage() {
   const productCounts = domainProductCounts(catalog);
   const breakdown = trustBreakdown(catalog.claims);
   const totalClaims = breakdown.reduce((sum, item) => sum + item.count, 0);
-  const recent = recentlyChecked(catalog.claims, 4);
+  // Security claims only: pilot families (KRU-398) show their claims on their own domain pages.
+  const recent = recentlyChecked(securityClaims, 4);
   const unsourcedProducts = productsWithoutCapabilityEvidence(catalog.products, catalog.claims);
   const stale = staleSources(catalog.sources, catalog.asOf);
   const queue = reviewQueue(catalog.claims);
@@ -89,7 +90,7 @@ export default function HomePage() {
           </div>
         </div>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {catalog.domains.map((domain, index) => (
+          {securityDomains.map((domain, index) => (
             // Phones show the first few domains and a link to the rest, to shorten the scroll
             // before use cases. Hidden tiles stay out of the tab order with display: none.
             <li key={domain.id} className={index >= PHONE_DOMAIN_TILES ? "hidden sm:block" : undefined}>
@@ -100,9 +101,9 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
-        {catalog.domains.length > PHONE_DOMAIN_TILES ? (
+        {securityDomains.length > PHONE_DOMAIN_TILES ? (
           <Link href="/domains" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4 sm:hidden">
-            See all {catalog.domains.length} domains
+            See all {securityDomains.length} domains
           </Link>
         ) : null}
       </section>

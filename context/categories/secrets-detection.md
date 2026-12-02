@@ -49,7 +49,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Skyscanner: Publisher or maintainer of Whispers. Research candidate; see product-level evidence and scope.
 - Sonar: Publisher or maintainer of SonarQube secrets detection. Research candidate; see product-level evidence and scope.
 - JFrog: Publisher or maintainer of JFrog Advanced Security secrets scans. Research candidate; see product-level evidence and scope.
-- Datadog: Publisher or maintainer of Datadog Secret Scanning. Research candidate; see product-level evidence and scope.
+- Datadog: Observability and security vendor. This map covers its secret scanning and, as a KRU-398 pilot, its APM, log management and incident management documentation. Research candidate; see product-level evidence and scope.
 - Harness: Publisher or maintainer of Harness Application Security Testing. Research candidate; see product-level evidence and scope.
 - CodeAnt AI: Publisher or maintainer of CodeAnt AI secrets detection. Research candidate; see product-level evidence and scope.
 - ripsecrets project: Publisher or maintainer of ripsecrets. Research candidate; see product-level evidence and scope.
