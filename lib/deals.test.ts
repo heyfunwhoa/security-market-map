@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
-import { DEAL_SEEDS, DEAL_STATUS_LABELS, DEAL_STATUS_MEANINGS, buildDeals, closedDeals, daysOpen, dealSearchHits, deals, dealsForVendor, openDeals } from "./deals";
+import { DEAL_SEEDS, DEAL_STATUS_LABELS, DEAL_STATUS_MEANINGS, buildDeals, closedDeals, daysOpen, dealSearchHits, deals, dealsForVendor, openDeals, timelineLayout } from "./deals";
 import { groupSearchHits, searchHits } from "./search";
 
 describe("deals and acquisitions", () => {
@@ -90,5 +90,21 @@ describe("deals and acquisitions", () => {
 
   it("explains every status in the legend", () => {
     expect(Object.keys(DEAL_STATUS_MEANINGS).sort()).toEqual(Object.keys(DEAL_STATUS_LABELS).sort());
+  });
+
+  it("lays every deal on a calendar-year timeline in date order", () => {
+    const layout = timelineLayout(deals, "2026-11-29");
+    expect(layout.years.map((year) => year.year)).toEqual([2025, 2026]);
+    expect(layout.years.reduce((sum, year) => sum + year.widthPct, 0)).toBeCloseTo(100);
+    expect(layout.rows).toHaveLength(deals.length);
+    const keys = layout.rows.map((row) => row.deal.announced?.date ?? row.deal.closed?.date ?? "");
+    expect(keys).toEqual([...keys].sort());
+    for (const row of layout.rows) {
+      expect(row.endPct).toBeGreaterThanOrEqual(row.startPct ?? 0);
+      expect(row.ongoing).toBe(row.deal.status !== "closed");
+      if (row.ongoing) expect(row.endPct).toBeCloseTo(layout.asOfPct);
+    }
+    // IBM/HashiCorp has only a close on record, so it is a point, not a bar.
+    expect(layout.rows.find((row) => row.deal.id === "ibm-hashicorp")?.startPct).toBeNull();
   });
 });

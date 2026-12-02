@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { DealTimeline } from "@/components/deal-timeline";
 import { PageIntro } from "@/components/chrome";
 import { ArrowRight, CircleCheck, CircleHelp, Clock, ExternalLink, Info, type LucideIcon } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -276,6 +277,14 @@ export default function DealsPage() {
           {deals.length} deals: {openDeals.length} open, {closedDeals.length} closed. Select a deal for its announcement, close and sources.
         </p>
         <SummaryTabs />
+      </section>
+
+      <section className="mt-10" aria-labelledby="deal-timeline">
+        <h2 id="deal-timeline" className="text-2xl">Timeline by year</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Every deal on one calendar, oldest first. Hover or focus a bar for its dates; select it to jump to the deal.
+        </p>
+        <DealTimeline deals={deals} asOf={asOf} />
       </section>
 
       <section className="mt-10" aria-labelledby="open-deals">

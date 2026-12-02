@@ -159,3 +159,51 @@ export function dealSearchHits(domainsForCategories?: (ids: string[]) => string[
     domainIds: domainsForCategories?.(deal.targetCategories.map((category) => category.id)),
   }));
 }
+
+export type TimelineRow = {
+  deal: Deal;
+  /** Left edge of the bar, as a percentage of the axis. Null when only the close is on record. */
+  startPct: number | null;
+  /** Right edge: the close for closed deals, the data date for deals still open. */
+  endPct: number;
+  /** True when the bar runs to the data date because no close is on record. */
+  ongoing: boolean;
+};
+
+export type TimelineLayout = {
+  years: { year: number; startPct: number; widthPct: number }[];
+  asOfPct: number;
+  rows: TimelineRow[];
+};
+
+/** Lay deals on a calendar-year axis from the earliest year on record to the data date's year. */
+export function timelineLayout(items: Deal[], asOf: string): TimelineLayout {
+  const dates = items.flatMap((deal) => [deal.announced?.date, deal.closed?.date]).filter((date): date is string => Boolean(date));
+  const firstYear = Math.min(...dates.map((date) => Number(date.slice(0, 4))), Number(asOf.slice(0, 4)));
+  const lastYear = Math.max(...dates.map((date) => Number(date.slice(0, 4))), Number(asOf.slice(0, 4)));
+  const start = Date.UTC(firstYear, 0, 1);
+  const end = Date.UTC(lastYear + 1, 0, 1);
+  const pct = (iso: string) => Math.min(100, Math.max(0, ((Date.parse(`${iso}T00:00:00Z`) - start) / (end - start)) * 100));
+  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => {
+    const year = firstYear + index;
+    const from = (Date.UTC(year, 0, 1) - start) / (end - start);
+    const to = (Date.UTC(year + 1, 0, 1) - start) / (end - start);
+    return { year, startPct: from * 100, widthPct: (to - from) * 100 };
+  });
+  const rows = items
+    .map((deal) => {
+      const ongoing = deal.status !== "closed";
+      const endDate = deal.closed?.date ?? asOf;
+      return {
+        deal,
+        startPct: deal.announced?.date ? pct(deal.announced.date) : null,
+        endPct: pct(endDate),
+        ongoing,
+        sortKey: deal.announced?.date ?? deal.closed?.date ?? "",
+      };
+    })
+    .sort((a, b) => a.sortKey.localeCompare(b.sortKey))
+    .map((row) => ({ deal: row.deal, startPct: row.startPct, endPct: row.endPct, ongoing: row.ongoing }));
+  return { years, asOfPct: pct(asOf), rows };
+}
+
