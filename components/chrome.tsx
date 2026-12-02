@@ -105,7 +105,7 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
 export function SiteFooter({ asOf }: { asOf: string }) {
   return (
     <footer data-site-chrome className="mt-16 border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <p>
           <span className="font-medium text-foreground">stack atlas</span>: the security and engineering world, mapped with sources.
           Independent research notes. Not an official Gartner, Forrester, IDC, SACR, or vendor classification,
@@ -118,6 +118,11 @@ export function SiteFooter({ asOf }: { asOf: string }) {
           <a href="https://www.kristenaing.com" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-foreground">
             <KristenAingMark size={16} />by Kristen Aing
           </a>
+        </p>
+        <p className="sm:basis-full">
+          Also in the atlas family:{" "}
+          <a href="https://detector-coverage-atlas.vercel.app/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
+          (secrets detectors compared).
         </p>
       </div>
     </footer>

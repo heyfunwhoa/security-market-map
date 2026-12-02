@@ -7,9 +7,9 @@ export const alt = "A company profile on stack atlas: where it sits in the marke
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#2E241D";
-const MUTED = "#5F554C";
-const PAPER = "#F9F5ED";
+const INK = "#232936";
+const MUTED = "#5F6472";
+const PAPER = "#F3EFE6";
 const ACCENT = "#1A3A48";
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
