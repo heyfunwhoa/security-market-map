@@ -3,7 +3,7 @@ id: "ciam"
 type: "category"
 name: "Customer identity (CIAM)"
 layer: "core"
-vendors: 16
+vendors: 20
 ---
 
 # Customer identity (CIAM)
@@ -37,6 +37,10 @@ Authentication and account experience for customers, partners, or developers usi
 - Choreo Labs: Open-source company, renamed from WSO2 on 17 November 2026. Sells identity as open-source WSO2 Identity Server and as Asgardeo, offered as multitenant or private SaaS, for B2C and B2B customer identity. Its newer agent identity product is Choreo Agent ID.
 - Widas: German company (cidaas by Widas ID GmbH, Wimsheim; part of the Widas Group) that makes the cidaas CIAM platform, which it says is made and hosted in Germany. Analyst reports list it under the company name Widas rather than the product name.
 - Monokee: Padova, Italy company with a converged identity platform combining access management, identity governance and visual journey orchestration for workforce and customer identities. Journeys are drawn on a canvas rather than coded.
+- Kinde: Auth and user-management platform for SaaS apps, built around organizations for B2B customers, with a self-serve portal where customers manage their own account settings.
+- Scalekit: Auth for B2B apps, focused on enterprise SSO and SCIM directory sync per customer organization, with an admin portal customers' IT admins use to set up their own connections.
+- FusionAuth: Customer identity platform that runs as a single-tenant instance per customer, with tenants that isolate users, applications and configuration inside that instance.
+- ZITADEL: Identity platform built around an instance that holds many organizations. Identity providers can be set for the whole instance or for one organization.
 
 ## Vendors (adjacent)
 
