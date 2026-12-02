@@ -3,7 +3,7 @@
 @import "./styles/vendor/shadcn-4.22.1.css";
 
 /*
- * Light by default with a sun/moon switch (next-themes, same as kristenaing.com); "system" follows the OS.
+ * System by default, with the shared System / Light / Dark control (next-themes, same as kristenaing.com).
  * next-themes puts `.dark` or `.light` on <html>; without either, the OS setting applies.
  */
 @custom-variant dark {
@@ -229,7 +229,7 @@
   }
 }
 
-/* Appearance switch, same as kristenaing.com: a two-state sun/moon switch, not a slider. */
+/* Appearance control shared with kristenaing.com and the other atlases: System, Light, Dark. */
 :root {
   --motion-standard: 240ms;
   --motion-expressive: 400ms;
@@ -244,34 +244,37 @@
     --surface-dusk: #3d3447;
   }
 }
-.theme-track {
-  position: relative;
+.theme-choice {
   display: inline-flex;
   align-items: center;
-  width: 62px;
-  height: 30px;
+  gap: 2px;
+  padding: 2px;
   border: 1px solid var(--input);
   border-radius: 999px;
   background: var(--surface-dusk);
-  transition: background-color var(--motion-expressive) var(--motion-ease);
 }
-.theme-track svg { position: absolute; width: 15px; height: 15px; color: var(--foreground); z-index: 1; }
-.theme-sun { left: 7px; }
-.theme-moon { right: 7px; }
-.theme-thumb {
-  position: absolute; left: 3px; top: 3px; width: 22px; height: 22px;
-  border-radius: 50%; background: var(--card); border: 1px solid var(--input);
-  transition: transform var(--motion-expressive) var(--motion-ease), background-color var(--motion-standard) ease;
+.theme-choice-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--muted-foreground);
+  transition: background-color var(--motion-standard) var(--motion-ease), color var(--motion-standard) ease;
 }
-.theme-switch { touch-action: pan-y; cursor: grab; }
-.theme-switch[data-dragging="true"] { cursor: grabbing; }
-.theme-switch[aria-checked="true"] .theme-thumb { transform: translateX(32px); }
-.theme-switch[data-dragging="true"] .theme-thumb {
-  transform: translateX(var(--theme-drag-x));
-  transition: none;
+.theme-choice-option svg { width: 16px; height: 16px; }
+.theme-choice-option:hover { color: var(--foreground); }
+.theme-choice-option[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 0 0 1px var(--input);
 }
-.theme-track, .theme-track * { pointer-events: none; }
-.theme-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.theme-choice-option:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.theme-choice-option:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-choice-option { transition: none !important; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   [data-slot="accordion-content"] {
