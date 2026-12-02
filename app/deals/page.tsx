@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
-import { ArrowRight, CircleCheck, CircleHelp, Clock, ExternalLink, type LucideIcon } from "lucide-react";
+import { ArrowRight, CircleCheck, CircleHelp, Clock, ExternalLink, Info, type LucideIcon } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { catalog } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import {
   DEAL_STATUS_LABELS,
+  DEAL_STATUS_MEANINGS,
   DEAL_STATUS_TONES,
   closedDeals,
   daysOpen,
@@ -96,36 +98,59 @@ function CategoryChips({ deal }: { deal: Deal }) {
   );
 }
 
-function SourceLinks({ deal }: { deal: Deal }) {
-  const steps = [deal.announced, deal.closed].filter((step): step is DealStep => Boolean(step?.sourceUrl));
+/**
+ * Progress track: a filled dot per step on record. An unfinished deal ends in a hollow
+ * "Close" dot on a dashed line, so where a deal stands is visible before reading the text.
+ */
+function DealTrack({ deal, withSummaries }: { deal: Deal; withSummaries: boolean }) {
+  const pending = deal.status !== "closed";
+  const steps = [deal.announced, deal.closed].filter((step): step is DealStep => Boolean(step));
   return (
-    <>
-      {steps.map((step, index) => (
-        <span key={step.label}>
-          {index ? " · " : null}
-          <a className={linkClass} href={step.sourceUrl}>{step.label} source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a>
-        </span>
+    <ol aria-label="Deal progress" className={cn("mt-3 space-y-3 border-l-2 pl-4", pending ? "border-dashed border-border" : "border-border")}>
+      {steps.map((step) => (
+        <li key={step.label} className="relative">
+          <span aria-hidden="true" className="absolute top-1.5 -left-[1.3rem] size-3 rounded-full bg-primary ring-4 ring-card" />
+          <p className="text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">{step.label}</span> · {formatDate(step.date)}
+            {!withSummaries && step.sourceUrl ? (
+              <> · <a className={linkClass} href={step.sourceUrl}>Source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a></>
+            ) : null}
+          </p>
+          {withSummaries ? (
+            <p className="mt-0.5">
+              {step.summary}{" "}
+              {step.sourceUrl ? <a className={linkClass} href={step.sourceUrl}>Source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a> : null}
+            </p>
+          ) : null}
+        </li>
       ))}
-    </>
+      {pending ? (
+        <li className="relative">
+          <span aria-hidden="true" className="absolute top-1.5 -left-[1.3rem] size-3 rounded-full border-2 border-muted-foreground bg-card ring-4 ring-card" />
+          <p className="text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">Close</span> ·{" "}
+            {deal.status === "close_not_stated" ? "date not stated" : "not announced yet"}
+            {deal.expectedClose ? <> · expected {deal.expectedClose}</> : null}
+          </p>
+        </li>
+      ) : null}
+    </ol>
   );
 }
 
 function DealCard({ deal }: { deal: Deal }) {
   const open = daysOpen(deal, asOf);
   return (
-    <li id={`deal-${deal.id}`} className="scroll-mt-24 rounded-xl border border-border p-4 text-sm leading-6">
+    <li id={`deal-${deal.id}`} className="deal-card scroll-mt-24 rounded-xl border border-border bg-card p-4 text-sm leading-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <StatusBadge status={deal.status} />
         {open !== null ? <span className="text-xs text-muted-foreground">Open {open} {open === 1 ? "day" : "days"} as of {formatDate(asOf)}</span> : null}
-        {deal.expectedClose ? <span className="text-xs text-muted-foreground">Expected close: {deal.expectedClose}</span> : null}
       </div>
       <h3 className="mt-1.5 text-base font-semibold"><DealName deal={deal} linkParties /></h3>
       <CategoryChips deal={deal} />
       {deal.status === "closed" ? (
         <>
-          <p className="mt-2 text-muted-foreground">
-            {deal.announced ? `Announced ${formatDate(deal.announced.date)} · ` : null}Closed {formatDate(deal.closed?.date)} · <SourceLinks deal={deal} />
-          </p>
+          <DealTrack deal={deal} withSummaries={false} />
           <Accordion type="single" collapsible className="mt-1">
             <AccordionItem value="sources" className="border-0">
               <AccordionTrigger className="min-h-11 items-center text-primary">What the sources say</AccordionTrigger>
@@ -139,11 +164,29 @@ function DealCard({ deal }: { deal: Deal }) {
           </Accordion>
         </>
       ) : (
-        <dl className="mt-3 space-y-2">
-          {deal.announced ? <Step step={deal.announced} /> : null}
-        </dl>
+        <DealTrack deal={deal} withSummaries />
       )}
     </li>
+  );
+}
+
+function StatusLegend() {
+  return (
+    <Popover>
+      <PopoverTrigger className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm text-primary underline underline-offset-4 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+        <Info aria-hidden="true" className="size-4" />What the statuses mean
+      </PopoverTrigger>
+      <PopoverContent aria-label="What the statuses mean">
+        <ul className="space-y-3">
+          {(Object.keys(DEAL_STATUS_LABELS) as DealStatus[]).map((status) => (
+            <li key={status}>
+              <StatusBadge status={status} />
+              <p className="mt-1 leading-6 text-muted-foreground">{DEAL_STATUS_MEANINGS[status]}</p>
+            </li>
+          ))}
+        </ul>
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -202,7 +245,11 @@ function SummaryTabs() {
         ))}
       </TabsList>
       {TABS.map((tab) => (
-        <TabsContent key={tab.value} value={tab.value}>
+        <TabsContent
+          key={tab.value}
+          value={tab.value}
+          className="data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:duration-150 motion-reduce:animate-none"
+        >
           <SummaryTable rows={tab.rows} label={`${tab.label} deals at a glance`} />
         </TabsContent>
       ))}
@@ -221,7 +268,10 @@ export default function DealsPage() {
       />
 
       <section className="mt-8" aria-labelledby="deals-at-a-glance">
-        <h2 id="deals-at-a-glance" className="text-2xl">At a glance</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="deals-at-a-glance" className="text-2xl">At a glance</h2>
+          <StatusLegend />
+        </div>
         <p className="mt-1 text-sm text-muted-foreground">
           {deals.length} deals: {openDeals.length} open, {closedDeals.length} closed. Select a deal for its announcement, close and sources.
         </p>

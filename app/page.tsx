@@ -209,9 +209,9 @@ export default function HomePage() {
               <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">
                 {DEAL_STATUS_LABELS[deal.status]} · {formatDate(deal.announced?.date)}
               </p>
-              <Link href={`/deals#deal-${deal.id}`} className="mt-1 block font-semibold leading-6 underline-offset-4 hover:underline">
+              <a href={`/deals#deal-${deal.id}`} className="mt-1 block font-semibold leading-6 underline-offset-4 hover:underline">
                 {deal.acquirer.name} <span aria-hidden="true">→</span><span className="sr-only">: acquisition of</span> {deal.target.name}
-              </Link>
+              </a>
               {deal.targetCategories[0] ? <p className="mt-1 text-xs text-muted-foreground">{deal.targetCategories[0].name}</p> : null}
             </li>
           ))}

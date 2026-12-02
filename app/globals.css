@@ -306,3 +306,13 @@
   .workflow-picker { display: block; }
   .workflow-panel[hidden] { display: block; }
 }
+
+/* Deals page: briefly tint the card a table row or another page jumped to, so the reader sees where they landed. */
+@keyframes deal-target-flash {
+  from { background-color: color-mix(in oklch, var(--primary) 14%, var(--card)); }
+  to { background-color: var(--card); }
+}
+.deal-card:target { animation: deal-target-flash 1.6s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .deal-card:target { animation: none; outline: 2px solid var(--ring); outline-offset: 2px; }
+}

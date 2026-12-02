@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
-import { DEAL_SEEDS, buildDeals, closedDeals, daysOpen, deals, dealsForVendor, openDeals } from "./deals";
+import { DEAL_SEEDS, DEAL_STATUS_LABELS, DEAL_STATUS_MEANINGS, buildDeals, closedDeals, daysOpen, dealSearchHits, deals, dealsForVendor, openDeals } from "./deals";
+import { groupSearchHits, searchHits } from "./search";
 
 describe("deals and acquisitions", () => {
   it("only references existing acquisition events", () => {
@@ -76,5 +77,18 @@ describe("deals and acquisitions", () => {
   it("keeps expected-close timing on open deals only", () => {
     expect(deals.find((deal) => deal.id === "crowdstrike-zscaler")?.expectedClose).toBe("2H of CrowdStrike FY2028");
     for (const deal of closedDeals) expect(deal.expectedClose).toBeUndefined();
+  });
+
+  it("puts every deal in site search, grouped under deals and pointing at its card", () => {
+    const hits = dealSearchHits();
+    expect(hits).toHaveLength(deals.length);
+    for (const hit of hits) expect(hit.href).toMatch(/^\/deals#deal-/);
+    const found = searchHits("Zscaler", hits);
+    expect(found[0]?.title).toBe("CrowdStrike → Zscaler (announced, not closed)");
+    expect(groupSearchHits(searchHits("acquisition", hits)).map((group) => group.label)).toContain("Deals and acquisitions");
+  });
+
+  it("explains every status in the legend", () => {
+    expect(Object.keys(DEAL_STATUS_MEANINGS).sort()).toEqual(Object.keys(DEAL_STATUS_LABELS).sort());
   });
 });

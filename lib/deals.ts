@@ -1,5 +1,6 @@
 import { catalog, sourceById, vendorById } from "./catalog";
 import type { CatalogEvent } from "./schema";
+import type { SearchHit } from "./search";
 
 /**
  * Mergers and acquisitions across the map, built only from existing `acquisition` events.
@@ -58,6 +59,13 @@ export type Deal = {
   targetCategories: DealCategory[];
   /** Latest dated step, used for ordering. */
   sortDate: string;
+};
+
+/** One sentence per status, for the on-page legend. */
+export const DEAL_STATUS_MEANINGS: Record<DealStatus, string> = {
+  pending: "A deal was announced and no close has been announced. Treat the target as an independent vendor.",
+  close_not_stated: "The buyer says it acquired the company but gives no close date or completion statement.",
+  closed: "A separate announcement says the deal is complete.",
 };
 
 export const DEAL_STATUS_LABELS: Record<DealStatus, string> = {
@@ -140,3 +148,14 @@ export const deals = buildDeals();
 export const openDeals = deals.filter((deal) => deal.status !== "closed");
 export const closedDeals = deals.filter((deal) => deal.status === "closed");
 export { DEAL_SEEDS };
+
+/** Site-search entries, one per deal, pointing at its card on /deals. */
+export function dealSearchHits(domainsForCategories?: (ids: string[]) => string[]): SearchHit[] {
+  return deals.map((deal) => ({
+    href: `/deals#deal-${deal.id}`,
+    kind: "Deal",
+    title: `${deal.acquirer.name} → ${deal.target.name} (${DEAL_STATUS_LABELS[deal.status].toLowerCase()})`,
+    text: `${deal.acquirer.name} ${deal.target.name} acquisition acquires acquired merger M&A ${deal.targetCategories.map((category) => category.name).join(" ")}`,
+    domainIds: domainsForCategories?.(deal.targetCategories.map((category) => category.id)),
+  }));
+}

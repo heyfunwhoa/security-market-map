@@ -270,9 +270,9 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
             {vendorDeals.map((deal, index) => (
               <span key={deal.id}>
                 {index ? ", " : null}
-                <Link href={`/deals#deal-${deal.id}`} className="text-primary underline underline-offset-4">
+                <a href={`/deals#deal-${deal.id}`} className="text-primary underline underline-offset-4">
                   {deal.acquirer.name} → {deal.target.name}
-                </Link>
+                </a>
               </span>
             ))}{" "}
             · <Link href="/deals" className="text-primary underline underline-offset-4">See all deals and acquisitions</Link>
