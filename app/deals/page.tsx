@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
+import { ArrowRight, CircleCheck, CircleHelp, Clock, ExternalLink, type LucideIcon } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { catalog } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import {
@@ -26,12 +30,32 @@ export const metadata = {
 const linkClass = "text-primary underline underline-offset-4";
 const asOf = catalog.asOf;
 
+const STATUS_ICONS: Record<DealStatus, LucideIcon> = { pending: Clock, close_not_stated: CircleHelp, closed: CircleCheck };
+
+/** shadcn Badge with a lucide icon; the text label always carries the meaning, the icon and tone only reinforce it. */
 function StatusBadge({ status }: { status: DealStatus }) {
+  const Icon = STATUS_ICONS[status];
   return (
-    <span className={cn("inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap", DEAL_STATUS_TONES[status])}>
+    <Badge variant="outline" className={cn("h-auto", DEAL_STATUS_TONES[status])}>
+      <Icon aria-hidden="true" data-icon="inline-start" />
       {DEAL_STATUS_LABELS[status]}
-    </span>
+    </Badge>
   );
+}
+
+function DealName({ deal, linkParties = false }: { deal: Deal; linkParties?: boolean }) {
+  return (
+    <>
+      {linkParties ? <Party party={deal.acquirer} /> : deal.acquirer.name}
+      <ArrowRight aria-hidden="true" className="mx-1 inline size-3.5 align-[-0.125em] text-muted-foreground" />
+      <span className="sr-only">: acquisition of </span>
+      {linkParties ? <Party party={deal.target} /> : deal.target.name}
+    </>
+  );
+}
+
+function SourceIcon() {
+  return <ExternalLink aria-hidden="true" className="ml-0.5 inline size-3 align-[-0.1em]" />;
 }
 
 function Party({ party }: { party: DealParty }) {
@@ -48,7 +72,7 @@ function Step({ step }: { step: DealStep }) {
       <dt className="text-xs text-muted-foreground">{step.label} · {formatDate(step.date)}</dt>
       <dd className="mt-0.5">
         {step.summary}{" "}
-        {step.sourceUrl ? <a className={linkClass} href={step.sourceUrl}>Source<span className="sr-only">: {step.sourceTitle}</span></a> : null}
+        {step.sourceUrl ? <a className={linkClass} href={step.sourceUrl}>Source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a> : null}
       </dd>
     </div>
   );
@@ -79,7 +103,7 @@ function SourceLinks({ deal }: { deal: Deal }) {
       {steps.map((step, index) => (
         <span key={step.label}>
           {index ? " · " : null}
-          <a className={linkClass} href={step.sourceUrl}>{step.label} source<span className="sr-only">: {step.sourceTitle}</span></a>
+          <a className={linkClass} href={step.sourceUrl}>{step.label} source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a>
         </span>
       ))}
     </>
@@ -95,25 +119,24 @@ function DealCard({ deal }: { deal: Deal }) {
         {open !== null ? <span className="text-xs text-muted-foreground">Open {open} {open === 1 ? "day" : "days"} as of {formatDate(asOf)}</span> : null}
         {deal.expectedClose ? <span className="text-xs text-muted-foreground">Expected close: {deal.expectedClose}</span> : null}
       </div>
-      <h3 className="mt-1.5 text-base font-semibold">
-        <Party party={deal.acquirer} /> <span aria-hidden="true" className="font-normal text-muted-foreground">→</span>
-        <span className="sr-only">: acquisition of </span> <Party party={deal.target} />
-      </h3>
+      <h3 className="mt-1.5 text-base font-semibold"><DealName deal={deal} linkParties /></h3>
       <CategoryChips deal={deal} />
       {deal.status === "closed" ? (
         <>
           <p className="mt-2 text-muted-foreground">
             {deal.announced ? `Announced ${formatDate(deal.announced.date)} · ` : null}Closed {formatDate(deal.closed?.date)} · <SourceLinks deal={deal} />
           </p>
-          <details className="group mt-2">
-            <summary className="inline-flex min-h-11 cursor-pointer items-center rounded-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-              What the sources say
-            </summary>
-            <dl className="mt-1 space-y-2">
-              {deal.announced ? <Step step={deal.announced} /> : null}
-              {deal.closed ? <Step step={deal.closed} /> : null}
-            </dl>
-          </details>
+          <Accordion type="single" collapsible className="mt-1">
+            <AccordionItem value="sources" className="border-0">
+              <AccordionTrigger className="min-h-11 items-center text-primary">What the sources say</AccordionTrigger>
+              <AccordionContent>
+                <dl className="space-y-2">
+                  {deal.announced ? <Step step={deal.announced} /> : null}
+                  {deal.closed ? <Step step={deal.closed} /> : null}
+                </dl>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </>
       ) : (
         <dl className="mt-3 space-y-2">
@@ -124,10 +147,10 @@ function DealCard({ deal }: { deal: Deal }) {
   );
 }
 
-function SummaryTable() {
+function SummaryTable({ rows, label }: { rows: Deal[]; label: string }) {
   return (
-    <Table scrollLabel="All deals at a glance">
-      <TableCaption className="sr-only">All deals at a glance, open deals first. Select a deal to jump to its sources.</TableCaption>
+    <Table scrollLabel={label}>
+      <TableCaption className="sr-only">{label}. Select a deal to jump to its sources.</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead>Deal</TableHead>
@@ -137,15 +160,13 @@ function SummaryTable() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {[...openDeals, ...closedDeals].map((deal) => {
+        {rows.map((deal) => {
           const step = latestStep(deal);
           const stepText = step ? `${step.label} ${formatDate(step.date)}` : "Not stated";
           return (
             <TableRow key={deal.id}>
               <TableCell className="whitespace-normal">
-                <a href={`#deal-${deal.id}`} className={linkClass}>
-                  {deal.acquirer.name} <span aria-hidden="true">→</span><span className="sr-only">: acquisition of</span> {deal.target.name}
-                </a>
+                <a href={`#deal-${deal.id}`} className={linkClass}><DealName deal={deal} /></a>
               </TableCell>
               <TableCell className="whitespace-normal">
                 <StatusBadge status={deal.status} />
@@ -160,6 +181,32 @@ function SummaryTable() {
         })}
       </TableBody>
     </Table>
+  );
+}
+
+const TABS = [
+  { value: "all", label: "All", rows: [...openDeals, ...closedDeals] },
+  { value: "open", label: "Open", rows: openDeals },
+  { value: "closed", label: "Closed", rows: closedDeals },
+];
+
+/** Radix Tabs filter the summary. "All" is the default, so the first paint and no-JS readers see every deal. */
+function SummaryTabs() {
+  return (
+    <Tabs defaultValue="all" className="mt-3">
+      <TabsList aria-label="Filter deals by status" className="h-11! group-data-horizontal/tabs:h-11">
+        {TABS.map((tab) => (
+          <TabsTrigger key={tab.value} value={tab.value} className="min-h-9 px-3">
+            {tab.label} <span className="text-muted-foreground">({tab.rows.length})</span>
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {TABS.map((tab) => (
+        <TabsContent key={tab.value} value={tab.value}>
+          <SummaryTable rows={tab.rows} label={`${tab.label} deals at a glance`} />
+        </TabsContent>
+      ))}
+    </Tabs>
   );
 }
 
@@ -178,7 +225,7 @@ export default function DealsPage() {
         <p className="mt-1 text-sm text-muted-foreground">
           {deals.length} deals: {openDeals.length} open, {closedDeals.length} closed. Select a deal for its announcement, close and sources.
         </p>
-        <div className="mt-3"><SummaryTable /></div>
+        <SummaryTabs />
       </section>
 
       <section className="mt-10" aria-labelledby="open-deals">
