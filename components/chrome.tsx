@@ -11,6 +11,7 @@ import { SearchCommand } from "@/components/search-panel";
 import { KristenAingMark, StackAtlasMark } from "@/components/brand-mark";
 import { ThemeChoice } from "@/components/theme-choice";
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 
 /**
  * Menu groups are named for what a visitor is trying to do (UX audit item 1).
@@ -45,9 +46,12 @@ const NAV_GROUPS = [
   ] },
 ];
 
-/** The four pages shown in the desktop header: domain directory, products, use cases, and comparisons. */
-const HEADER_HREFS = ["/domains", "/landscape", "/use-cases", "/compare"];
-export const HEADER_LINKS = HEADER_HREFS.map((href) => NAV_GROUPS.flatMap((group) => group.links).find((link) => link.href === href)!);
+/**
+ * Desktop header: one dropdown per menu group (every page reachable without the drawer), plus Incidents as a
+ * direct link because sellers open it most. Groups with more than four pages lay out in two columns.
+ */
+const HEADER_DIRECT_HREFS = ["/incidents"];
+export const HEADER_LINKS = HEADER_DIRECT_HREFS.map((href) => NAV_GROUPS.flatMap((group) => group.links).find((link) => link.href === href)!);
 export const NAV_GROUP_TITLES = NAV_GROUPS.map((group) => group.title);
 export const NAV_HREFS = NAV_GROUPS.flatMap((group) => group.links.map((link) => link.href));
 
@@ -67,14 +71,38 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
             <span className="block text-xs text-muted-foreground">by Kristen Aing · as of {formatDate(asOf)}</span>
           </span>
         </Link>
-        <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
-          {HEADER_LINKS.map((link) => <Link key={link.href} href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined} className={cn(navLinkClass, isActive(link.href) ? "bg-muted font-semibold" : "text-muted-foreground")}>{link.label}</Link>)}
-        </nav>
+        <NavigationMenu aria-label="Primary" className="hidden xl:flex">
+          <NavigationMenuList>
+            {NAV_GROUPS.map((group) => {
+              const groupActive = group.links.some((link) => isActive(link.href));
+              return <NavigationMenuItem key={group.title}>
+                <NavigationMenuTrigger className={cn(groupActive && "font-semibold text-foreground")}>{group.title}</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className={cn("grid gap-1", group.links.length > 4 ? "w-[40rem] grid-cols-2" : "w-[22rem]")}>
+                    {group.links.map((link) => <li key={link.href}>
+                      <NavigationMenuLink asChild active={isActive(link.href)}>
+                        <Link href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined}>
+                          <span className="block text-sm font-medium">{link.label}</span>
+                          <span className="mt-1 block text-sm leading-5 text-muted-foreground">{link.description}</span>
+                        </Link>
+                      </NavigationMenuLink>
+                    </li>)}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>;
+            })}
+            {HEADER_LINKS.map((link) => <NavigationMenuItem key={link.href}>
+              <NavigationMenuLink asChild active={isActive(link.href)} className="flex items-center px-3 py-0 text-sm">
+                <Link href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined} className={cn(isActive(link.href) ? "font-semibold" : "text-muted-foreground")}>{link.label}</Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>)}
+          </NavigationMenuList>
+        </NavigationMenu>
         <div className="flex shrink-0 items-center gap-2">
           <ThemeChoice />
           <SearchCommand hits={hits} aliases={aliases} />
           <Sheet>
-            <SheetTrigger className={`${navLinkClass} gap-2 border border-border`}>
+            <SheetTrigger className={`${navLinkClass} gap-2 border border-border xl:hidden`}>
               <Menu className="size-4" aria-hidden="true" />Menu
             </SheetTrigger>
             <SheetContent showCloseButton={false} className="data-[side=right]:w-full data-[side=right]:sm:max-w-lg overflow-y-auto overscroll-contain motion-reduce:animate-none motion-reduce:transition-none">

@@ -493,3 +493,16 @@ Status: implemented on branch `design/compare-dot-grid`; draft PR, not merged or
   - Playwright Chromium with reduced motion against the built app: compare at 1280, 768 and 375 px plus dark mode; attack path at 1280 and 375 px. No page-level horizontal overflow. An earlier version overflowed on phones, because screen-reader-only labels escaped the scroll box; it is fixed by making the scroll region `relative`. Keyboard focus on a dot plus Enter moved to the matching evidence cell.
 - **Not yet checked.** 200% zoom, a real screen reader, real devices, and a Vercel preview.
 - **Rollback.** Revert the two new components, their tests, the workbench and attack-path call sites, and this record. No data or package changes.
+
+## Desktop header dropdowns · 2026-12-02
+
+Status: implemented on branch `design/header-navigation-menu` (draft PR); not merged or deployed. Owner: repository maintainer.
+
+- **User task and destination:** reach any page from the header without opening the full-height drawer. `components/chrome.tsx` (`SiteHeader`), all routes.
+- **Before:** the desktop header showed 4 links (Domains, Products, Use cases, Compare). The other 15 pages, including Incidents, needed the Menu drawer.
+- **After (≥1280 px, `xl`):** one dropdown per existing menu group ("Explore the market", "Prepare a conversation", "Research"), each listing every page with its description, plus Incidents as a direct link. Groups with more than four pages use two columns. Below `xl`, the existing Sheet drawer is unchanged; the Menu button is hidden at `xl` and up. No page, label, description or group changed.
+- **Component decision: new primitive, adapted.** `components/ui/navigation-menu.tsx` is adapted from shadcn/ui `navigation-menu` (MIT, https://ui.shadcn.com/docs/components/navigation-menu) on Radix NavigationMenu from the installed `radix-ui` 1.8.1. Motion uses the installed `tw-animate-css`. **No new dependency.** Local changes: site tokens and 44 px targets; the viewport morphs width/height between menus; content slides from the side the pointer came from; all motion is behind `motion-safe:`.
+- **Why Radix NavigationMenu over a hand-built dropdown:** it already handles roving focus, arrow keys, Escape with focus return, hover intent and the shared animated viewport. It's also the same primitive family as the existing Sheet, Tabs and Accordion.
+- **Verification (local dev server, headless Chrome 1366 and 1280 px):** all three dropdowns open by click and by Enter. Hover switches menus and the viewport resizes (Explore 664×276, Prepare 376×256, Research 664×572). The Research panel stays inside a 1280 px window (right edge 1249 px). Tab moves into the panel and Escape returns focus to its trigger. With `prefers-reduced-motion: reduce`, no animation runs. At 390 px the dropdowns are hidden and the Menu button shows. `npm test` 969/969, lint and typecheck pass.
+- **Not verified:** `next build` could not fetch Google Fonts in the sandbox (network), so the production build is left to CI. Screen-reader announcement, 200% zoom and touch-only tablets at ≥1280 px were not tested.
+- **Rollback:** revert `components/chrome.tsx`, `components/ui/navigation-menu.tsx`, the test change and this section. No data or dependency changes.
