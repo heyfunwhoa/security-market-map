@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
-import { DEAL_SEEDS, buildDeals, closedDeals, deals, openDeals } from "./deals";
+import { DEAL_SEEDS, buildDeals, closedDeals, daysOpen, deals, dealsForVendor, openDeals } from "./deals";
 
 describe("deals and acquisitions", () => {
   it("only references existing acquisition events", () => {
@@ -48,5 +48,28 @@ describe("deals and acquisitions", () => {
     const dates = deals.map((deal) => deal.sortDate);
     expect(dates).toEqual([...dates].sort().reverse());
     expect(() => buildDeals([{ id: "x", acquirer: "A", target: "B", announcedEventId: "evt-does-not-exist" }])).toThrow(/missing event/);
+  });
+
+  it("places on-map targets in their real categories", () => {
+    const zscaler = deals.find((deal) => deal.id === "crowdstrike-zscaler");
+    expect(zscaler?.targetCategories.map((category) => category.id)).toContain("network-edge");
+    for (const deal of deals) {
+      if (!deal.target.vendorId) expect(deal.targetCategories).toEqual([]);
+      for (const category of deal.targetCategories) expect(category.href).toMatch(/^\/categories\//);
+    }
+  });
+
+  it("counts days open only for deals that have not closed", () => {
+    const open = deals.find((deal) => deal.id === "crowdstrike-zscaler")!;
+    expect(daysOpen(open, "2026-11-30")).toBe(7);
+    expect(daysOpen(open, "2026-11-01")).toBeNull();
+    const closed = deals.find((deal) => deal.status === "closed")!;
+    expect(daysOpen(closed, "2026-11-30")).toBeNull();
+  });
+
+  it("finds a vendor's deals whether it is buying or being bought", () => {
+    expect(dealsForVendor("crowdstrike").map((deal) => deal.id)).toEqual(expect.arrayContaining(["crowdstrike-zscaler", "crowdstrike-fiddler"]));
+    expect(dealsForVendor("zscaler").map((deal) => deal.id)).toEqual(["crowdstrike-zscaler"]);
+    expect(dealsForVendor("no-such-vendor")).toEqual([]);
   });
 });

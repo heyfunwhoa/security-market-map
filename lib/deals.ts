@@ -39,7 +39,8 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "ibm-hashicorp", acquirer: "IBM", acquirerVendorId: "ibm", target: "HashiCorp", targetVendorId: "hashicorp", closedEventId: "evt-ibm-hashicorp" },
 ];
 
-export type DealParty = { name: string; href?: string };
+export type DealParty = { name: string; href?: string; vendorId?: string };
+export type DealCategory = { id: string; name: string; href: string };
 export type DealStep = { label: string; date: string | null; summary: string; sourceUrl?: string; sourceTitle?: string };
 
 export type Deal = {
@@ -49,6 +50,8 @@ export type Deal = {
   target: DealParty;
   announced?: DealStep;
   closed?: DealStep;
+  /** Where the target sits on the map: its primary categories, when it has a vendor record. */
+  targetCategories: DealCategory[];
   /** Latest dated step, used for ordering. */
   sortDate: string;
 };
@@ -63,7 +66,19 @@ const eventIndex = new Map(catalog.events.map((event) => [event.id, event]));
 
 function party(name: string, vendorId?: string): DealParty {
   const vendor = vendorId ? vendorById(vendorId) : undefined;
-  return vendor ? { name, href: `/vendors/${vendor.slug}` } : { name };
+  return vendor ? { name, href: `/vendors/${vendor.slug}`, vendorId: vendor.id } : { name };
+}
+
+/** The target's own primary categories, falling back to its products' when the vendor record lists none on the map. */
+function categoriesFor(vendorId?: string): DealCategory[] {
+  const vendor = vendorId ? vendorById(vendorId) : undefined;
+  if (!vendor) return [];
+  const productCategoryIds = catalog.products.filter((product) => product.vendorId === vendor.id).flatMap((product) => product.primaryCategoryIds);
+  const ids = [...new Set([...vendor.primaryCategoryIds, ...productCategoryIds])];
+  return ids.flatMap((id) => {
+    const category = catalog.categories.find((item) => item.id === id);
+    return category ? [{ id: category.id, name: category.name, href: `/categories/${category.slug}` }] : [];
+  }).slice(0, 3);
 }
 
 function step(label: string, event: CatalogEvent): DealStep {
@@ -90,10 +105,30 @@ export function buildDeals(seeds: DealSeed[] = DEAL_SEEDS): Deal[] {
         target: party(seed.target, seed.targetVendorId),
         announced,
         closed,
+        targetCategories: categoriesFor(seed.targetVendorId),
         sortDate: closed?.date ?? announced?.date ?? "",
       };
     })
     .sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+}
+
+/** Visual tone for each status. The label is always shown too, so colour is never the only signal. */
+export const DEAL_STATUS_TONES: Record<DealStatus, string> = {
+  pending: "border-amber-800/25 bg-amber-50 text-amber-950 dark:border-amber-400/30 dark:bg-amber-950 dark:text-amber-100",
+  close_not_stated: "border-dashed border-stone-500 bg-transparent text-stone-700 dark:border-stone-400 dark:text-stone-200",
+  closed: "border-stone-300 bg-transparent text-stone-700 dark:border-stone-600 dark:text-stone-200",
+};
+
+/** Whole days from the announcement to `asOf` for a deal that has not closed; null when either date is missing. */
+export function daysOpen(deal: Pick<Deal, "status" | "announced">, asOf: string): number | null {
+  if (deal.status === "closed" || !deal.announced?.date) return null;
+  const days = Math.floor((Date.parse(asOf) - Date.parse(deal.announced.date)) / 86_400_000);
+  return Number.isFinite(days) && days >= 0 ? days : null;
+}
+
+/** Deals where the vendor is the buyer or the target, newest first. */
+export function dealsForVendor(vendorId: string): Deal[] {
+  return deals.filter((deal) => deal.acquirer.vendorId === vendorId || deal.target.vendorId === vendorId);
 }
 
 export const deals = buildDeals();

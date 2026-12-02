@@ -1,7 +1,21 @@
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
-import { DEAL_STATUS_LABELS, closedDeals, openDeals, type Deal, type DealParty, type DealStep } from "@/lib/deals";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { catalog } from "@/lib/catalog";
+import { cn } from "@/lib/utils";
+import {
+  DEAL_STATUS_LABELS,
+  DEAL_STATUS_TONES,
+  closedDeals,
+  daysOpen,
+  deals,
+  openDeals,
+  type Deal,
+  type DealParty,
+  type DealStatus,
+  type DealStep,
+} from "@/lib/deals";
 import { formatDate } from "@/lib/format";
 
 export const metadata = {
@@ -10,9 +24,22 @@ export const metadata = {
 };
 
 const linkClass = "text-primary underline underline-offset-4";
+const asOf = catalog.asOf;
+
+function StatusBadge({ status }: { status: DealStatus }) {
+  return (
+    <span className={cn("inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap", DEAL_STATUS_TONES[status])}>
+      {DEAL_STATUS_LABELS[status]}
+    </span>
+  );
+}
 
 function Party({ party }: { party: DealParty }) {
   return party.href ? <Link href={party.href} className={linkClass}>{party.name}</Link> : <span>{party.name}</span>;
+}
+
+function latestStep(deal: Deal): DealStep | undefined {
+  return deal.closed ?? deal.announced;
 }
 
 function Step({ step }: { step: DealStep }) {
@@ -27,20 +54,81 @@ function Step({ step }: { step: DealStep }) {
   );
 }
 
-function DealCard({ deal }: { deal: Deal }) {
+function CategoryChips({ deal }: { deal: Deal }) {
+  if (!deal.targetCategories.length) return null;
   return (
-    <li className="rounded-xl border border-border p-4 text-sm leading-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-base font-semibold">
-          <Party party={deal.acquirer} /> <span className="font-normal text-muted-foreground">→</span> <Party party={deal.target} />
-        </h3>
-        <span className="rounded-full border border-border px-2 py-0.5 text-xs">{DEAL_STATUS_LABELS[deal.status]}</span>
+    <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={`Where ${deal.target.name} sits on the map`}>
+      {deal.targetCategories.map((category) => (
+        <li key={category.id}>
+          <Link
+            href={category.href}
+            className="inline-flex min-h-8 items-center rounded-md border border-border px-2 text-xs text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            {category.name}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function DealCard({ deal }: { deal: Deal }) {
+  const open = daysOpen(deal, asOf);
+  return (
+    <li id={`deal-${deal.id}`} className="scroll-mt-24 rounded-xl border border-border p-4 text-sm leading-6">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <StatusBadge status={deal.status} />
+        {open !== null ? <span className="text-xs text-muted-foreground">Open {open} {open === 1 ? "day" : "days"} as of {formatDate(asOf)}</span> : null}
       </div>
-      <dl className="mt-2 space-y-2">
+      <h3 className="mt-1.5 text-base font-semibold">
+        <Party party={deal.acquirer} /> <span aria-hidden="true" className="font-normal text-muted-foreground">→</span>
+        <span className="sr-only"> to acquire </span> <Party party={deal.target} />
+      </h3>
+      <CategoryChips deal={deal} />
+      <dl className="mt-3 space-y-2">
         {deal.announced ? <Step step={deal.announced} /> : null}
         {deal.closed ? <Step step={deal.closed} /> : null}
       </dl>
     </li>
+  );
+}
+
+function SummaryTable() {
+  return (
+    <Table scrollLabel="All deals at a glance">
+      <TableCaption className="sr-only">All deals at a glance, open deals first. Select a deal to jump to its sources.</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Deal</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="hidden sm:table-cell">Latest step</TableHead>
+          <TableHead className="hidden sm:table-cell">Target&rsquo;s area</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {[...openDeals, ...closedDeals].map((deal) => {
+          const step = latestStep(deal);
+          const stepText = step ? `${step.label} ${formatDate(step.date)}` : "—";
+          return (
+            <TableRow key={deal.id}>
+              <TableCell className="whitespace-normal">
+                <a href={`#deal-${deal.id}`} className={linkClass}>
+                  {deal.acquirer.name} <span aria-hidden="true">→</span><span className="sr-only"> to acquire</span> {deal.target.name}
+                </a>
+              </TableCell>
+              <TableCell className="whitespace-normal">
+                <StatusBadge status={deal.status} />
+                <span className="mt-1 block text-xs text-muted-foreground sm:hidden">{stepText}</span>
+              </TableCell>
+              <TableCell className="hidden whitespace-nowrap text-muted-foreground sm:table-cell">{stepText}</TableCell>
+              <TableCell className="hidden whitespace-normal text-muted-foreground sm:table-cell">
+                {deal.targetCategories[0]?.name ?? "Not on the map"}
+              </TableCell>
+            </TableRow>
+          );
+        })}
+      </TableBody>
+    </Table>
   );
 }
 
@@ -54,17 +142,25 @@ export default function DealsPage() {
         lede="Mergers and acquisitions that touch vendors on the map. An announced deal is not a closed one: until a close is announced, treat the target as an independent vendor. Reports of talks are not listed until a company confirms them."
       />
 
-      <section className="mt-8" aria-labelledby="open-deals">
+      <section className="mt-8" aria-labelledby="deals-at-a-glance">
+        <h2 id="deals-at-a-glance" className="text-2xl">At a glance</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {deals.length} deals: {openDeals.length} open, {closedDeals.length} closed. Select a deal for its announcement, close and sources.
+        </p>
+        <div className="mt-3"><SummaryTable /></div>
+      </section>
+
+      <section className="mt-10" aria-labelledby="open-deals">
         <h2 id="open-deals" className="text-2xl">Announced, not closed</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {openDeals.length} deals. Each shows the announcement, including any expected-close timing the companies gave. Nothing here is a forecast.
+          Each shows the announcement, including any expected-close timing the companies gave. Nothing here is a forecast.
         </p>
         <ol className="mt-3 space-y-3">{openDeals.map((deal) => <DealCard key={deal.id} deal={deal} />)}</ol>
       </section>
 
       <section className="mt-10" aria-labelledby="closed-deals">
         <h2 id="closed-deals" className="text-2xl">Closed</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{closedDeals.length} deals, newest close first.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Newest close first.</p>
         <ol className="mt-3 space-y-3">{closedDeals.map((deal) => <DealCard key={deal.id} deal={deal} />)}</ol>
       </section>
 
