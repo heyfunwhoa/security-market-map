@@ -606,6 +606,18 @@ export const securityDomains: Domain[] = catalog.domains.filter((item) => item.f
 /** Domains outside security, added one reviewed pilot at a time (KRU-398). */
 export const otherFamilyDomains: Domain[] = catalog.domains.filter((item) => item.family !== "cybersecurity");
 
+const claimIdsIn = (domains: Domain[]) =>
+  new Set(domains.flatMap((domain) => claimsForDomain(domain.categoryIds, catalog.claims, catalog.products, catalog.vendors)).map((claim) => claim.id));
+const securityClaimIds = claimIdsIn(securityDomains);
+const otherFamilyClaimIds = claimIdsIn(otherFamilyDomains);
+/**
+ * Claims for security-framed pages: everything except claims that belong only to a pilot family.
+ * A claim tied to both a security and a pilot domain stays; a claim tied to no domain stays.
+ */
+export const securityClaims: Claim[] = catalog.claims.filter(
+  (claim) => securityClaimIds.has(claim.id) || !otherFamilyClaimIds.has(claim.id),
+);
+
 export function domainBySlug(slug: string): Domain | undefined {
   return catalog.domains.find((item) => item.slug === slug);
 }

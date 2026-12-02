@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { StatusPill } from "@/components/chrome";
 import { HeroSearch } from "@/components/hero-search";
-import { catalog, productById, securityDomains, sourceById, vendorById } from "@/lib/catalog";
+import { catalog, productById, securityClaims, securityDomains, sourceById, vendorById } from "@/lib/catalog";
 import {
   productsWithoutCapabilityEvidence,
   reviewQueue,
@@ -37,7 +37,8 @@ export default function HomePage() {
   const productCounts = domainProductCounts(catalog);
   const breakdown = trustBreakdown(catalog.claims);
   const totalClaims = breakdown.reduce((sum, item) => sum + item.count, 0);
-  const recent = recentlyChecked(catalog.claims, 4);
+  // Security claims only: pilot families (KRU-398) show their claims on their own domain pages.
+  const recent = recentlyChecked(securityClaims, 4);
   const unsourcedProducts = productsWithoutCapabilityEvidence(catalog.products, catalog.claims);
   const stale = staleSources(catalog.sources, catalog.asOf);
   const queue = reviewQueue(catalog.claims);

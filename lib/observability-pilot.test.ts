@@ -2,7 +2,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import DomainsPage from "../app/domains/page";
-import { catalog, catalogProblems, otherFamilyDomains, securityDomains } from "./catalog";
+import HomePage from "../app/page";
+import { catalog, catalogProblems, otherFamilyDomains, securityClaims, securityDomains } from "./catalog";
 import { observabilityCategories, observabilityClaims, observabilityProducts } from "./data/observability-pilot";
 
 // KRU-398: the first domain outside cybersecurity. These tests pin the guardrails, not the copy.
@@ -54,6 +55,16 @@ describe("observability pilot (KRU-398)", () => {
       expect(product.availability).toBe("unknown");
       expect(product.deployment).toEqual(["unknown"]);
     }
+  });
+
+  it("keeps pilot-only claims off the security home page's recently checked list", () => {
+    const pilotIds = new Set(observabilityClaims.map((claim) => claim.id));
+    expect(securityClaims.some((claim) => pilotIds.has(claim.id))).toBe(false);
+    // Datadog's secret-scanning claim is still a security claim.
+    expect(securityClaims.some((claim) => claim.id === "claim-secrets-sweep-datadog-secrets")).toBe(true);
+    expect(securityClaims.length).toBe(catalog.claims.length - observabilityClaims.length);
+    const html = renderToStaticMarkup(createElement(HomePage));
+    for (const product of observabilityProducts) expect(html).not.toContain(`#product-${product.id}`);
   });
 
   it("lists the pilot on /domains, separate from the security explorer, with a way into the landscape", () => {
