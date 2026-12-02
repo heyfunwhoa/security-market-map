@@ -9,7 +9,7 @@ import { TRUST_FAMILIES, TRUST_MEANINGS, type TrustFamily, type TrustLabel } fro
 
 export const metadata: Metadata = {
   title: "Methodology",
-  description: "How the Security Market Map decides what counts as evidence, what the status labels mean, and why Unknown stays Unknown.",
+  description: "How stack atlas decides what counts as evidence, what the status labels mean, and why Unknown stays Unknown.",
 };
 
 const SOURCE_TYPES: { status: string; meaning: string }[] = [
