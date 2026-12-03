@@ -3,7 +3,7 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Timeline, TimelineContent, TimelineHeading, TimelineItem } from "@/components/ui/timeline";
-import { roadmapStatuses, type RoadmapLane, type RoadmapStatus } from "@/lib/data/gitguardian-roadmap";
+import { roadmapStages, type RoadmapLane, type RoadmapStage } from "@/lib/vendor-roadmaps";
 
 /*
  * Interactive roadmap timeline.
@@ -16,11 +16,11 @@ import { roadmapStatuses, type RoadmapLane, type RoadmapStatus } from "@/lib/dat
 
 const LANE_LIMIT = 5;
 
-const statusBadge: Record<RoadmapStatus, "default" | "secondary" | "outline"> = {
-  Released: "default",
-  Ongoing: "secondary",
-  Next: "outline",
-  "Under consideration": "outline",
+const stageBadge: Record<RoadmapStage, "default" | "secondary" | "outline"> = {
+  released: "default",
+  in_progress: "secondary",
+  planned: "outline",
+  exploring: "outline",
 };
 
 const chip =
@@ -35,15 +35,25 @@ function Chip({ pressed, onClick, label, count }: { pressed: boolean; onClick: (
   );
 }
 
-export function RoadmapTimeline({ lanes, asOfLabel, atlasUrl }: { lanes: RoadmapLane[]; asOfLabel: string; atlasUrl: string }) {
-  const [status, setStatus] = useState<RoadmapStatus | "all">("all");
+type Props = {
+  lanes: RoadmapLane[];
+  /** The vendor's word for each stage. */
+  stageLabels: Partial<Record<RoadmapStage, string>>;
+  asOfLabel: string;
+  /** Short "what changed since the last snapshot" note per item id. */
+  changes?: Record<string, string>;
+  label: string;
+};
+
+export function RoadmapTimeline({ lanes, stageLabels, asOfLabel, changes = {}, label }: Props) {
+  const [status, setStatus] = useState<RoadmapStage | "all">("all");
   const [area, setArea] = useState<string>("all");
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
   const all = useMemo(() => lanes.flatMap((lane) => lane.items), [lanes]);
   const areas = useMemo(() => [...new Set(all.map((i) => i.area ?? "Other"))].sort(), [all]);
   const matches = (item: (typeof all)[number], s = status, a = area) =>
-    (s === "all" || item.status === s) && (a === "all" || (item.area ?? "Other") === a);
+    (s === "all" || item.stage === s) && (a === "all" || (item.area ?? "Other") === a);
   const shown = all.filter((item) => matches(item));
   const filterKey = `${status}|${area}`;
 
@@ -57,8 +67,8 @@ export function RoadmapTimeline({ lanes, asOfLabel, atlasUrl }: { lanes: Roadmap
       <div className="mt-4 space-y-2" role="group" aria-label="Filter the roadmap">
         <div className="flex flex-wrap gap-2" role="group" aria-label="By status">
           <Chip pressed={status === "all"} onClick={() => choose(() => setStatus("all"))} label="All statuses" count={all.filter((i) => matches(i, "all")).length} />
-          {roadmapStatuses.map((s) => (
-            <Chip key={s} pressed={status === s} onClick={() => choose(() => setStatus(s))} label={s} count={all.filter((i) => matches(i, s)).length} />
+          {roadmapStages.filter((s) => stageLabels[s]).map((s) => (
+            <Chip key={s} pressed={status === s} onClick={() => choose(() => setStatus(s))} label={stageLabels[s]!} count={all.filter((i) => matches(i, s)).length} />
           ))}
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="By product area">
@@ -77,7 +87,7 @@ export function RoadmapTimeline({ lanes, asOfLabel, atlasUrl }: { lanes: Roadmap
         </div>
       </div>
 
-      <Timeline orientation="responsive" className="mt-4" aria-label="GitGuardian roadmap by target quarter">
+      <Timeline orientation="responsive" className="mt-4" aria-label={label}>
         {lanes.map((lane, index) => {
           const items = lane.items.filter((item) => matches(item));
           const open = expanded[lane.key] ?? false;
@@ -100,18 +110,24 @@ export function RoadmapTimeline({ lanes, asOfLabel, atlasUrl }: { lanes: Roadmap
                     {visible.map((item, i) => (
                       <li key={item.id} className="roadmap-card rounded-lg border border-border bg-card p-3 transition-colors hover:border-foreground/30" style={{ "--i": i } as CSSProperties}>
                         <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant={statusBadge[item.status]}>{item.status}</Badge>
+                          <Badge variant={stageBadge[item.stage]}>{stageLabels[item.stage] ?? item.stage}</Badge>
                           <span className="font-semibold">{item.title}</span>
                         </div>
                         <p className="mt-1">{item.summary}</p>
+                        {changes[item.id] && (
+                          <p className="mt-1 text-sm font-medium">
+                            <span className="text-muted-foreground">Since last check: </span>
+                            {changes[item.id]}
+                          </p>
+                        )}
                         <p className="mt-1 text-muted-foreground">
                           {[item.area, item.target && item.target !== lane.label ? `Target ${item.target}` : null].filter(Boolean).join(" · ")}
                           {item.area || (item.target && item.target !== lane.label) ? ". " : ""}
                           {item.buyerNote}
                         </p>
-                        {item.owner === "secret-scanning-atlas" && (
-                          <a className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring" href={atlasUrl}>
-                            Track in Secret Scanning Atlas
+                        {item.handoff && (
+                          <a className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring" href={item.handoff.href}>
+                            {item.handoff.label}
                           </a>
                         )}
                       </li>
