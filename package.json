@@ -20,7 +20,8 @@
     "export:feed": "UPDATE_INCIDENT_FEED_EXPORT=1 vitest run lib/incident-feed-export.test.ts",
     "feeds:review": "node scripts/review-market-feed.mjs",
     "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts",
-    "roadmap:diff": "node --experimental-strip-types scripts/roadmap-diff.mjs"
+    "roadmap:diff": "node --experimental-strip-types scripts/roadmap-diff.mjs",
+    "export:customer-references": "UPDATE_CUSTOMER_REFERENCE_EXPORT=1 vitest run lib/customer-reference-export.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
