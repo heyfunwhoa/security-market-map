@@ -72,7 +72,14 @@ describe("catalog integrity", () => {
 
   it("reserves verified for an independent public standard", () => {
     const verified = catalog.claims.filter((claim) => claim.verificationStatus === "verified");
-    expect(verified.map((claim) => claim.id).sort()).toEqual(["claim-owasp-nhi", "claim-owasp-nhi-top10"]);
+    expect(verified.map((claim) => claim.id).sort()).toEqual([
+      "claim-owasp-aisvs-bounded-actions",
+      "claim-owasp-asvs5-secrets",
+      "claim-owasp-llm02-2026",
+      "claim-owasp-llm03-2026",
+      "claim-owasp-nhi",
+      "claim-owasp-nhi-top10",
+    ]);
     expect(verified.every((claim) => claim.sourceType === "standard")).toBe(true);
     const vendorClaim = catalog.claims.find((claim) => claim.id === "claim-vault-dynamic");
     expect(vendorClaim?.verificationStatus).toBe("vendor_published");
