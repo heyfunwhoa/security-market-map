@@ -527,7 +527,7 @@ export const vendors: Vendor[] = [
     positioning:
       "GitGuardian helps security and engineering teams find exposed credentials across code, collaboration tools, registries and developer machines. It also monitors public leaks, inventories non-human identities and routes findings to the people who can remediate them.",
     primaryCategoryIds: ["secrets-detection"],
-    adjacentCategoryIds: ["software-supply-chain"],
+    adjacentCategoryIds: ["software-supply-chain", "nhi"],
     identityScopes: ["nhi"],
     verificationStatus: "research_candidate",
     openQuestions: ["Which sources need historical, scheduled or real-time scanning?", "Who owns an exposed credential, and which team can safely replace it?", "Which integrations and limits apply to the proposed plan and deployment?"],
@@ -1456,7 +1456,7 @@ export const products: Product[] = [
     name: "GitGuardian",
     positioning: "GitGuardian scans authorized internal sources, attributes public exposures to a company and connects secret incidents with identity and vault context.",
     primaryCategoryIds: ["secrets-detection"],
-    adjacentCategoryIds: ["software-supply-chain"],
+    adjacentCategoryIds: ["software-supply-chain", "nhi"],
     deployment: ["saas", "self_hosted"],
     identityScopes: ["nhi"],
     availability: "unknown",

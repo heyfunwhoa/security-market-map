@@ -5,6 +5,7 @@ const reviewed = "2026-12-02";
 const evidence = [
   {
     key: "git",
+    capabilityId: "cap-secret-discovery",
     title: "Connected Git repositories",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/overview#version-control-systems-vcs",
     section: "Version control",
@@ -13,6 +14,7 @@ const evidence = [
   },
   {
     key: "gerrit",
+    capabilityId: "cap-secret-discovery",
     title: "Gerrit",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/vcs-integrations/gerrit",
     section: "Scanning coverage",
@@ -21,6 +23,7 @@ const evidence = [
   },
   {
     key: "containers",
+    capabilityId: "cap-secret-discovery",
     title: "Container images",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/overview#container-registries",
     section: "Container registries",
@@ -29,6 +32,7 @@ const evidence = [
   },
   {
     key: "packages",
+    capabilityId: "cap-secret-discovery",
     title: "Package artifacts",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/overview#package-registries",
     section: "Package registries",
@@ -37,6 +41,7 @@ const evidence = [
   },
   {
     key: "messaging",
+    capabilityId: "cap-secret-discovery",
     title: "Chat and shared files",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/overview#messaging--collaboration",
     section: "Messaging and collaboration",
@@ -45,6 +50,7 @@ const evidence = [
   },
   {
     key: "docs",
+    capabilityId: "cap-secret-discovery",
     title: "Wikis and documents",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/overview#documentation",
     section: "Documentation",
@@ -53,6 +59,7 @@ const evidence = [
   },
   {
     key: "drives",
+    capabilityId: "cap-secret-discovery",
     title: "Cloud drives",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/overview#file-storage",
     section: "File storage",
@@ -61,6 +68,7 @@ const evidence = [
   },
   {
     key: "s3",
+    capabilityId: "cap-secret-discovery",
     title: "Object storage",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/file-storage-integrations/aws-s3",
     section: "Scan capabilities and self-hosting",
@@ -69,6 +77,7 @@ const evidence = [
   },
   {
     key: "tickets",
+    capabilityId: "cap-secret-discovery",
     title: "Tickets and project work",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/overview#ticketing--project-management",
     section: "Ticketing and project management",
@@ -77,6 +86,7 @@ const evidence = [
   },
   {
     key: "custom",
+    capabilityId: "cap-secret-discovery",
     title: "Custom content",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/bring-your-own-sources",
     section: "Overview and ingestion",
@@ -85,6 +95,7 @@ const evidence = [
   },
   {
     key: "cli",
+    capabilityId: "cap-secret-discovery",
     title: "Files and build inputs",
     url: "https://docs.gitguardian.com/ggshield-docs/reference/secret/scan/overview",
     section: "Scan subcommands",
@@ -93,6 +104,7 @@ const evidence = [
   },
   {
     key: "ci",
+    capabilityId: "cap-secret-discovery",
     title: "CI pipelines and Git hooks",
     url: "https://docs.gitguardian.com/ggshield-docs/integrations/overview",
     section: "CI/CD integrations and Git hooks",
@@ -101,6 +113,7 @@ const evidence = [
   },
   {
     key: "device",
+    capabilityId: "cap-secret-discovery",
     title: "Workstation files and configuration",
     url: "https://docs.gitguardian.com/endpoint-protection/home#why-securing-your-endpoints-matter",
     section: "Endpoint protection overview",
@@ -133,6 +146,7 @@ const evidence = [
   },
   {
     key: "identity",
+    capabilityId: "cap-nhi-inventory",
     title: "IAM, identity and SaaS inventory",
     url: "https://docs.gitguardian.com/nhi-governance/integrate-your-sources#cloud-iam-integrations",
     section: "Cloud IAM, identity providers and SaaS providers",
