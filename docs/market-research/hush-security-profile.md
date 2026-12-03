@@ -28,7 +28,29 @@ Hush Security is the company. Its platform combines machine identity discovery a
 | WRITER | Used runtime evidence to check legacy AWS and GCP credentials during standardization on Infisical. | Evidence for migration verification and coexistence. Ongoing enforcement scope is Unknown. [S8] |
 | K Health | Used Hush for continuous NHI visibility and governance in a stack that included GitLab, Kubernetes, AWS, GCP, Akeyless and 1Password. | Implementation breadth varies by integration. Independently measured outcomes are Unknown. [S9] |
 
-## Alternatives and pilot
+## Architecture and release coverage
+
+Discovery can tell a team what it should govern. A workload access controller or agent gateway can enforce policy on a connected path. The September release notes describe each as a separate deployment concern. [S11]
+
+| Layer | Documented coverage | Boundary to verify |
+| --- | --- | --- |
+| Agent and MCP discovery | The September release surfaced agent activity from AWS AgentCore, Bedrock and Google Vertex AI. Managed endpoint discovery via MDM was beta at that release. | Which integration supplies each observation? Confirm present endpoint support, refresh lag and coverage of unmanaged devices. |
+| NHI discovery | September notes describe GA for Active Directory discovery, an Auth0 discovery source and phase-one Linear ticketing. | Check object-level coverage and privileges per connector. Ticketing does not establish discovery coverage inside Linear. |
+| Agent registration and delegation | Hush describes using workforce sign-in for personal agents and existing runtime identity for hosted agents, including AWS IAM roles, Kubernetes service accounts, SPIFFE IDs and Entra Agent IDs. It describes OIDC and OAuth token exchange and says it can preserve identity across delegation hops. [S5] | Identify the initial trust anchor, the downstream identity and who can revoke access at each hop. Ask which combinations are implemented today. |
+| Gateway enforcement | The September release describes a Kubernetes on-premises deployment option, application-level defaults for tool access, consent controls and Terraform support for gateway policy resources. | Verify how traffic is enrolled, whether direct access remains possible and how a deny, outage or rollback affects the workflow. |
+| Workload access | The Gemini integration shows one target where federation can authenticate Hush upstream and the workload can receive a short-lived downstream key. [S6] | Ask how other connectors handle existing credentials, issuance, expiry and revocation. Treat this as a connector example. |
+
+### Where Hush enters a shortlist
+
+| Buyer already has | Why Hush may enter | Decision that clarifies overlap |
+| --- | --- | --- |
+| GitGuardian | GitGuardian documents NHI inventory and owner attribution alongside its broader secrets detection motion. [S12] | On the same workload, compare inventory quality, runtime usage evidence, cleanup ownership and support for issuing and enforcing new access. |
+| Vault or cloud-native federation | Vault's database engine can create leased database credentials. Hush may coexist with a vault during migration or add policy across more of the workflow. [S6] [S8] [S13] | Compare one workload on the same target. Measure credential lifetime, changes required, policy ownership and rollback. |
+| Runlayer or a platform-native agent gateway | Runlayer publicly positions around enterprise agent connectivity and governance. The potential overlap is controlling access to tools. [S14] | Compare the same delegated action across the same agent, tool and downstream resource. Check identity attribution and policy decisions for each hop. |
+
+Hush advertises a free entry point for discovery and agent gateway use. Paid conversion, enterprise entitlements and pricing are Unknown. The sales hypothesis is that discovery can lead to a funded reduction in standing access, or an agent rollout can create a direct requirement for policy enforcement. The published customer cases show these are plausible paths. Their frequency and win rates are Unknown. [S7] [S8] [S9] [S15]
+
+## Pilot design
 
 - **Exposure scanning:** Keep existing repo and CI coverage in the evaluation. Compare finding location, runtime use and owner attribution as separate outputs. Source-level detector parity is Unknown.
 - **Vaults and native workload identity:** Evaluate whether the existing vault or cloud federation can already issue scoped access for the target workflow. Hush may complement the vault during migration or replace standing access for supported paths. Required changes and costs remain workload-specific.
@@ -38,7 +60,7 @@ For a pilot, choose one cloud workload and one agent workflow. Define the expect
 
 ## Source and review record
 
-Each source is primary, Hush-published, and checked on 2026-12-03. Confidence applies to the scoped statement in the identified section. Customer results are vendor-published. Implementation testing and independent corroboration are pending. Paraphrases only. Publication dates are Unknown where the source has no clear date.
+Each source is primary, originally published by the named vendor, and checked on 2026-12-03. Confidence applies to the scoped statement in the identified section. Customer results are vendor-published. Implementation testing and independent corroboration are pending. Paraphrases only. Publication dates are Unknown where the source has no clear date.
 
 | ID | Original source and section | Type | Publication date | Scope |
 | --- | --- | --- | --- | --- |
@@ -52,5 +74,10 @@ Each source is primary, Hush-published, and checked on 2026-12-03. Confidence ap
 | S8 | [WRITER, Infisical migration case](https://www.hush.security/case-studies/provable-by-default-how-writer-closed-the-book-on-its-move-to-infisical/) | Customer story | Unknown | Runtime evidence supporting migration |
 | S9 | [K Health, Architectural Challenge](https://www.hush.security/case-studies/establishing-complete-identity-governance-how-k-health-built-a-proactive-non-human-identity-program/) | Customer story | Unknown | Stack and NHI visibility and governance use case |
 | S10 | [Trust Center, Security Overview](https://trust.hush.security/) | Trust center | Unknown | Vendor-reported certifications and examination scope |
+| S11 | [September 2026 release notes, Agentic and NHI sections](https://docs.hush.security/knowledgebase/docs/release-notes/2026/09-2026) | Hush technical release notes | 2026-09 (month) | Connector changes, MDM beta, gateway deployment and policies |
+| S12 | [GitGuardian, Discover your NHIs](https://docs.gitguardian.com/nhi-governance/discover-your-nhis) | GitGuardian technical documentation | Unknown | NHI inventory and owner attribution |
+| S13 | [HashiCorp Vault, database dynamic secrets](https://developer.hashicorp.com/vault/tutorials/db-credentials/database-secrets) | HashiCorp technical documentation | Unknown | Dynamic leased database credentials |
+| S14 | [Runlayer, product overview](https://www.runlayer.com/) | Runlayer product page | Unknown | Enterprise agent connectivity and governance positioning |
+| S15 | [Hush Free Tier, Agent Gateway and Discovery](https://www.hush.security/free-tier/) | Hush product page | Unknown | Public free-tier entry points |
 
 **Catalog disposition.** The existing SACR inventory mentions Hush. Searches found no Hush vendor or product record in `lib/data` and no matching issue or PR title/body. Use the existing identity taxonomy for a future vendor/product review. The map profile, typed claims, standalone comparison and detector evidence are deferred pending their applicable reviews. A correction can update or revert this research document through a reviewed PR.
