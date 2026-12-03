@@ -23,7 +23,7 @@ Compare the proposed wording with a specific claim ID or record a coverage gap. 
 | Duplicate, patch or routine change | Record the reason in the review. | `dismissed` |
 | The scope or evidence is unclear | Record the question and retain it for another review. | `new` |
 
-For GitGuardian, a SaaS release establishes the SaaS date. Check the self-hosted release before claiming parity. The [official feed directory](https://docs.gitguardian.com/platform/feeds) also lists the CLI, SDK, extension and Scout chart release streams. Check a component feed when a version or dependency matters. Review detector-engine changes in Detector Coverage Atlas.
+For GitGuardian, a SaaS release establishes the SaaS date. Check the self-hosted release before claiming parity. The [official feed directory](https://docs.gitguardian.com/platform/feeds) also lists the CLI, SDK, extension and Scout chart release streams. Check a component feed when a version or dependency matters. Route detector-engine changes and technical scanning-source changes to Secret Scanning Atlas. Use its [source comparison](https://detector-coverage-atlas.vercel.app/connectors/compare) for affected scan operations. Stack Atlas owns the company summary, packaging and identity-inventory guides.
 
 ### Triage on the bot branch
 

@@ -15,13 +15,9 @@ describe("GitGuardian source guide evidence", () => {
       expect(guideSources.find((s) => s.id === claim?.sourceId)?.url).toBe(g.url);
     }
   });
-  it("distinguishes Slack content from inventory and preserves disputed scan cadences", () => {
-    const guide = (slug: string) => gitguardianGuides.find((g) => g.slug === slug)!;
-    expect(guide("slack-messages").group).not.toBe(guide("inventory-slack").group);
-    for (const slug of ["jira-cloud", "public-docker-hub"]) {
-      expect(guide(slug).also).toContain("/overview");
-      expect(guide(slug).limit.toLowerCase()).toContain("overview");
-    }
+  it("keeps the platform inventory guides in this profile", () => {
+    expect(gitguardianGuides.every((guide) => guide.group === "NHI inventory and identity context")).toBe(true);
+    expect(gitguardianGuides.some((guide) => guide.slug === "inventory-slack")).toBe(true);
     expect(guideClaims.find((c) => c.id.endsWith("-inventory-aws-secrets-manager"))?.capabilityId).toBeNull();
   });
 });

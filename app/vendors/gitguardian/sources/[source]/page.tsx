@@ -25,7 +25,7 @@ export default async function Page({ params }: Props) {
   return <main className="mx-auto max-w-3xl px-4 py-10">
     <nav aria-label="Breadcrumb" className="flex flex-wrap gap-x-4 text-sm text-primary underline">
       <Link className="inline-flex min-h-11 items-center" href="/vendors/gitguardian#platform-coverage">GitGuardian</Link>
-      <Link className="inline-flex min-h-11 items-center" href={guideIndex}>All source guides</Link>
+      <Link className="inline-flex min-h-11 items-center" href={guideIndex}>All inventory guides</Link>
     </nav>
     <p className="mt-5 text-sm text-muted-foreground">{guide.group}</p>
     <h1 className="mt-1 text-3xl font-semibold">{guide.name}</h1>

@@ -31,15 +31,12 @@ export const guideClaims: Claim[] = gitguardianGuides.map((guide) => {
     };
     sourcesByUrl.set(guide.url, source);
   }
-  const inventory = guide.group === "NHI inventory and identity context";
-  // Vault and CI collectors can enumerate keys without identifying any non-human principals.
-  const identities = inventory && guide.url.includes("/nhi-governance/");
-  const endpoint = guide.slug === "workstation" || guide.slug.startsWith("ai-");
-  const cli = guide.slug.startsWith("cli-") || guide.slug.startsWith("ci-") || guide.slug.startsWith("editor-");
+  // Vault and CI collectors can enumerate keys without identifying non-human principals.
+  const identities = guide.url.includes("/nhi-governance/");
   return {
     id: "claim-gg-source-" + guide.slug, statement: guide.name + " · " + guide.scope + " " + guide.mode + ".",
-    subjectType: "product", subjectId: endpoint ? "gitguardian-developer-endpoint" : cli ? "ggshield" : "gitguardian",
-    capabilityId: inventory ? (identities ? "cap-nhi-inventory" : null) : "cap-secret-discovery",
+    subjectType: "product", subjectId: "gitguardian",
+    capabilityId: identities ? "cap-nhi-inventory" : null,
     polarity: "asserts", sourceId: source.id, sourceUrl: source.url, sourceType: "official_docs",
     observedAt: guide.reviewedAt, lastCheckedAt: guide.reviewedAt, publishedAt: null, effectiveFrom: null, effectiveTo: null,
     confidence: "medium", verificationStatus: "vendor_published", conflictsWith: [], notes: guide.limit,
