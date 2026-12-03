@@ -1,7 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { gitguardianGuides, guideClaims, guideSources } from "./gitguardian-source-guides";
+import { gitguardianBuyerQuestions } from "./data/gitguardian-profile";
+import { catalog, sourceById } from "./catalog";
 
 describe("GitGuardian source guide evidence", () => {
+  it("links pilot questions to current GitGuardian claims and available inventory guides", () => {
+    const ids = gitguardianBuyerQuestions.map((item) => item.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const item of gitguardianBuyerQuestions) {
+      expect(item.claimIds.length).toBeGreaterThan(0);
+      for (const id of item.claimIds) {
+        const claim = catalog.claims.find((entry) => entry.id === id);
+        expect(claim, id).toMatchObject({ subjectId: "gitguardian", verificationStatus: "vendor_published" });
+        expect(sourceById(claim!.sourceId)?.url).toBe(claim!.sourceUrl);
+      }
+      if (item.guideSlug) expect(gitguardianGuides.some((guide) => guide.slug === item.guideSlug)).toBe(true);
+    }
+  });
   it("gives every guide a distinct route, usable evidence and an evaluation question", () => {
     expect(new Set(gitguardianGuides.map((g) => g.slug)).size).toEqual(gitguardianGuides.length);
     for (const g of gitguardianGuides) {

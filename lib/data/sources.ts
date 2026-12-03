@@ -2,6 +2,14 @@ import type { Source } from "../schema";
 
 export const sources: Source[] = [
   {
+    id: "src-gitguardian-orange-business", title: "How Orange Business used a GitLab pre-receive hook",
+    publisher: "GitGuardian", author: "Soujanya Ain", sourceType: "customer_story", publishedAt: "2025-12-04",
+    retrievedAt: "2026-12-03", volatility: "moderate",
+    url: "https://blog.gitguardian.com/how-orange-business-transformed-secrets-security-with-a-prevention-first-approach/",
+    canonicalUrl: "https://blog.gitguardian.com/how-orange-business-transformed-secrets-security-with-a-prevention-first-approach/",
+    excerpt: "GitGuardian's account of the Orange Business rollout attributes a reduction in new GitLab secret leaks to a server-side pre-receive hook.",
+  },
+  {
     id: "src-gitguardian-inhabit", title: "Inhabit’s head of development on public and private repository monitoring",
     publisher: "GitGuardian", sourceType: "customer_story", publishedAt: null,
     retrievedAt: "2026-12-02", volatility: "moderate",
