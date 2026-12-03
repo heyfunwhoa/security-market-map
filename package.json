@@ -19,7 +19,8 @@
     "export:stix": "node --experimental-strip-types scripts/export-stix.ts",
     "export:feed": "UPDATE_INCIDENT_FEED_EXPORT=1 vitest run lib/incident-feed-export.test.ts",
     "feeds:review": "node scripts/review-market-feed.mjs",
-    "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts"
+    "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts",
+    "roadmap:diff": "node --experimental-strip-types scripts/roadmap-diff.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
