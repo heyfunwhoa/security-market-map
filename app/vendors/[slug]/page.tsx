@@ -1,4 +1,4 @@
-import { GitGuardianPlatformProfile } from "@/components/gitguardian-platform-profile";
+import { GitGuardianBuyerQuestions, GitGuardianPlatformProfile } from "@/components/gitguardian-platform-profile";
 import { CompanyResearchGaps, companyResearchGaps } from "@/components/company-research-gaps";
 import { productDestination } from "@/lib/product-destination";
 import { productComparisonUrl, shortlistUrl } from "@/lib/landscape-shortlist";
@@ -114,7 +114,10 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           research starting point, not a certified coverage claim.
         </p>
       ) : null}
-      {vendor.id === "gitguardian" && <GitGuardianPlatformProfile />}
+      {vendor.id === "gitguardian" && <>
+        <GitGuardianBuyerQuestions />
+        <GitGuardianPlatformProfile />
+      </>}
       {gaps && <a href="#research-gaps" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Research gaps</a>}
       {products.length > 1 && <nav aria-label="Find a product on this company page" className="mt-4" data-print="hide">
         <details className="rounded-lg border border-border bg-card px-4">
@@ -308,7 +311,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl">Customer stories</h2>
+        <h2 id="customer-stories" className="scroll-mt-24 text-2xl">Customer stories</h2>
         {stories.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">
             None seeded. Vendor-published stories are not implied, and no customer logos were added to fill the page.

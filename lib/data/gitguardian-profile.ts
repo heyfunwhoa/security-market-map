@@ -4,6 +4,60 @@ const reviewed = "2026-12-02";
 
 const evidence = [
   {
+    key: "gitlab-history",
+    checkedAt: "2026-12-03",
+    title: "GitLab repository history",
+    url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/vcs-integrations/gitlab#historical-scanning",
+    section: "Historical scanning",
+    statement: "The GitLab integration scans a project's history within the configured perimeter. Teams can request a historical scan for selected projects.",
+    caveat: "Check project inclusion, history limits and any errors reported for the run.",
+  },
+  {
+    key: "ci-commit-scope",
+    checkedAt: "2026-12-03",
+    title: "Commits inspected by ggshield in CI",
+    url: "https://docs.gitguardian.com/ggshield-docs/reference/secret/scan/ci",
+    section: "ggshield secret scan ci",
+    statement: "In CI, ggshield examines the pushed commits that triggered the pipeline.",
+    caveat: "A successful job leaves older commits outside that set unassessed.",
+  },
+  {
+    key: "gitlab-pre-receive",
+    checkedAt: "2026-12-03",
+    title: "Server-side push prevention",
+    url: "https://docs.gitguardian.com/ggshield-docs/integrations/git-hooks/pre-receive",
+    section: "Pre-receive hook",
+    statement: "On a GitLab server that supports custom hooks, administrators can use ggshield to reject a push containing a detected secret before the server accepts it.",
+    caveat: "This requires the server-side hook to be installed and active for the repository.",
+  },
+  {
+    key: "slack-perimeter",
+    checkedAt: "2026-12-03",
+    title: "Slack channel coverage",
+    url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/messaging-integrations/slack",
+    section: "Understanding scanning capabilities and extending coverage to private channels",
+    statement: "The Enterprise Slack integration monitors public channels and can monitor private channels where the app has been invited. Both history scans and new-message monitoring depend on the channel perimeter.",
+    caveat: "Slack API rate limits can affect history retrieval.",
+  },
+  {
+    key: "nhi-ownership",
+    checkedAt: "2026-12-03",
+    title: "Suggested and confirmed identity owners",
+    url: "https://docs.gitguardian.com/nhi-governance/discover-your-nhis",
+    section: "Ownership",
+    statement: "GitGuardian can suggest a credential owner from source metadata or incidents. The inventory distinguishes automatically suggested owners from manually assigned or confirmed owners.",
+    caveat: "The person who last edited a resource may be different from the team accountable for its service.",
+  },
+  {
+    key: "incident-remediation",
+    checkedAt: "2026-12-03",
+    title: "Remediating an exposed credential",
+    url: "https://docs.gitguardian.com/platform/getting-started/first-incident",
+    section: "Critical steps to remediating a compromised secret",
+    statement: "GitGuardian's remediation guidance includes identifying workloads that depend on the credential, testing the replacement and revoking the exposed credential.",
+    caveat: "A closed incident records a workflow decision. The issuer and the affected service supply evidence of the outcome.",
+  },
+  {
     key: "git",
     capabilityId: "cap-secret-discovery",
     title: "Connected Git repositories",
@@ -175,6 +229,53 @@ export const gitguardianEvidence = registerProductEvidence({
   prefix: "gg-profile", checked: reviewed,
   entries: evidence.map((row) => ({ ...row, productId: "gitguardian", publisher: "GitGuardian", type: "official_docs" })),
 });
+
+export const gitguardianBuyerQuestions = [
+  {
+    id: "historical-token",
+    question: "Would we find a token removed from the files six months ago?",
+    owner: "Application security",
+    proof: "Start with a GitLab personal access token whose original commit is still reachable. Ask for the project's enrollment, a completed history scan that included that commit, and a redacted occurrence showing the commit and file path.",
+    claimIds: ["claim-gg-profile-gitlab-history", "claim-gg-profile-ci-commit-scope"],
+  },
+  {
+    id: "push-prevention",
+    question: "Would a developer's next push be stopped?",
+    owner: "Developer platform",
+    proof: "Confirm the GitLab hosting model and which repositories have the hook. Ask for a redacted rejection from an approved test and the developer's successful retry after removing the test value. Baseline new leaks per month in those repositories.",
+    claimIds: ["claim-gg-profile-gitlab-pre-receive"],
+  },
+  {
+    id: "slack-exposure",
+    question: "Would we see a copy posted in a private Slack channel?",
+    owner: "Security operations and the Slack administrator",
+    proof: "Check the workspace, the app's membership in the specific channel, and the time it joined. Ask separately for a completed scan covering older messages and a redacted alert tied to a new message.",
+    claimIds: ["claim-gg-profile-slack-perimeter"],
+  },
+  {
+    id: "public-attribution",
+    question: "Why was a secret in a public repository linked to our company?",
+    owner: "Incident response",
+    proof: "Ask for the redacted public incident, its stated reason for association, and the issuing account. Record who confirmed whether the credential belongs to the company or to the developer personally.",
+    claimIds: ["claim-monitoring-mode-gitguardian-public-incident"],
+  },
+  {
+    id: "credential-owner",
+    question: "Who owns the token, and which workload still needs it?",
+    owner: "Platform engineering and the service owner",
+    proof: "Trace one occurrence to a matching vault record and a consuming workload. Check the plan and integrations that supplied those records. Have the service owner confirm responsibility and record any dependencies still unknown.",
+    claimIds: ["claim-gg-profile-workloads", "claim-gg-profile-nhi-ownership"],
+    guideSlug: "inventory-gitlab-ci",
+    guideLabel: "Inspect the GitLab CI inventory guide",
+  },
+  {
+    id: "revocation-evidence",
+    question: "Can we close the incident without breaking the service?",
+    owner: "Credential issuer and service owner",
+    proof: "Collect the incident timeline, a redacted issuer record confirming the old token was revoked, and a successful service check using the replacement. Record each outcome separately before closing the incident.",
+    claimIds: ["claim-gg-profile-incident-remediation", "claim-gitguardian-incident-revocation"],
+  },
+];
 
 export const gitguardianProfileSections = [
   {
