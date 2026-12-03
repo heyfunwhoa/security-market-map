@@ -564,6 +564,7 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-nist-agent-hijacking-2025",
+    lastCheckedAt: "2026-12-02",
     statement:
       "NIST AI 100-2 E2025 (Mar 2025) says that because agents can take actions using tools, attacks can let actors hijack agents to execute arbitrary code or exfiltrate data from the environment.",
     subjectType: "category",
@@ -574,7 +575,7 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2025-03-24",
     confidence: "high",
     notes:
-      "A taxonomy, not a requirement. A successor draft, SP 2400-102 E2026 (Nov 2026), is not used.",
+      "A taxonomy, not a requirement. A successor draft, SP 2400-102 E2026 (Nov 2026), is not used. The sentence is in the full PDF, section 3.5 Security of Agents, p. 54, not on the landing page; checked 2026-12-02. Stays in review: the catalog reserves verified for standards, and this is a NIST taxonomy filed as official docs.",
   },
   {
     ...base,
@@ -804,6 +805,8 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-owasp-llm02-2026",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-02",
     statement:
       "The OWASP GenAI LLM Top 10 2026 (Aug 2026) describes sensitive information disclosure as an LLM-integrated system exposing confidential, regulated, privileged or proprietary data through an unauthorized channel.",
     subjectType: "category",
@@ -814,11 +817,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2026-08-04",
     confidence: "high",
     notes:
-      "Community consensus list. CC BY-SA 4.0.",
+      "Community consensus list. CC BY-SA 4.0. Checked 2026-12-02 against the final/ source; release date 4 Aug 2026 per the repo README.",
   },
   {
     ...base,
     id: "claim-owasp-llm03-2026",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-02",
     statement:
       "The OWASP GenAI LLM Top 10 2026 (Aug 2026) describes excessive agency as the vulnerability that enables damaging actions in response to unexpected, ambiguous or manipulated LLM outputs.",
     subjectType: "category",
@@ -829,7 +834,7 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2026-08-04",
     confidence: "high",
     notes:
-      "Same definition as LLM06:2025, renumbered in 2026.",
+      "Same definition as LLM06:2025, renumbered in 2026. Checked 2026-12-02 against the final/ source; the repo README gives the release date as 4 Aug 2026.",
   },
   {
     ...base,
@@ -879,6 +884,8 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-owasp-aisvs-bounded-actions",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-02",
     statement:
       "OWASP AISVS 1.01 (2026) sets the control objective that autonomous and multi-agent systems execute only authorized, intended and bounded actions.",
     subjectType: "category",
@@ -889,7 +896,7 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "high",
     notes:
-      "The frontispiece gives only the year.",
+      "The frontispiece gives only the year. Checked 2026-12-02 against the C9 control objective.",
   },
   {
     ...base,
@@ -909,6 +916,8 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-owasp-asvs5-secrets",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-02",
     statement:
       "OWASP ASVS 5.0.0 (May 2025) requires verifying that a secrets management solution, such as a key vault, is used to securely create, store, control access to and destroy backend secrets.",
     subjectType: "category",
@@ -919,7 +928,7 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "high",
     notes:
-      "Level 2 requirement. The frontispiece gives only month and year. CC BY-SA 4.0.",
+      "Level 2 requirement. The frontispiece gives only month and year. CC BY-SA 4.0. Checked 2026-12-02 against requirement 13.3.1 in the v5.0.0 tag.",
   },
   {
     ...base,
@@ -954,6 +963,7 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-owasp-k8s-secrets-2025",
+    lastCheckedAt: "2026-12-02",
     statement:
       "The OWASP Kubernetes Top 10 (2025) lists secrets management failures, saying applications in clusters need secrets such as API keys and database credentials that must be managed securely.",
     subjectType: "category",
@@ -964,7 +974,7 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "medium",
     notes:
-      "The project says the 2025 list invites feedback and is not yet backed by data. Its license statement names CC BY-NC-SA 4.0 (non-commercial) inconsistently; rights review required.",
+      "The project says the 2025 list invites feedback and is not yet backed by data. Its license statement names CC BY-NC-SA 4.0 (non-commercial) inconsistently; rights review required. Wording checked 2026-12-02 and matches the K03 overview. Status held at needs review until the rights question is decided.",
   },
   {
     ...base,
