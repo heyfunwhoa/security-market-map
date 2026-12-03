@@ -20,13 +20,29 @@ Hush Security is the company. Its platform combines machine identity discovery a
 
 “Secretless” needs to be evaluated per hop. The Gemini documentation illustrates how a workload can avoid a stored long-lived credential and still receive a temporary API key. Hush’s platform FAQ describes operating alongside IAM and vaults. WRITER’s published case gives a concrete example of coexistence with Infisical. [S4] [S6] [S8]
 
-## What the customer stories establish
+## Positioning timeline
 
-| Customer | Workflow and reported outcome | Limit |
+| Period | Public message | Commercial interpretation |
 | --- | --- | --- |
-| Swimlane | Added runtime context to credential hunting and brought policy-based access into production after lab validation. Reported a triage example that took minutes instead of hours. | Single vendor-published customer example. Its Agent Gateway work was described as evaluation. [S7] |
-| WRITER | Used runtime evidence to check legacy AWS and GCP credentials during standardization on Infisical. | Evidence for migration verification and coexistence. Ongoing enforcement scope is Unknown. [S8] |
-| K Health | Used Hush for continuous NHI visibility and governance in a stack that included GitLab, Kubernetes, AWS, GCP, Akeyless and 1Password. | Implementation breadth varies by integration. Independently measured outcomes are Unknown. [S9] |
+| September 2025 baseline | Stealth launch led with replacing vault-managed static machine credentials with policy-based access. [S2] | The initial story centered on how workloads authenticate. |
+| May 2026 | The Free-Forever launch framed the problem as secrets-based attacks and offered runtime discovery, posture and identity-based access for NHIs and AI agents. [S16] | Discovery and a free starting point made the broader access story easier to evaluate. |
+| July 2026 | The Series A announcement led with the enterprise AI agent governance gap and explicitly kept existing NHIs and infrastructure in scope. [S3] | The headline moved toward an executive AI adoption problem. |
+| September 2026 | Release notes named separate agent discovery, gateway and Universal Access Management improvements. [S11] | A buyer could evaluate agent inventory, policy enforcement and workload access separately. |
+| November–December 2026 | Agent Identity Provider GA added registration, delegated access and audit. The homepage now leads with IAM for agents and organizes the platform around agents, NHIs and secretless access. [S5] [S17] | Agent identity is the current headline. Whether it is also the dominant paid entry point is Unknown. |
+
+The May release carries different page and dateline dates, so the timeline uses the month. The same applies to July and the November Agent Identity Provider release. This is a reconstruction from dated sources and the current homepage.
+
+## Customer profiles
+
+The public case-study library lists three named organizations as of 2026-12-03. The speakers below are the publicly credited customer voices. Purchasing authority and commercial terms are Unknown. [S18]
+
+| Customer / speaker | Trigger and environment | Hush deployment and published outcome | Evidence boundary |
+| --- | --- | --- | --- |
+| **Swimlane**, security automation. Michael Lyborg, CISO. | Custom credential hunting generated triage noise, ownership was scattered and rotation could disrupt workloads. | Used an eBPF sensor and API integrations for runtime evidence, then deployed policy-based access in production. One triage example went from hours to minutes. [S7] | Production workload access story. The Agent Gateway was being evaluated in the published case. |
+| **WRITER**, enterprise AI. Eric Freeman, CISO. | Wanted proof that workloads had stopped relying on legacy AWS/GCP credentials after standardizing on Infisical. | Connected nine platforms and installed a Kubernetes sensor. The case reports about 2,600 NHIs mapped in a day, with 129 long-lived secrets and 103 stale identities surfaced for retirement. [S8] | Migration verification and vault coexistence. Actual retirement totals and production agent enforcement are Unknown. |
+| **K Health**, virtual healthcare. Vincent Neiheisel, Director of Security. | Needed continuous visibility and accountable ownership in a regulated stack that included GitLab, Kubernetes, AWS, GCP and multiple secrets tools. | One engineer connected five named systems plus a Kubernetes sensor in about an hour. The case reports about 5,000 NHIs mapped after the initial 24-hour scan. [S9] | Discovery and prioritization at launch. Coverage percentages and time-to-value are vendor-reported for this deployment. |
+
+The homepage also quotes Moran Shalom (CISO) and Romantas Trumpa (DevSecOps Engineer). Treat these as testimonials. Employer and deployment scope were not established by the available text. The Series A announcement mentions additional unnamed Fortune 500 customers. [S3] [S17]
 
 ## Architecture and release coverage
 
@@ -79,5 +95,9 @@ Each source is primary, originally published by the named vendor, and checked on
 | S13 | [HashiCorp Vault, database dynamic secrets](https://developer.hashicorp.com/vault/tutorials/db-credentials/database-secrets) | HashiCorp technical documentation | Unknown | Dynamic leased database credentials |
 | S14 | [Runlayer, product overview](https://www.runlayer.com/) | Runlayer product page | Unknown | Enterprise agent connectivity and governance positioning |
 | S15 | [Hush Free Tier, Agent Gateway and Discovery](https://www.hush.security/free-tier/) | Hush product page | Unknown | Public free-tier entry points |
+
+| S16 | [Free-Forever announcement, plan and launch](https://www.hush.security/news/hush-security-launches-free-forever-plan-to-help-teams-stop-secrets-based-attacks/) | Hush press release | 2026-05 (month) | Launch positioning and free access |
+| S17 | [Hush homepage, positioning and customers](https://www.hush.security/) | Hush product page | Unknown | Current message hierarchy and testimonials |
+| S18 | [Hush case study archive](https://www.hush.security/resources/?type=case_studies) | Hush resource index | Unknown | Three publicly listed cases |
 
 **Catalog disposition.** The existing SACR inventory mentions Hush. Searches found no Hush vendor or product record in `lib/data` and no matching issue or PR title/body. Use the existing identity taxonomy for a future vendor/product review. The map profile, typed claims, standalone comparison and detector evidence are deferred pending their applicable reviews. A correction can update or revert this research document through a reviewed PR.
