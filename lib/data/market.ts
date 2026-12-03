@@ -525,12 +525,12 @@ export const vendors: Vendor[] = [
     formerNames: [],
     website: "https://www.gitguardian.com/",
     positioning:
-      "GitGuardian helps security teams find exposed credentials. Public Monitoring connects findings in public developer activity to the company using its developer, organization and other attribution signals.",
+      "GitGuardian helps security and engineering teams find exposed credentials across code, collaboration tools, registries and developer machines. It also monitors public leaks, inventories non-human identities and routes findings to the people who can remediate them.",
     primaryCategoryIds: ["secrets-detection"],
-    adjacentCategoryIds: ["software-supply-chain"],
+    adjacentCategoryIds: ["software-supply-chain", "nhi"],
     identityScopes: ["nhi"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Where is the incumbent scanner, and does the buyer need validity checks?"],
+    openQuestions: ["Which sources need historical, scheduled or real-time scanning?", "Who owns an exposed credential, and which team can safely replace it?", "Which integrations and limits apply to the proposed plan and deployment?"],
   }),
   vendor({
     id: "github",
@@ -1454,10 +1454,10 @@ export const products: Product[] = [
     slug: "gitguardian",
     vendorId: "gitguardian",
     name: "GitGuardian",
-    positioning: "GitGuardian’s Public Monitoring finds exposed secrets in public developer activity and gives security teams evidence connecting findings to their company.",
+    positioning: "GitGuardian scans authorized internal sources, attributes public exposures to a company and connects secret incidents with identity and vault context.",
     primaryCategoryIds: ["secrets-detection"],
-    adjacentCategoryIds: ["software-supply-chain"],
-    deployment: ["unknown"],
+    adjacentCategoryIds: ["software-supply-chain", "nhi"],
+    deployment: ["saas", "self_hosted"],
     identityScopes: ["nhi"],
     availability: "unknown",
     availabilityNote: "Public GitHub commits and Gists are generally available in Public Monitoring. Historical public Docker Hub image layer coverage has limited availability. Check the scope for each source.",
@@ -1667,6 +1667,18 @@ export const products: Product[] = [
 ];
 
 export const events: CatalogEvent[] = [
+  {
+    id: "evt-gitguardian-saas-20261125", vendorId: "gitguardian", date: "2026-11-25", kind: "availability_note",
+    title: "GitGuardian extends NHI Governance to every SaaS plan",
+    summary: "The Free plan includes inventory of up to 500 vaulted secrets. Growth adds Kubernetes and CI/CD sources and includes up to 5,000 secrets and 5,000 identities.",
+    sourceId: "src-gitguardian-saas-20261125",
+  },
+  {
+    id: "evt-gitguardian-saas-20261202", vendorId: "gitguardian", date: "2026-12-02", kind: "launch",
+    title: "GitGuardian adds incident creation for selected NHI policy breaches",
+    summary: "On SaaS, teams can route new breaches of selected policies to an incident owner. Tagging remains the default. Enabling the policy leaves earlier hygiene breaches in inventory.",
+    sourceId: "src-gitguardian-saas-20261202",
+  },
   {
     id: "evt-c1-rename",
     vendorId: "c1",

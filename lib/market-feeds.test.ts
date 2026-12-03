@@ -72,7 +72,7 @@ describe("mergeCandidates", () => {
       checkedAt: "2026-11-13",
       candidates: [{ title: "Older", date: "2026-11-12", url: "https://example.com/a", firstSeen: "2026-11-13", status: "dismissed" }],
     };
-    const { file, added } = mergeCandidates(feed, stored, items, "2026-11-23");
+    const { file, added } = mergeCandidates(feed, stored, [...items, ...items], "2026-11-23");
     expect(added.map((c) => c.url)).toEqual(["https://example.com/b"]);
     expect(file.candidates.map((c) => [c.url, c.status])).toEqual([
       ["https://example.com/b", "new"],
