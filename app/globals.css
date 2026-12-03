@@ -370,3 +370,16 @@
 @keyframes sa-hero-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes sa-hero-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes sa-hero-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+
+/* Roadmap timeline: cards settle in after a filter change (short stagger) and the Now
+   marker pings twice on load. Still by default; motion only when the
+   visitor allows it. */
+@media (prefers-reduced-motion: no-preference) {
+  .roadmap-card { animation: roadmap-card-in 220ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(min(var(--i, 0), 6) * 35ms); }
+  [data-slot="timeline-marker"][data-state="current"]::after {
+    content: ""; position: absolute; inset: 0; border-radius: 9999px; background: var(--primary);
+    animation: roadmap-now-ping 1.4s cubic-bezier(0, 0, .2, 1) 400ms 2 both;
+  }
+}
+@keyframes roadmap-card-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes roadmap-now-ping { from { opacity: .45; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }

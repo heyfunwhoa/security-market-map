@@ -72,7 +72,7 @@ function TimelineItem({
             )}
           />
         )}
-        <span className={cn("relative mt-1 size-3 rounded-full", markerClass[state])} />
+        <span data-slot="timeline-marker" data-state={state} className={cn("relative mt-1 size-3 rounded-full", markerClass[state])} />
       </span>
       <div className="min-w-0">{children}</div>
     </li>
