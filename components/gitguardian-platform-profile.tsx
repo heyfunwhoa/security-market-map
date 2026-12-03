@@ -46,6 +46,7 @@ export function GitGuardianPlatformProfile() {
         <a className="inline-flex min-h-11 items-center text-primary underline" href="https://detector-coverage-atlas.vercel.app/gitguardian">Compare detector coverage</a>
         <Link className="inline-flex min-h-11 items-center text-primary underline" href="/products/gitguardian-developer-endpoint">Explore endpoint protection</Link>
         <a className="inline-flex min-h-11 items-center text-primary underline" href="#change-log">What changed</a>
+        <a className="inline-flex min-h-11 items-center text-primary underline" href="#roadmap">What is planned</a>
       </nav>
     </section>
   );

@@ -2658,6 +2658,20 @@ export const sources: Source[] = [
       "Vendor changelog. ggshield and scan API results now drop secrets GitGuardian checked with the provider and found invalid, so AI hooks, git hooks and CI no longer block on them; valid and uncheckable secrets still block. On by default for SaaS workspaces with validity checks.",
   },
   {
+    id: "src-gitguardian-roadmap",
+    title: "GitGuardian product roadmap",
+    url: "https://docs.gitguardian.com/roadmap",
+    canonicalUrl: "https://docs.gitguardian.com/roadmap",
+    publisher: "GitGuardian",
+    author: null,
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-03",
+    volatility: "fast",
+    excerpt:
+      "Vendor roadmap grouped as Ongoing, Next, Under Consideration and Released, with a product area and target quarter for most items. The page says it is informational only and that items may change or slip at GitGuardian's discretion. It shows no last-updated date. Plans are not shipped capabilities.",
+  },
+  {
     id: "src-ggshield-v1561-source",
     title: "ggshield v1.56.1 source code (GitGuardian/ggshield, MIT)",
     url: "https://github.com/GitGuardian/ggshield/tree/v1.56.1",
