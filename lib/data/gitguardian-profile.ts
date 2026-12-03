@@ -81,8 +81,8 @@ const evidence = [
     title: "Tickets and project work",
     url: "https://docs.gitguardian.com/internal-monitoring/integrate-sources/overview#ticketing--project-management",
     section: "Ticketing and project management",
-    statement: "Jira Cloud and Jira Data Center support historical and real-time scans, including attachments. ServiceNow supports historical and scheduled checks and excludes ticket attachments.",
-    caveat: "Check which projects and records the connector can read.",
+    statement: "Both Jira connectors support historical scans and eligible attachments. Jira Data Center documents live webhooks. The Jira Cloud operating guide describes scheduled updates. ServiceNow checks records on a schedule and excludes attachments.",
+    caveat: "The overview labels Jira Cloud real-time. Confirm the cadence for the connected tenant against its operating guide.",
   },
   {
     key: "custom",

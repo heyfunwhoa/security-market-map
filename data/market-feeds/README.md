@@ -12,7 +12,7 @@ Only each item's title, date and link, plus `firstSeen` and `status`. The vendor
 
 When the weekly run finds new material and GitGuardian has pending candidates, its Actions run summary includes the worksheet. Follow the run link from the candidates PR.
 
-On the candidates branch, run `npm run feeds:review -- gitguardian-saas` (or another registered feed ID). The worksheet prints the current vendor summary, active claims, packaging and an edit form for each pending release. Pass the release URL as a second argument to revisit one decision. The command reads the checkout and does not write to the catalog.
+On the candidates branch, run `npm run feeds:review -- gitguardian-saas` (or another registered feed ID). Each release gets the relevant current record IDs and wording, any existing timeline event, and its saved disposition. Reviewed proposals in `reviews/<feed id>.json` name the operating guide, exact edit, scope and buyer impact. Other titles suggest up to three records to check. Pass the release URL as a second argument to revisit one decision. The command reads the checkout and does not write to the catalog.
 
 Compare the proposed wording with a specific claim ID or record a coverage gap. Open both the original release and the current operating guide. Record the plan, deployment, version, defaults, restrictions and why the change matters to a buyer. Use the worksheet in the review PR and choose a disposition:
 
@@ -27,7 +27,7 @@ For GitGuardian, a SaaS release establishes the SaaS date. Check the self-hosted
 
 ### Triage on the bot branch
 
-Make triage edits on `bot/market-feed-candidates` and merge that PR. Don't also set statuses in a separate branch or on `main`: both would edit the same candidates file and conflict. If triage does land elsewhere first, close the bot PR with a note pointing to that commit. The next run opens a fresh one.
+Keep triage edits on the existing bot PR. Each weekly refresh carries forward its saved statuses, draft edits, other files and PR description. A conflicting edit or competing push stops the refresh so the reviewer can reconcile or rerun it. Look up the most recent worksheet in [weekly runs](https://github.com/heyfunwhoa/security-market-map/actions/workflows/watch-market-feeds.yml).
 
 ### Keep the promotion bar consistent
 

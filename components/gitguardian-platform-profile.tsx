@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { GitGuardianSourceTable } from "./gitguardian-source-table";
+import { gitguardianGuides, guideIndex } from "@/lib/gitguardian-source-guides";
 import { gitguardianProfileSections } from "@/lib/data/gitguardian-profile";
 import { catalog } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
 
 export function GitGuardianPlatformProfile() {
+  const sample = ["connected-docker-hub", "public-docker-hub", "public-github-commits", "public-github-gists", "inventory-aws-secrets-manager"];
+  const rows = sample.flatMap((slug) => gitguardianGuides.filter((guide) => guide.slug === slug));
   return (
     <section aria-labelledby="platform-coverage" className="mt-8">
       <h2 id="platform-coverage" className="text-2xl">Where GitGuardian looks</h2>
@@ -11,6 +15,8 @@ export function GitGuardianPlatformProfile() {
         Start with where a credential lives. A connected repository, a public leak and a credential stored in a vault each lead to a different investigation.
         These are vendor-documented capabilities. Select an area to see the scan modes, limits and supporting guides.
       </p>
+      <GitGuardianSourceTable caption="GitGuardian source coverage examples" rows={rows}/>
+      <Link className="my-2 inline-flex min-h-11 items-center font-semibold text-primary underline" href={guideIndex}>Browse all {gitguardianGuides.length} GitGuardian source guides</Link>
       <div className="mt-4 divide-y rounded-xl border border-border bg-card px-4">
         {gitguardianProfileSections.map((section) => (
           <details key={section.title}>

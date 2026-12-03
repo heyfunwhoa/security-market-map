@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { ComparisonEvidence, ComparisonLimits } from "@/components/comparison-evidence";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cellAnchorId, EvidenceDotGrid } from "@/components/evidence-dot-grid";
 
 const PRESETS: {
   id: string;
@@ -369,6 +370,16 @@ export function CompareWorkbench({
         </p>
       ) : (
         <>
+        {/* Wider screens: overview first, then the full evidence table. Phones keep the cards below. */}
+        <div className="hidden md:block">
+          <EvidenceDotGrid
+            rows={rows}
+            productIds={selected}
+            productName={productName}
+            capabilityName={capabilityName}
+            caption={`${useCase.name} · ${asOf}. One dot per product and capability. Not a product ranking.`}
+          />
+        </div>
         <div
           role="region"
           aria-label="Product capability comparison"
@@ -408,7 +419,11 @@ export function CompareWorkbench({
                   {selected.map((id) => {
                     const cell = row.cells[id];
                     return (
-                      <td key={id} className="p-3">
+                      <td
+                        key={id}
+                        id={cellAnchorId(row.capabilityId, id)}
+                        className="scroll-mt-24 p-3 target:bg-muted target:outline-2 target:outline-ring"
+                      >
                         <StatusPill status={cellPillStatus(cell)} />
                         <p className="sr-only">
                           {cellStatusLabel(cellPillStatus(cell))}

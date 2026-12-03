@@ -1,5 +1,5 @@
 // Read-only worksheet for the candidate branch. The catalog supplies the current wording.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createServer } from "vite";
 
@@ -12,6 +12,8 @@ if (!feed) {
   process.exit(1);
 }
 const file = JSON.parse(readFileSync(resolve(directory, "candidates", feed.id + ".json"), "utf8"));
+const reviewPath = resolve(directory, "reviews", feed.id + ".json");
+const drafts = existsSync(reviewPath) ? JSON.parse(readFileSync(reviewPath, "utf8")) : {};
 const candidates = file.candidates.filter((item) => releaseUrl ? item.url === releaseUrl : item.status === "new");
 if (!candidates.length) {
   console.log(releaseUrl ? "Release URL absent from this candidate file." : "No pending releases in this checkout.");
@@ -33,11 +35,20 @@ try {
 
   console.log("# Release review for " + vendor.name);
   console.log("\n## Current profile in this checkout\n\n" + vendor.positioning);
-  for (const claim of claims) {
-    console.log("\n- " + claim.id + " · " + claim.statement + " (" + claim.sourceUrl + ")");
+  const pricing = catalog.pricing.filter((price) => products.has(price.productId));
+  const records = [...claims, ...pricing];
+  const ignored = new Set("the for with and you your from now add new release support supports available gitguardian can this secret secrets scan scanning".split(" "));
+  function tokens(text) {
+    return new Set(text.toLowerCase().match(/[a-z0-9]+/g)?.filter((word) => word.length >= 3 && !ignored.has(word)));
   }
-  for (const price of catalog.pricing.filter((item) => products.has(item.productId))) {
-    console.log("\n- " + price.id + " · " + price.statement + " " + price.caveats);
+  function nearby(title) {
+    const query = tokens(title);
+    return records.map((record) => {
+      const words = tokens(record.statement);
+      const overlap = [...query].filter((word) => words.has(word)).length;
+      return { record, overlap };
+    }).filter((item) => item.overlap > 0)
+      .sort((a, b) => b.overlap - a.overlap || a.record.id.localeCompare(b.record.id)).slice(0, 3).map((item) => item.record);
   }
 
   for (const item of candidates) {
@@ -47,15 +58,31 @@ try {
     const recorded = catalog.events.filter((event) => event.vendorId === vendor.id &&
       catalog.sources.some((source) => source.id === event.sourceId && source.url === item.url));
     if (recorded.length) console.log("\nAlready in the timeline: " + recorded.map((event) => event.id + " · " + event.title).join(", "));
-    console.log("\n| Review field | Editorial decision |\n| --- | --- |");
-    for (const field of [
-      "Profile section and current claim ID or gap",
-      "Proposed replacement or addition",
-      "Release and operating guide",
-      "Plan, deployment, version, default and limits",
-      "What changes for the buyer",
-      "Disposition: profile and timeline / profile only / dismiss / pending",
-    ]) console.log("| " + field + " | |");
+    const draft = drafts[item.url];
+    const relevant = draft ? draft.currentIds.map((id) => {
+      const row = records.find((record) => record.id === id);
+      if (!row) throw new Error("Editorial draft references missing profile record " + id);
+      return row;
+    }) : nearby(item.title);
+    console.log("\n**Saved candidate status** " + item.status);
+    console.log("\n### " + (draft?.section ?? "Possible profile matches to verify"));
+    if (!relevant.length) console.log("\nNo matching profile wording found. Check for a coverage gap.");
+    for (const record of relevant) {
+      const source = record.sourceUrl ?? catalog.sources.find((source) => source.id === record.sourceId)?.url;
+      console.log("\n- \`" + record.id + "\` " + record.statement + (source ? " <" + source + ">" : ""));
+    }
+    if (draft) {
+      console.log("\n**Proposed edit for review** " + draft.proposed);
+      console.log("\n**Operating guide** <" + draft.guide + ">");
+      console.log("\n**Scope and limits** " + draft.scope);
+      console.log("\n**Buyer impact** " + draft.impact);
+    } else {
+      console.log("\nOpen the release and verify the affected source guide, plan, deployment and limits before drafting new wording.");
+    }
+    console.log(recorded.length ? "\nTimeline entry exists. Review current wording and keep the existing event." :
+      "\nNo timeline entry cites this release. Consider a dated event if the change affects what a buyer can use or buy.");
+    console.log("\nReviewer decision: profile and timeline / profile only / dismiss / keep pending.");
+
   }
 } finally {
   await server.close();
