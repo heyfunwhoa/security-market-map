@@ -2,6 +2,28 @@ import type { Source } from "../schema";
 
 export const sources: Source[] = [
   {
+    id: "src-gitguardian-inhabit", title: "Inhabit’s head of development on public and private repository monitoring",
+    publisher: "GitGuardian", sourceType: "customer_story", publishedAt: null,
+    retrievedAt: "2026-12-02", volatility: "moderate",
+    url: "https://www.gitguardian.com/customer-stories/peerspot-review-from-joan-head-of-development",
+    canonicalUrl: "https://www.gitguardian.com/customer-stories/peerspot-review-from-joan-head-of-development",
+    excerpt: "In a PeerSpot review republished by GitGuardian, Joan Ging describes how her team used the platform.",
+  },
+  {
+    id: "src-gitguardian-saas-20261125", title: "GitGuardian extends NHI Governance to every SaaS plan",
+    url: "https://docs.gitguardian.com/releases/saas/2026/11/25/changelog",
+    canonicalUrl: "https://docs.gitguardian.com/releases/saas/2026/11/25/changelog",
+    publisher: "GitGuardian", sourceType: "official_docs", publishedAt: "2026-11-25",
+    retrievedAt: "2026-12-02", volatility: "fast", excerpt: "The Free plan includes inventory of up to 500 vaulted secrets. Growth adds Kubernetes and CI/CD sources and includes up to 5,000 secrets and 5,000 identities.",
+  },
+  {
+    id: "src-gitguardian-saas-20261202", title: "GitGuardian adds incident creation for selected NHI policy breaches",
+    url: "https://docs.gitguardian.com/releases/saas/2026/12/02/changelog",
+    canonicalUrl: "https://docs.gitguardian.com/releases/saas/2026/12/02/changelog",
+    publisher: "GitGuardian", sourceType: "official_docs", publishedAt: "2026-12-02",
+    retrievedAt: "2026-12-02", volatility: "fast", excerpt: "On SaaS, teams can route new breaches of selected policies to an incident owner. Tagging remains the default. Enabling the policy leaves earlier hygiene breaches in inventory.",
+  },
+  {
     id: "src-anzenna-ai-dlp",
     title: "Anzenna AI DLP",
     url: "https://www.anzenna.ai/usecases/ai-dlp/",

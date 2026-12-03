@@ -73,3 +73,10 @@ jobs:
             gh pr create --head "$BRANCH" --base main --title "Vendor release-feed candidates" --body-file "$RUNNER_TEMP/pr.md"
           fi
           gh workflow run ci.yml --ref "$BRANCH" || echo "::warning::Could not start CI on $BRANCH"
+      - name: Prepare GitGuardian profile review
+        if: github.ref == 'refs/heads/main' && steps.watch.outputs.added != '0'
+        run: |
+          if node -e 'const file = require("./data/market-feeds/candidates/gitguardian-saas.json"); process.exit(file.candidates.some(item => item.status === "new") ? 0 : 1)'; then
+            npm ci --ignore-scripts --no-audit --no-fund
+            npm run --silent feeds:review -- gitguardian-saas >> "$GITHUB_STEP_SUMMARY"
+          fi

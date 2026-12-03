@@ -10,16 +10,20 @@ Only each item's title, date and link, plus `firstSeen` and `status`. The vendor
 
 ## Reviewing a candidates PR
 
-For each item with `status: "new"`:
+When the weekly run finds new material and GitGuardian has pending candidates, its Actions run summary includes the worksheet. Follow the run link from the candidates PR.
 
-1. **Not notable:** set `status` to `"dismissed"`.
-2. **Notable** (a new product, capability area, integration, acquisition, or availability or default-behavior change; see the promotion bar below):
-   - Open the original link and read it.
-   - Register the source in `lib/data/sources.ts`.
-   - Add an event in `lib/data/market.ts` (`events`), using the vendor's id and an event kind. Write the summary in your own words.
-   - Set the candidate's `status` to `"promoted"`.
+On the candidates branch, run `npm run feeds:review -- gitguardian-saas` (or another registered feed ID). The worksheet prints the current vendor summary, active claims, packaging and an edit form for each pending release. Pass the release URL as a second argument to revisit one decision. The command reads the checkout and does not write to the catalog.
 
-Leave uncertain items as `"new"`. The next run keeps them, and it never overwrites a status you set.
+Compare the proposed wording with a specific claim ID or record a coverage gap. Open both the original release and the current operating guide. Record the plan, deployment, version, defaults, restrictions and why the change matters to a buyer. Use the worksheet in the review PR and choose a disposition:
+
+| Editorial decision | Change to the catalog | Candidate status |
+| --- | --- | --- |
+| A release changes what a buyer can use or buy | Update the current summary, claim or packaging. Cite the guide. Add one dated event citing the release. Check whether its source URL is already in the timeline. | `promoted` |
+| Evidence fills a gap about existing behavior | Update the current claim and its source. Add a review date and omit the release event. | `promoted` |
+| Duplicate, patch or routine change | Record the reason in the review. | `dismissed` |
+| The scope or evidence is unclear | Record the question and retain it for another review. | `new` |
+
+For GitGuardian, a SaaS release establishes the SaaS date. Check the self-hosted release before claiming parity. The [official feed directory](https://docs.gitguardian.com/platform/feeds) also lists the CLI, SDK, extension and Scout chart release streams. Check a component feed when a version or dependency matters. Review detector-engine changes in Detector Coverage Atlas.
 
 ### Triage on the bot branch
 
@@ -50,3 +54,10 @@ Checked for an official RSS or Atom feed. Revisit if one appears.
 If one feed can't be read, the run still collects the others and the workflow shows a warning naming the count. It fails only when no feed could be read. Check the run log for the failing feed id.
 
 A rate limit (HTTP 429) or server error gets one retry, waiting for the site's `Retry-After` (up to 60 seconds). A single item without a title, an https link or a date is skipped and logged; the feed fails only if every item is malformed.
+
+### GitGuardian review examples · December 2, 2026
+
+| Release | Earlier profile | Proposed current wording and buyer impact | Decision and sources |
+| --- | --- | --- | --- |
+| November 25, SaaS | No NHI plan limits recorded under Pricing signals. | Free inventories up to 500 vaulted secrets. Growth adds Kubernetes and CI/CD sources, with limits of 5,000 secrets and 5,000 identities. An evaluator can size a pilot against the applicable unit. | Update packaging and timeline. [Release](https://docs.gitguardian.com/releases/saas/2026/11/25/changelog) · [plan limits](https://docs.gitguardian.com/platform/user-account/plan-usage). |
+| December 2, SaaS | The profile documented revocation for supported credentials. It had no claim about creating an incident from a credential-hygiene policy. | A team can opt in to assigning new breaches through the existing incident workflow. Tagging is the default. Enabling incident creation leaves existing hygiene breaches in inventory. | Update the current workflow and timeline. [Release](https://docs.gitguardian.com/releases/saas/2026/12/02/changelog) · [policy settings and backlog behavior](https://docs.gitguardian.com/nhi-governance/turn-breaches-into-incidents). |

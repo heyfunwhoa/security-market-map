@@ -34,7 +34,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 ## Vendors (primary)
 
 - Truffle Security: Truffle Security builds TruffleHog for secrets detection. Forager lets a company review verified API keys associated with its email domain from public GitHub commits and npm releases.
-- GitGuardian: GitGuardian helps security teams find exposed credentials. Public Monitoring connects findings in public developer activity to the company using its developer, organization and other attribution signals.
+- GitGuardian: GitGuardian helps security and engineering teams find exposed credentials across code, collaboration tools, registries and developer machines. It also monitors public leaks, inventories non-human identities and routes findings to the people who can remediate them.
 - GitHub: GitHub, part of Microsoft, offers secret scanning and push protection. Its enterprise public monitoring can link credentials found elsewhere on public GitHub to the company through membership or a verified email domain.
 - Gitleaks: Open-source secret scanner. Detection only in this map. Validity verification is not asserted.
 - Cycode: Application security platform often shortlisted for secrets detection and ASPM. Scanner behavior is unverified in this seed.
