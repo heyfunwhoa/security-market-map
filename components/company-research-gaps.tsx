@@ -23,6 +23,7 @@ export const companyResearchGaps: Partial<Record<string, Gap[]>> = {
     {
       topic: "Pricing and support",
       question: "Which enterprise connections, provisioning features and support commitments are included in the proposed plan?",
+      sourceId: "src-descope-pricing",
     },
   ],
   workos: [
