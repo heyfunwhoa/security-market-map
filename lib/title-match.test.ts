@@ -75,6 +75,10 @@ describe("matchTitle", () => {
     ["Chief Privacy Officer", "privacy"],
     ["Founder & CEO", "ceo-founder"],
     ["Board Member", "board-audit-committee"],
+    ["Network Administrator", "it-operations"],
+    ["Systems Administrator", "it-operations"],
+    ["MIS Director", "cio"],
+    ["Chief Digital and Information Officer", "cio"],
   ])("%s → %s", (title, seatId) => {
     expect(top(title)).toBe(seatId);
   });
