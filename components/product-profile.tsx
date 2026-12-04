@@ -45,8 +45,7 @@ function ProofItem({ claim }: { claim: Claim }) {
 
 /**
  * Source-based product profile: where it fits, steps with their recorded proof, company context,
- * pilot questions and every source. Each statement comes from a recorded claim, event, story or price;
- * gaps say Unknown or "No recorded source".
+ * pilot questions and every source. Editorial budget hypotheses have their own label.
  */
 export function ProductProfile({
   product,
@@ -105,6 +104,12 @@ export function ProductProfile({
                 <dt className="font-semibold">Deployment</dt>
                 <dd className="mt-1">{fit.deployment}</dd>
               </div>
+              {fit.budgetHypothesis && (
+                <div>
+                  <dt className="font-semibold">Likely budget (hypothesis)</dt>
+                  <dd className="mt-1">{fit.budgetHypothesis}</dd>
+                </div>
+              )}
               <div>
                 <dt className="font-semibold">Analyst view</dt>
                 <dd className="mt-1">

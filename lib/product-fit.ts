@@ -1,10 +1,11 @@
 /**
  * "Where it fits" context for product research pages that use the regrouped layout.
- * Every line here restates a claim already recorded in the catalog; links go to vendor or product pages.
+ * Product descriptions restate catalog claims. Budget hypotheses are editorial and labeled separately.
  * Peer groupings describe deployment approach only. Sharing an approach does not make vendors direct competitors.
  */
 export type ProductFit = {
   deployment: string;
+  budgetHypothesis?: string;
   /** null when no analyst coverage is recorded; the page says so instead of leaving a gap. */
   analyst: { text: string; href: string; label: string } | null;
   peers: { approach: string; items: { name: string; href: string }[] }[];
@@ -12,6 +13,7 @@ export type ProductFit = {
 
 export const productFit: Record<string, ProductFit> = {
   "bay-platform": {
+    budgetHypothesis: "Start with Security Engineering’s AI security budget under the CISO. If controls are a condition for expanding an approved AI rollout, the CIO or CTO’s AI adoption program may fund Bay, with Security Engineering setting policy. Confirm which project pays and who signs. Public customer references leave both open.",
     deployment: "Agentless rollout: a short-lived collector delivered through the MDM or EDR already on the device, plus a decision on each agent action through the AI tool's own hook. No persistent agent, proxy or kernel driver, per Bay.",
     analyst: {
       text: "SACR places Bay in endpoint control and prevention zones 1–4 (posture, in-session enforcement, runtime visibility, intent) and calls it the strongest zone 1 option for credential exposure in agentic toolchains. SACR also notes a collector-only deployment runs in detection mode.",
