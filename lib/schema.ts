@@ -79,7 +79,13 @@ export const categoryGroupSchema = z.enum([
   "grc",
   "offensive",
   "platform",
+  "observability",
 ]);
+/**
+ * Market family a domain belongs to. Cybersecurity is the original and default family. Other
+ * families hold technology markets outside security; each one is added by a reviewed pilot (KRU-398).
+ */
+export const domainFamilySchema = z.enum(["cybersecurity", "observability-reliability"]);
 export const domainDepthSchema = z.enum(["evidenced", "mapped"]);
 export const eventKindSchema = z.enum([
   "acquisition",
@@ -118,7 +124,8 @@ export const categorySchema = z.object({
   adjacentCategoryIds: z.array(z.string()),
   domainIds: z.array(z.string().min(1)).min(1),
   exampleWorkflow: z.string().min(1),
-  flow: flowSchema,
+  /** Access-control walk-through. Required for categories in a cybersecurity domain (checked in catalogProblems). */
+  flow: flowSchema.optional(),
 });
 
 export const domainSchema = z.object({
@@ -128,6 +135,7 @@ export const domainSchema = z.object({
   charter: z.string().min(1),
   typicalOwner: z.string().min(1),
   budget: z.string().min(1),
+  family: domainFamilySchema.default("cybersecurity"),
   depth: domainDepthSchema,
   categoryIds: z.array(z.string()).min(1),
   neighborIds: z.array(z.string()),
@@ -142,7 +150,8 @@ export const vendorSchema = z.object({
   positioning: z.string().min(1),
   primaryCategoryIds: z.array(z.string()).min(1),
   adjacentCategoryIds: z.array(z.string()),
-  identityScopes: z.array(identityScopeSchema).min(1),
+  /** Required (non-empty) when a primary category sits in a cybersecurity domain (checked in catalogProblems). */
+  identityScopes: z.array(identityScopeSchema),
   verificationStatus: z.literal("research_candidate"),
   openQuestions: z.array(z.string().min(1)).min(1),
 });
@@ -166,7 +175,8 @@ export const productSchema = z.object({
   primaryCategoryIds: z.array(z.string()).min(1),
   adjacentCategoryIds: z.array(z.string()),
   deployment: z.array(deploymentSchema).min(1),
-  identityScopes: z.array(identityScopeSchema).min(1),
+  /** Required (non-empty) when a primary category sits in a cybersecurity domain (checked in catalogProblems). */
+  identityScopes: z.array(identityScopeSchema),
   availability: availabilitySchema,
   availabilityNote: z.string().min(1),
   officialUrl: z.string().url(),
@@ -608,6 +618,9 @@ export const budgetInputSchema = z.object({
 
 export type Category = z.infer<typeof categorySchema>;
 export type Domain = z.infer<typeof domainSchema>;
+/** Seed shape before parsing: family may be omitted and defaults to cybersecurity. */
+export type DomainInput = z.input<typeof domainSchema>;
+export type DomainFamily = z.infer<typeof domainFamilySchema>;
 export type Vendor = z.infer<typeof vendorSchema>;
 export type Product = z.infer<typeof productSchema>;
 export type Capability = z.infer<typeof capabilitySchema>;

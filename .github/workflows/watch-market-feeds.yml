@@ -27,9 +27,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+      - name: Load pending review decisions
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          retired=$(gh pr list --head bot/market-feed-candidates --base main --state all --limit 1 --json state,headRefOid --jq '.[0] | select(.state == "MERGED" or .state == "CLOSED") | .headRefOid')
+          RETIRED_REVIEW_HEAD="$retired" bash scripts/market-feed-branch.sh prepare
+          echo "RETIRED_REVIEW_HEAD=$retired" >> "$GITHUB_ENV"
       - name: Read feeds
         id: watch
         run: |
@@ -38,38 +47,40 @@ jobs:
           echo "added=$(sed -n 's/^FEED_CANDIDATES_ADDED=//p' watch.log)" >> "$GITHUB_OUTPUT"
           failures=$(sed -n 's/^FEED_FAILURES=//p' watch.log)
           if [ "${failures:-0}" != "0" ]; then echo "::warning::$failures feed(s) could not be read; see the log. Other feeds' candidates were still collected."; fi
-      - name: Open or update the candidates pull request
+      - name: Append unseen candidates to the review branch
         if: github.ref == 'refs/heads/main' && steps.watch.outputs.added != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          BRANCH: bot/market-feed-candidates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market-feeds/candidates
-          if git diff --staged --quiet; then
-            echo "No candidate changes"
+          bash scripts/market-feed-branch.sh publish
+      - name: Link the review to its pull request
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: bot/market-feed-candidates
+          ADDED: ${{ steps.watch.outputs.added }}
+        run: |
+          # Recover if a previous refresh pushed but PR creation failed.
+          if ! git ls-remote --exit-code --heads origin "refs/heads/$BRANCH" >/dev/null; then exit 0; fi
+          git fetch --quiet origin "refs/heads/$BRANCH"
+          if [ "$(git rev-parse FETCH_HEAD)" = "$RETIRED_REVIEW_HEAD" ]; then exit 0; fi
+          if git merge-base --is-ancestor FETCH_HEAD HEAD; then exit 0; fi
+          if git diff --quiet HEAD FETCH_HEAD -- data/market-feeds/candidates; then exit 0; fi
+          pr=$(gh pr list --head "$BRANCH" --base main --state open --json url --jq '.[0].url // empty')
+          if [ -z "$pr" ]; then
+            echo "Review new vendor releases against the current profile. Record decisions in the candidate files. See [review instructions](https://github.com/$GITHUB_REPOSITORY/blob/main/data/market-feeds/README.md) and [weekly worksheets](https://github.com/$GITHUB_REPOSITORY/actions/workflows/watch-market-feeds.yml)." > "$RUNNER_TEMP/pr.md"
+            pr=$(gh pr create --head "$BRANCH" --base main --title "Vendor release-feed candidates" --body-file "$RUNNER_TEMP/pr.md")
+          elif [ "$ADDED" = 0 ]; then
             exit 0
           fi
-          git checkout -B "$BRANCH"
-          git commit -m "Add vendor release-feed candidates"
-          git push --force origin "HEAD:refs/heads/$BRANCH"
-          {
-            echo "New items from watched vendor release feeds (\`data/market-feeds/feeds.json\`). Only title, date and link are stored."
-            echo
-            echo '```'
-            grep -v -E '^FEED_(CANDIDATES_ADDED|FAILURES)=' watch.log | head -n 60
-            echo '```'
-            echo
-            echo "**These are candidates, not published claims.** For each one, set \`status\` to \`dismissed\` or \`promoted\`. For a notable item, add an event in \`lib/data/market.ts\` with a registered source and a summary in your own words (see \`data/market-feeds/README.md\`)."
-            echo
-            echo "Run: $RUN_URL"
-          } > "$RUNNER_TEMP/pr.md"
-          pr=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
-          if [ -n "$pr" ]; then
-            gh pr edit "$pr" --body-file "$RUNNER_TEMP/pr.md"
-          else
-            gh pr create --head "$BRANCH" --base main --title "Vendor release-feed candidates" --body-file "$RUNNER_TEMP/pr.md"
+          echo "Candidate review: $pr" >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run ci.yml --ref "$BRANCH"
+      - name: Prepare GitGuardian profile review
+        if: github.ref == 'refs/heads/main' && steps.watch.outputs.added != '0'
+        run: |
+          if node -e 'const file = require("./data/market-feeds/candidates/gitguardian-saas.json"); process.exit(file.candidates.some(item => item.status === "new") ? 0 : 1)'; then
+            npm ci --ignore-scripts --no-audit --no-fund
+            npm run --silent feeds:review -- gitguardian-saas >> "$GITHUB_STEP_SUMMARY"
           fi
-          gh workflow run ci.yml --ref "$BRANCH" || echo "::warning::Could not start CI on $BRANCH"

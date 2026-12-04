@@ -18,7 +18,10 @@
     "context:mcp": "node scripts/context-mcp-server.mjs",
     "export:stix": "node --experimental-strip-types scripts/export-stix.ts",
     "export:feed": "UPDATE_INCIDENT_FEED_EXPORT=1 vitest run lib/incident-feed-export.test.ts",
-    "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts"
+    "feeds:review": "node scripts/review-market-feed.mjs",
+    "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts",
+    "roadmap:diff": "node --experimental-strip-types scripts/roadmap-diff.mjs",
+    "export:customer-references": "UPDATE_CUSTOMER_REFERENCE_EXPORT=1 vitest run lib/customer-reference-export.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -52,8 +55,8 @@
   },
   "overrides": {
     "zod": "$zod",
-    "minimatch@>=9.0.0 <11.0.1": "^11.0.4",
-    "glob": "^14.0.3",
+    "minimatch@>=9.0.0 <11.0.1": "^11.0.10",
+    "glob": "^14.0.7",
     "tsconfck": {
       "typescript": "npm:@typescript/typescript6@^6.0.2"
     }

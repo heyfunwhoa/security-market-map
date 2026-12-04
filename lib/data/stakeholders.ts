@@ -33,7 +33,20 @@ export const stakeholders: StakeholderInput[] = [
       "Does this land on IT's budget or security's?",
       "What does IT have to run or support after go-live?",
     ],
-    aliases: ["CIO", "Chief Information Officer", "VP IT", "Head of IT"],
+    aliases: [
+      "CIO",
+      "Chief Information Officer",
+      "VP IT",
+      "VP of IT",
+      "VP Information Technology",
+      "Head of IT",
+      "MIS Director",
+      "IS Director",
+      "Information Systems Director",
+      "Director of Information Systems",
+      "Chief Digital and Information Officer",
+      "CDIO",
+    ],
   },
   {
     id: "it-operations",
@@ -52,6 +65,11 @@ export const stakeholders: StakeholderInput[] = [
       "IT manager",
       "Help desk lead",
       "Corporate engineering",
+      "Systems administrator",
+      "Network administrator",
+      "LAN administrator",
+      "Infrastructure manager",
+      "Service desk manager",
     ],
   },
   {
@@ -211,6 +229,16 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
         evidence: "sourced",
         sourceIds: ["src-pain-ibm-panw-platform-2025"],
       },
+      {
+        pain: "Operationalizing AI now outranks cybersecurity on the CIO priority list",
+        evidence: "sourced",
+        sourceIds: ["src-persona-evanta-cio-2026"],
+      },
+      {
+        pain: "AI programs must show ROI, and few have met business goals yet",
+        evidence: "sourced",
+        sourceIds: ["src-persona-foundry-cio-2026"],
+      },
       { pain: "Security and IT budgets compete", evidence: "hypothesis" },
       { pain: "Every new tool adds support load", evidence: "hypothesis" },
     ],
@@ -235,7 +263,7 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
     ],
     bySize: sizes(absent(["cto", "it-operations"]), dedicated(), dedicated()),
     evidence: "sourced",
-    sourceIds: [S.ians],
+    sourceIds: [S.ians, "src-persona-bls-ooh-cism", "src-persona-onet-11-3021"],
   },
   {
     ...base,
@@ -288,7 +316,8 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
       dedicated(),
       dedicated(),
     ),
-    evidence: "hypothesis",
+    evidence: "sourced",
+    sourceIds: ["src-persona-onet-15-1244"],
   },
   {
     ...base,
@@ -304,6 +333,11 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
         pain: "Security spend rising without clear ROI",
         evidence: "practitioner_published",
         sourceIds: ["src-seg-hitch-2025-summary"],
+      },
+      {
+        pain: "Security budgets are mostly flat; under half grew in 2026",
+        evidence: "sourced",
+        sourceIds: ["src-pain-ians-budget-2026"],
       },
       {
         pain: "Budget pressure on security teams has leveled off but not reversed",
@@ -443,6 +477,11 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
         pain: "Personal accountability for cyber oversight in regulated sectors",
         evidence: "sourced",
         sourceIds: ["src-seg-nis2-article-20", "src-seg-dora-article-5"],
+      },
+      {
+        pain: "Cyber oversight is formally assigned to a named board committee and disclosed",
+        evidence: "sourced",
+        sourceIds: ["src-persona-rsm-item1c-2026", S.sec],
       },
       {
         pain: "Hard to judge security posture from management reports",
