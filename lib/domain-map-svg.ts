@@ -75,7 +75,7 @@ export function domainMapSvg({
   <text x="${margin}" y="112" font-size="40" font-weight="700" fill="#1f1b16">Identity and secrets, mapped with evidence.</text>
   <text x="${margin}" y="144" font-size="18" fill="#5b544b">${domains.length} domains · ${totalClaims} cited claims · as of ${escape(formatDate(asOf))}</text>
   ${tiles}
-  <text x="${margin}" y="${height - 32}" font-size="15" fill="#5b544b">Equal tile size. Not a ranking. Unknown stays Unknown. security-market-map.vercel.app/methodology</text>
+  <text x="${margin}" y="${height - 32}" font-size="15" fill="#5b544b">Equal tile size. Not a ranking. Unknown stays Unknown. stack.kristenaing.com/methodology</text>
 </svg>
 `;
 }
