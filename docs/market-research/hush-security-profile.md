@@ -34,13 +34,14 @@ The May release carries different page and dateline dates, so the timeline uses 
 
 ## Customer profiles
 
-The public case-study library lists three named organizations as of 2026-12-03. The speakers below are the publicly credited customer voices. Purchasing authority and commercial terms are Unknown. [S18]
+Four named customers have public case evidence as of 2026-12-03. The filtered case-study archive lists three. A separate Hush resource links the Kiloverse case PDF. The speakers below are the publicly credited customer voices. Purchasing authority and commercial terms are Unknown. [S18] [S22] [S23]
 
 | Customer / speaker | Trigger and environment | Hush deployment and published outcome | Evidence boundary |
 | --- | --- | --- | --- |
 | **Swimlane**, security automation. Michael Lyborg, CISO. | Custom credential hunting generated triage noise, ownership was scattered and rotation could disrupt workloads. | Used an eBPF sensor and API integrations for runtime evidence, then deployed policy-based access in production. One triage example went from hours to minutes. [S7] | Production workload access story. The Agent Gateway was being evaluated in the published case. |
 | **WRITER**, enterprise AI. Eric Freeman, CISO. | Wanted proof that workloads had stopped relying on legacy AWS/GCP credentials after standardizing on Infisical. | Connected nine platforms and installed a Kubernetes sensor. The case reports about 2,600 NHIs mapped in a day, with 129 long-lived secrets and 103 stale identities surfaced for retirement. [S8] | Migration verification and vault coexistence. Actual retirement totals and production agent enforcement are Unknown. |
 | **K Health**, virtual healthcare. Vincent Neiheisel, Director of Security. | Needed continuous visibility and accountable ownership in a regulated stack that included GitLab, Kubernetes, AWS, GCP and multiple secrets tools. | One engineer connected five named systems plus a Kubernetes sensor in about an hour. The case reports about 5,000 NHIs mapped after the initial 24-hour scan. [S9] | Discovery and prioritization at launch. Coverage percentages and time-to-value are vendor-reported for this deployment. |
+| **Kiloverse**, cloud-native professional services. Arturas Kesleris, Head of Security. | AWS and Google Cloud workloads, CI/CD and AI services used credentials that the security team struggled to map and rotate. | Kiloverse used runtime and static discovery to identify dependencies, then replaced long-lived PostgreSQL credentials with just-in-time access. The case reports 60% fewer exposed and stale secrets and an approximately 90% reduction in blast radius. [S22] [S23] | The database is the concrete access example. The PDF gives no denominator or method for either percentage. Coverage of production agent-tool policy enforcement is Unknown. |
 
 The homepage also quotes Moran Shalom (CISO) and Romantas Trumpa (DevSecOps Engineer). Treat these as testimonials. Employer and deployment scope were not established by the available text. The Series A announcement mentions additional unnamed Fortune 500 customers. [S3] [S17]
 
@@ -56,7 +57,19 @@ Discovery can tell a team what it should govern. A workload access controller or
 | Gateway enforcement | The September release describes a Kubernetes on-premises deployment option, application-level defaults for tool access, consent controls and Terraform support for gateway policy resources. | Verify how traffic is enrolled, whether direct access remains possible and how a deny, outage or rollback affects the workflow. |
 | Workload access | The Gemini integration shows one target where federation can authenticate Hush upstream and the workload can receive a short-lived downstream key. [S6] | Ask how other connectors handle existing credentials, issuance, expiry and revocation. Treat this as a connector example. |
 
+### What the current product pages add
+
+The December 3 refresh checked the homepage and the three product pages it links. These are additions to this profile. The pages themselves give no original publication dates. [S17] [S19] [S20] [S21]
+
+| Product page | What the team would do | What to establish in a pilot |
+| --- | --- | --- |
+| AI agents | Register the agent and owner. Apply policy when it calls a tool. Hush describes per-tool approval or denial, delegated access and an audit record linking the actor, user, resource and decision. It offers its own gateway and says customers can bring an existing gateway. [S19] | Which gateway integrations can require approval or deny a tool call? Trace one approved and one denied call to the audit record. |
+| Non-human identities | Find the workloads that use a credential, see which services they reach and compare observed activity with granted permissions. The lifecycle workflow assigns a person or team and supports reassignment or revocation when an owner leaves. [S20] | Confirm how an owner was attributed and mark workloads without runtime coverage. Missing observations alone cannot establish inactivity. |
+| Secretless access | Map the dependencies of a static credential. Hush describes generating a policy from usage, applying it through infrastructure as code and issuing short-lived access to a verified workload. It describes a deployment where the app keeps reading the same environment variable, with an optional backing vault and no proxy on this workload path. [S21] | Pick one database connector. Identify who issues the credential, what is still stored upstream and how long a credential issued before revocation remains usable. Agent gateway routing is a separate deployment choice. |
+
 ### Where Hush enters a shortlist
+
+[A buyer’s guide to agent and workload identity alternatives](agent-workload-identity-shortlist.md) profiles eight competitors against the specific decisions they could satisfy. Aembit spans workload credentials and agent-to-tool policy. Keycard is a close comparison for delegated calls. Cyera Identity (formerly Oasis) combines NHI governance and agent access with an existing data security purchase. The guide also covers inventory-first and workload-first evaluations. These are editorial shortlist hypotheses.
 
 | Buyer already has | Why Hush may enter | Decision that clarifies overlap |
 | --- | --- | --- |
@@ -64,7 +77,7 @@ Discovery can tell a team what it should govern. A workload access controller or
 | Vault or cloud-native federation | Vault's database engine can create leased database credentials. Hush may coexist with a vault during migration or add policy across more of the workflow. [S6] [S8] [S13] | Compare one workload on the same target. Measure credential lifetime, changes required, policy ownership and rollback. |
 | Runlayer or a platform-native agent gateway | Runlayer publicly positions around enterprise agent connectivity and governance. The potential overlap is controlling access to tools. [S14] | Compare the same delegated action across the same agent, tool and downstream resource. Check identity attribution and policy decisions for each hop. |
 
-Hush advertises a free entry point for discovery and agent gateway use. Paid conversion, enterprise entitlements and pricing are Unknown. The sales hypothesis is that discovery can lead to a funded reduction in standing access, or an agent rollout can create a direct requirement for policy enforcement. The published customer cases show these are plausible paths. Their frequency and win rates are Unknown. [S7] [S8] [S9] [S15]
+Hush advertises up to 10,000 identities discovered and 50 policies on its public free-plan pages. The agent product page also lists 25 protected agents, while the signup page lists five apps. These are different units. The agent page lists shared-agent delegation and SIEM streaming under Enterprise, while signup includes agent identity and audit in Free. Confirm how both caps apply and which delegation and export functions a tenant can use. Enterprise pricing and paid conversion are Unknown. [S15] [S19] [S24] The sales hypothesis is that discovery can lead to a funded reduction in standing access, or an agent rollout can create a direct requirement for policy enforcement. The published customer cases show these are plausible paths. Their frequency and win rates are Unknown. [S7] [S8] [S9] [S15]
 
 ## Pilot design
 
@@ -95,9 +108,14 @@ Each source is primary, originally published by the named vendor, and checked on
 | S13 | [HashiCorp Vault, database dynamic secrets](https://developer.hashicorp.com/vault/tutorials/db-credentials/database-secrets) | HashiCorp technical documentation | Unknown | Dynamic leased database credentials |
 | S14 | [Runlayer, product overview](https://www.runlayer.com/) | Runlayer product page | Unknown | Enterprise agent connectivity and governance positioning |
 | S15 | [Hush Free Tier, Agent Gateway and Discovery](https://www.hush.security/free-tier/) | Hush product page | Unknown | Public free-tier entry points |
-
 | S16 | [Free-Forever announcement, plan and launch](https://www.hush.security/news/hush-security-launches-free-forever-plan-to-help-teams-stop-secrets-based-attacks/) | Hush press release | 2026-05 (month) | Launch positioning and free access |
 | S17 | [Hush homepage, positioning and customers](https://www.hush.security/) | Hush product page | Unknown | Current message hierarchy and testimonials |
-| S18 | [Hush case study archive](https://www.hush.security/resources/?type=case_studies) | Hush resource index | Unknown | Three publicly listed cases |
+| S18 | [Hush case study archive](https://www.hush.security/resources/?type=case_studies) | Hush resource index | Unknown | Three cases displayed by the filtered listing |
+| S19 | [Hush for AI Agents, provider, gateway and audit sections](https://www.hush.security/hush-for-ai-agents/) | Hush product page | Unknown | Agent enrollment, gateway options, tool policy, free and enterprise descriptions |
+| S20 | [Hush for Non-Human Identities, risk and lifecycle sections](https://www.hush.security/hush-for-non-human-identities/) | Hush product page | Unknown | Usage, reach, owners and offboarding |
+| S21 | [Hush Secretless Access, access model and FAQ](https://www.hush.security/hush-secretless-access/) | Hush product page | Unknown | Workload path, policy suggestions, environment variable and vault options |
+| S22 | [Kiloverse resource](https://www.hush.security/resources/kiloverse-extends-iam-for-machines-governing-all-agents-and-nhis-with-hush-security/) | Hush customer story landing page | Unknown | Named customer and link to case PDF |
+| S23 | [Kiloverse case study, pp. 1–2](https://www.hush.security/wp-content/uploads/2026/02/Kilo-verse-case-study.pdf) | Hush customer case PDF | Unknown | Named security leader, environment, PostgreSQL deployment and reported results |
+| S24 | [Free Forever, signup and plan comparison](https://www.hush.security/free-forever/) | Hush plan page | Unknown | Published limits in apps, identities and policies, plus audit and support descriptions |
 
-**Catalog disposition.** The existing SACR inventory mentions Hush. Searches found no Hush vendor or product record in `lib/data` and no matching issue or PR title/body. Use the existing identity taxonomy for a future vendor/product review. The map profile, typed claims, standalone comparison and detector evidence are deferred pending their applicable reviews. A correction can update or revert this research document through a reviewed PR.
+**Catalog disposition.** The existing SACR inventory mentions Hush. The December 3 refresh extends the candidate profile in PR #344. The competitor guide reuses existing vendor entries. A Hush catalog record, typed relationships and detector evidence would each require their applicable review. A correction can update or revert this research document through a reviewed PR.
