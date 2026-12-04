@@ -117,6 +117,13 @@ export function SiteFooter({ asOf }: { asOf: string }) {
             <KristenAingMark size={16} />by Kristen Aing
           </a>
         </p>
+        <p>
+          Also in the atlas family:{" "}
+          <a href="https://detector-coverage-atlas.vercel.app/" className="underline underline-offset-4 hover:text-foreground">
+            Secret Scanning Atlas
+          </a>{" "}
+          (secrets detectors compared).
+        </p>
       </div>
     </footer>
   );
