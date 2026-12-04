@@ -4,8 +4,8 @@ type: "seat"
 name: "Board / audit or risk committee"
 kind: "stakeholder"
 function: "executive"
-sourcedPains: 1
-pains: 2
+sourcedPains: 2
+pains: 3
 ---
 
 # Board / audit or risk committee
@@ -23,6 +23,7 @@ _None recorded._
 ## Pains
 
 - Personal accountability for cyber oversight in regulated sectors — sourced ([Springlex](https://www.springlex.eu/en/packages/nis2/nis2-directive/article-20/); [Hannes Snellman](https://digitalhorizon.hannessnellman.com/?p=5896))
+- Cyber oversight is formally assigned to a named board committee and disclosed — sourced ([RSM US](https://rsmus.com/insights/services/risk-fraud-cybersecurity/analysis-sec-item-disclosures.html); [K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
 - Hard to judge security posture from management reports — hypothesis
 
 ## Objections
