@@ -119,7 +119,7 @@ export function SiteFooter({ asOf }: { asOf: string }) {
         </p>
         <p>
           Also in the atlas family:{" "}
-          <a href="https://detector-coverage-atlas.vercel.app/" className="underline underline-offset-4 hover:text-foreground">
+          <a href="https://secrets.kristenaing.com/" className="underline underline-offset-4 hover:text-foreground">
             Secret Scanning Atlas
           </a>{" "}
           (secrets detectors compared).
