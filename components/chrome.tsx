@@ -154,7 +154,7 @@ export function SiteFooter({ asOf }: { asOf: string }) {
           <Link href="/methodology" className="underline underline-offset-4 hover:text-foreground">Methodology</Link>
           <Link href="/about" className="underline underline-offset-4 hover:text-foreground">About</Link>
           <span>As of {formatDate(asOf)}</span>
-          <a href="https://www.kristenaing.com" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-foreground">
+          <a href="https://kristenaing.com/about#atlases" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-foreground">
             <KristenAingMark size={16} />by Kristen Aing
           </a>
         </p>
