@@ -3,7 +3,7 @@ id: "mcp-security"
 type: "category"
 name: "MCP and tool security"
 layer: "core"
-vendors: 16
+vendors: 18
 ---
 
 # MCP and tool security
@@ -31,6 +31,8 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - AIR Security: New York company founded Feb 2026 by Unit 8200 veterans Yair Saban (CEO) and Niv Hoffman (CTO); former Disney and Costco CISO Ryan Knisley is Chief Strategy Officer. Inline firewall that vets skills, plugins, sub-agents and MCP servers before and after install and blocks what enters an agent's context. $50M across two seed rounds (Sep 2026); about 40 employees.
 - Panguard AI: Panguard AI publishes PanGuard, an open-source tool that scans the skills AI agents install and guards the tool calls they make, built on its open Agent Threat Rules (ATR) format.
 - Runlayer: Runlayer markets an MCP security platform: a gateway that controls which apps agents reach, threat detection on MCP requests, observability and permissions tied to the identity provider.
+- Ultra Security: Platform that sits between AI agents and the MCP servers and connectors they use to enforce real-time policy, govern access, log agent activity and detect anomalies. Founding team from Vanta and Secureframe.
+- Helmet Security: Washington, D.C. company that finds, monitors and controls connections between AI agents and software or data, centered on MCP servers, and can block noncompliant connections.
 
 ## Vendors (adjacent)
 
