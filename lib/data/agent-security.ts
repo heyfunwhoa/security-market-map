@@ -117,14 +117,14 @@ export const agentSecurityProducts: Product[] = [
     positioning:
       "Discovers sanctioned and shadow GenAI use through a lightweight agent and browser extensions, captures prompts and responses, and applies policy to redact data or block risky prompts.",
     primaryCategoryIds: ["ai-data-security"],
-    adjacentCategoryIds: ["ai-application-security"],
+    adjacentCategoryIds: ["ai-application-security", "agentic-runtime"],
     deployment: ["saas"],
-    identityScopes: ["human"],
+    identityScopes: ["human", "agent"],
     availability: "generally_available",
     availabilityNote:
-      "Acquisition signed 5 Aug 2025; an SEC-filing summary says it closed in early Sep 2025. Current packaging inside Singularity was not checked.",
-    officialUrl: "https://www.sentinelone.com/blog/a-new-chapter-for-ai-and-cybersecurity-sentinelone-acquires-prompt-security/",
-    useCaseIds: [],
+      "Acquisition signed 5 Aug 2025; an SEC-filing summary says it closed in early Sep 2025. Prompt Security is also a guardrail provider for selected Amazon Bedrock AgentCore actions. Confirm entitlements separately from Singularity ADR.",
+    officialUrl: "https://www.sentinelone.com/platform/securing-ai-prompt/",
+    useCaseIds: ["uc-agentic-endpoint"],
   },
 ];
 

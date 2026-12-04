@@ -50,7 +50,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Decide",
       summary:
-        "When an agent proposes an action, the AI tool hands it to Bay Enforcer through a native hook, which returns Allow, Ask or Deny using the whole session.",
+        "When an agent proposes an action, the AI tool hands it to Bay Enforcer through a native hook, which returns a decision using the whole session. Bay also describes steering an agent toward an approved way to finish.",
       capabilityIds: [
         "cap-agent-preexec-control",
         "cap-agent-session-context",
@@ -126,7 +126,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "An endpoint component, rolled out through Palo Alto's deployment portal or as a script through MDM or EDR, inventories agents, packages, extensions, IDE plugins, MCP servers and models.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-koi-deploy", "claim-ae-koi-mdm-script", "claim-ae-sacr-koi-deploy"],
+      claimIds: ["claim-ae-koi-deploy", "claim-ae-koi-mdm-script", "claim-ae-sacr-koi-deploy", "claim-peer-cortex-packaging"],
       check:
         "Ask which pieces the pilot needs (endpoint package, registry proxy, SASE routing) and confirm macOS, Windows and Linux coverage on real devices.",
       boundary:
@@ -152,7 +152,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       check:
         "Run a harmless synthetic action in each named agent and confirm Block and Ask both fire before it runs; repeat in an agent outside the list.",
       boundary:
-        "Three agents are named and the interception mechanism is not described. Coverage for other AI tools is not shown.",
+        "The original runtime-policy source names these three agents. Check the current agent and event support for the pilot edition.",
     },
     {
       title: "Trace",
@@ -172,11 +172,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "The existing Falcon sensor inventories known and shadow AI agents, running or dormant, on Windows and macOS.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-guardian-nov-status"],
+      claimIds: ["claim-ae-guardian-nov-status", "claim-peer-guardian-platform"],
       check:
         "Confirm the sensor version and licence needed, and how quickly a newly installed agent appears in the inventory.",
       boundary:
-        "Windows and macOS today. Linux, cloud workload and Kubernetes coverage is announced, not shipped.",
+        "Ask about the specific feature and OS. CrowdStrike lists network inspection as GA on Windows and early access on Mac in its November update.",
     },
     {
       title: "Decide",
@@ -187,7 +187,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       check:
         "Block an unapproved test agent, then run a harmless risky action inside each supported agent and confirm it stops before it runs.",
       boundary:
-        "Per-action blocking is a vendor claim for five named agents. Any other agent can only be allowed or blocked as a whole.",
+        "The November launch lists supported hooks. Check which events each hook intercepts and which requests pass through the gateway.",
     },
     {
       title: "Trace",
@@ -282,6 +282,78 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
         "Knostic's page shows an Inventory screen but does not explain how discovery works.",
     },
   ],
+  "geordie-platform": [
+    {
+      title: "Map agent access",
+      summary: "Correlate a deployed agent with its tools, permissions and connected systems.",
+      capabilityIds: [],
+      claimIds: ["claim-peer-geordie-inventory", "claim-peer-geordie-owkin"],
+      check: "Compare a known desktop assistant and a hosted agent with their inventory records.",
+      boundary: "Inventory completeness depends on the sources connected.",
+    },
+    {
+      title: "Guide or request confirmation",
+      summary: "Beam can guide an assistant toward an approved connector or hold an action for a human decision.",
+      capabilityIds: [],
+      claimIds: ["claim-peer-geordie-beam"],
+      check: "Use two test connectors to the same fictional CRM. Record the selected connector and whether the permitted task completes.",
+      boundary: "Confirm which interventions the runtime makes mandatory.",
+    },
+  ],
+  "neo-platform": [
+    {
+      title: "Map access and decide locally",
+      summary: "Neo demonstrates a coding agent with reachable connectors and a repository push subject to approval or denial.",
+      capabilityIds: [],
+      claimIds: ["claim-peer-neo-node"],
+      check: "Permit a benign read and require approval for an update to a test repository. Collect the local decision record.",
+      boundary: "The walkthrough identifies the supported device path. Confirm agent and OS versions.",
+    },
+    {
+      title: "Follow work into SaaS or cloud",
+      summary: "Neo lists personal and corporate AI accounts, Cursor Cloud, GitHub Actions and Bedrock as coverage areas.",
+      capabilityIds: [],
+      claimIds: ["claim-peer-neo-surfaces"],
+      check: "Repeat the policy goal using a personal account and a hosted workflow with dummy data.",
+      boundary: "A listed integration does not specify its enforcement depth.",
+    },
+  ],
+  "noma-platform": [
+    {
+      title: "Discover through device management",
+      summary: "Noma describes discovering endpoint agents and MCP servers through existing EDR or MDM.",
+      capabilityIds: [],
+      claimIds: ["claim-peer-cap-noma-inventory"],
+      check: "Compare discovered agents and connectors with a known pilot inventory.",
+      boundary: "Finding an agent establishes visibility. Validate enforcement separately.",
+    },
+    {
+      title: "Follow the policy across runtimes",
+      summary: "Noma evaluates identity, session and data context and can alert, mask, block or request a human decision.",
+      capabilityIds: [],
+      claimIds: ["claim-peer-noma-runtime"],
+      check: "Run an allowed read and an approval-required change using a test record locally and in a supported hosted session.",
+      boundary: "Document the integration required for each decision and any handoff in ownership.",
+    },
+  ],
+  "sentinelone-prompt-security": [
+    {
+      title: "Protect employee AI use",
+      summary: "SentinelOne describes detecting sensitive information in employee prompts and applying redaction or block policies.",
+      capabilityIds: [],
+      claimIds: ["claim-agent-prompt-security"],
+      check: "Use synthetic sensitive text to check the supported corporate and personal AI tools in scope.",
+      boundary: "Supported clients and rollout requirements vary by deployment.",
+    },
+    {
+      title: "Evaluate a hosted action",
+      summary: "Prompt Security returns a result to AWS Policy in AgentCore for selected actions.",
+      capabilityIds: [],
+      claimIds: ["claim-peer-prompt-agentcore"],
+      check: "Send two dummy records through a configured AgentCore workflow. Verify the permitted record proceeds and the restricted one is denied.",
+      boundary: "The AWS decision has a defined scope. Test employee-device enforcement separately.",
+    },
+  ],
   "zenity-platform": [
     {
       title: "Discover",
@@ -299,11 +371,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Native agent hooks and the Zenity MCP gateway block or modify a dangerous tool call before it runs, using the prompt, tool calls, commands and memory to infer intent.",
       capabilityIds: ["cap-agent-preexec-control", "cap-agent-session-context", "cap-agent-unhooked-coverage"],
-      claimIds: ["claim-ae-zenity-hooks", "claim-ae-zenity-gateway"],
+      claimIds: ["claim-ae-zenity-hooks", "claim-ae-zenity-gateway", "claim-peer-zenity-copilot"],
       check:
         "Trigger a harmless risky tool call in each listed agent, once through a hook and once through the MCP gateway, and confirm both stop it before it runs.",
       boundary:
-        "Only agents that expose hooks, or route tools through the gateway, can be decided before execution.",
+        "Ask which integration handles the selected action. Zenity describes limited prevention for supported Copilot Studio agents and telemetry for Microsoft Copilot Cowork.",
     },
     {
       title: "Record",

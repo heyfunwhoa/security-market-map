@@ -20,7 +20,9 @@ export const decisionGuides: Record<string, DecisionGuide> = {
     groups: [
       { approach: "Agentless through MDM or EDR the customer already runs", productIds: ["backslash-agentic-endpoint", "bay-platform", "island-agentic-endpoint-posture"] },
       { approach: "Runs through the AI tool itself (hooks, plugin or gateway)", productIds: ["knostic-kirin", "zenity-platform"] },
-      { approach: "From a large security platform vendor", productIds: ["crowdstrike-falcon-guardian", "palo-alto-koi"] },
+      { approach: "Local sensor and hosted integrations", productIds: ["geordie-platform", "neo-platform"] },
+      { approach: "Discovery through EDR or MDM with enforcement through supported integrations", productIds: ["noma-platform"] },
+      { approach: "From a large security platform vendor", productIds: ["crowdstrike-falcon-guardian", "palo-alto-koi", "sentinelone-prompt-security"] },
     ],
   },
 };

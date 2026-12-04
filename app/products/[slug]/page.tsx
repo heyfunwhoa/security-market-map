@@ -53,7 +53,7 @@ const learning: Record<Exclude<ProductResearchSlug, CiamProductSlug | SecopsProd
   },
   "bay-platform": {
     action: "An AI agent on a laptop, browser or cloud workspace proposes an action, such as a shell command, file write, tool call or MCP request",
-    control: "A short-lived collector pushed through existing MDM or EDR inventories agents and their tools; Bay Enforcer receives each proposed action through the AI tool's native hook and returns Allow, Ask or Deny on the device, weighing the whole session",
+    control: "A short-lived collector pushed through existing MDM or EDR inventories agents and their tools; Bay Enforcer receives each proposed action through the AI tool's native hook and can allow, ask, deny or steer a supported action, weighing the whole session",
     evidence: "Agent, MCP server, extension and skill inventory; the proposed action, session context, matched team policy and verdict",
     limitation: "Enforcement needs the on-device enforcement component; a collector-only deployment runs in detection mode (per SACR). Coverage depends on which AI tools expose hooks and which events they expose. No public supported-agent list; latency and false-positive figures are vendor claims.",
     questions: ["Which agents, versions and hook events are covered today, and what happens for tools without hooks?", "Does the pilot run collector-only (detect) or with Bay Enforcer (prevent)?", "How do Lighthouse's 30-day policies treat a new team or a new agent?", "What does Ask look like to the developer, and how are exceptions approved?", "What session data leaves the device, and where is it stored?"],
@@ -69,7 +69,7 @@ const learning: Record<Exclude<ProductResearchSlug, CiamProductSlug | SecopsProd
     action: "A developer or agent installs a package, extension, plugin or MCP server, or an agent proposes a shell, file, MCP, skill or network action",
     control: "An endpoint component and registry proxy inventory and govern non-binary software; runtime policies block or ask before named agent actions for Cursor, Claude Code and Antigravity",
     evidence: "Software and agent inventory, developer-agent session timeline, blocked or approved actions, and remediation records",
-    limitation: "Runtime blocking is described for Cursor, Claude Code and Antigravity only, and Palo Alto does not say how those actions are intercepted. Deployment descriptions differ: Palo Alto describes an endpoint deployment portal, Koi's page an MDM-pushed script, and SACR a network supply-chain gateway. Customer figures come from a vendor-published story.",
+    limitation: "The early runtime description names Cursor, Claude Code and Antigravity. The current Cortex AES release expands support. Confirm which actions the selected client and edition intercept. Deployment descriptions differ: Palo Alto describes an endpoint deployment portal, Koi's page an MDM-pushed script, and SACR a network supply-chain gateway. Customer figures come from a vendor-published story.",
     questions: ["Which components does the pilot need: endpoint package, registry proxy, SASE routing, or all three?", "Which agents get pre-execution runtime policies today, and what happens for other AI tools?", "Is Koi bought standalone, through Cortex XDR or through Prisma AIRS, and does packaging change what is included?", "What session data leaves the device, and how long is it kept?", "What does Ask look like to a developer, and who approves it?"],
   },
   "crowdstrike-falcon-guardian": {
@@ -92,6 +92,34 @@ const learning: Record<Exclude<ProductResearchSlug, CiamProductSlug | SecopsProd
     evidence: "Prevented alerts, drift and vulnerability findings in the dashboard and SIEM; AgentMesh verdicts",
     limitation: "Knostic does not say how Kirin is installed or which operating systems it supports; deployment comes from a third-party profile. Discovery outside agents where Kirin runs is not described.",
     questions: ["How is Kirin installed and updated across a fleet?", "What prevents a developer from turning Kirin off?", "Does the inventory find agents Kirin is not running in?", "Which fields reach the SIEM, and how long are they kept?"],
+  },
+  "geordie-platform": {
+    action: "A platform team needs an unattended agent to complete work under its connector policy.",
+    control: "Beam guides an agent to an approved connector or waits for human confirmation.",
+    evidence: "Agent inventory, reachable connectors and the completion or approval outcome.",
+    limitation: "Beam guidance and mandatory intervention depend on the assistant and integration. Verify which decisions can be enforced for unattended work.",
+    questions: ["Can an ordinary task finish using an approved alternative connector?", "Which runtime can hold a sensitive action until someone approves it?"],
+  },
+  "neo-platform": {
+    action: "Employees use personal AI accounts and coding assistants on managed devices.",
+    control: "Neo Node maps reachable resources and applies endpoint controls to supported actions.",
+    evidence: "Access map, account context and the local approval or block decision.",
+    limitation: "Neo lists hosted environments. The public materials do not establish identical action controls on every hosted runner.",
+    questions: ["Does a corporate login stay usable when a personal account is restricted?", "Which actions can the hosted integration stop, and where is that decision made?"],
+  },
+  "noma-platform": {
+    action: "A locally started coding session continues under a hosted identity.",
+    control: "Discovery uses deployed EDR or MDM. Enforcement uses the hook, gateway or API supported by that integration.",
+    evidence: "Agent inventory, session identity, the enforcement point and its decision.",
+    limitation: "Coverage changes with the integration. Ask which actions the local and hosted runtime can each intercept.",
+    questions: ["What policy and identity survive a laptop-to-cloud handoff?", "Which outcomes can the buyer enforce on each side?"],
+  },
+  "sentinelone-prompt-security": {
+    action: "Employees use AI tools while platform teams deploy agents on Bedrock AgentCore.",
+    control: "Prompt Security can apply workforce prompt policy and return detection results to AWS Policy in AgentCore.",
+    evidence: "Prompt or detection result, applied policy and a selected action's allow or deny outcome.",
+    limitation: "The AgentCore integration governs configured actions. Singularity ADR is a separate SentinelOne product with its own availability and licensing.",
+    questions: ["Which actions does the customer's AgentCore policy evaluate?", "Where does the SOC find the provider result and the AWS decision?", "Which endpoint controls are available under the customer's entitlement?"],
   },
   "zenity-platform": {
     action: "A coding or personal agent on a laptop makes a tool call, MCP request or command",

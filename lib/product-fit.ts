@@ -19,6 +19,10 @@ export const productFit: Record<string, ProductFit> = {
       label: "SACR, CISO Guide to Endpoint Control and Prevention (22 Jul 2026)",
     },
     peers: [
+      { approach: "Policy across local and hosted agent workflows", items: [
+        { name: "Geordie AI and Beam", href: "/products/geordie-platform" },
+        { name: "Noma Security", href: "/products/noma-platform" },
+      ] },
       { approach: "Same rollout: agentless through existing MDM or EDR", items: [
         { name: "Island Agentic Endpoint Posture", href: "/products/island-agentic-endpoint-posture" },
         { name: "Backslash Security", href: "/products/backslash-agentic-endpoint" },
@@ -30,11 +34,11 @@ export const productFit: Record<string, ProductFit> = {
       ] },
       { approach: "Sensor-first: a full endpoint agent", items: [
         { name: "CrowdStrike Falcon Guardian", href: "/products/crowdstrike-falcon-guardian" },
-        { name: "Neo Security", href: "/vendors/neo-security" },
+        { name: "Neo Security", href: "/products/neo-platform" },
       ] },
-      { approach: "Bundled into an existing EDR or AI platform", items: [
-        { name: "Palo Alto Networks (Koi)", href: "/products/palo-alto-koi" },
-        { name: "SentinelOne (Prompt Security)", href: "/vendors/sentinelone" },
+      { approach: "Available through an incumbent security vendor", items: [
+        { name: "Cortex AES (formerly Koi)", href: "/products/palo-alto-koi" },
+        { name: "SentinelOne (Prompt Security)", href: "/products/sentinelone-prompt-security" },
       ] },
     ],
   },
@@ -148,6 +152,41 @@ export const productFit: Record<string, ProductFit> = {
         { name: "Palo Alto Networks (Koi)", href: "/products/palo-alto-koi" },
       ] },
     ],
+  },
+  "geordie-platform": {
+    deployment: "Geordie describes discovery across code, endpoint, browser and cloud, and Beam interventions through supported agent configuration and context.",
+    analyst: null,
+    peers: [{
+      approach: "Compare the same agent workflow",
+      items: [{ name: "Bay platform", href: "/products/bay-platform" }],
+    }],
+  },
+  "neo-platform": {
+    deployment: "Neo Node acts on the device. Neo also describes personal and corporate SaaS account policies and integrations for hosted agents.",
+    analyst: null,
+    peers: [{
+      approach: "Compare the same agent workflow",
+      items: [{ name: "Bay platform", href: "/products/bay-platform" }],
+    }],
+  },
+  "noma-platform": {
+    deployment: "Noma discovers endpoint agents through existing EDR or MDM and uses supported hooks, gateways and APIs to apply policy across agent environments.",
+    analyst: null,
+    peers: [{
+      approach: "Compare the same agent workflow",
+      items: [{ name: "Bay platform", href: "/products/bay-platform" }],
+    }],
+  },
+  "sentinelone-prompt-security": {
+    deployment: "Workforce prompt controls and the AgentCore guardrail use different enforcement points. In AgentCore, SentinelOne supplies a detection result and AWS decides the action.",
+    analyst: null,
+    peers: [{
+      approach: "Compare the same agent workflow",
+      items: [{ name: "Bay platform", href: "/products/bay-platform" }],
+    }, {
+      approach: "Related SentinelOne offering with separate availability",
+      items: [{ name: "Singularity ADR", href: "/vendors/sentinelone#product-sentinelone-singularity-adr" }],
+    }],
   },
   "zenity-platform": {
     deployment: "No endpoint sensor, per Zenity: native agent hooks and OpenTelemetry for visibility and blocking, plus the Zenity MCP gateway for tool calls. The endpoint is one surface of a platform that also covers SaaS and cloud agents.",

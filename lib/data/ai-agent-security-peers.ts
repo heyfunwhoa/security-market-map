@@ -9,11 +9,21 @@ import type { CatalogEvent, Claim, Product, Source } from "../schema";
 // See docs/market-research/ai-agent-security-peers-2026-12.md.
 
 const CHECKED = "2026-12-01";
+const PROFILE_REVIEW = "2026-12-03";
 
 type P = Omit<Product, "useCaseIds" | "identityScopes"> & { identityScopes?: Product["identityScopes"] };
 const product = (p: P): Product => ({ useCaseIds: ["uc-agentic-endpoint"], identityScopes: ["agent"], ...p });
 
 export const aiAgentPeerProducts: Product[] = [
+  product({
+    id: "sentinelone-singularity-adr", slug: "sentinelone-singularity-adr", vendorId: "sentinelone",
+    name: "Singularity Agentic Detection and Response (ADR)",
+    positioning: "Connects an agent's tools and permissions with runtime events in SentinelOne Storyline for investigation and response.",
+    primaryCategoryIds: ["agentic-runtime"], adjacentCategoryIds: ["endpoint-security", "xdr"],
+    deployment: ["unknown"], availability: "limited",
+    availabilityNote: "Introduced in early access on October 21, 2026. Confirm production entitlement independently of Prompt Security and AWS AgentCore guardrails.",
+    officialUrl: "https://www.sentinelone.com/press/sentinelone-launches-singularity-agentic-detection-and-response-to-stop-rogue-and-malicious-ai-agents-at-machine-speed/",
+  }),
   product({
     id: "noma-platform",
     slug: "noma-platform",
@@ -44,9 +54,93 @@ export const aiAgentPeerProducts: Product[] = [
   }),
 ];
 
-const src = (x: Omit<Source, "canonicalUrl" | "retrievedAt">): Source => ({ ...x, canonicalUrl: x.url, retrievedAt: CHECKED });
+const src = (x: Omit<Source, "canonicalUrl" | "retrievedAt">, retrievedAt = CHECKED): Source => ({ ...x, canonicalUrl: x.url, retrievedAt });
 
 export const aiAgentPeerSources: Source[] = [
+  src({
+    id: "src-peer-geordie-owkin", publisher: "Geordie AI", title: "Owkin agent security proof of concept",
+    url: "https://www.geordie.ai/case-studies/how-owkin-discovered-327-more-ai-agents-than-expected-with-geordie-ai/",
+    sourceType: "customer_story", publishedAt: null, volatility: "moderate",
+    excerpt: "Owkin describes discovering agents missing from its inventory during a proof of concept across cloud, endpoints and code.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-noma-kantar", publisher: "Noma Security", title: "Kantar's AI security rollout",
+    url: "https://noma.security/blog/kantar-secures-the-explosion-of-ai-agents-with-noma",
+    sourceType: "customer_story", publishedAt: "2026-06-21", volatility: "moderate",
+    excerpt: "Kantar describes starting with a scoped evaluation and making continuous AI application security testing a release requirement.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-bay-steer", title: "Runtime enforcement", publisher: "Bay",
+    url: "https://www.bay.io/agent-runtime-enforcement",
+    sourceType: "vendor_marketing", publishedAt: null, volatility: "fast",
+    excerpt: "Bay describes simulating policies on session history and allowing, requesting approval for, denying or steering a proposed action. A long-running agent can receive guidance to complete a task within policy.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-geordie-inventory", title: "Agent security and operations platform", publisher: "Geordie AI",
+    url: "https://geordie.work/product/",
+    sourceType: "vendor_marketing", publishedAt: null, volatility: "fast",
+    excerpt: "Geordie describes inventorying agents and their connected tools, permissions and system access across code, endpoints, browsers and cloud environments.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-geordie-beam", title: "Controls for assistants and desktop agents", publisher: "Geordie AI",
+    url: "https://geordie.work/solutions/ai-assistants/",
+    sourceType: "vendor_marketing", publishedAt: null, volatility: "fast",
+    excerpt: "Geordie describes Beam using the assistant’s configuration and context to redirect a task to an approved connector or wait for a person to confirm an action.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-neo-node", title: "How Neo works", publisher: "Neo Security",
+    url: "https://www.neo.ai/how-it-works",
+    sourceType: "vendor_marketing", publishedAt: null, volatility: "fast",
+    excerpt: "Neo demonstrates Node mapping what a coding agent can reach, narrowing an MCP connector to read-only, and requiring approval for or blocking a repository push on the device.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-neo-surfaces", title: "Endpoint, SaaS and cloud coverage", publisher: "Neo Security",
+    url: "https://www.neo.ai/",
+    sourceType: "vendor_marketing", publishedAt: null, volatility: "fast",
+    excerpt: "Neo describes personal and corporate account policies and names Cursor Cloud, GitHub Actions and Amazon Bedrock among its hosted environments.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-noma-runtime", title: "Agent control plane", publisher: "Noma Security",
+    url: "https://noma.security/solutions/agent-control-plane",
+    sourceType: "vendor_marketing", publishedAt: null, volatility: "fast",
+    excerpt: "Noma describes evaluating the session, acting identity and accessible data before choosing to alert, block, mask data or request a human decision through a supported integration.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-zenity-copilot", title: "Microsoft ecosystem coverage by agent", publisher: "Zenity",
+    url: "https://zenity.io/press-release/zenity-expands-ai-agent-security-coverage-across-the-microsoft-ecosystem",
+    sourceType: "press_release", publishedAt: "2026-11-17", volatility: "moderate",
+    excerpt: "Zenity describes inline prevention for the GitHub Copilot coding agent in GitHub Enterprise, limited inline prevention for supported Copilot Studio agents, and telemetry and findings for Microsoft Copilot Cowork.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-guardian-platform", title: "Availability of Guardian and its AI controls", publisher: "CrowdStrike",
+    url: "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-delivers-ai-security-and-safety-enterprise/",
+    sourceType: "press_release", publishedAt: "2026-11-03", volatility: "moderate",
+    excerpt: "CrowdStrike reports Guardian has been generally available since September 2026 and includes its generally available AI Gateway. Its November update places endpoint network inspection at general availability for Windows and early access for Mac.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-cortex-packaging", title: "Cortex Agentic Endpoint Security technical brief", publisher: "Palo Alto Networks",
+    url: "https://www.paloaltonetworks.com/resources/techbriefs/cortex-agentic-endpoint-security",
+    sourceType: "vendor_marketing", publishedAt: null, volatility: "fast",
+    excerpt: "Palo Alto Networks describes Cortex AES as a standalone endpoint offering and an integrated module within Cortex XDR and Prisma AIRS.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-prompt-agentcore", title: "Prompt Security guardrails for Amazon Bedrock AgentCore", publisher: "SentinelOne",
+    url: "https://www.sentinelone.com/press/sentinelone-brings-ai-security-guardrails-to-agents-on-amazon-bedrock-agentcore/",
+    sourceType: "press_release", publishedAt: "2026-12-01", volatility: "moderate",
+    excerpt: "SentinelOne says Prompt Security supplies detection results through third-party guardrails in Amazon Bedrock AgentCore. AWS Policy in AgentCore makes the allow or deny decision for selected actions.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-adr-launch", title: "Singularity Agentic Detection and Response launch", publisher: "SentinelOne",
+    url: "https://www.sentinelone.com/press/sentinelone-launches-singularity-agentic-detection-and-response-to-stop-rogue-and-malicious-ai-agents-at-machine-speed/",
+    sourceType: "press_release", publishedAt: "2026-10-21", volatility: "moderate",
+    excerpt: "SentinelOne introduced Singularity ADR in early access with an inventory of agents and MCP servers, execution policies and Storyline attribution from a user request through a tool to an endpoint action.",
+  }, PROFILE_REVIEW),
+  src({
+    id: "src-peer-zenity-agreement", title: "Agreement to acquire Zenity", publisher: "F5",
+    url: "https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity",
+    sourceType: "press_release", publishedAt: "2026-12-03", volatility: "moderate",
+    excerpt: "F5 announced an agreement to acquire Zenity for approximately $700 million, subject to regulatory approvals and closing conditions. F5 expected closing in its second fiscal quarter of 2027.",
+  }, PROFILE_REVIEW),
   src({
     id: "src-peer-noma-endpoint",
     title: "Noma — Endpoint agents",
@@ -141,13 +235,77 @@ function claim(
   return {
     id, statement, subjectType, subjectId, capabilityId, polarity,
     sourceId: source.id, sourceUrl: source.url, sourceType: source.sourceType, publishedAt: source.publishedAt,
-    observedAt: CHECKED, effectiveFrom: null, effectiveTo: null, confidence,
+    observedAt: source.retrievedAt, effectiveFrom: null, effectiveTo: null, confidence,
     verificationStatus: source.sourceType === "news" || source.sourceType === "review" ? "needs_review" : "vendor_published",
-    lastCheckedAt: CHECKED, conflictsWith: [], notes,
+    lastCheckedAt: source.retrievedAt, conflictsWith: [], notes,
   };
 }
 
 export const aiAgentPeerClaims: Claim[] = [
+  claim("claim-peer-geordie-owkin", "In a Geordie case study, Owkin describes discovering previously untracked agents during its proof of concept.",
+    "product", "geordie-platform", s["src-peer-geordie-owkin"], "Vendor-hosted customer account of discovery. The reported exposure estimate is modeled risk."),
+  claim("claim-peer-noma-kantar", "Noma reports that Kantar introduced continuous AI application testing as a release gate after a scoped evaluation.",
+    "vendor", "noma", s["src-peer-noma-kantar"], "Customer evidence for application testing. It does not establish runtime blocking for endpoint agents."),
+  claim(
+    "claim-peer-bay-steer", "Bay describes simulating policies on session history and allowing, requesting approval for, denying or steering a proposed action. A long-running agent can receive guidance to complete a task within policy.",
+    "product", "bay-platform", s["src-peer-bay-steer"],
+    "Which actions can be steered depends on the runtime. Verify the final task outcome and decision record.", "medium", "cap-agent-preexec-control",
+  ),
+  claim(
+    "claim-peer-geordie-inventory", "Geordie describes inventorying agents and their connected tools, permissions and system access across code, endpoints, browsers and cloud environments.",
+    "product", "geordie-platform", s["src-peer-geordie-inventory"],
+    "Discovery scope depends on connected sources and installed sensors.", "medium", "cap-agent-asset-inventory",
+  ),
+  claim(
+    "claim-peer-geordie-beam", "Geordie describes Beam using the assistant’s configuration and context to redirect a task to an approved connector or wait for a person to confirm an action.",
+    "product", "geordie-platform", s["src-peer-geordie-beam"],
+    "Distinguish guidance from a mandatory control in each supported runtime.",
+  ),
+  claim(
+    "claim-peer-neo-node", "Neo demonstrates Node mapping what a coding agent can reach, narrowing an MCP connector to read-only, and requiring approval for or blocking a repository push on the device.",
+    "product", "neo-platform", s["src-peer-neo-node"],
+    "The walkthrough illustrates a supported agent and action. Coverage for a different runtime needs its own evaluation.", "medium", "cap-agent-preexec-control",
+  ),
+  claim(
+    "claim-peer-neo-surfaces", "Neo describes personal and corporate account policies and names Cursor Cloud, GitHub Actions and Amazon Bedrock among its hosted environments.",
+    "product", "neo-platform", s["src-peer-neo-surfaces"],
+    "The page names environments without a per-action support matrix.",
+  ),
+  claim(
+    "claim-peer-noma-runtime", "Noma describes evaluating the session, acting identity and accessible data before choosing to alert, block, mask data or request a human decision through a supported integration.",
+    "product", "noma-platform", s["src-peer-noma-runtime"],
+    "Confirm the exact hook, gateway or API when a local session continues in a hosted runtime.", "medium", "cap-agent-session-context",
+  ),
+  claim(
+    "claim-peer-zenity-copilot", "Zenity describes inline prevention for the GitHub Copilot coding agent in GitHub Enterprise, limited inline prevention for supported Copilot Studio agents, and telemetry and findings for Microsoft Copilot Cowork.",
+    "product", "zenity-platform", s["src-peer-zenity-copilot"],
+    "These products have distinct integration paths. Evidence for one does not establish prevention on the others.",
+  ),
+  claim(
+    "claim-peer-guardian-platform", "CrowdStrike reports Guardian has been generally available since September 2026 and includes its generally available AI Gateway. Its November update places endpoint network inspection at general availability for Windows and early access for Mac.",
+    "product", "crowdstrike-falcon-guardian", s["src-peer-guardian-platform"],
+    "Guardian's gateway kill switch and broader cloud expansion have different coverage and release status.",
+  ),
+  claim(
+    "claim-peer-cortex-packaging", "Palo Alto Networks describes Cortex AES as a standalone endpoint offering and an integrated module within Cortex XDR and Prisma AIRS.",
+    "product", "palo-alto-koi", s["src-peer-cortex-packaging"],
+    "Confirm what the buyer has licensed and deployed before comparing with a separate platform.",
+  ),
+  claim(
+    "claim-peer-prompt-agentcore", "SentinelOne says Prompt Security supplies detection results through third-party guardrails in Amazon Bedrock AgentCore. AWS Policy in AgentCore makes the allow or deny decision for selected actions.",
+    "product", "sentinelone-prompt-security", s["src-peer-prompt-agentcore"],
+    "The decision is scoped to configured AgentCore actions. This source does not establish equivalent interception on an employee device.",
+  ),
+  claim(
+    "claim-peer-adr-launch", "SentinelOne introduced Singularity ADR in early access with an inventory of agents and MCP servers, execution policies and Storyline attribution from a user request through a tool to an endpoint action.",
+    "product", "sentinelone-singularity-adr", s["src-peer-adr-launch"],
+    "ADR is a separate offering from Prompt Security. Confirm current production access and eligible operating systems.", "medium", "cap-agent-asset-inventory",
+  ),
+  claim(
+    "claim-peer-zenity-agreement", "F5 announced an agreement to acquire Zenity for approximately $700 million, subject to regulatory approvals and closing conditions. F5 expected closing in its second fiscal quarter of 2027.",
+    "vendor", "zenity", s["src-peer-zenity-agreement"],
+    "An agreement does not establish closing, shared licensing or delivery of a combined platform.",
+  ),
   // Noma
   claim("claim-peer-noma-series-b", "Noma Security raised a $100M Series B for a platform spanning AI security posture, application security, governance and compliance, and AI agent security.", "vendor", "noma", s["src-peer-noma-series-b"], "News coverage, Jul 2025."),
   claim("claim-peer-noma-access-control", "Noma launched Agent Access Control to discover, govern and enforce access policies for AI agents and MCP servers.", "vendor", "noma", s["src-peer-noma-access-control"], "Company release republished by DRJ, 2 Jun 2026."),
@@ -165,6 +323,12 @@ export const aiAgentPeerClaims: Claim[] = [
 ];
 
 export const aiAgentPeerEvents: CatalogEvent[] = [
+  {
+    id: "evt-peer-f5-zenity-agreement", vendorId: "zenity", kind: "acquisition", date: "2026-12-03",
+    title: "F5 signs agreement to acquire Zenity",
+    summary: "F5 announced an approximately $700 million agreement, subject to approvals and customary closing conditions. Expected close is F5 fiscal Q2 2027.",
+    sourceId: "src-peer-zenity-agreement",
+  },
   {
     id: "evt-peer-msde-runtime-ga",
     vendorId: "microsoft",
