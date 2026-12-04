@@ -182,7 +182,7 @@ describe("correction impact", () => {
 
   it("shows how far a catalog snapshot change reaches", () => {
     const f = setup();
-    const impact = correctionImpact(f, { kind: "catalog_snapshot", newRevision: "catalog@2026-12-01" });
+    const impact = correctionImpact(f, { kind: "catalog_snapshot", newRevision: "catalog@2099-01-01" });
     expect(impact.affectedMappings.map((m) => m.id).sort()).toEqual([CAP, "fx-map-category-addresses-problem", REQ, PRODUCT].sort());
   });
 

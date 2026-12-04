@@ -8,7 +8,7 @@
     "start": "next start --hostname 0.0.0.0 --port 43123",
     "prepare": "node scripts/install-hooks.mjs",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:research-integrity": "node --experimental-strip-types --test scripts/catalog-integrity.test.mjs",
     "docs:personas": "UPDATE_PERSONA_DOCS=1 vitest run lib/persona-model.test.ts",
@@ -19,7 +19,9 @@
     "export:stix": "node --experimental-strip-types scripts/export-stix.ts",
     "export:feed": "UPDATE_INCIDENT_FEED_EXPORT=1 vitest run lib/incident-feed-export.test.ts",
     "feeds:review": "node scripts/review-market-feed.mjs",
-    "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts"
+    "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts",
+    "roadmap:diff": "node --experimental-strip-types scripts/roadmap-diff.mjs",
+    "export:customer-references": "UPDATE_CUSTOMER_REFERENCE_EXPORT=1 vitest run lib/customer-reference-export.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
