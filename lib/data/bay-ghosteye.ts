@@ -22,7 +22,7 @@ export const bayGhosteyeVendors: Vendor[] = [
     openQuestions: [
       "Funding split differs by source: $37M Series A plus a $13M seed (SiliconANGLE, Ynet) versus a $50M Series A (GovInfoSecurity).",
       "Founding date differs by source: January 2026 versus about nine months before the 10 Nov 2026 launch.",
-      "No public docs, supported-agent list or pricing were found. Which coding agents, assistants and OSes does the native hook cover?",
+      "Bay publishes platform and runtime pages. Which agent versions, operating systems and hook events support each action, and what does the buyer license?",
       "The <1% false-positive and millisecond-verdict figures are vendor claims, not tested.",
       "bay.security now redirects to bay.io; confirm the canonical domain before quoting.",
     ],
@@ -55,7 +55,7 @@ export const bayGhosteyeProducts: Product[] = [
     vendorId: "bay-security",
     name: "Bay platform",
     positioning:
-      "Wave scans each machine to inventory agents, extensions and local models. Bay Enforcer receives each proposed agent action through a native hook and returns allow, ask or deny on the device using full session context. Lighthouse drafts per-team policy from 30 days of agent activity and replays it against that history.",
+      "Wave scans each machine to inventory agents, extensions and local models. Bay Enforcer receives each proposed agent action through a native hook and uses session context to allow, ask, deny or steer supported actions. Lighthouse drafts per-team policy from 30 days of agent activity and replays it against that history.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "endpoint-security", "mcp-security"],
     deployment: ["saas"],
@@ -63,7 +63,7 @@ export const bayGhosteyeProducts: Product[] = [
     availability: "generally_available",
     availabilityNote:
       "Purchasable at launch (10 Nov 2026) and listed on AWS Marketplace. Installs through the customer's existing MDM or EDR. Pricing not public.",
-    officialUrl: "https://aws.amazon.com/marketplace/pp/prodview-2sqtxuxrvfows",
+    officialUrl: "https://www.bay.io/platform",
     useCaseIds: ["uc-agentic-endpoint"],
   },
   {

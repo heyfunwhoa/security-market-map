@@ -25,3 +25,22 @@ A blank cell means no sourced claim, not "does not do this." Noma's page does no
 ## Test change
 
 `lib/knowledge/k4.test.ts` hard-coded `catalog@2026-12-01` as the "newer" catalog revision. This batch moves the catalog date to 2026-12-01, so that value is no longer newer. The test now uses `catalog@2099-01-01`. `docs/market-research/security-titles-and-pains.md` was regenerated with `npm run docs:personas` (date line only).
+
+
+## December 3 profile review
+
+**Buyer decision.** Let a workforce or hosted agent finish an approved task while enforcing the team's policy on the next action. Start from the [agentic endpoint use case](../../lib/data/agentic-endpoint-comparison.ts), choose the runtime, identify where a decision can be enforced, then inspect the resulting evidence. A vendor can address one part of that workflow and leave another integration to the buyer.
+
+| Product profile in Stack Atlas | Situation to evaluate | Evidence to collect |
+| --- | --- | --- |
+| `/products/geordie-platform` | Keep an unattended task running through an approved connector | Connector selected, completion result and mandatory approval boundary |
+| `/products/neo-platform` | Restrict a personal AI account or risky endpoint action while allowing normal work | Account context, Node decision and the scope of the hosted integration |
+| `/products/noma-platform` | Carry a policy from a managed laptop into a hosted session | Identity, policy and enforcing hook, gateway or API at each step |
+| `/products/zenity-platform` | Evaluate a particular Microsoft Copilot product | Distinguish inline prevention, limited prevention and telemetry for that integration |
+| `/products/crowdstrike-falcon-guardian` | Extend an existing Falcon deployment | Sensor and gateway prerequisites, covered actions and OS-specific release status |
+| `/products/palo-alto-koi` | Govern agent use on developer machines using Cortex AES | Standalone or integrated entitlement and what remains in scope off-device |
+| `/products/sentinelone-prompt-security` | Govern workforce prompts and selected AWS AgentCore actions | SentinelOne detection, AWS decision and separate entitlement for Singularity ADR |
+
+The [Bay product profile](../../lib/product-fit.ts) links these approaches in context. Each product has its own company link, dated sources, limitations and pilot questions. The existing Koi route retains its identity after the Cortex rename. These are editorial comparisons of published capabilities. Actual shortlists, purchase outcomes and comparative performance remain unknown.
+
+**Review record.** Security Market Map maintainer owns editorial review. Sources checked December 3, 2026. Recheck January 3, 2027 or when agent coverage, product availability or the proposed F5–Zenity transaction changes. Source descriptions are paraphrases of public vendor material. No customer evaluation or independent product benchmark was performed.

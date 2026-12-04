@@ -37,9 +37,22 @@ Also reported: agentless install through existing MDM or EDR in under five minut
 
 ### Placement
 
-Primary: agentic runtime enforcement. Adjacent: endpoint security (it runs on the device and installs through MDM/EDR), MCP and tool security (it inventories MCP servers), AI governance (per-team policy). It sits beside the platforms in [MCP and agent security](mcp-security-scanners-2026-11.md). Its sourced difference is where the decision happens: on the device, per action, with session context.
+**Cybersecurity → AI security → AI agent security → [Agentic runtime enforcement](https://security-market-map.vercel.app/categories/agentic-runtime).** The final step is Bay’s primary catalog category (`agentic-runtime`). Bay describes evaluating a proposed action in the context of the agent’s session. Endpoint security, MCP and tool security, and AI governance are adjacent. Endpoint, browser and cloud workspace are deployment surfaces. [Bay platform](https://www.bay.io/platform) · [MCP and agent security](mcp-security-scanners-2026-11.md)
 
 For how Bay's MDM/EDR rollout and native-hook enforcement compare with other agentic endpoint vendors, see [deployment models](agentic-endpoint-deployment-models-2026-11.md).
+
+### Likely budget by buying trigger
+
+**Editorial hypothesis, December 3, 2026.** Start with the CISO’s AI security budget in Security Engineering. When a CIO or CTO already funds an AI adoption program and security approval is holding up expansion, that program is the strongest alternative. Engineering can own the rollout, security can set policy, and a third team can hold the funds. Bay’s launch release names customers and quotes Micron’s venture team on adoption. The release does not identify a customer budget line or signing authority. [Bay launch release](https://www.bay.io/blog/bay-emerges-from-stealth-with-50m-after-fortune-100-companies-used-its-platform-to-triple-autonomous-ai-agent-use-2) · [Atlas budget guide](cio-ciso-budget-agenda.md)
+
+| Trigger | Possible budget and buying team | Alternative use of the money |
+| --- | --- | --- |
+| Engineering wants to expand a coding-agent pilot. | Developer productivity or enterprise AI rollout. The developer platform lead sponsors adoption and AppSec or Security Engineering sets approval criteria. | Use native coding-tool controls or keep the pilot small. [Endpoint](https://www.bay.io/platform/ai-endpoint-security) |
+| Security finds unmanaged agents on employee devices. | Endpoint security or Security Engineering. The endpoint lead can run the evaluation. | Extend the existing endpoint security contract with an agent security module. [Endpoint alternatives](ai-agent-security-peers-2026-12.md) |
+| An unattended agent is moving into a cloud workspace. | AI platform or cloud security. The platform owner needs the task to finish and security needs an enforceable approval policy. | Build approval steps into the existing agent workflow. [Cloud workspaces](https://www.bay.io/platform/cloud-workspaces) |
+| Employees use personal AI accounts with company data. | Browser security or data protection. Enterprise IT and Security Engineering are potential joint sponsors. | Extend browser policies or existing data-loss prevention controls. [Browser](https://www.bay.io/platform/browser) |
+
+**Qualification question.** Which approved project would pay for the move from pilot to production, who signs the purchase, and what would that team buy or do if it passed on Bay?
 
 ### Market context
 
