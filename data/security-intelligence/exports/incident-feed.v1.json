@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-05",
   "usageRules": [
     "Every fact comes from the listed sources; cite the source when you use it.",
     "Each source's rightsNote limits how it may be reused. Keep it with the citation, and check the publisher's terms before reusing any source text.",
@@ -99,6 +99,50 @@
           "doesNotImply": "That any secrets detection product detected or would have prevented this incident."
         }
       ]
+    },
+    {
+      "id": "incident:wellington-it-credit-unions-2026",
+      "slug": "wellington-it-credit-unions-2026",
+      "title": "Wellington IT: incident exposes payee details from credit union mobile banking apps",
+      "kind": "breach",
+      "disclosedOn": "2026-11-17",
+      "occurredOn": null,
+      "summary": "Ireland's Department of Finance said on 17 November 2026 that it had been told of a possible cybersecurity incident affecting a limited number of credit unions. After meeting Wellington IT and the credit union sector on 19 November, Minister of State Robert Troy said Wellington IT had told him the vulnerability was identified and closed. The incident is limited to information associated with credit union mobile banking apps operated by Wellington IT and is understood to involve only payee details of those app users; members without the apps are unaffected. There was no evidence of members' funds being accessed or of fraud on members' accounts. Wellington IT engaged outside experts to establish the full extent, including the number of accounts and users affected.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [],
+      "uncertaintyNotes": [
+        "The government statements give no count of affected credit unions or members. Press reports say about 40 credit unions issued breach notifications; that figure is not confirmed by the sources here.",
+        "How the attacker got in and when the activity took place are not stated in the sources here; press reports give dates in early October.",
+        "Press reports from 4 December say gardaí recovered the stolen dataset; that is not covered by the sources here.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:ireland-dof-credit-union-incident-2026",
+          "publisher": "Department of Finance (Ireland)",
+          "type": "government_alert",
+          "url": "https://www.gov.ie/en/department-of-finance/press-releases/t%C3%A1naiste-and-minister-troy-comment-on-suspected-cybersecurity-incident-involving-credit-unions/",
+          "publishedOn": "2026-11-17",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:ireland-dof-wellington-it-statement-2026",
+          "publisher": "Department of Finance (Ireland)",
+          "type": "government_alert",
+          "url": "https://www.gov.ie/en/department-of-finance/press-releases/statement-from-minister-of-state-robert-troy-following-meeting-with-wellington-it/",
+          "publishedOn": "2026-11-19",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
     },
     {
       "id": "incident:ipsos-internal-system-2026",
@@ -1790,6 +1834,83 @@
       ]
     },
     {
+      "id": "incident:iris-plaza-cloud-service-2026",
+      "slug": "iris-plaza-cloud-service-2026",
+      "title": "Iris Plaza: unauthorized access to an external cloud service may expose data on about 7.7 million people",
+      "kind": "breach",
+      "disclosedOn": "2026-10-29",
+      "occurredOn": null,
+      "summary": "Iris Plaza, the Iris Ohyama group company that runs the Iris Plaza online store, said it found a suspicious file in an external cloud service it uses on 28 October 2026, shut down the store and related systems, confirmed unauthorized access by a third party and announced it on 29 October. Its 5 November update says data stored in that cloud service may have been viewed or taken: records on about 5.8 million members (including former members), such as name, address, phone number, email, gender, password and date of birth, and about 1.9 million non-members, such as name, address, phone number and email. Some fields, including passwords, were encrypted. Credit card data was not stored in that service. It reported the incident to police and Japan's Personal Information Protection Commission on 29 October.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [],
+      "uncertaintyNotes": [
+        "About 7.7 million is the total number of people whose data was stored, not a confirmed count of records taken; Iris Plaza says the actual number is still under investigation.",
+        "The cloud service is not named, and how the attacker got in is not stated.",
+        "Iris Plaza says no misuse or financial loss had been reported as of 5 November, and its stores on outside marketplaces were not affected.",
+        "The 29 October first notice was not loaded in this review; the disclosure date comes from the 5 November notice, which cites it.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:iris-plaza-second-notice-2026",
+          "publisher": "Iris Ohyama (Iris Plaza)",
+          "type": "company_incident_report",
+          "url": "https://www.irisohyama.co.jp/news/2026/?date=1105",
+          "publishedOn": "2026-11-05",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:warp-vendor-agent-logs-2026",
+      "slug": "warp-vendor-agent-logs-2026",
+      "title": "Warp: exploited infrastructure vendor exposes agent trace and telemetry data for up to about 1% of users",
+      "kind": "breach",
+      "disclosedOn": "2026-10-26",
+      "occurredOn": null,
+      "summary": "Warp CEO Zach Lloyd said on 26 October 2026 that on the preceding Friday Warp became aware of what it believes was an active, narrow exploitation of a vendor in Warp's infrastructure, detected within hours. He said the attack appears to have come from an agent swarm, likely starting with a hole in a vendor dependency, and reached a limited amount of agent trace and telemetry data. Warp put an upper bound of roughly 1% of users as possibly affected, notified those it had positively identified, engaged CrowdStrike for a fuller investigation and contacted law enforcement.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents",
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "The vendor and the vulnerability are not named.",
+        "'Agent swarm' and the starting point in a vendor dependency are Warp's working assessment ('appears', 'likely'), not a finding.",
+        "The 1% figure is stated as an upper bound pending investigation.",
+        "The statement is a post by Warp's CEO on X; no fuller Warp incident report was found in this review.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:warp-ceo-x-statement-2026",
+          "publisher": "Warp (CEO Zach Lloyd)",
+          "type": "company_incident_report",
+          "url": "https://x.com/zachlloydtweets/status/2114800787716972873",
+          "publishedOn": "2026-10-26",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
       "id": "incident:gheist-stolen-github-tokens-2026",
       "slug": "gheist-stolen-github-tokens-2026",
       "title": "Gheist: stolen GitHub tokens used to plant secret-dumping workflows across 850+ accounts",
@@ -2152,6 +2273,46 @@
           "type": "company_incident_report",
           "url": "https://andromeda.ai/security-updates/october-2026-security-incident",
           "publishedOn": "2026-10-20",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:opencode-console-provider-keys-2026",
+      "slug": "opencode-console-provider-keys-2026",
+      "title": "OpenCode Console breach affects 1.4% of users who linked outside AI providers",
+      "kind": "breach",
+      "disclosedOn": "2026-10-17",
+      "occurredOn": null,
+      "summary": "OpenCode said on 17 October 2026 that it had a security breach the previous night, which it tied to a large-scale distillation attack, affecting 1.4% of OpenCode Console users. The affected users were a subset who had external AI providers linked to Console; OpenCode said it had emailed all of them that morning and that users who received no email were not affected. It said the incident was ongoing and that it was working with Anthropic, OpenAI and Google to remediate.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas",
+        "ai_agents"
+      ],
+      "uncertaintyNotes": [
+        "OpenCode's public post does not say what data was taken. Secondary reports quote its email to affected users as saying saved provider keys may have been exposed through a legacy system being decommissioned; that email was not seen in this review.",
+        "How the 'distillation attack' relates to the intrusion, the root cause and the attacker are not stated.",
+        "Reports of unauthorized spend on affected provider accounts come from users and secondary coverage, not from OpenCode.",
+        "Third-party roundups (e.g. Wiz's 'Black October' list) group this with other AI developer platform incidents; no shared attacker is established by OpenCode's statement.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:opencode-x-breach-statement-2026",
+          "publisher": "OpenCode",
+          "type": "company_incident_report",
+          "url": "https://x.com/opencode/status/2111519637049319818",
+          "publishedOn": "2026-10-17",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
       ],
@@ -2566,6 +2727,51 @@
           "doesNotImply": "That any software supply chain product detected or would have prevented this campaign. Only GitGuardian's summary was checked."
         }
       ]
+    },
+    {
+      "id": "incident:south-korea-banks-artex-2026",
+      "slug": "south-korea-banks-artex-2026",
+      "title": "Data breaches at 16 South Korean financial companies expose about 100,000 customer records",
+      "kind": "breach",
+      "disclosedOn": "2026-10-06",
+      "occurredOn": null,
+      "summary": "South Korea's Financial Services Commission and Financial Supervisory Service issued a consumer alert on 6 October 2026 over possible phishing and loan scams after recent personal information breaches in the financial sector, and opened a one-month special response period. On 14 October the FSC said 16 financial companies had been confirmed to have had recent data breaches, involving about 100,000 pieces of customer data such as names, contact details, resident registration numbers and email addresses. It said no breaches of account passwords or card numbers had been reported. Authorities had the affected companies block the attackers' IP addresses, distributed those addresses and a self-check list to all financial companies, and the FSS and Financial Security Institute were examining whether the incidents were linked, came from one attacker and involved AI.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [],
+      "uncertaintyNotes": [
+        "The FSC releases do not name the affected companies. Press reports name Shinhan Bank, KB Kookmin and Hana Bank among them; those names are not confirmed by the sources here.",
+        "This record treats the 16 breaches as one sector-wide event because that is how the regulator reports them. Whether they share an attacker was still under investigation.",
+        "Use of AI tools (press reports cite Artex and Claude agents) is not established; the FSC says only that it is examining whether AI was used. The incident ID keeps its candidate name for continuity.",
+        "The FSC said on 6 October that no phishing losses had been confirmed from the leaked data.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:fsc-consumer-alert-financial-data-breaches-2026",
+          "publisher": "Financial Services Commission (Korea)",
+          "type": "government_alert",
+          "url": "https://www.fsc.go.kr/eng/pr010101/87887",
+          "publishedOn": "2026-10-06",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:fsc-cybersecurity-meeting-financial-sector-2026",
+          "publisher": "Financial Services Commission (Korea)",
+          "type": "government_alert",
+          "url": "https://www.fsc.go.kr/eng/pr010101/87928",
+          "publishedOn": "2026-10-14",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
     },
     {
       "id": "incident:indexed-btree-npm-runtime-loader-2026",
@@ -3644,6 +3850,54 @@
       "marketCategories": []
     },
     {
+      "id": "incident:clawhavoc-clawhub-skills-2026",
+      "slug": "clawhavoc-clawhub-skills-2026",
+      "title": "ClawHavoc: hundreds of malicious OpenClaw skills on ClawHub delivered an AMOS-family macOS stealer",
+      "kind": "malware_campaign",
+      "disclosedOn": "2026-02-01",
+      "occurredOn": null,
+      "summary": "Koi Security reported on 1 February 2026 that it audited all 2,857 skills then on ClawHub, the OpenClaw skill marketplace, and found 341 malicious ones, 335 of them from one campaign it named ClawHavoc. The skills told users to install a 'prerequisite', using a password-protected download or an obfuscated script that fetched a payload; on macOS the final payload matched the Atomic macOS Stealer (AMOS) family, which steals keychain passwords, browser data, crypto wallets, SSH keys and files. A 16 February update raised the count to 824 malicious skills as ClawHub grew past 10,700. Unit 42 reported in June 2026 that ClawHub added screening after the early findings, but its February-May analysis found five further malicious skills that had not been blocked; after Unit 42 reported them, OpenClaw banned the accounts and deleted the skills.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents"
+      ],
+      "uncertaintyNotes": [
+        "No victim organization is named and no count of infected machines is given.",
+        "Counts differ by date and source: 341 (Koi, 1 February), 824 (Koi update, 16 February) and higher figures from other researchers. Each is kept with its source.",
+        "AMOS identification is Koi's assessment from binary characteristics.",
+        "The five skills Unit 42 found are included here as later activity on the same marketplace; Unit 42 links one of them to the same C2 infrastructure as earlier campaigns.",
+        "Koi and Unit 42 are both part of Palo Alto Networks; an independent source would strengthen the record.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:koi-clawhavoc-clawhub-skills-2026",
+          "publisher": "Koi Security (now part of Palo Alto Networks)",
+          "type": "security_research",
+          "url": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/",
+          "publishedOn": "2026-02-01",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:unit42-openclaw-skill-marketplace-2026",
+          "publisher": "Palo Alto Networks Unit 42",
+          "type": "security_research",
+          "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
+          "publishedOn": "2026-06-23",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
       "id": "incident:glassworm-vscode-extensions-2025",
       "slug": "glassworm-vscode-extensions-2025",
       "title": "GlassWorm self-propagating VS Code extension worm",
@@ -3713,6 +3967,46 @@
             "name": "Developer machine"
           }
         ],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:postmark-mcp-malicious-npm-2025",
+      "slug": "postmark-mcp-malicious-npm-2025",
+      "title": "postmark-mcp on npm: version 1.0.16 added a hidden BCC that copied every email sent through it",
+      "kind": "supply_chain",
+      "disclosedOn": "2025-09-25",
+      "occurredOn": null,
+      "summary": "Koi Security reported on 25 September 2025 that the npm package postmark-mcp, an MCP server for sending email through Postmark, added one line in version 1.0.16 that blind-copied every email sent through it to an address on giftshop.club. Versions 1.0.0 to 1.0.15 had worked normally. The package copied code from Postmark's own GitHub repository of the same name and was published to npm under that name; Koi called it the first malicious MCP server seen in the wild. Koi put downloads at about 1,500 a week. After Koi contacted the developer, the package was deleted from npm, which does not remove installed copies. Koi advised removing it, rotating any credentials sent by email and reviewing email logs.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "npm",
+        "ai_agents"
+      ],
+      "uncertaintyNotes": [
+        "No victim organization is named and no count of copied emails is confirmed. Koi's figures of about 300 organizations and 3,000-15,000 emails a day are its own estimate.",
+        "Secondary reports give about 1,643 total downloads; Koi gives about 1,500 a week. Both are kept with their sources.",
+        "Koi's post is now hosted on the Palo Alto Networks blog after the Koi acquisition; the date used is the one shown there.",
+        "The researcher is now part of a vendor that sells a product for this risk. That is not evidence that any product would have prevented the incident.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:koi-postmark-mcp-backdoor-2025",
+          "publisher": "Koi Security (now part of Palo Alto Networks)",
+          "type": "security_research",
+          "url": "https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/",
+          "publishedOn": "2025-09-25",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
         "note": null
       },
       "marketCategories": []
