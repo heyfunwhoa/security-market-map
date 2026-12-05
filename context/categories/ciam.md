@@ -3,7 +3,7 @@ id: "ciam"
 type: "category"
 name: "Customer identity (CIAM)"
 layer: "core"
-vendors: 20
+vendors: 25
 ---
 
 # Customer identity (CIAM)
@@ -32,6 +32,11 @@ Authentication and account experience for customers, partners, or developers usi
 - Descope: Descope helps product and engineering teams manage how customers and partners sign in to their applications. Its Agentic Identity Hub also lets a customer's identity provider govern which agents can access an application on a user's behalf.
 - Stytch: Stytch, acquired by Twilio in November 2025, provides authentication for customer applications. Its B2B offering organizes users into customer workspaces.
 - Frontegg: Frontegg gives B2B software teams a customer identity service with a portal where tenant administrators can manage their own SSO setup.
+- Keycloak: Keycloak is an open-source identity and access management project, a Cloud Native Computing Foundation incubation project, used for single sign-on and identity brokering.
+- LoginRadius: LoginRadius sells a customer identity and access management (CIAM) identity-as-a-service platform for mid-market and growth-stage companies.
+- Logto: Logto is open-source authentication infrastructure for multi-tenant SaaS and AI agents, available as Logto Cloud or self-hosted.
+- Corbado: Corbado sells managed passkeys and authentication observability for large CIAM teams, working alongside an existing identity provider.
+- SSOJet: SSOJet sells enterprise single sign-on (SAML and OIDC) and SCIM directory sync for B2B SaaS teams adding SSO to an existing auth system.
 - Transmit Security: Sells Mosaic, a platform that combines identity management, fraud prevention and identity verification across customer, business and workforce contexts. Teams design journeys with drag-and-drop tools and natural-language prompts.
 - Strivacity: Herndon, Virginia CIAM vendor that puts customer, partner and AI agent identity in one product, with orchestration, bot and fraud detection, consent and data residency. Sells dedicated single-instance SaaS rather than shared infrastructure.
 - Choreo Labs: Open-source company, renamed from WSO2 on 17 November 2026. Sells identity as open-source WSO2 Identity Server and as Asgardeo, offered as multitenant or private SaaS, for B2C and B2B customer identity. Its newer agent identity product is Choreo Agent ID.
