@@ -3,7 +3,7 @@ id: "workforce-identity"
 type: "category"
 name: "Workforce identity"
 layer: "core"
-vendors: 22
+vendors: 25
 ---
 
 # Workforce identity
@@ -39,6 +39,9 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - ManageEngine: Mid-market Active Directory administration and privileged access products. Confirm which SKU is installed before comparing it to an enterprise IGA suite.
 - Ping Identity: Workforce and customer identity vendor owned by Thoma Bravo, which combined ForgeRock into Ping in August 2023. For customer identity Ping offers PingOne for Customers and PingOne Advanced Identity Cloud, which Ping deploys as dedicated-tenant SaaS. Not assumed to be an IGA or NHI governance suite in this seed.
 - Cisco: Cisco provides Duo for workforce authentication and Secure Endpoint for endpoint investigation.
+- miniOrange: miniOrange sells a broad identity and security portfolio (SSO, MFA, PAM, IGA, lifecycle management, endpoint management, DLP and privacy services) plus SSO plugins for platforms such as Atlassian, WordPress and Drupal.
+- Secret Double Octopus: Secret Double Octopus sells workforce passwordless authentication (ZeroPassword) aimed at desktops, legacy and on-premises apps, remote access and hybrid identity.
+- Secfense: Secfense sells an on-premises User Access Security Broker that adds passkeys and phishing-resistant MFA to existing applications without code changes, and Ghost, which hides VPN and access gateways from unverified traffic.
 - Monokee: Padova, Italy company with a converged identity platform combining access management, identity governance and visual journey orchestration for workforce and customer identities. Journeys are drawn on a canvas rather than coded.
 
 ## Vendors (adjacent)
