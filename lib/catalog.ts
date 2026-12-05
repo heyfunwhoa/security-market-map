@@ -245,6 +245,11 @@ import {
   workforceCandidateClaims,
 } from "./data/workforce-identity-candidates-2026-12";
 import {
+  descopeAihProducts,
+  descopeAihSources,
+  descopeAihClaims,
+} from "./data/descope-agentic-identity-hub";
+import {
   mcpSecurityVendors,
   mcpSecurityProducts,
   mcpSecuritySources,
@@ -433,6 +438,7 @@ function parseCatalog(): Catalog {
       ...agentStartupProductClaims,
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,
+      ...descopeAihClaims,
       ...ciamAnalystClaims,
     ]);
   return {
@@ -501,6 +507,7 @@ function parseCatalog(): Catalog {
         ...agentStartupProducts,
         ...ciamCandidateProducts,
         ...workforceCandidateProducts,
+        ...descopeAihProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
       ]),
@@ -599,6 +606,7 @@ function parseCatalog(): Catalog {
         ...agentStartupSources,
         ...ciamCandidateSources,
         ...workforceCandidateSources,
+        ...descopeAihSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
