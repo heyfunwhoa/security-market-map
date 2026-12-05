@@ -36,7 +36,7 @@ const identitySeed: Omit<Category, "domainIds">[] = [
     group: "entry",
     layer: "core",
     definition:
-      "The directory, identity provider, single sign-on, MFA or passwordless, and provisioning path employees and contractors use to get into company systems.",
+      "The directory, identity provider, single sign-on, MFA or passwordless, and provisioning path employees and contractors use to get into company systems. Customer and partner sign-in to your own product is customer identity (CIAM), a different buyer and budget.",
     buyerQuestion: "How does a person prove who they are, and how does that account get created and removed?",
     buyerOwner: "Identity architect or workforce IAM owner, often with IT operations.",
     triggers: [
@@ -69,7 +69,7 @@ const identitySeed: Omit<Category, "domainIds">[] = [
     group: "entry",
     layer: "core",
     definition:
-      "Authentication and account experience for customers, partners, or developers using your product. This is a different buyer and budget from workforce IGA.",
+      "Authentication and account experience for customers, partners, or developers using your product. This is a different buyer and budget from workforce identity, which covers employee sign-in to company systems.",
     buyerQuestion: "How do customers or developers sign up, sign in, and consent without becoming an employee identity?",
     buyerOwner: "Product, developer-experience, or a dedicated CIAM owner.",
     triggers: ["New customer-facing product", "Auth0 or homegrown auth replacement", "Partner portal"],
