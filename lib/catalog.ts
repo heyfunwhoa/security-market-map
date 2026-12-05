@@ -239,6 +239,12 @@ import {
   ciamCandidateClaims,
 } from "./data/ciam-candidates-2026-12";
 import {
+  workforceCandidateVendors,
+  workforceCandidateProducts,
+  workforceCandidateSources,
+  workforceCandidateClaims,
+} from "./data/workforce-identity-candidates-2026-12";
+import {
   mcpSecurityVendors,
   mcpSecurityProducts,
   mcpSecuritySources,
@@ -426,6 +432,7 @@ function parseCatalog(): Catalog {
       ...agentStartupClaims,
       ...agentStartupProductClaims,
       ...ciamCandidateClaims,
+      ...workforceCandidateClaims,
       ...ciamAnalystClaims,
     ]);
   return {
@@ -458,6 +465,7 @@ function parseCatalog(): Catalog {
           ...aiAgentMarketVendors,
           ...agentStartupVendors,
           ...ciamCandidateVendors,
+          ...workforceCandidateVendors,
           ...ciamAnalystVendors,
           ...ciamB2bVendors,
         ]
@@ -492,6 +500,7 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerProducts,
         ...agentStartupProducts,
         ...ciamCandidateProducts,
+        ...workforceCandidateProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
       ]),
@@ -589,6 +598,7 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerSources,
         ...agentStartupSources,
         ...ciamCandidateSources,
+        ...workforceCandidateSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,

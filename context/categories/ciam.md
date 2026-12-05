@@ -3,7 +3,7 @@ id: "ciam"
 type: "category"
 name: "Customer identity (CIAM)"
 layer: "core"
-vendors: 25
+vendors: 27
 ---
 
 # Customer identity (CIAM)
@@ -54,6 +54,8 @@ Authentication and account experience for customers, partners, or developers usi
 - SlashID
 - Thales
 - AuthZed
+- miniOrange
+- Secfense
 
 ## What buyers do instead
 
