@@ -938,5 +938,35 @@
     "lastReviewedOn": "2026-12-04",
     "cadence": "event_driven",
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:posthog-shai-hulud-post-mortem-2025",
+    "publisher": "PostHog",
+    "type": "company_incident_report",
+    "url": "https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem",
+    "publishedOn": "2025-11-26",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:postman-shai-hulud-rca-2025",
+    "publisher": "Postman",
+    "type": "company_incident_report",
+    "url": "https://blog.postman.com/engineering/root-cause-analysis-shai-halud-2-0/",
+    "publishedOn": "2025-12-04",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:asyncapi-shai-hulud-postmortem-2025",
+    "publisher": "AsyncAPI Initiative",
+    "type": "company_incident_report",
+    "url": "https://www.asyncapi.com/blog/shai-hulud-postmortem",
+    "publishedOn": null,
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   }
 ]

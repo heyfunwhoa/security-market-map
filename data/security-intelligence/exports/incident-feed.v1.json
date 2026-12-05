@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "asOf": "2026-12-04",
+  "asOf": "2026-12-05",
   "usageRules": [
     "Every fact comes from the listed sources; cite the source when you use it.",
     "Each source's rightsNote limits how it may be reused. Keep it with the citation, and check the publisher's terms before reusing any source text.",
@@ -3711,7 +3711,7 @@
       "kind": "supply_chain",
       "disclosedOn": "2025-11-24",
       "occurredOn": null,
-      "summary": "Aikido Security, which first reported the attack, detected the first compromised npm packages on 24 November 2025 at 03:16 UTC (go-template and 36 AsyncAPI packages), followed within two hours by PostHog and Postman packages; it later listed 492 affected packages with 132 million combined monthly downloads, including packages from Zapier, ENS, AsyncAPI, PostHog, Browserbase and Postman. The attackers called this wave 'The Second Coming'. The payload ran during npm install, installed the Bun runtime to run its main script, used the open-source TruffleHog scanner to search the machine for API keys, cloud tokens and GitHub or npm credentials, and published what it found to randomly named public GitHub repositories described as 'Sha1-Hulud: The Second Coming' (about 26,300 when Aikido counted). It could infect up to 100 more npm packages per victim and wiped the user's home directory if it could not authenticate to GitHub or npm. Aikido advised rotating all GitHub, npm, cloud and CI/CD secrets used during installs.",
+      "summary": "Aikido Security, which first reported the attack, detected the first compromised npm packages on 24 November 2025 at 03:16 UTC (go-template and 36 AsyncAPI packages), followed within two hours by PostHog and Postman packages; it later listed 492 affected packages with 132 million combined monthly downloads, including packages from Zapier, ENS, AsyncAPI, PostHog, Browserbase and Postman. The attackers called this wave 'The Second Coming'. The payload ran during npm install, installed the Bun runtime to run its main script, used the open-source TruffleHog scanner to search the machine for API keys, cloud tokens and GitHub or npm credentials, and published what it found to randomly named public GitHub repositories described as 'Sha1-Hulud: The Second Coming' (about 26,300 when Aikido counted). It could infect up to 100 more npm packages per victim and wiped the user's home directory if it could not authenticate to GitHub or npm. Aikido advised rotating all GitHub, npm, cloud and CI/CD secrets used during installs. Affected maintainers' own post-mortems show how the first packages were published. PostHog says an attacker abused a pull_request_target workflow on 18 November 2025 to steal a GitHub bot token with broad repository write access, used it on 23 November to run a modified workflow that exfiltrated all of PostHog's GitHub Actions secrets, including an npm publishing token, and published malicious PostHog SDK versions at 04:11 UTC on 24 November. AsyncAPI says malicious versions of its npm packages and of a VS Code extension on Open VSX were published with its own publishing tokens, including a three-year-old npm token that had never been rotated; how those tokens were taken is still under investigation. Postman says a build in a repository without a lockfile installed compromised AsyncAPI packages in GitHub Actions, where an npm token with publish rights let the worm push infected versions of 17 Postman packages that lacked npm's setting requiring two-factor authentication and disallowing tokens; Postman says no customer data was affected.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "npm",
@@ -3723,10 +3723,11 @@
         "Counts differ by source and over time: Aikido 492 packages and about 26,300 exfiltration repositories; Check Point Research (25 November 2025, secondary) 621 packages, 487 GitHub organizations and 14,206 leaked secrets of which 2,485 were valid; other reports 640 to 800 packages. Each figure stays with its source.",
         "Check Point dates the wave to 21 to 23 November 2025, which conflicts with Aikido's first detection on 24 November; Aikido's timeline is used.",
         "Aikido says some packages spread through the community carried only the staging script, not the worm itself.",
-        "Affected companies such as PostHog and Postman published their own status notes and post-mortems; they were not read for this record.",
+        "Timings differ slightly by source: Aikido first detected AsyncAPI packages at 03:16 UTC on 24 November, AsyncAPI logs malicious versions pushed at 03:58 UTC, and Postman dates the initial AsyncAPI compromise to 23 November 16:03 PT (24 November 00:03 UTC). Each time stays with its source.",
+        "AsyncAPI's post-mortem shows no publication date, and its root cause was still under investigation when read.",
         "No ATT&CK technique is asserted until a separate sourced mapping review."
       ],
-      "lastReviewedOn": "2026-12-04",
+      "lastReviewedOn": "2026-12-05",
       "sources": [
         {
           "id": "source:aikido-shai-hulud-2-2025",
@@ -3734,6 +3735,30 @@
           "type": "security_research",
           "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains",
           "publishedOn": "2025-11-24",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:posthog-shai-hulud-post-mortem-2025",
+          "publisher": "PostHog",
+          "type": "company_incident_report",
+          "url": "https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem",
+          "publishedOn": "2025-11-26",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:postman-shai-hulud-rca-2025",
+          "publisher": "Postman",
+          "type": "company_incident_report",
+          "url": "https://blog.postman.com/engineering/root-cause-analysis-shai-halud-2-0/",
+          "publishedOn": "2025-12-04",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:asyncapi-shai-hulud-postmortem-2025",
+          "publisher": "AsyncAPI Initiative",
+          "type": "company_incident_report",
+          "url": "https://www.asyncapi.com/blog/shai-hulud-postmortem",
+          "publishedOn": null,
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
       ],
