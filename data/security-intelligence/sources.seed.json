@@ -960,6 +960,16 @@
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   },
   {
+    "id": "source:crowdstrike-artex-south-korea-2026",
+    "publisher": "CrowdStrike",
+    "type": "security_research",
+    "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+    "publishedOn": "2026-10-07",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
     "id": "source:iris-plaza-second-notice-2026",
     "publisher": "Iris Ohyama (Iris Plaza)",
     "type": "company_incident_report",
@@ -1030,11 +1040,41 @@
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   },
   {
-    "id": "source:checkpoint-shai-hulud-2-0-2025",
-    "publisher": "Check Point Research",
+    "id": "source:aikido-shai-hulud-2-2025",
+    "publisher": "Aikido Security",
     "type": "security_research",
-    "url": "https://blog.checkpoint.com/research/shai-hulud-2-0-inside-the-second-coming-the-most-aggressive-npm-supply-chain-attack-of-2025/",
-    "publishedOn": "2025-11-25",
+    "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains",
+    "publishedOn": "2025-11-24",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:posthog-shai-hulud-post-mortem-2025",
+    "publisher": "PostHog",
+    "type": "company_incident_report",
+    "url": "https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem",
+    "publishedOn": "2025-11-26",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:postman-shai-hulud-rca-2025",
+    "publisher": "Postman",
+    "type": "company_incident_report",
+    "url": "https://blog.postman.com/engineering/root-cause-analysis-shai-halud-2-0/",
+    "publishedOn": "2025-12-04",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:asyncapi-shai-hulud-postmortem-2025",
+    "publisher": "AsyncAPI Initiative",
+    "type": "company_incident_report",
+    "url": "https://www.asyncapi.com/blog/shai-hulud-postmortem",
+    "publishedOn": null,
     "lastReviewedOn": "2026-12-05",
     "cadence": "event_driven",
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
