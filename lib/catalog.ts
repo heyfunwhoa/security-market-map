@@ -1,18 +1,40 @@
 import { industryProductEvidence } from "./data/industry-product-evidence";
 import { industryDataControls } from "./data/industry-data-controls";
-import { industryAiReferences, industrySecurity, industrySecurityDomains, industrySecurityPath } from "./data/industry-security";
-import { clientSideProducts, clientSideEvidence, includeClientSideCategory } from "./data/client-side-web-security";
+import {
+  industryAiReferences,
+  industrySecurity,
+  industrySecurityDomains,
+  industrySecurityPath,
+} from "./data/industry-security";
+import {
+  clientSideProducts,
+  clientSideEvidence,
+  includeClientSideCategory,
+} from "./data/client-side-web-security";
 import { appsecSsdlcPath, appsecSsdlcStages } from "./data/appsec-ssdlc";
 import { checkoutReleasePath } from "./data/appsec-checkout";
-import { appsecExamplesPath, appsecExampleTopics, appsecLibraryExamples } from "./data/appsec-examples";
-import { domainBuyerGuides, examplesForGuide } from "./data/domain-buyer-guides";
+import {
+  appsecExamplesPath,
+  appsecExampleTopics,
+  appsecLibraryExamples,
+} from "./data/appsec-examples";
+import {
+  domainBuyerGuides,
+  examplesForGuide,
+} from "./data/domain-buyer-guides";
 import { practiceReferences } from "./data/practice-references";
 import { claimsForDomain } from "./domain-study";
 import { productDestination } from "./product-destination";
 import { z } from "zod";
 import { identityProblems, provenanceProblems } from "./catalog-integrity";
 import { latestClaimDate } from "./as-of";
-import { EXTRA_ALIASES, aliasesFromGlossary, searchHits as filterSearchHits, type AliasGroups, type SearchHit } from "./search";
+import {
+  EXTRA_ALIASES,
+  aliasesFromGlossary,
+  searchHits as filterSearchHits,
+  type AliasGroups,
+  type SearchHit,
+} from "./search";
 import {
   AS_OF,
   capabilitySchema,
@@ -89,18 +111,70 @@ import {
   ecosystemVendors,
 } from "./data/ecosystem";
 import { distinctions, glossary, scenarios } from "./data/learn";
-import { developerEndpointProducts, developerEndpointSources, developerEndpointClaims } from "./data/developer-endpoint";
-import { emailSecurityVendors, emailSecurityProducts, emailSecuritySources } from "./data/email-security-candidates";
-import { emailSecurityCapabilities, emailSecurityUseCases } from "./data/email-security-functions";
-import { accessScenarioSources, issuerReferenceSources, workforceGuideProducts, workforceGuideResearch, workforceGuideVendors } from "./data/workforce-guide";
-import { secretsManagementProducts, secretsManagementResearch, secretsManagementVendors } from "./data/secrets-management";
-import { monitoringModeEvidence, registerProductEvidence, publicMonitoringVendors, publicMonitoringClaims, publicMonitoringProducts, publicMonitoringSources } from "./data/public-monitoring";
-import { workstationEvents, workstationProducts, workstationResearch, workstationVendors } from "./data/workstation-investigation";
-import { developerEndpointCapabilities, developerEndpointUseCases, workstationEvidenceCapabilities } from "./data/developer-endpoint-comparison";
-import { agenticEndpointCapabilities, agenticEndpointUseCases } from "./data/agentic-endpoint-comparison";
-import { ciamEvents, ciamPricing, ciamStories, ciamProfileSources, ciamWorkflowEvidence } from "./data/ciam-profiles";
+import {
+  developerEndpointProducts,
+  developerEndpointSources,
+  developerEndpointClaims,
+} from "./data/developer-endpoint";
+import {
+  emailSecurityVendors,
+  emailSecurityProducts,
+  emailSecuritySources,
+} from "./data/email-security-candidates";
+import {
+  emailSecurityCapabilities,
+  emailSecurityUseCases,
+} from "./data/email-security-functions";
+import {
+  accessScenarioSources,
+  issuerReferenceSources,
+  workforceGuideProducts,
+  workforceGuideResearch,
+  workforceGuideVendors,
+} from "./data/workforce-guide";
+import {
+  secretsManagementProducts,
+  secretsManagementResearch,
+  secretsManagementVendors,
+} from "./data/secrets-management";
+import {
+  monitoringModeEvidence,
+  registerProductEvidence,
+  publicMonitoringVendors,
+  publicMonitoringClaims,
+  publicMonitoringProducts,
+  publicMonitoringSources,
+} from "./data/public-monitoring";
+import {
+  workstationEvents,
+  workstationProducts,
+  workstationResearch,
+  workstationVendors,
+} from "./data/workstation-investigation";
+import {
+  developerEndpointCapabilities,
+  developerEndpointUseCases,
+  workstationEvidenceCapabilities,
+} from "./data/developer-endpoint-comparison";
+import {
+  agenticEndpointCapabilities,
+  agenticEndpointUseCases,
+} from "./data/agentic-endpoint-comparison";
+import {
+  ciamEvents,
+  ciamPricing,
+  ciamStories,
+  ciamProfileSources,
+  ciamWorkflowEvidence,
+} from "./data/ciam-profiles";
 import { ciamSsoRelationships, ciamSsoResearch } from "./data/ciam-sso";
-import { secopsPricing, secopsProfileSources, secopsStories, secopsWorkflowEvidence } from "./data/secops-profiles";
+import { ciamB2bVendors, ciamB2bProducts } from "./data/ciam-b2b";
+import {
+  secopsPricing,
+  secopsProfileSources,
+  secopsStories,
+  secopsWorkflowEvidence,
+} from "./data/secops-profiles";
 import { events, products, vendors } from "./data/market";
 import { personas } from "./data/personas";
 import { personaProfiles } from "./data/persona-profiles";
@@ -117,39 +191,151 @@ import { orphanCategoryOwners, useCaseSeats } from "./data/persona-connections";
 
 const withOrphanCategories = (persona: BuyerPersona): BuyerPersona => {
   const added = Object.entries(orphanCategoryOwners)
-    .filter(([categoryId, owners]) => owners.includes(persona.id) && !persona.categoryIds.includes(categoryId))
+    .filter(
+      ([categoryId, owners]) =>
+        owners.includes(persona.id) &&
+        !persona.categoryIds.includes(categoryId),
+    )
     .map(([categoryId]) => categoryId);
-  return added.length ? { ...persona, categoryIds: [...persona.categoryIds, ...added] } : persona;
+  return added.length
+    ? { ...persona, categoryIds: [...persona.categoryIds, ...added] }
+    : persona;
 };
 import { guideClaims, guideSources } from "./gitguardian-source-guides";
 import { gitguardianEvidence } from "./data/gitguardian-profile";
-import { customerStories, pricingSignals, relationships } from "./data/relationships";
+import {
+  customerStories,
+  pricingSignals,
+  relationships,
+} from "./data/relationships";
 import { sources } from "./data/sources";
 import { useCases } from "./data/use-cases";
 
-import { includeSecretsDetection, secretsSweepVendors, secretsSweepProducts, secretsSweepSources, secretsSweepClaims } from "./data/secrets-sweep";
+import {
+  includeSecretsDetection,
+  secretsSweepVendors,
+  secretsSweepProducts,
+  secretsSweepSources,
+  secretsSweepClaims,
+} from "./data/secrets-sweep";
 
-import { expandedVendors, expandedProducts, expandedSources, expandedClaims, includeExpandedDspm } from "./data/analyst-expansion";
-import { categoryFillVendors, categoryFillProducts, categoryFillSources, categoryFillClaims } from "./data/category-fill";
-import { mcpSecurityVendors, mcpSecurityProducts, mcpSecuritySources, mcpSecurityClaims } from "./data/mcp-security-scanners";
-import { agentSecurityVendors, agentSecurityProducts, agentSecuritySources, agentSecurityClaims } from "./data/agent-security";
-import { appsecGapVendors, appsecGapProducts, appsecGapSources, appsecGapClaims } from "./data/appsec-category-gaps";
-import { gapBatch2Vendors, gapBatch2Products, gapBatch2Sources, gapBatch2Claims } from "./data/category-gaps-batch2";
-import { bayGhosteyeVendors, bayGhosteyeProducts, bayGhosteyeSources, bayGhosteyeClaims, bayGhosteyeEvents } from "./data/bay-ghosteye";
-import { agenticEndpointVendors, agenticEndpointProducts, agenticEndpointSources, agenticEndpointClaims, agenticEndpointSacrClaims, agenticEndpointCapabilityClaims, agenticEndpointEvents, agenticEndpointRelationships } from "./data/agentic-endpoint";
-import { aiAgentMarketVendors, aiAgentMarketSources, aiAgentMarketClaims, aiAgentMarketEvents } from "./data/ai-agent-security-market";
-import { aiAgentPeerProducts, aiAgentPeerSources, aiAgentPeerClaims, aiAgentPeerEvents } from "./data/ai-agent-security-peers";
-import { agentStartupVendors, agentStartupSources, agentStartupClaims, agentStartupProducts, agentStartupProductClaims } from "./data/ai-agent-security-startups-2026-12";
-import { runtimeHumanVendors, runtimeHumanProducts, runtimeHumanSources, runtimeHumanClaims, runtimeHumanEvents } from "./data/agent-runtime-human-layer-profiles";
-import { ispmWimVendors, ispmWimProducts, ispmWimSources, ispmWimClaims } from "./data/ispm-wim";
-import { identityAnalystSources, identityAnalystClaims } from "./data/identity-analyst";
-import { cloudCorpAnalystSources, cloudCorpAnalystClaims } from "./data/cloud-corp-analyst";
+import {
+  expandedVendors,
+  expandedProducts,
+  expandedSources,
+  expandedClaims,
+  includeExpandedDspm,
+} from "./data/analyst-expansion";
+import {
+  categoryFillVendors,
+  categoryFillProducts,
+  categoryFillSources,
+  categoryFillClaims,
+} from "./data/category-fill";
+import {
+  mcpSecurityVendors,
+  mcpSecurityProducts,
+  mcpSecuritySources,
+  mcpSecurityClaims,
+} from "./data/mcp-security-scanners";
+import {
+  agentSecurityVendors,
+  agentSecurityProducts,
+  agentSecuritySources,
+  agentSecurityClaims,
+} from "./data/agent-security";
+import {
+  appsecGapVendors,
+  appsecGapProducts,
+  appsecGapSources,
+  appsecGapClaims,
+} from "./data/appsec-category-gaps";
+import {
+  gapBatch2Vendors,
+  gapBatch2Products,
+  gapBatch2Sources,
+  gapBatch2Claims,
+} from "./data/category-gaps-batch2";
+import {
+  bayGhosteyeVendors,
+  bayGhosteyeProducts,
+  bayGhosteyeSources,
+  bayGhosteyeClaims,
+  bayGhosteyeEvents,
+} from "./data/bay-ghosteye";
+import {
+  agenticEndpointVendors,
+  agenticEndpointProducts,
+  agenticEndpointSources,
+  agenticEndpointClaims,
+  agenticEndpointSacrClaims,
+  agenticEndpointCapabilityClaims,
+  agenticEndpointEvents,
+  agenticEndpointRelationships,
+} from "./data/agentic-endpoint";
+import {
+  aiAgentMarketVendors,
+  aiAgentMarketSources,
+  aiAgentMarketClaims,
+  aiAgentMarketEvents,
+} from "./data/ai-agent-security-market";
+import {
+  aiAgentPeerProducts,
+  aiAgentPeerSources,
+  aiAgentPeerClaims,
+  aiAgentPeerEvents,
+} from "./data/ai-agent-security-peers";
+import {
+  agentStartupVendors,
+  agentStartupSources,
+  agentStartupClaims,
+  agentStartupProducts,
+  agentStartupProductClaims,
+} from "./data/ai-agent-security-startups-2026-12";
+import {
+  runtimeHumanVendors,
+  runtimeHumanProducts,
+  runtimeHumanSources,
+  runtimeHumanClaims,
+  runtimeHumanEvents,
+} from "./data/agent-runtime-human-layer-profiles";
+import {
+  ispmWimVendors,
+  ispmWimProducts,
+  ispmWimSources,
+  ispmWimClaims,
+} from "./data/ispm-wim";
+import {
+  identityAnalystSources,
+  identityAnalystClaims,
+} from "./data/identity-analyst";
+import {
+  cloudCorpAnalystSources,
+  cloudCorpAnalystClaims,
+} from "./data/cloud-corp-analyst";
 import { standardsSources, standardsClaims } from "./data/standards";
-import { appsecAnalystSources, appsecAnalystClaims } from "./data/appsec-analyst";
-import { secopsDataAnalystSources, secopsDataAnalystClaims } from "./data/secops-data-analyst";
+import {
+  appsecAnalystSources,
+  appsecAnalystClaims,
+} from "./data/appsec-analyst";
+import {
+  ciamAnalystVendors,
+  ciamAnalystProducts,
+  ciamAnalystSources,
+  ciamAnalystClaims,
+  ciamAnalystEvents,
+} from "./data/ciam-analyst";
+import {
+  secopsDataAnalystSources,
+  secopsDataAnalystClaims,
+} from "./data/secops-data-analyst";
 import { industryIdentitySources } from "./data/industry-identity";
 
-const allCategories = [...categories, ...ecosystemCategories, ...observabilityCategories];
+const allCategories = [
+  ...categories,
+  ...ecosystemCategories,
+  ...observabilityCategories,
+];
 
 const domains = [...domainSeeds, ...observabilityDomainSeeds].map((seed) => ({
   ...seed,
@@ -193,38 +379,236 @@ function parseCatalog(): Catalog {
   const workforce = registerProductEvidence(workforceGuideResearch);
   const management = registerProductEvidence(secretsManagementResearch);
   const workstation = registerProductEvidence(workstationResearch);
-  const parsedClaims = z.array(claimSchema).parse([...claims, ...gitguardianEvidence.claims, ...guideClaims, ...secretsSweepClaims, ...expandedClaims, ...developerEndpointClaims, ...categoryFillClaims, ...gapBatch2Claims, ...bayGhosteyeClaims, ...agenticEndpointClaims, ...agenticEndpointSacrClaims, ...agenticEndpointCapabilityClaims, ...runtimeHumanClaims, ...mcpSecurityClaims, ...agentSecurityClaims, ...appsecGapClaims, ...clientSideEvidence.claims, ...industryProductEvidence.claims, ...ispmWimClaims, ...identityAnalystClaims, ...publicMonitoringClaims, ...monitoringModeEvidence.claims, ...management.claims, ...workstation.claims, ...workforce.claims, ...ciam.claims, ...ciamWorkflowEvidence.claims, ...appsecAnalystClaims, ...secopsDataAnalystClaims, ...cloudCorpAnalystClaims, ...standardsClaims, ...secopsWorkflowEvidence.claims, ...aiAgentMarketClaims, ...observabilityClaims, ...aiAgentPeerClaims, ...agentStartupClaims, ...agentStartupProductClaims]);
+  const parsedClaims = z
+    .array(claimSchema)
+    .parse([
+      ...claims,
+      ...gitguardianEvidence.claims,
+      ...guideClaims,
+      ...secretsSweepClaims,
+      ...expandedClaims,
+      ...developerEndpointClaims,
+      ...categoryFillClaims,
+      ...gapBatch2Claims,
+      ...bayGhosteyeClaims,
+      ...agenticEndpointClaims,
+      ...agenticEndpointSacrClaims,
+      ...agenticEndpointCapabilityClaims,
+      ...runtimeHumanClaims,
+      ...mcpSecurityClaims,
+      ...agentSecurityClaims,
+      ...appsecGapClaims,
+      ...clientSideEvidence.claims,
+      ...industryProductEvidence.claims,
+      ...ispmWimClaims,
+      ...identityAnalystClaims,
+      ...publicMonitoringClaims,
+      ...monitoringModeEvidence.claims,
+      ...management.claims,
+      ...workstation.claims,
+      ...workforce.claims,
+      ...ciam.claims,
+      ...ciamWorkflowEvidence.claims,
+      ...appsecAnalystClaims,
+      ...secopsDataAnalystClaims,
+      ...cloudCorpAnalystClaims,
+      ...standardsClaims,
+      ...secopsWorkflowEvidence.claims,
+      ...aiAgentMarketClaims,
+      ...observabilityClaims,
+      ...aiAgentPeerClaims,
+      ...agentStartupClaims,
+      ...agentStartupProductClaims,
+      ...ciamAnalystClaims,
+    ]);
   return {
     // Generated from the data so the header matches the newest claim card. AS_OF is only a fallback.
     asOf: latestClaimDate(parsedClaims) ?? AS_OF,
     domains: z.array(domainSchema).parse(domains),
     categories: z.array(categorySchema).parse(allCategories),
-    vendors: z.array(vendorSchema).parse([...vendors, ...ecosystemVendors, ...secretsSweepVendors, ...expandedVendors, ...categoryFillVendors, ...gapBatch2Vendors, ...bayGhosteyeVendors, ...agenticEndpointVendors, ...runtimeHumanVendors, ...mcpSecurityVendors, ...agentSecurityVendors, ...appsecGapVendors, ...ispmWimVendors, ...publicMonitoringVendors, ...secretsManagementVendors, ...workforceGuideVendors, ...workstationVendors, ...emailSecurityVendors, ...aiAgentMarketVendors, ...agentStartupVendors].map(includeSecretsDetection).map(includeExpandedDspm).map(includeClientSideCategory)),
-    products: z.array(productSchema).parse([...products, ...ecosystemProducts, ...secretsSweepProducts, ...expandedProducts, ...developerEndpointProducts, ...categoryFillProducts, ...gapBatch2Products, ...bayGhosteyeProducts, ...agenticEndpointProducts, ...runtimeHumanProducts, ...mcpSecurityProducts, ...agentSecurityProducts, ...appsecGapProducts, ...clientSideProducts, ...ispmWimProducts, ...publicMonitoringProducts, ...secretsManagementProducts, ...workforceGuideProducts, ...workstationProducts, ...emailSecurityProducts, ...observabilityProducts, ...aiAgentPeerProducts, ...agentStartupProducts]),
-    capabilities: z.array(capabilitySchema).parse([...capabilities, ...ecosystemCapabilities, ...developerEndpointCapabilities, ...workstationEvidenceCapabilities, ...agenticEndpointCapabilities, ...emailSecurityCapabilities]),
-    useCases: z.array(useCaseSchema).parse([...useCases, ...ecosystemUseCases, ...developerEndpointUseCases, ...agenticEndpointUseCases, ...emailSecurityUseCases]),
-    personas: z.array(personaSchema).parse([...personas, ...ecosystemPersonas]).map(withOrphanCategories),
-    personaProfiles: z.array(personaProfileSchema).parse([...personaProfiles, ...stakeholderProfiles]),
+    vendors: z
+      .array(vendorSchema)
+      .parse(
+        [
+          ...vendors,
+          ...ecosystemVendors,
+          ...secretsSweepVendors,
+          ...expandedVendors,
+          ...categoryFillVendors,
+          ...gapBatch2Vendors,
+          ...bayGhosteyeVendors,
+          ...agenticEndpointVendors,
+          ...runtimeHumanVendors,
+          ...mcpSecurityVendors,
+          ...agentSecurityVendors,
+          ...appsecGapVendors,
+          ...ispmWimVendors,
+          ...publicMonitoringVendors,
+          ...secretsManagementVendors,
+          ...workforceGuideVendors,
+          ...workstationVendors,
+          ...emailSecurityVendors,
+          ...aiAgentMarketVendors,
+          ...agentStartupVendors,
+          ...ciamAnalystVendors,
+          ...ciamB2bVendors,
+        ]
+          .map(includeSecretsDetection)
+          .map(includeExpandedDspm)
+          .map(includeClientSideCategory),
+      ),
+    products: z
+      .array(productSchema)
+      .parse([
+        ...products,
+        ...ecosystemProducts,
+        ...secretsSweepProducts,
+        ...expandedProducts,
+        ...developerEndpointProducts,
+        ...categoryFillProducts,
+        ...gapBatch2Products,
+        ...bayGhosteyeProducts,
+        ...agenticEndpointProducts,
+        ...runtimeHumanProducts,
+        ...mcpSecurityProducts,
+        ...agentSecurityProducts,
+        ...appsecGapProducts,
+        ...clientSideProducts,
+        ...ispmWimProducts,
+        ...publicMonitoringProducts,
+        ...secretsManagementProducts,
+        ...workforceGuideProducts,
+        ...workstationProducts,
+        ...emailSecurityProducts,
+        ...observabilityProducts,
+        ...aiAgentPeerProducts,
+        ...agentStartupProducts,
+        ...ciamAnalystProducts,
+        ...ciamB2bProducts,
+      ]),
+    capabilities: z
+      .array(capabilitySchema)
+      .parse([
+        ...capabilities,
+        ...ecosystemCapabilities,
+        ...developerEndpointCapabilities,
+        ...workstationEvidenceCapabilities,
+        ...agenticEndpointCapabilities,
+        ...emailSecurityCapabilities,
+      ]),
+    useCases: z
+      .array(useCaseSchema)
+      .parse([
+        ...useCases,
+        ...ecosystemUseCases,
+        ...developerEndpointUseCases,
+        ...agenticEndpointUseCases,
+        ...emailSecurityUseCases,
+      ]),
+    personas: z
+      .array(personaSchema)
+      .parse([...personas, ...ecosystemPersonas])
+      .map(withOrphanCategories),
+    personaProfiles: z
+      .array(personaProfileSchema)
+      .parse([...personaProfiles, ...stakeholderProfiles]),
     // A typed persona with the same id replaces the stakeholder entry (e.g. legal-counsel from the
     // LimaCharlie persona work); the seat keeps its profile, which is keyed by id.
     stakeholders: z
       .array(stakeholderSchema)
       .parse(stakeholders)
-      .filter((stakeholder) => ![...personas, ...ecosystemPersonas].some((persona) => persona.id === stakeholder.id)),
+      .filter(
+        (stakeholder) =>
+          ![...personas, ...ecosystemPersonas].some(
+            (persona) => persona.id === stakeholder.id,
+          ),
+      ),
     segmentOverlays: z.array(segmentOverlaySchema).parse(segmentOverlays),
     useCaseSeats: z.array(useCaseSeatsSchema).parse(useCaseSeats),
     fieldNotes: z.array(fieldNoteSchema).parse(fieldNotes),
     objections: z.array(objectionSchema).parse(objections),
     alternatives: z.array(alternativeSchema).parse(alternatives),
     buyingTriggers: z.array(buyingTriggerSchema).parse(buyingTriggers),
-    qualificationQuestions: z.array(qualificationQuestionSchema).parse(qualificationQuestions),
-    vendorSeatTargeting: z.array(vendorSeatTargetingSchema).parse(vendorSeatTargeting),
-    sources: z.array(sourceSchema).parse([...sources, ...gitguardianEvidence.sources, ...guideSources, ...secretsSweepSources, ...expandedSources, ...developerEndpointSources, ...personaSources, ...categoryFillSources, ...gapBatch2Sources, ...bayGhosteyeSources, ...agenticEndpointSources, ...runtimeHumanSources, ...mcpSecuritySources, ...agentSecuritySources, ...appsecGapSources, ...clientSideEvidence.sources, ...industryProductEvidence.sources, ...ispmWimSources, ...identityAnalystSources, ...industryIdentitySources, ...publicMonitoringSources, ...monitoringModeEvidence.sources, ...management.sources, ...workstation.sources, ...workforce.sources, ...ciam.sources, ...ciamWorkflowEvidence.sources, ...ciamProfileSources, ...issuerReferenceSources, ...accessScenarioSources, ...appsecAnalystSources, ...secopsDataAnalystSources, ...cloudCorpAnalystSources, ...standardsSources, ...emailSecuritySources, ...secopsWorkflowEvidence.sources, ...secopsProfileSources, ...aiAgentMarketSources, ...observabilitySources, ...aiAgentPeerSources, ...agentStartupSources]),
+    qualificationQuestions: z
+      .array(qualificationQuestionSchema)
+      .parse(qualificationQuestions),
+    vendorSeatTargeting: z
+      .array(vendorSeatTargetingSchema)
+      .parse(vendorSeatTargeting),
+    sources: z
+      .array(sourceSchema)
+      .parse([
+        ...sources,
+        ...gitguardianEvidence.sources,
+        ...guideSources,
+        ...secretsSweepSources,
+        ...expandedSources,
+        ...developerEndpointSources,
+        ...personaSources,
+        ...categoryFillSources,
+        ...gapBatch2Sources,
+        ...bayGhosteyeSources,
+        ...agenticEndpointSources,
+        ...runtimeHumanSources,
+        ...mcpSecuritySources,
+        ...agentSecuritySources,
+        ...appsecGapSources,
+        ...clientSideEvidence.sources,
+        ...industryProductEvidence.sources,
+        ...ispmWimSources,
+        ...identityAnalystSources,
+        ...industryIdentitySources,
+        ...publicMonitoringSources,
+        ...monitoringModeEvidence.sources,
+        ...management.sources,
+        ...workstation.sources,
+        ...workforce.sources,
+        ...ciam.sources,
+        ...ciamWorkflowEvidence.sources,
+        ...ciamProfileSources,
+        ...issuerReferenceSources,
+        ...accessScenarioSources,
+        ...appsecAnalystSources,
+        ...secopsDataAnalystSources,
+        ...cloudCorpAnalystSources,
+        ...standardsSources,
+        ...emailSecuritySources,
+        ...secopsWorkflowEvidence.sources,
+        ...secopsProfileSources,
+        ...aiAgentMarketSources,
+        ...observabilitySources,
+        ...aiAgentPeerSources,
+        ...agentStartupSources,
+        ...ciamAnalystSources,
+      ]),
     claims: parsedClaims,
-    relationships: z.array(relationshipSchema).parse([...relationships, ...ecosystemRelationships, ...ciamSsoRelationships, ...agenticEndpointRelationships]),
-    stories: z.array(customerStorySchema).parse([...customerStories, ...ciamStories, ...secopsStories]),
-    pricing: z.array(pricingSignalSchema).parse([...pricingSignals, ...ciamPricing, ...secopsPricing]),
-    events: z.array(eventSchema).parse([...events, ...bayGhosteyeEvents, ...agenticEndpointEvents, ...runtimeHumanEvents, ...ciamEvents, ...workstationEvents, ...aiAgentMarketEvents, ...aiAgentPeerEvents]),
+    relationships: z
+      .array(relationshipSchema)
+      .parse([
+        ...relationships,
+        ...ecosystemRelationships,
+        ...ciamSsoRelationships,
+        ...agenticEndpointRelationships,
+      ]),
+    stories: z
+      .array(customerStorySchema)
+      .parse([...customerStories, ...ciamStories, ...secopsStories]),
+    pricing: z
+      .array(pricingSignalSchema)
+      .parse([...pricingSignals, ...ciamPricing, ...secopsPricing]),
+    events: z
+      .array(eventSchema)
+      .parse([
+        ...events,
+        ...bayGhosteyeEvents,
+        ...agenticEndpointEvents,
+        ...runtimeHumanEvents,
+        ...ciamEvents,
+        ...workstationEvents,
+        ...aiAgentMarketEvents,
+        ...aiAgentPeerEvents,
+        ...ciamAnalystEvents,
+      ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),
     distinctions: z.array(distinctionSchema).parse(distinctions),
@@ -233,7 +617,18 @@ function parseCatalog(): Catalog {
 
 export function catalogProblems(catalog: Catalog): string[] {
   // Persona profiles are keyed by personaId and checked below.
-  const { asOf: _asOf, personaProfiles: _personaProfiles, useCaseSeats: _useCaseSeats, fieldNotes: _fieldNotes, objections: _objections, alternatives: _alternatives, buyingTriggers: _buyingTriggers, qualificationQuestions: _qualificationQuestions, vendorSeatTargeting: _vendorSeatTargeting, ...collections } = catalog;
+  const {
+    asOf: _asOf,
+    personaProfiles: _personaProfiles,
+    useCaseSeats: _useCaseSeats,
+    fieldNotes: _fieldNotes,
+    objections: _objections,
+    alternatives: _alternatives,
+    buyingTriggers: _buyingTriggers,
+    qualificationQuestions: _qualificationQuestions,
+    vendorSeatTargeting: _vendorSeatTargeting,
+    ...collections
+  } = catalog;
   void _asOf;
   void _personaProfiles;
   void _useCaseSeats;
@@ -245,7 +640,11 @@ export function catalogProblems(catalog: Catalog): string[] {
   void _vendorSeatTargeting;
   const problems = [
     ...identityProblems(collections),
-    ...provenanceProblems(catalog.sources, catalog.claims, catalog.capabilities.map((item) => item.id)),
+    ...provenanceProblems(
+      catalog.sources,
+      catalog.claims,
+      catalog.capabilities.map((item) => item.id),
+    ),
   ];
   const categoryIds = new Set(catalog.categories.map((item) => item.id));
   const domainIds = new Set(catalog.domains.map((item) => item.id));
@@ -265,32 +664,54 @@ export function catalogProblems(catalog: Catalog): string[] {
 
   for (const category of catalog.categories) {
     takeSlug("category", category.slug);
-    if (category.id !== category.slug) problems.push(`Category id/slug mismatch ${category.id}`);
+    if (category.id !== category.slug)
+      problems.push(`Category id/slug mismatch ${category.id}`);
     for (const adjacent of category.adjacentCategoryIds) {
-      if (!categoryIds.has(adjacent)) problems.push(`Category ${category.id} adjacent ${adjacent} missing`);
+      if (!categoryIds.has(adjacent))
+        problems.push(`Category ${category.id} adjacent ${adjacent} missing`);
     }
     for (const domainId of category.domainIds) {
-      if (!domainIds.has(domainId)) problems.push(`Category ${category.id} domain ${domainId} missing`);
+      if (!domainIds.has(domainId))
+        problems.push(`Category ${category.id} domain ${domainId} missing`);
     }
   }
   // Security records keep their security-only fields. Other families (KRU-398) may omit them.
-  const securityDomainIds = new Set(catalog.domains.filter((item) => item.family === "cybersecurity").map((item) => item.id));
+  const securityDomainIds = new Set(
+    catalog.domains
+      .filter((item) => item.family === "cybersecurity")
+      .map((item) => item.id),
+  );
   const securityCategoryIds = new Set(
-    catalog.categories.filter((item) => item.domainIds.some((id) => securityDomainIds.has(id))).map((item) => item.id),
+    catalog.categories
+      .filter((item) => item.domainIds.some((id) => securityDomainIds.has(id)))
+      .map((item) => item.id),
   );
   for (const category of catalog.categories) {
-    if (securityCategoryIds.has(category.id) && !category.flow) problems.push(`Security category ${category.id} missing flow`);
+    if (securityCategoryIds.has(category.id) && !category.flow)
+      problems.push(`Security category ${category.id} missing flow`);
   }
-  for (const record of [...catalog.vendors.map((item) => ({ kind: "Vendor", item })), ...catalog.products.map((item) => ({ kind: "Product", item }))]) {
-    if (record.item.primaryCategoryIds.some((id) => securityCategoryIds.has(id)) && record.item.identityScopes.length === 0) {
-      problems.push(`${record.kind} ${record.item.id} in a security category missing identityScopes`);
+  for (const record of [
+    ...catalog.vendors.map((item) => ({ kind: "Vendor", item })),
+    ...catalog.products.map((item) => ({ kind: "Product", item })),
+  ]) {
+    if (
+      record.item.primaryCategoryIds.some((id) =>
+        securityCategoryIds.has(id),
+      ) &&
+      record.item.identityScopes.length === 0
+    ) {
+      problems.push(
+        `${record.kind} ${record.item.id} in a security category missing identityScopes`,
+      );
     }
   }
   for (const domain of catalog.domains) {
     takeSlug("domain", domain.slug);
-    if (domain.id !== domain.slug) problems.push(`Domain id/slug mismatch ${domain.id}`);
+    if (domain.id !== domain.slug)
+      problems.push(`Domain id/slug mismatch ${domain.id}`);
     for (const neighbor of domain.neighborIds) {
-      if (!domainIds.has(neighbor)) problems.push(`Domain ${domain.id} neighbor ${neighbor} missing`);
+      if (!domainIds.has(neighbor))
+        problems.push(`Domain ${domain.id} neighbor ${neighbor} missing`);
     }
     const members = new Set(
       catalog.categories
@@ -303,29 +724,44 @@ export function catalogProblems(catalog: Catalog): string[] {
       }
     }
     for (const id of domain.categoryIds) {
-      if (!categoryIds.has(id)) problems.push(`Domain ${domain.id} category ${id} missing`);
+      if (!categoryIds.has(id))
+        problems.push(`Domain ${domain.id} category ${id} missing`);
       if (!members.has(id)) {
-        problems.push(`Domain ${domain.id} lists ${id} without a matching category.domainIds entry`);
+        problems.push(
+          `Domain ${domain.id} lists ${id} without a matching category.domainIds entry`,
+        );
       }
     }
   }
   for (const vendor of catalog.vendors) {
     takeSlug("vendor", vendor.slug);
     if (vendor.verificationStatus !== "research_candidate") {
-      problems.push(`Vendor ${vendor.id} is not marked as a research candidate`);
+      problems.push(
+        `Vendor ${vendor.id} is not marked as a research candidate`,
+      );
     }
-    for (const id of [...vendor.primaryCategoryIds, ...vendor.adjacentCategoryIds]) {
-      if (!categoryIds.has(id)) problems.push(`Vendor ${vendor.id} category ${id} missing`);
+    for (const id of [
+      ...vendor.primaryCategoryIds,
+      ...vendor.adjacentCategoryIds,
+    ]) {
+      if (!categoryIds.has(id))
+        problems.push(`Vendor ${vendor.id} category ${id} missing`);
     }
   }
   for (const product of catalog.products) {
     takeSlug("product", product.slug);
-    if (!vendorIds.has(product.vendorId)) problems.push(`Product ${product.id} vendor missing`);
+    if (!vendorIds.has(product.vendorId))
+      problems.push(`Product ${product.id} vendor missing`);
     for (const id of product.useCaseIds) {
-      if (!useCaseIds.has(id)) problems.push(`Product ${product.id} use case ${id} missing`);
+      if (!useCaseIds.has(id))
+        problems.push(`Product ${product.id} use case ${id} missing`);
     }
-    for (const id of [...product.primaryCategoryIds, ...product.adjacentCategoryIds]) {
-      if (!categoryIds.has(id)) problems.push(`Product ${product.id} category ${id} missing`);
+    for (const id of [
+      ...product.primaryCategoryIds,
+      ...product.adjacentCategoryIds,
+    ]) {
+      if (!categoryIds.has(id))
+        problems.push(`Product ${product.id} category ${id} missing`);
     }
   }
   for (const capability of catalog.capabilities) {
@@ -336,15 +772,22 @@ export function catalogProblems(catalog: Catalog): string[] {
   for (const useCase of catalog.useCases) {
     takeSlug("use-case", useCase.slug);
     for (const id of useCase.capabilityIds) {
-      if (!capabilityIds.has(id)) problems.push(`Use case ${useCase.id} capability ${id} missing`);
+      if (!capabilityIds.has(id))
+        problems.push(`Use case ${useCase.id} capability ${id} missing`);
     }
     for (const shortlist of useCase.comparisonShortlists?.options ?? []) {
       if (new Set(shortlist.productIds).size !== shortlist.productIds.length) {
         problems.push(`Use case ${useCase.id} shortlist repeats a product`);
       }
       for (const id of shortlist.productIds) {
-        if (!catalog.products.some((p) => p.id === id && p.useCaseIds.includes(useCase.id))) {
-          problems.push(`Use case ${useCase.id} shortlist product ${id} is not a candidate`);
+        if (
+          !catalog.products.some(
+            (p) => p.id === id && p.useCaseIds.includes(useCase.id),
+          )
+        ) {
+          problems.push(
+            `Use case ${useCase.id} shortlist product ${id} is not a candidate`,
+          );
         }
       }
     }
@@ -355,7 +798,8 @@ export function catalogProblems(catalog: Catalog): string[] {
     }
   }
   for (const claim of catalog.claims) {
-    if (!sourceIds.has(claim.sourceId)) problems.push(`Claim ${claim.id} source missing`);
+    if (!sourceIds.has(claim.sourceId))
+      problems.push(`Claim ${claim.id} source missing`);
     if (!claim.sourceUrl || !claim.lastCheckedAt || !claim.observedAt) {
       problems.push(`Claim ${claim.id} missing source or dates`);
     }
@@ -363,7 +807,10 @@ export function catalogProblems(catalog: Catalog): string[] {
     if (source && source.url !== claim.sourceUrl) {
       problems.push(`Claim ${claim.id} source URL does not match its source`);
     }
-    if (claim.verificationStatus === "verified" && claim.sourceType !== "standard") {
+    if (
+      claim.verificationStatus === "verified" &&
+      claim.sourceType !== "standard"
+    ) {
       problems.push(
         `Claim ${claim.id} cannot be verified from a ${claim.sourceType} source. Verified is reserved for an independent public standard. A vendor page stays vendor-published. An analyst page stays in review unless the report itself is licensed.`,
       );
@@ -381,15 +828,21 @@ export function catalogProblems(catalog: Catalog): string[] {
       problems.push(`Claim ${claim.id} category subject missing`);
     }
     for (const other of claim.conflictsWith) {
-      if (!claimIds.has(other)) problems.push(`Claim ${claim.id} conflict ${other} missing`);
+      if (!claimIds.has(other))
+        problems.push(`Claim ${claim.id} conflict ${other} missing`);
       const counterpart = catalog.claims.find((item) => item.id === other);
       if (counterpart && !counterpart.conflictsWith.includes(claim.id)) {
-        problems.push(`Conflict between ${claim.id} and ${other} is not symmetric`);
+        problems.push(
+          `Conflict between ${claim.id} and ${other} is not symmetric`,
+        );
       }
     }
   }
   for (const relationship of catalog.relationships) {
-    if (!productIds.has(relationship.fromProductId) || !productIds.has(relationship.toProductId)) {
+    if (
+      !productIds.has(relationship.fromProductId) ||
+      !productIds.has(relationship.toProductId)
+    ) {
       problems.push(`Relationship ${relationship.id} product missing`);
     }
     if (!useCaseIds.has(relationship.useCaseId)) {
@@ -403,12 +856,16 @@ export function catalogProblems(catalog: Catalog): string[] {
     }
   }
   for (const event of catalog.events) {
-    if (!vendorIds.has(event.vendorId)) problems.push(`Event ${event.id} vendor missing`);
-    if (!sourceIds.has(event.sourceId)) problems.push(`Event ${event.id} source missing`);
+    if (!vendorIds.has(event.vendorId))
+      problems.push(`Event ${event.id} vendor missing`);
+    if (!sourceIds.has(event.sourceId))
+      problems.push(`Event ${event.id} source missing`);
   }
   for (const price of catalog.pricing) {
-    if (!productIds.has(price.productId)) problems.push(`Price ${price.id} product missing`);
-    if (!sourceIds.has(price.sourceId)) problems.push(`Price ${price.id} source missing`);
+    if (!productIds.has(price.productId))
+      problems.push(`Price ${price.id} product missing`);
+    if (!sourceIds.has(price.sourceId))
+      problems.push(`Price ${price.id} source missing`);
   }
   for (const term of catalog.glossary) {
     if (term.categoryId && !categoryIds.has(term.categoryId)) {
@@ -417,13 +874,16 @@ export function catalogProblems(catalog: Catalog): string[] {
   }
   for (const scenario of catalog.scenarios) {
     for (const step of scenario.steps) {
-      if (!categoryIds.has(step.categoryId)) problems.push(`Scenario step ${step.id} category missing`);
-      if (!capabilityIds.has(step.capabilityId)) problems.push(`Scenario step ${step.id} capability missing`);
+      if (!categoryIds.has(step.categoryId))
+        problems.push(`Scenario step ${step.id} category missing`);
+      if (!capabilityIds.has(step.capabilityId))
+        problems.push(`Scenario step ${step.id} capability missing`);
     }
   }
   const personaIds = new Set<string>();
   for (const persona of catalog.personas) {
-    if (personaIds.has(persona.id)) problems.push(`Duplicate persona id ${persona.id}`);
+    if (personaIds.has(persona.id))
+      problems.push(`Duplicate persona id ${persona.id}`);
     personaIds.add(persona.id);
     for (const categoryId of persona.categoryIds) {
       if (!categoryIds.has(categoryId)) {
@@ -446,20 +906,25 @@ export function catalogProblems(catalog: Catalog): string[] {
   // Seats = security personas plus non-security stakeholders. Profiles, edges, and coverage use both.
   const seatIds = new Set<string>(personaIds);
   for (const stakeholder of catalog.stakeholders) {
-    if (personaIds.has(stakeholder.id)) problems.push(`Stakeholder ${stakeholder.id} collides with a persona id`);
+    if (personaIds.has(stakeholder.id))
+      problems.push(`Stakeholder ${stakeholder.id} collides with a persona id`);
     seatIds.add(stakeholder.id);
   }
   const profiledIds = new Set<string>();
   for (const profile of catalog.personaProfiles) {
     const label = `Persona profile ${profile.personaId}`;
-    if (!seatIds.has(profile.personaId)) problems.push(`${label} has no persona or stakeholder`);
+    if (!seatIds.has(profile.personaId))
+      problems.push(`${label} has no persona or stakeholder`);
     for (const [size, presence] of Object.entries(profile.bySize)) {
       for (const id of presence.coveredBy) {
-        if (!seatIds.has(id)) problems.push(`${label} ${size} coveredBy ${id} missing`);
-        if (id === profile.personaId) problems.push(`${label} ${size} is covered by itself`);
+        if (!seatIds.has(id))
+          problems.push(`${label} ${size} coveredBy ${id} missing`);
+        if (id === profile.personaId)
+          problems.push(`${label} ${size} is covered by itself`);
       }
     }
-    if (profiledIds.has(profile.personaId)) problems.push(`Duplicate ${label.toLowerCase()}`);
+    if (profiledIds.has(profile.personaId))
+      problems.push(`Duplicate ${label.toLowerCase()}`);
     profiledIds.add(profile.personaId);
     if (profile.primaryDomainId && !domainIds.has(profile.primaryDomainId)) {
       problems.push(`${label} domain ${profile.primaryDomainId} missing`);
@@ -468,11 +933,22 @@ export function catalogProblems(catalog: Catalog): string[] {
       problems.push(`${label} is marked sourced without sourceIds`);
     }
     for (const pain of profile.pains) {
-      if (pain.evidence === "sourced" && pain.sourceIds.length === 0) problems.push(`${label} pain "${pain.pain}" is marked sourced without sourceIds`);
-      for (const id of pain.sourceIds) if (!sourceIds.has(id)) problems.push(`${label} pain source ${id} missing`);
-      for (const id of pain.relatedCategoryIds) if (!categoryIds.has(id)) problems.push(`${label} pain category ${id} missing`);
-      for (const id of pain.relatedUseCaseIds) if (!useCaseIds.has(id)) problems.push(`${label} pain use case ${id} missing`);
-      for (const id of pain.relatedCapabilityIds) if (!catalog.capabilities.some((cap) => cap.id === id)) problems.push(`${label} pain capability ${id} missing`);
+      if (pain.evidence === "sourced" && pain.sourceIds.length === 0)
+        problems.push(
+          `${label} pain "${pain.pain}" is marked sourced without sourceIds`,
+        );
+      for (const id of pain.sourceIds)
+        if (!sourceIds.has(id))
+          problems.push(`${label} pain source ${id} missing`);
+      for (const id of pain.relatedCategoryIds)
+        if (!categoryIds.has(id))
+          problems.push(`${label} pain category ${id} missing`);
+      for (const id of pain.relatedUseCaseIds)
+        if (!useCaseIds.has(id))
+          problems.push(`${label} pain use case ${id} missing`);
+      for (const id of pain.relatedCapabilityIds)
+        if (!catalog.capabilities.some((cap) => cap.id === id))
+          problems.push(`${label} pain capability ${id} missing`);
     }
     for (const id of profile.sourceIds) {
       if (!sourceIds.has(id)) problems.push(`${label} source ${id} missing`);
@@ -480,15 +956,20 @@ export function catalogProblems(catalog: Catalog): string[] {
     const seenEdges = new Set<string>();
     for (const edge of profile.edges) {
       const key = `${edge.type}:${edge.toPersonaId}`;
-      if (edge.toPersonaId === profile.personaId) problems.push(`${label} has a self edge`);
-      if (!seatIds.has(edge.toPersonaId)) problems.push(`${label} edge target ${edge.toPersonaId} missing`);
+      if (edge.toPersonaId === profile.personaId)
+        problems.push(`${label} has a self edge`);
+      if (!seatIds.has(edge.toPersonaId))
+        problems.push(`${label} edge target ${edge.toPersonaId} missing`);
       if (seenEdges.has(key)) problems.push(`${label} duplicate edge ${key}`);
       seenEdges.add(key);
       if (edge.evidence === "sourced" && edge.sourceIds.length === 0) {
-        problems.push(`${label} edge ${key} is marked sourced without sourceIds`);
+        problems.push(
+          `${label} edge ${key} is marked sourced without sourceIds`,
+        );
       }
       for (const id of edge.sourceIds) {
-        if (!sourceIds.has(id)) problems.push(`${label} edge ${key} source ${id} missing`);
+        if (!sourceIds.has(id))
+          problems.push(`${label} edge ${key} source ${id} missing`);
       }
     }
   }
@@ -498,75 +979,165 @@ export function catalogProblems(catalog: Catalog): string[] {
   const linkedUseCases = new Set<string>();
   for (const link of catalog.useCaseSeats) {
     const label = `Use case seats ${link.useCaseId}`;
-    if (!useCaseIds.has(link.useCaseId)) problems.push(`${label} use case missing`);
-    if (linkedUseCases.has(link.useCaseId)) problems.push(`Duplicate ${label.toLowerCase()}`);
+    if (!useCaseIds.has(link.useCaseId))
+      problems.push(`${label} use case missing`);
+    if (linkedUseCases.has(link.useCaseId))
+      problems.push(`Duplicate ${label.toLowerCase()}`);
     linkedUseCases.add(link.useCaseId);
     for (const id of [...link.seatIds, ...link.likelyBudgetSeatIds]) {
       if (!seatIds.has(id)) problems.push(`${label} seat ${id} missing`);
     }
   }
-  for (const id of useCaseIds) if (!linkedUseCases.has(id)) problems.push(`Use case ${id} has no seat links`);
+  for (const id of useCaseIds)
+    if (!linkedUseCases.has(id))
+      problems.push(`Use case ${id} has no seat links`);
   for (const [categoryId, owners] of Object.entries(orphanCategoryOwners)) {
-    if (!categoryIds.has(categoryId)) problems.push(`Orphan owner category ${categoryId} missing`);
-    for (const id of owners) if (!personaIds.has(id)) problems.push(`Orphan owner ${id} for ${categoryId} missing`);
+    if (!categoryIds.has(categoryId))
+      problems.push(`Orphan owner category ${categoryId} missing`);
+    for (const id of owners)
+      if (!personaIds.has(id))
+        problems.push(`Orphan owner ${id} for ${categoryId} missing`);
   }
-  const seatIdSet = new Set([...catalog.personas.map((item) => item.id), ...catalog.stakeholders.map((item) => item.id)]);
+  const seatIdSet = new Set([
+    ...catalog.personas.map((item) => item.id),
+    ...catalog.stakeholders.map((item) => item.id),
+  ]);
   const alternativeIds = new Set<string>();
   for (const alt of catalog.alternatives) {
-    if (alternativeIds.has(alt.id)) problems.push(`Duplicate alternative ${alt.id}`);
+    if (alternativeIds.has(alt.id))
+      problems.push(`Duplicate alternative ${alt.id}`);
     alternativeIds.add(alt.id);
-    if (!categoryIds.has(alt.categoryId)) problems.push(`Alternative ${alt.id} references missing category ${alt.categoryId}`);
-    if (alt.adjacentCategoryId && !categoryIds.has(alt.adjacentCategoryId)) problems.push(`Alternative ${alt.id} references missing adjacent category ${alt.adjacentCategoryId}`);
-    if (alt.kind === "adjacent-category" && !alt.adjacentCategoryId) problems.push(`Alternative ${alt.id} is adjacent-category without adjacentCategoryId`);
-    if (alt.evidence === "sourced" && alt.sourceIds.length === 0) problems.push(`Alternative ${alt.id} is sourced without sourceIds`);
-    for (const id of alt.sourceIds) if (!sourceIds.has(id)) problems.push(`Alternative ${alt.id} source ${id} missing`);
+    if (!categoryIds.has(alt.categoryId))
+      problems.push(
+        `Alternative ${alt.id} references missing category ${alt.categoryId}`,
+      );
+    if (alt.adjacentCategoryId && !categoryIds.has(alt.adjacentCategoryId))
+      problems.push(
+        `Alternative ${alt.id} references missing adjacent category ${alt.adjacentCategoryId}`,
+      );
+    if (alt.kind === "adjacent-category" && !alt.adjacentCategoryId)
+      problems.push(
+        `Alternative ${alt.id} is adjacent-category without adjacentCategoryId`,
+      );
+    if (alt.evidence === "sourced" && alt.sourceIds.length === 0)
+      problems.push(`Alternative ${alt.id} is sourced without sourceIds`);
+    for (const id of alt.sourceIds)
+      if (!sourceIds.has(id))
+        problems.push(`Alternative ${alt.id} source ${id} missing`);
   }
   const conceptIds = new Set<string>();
-  const checkConcept = (kind: string, item: { id: string; seatIds: string[]; categoryIds: string[]; evidence: string; sourceIds: string[] }) => {
+  const checkConcept = (
+    kind: string,
+    item: {
+      id: string;
+      seatIds: string[];
+      categoryIds: string[];
+      evidence: string;
+      sourceIds: string[];
+    },
+  ) => {
     if (conceptIds.has(item.id)) problems.push(`Duplicate ${kind} ${item.id}`);
     conceptIds.add(item.id);
-    for (const id of item.seatIds) if (!seatIdSet.has(id)) problems.push(`${kind} ${item.id} references missing seat ${id}`);
-    for (const id of item.categoryIds) if (!categoryIds.has(id)) problems.push(`${kind} ${item.id} references missing category ${id}`);
-    if (item.evidence === "sourced" && item.sourceIds.length === 0) problems.push(`${kind} ${item.id} is sourced without sourceIds`);
-    for (const id of item.sourceIds) if (!sourceIds.has(id)) problems.push(`${kind} ${item.id} source ${id} missing`);
+    for (const id of item.seatIds)
+      if (!seatIdSet.has(id))
+        problems.push(`${kind} ${item.id} references missing seat ${id}`);
+    for (const id of item.categoryIds)
+      if (!categoryIds.has(id))
+        problems.push(`${kind} ${item.id} references missing category ${id}`);
+    if (item.evidence === "sourced" && item.sourceIds.length === 0)
+      problems.push(`${kind} ${item.id} is sourced without sourceIds`);
+    for (const id of item.sourceIds)
+      if (!sourceIds.has(id))
+        problems.push(`${kind} ${item.id} source ${id} missing`);
   };
   for (const objection of catalog.objections) {
     checkConcept("Objection", objection);
-    for (const id of objection.alternativeIds) if (!alternativeIds.has(id)) problems.push(`Objection ${objection.id} references missing alternative ${id}`);
+    for (const id of objection.alternativeIds)
+      if (!alternativeIds.has(id))
+        problems.push(
+          `Objection ${objection.id} references missing alternative ${id}`,
+        );
   }
   for (const trigger of catalog.buyingTriggers) {
     checkConcept("Trigger", trigger);
-    for (const id of trigger.useCaseIds) if (!useCaseIds.has(id)) problems.push(`Trigger ${trigger.id} references missing use case ${id}`);
+    for (const id of trigger.useCaseIds)
+      if (!useCaseIds.has(id))
+        problems.push(
+          `Trigger ${trigger.id} references missing use case ${id}`,
+        );
   }
   const questionIds = new Set<string>();
-  const segmentIds = new Set(catalog.segmentOverlays.map((overlay) => overlay.id));
+  const segmentIds = new Set(
+    catalog.segmentOverlays.map((overlay) => overlay.id),
+  );
   for (const question of catalog.qualificationQuestions) {
-    if (questionIds.has(question.id)) problems.push(`Duplicate qualification question ${question.id}`);
+    if (questionIds.has(question.id))
+      problems.push(`Duplicate qualification question ${question.id}`);
     questionIds.add(question.id);
     const target = question.appliesTo;
-    if (target.kind === "seat" && !seatIdSet.has(target.id)) problems.push(`Qualification question ${question.id} references missing seat ${target.id}`);
-    if (target.kind === "segment" && !segmentIds.has(target.id)) problems.push(`Qualification question ${question.id} references missing segment ${target.id}`);
-    for (const id of question.categoryIds) if (!categoryIds.has(id)) problems.push(`Qualification question ${question.id} references missing category ${id}`);
-    if (question.evidence === "sourced" && question.sourceIds.length === 0) problems.push(`Qualification question ${question.id} is sourced without sourceIds`);
-    for (const id of question.sourceIds) if (!sourceIds.has(id)) problems.push(`Qualification question ${question.id} source ${id} missing`);
+    if (target.kind === "seat" && !seatIdSet.has(target.id))
+      problems.push(
+        `Qualification question ${question.id} references missing seat ${target.id}`,
+      );
+    if (target.kind === "segment" && !segmentIds.has(target.id))
+      problems.push(
+        `Qualification question ${question.id} references missing segment ${target.id}`,
+      );
+    for (const id of question.categoryIds)
+      if (!categoryIds.has(id))
+        problems.push(
+          `Qualification question ${question.id} references missing category ${id}`,
+        );
+    if (question.evidence === "sourced" && question.sourceIds.length === 0)
+      problems.push(
+        `Qualification question ${question.id} is sourced without sourceIds`,
+      );
+    for (const id of question.sourceIds)
+      if (!sourceIds.has(id))
+        problems.push(
+          `Qualification question ${question.id} source ${id} missing`,
+        );
   }
   const targetingKeys = new Set<string>();
   for (const row of catalog.vendorSeatTargeting) {
     const key = `${row.vendorId}/${row.categoryId}`;
-    if (targetingKeys.has(key)) problems.push(`Duplicate vendor seat targeting ${key}`);
+    if (targetingKeys.has(key))
+      problems.push(`Duplicate vendor seat targeting ${key}`);
     targetingKeys.add(key);
     const vendor = catalog.vendors.find((item) => item.id === row.vendorId);
-    if (!vendor) problems.push(`Vendor seat targeting ${key} references missing vendor`);
-    else if (!vendor.primaryCategoryIds.includes(row.categoryId) && !vendor.adjacentCategoryIds.includes(row.categoryId)) problems.push(`Vendor seat targeting ${key}: vendor is not mapped to that category`);
-    if (!categoryIds.has(row.categoryId)) problems.push(`Vendor seat targeting ${key} references missing category`);
-    for (const id of [...row.seatIds, ...row.mentionedSeatIds]) if (!seatIdSet.has(id)) problems.push(`Vendor seat targeting ${key} references missing seat ${id}`);
-    for (const id of row.mentionedSeatIds) if (row.seatIds.includes(id)) problems.push(`Vendor seat targeting ${key} lists ${id} as both pitched and mentioned`);
+    if (!vendor)
+      problems.push(`Vendor seat targeting ${key} references missing vendor`);
+    else if (
+      !vendor.primaryCategoryIds.includes(row.categoryId) &&
+      !vendor.adjacentCategoryIds.includes(row.categoryId)
+    )
+      problems.push(
+        `Vendor seat targeting ${key}: vendor is not mapped to that category`,
+      );
+    if (!categoryIds.has(row.categoryId))
+      problems.push(`Vendor seat targeting ${key} references missing category`);
+    for (const id of [...row.seatIds, ...row.mentionedSeatIds])
+      if (!seatIdSet.has(id))
+        problems.push(
+          `Vendor seat targeting ${key} references missing seat ${id}`,
+        );
+    for (const id of row.mentionedSeatIds)
+      if (row.seatIds.includes(id))
+        problems.push(
+          `Vendor seat targeting ${key} lists ${id} as both pitched and mentioned`,
+        );
   }
   const fieldIds = new Set<string>();
   for (const note of catalog.fieldNotes) {
     if (fieldIds.has(note.id)) problems.push(`Duplicate field note ${note.id}`);
     fieldIds.add(note.id);
-    if (!personaIds.has(note.personaId) && !catalog.stakeholders.some((item) => item.id === note.personaId)) problems.push(`Field note ${note.id} references missing seat ${note.personaId}`);
+    if (
+      !personaIds.has(note.personaId) &&
+      !catalog.stakeholders.some((item) => item.id === note.personaId)
+    )
+      problems.push(
+        `Field note ${note.id} references missing seat ${note.personaId}`,
+      );
   }
   for (const profile of catalog.personaProfiles) {
     const usesFieldLabel =
@@ -574,25 +1145,49 @@ export function catalogProblems(catalog: Catalog): string[] {
       profile.pains.some((pain) => pain.evidence === "field_validated") ||
       profile.edges.some((edge) => edge.evidence === "field_validated");
     const confirmed = catalog.fieldNotes
-      .filter((note) => note.personaId === profile.personaId && note.stance !== "challenges" && note.reviewedAt)
+      .filter(
+        (note) =>
+          note.personaId === profile.personaId &&
+          note.stance !== "challenges" &&
+          note.reviewedAt,
+      )
       .reduce((total, note) => total + note.conversations, 0);
-    if (usesFieldLabel && confirmed < 3) problems.push(`Seat ${profile.personaId} uses field_validated without 3+ reviewed field conversations`);
+    if (usesFieldLabel && confirmed < 3)
+      problems.push(
+        `Seat ${profile.personaId} uses field_validated without 3+ reviewed field conversations`,
+      );
   }
   for (const overlay of catalog.segmentOverlays) {
     const label = `Segment ${overlay.id}`;
-    if (overlay.evidence === "sourced" && overlay.sourceIds.length === 0) problems.push(`${label} is marked sourced without sourceIds`);
-    for (const id of overlay.sourceIds) if (!sourceIds.has(id)) problems.push(`${label} source ${id} missing`);
-    for (const id of overlay.elevatedPersonaIds) if (!seatIds.has(id)) problems.push(`${label} elevated seat ${id} missing`);
+    if (overlay.evidence === "sourced" && overlay.sourceIds.length === 0)
+      problems.push(`${label} is marked sourced without sourceIds`);
+    for (const id of overlay.sourceIds)
+      if (!sourceIds.has(id)) problems.push(`${label} source ${id} missing`);
+    for (const id of overlay.elevatedPersonaIds)
+      if (!seatIds.has(id))
+        problems.push(`${label} elevated seat ${id} missing`);
     for (const seat of overlay.mandatedSeats) {
-      if (seat.personaId && !seatIds.has(seat.personaId)) problems.push(`${label} mandated seat ${seat.personaId} missing`);
-      for (const id of seat.sourceIds) if (!sourceIds.has(id)) problems.push(`${label} mandated seat source ${id} missing`);
+      if (seat.personaId && !seatIds.has(seat.personaId))
+        problems.push(`${label} mandated seat ${seat.personaId} missing`);
+      for (const id of seat.sourceIds)
+        if (!sourceIds.has(id))
+          problems.push(`${label} mandated seat source ${id} missing`);
     }
     const requirementIds = new Set<string>();
     for (const req of overlay.identityRequirements) {
-      if (requirementIds.has(req.id)) problems.push(`${label} duplicate identity requirement ${req.id}`);
+      if (requirementIds.has(req.id))
+        problems.push(`${label} duplicate identity requirement ${req.id}`);
       requirementIds.add(req.id);
-      for (const id of req.categoryIds) if (!categoryIds.has(id)) problems.push(`${label} identity requirement ${req.id} category ${id} missing`);
-      for (const id of req.sourceIds) if (!sourceIds.has(id)) problems.push(`${label} identity requirement ${req.id} source ${id} missing`);
+      for (const id of req.categoryIds)
+        if (!categoryIds.has(id))
+          problems.push(
+            `${label} identity requirement ${req.id} category ${id} missing`,
+          );
+      for (const id of req.sourceIds)
+        if (!sourceIds.has(id))
+          problems.push(
+            `${label} identity requirement ${req.id} source ${id} missing`,
+          );
     }
   }
   return problems;
@@ -606,12 +1201,27 @@ if (problems.length > 0) {
 }
 
 /** Domains in the original cybersecurity family. Security-framed pages (home tiles, domain map) use these. */
-export const securityDomains: Domain[] = catalog.domains.filter((item) => item.family === "cybersecurity");
+export const securityDomains: Domain[] = catalog.domains.filter(
+  (item) => item.family === "cybersecurity",
+);
 /** Domains outside security, added one reviewed pilot at a time (KRU-398). */
-export const otherFamilyDomains: Domain[] = catalog.domains.filter((item) => item.family !== "cybersecurity");
+export const otherFamilyDomains: Domain[] = catalog.domains.filter(
+  (item) => item.family !== "cybersecurity",
+);
 
 const claimIdsIn = (domains: Domain[]) =>
-  new Set(domains.flatMap((domain) => claimsForDomain(domain.categoryIds, catalog.claims, catalog.products, catalog.vendors)).map((claim) => claim.id));
+  new Set(
+    domains
+      .flatMap((domain) =>
+        claimsForDomain(
+          domain.categoryIds,
+          catalog.claims,
+          catalog.products,
+          catalog.vendors,
+        ),
+      )
+      .map((claim) => claim.id),
+  );
 const securityClaimIds = claimIdsIn(securityDomains);
 const otherFamilyClaimIds = claimIdsIn(otherFamilyDomains);
 /**
@@ -619,7 +1229,8 @@ const otherFamilyClaimIds = claimIdsIn(otherFamilyDomains);
  * A claim tied to both a security and a pilot domain stays; a claim tied to no domain stays.
  */
 export const securityClaims: Claim[] = catalog.claims.filter(
-  (claim) => securityClaimIds.has(claim.id) || !otherFamilyClaimIds.has(claim.id),
+  (claim) =>
+    securityClaimIds.has(claim.id) || !otherFamilyClaimIds.has(claim.id),
 );
 
 export function domainBySlug(slug: string): Domain | undefined {
@@ -642,20 +1253,29 @@ export function productsForVendor(vendorId: string): Product[] {
   return catalog.products.filter((item) => item.vendorId === vendorId);
 }
 
-export function claimsForSubject(subjectType: Claim["subjectType"], subjectId: string): Claim[] {
+export function claimsForSubject(
+  subjectType: Claim["subjectType"],
+  subjectId: string,
+): Claim[] {
   return catalog.claims.filter(
-    (claim) => claim.subjectType === subjectType && claim.subjectId === subjectId,
+    (claim) =>
+      claim.subjectType === subjectType && claim.subjectId === subjectId,
   );
 }
 
-export function profileForPersona(personaId: string): PersonaProfile | undefined {
-  return catalog.personaProfiles.find((profile) => profile.personaId === personaId);
+export function profileForPersona(
+  personaId: string,
+): PersonaProfile | undefined {
+  return catalog.personaProfiles.find(
+    (profile) => profile.personaId === personaId,
+  );
 }
 
 export function relationshipsForProduct(productId: string): Relationship[] {
   return catalog.relationships.filter(
     (relationship) =>
-      relationship.fromProductId === productId || relationship.toProductId === productId,
+      relationship.fromProductId === productId ||
+      relationship.toProductId === productId,
   );
 }
 
@@ -683,53 +1303,89 @@ export function vendorById(id: string): Vendor | undefined {
 export type { SearchHit };
 
 export function domainIdsForCategories(ids: readonly string[]): string[] {
-  return catalog.domains.filter((domain) => ids.some((id) => domain.categoryIds.includes(id))).map((domain) => domain.id);
+  return catalog.domains
+    .filter((domain) => ids.some((id) => domain.categoryIds.includes(id)))
+    .map((domain) => domain.id);
 }
 
 export function searchIndex(): SearchHit[] {
   const guides: SearchHit[] = appsecLibraryExamples.map((example) => ({
-    href: `${appsecExamplesPath}#${example.id}`, kind: "Worked example", title: example.decision,
+    href: `${appsecExamplesPath}#${example.id}`,
+    kind: "Worked example",
+    title: example.decision,
     text: `${appsecExampleTopics[example.topicId].label} ${example.evidence} ${example.limitation}`,
     domainIds: ["appsec"],
   }));
   guides.push({
-    href: checkoutReleasePath, kind: "Worked example", title: "Secure a checkout release",
+    href: checkoutReleasePath,
+    kind: "Worked example",
+    title: "Secure a checkout release",
     text: "Follow a checkout release from design to production. Technology comparisons, sample coverage, checkout scripts and browser security vendor pilot.",
     domainIds: ["appsec"],
   });
   for (const stage of appsecSsdlcStages) {
     for (const control of stage.controls) {
       guides.push({
-        href: `${appsecSsdlcPath}#control-${control.exampleId}`, kind: "Worked example", title: control.problem,
+        href: `${appsecSsdlcPath}#control-${control.exampleId}`,
+        kind: "Worked example",
+        title: control.problem,
         text: `SSDLC secure development crosswalk ${stage.title} ${control.practice} ${control.evidence}`,
         domainIds: ["appsec"],
       });
     }
   }
   for (const industry of industrySecurity) {
-    const references = industry.references.map(({ sourceId, scope }) => `${sourceById(sourceId)?.title ?? ""} ${scope}`);
+    const references = industry.references.map(
+      ({ sourceId, scope }) => `${sourceById(sourceId)?.title ?? ""} ${scope}`,
+    );
     guides.push({
-      href: `${industrySecurityPath}#${industry.id}`, kind: "Reference", title: `${industry.name} security and AI requirements`,
-      text: [industry.scenario, industry.app, industry.cloud, industry.ai, ...references].join(" "),
+      href: `${industrySecurityPath}#${industry.id}`,
+      kind: "Reference",
+      title: `${industry.name} security and AI requirements`,
+      text: [
+        industry.scenario,
+        industry.app,
+        industry.cloud,
+        industry.ai,
+        ...references,
+      ].join(" "),
       domainIds: industrySecurityDomains,
     });
   }
   guides.push({
-    href: `${industrySecurityPath}#ai-guidance`, kind: "Reference", title: "Shared AI governance guidance",
-    text: industryAiReferences.map(({ sourceId, scope }) => `${sourceById(sourceId)?.title ?? ""} ${scope}`).join(" "),
+    href: `${industrySecurityPath}#ai-guidance`,
+    kind: "Reference",
+    title: "Shared AI governance guidance",
+    text: industryAiReferences
+      .map(
+        ({ sourceId, scope }) =>
+          `${sourceById(sourceId)?.title ?? ""} ${scope}`,
+      )
+      .join(" "),
     domainIds: industrySecurityDomains,
   });
   for (const control of industryDataControls) {
     guides.push({
-      href: `${industrySecurityPath}#data-${control.id}`, kind: "Reference", title: control.name,
-      text: [control.practice, control.evidence, ...control.references.map(({ scope }) => scope)].join(" "),
+      href: `${industrySecurityPath}#data-${control.id}`,
+      kind: "Reference",
+      title: control.name,
+      text: [
+        control.practice,
+        control.evidence,
+        ...control.references.map(({ scope }) => scope),
+      ].join(" "),
       domainIds: industrySecurityDomains,
     });
   }
   const referenceDomains = new Map<string, Set<string>>();
   const claimDomains = new Map<string, string[]>();
   for (const domain of catalog.domains) {
-    for (const claim of claimsForDomain(domain.categoryIds, catalog.claims, catalog.products, catalog.vendors)) {
+    for (const claim of claimsForDomain(
+      domain.categoryIds,
+      catalog.claims,
+      catalog.products,
+      catalog.vendors,
+    )) {
       const domains = claimDomains.get(claim.id) ?? [];
       domains.push(domain.id);
       claimDomains.set(claim.id, domains);
@@ -739,40 +1395,69 @@ export function searchIndex(): SearchHit[] {
     const base = `/domains/${domain.slug}#`;
     const domainIds = [domain.id];
     for (const group of guide.groups) {
-      if (group.workflowId) guides.push({
-        href: base + group.workflowId, kind: "Workflow", title: group.title,
-        text: `${domain.name} ${domain.id} ${group.question} ${group.categoryIds.join(" ")}`, domainIds,
-      });
+      if (group.workflowId)
+        guides.push({
+          href: base + group.workflowId,
+          kind: "Workflow",
+          title: group.title,
+          text: `${domain.name} ${domain.id} ${group.question} ${group.categoryIds.join(" ")}`,
+          domainIds,
+        });
     }
     const examples = examplesForGuide(guide);
     for (const example of examples) {
-      const toolTerms = example.tools?.map((tool) => `${tool.categoryId} ${tool.reason}`).join(" ") ?? "";
-      const technologyTerms = (example.technology ?? []).map(({ termId, sample, question }) => {
-        const term = catalog.glossary.find((item) => item.id === termId);
-        return `${term?.term ?? ""} ${term?.definition ?? ""} ${sample} ${question}`;
-      }).join(" ");
+      const toolTerms =
+        example.tools
+          ?.map((tool) => `${tool.categoryId} ${tool.reason}`)
+          .join(" ") ?? "";
+      const technologyTerms = (example.technology ?? [])
+        .map(({ termId, sample, question }) => {
+          const term = catalog.glossary.find((item) => item.id === termId);
+          return `${term?.term ?? ""} ${term?.definition ?? ""} ${sample} ${question}`;
+        })
+        .join(" ");
       guides.push({
-        href: base + example.id, kind: "Worked example", title: example.title,
-        text: `${domain.name} ${domain.id} ${example.question} ${example.task} ${example.owner} ${example.evidence} ${toolTerms} ${technologyTerms}`, domainIds,
+        href: base + example.id,
+        kind: "Worked example",
+        title: example.title,
+        text: `${domain.name} ${domain.id} ${example.question} ${example.task} ${example.owner} ${example.evidence} ${toolTerms} ${technologyTerms}`,
+        domainIds,
       });
     }
-    for (const link of [...guide.overviewGuidance, ...examples.flatMap((example) => example.guidance)]) {
-      for (const key of [link.id, ...(link.section ? [`${link.id}-${link.section}`] : [])]) {
+    for (const link of [
+      ...guide.overviewGuidance,
+      ...examples.flatMap((example) => example.guidance),
+    ]) {
+      for (const key of [
+        link.id,
+        ...(link.section ? [`${link.id}-${link.section}`] : []),
+      ]) {
         if (!referenceDomains.has(key)) referenceDomains.set(key, new Set());
         referenceDomains.get(key)!.add(domain.id);
       }
     }
   }
-  const references = Object.entries(practiceReferences).flatMap(([id, ref]): SearchHit[] => {
-    const text = `${id.replaceAll("-", " ")} ${ref.kind} ${ref.edition} ${ref.scope}`;
-    return [
-      { href: `/standards#${id}`, kind: "Reference", title: ref.name, text, domainIds: [...(referenceDomains.get(id) ?? [])] },
-      ...Object.entries(ref.sections).map(([section, label]) => ({
-        href: `/standards#${id}-${section}`, kind: "Reference section", title: `${ref.name} · ${label}`,
-        text, domainIds: [...(referenceDomains.get(`${id}-${section}`) ?? [])],
-      })),
-    ];
-  });
+  const references = Object.entries(practiceReferences).flatMap(
+    ([id, ref]): SearchHit[] => {
+      const text = `${id.replaceAll("-", " ")} ${ref.kind} ${ref.edition} ${ref.scope}`;
+      return [
+        {
+          href: `/standards#${id}`,
+          kind: "Reference",
+          title: ref.name,
+          text,
+          domainIds: [...(referenceDomains.get(id) ?? [])],
+        },
+        ...Object.entries(ref.sections).map(([section, label]) => ({
+          href: `/standards#${id}-${section}`,
+          kind: "Reference section",
+          title: `${ref.name} · ${label}`,
+          text,
+          domainIds: [...(referenceDomains.get(`${id}-${section}`) ?? [])],
+        })),
+      ];
+    },
+  );
   return [
     {
       href: "/evidence-graph",
@@ -782,7 +1467,9 @@ export function searchIndex(): SearchHit[] {
     },
     ...guides,
     {
-      href: "/standards", kind: "Reference", title: "Standards & practices",
+      href: "/standards",
+      kind: "Reference",
+      title: "Standards & practices",
       text: "Compliance frameworks, security standards and industry best practices. Browse the shared reference catalog.",
       domainIds: Object.keys(domainBuyerGuides),
     },
@@ -804,14 +1491,20 @@ export function searchIndex(): SearchHit[] {
     ...catalog.vendors.map((item) => ({
       href: `/vendors/${item.slug}`,
       kind: "Vendor",
-      domainIds: domainIdsForCategories([...item.primaryCategoryIds, ...item.adjacentCategoryIds]),
+      domainIds: domainIdsForCategories([
+        ...item.primaryCategoryIds,
+        ...item.adjacentCategoryIds,
+      ]),
       title: item.name,
       text: `${item.positioning} ${item.formerNames.join(" ")}`,
     })),
     ...catalog.products.map((item) => ({
       href: productDestination(item, vendorById(item.vendorId)!.slug),
       kind: "Product",
-      domainIds: domainIdsForCategories([...item.primaryCategoryIds, ...item.adjacentCategoryIds]),
+      domainIds: domainIdsForCategories([
+        ...item.primaryCategoryIds,
+        ...item.adjacentCategoryIds,
+      ]),
       title: item.name,
       text: item.positioning,
     })),
@@ -832,7 +1525,9 @@ export function searchIndex(): SearchHit[] {
     ...catalog.glossary.map((item) => ({
       href: `/learn#${item.id}`,
       kind: "Glossary",
-      domainIds: item.categoryId ? domainIdsForCategories([item.categoryId]) : [],
+      domainIds: item.categoryId
+        ? domainIdsForCategories([item.categoryId])
+        : [],
       title: item.term,
       text: item.definition,
     })),
@@ -851,7 +1546,9 @@ export function searchAliases(): AliasGroups {
   return [...aliasesFromGlossary(catalog.glossary), ...EXTRA_ALIASES];
 }
 
-export function searchHits(query: string, hits: SearchHit[] = searchIndex()): SearchHit[] {
+export function searchHits(
+  query: string,
+  hits: SearchHit[] = searchIndex(),
+): SearchHit[] {
   return filterSearchHits(query, hits, searchAliases());
 }
-
