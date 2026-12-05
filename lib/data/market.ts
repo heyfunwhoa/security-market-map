@@ -604,7 +604,7 @@ export const vendors: Vendor[] = [
     formerNames: [],
     website: "https://astrix.security/",
     positioning:
-      "NHI and agent-security vendor. The homepage describes an inventory of AI agents, MCP servers, and non-human identities, and says Astrix is now part of Cisco. Cisco's 29 Jun 2026 update says the acquisition is complete. New standalone licenses ended 30 Jun 2026. Owner assignment and decommissioning are not on the homepage. Cisco's capability list is not a checked product cell.",
+      "NHI and agent-security vendor. The homepage describes an inventory of AI agents, MCP servers, and non-human identities, and says Astrix is now part of Cisco. Cisco's 29 Jun 2026 update says the acquisition is complete. New standalone licenses ended 30 Jun 2026. Owner assignment and decommissioning are not on the homepage. Cisco's capability list is not a checked product cell. As of 4 Dec 2026, astrix.security redirects to Cisco Identity Intelligence; capability claims reflect the 26 Oct 2026 homepage.",
     primaryCategoryIds: ["nhi", "agent-identity", "agentic-runtime"],
     adjacentCategoryIds: ["secrets-detection"],
     identityScopes: ["nhi", "agent"],
@@ -612,6 +612,7 @@ export const vendors: Vendor[] = [
     openQuestions: [
       "Cisco's 29 Jun 2026 update says the acquisition is complete, and new standalone licenses ended 30 Jun 2026. Is this account an existing Astrix customer?",
       "The homepage describes an inventory. It does not say the product assigns an owner or decommissions an identity. Which Cisco SKU, if any, includes it?",
+      "Which Astrix capabilities ship inside Cisco Identity Intelligence today, now that the Astrix site redirects there?",
     ],
   }),
   vendor({
