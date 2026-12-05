@@ -1543,17 +1543,23 @@
     "kind": "breach",
     "disclosedOn": "2026-10-06",
     "occurredOn": null,
-    "summary": "South Korea's Financial Services Commission and Financial Supervisory Service issued a consumer alert on 6 October 2026 over possible phishing and loan scams after recent personal information breaches in the financial sector, and opened a one-month special response period. On 14 October the FSC said 16 financial companies had been confirmed to have had recent data breaches, involving about 100,000 pieces of customer data such as names, contact details, resident registration numbers and email addresses. It said no breaches of account passwords or card numbers had been reported. Authorities had the affected companies block the attackers' IP addresses, distributed those addresses and a self-check list to all financial companies, and the FSS and Financial Security Institute were examining whether the incidents were linked, came from one attacker and involved AI.",
+    "summary": "South Korea's Financial Services Commission and Financial Supervisory Service issued a consumer alert on 6 October 2026 over possible phishing and loan scams after recent personal information breaches in the financial sector, and opened a one-month special response period. On 14 October the FSC said 16 financial companies had been confirmed to have had recent data breaches, involving about 100,000 pieces of customer data such as names, contact details, resident registration numbers and email addresses. It said no breaches of account passwords or card numbers had been reported. Authorities had the affected companies block the attackers' IP addresses, distributed those addresses and a self-check list to all financial companies, and the FSS and Financial Security Institute were examining whether the incidents were linked, came from one attacker and involved AI. Separately, CrowdStrike Intelligence reported on 7 October 2026 that it had found infrastructure from a campaign against South Korean financial organizations, active from late September to early October 2026, that resulted in exfiltrated data: the actor's own open directories held Claude Code session histories, configuration files for ARTEX (an open-source agentic penetration-testing tool developed in China) and Claude memory files, and the ARTEX instance ran on DeepSeek, with GLM and Grok used in other sessions. CrowdStrike says the organizations targeted overlap with those in industry reporting, names none of them, and says the number affected is unconfirmed.",
     "epistemicStatus": "reported",
     "reviewStatus": "seed_reviewed",
-    "affectedEcosystems": [],
-    "sourceIds": ["source:fsc-consumer-alert-financial-data-breaches-2026", "source:fsc-cybersecurity-meeting-financial-sector-2026"],
+    "affectedEcosystems": [
+      "ai_agents"
+    ],
+    "sourceIds": [
+      "source:fsc-consumer-alert-financial-data-breaches-2026",
+      "source:fsc-cybersecurity-meeting-financial-sector-2026",
+      "source:crowdstrike-artex-south-korea-2026"
+    ],
     "techniqueIds": [],
     "packageIds": [],
     "uncertaintyNotes": [
       "The FSC releases do not name the affected companies. Press reports name Shinhan Bank, KB Kookmin and Hana Bank among them; those names are not confirmed by the sources here.",
       "This record treats the 16 breaches as one sector-wide event because that is how the regulator reports them. Whether they share an attacker was still under investigation.",
-      "Use of AI tools (press reports cite Artex and Claude agents) is not established; the FSC says only that it is examining whether AI was used. The incident ID keeps its candidate name for continuity.",
+      "AI use: CrowdStrike documents ARTEX and Claude Code sessions on the attacker's own infrastructure and says the targets overlap with industry-reported victims, but it does not tie specific breaches among the 16 firms to that tooling; the FSC says only that it is examining whether AI was used. CrowdStrike assesses with moderate confidence that the actor is a Chinese speaker and financially motivated, and names no group.",
       "The FSC said on 6 October that no phishing losses had been confirmed from the leaked data.",
       "No ATT&CK technique is asserted until a separate sourced mapping review."
     ],
@@ -1674,20 +1680,30 @@
     "id": "incident:shai-hulud-second-coming-2025",
     "title": "Shai-Hulud 2.0 ('The Second Coming') npm worm",
     "kind": "supply_chain",
-    "disclosedOn": "2025-11-25",
+    "disclosedOn": "2025-11-24",
     "occurredOn": null,
-    "summary": "Check Point Research reported that between 21 and 23 November 2025 a second Shai-Hulud wave, called The Second Coming by its operators, compromised hundreds of npm packages and more than 25,000 GitHub repositories within a few hours. The payload ran from the npm preinstall step, installed the Bun runtime, collected environment variables, SSH keys, GitHub and npm tokens, CI/CD variables and AWS, Azure and GCP credentials, and published them to public GitHub repositories labeled 'Sha1-Hulud: The Second Coming'. It registered infected machines as self-hosted GitHub runners, could add rogue workflow files, could wipe local files, and used stolen credentials to publish further malicious packages. Check Point counted 621 infected npm packages, about 25,000 compromised repositories, 487 affected GitHub organizations and 14,206 leaked secrets, of which 2,485 remained valid.",
+    "summary": "Aikido Security, which first reported the attack, detected the first compromised npm packages on 24 November 2025 at 03:16 UTC (go-template and 36 AsyncAPI packages), followed within two hours by PostHog and Postman packages; it later listed 492 affected packages with 132 million combined monthly downloads, including packages from Zapier, ENS, AsyncAPI, PostHog, Browserbase and Postman. The attackers called this wave 'The Second Coming'. The payload ran during npm install, installed the Bun runtime to run its main script, used the open-source TruffleHog scanner to search the machine for API keys, cloud tokens and GitHub or npm credentials, and published what it found to randomly named public GitHub repositories described as 'Sha1-Hulud: The Second Coming' (about 26,300 when Aikido counted). It could infect up to 100 more npm packages per victim and wiped the user's home directory if it could not authenticate to GitHub or npm. Affected maintainers' own post-mortems show how the first packages were published. PostHog says an attacker abused a pull_request_target workflow on 18 November 2025 to steal a GitHub bot token with broad repository write access, used it on 23 November to run a modified workflow that exfiltrated all of PostHog's GitHub Actions secrets, including an npm publishing token, and published malicious PostHog SDK versions at 04:11 UTC on 24 November. AsyncAPI says malicious versions of its npm packages and of a VS Code extension on Open VSX were published with its own publishing tokens, including a three-year-old npm token that had never been rotated; how those tokens were taken is still under investigation. Postman says a build in a repository without a lockfile installed compromised AsyncAPI packages in GitHub Actions, where an npm token with publish rights let the worm push infected versions of 17 Postman packages that lacked npm's setting requiring two-factor authentication and disallowing tokens; Postman says no customer data was affected.",
     "epistemicStatus": "reported",
     "reviewStatus": "seed_reviewed",
-    "affectedEcosystems": ["npm",  "github",  "ci_cd"],
-    "sourceIds": ["source:checkpoint-shai-hulud-2-0-2025"],
+    "affectedEcosystems": [
+      "npm",
+      "github",
+      "ci_cd"
+    ],
+    "sourceIds": [
+      "source:aikido-shai-hulud-2-2025",
+      "source:posthog-shai-hulud-post-mortem-2025",
+      "source:postman-shai-hulud-rca-2025",
+      "source:asyncapi-shai-hulud-postmortem-2025"
+    ],
     "techniqueIds": [],
     "packageIds": [],
     "uncertaintyNotes": [
       "Related to incident:cisa-shai-hulud-2025 (the September 2025 wave). Kept separate by owner decision on 2026-11-17.",
-      "Counts are Check Point's; other researchers published different figures (for example, Unit 42 described about 350 unique users behind the repositories). Each figure belongs to its source.",
-      "No individual victim organization is named in Check Point's report.",
-      "Check Point's report links the CISA advisory from September 2025, which covers the first wave, not this one.",
+      "Counts differ by source and over time: Aikido 492 packages and about 26,300 exfiltration repositories; Check Point Research (25 November 2025, analysis, not the first report) 621 packages, 487 GitHub organizations and 14,206 leaked secrets of which 2,485 were valid; Unit 42 described about 350 unique users behind the repositories. Each figure stays with its source.",
+      "Check Point dates the wave to 21 to 23 November 2025, which conflicts with Aikido's first detection on 24 November; Aikido's timeline is used.",
+      "Timings differ slightly among the affected maintainers: Aikido first detected AsyncAPI packages at 03:16 UTC on 24 November, AsyncAPI logs malicious versions pushed at 03:58 UTC, and Postman dates the initial AsyncAPI compromise to 23 November 16:03 PT (24 November 00:03 UTC). Each time stays with its source.",
+      "Aikido's post and AsyncAPI's post-mortem show no publication date; AsyncAPI's timeline records Aikido's report reaching it at 10:02 UTC on 24 November. AsyncAPI's root cause was still under investigation when read.",
       "No ATT&CK technique is asserted until a separate sourced mapping review."
     ],
     "lastReviewedOn": "2026-12-05"
