@@ -74,6 +74,377 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
         "An audit trail of agent actions is not proof that every risky action was intercepted.",
     },
   ],
+  "ent-platform": [
+    {
+      title: "Discover",
+      summary:
+        "A lightweight endpoint agent and browser extension watch what people and AI agents do on the device. No recorded source lists the agents, tools or assets it inventories.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check:
+        "Ask which AI clients, agents and MCP servers it recognizes, and whether it inventories them or only watches activity.",
+      boundary:
+        "Watching activity is not the same as keeping an inventory of agents and tools.",
+    },
+    {
+      title: "Read intent",
+      summary:
+        "Small AI models on the device interpret the intent behind user and agent behavior before a risky action is finalized.",
+      capabilityIds: ["cap-agent-session-context"],
+      claimIds: ["claim-ae-ent-intent"],
+      check:
+        "Run the same harmless action twice with different context, such as an approved upload and an off-policy one, and compare the verdicts.",
+      boundary:
+        "Intent reading is reported in launch news, not documented by Ent. Which signals the models use is not stated.",
+    },
+    {
+      title: "Intervene",
+      summary:
+        "Ent steps in before risky actions complete, across insider risk, DLP, AI governance and threat prevention.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-ae-ent-intent", "claim-ae-ent-uses"],
+      check:
+        "Trigger a risky test action from a person and from an AI agent, and confirm each is stopped before it completes.",
+      boundary:
+        "Coverage spans people and agents, but no recorded source names which AI agents or tools it can stop mid-action.",
+    },
+    {
+      title: "Record",
+      summary:
+        "Ent lists investigation among its uses. Deployment is SaaS or self-hosted in the customer's own cloud.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: ["claim-ae-ent-uses"],
+      check:
+        "Confirm what each event records, where it is stored in the self-hosted option and how it reaches the SIEM.",
+      boundary:
+        "No recorded source describes the audit trail's contents or retention.",
+    },
+  ],
+  "glow-platform": [
+    {
+      title: "Inventory",
+      summary:
+        "Asset Intelligence keeps a continuous inventory of endpoints and the software on them.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: ["claim-ae-glow-modules"],
+      check:
+        "Confirm whether the inventory itemizes AI agents, MCP servers, skills and extensions, or only applications.",
+      boundary:
+        "A software inventory does not establish that individual AI components are listed.",
+    },
+    {
+      title: "Decide",
+      summary:
+        "Glow's context and reasoning engine decides whether software is allowed to stay on the endpoint or should be removed.",
+      capabilityIds: [],
+      claimIds: ["claim-ae-glow-reasoning"],
+      check:
+        "Install an unapproved AI tool on a test device and time how long until Glow flags or removes it.",
+      boundary:
+        "This decides whether software may be installed or run. It is not a per-action decision inside a running agent.",
+    },
+    {
+      title: "Control",
+      summary:
+        "Software Control applies policy and remediation to what runs, and Safe AI Adoption steers employees from shadow AI to managed tools.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-ae-glow-modules"],
+      check:
+        "Ask whether any control acts on an individual agent action, or only on which tools are allowed.",
+      boundary:
+        "No recorded source describes blocking an agent action before it runs.",
+    },
+    {
+      title: "Read usage",
+      summary:
+        "An Anthropic integration reads Claude Enterprise usage, analytics and compliance activity through an API key and reconstructs Claude Code managed settings.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: ["claim-ae-glow-anthropic"],
+      check:
+        "Confirm which other AI vendors have similar integrations and how often data is pulled.",
+      boundary:
+        "This is a read-only API integration, not an endpoint hook, and it describes no blocking.",
+    },
+  ],
+  "bold-endpoint": [
+    {
+      title: "Classify",
+      summary:
+        "AI on the endpoint works out what the data is and the intent behind each action.",
+      capabilityIds: ["cap-agent-session-context"],
+      claimIds: ["claim-ae-bold-dlp"],
+      check:
+        "Seed test files of known sensitivity and confirm how each is classified.",
+      boundary: "The intent model is described on the vendor homepage only.",
+    },
+    {
+      title: "Stop",
+      summary:
+        "Sensitive data is stopped before it leaves the device, including into AI tools.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-ae-bold-dlp"],
+      check:
+        "Paste test-sensitive data into an AI tool and have an agent try to upload it, then confirm both are stopped.",
+      boundary:
+        "Bold stops data leaving. No recorded source describes stopping other agent actions, such as running commands.",
+    },
+    {
+      title: "Discover",
+      summary: "No recorded source describes an AI agent or tool inventory.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check: "Ask whether Bold lists AI tools and agents on each device.",
+      boundary: "Unknown.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "harmonic-platform": [
+    {
+      title: "Watch AI use",
+      summary:
+        "An endpoint agent reads interactions with AI tools such as Claude Cowork, Cursor and Codex, deployed through Intune, Jamf or Kandji.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: ["claim-ae-harmonic-endpoint"],
+      check:
+        "Confirm the full list of supported AI tools and how a newly installed one is picked up.",
+      boundary:
+        "Watching named AI tools is not the same as an inventory of every agent and MCP server.",
+    },
+    {
+      title: "Coach",
+      summary:
+        "When sensitive data is detected in an AI interaction, the user is coached away from sharing it.",
+      capabilityIds: [],
+      claimIds: ["claim-ae-harmonic-endpoint"],
+      check:
+        "Paste test-sensitive data into a supported AI tool and confirm whether it is coached, blocked or only logged.",
+      boundary: "Coaching a person is not the same as blocking an agent.",
+    },
+    {
+      title: "Govern tool calls",
+      summary:
+        "An MCP gateway lets security teams see and control every tool call agents make and step in when an action or data falls outside policy.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: [],
+      check:
+        "Route a test agent through the gateway, make an off-policy tool call and confirm it is stopped before it runs.",
+      boundary:
+        "Control applies to tool calls that go through the MCP gateway, not to actions an agent takes directly on the device.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm what the gateway and endpoint agent log, and where.",
+      boundary: "Unknown.",
+    },
+  ],
+  "bloom-platform": [
+    {
+      title: "Inventory",
+      summary:
+        "A continuously updated inventory of applications, browser extensions, IDE plugins, AI tools, MCP servers and local code across the endpoint fleet.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check:
+        "Install a test MCP server and IDE plugin, then time how long until each appears.",
+      boundary:
+        "Reported in trade coverage; the collection method is not stated.",
+    },
+    {
+      title: "Assess",
+      summary:
+        "Bloom finds over-permissioned agent configurations and scales them back.",
+      capabilityIds: [],
+      claimIds: ["claim-ae-bloom-guardrails"],
+      check:
+        "Configure a test agent with broad permissions and confirm what Bloom flags and changes.",
+      boundary:
+        "From an investor's interview with Bloom's CEO; no product documentation is recorded.",
+    },
+    {
+      title: "Guardrail",
+      summary:
+        "Runtime guardrails limit what each AI agent can access, execute and transmit.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-ae-bloom-guardrails"],
+      check:
+        "Run a harmless off-policy command through a test agent and confirm it is stopped before it runs.",
+      boundary: "The mechanism and the supported agents are not stated.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "neo-platform": [
+    {
+      title: "Discover",
+      summary:
+        "Neo positions itself as discovering AI agents, AI-enabled apps, skills, plug-ins and extensions on the endpoint.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check: "Ask for the list of agent types and components it detects.",
+      boundary: "Positioning only; no recorded claim backs the inventory yet.",
+    },
+    {
+      title: "Analyze",
+      summary:
+        "A full endpoint agent analyzes AI sessions on the device instead of sending prompts or activity to cloud services.",
+      capabilityIds: ["cap-agent-session-context"],
+      claimIds: ["claim-ae-neo-agent"],
+      check:
+        "Confirm what leaves the device, if anything, and the agent's CPU and memory cost.",
+      boundary: "From the CEO's comments in launch coverage.",
+    },
+    {
+      title: "Enforce",
+      summary:
+        "Neo positions itself as scoring risk, attributing actions and enforcing policy before risky activity runs.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: [],
+      check:
+        "Run a harmless risky action through a test agent and confirm it is stopped before it runs.",
+      boundary:
+        "No recorded source establishes per-action enforcement. General availability is not stated.",
+    },
+    {
+      title: "Record",
+      summary: "Attribution of actions to agents is part of Neo's positioning.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm what is logged per action and how it is exported.",
+      boundary: "No recorded source describes the audit trail.",
+    },
+  ],
+  "pluto-platform": [
+    {
+      title: "Deploy",
+      summary:
+        "Pluto connects to existing endpoint security and device management systems and deploys its sensors through them or directly onto devices.",
+      capabilityIds: [],
+      claimIds: ["claim-ae-pluto-deploy"],
+      check: "Confirm which EDR and MDM products it supports.",
+      boundary: "Reported in launch news.",
+    },
+    {
+      title: "Inventory",
+      summary:
+        "Pluto monitors the AI tools employees use, their skills, extensions and MCP servers, plus the apps and agents employees build.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check:
+        "Confirm how employee-built apps and agents are found, since these have no installer to detect.",
+      boundary: "Reported in launch news.",
+    },
+    {
+      title: "Enforce",
+      summary:
+        "Pluto can block malicious skills and restrict unsafe agent actions in real time.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-ae-pluto-enforce"],
+      check:
+        "Run a harmless unsafe action through a test agent and confirm whether it is stopped before or after it runs.",
+      boundary:
+        "Launch news does not say whether actions are stopped before they run.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "origin-endpoint-ai-observability": [
+    {
+      title: "Discover",
+      summary:
+        "One endpoint sensor discovers AI agents, shadow tools, custom scripts and MCP clients without per-agent integrations.",
+      capabilityIds: [
+        "cap-agent-unhooked-coverage",
+        "cap-agent-asset-inventory",
+      ],
+      claimIds: [],
+      check:
+        "Run a custom script that calls a model API and confirm the sensor detects it.",
+      boundary: "Discovery and observation, not blocking.",
+    },
+    {
+      title: "Reconstruct",
+      summary:
+        "Each agent session is rebuilt from endpoint evidence: what the agent was asked, what it touched and what changed.",
+      capabilityIds: ["cap-agent-action-audit", "cap-agent-session-context"],
+      claimIds: [],
+      check:
+        "Run a scripted agent task, then compare Origin's reconstruction with what actually happened.",
+      boundary:
+        "A reconstruction is built after the fact from endpoint evidence. It is not a decision made before the action.",
+    },
+    {
+      title: "Decide",
+      summary: "No recorded source describes blocking agent actions.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: [],
+      check:
+        "Ask whether any response action exists, or whether Origin is monitoring only.",
+      boundary:
+        "Positioned as observability; pair with an enforcement product if blocking is required.",
+    },
+  ],
+  "neuraltrust-platform": [
+    {
+      title: "Route",
+      summary:
+        "Enforcement sits at the AI agent's traffic layer, as an AI infrastructure control plane, rather than through an endpoint agent.",
+      capabilityIds: [],
+      claimIds: ["claim-ae-neuraltrust-layer"],
+      check:
+        "Confirm which agents and model providers can be routed through the gateway, and what happens to traffic that bypasses it.",
+      boundary: "Traffic that does not pass through the gateway is not seen.",
+    },
+    {
+      title: "Protect",
+      summary:
+        "NeuralTrust positions runtime protection on agent traffic and tool calls.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: [],
+      check:
+        "Send an off-policy tool call through the gateway and confirm it is stopped before it reaches the tool.",
+      boundary: "No recorded source establishes per-action blocking.",
+    },
+    {
+      title: "Observe",
+      summary:
+        "NeuralTrust positions an observability product for agent and LLM traffic.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm logged fields, retention and SIEM export.",
+      boundary: "Positioning only.",
+    },
+    {
+      title: "Test",
+      summary: "NeuralTrust positions red teaming for agents and LLM apps.",
+      capabilityIds: [],
+      claimIds: [],
+      check:
+        "Ask what attack types are tested and how results map to runtime policy.",
+      boundary: "No recorded source.",
+    },
+  ],
   "island-agentic-endpoint-posture": [
     {
       title: "Discover",
