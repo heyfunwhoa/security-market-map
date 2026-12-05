@@ -38,6 +38,25 @@ It is **not** a workforce identity provider for employee sign-in [E: Descope des
 - **Valuation:** not disclosed. Caplight, a secondary-market data site, estimates about $500M [secondary estimate, not a reported figure].
 - **Reading [H]:** $88M without a Series A is unusually large. An insider-only extension usually means existing backers chose to add capital before pricing an A. A future A would likely be pitched on agent identity.
 
+<details>
+<summary><strong>Investors at a glance (9)</strong>: open for who they are and what they did here</summary>
+
+| Investor                                                                            | Who they are                         | Role in this company                                             |
+| ----------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------- |
+| [Lightspeed Venture Partners](investors.md#lightspeed-venture-partners)             | Multi-stage VC                       | Seed co-lead (2023); extension (2025)                            |
+| [Notable Capital (formerly GGV)](investors.md#notable-capital-formerly-ggv-capital) | Multi-stage VC                       | Seed co-lead as GGV (2023); extension lead per Lightspeed (2025) |
+| [Dell Technologies Capital](investors.md#dell-technologies-capital)                 | Dell's venture arm                   | Seed; extension                                                  |
+| [Unusual Ventures](investors.md#unusual-ventures)                                   | Early-stage VC                       | Seed; extension                                                  |
+| [Cerca Partners](investors.md#cerca-partners)                                       | Co-investment fund, Israeli startups | Seed; extension                                                  |
+| [Triventures](investors.md#triventures)                                             | Early-stage fund, US/Israel/Canada   | Extension (2025)                                                 |
+| [Silicon Valley CISO Investments](investors.md#silicon-valley-ciso-investments)     | CISO angel syndicate                 | Seed                                                             |
+| [Tech Aviv and J Ventures](investors.md#tech-aviv-and-j-ventures)                   | Named seed participants              | Seed                                                             |
+| [George Kurtz](investors.md#individual-investors)                                   | CEO of CrowdStrike                   | Seed (angel)                                                     |
+
+Full entries, cross-company patterns and sources: [investor overview](investors.md).
+
+</details>
+
 ## Product map
 
 ### 1. CIAM platform (`descope`)

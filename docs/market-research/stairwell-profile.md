@@ -30,6 +30,24 @@ Can we tell whether a file newly flagged in threat intelligence was ever on our 
 - **Valuation:** not disclosed by Stairwell. Secondary-market sites publish estimates; none recorded here.
 - **Reading [H]:** more than four years since the last announced round, a CEO change in 2025, and the July 2026 Backstory launch together suggest a company repositioning toward AI-assisted investigation on existing capital or undisclosed financing. Verify before using in a buyer conversation.
 
+<details>
+<summary><strong>Investors at a glance (8)</strong>: open for who they are and what they did here</summary>
+
+| Investor                                            | Who they are                        | Role in this company                  |
+| --------------------------------------------------- | ----------------------------------- | ------------------------------------- |
+| [Accel](investors.md#accel)                         | Multi-stage VC                      | Seed lead; Series A co-lead; Series B |
+| [Sequoia Capital](investors.md#sequoia-capital)     | Multi-stage VC                      | Seed; Series A co-lead; Series B      |
+| [Section 32](investors.md#section-32)               | VC founded by GV founder Bill Maris | Series B lead                         |
+| [Gradient Ventures](investors.md#gradient-ventures) | Google's AI-focused fund            | Seed; Series B                        |
+| [Lux Capital](investors.md#lux-capital)             | Science and frontier-tech VC        | Series B                              |
+| [Allen & Company](investors.md#allen--company)      | New York investment bank            | Seed                                  |
+| [Eric Schmidt](investors.md#individual-investors)   | Former Google CEO                   | Series B (angel)                      |
+| [Michael Ovitz](investors.md#individual-investors)  | CAA co-founder                      | Series B (angel)                      |
+
+Full entries, cross-company patterns and sources: [investor overview](investors.md).
+
+</details>
+
 ## Unknowns
 
 - Whether any financing after 2022 was raised but not announced.

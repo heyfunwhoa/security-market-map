@@ -39,6 +39,22 @@ AI agents now run on employee laptops (coding agents, desktop assistants) as wel
 
 Funding sources: BF1 [Bay press release on Business Wire, 10 Nov 2026](https://www.businesswire.com/news/home/20261110782760/en/Bay-Emerges-From-Stealth-With-%2450M-After-Fortune-100-Companies-Used-Its-Platform-to-Triple-Autonomous-AI-Agent-Use); BF2 [SecurityWeek, 10 Nov 2026](https://www.securityweek.com/bay-raises-50-million-to-control-what-enterprise-ai-agents-can-do/); BF3 [Calcalist, 10 Nov 2026](https://www.calcalistech.com/ctechnews/article/bjx11v5x0gx).
 
+<details>
+<summary><strong>Investors at a glance (6)</strong>: open for who they are and what they did here</summary>
+
+| Investor                                                          | Who they are                                                 | Role in this company |
+| ----------------------------------------------------------------- | ------------------------------------------------------------ | -------------------- |
+| [Battery Ventures](investors.md#battery-ventures)                 | Multi-stage VC; also backs Hush                              | Series A lead        |
+| [YL Ventures](investors.md#yl-ventures)                           | Cybersecurity seed fund with a CISO network; also backs Hush | Seed co-lead         |
+| [Striker Venture Partners](investors.md#striker-venture-partners) | Seed fund for AI and cybersecurity, Israel focus             | Seed co-lead         |
+| [M12](investors.md#m12)                                           | Microsoft's venture fund                                     | Series A             |
+| [Micron Ventures](investors.md#micron-ventures)                   | Micron's venture arm; Micron is also a named customer        | Series A             |
+| [Assaf Rappaport](investors.md#individual-investors)              | CEO of Wiz                                                   | Series A (angel)     |
+
+Full entries, cross-company patterns and sources: [investor overview](investors.md).
+
+</details>
+
 ### Product
 
 | Component    | What it does (vendor-reported)                                                                                                                                                             |
