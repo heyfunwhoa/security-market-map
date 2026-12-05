@@ -58,7 +58,15 @@ Not in Stack Atlas `main` before this change. Kinde, FusionAuth and Transmit Sec
 | Firebase Authentication / Identity Platform | Google's developer sign-in; Identity Platform adds MFA, SAML, OIDC and multi-tenancy                              | SSOJet      | `firebase-authentication` (under `google`)                         |
 | SSOJet                                      | Enterprise SSO and SCIM for B2B SaaS (also publishes the comparisons above)                                       | Self        | `ssojet-sso`                                                       |
 
-**Likely out of scope for `ciam`:** OneLogin, Cisco Duo, miniOrange, Secret Double Octopus, Secfense. These read as workforce SSO or MFA products. Check workforce identity placement instead of adding them to CIAM.
+**Placed under workforce identity instead of `ciam`:** these read as workforce SSO, MFA or passwordless products. Each vendor's own page was checked on 2026-12-04; one vendor-published claim each, research candidates only (`lib/data/workforce-identity-candidates-2026-12.ts`).
+
+| Product               | Record                                       | Note                                                                                                                    |
+| --------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| OneLogin              | `onelogin` (vendor `one-identity`)           | onelogin.com footer shows One Identity LLC; also lists customer and B2B identity offerings                              |
+| Cisco Duo             | existing `cisco-duo-passwordless`            | Already recorded in `workforce-guide.ts`; not duplicated                                                                |
+| miniOrange            | `miniorange` / `miniorange-iam`              | Very broad portfolio (SSO, MFA, PAM, IGA, endpoint, DLP, privacy); core vs plugin not assessed                          |
+| Secret Double Octopus | `secret-double-octopus` / `sdo-zeropassword` | Workforce passwordless for desktops, legacy and on-prem apps                                                            |
+| Secfense              | `secfense` / `secfense-uasb`                 | On-prem broker adding passkeys and MFA without code changes; homepage now leads with Ghost (gateway hiding), not placed |
 
 ## Sources
 
