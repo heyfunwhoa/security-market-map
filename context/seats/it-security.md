@@ -29,6 +29,7 @@ Protect the employee and corporate estate: endpoints, email, network edge, IT as
 - Security awareness (`security-awareness`)
 - Endpoint control and prevention (`endpoint-control`)
 - Enterprise browser (`enterprise-browser`)
+- Shadow AI and AI usage discovery (`shadow-ai-discovery`)
 
 ## Pains
 

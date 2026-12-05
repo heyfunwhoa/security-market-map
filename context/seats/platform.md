@@ -30,6 +30,7 @@ Deliver reliable self-service: pipelines, environments, developer portals, infra
 - Application performance monitoring and distributed tracing (`apm-distributed-tracing`)
 - Log management and analytics (`log-management`)
 - Reliability incident management (`reliability-incident-management`)
+- AI gateway and LLM firewall (`ai-gateway`)
 
 ## Pains
 

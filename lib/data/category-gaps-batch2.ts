@@ -35,7 +35,7 @@ export const gapBatch2Vendors: Vendor[] = [
     website: "https://horizon3.ai/",
     positioning: "Autonomous pentesting vendor. NodeZero runs self-directed attacks across internal, external, cloud and web application targets as SaaS.",
     primaryCategoryIds: ["pentest-program"],
-    adjacentCategoryIds: ["breach-simulation", "ctem"],
+    adjacentCategoryIds: ["breach-simulation", "ctem", "autonomous-pentesting"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
     openQuestions: [
@@ -67,7 +67,7 @@ export const gapBatch2Vendors: Vendor[] = [
     positioning:
       "Autonomous AI pentesting vendor that leads with an open-source (Apache 2.0) agent CLI, plus a hosted platform at app.strix.ai and a self-hosted enterprise option. Agents test code, APIs, cloud and infrastructure, prove exploitability and retest fixes.",
     primaryCategoryIds: ["pentest-program"],
-    adjacentCategoryIds: ["dast", "sast"],
+    adjacentCategoryIds: ["dast", "sast", "autonomous-pentesting"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
     openQuestions: [
@@ -85,7 +85,7 @@ export const gapBatch2Vendors: Vendor[] = [
     positioning:
       "Enterprise-focused autonomous AI pentesting vendor. Agents find, chain and exploit vulnerabilities and return exploit-proven findings with guided fixes and retests.",
     primaryCategoryIds: ["pentest-program"],
-    adjacentCategoryIds: ["dast"],
+    adjacentCategoryIds: ["dast", "autonomous-pentesting"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
     openQuestions: [
