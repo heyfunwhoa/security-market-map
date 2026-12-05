@@ -108,7 +108,7 @@ export const agentStartupVendors: Vendor[] = [
     positioning:
       "New York company from the Fakespot founders that monitors and validates AI interactions by people and autonomous agents across the enterprise to prevent data loss and attacks, including unsanctioned AI use.",
     primaryCategoryIds: ["ai-governance"],
-    adjacentCategoryIds: ["ai-data-security"],
+    adjacentCategoryIds: ["ai-data-security", "shadow-ai-discovery"],
     identityScopes: ["human", "agent"],
     openQuestions: [
       "Company website not confirmed.",
