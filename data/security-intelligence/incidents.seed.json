@@ -1595,29 +1595,27 @@
     "id": "incident:shai-hulud-second-coming-2025",
     "title": "Shai-Hulud 2.0 ('The Second Coming') npm worm",
     "kind": "supply_chain",
-    "disclosedOn": "2025-11-25",
+    "disclosedOn": "2025-11-24",
     "occurredOn": null,
-    "summary": "Check Point Research reports that between 21 and 23 November 2025 the Shai-Hulud 2.0 campaign, which its operators called The Second Coming, compromised hundreds of npm packages and more than 25,000 GitHub repositories in a few hours. The payload ran in the npm preinstall step, installed the Bun runtime to run its main script, collected environment variables, SSH keys, GitHub and npm tokens, CI/CD variables and AWS, Azure and GCP credentials, and published them to public GitHub repositories labelled 'Sha1-Hulud: The Second Coming'. It registered infected systems as self-hosted GitHub runners, could insert rogue workflows, included a destructive fallback, and used stolen credentials to publish further packages. Check Point counted 621 infected npm packages, 487 affected GitHub organizations and 14,206 leaked secrets, 2,485 of them still valid.",
+    "summary": "Aikido Security, which first reported the attack, detected the first compromised npm packages on 24 November 2025 at 03:16 UTC (go-template and 36 AsyncAPI packages), followed within two hours by PostHog and Postman packages; it later listed 492 affected packages with 132 million combined monthly downloads, including packages from Zapier, ENS, AsyncAPI, PostHog, Browserbase and Postman. The attackers called this wave 'The Second Coming'. The payload ran during npm install, installed the Bun runtime to run its main script, used the open-source TruffleHog scanner to search the machine for API keys, cloud tokens and GitHub or npm credentials, and published what it found to randomly named public GitHub repositories described as 'Sha1-Hulud: The Second Coming' (about 26,300 when Aikido counted). It could infect up to 100 more npm packages per victim and wiped the user's home directory if it could not authenticate to GitHub or npm. Aikido advised rotating all GitHub, npm, cloud and CI/CD secrets used during installs.",
     "epistemicStatus": "reported",
     "reviewStatus": "seed_reviewed",
     "affectedEcosystems": [
       "npm",
       "github",
-      "github_actions",
-      "ci_cd",
-      "aws",
-      "azure"
+      "ci_cd"
     ],
     "sourceIds": [
-      "source:checkpoint-shai-hulud-2-2025"
+      "source:aikido-shai-hulud-2-2025"
     ],
     "techniqueIds": [],
     "packageIds": [],
     "uncertaintyNotes": [
-      "Check Point analyzed the campaign; it is not described as the first to discover it, and it dates vendor alerts to 24 November 2025.",
-      "Package counts differ by source (Check Point 621; other reports 640 to 800). Counts stay attributed.",
-      "The CISA advisory Check Point links covers the September 2025 wave, not this one; no npm or GitHub advisory for the second wave was read.",
-      "No customer impact at named organizations is inferred.",
+      "Aikido's post shows no publication date; disclosedOn uses its 24 November 2025 detection timeline and dated screenshots.",
+      "Counts differ by source and over time: Aikido 492 packages and about 26,300 exfiltration repositories; Check Point Research (25 November 2025, secondary) 621 packages, 487 GitHub organizations and 14,206 leaked secrets of which 2,485 were valid; other reports 640 to 800 packages. Each figure stays with its source.",
+      "Check Point dates the wave to 21 to 23 November 2025, which conflicts with Aikido's first detection on 24 November; Aikido's timeline is used.",
+      "Aikido says some packages spread through the community carried only the staging script, not the worm itself.",
+      "Affected companies such as PostHog and Postman published their own status notes and post-mortems; they were not read for this record.",
       "No ATT&CK technique is asserted until a separate sourced mapping review."
     ],
     "lastReviewedOn": "2026-12-04"
