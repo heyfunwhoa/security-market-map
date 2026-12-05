@@ -154,9 +154,12 @@ export function mergeCandidates(
   // starting point, so a feed that still lists older items doesn't re-add them as new.
   const oldestStored = stored?.candidates.reduce<string | null>((min, c) => (min === null || c.date < min ? c.date : min), null) ?? null;
   const since = stored?.since ?? (stored ? (oldestStored ?? today) : daysBefore(today, FIRST_RUN_LOOKBACK_DAYS));
-  const added: FeedCandidate[] = fetched
-    .filter((item) => !known.has(item.url) && item.date >= since)
-    .map((item) => ({ ...item, firstSeen: today, status: "new" }));
+  const added: FeedCandidate[] = [];
+  for (const item of fetched) {
+    if (item.date < since || known.has(item.url)) continue;
+    known.add(item.url);
+    added.push({ ...item, firstSeen: today, status: "new" });
+  }
   const candidates = [...added, ...(stored?.candidates ?? [])].sort(
     (a, b) => b.date.localeCompare(a.date) || a.url.localeCompare(b.url),
   );

@@ -87,7 +87,8 @@ export const relationships: Relationship[] = [
     toProductId: "sailpoint-isc",
     type: "direct_competitor",
     useCaseId: "uc-jml",
-    rationale: "Both are named in workforce governance evaluations. SailPoint capability cells in this seed are unknown.",
+    rationale:
+      "Both are named in workforce governance evaluations. SailPoint capability cells in this seed are unknown.",
     sourceId: null,
   },
   {
@@ -96,7 +97,8 @@ export const relationships: Relationship[] = [
     toProductId: "saviynt-eic",
     type: "direct_competitor",
     useCaseId: "uc-jml",
-    rationale: "Same use case, same caution: Saviynt is on the shortlist without a sourced capability matrix.",
+    rationale:
+      "Same use case, same caution: Saviynt is on the shortlist without a sourced capability matrix.",
     sourceId: null,
   },
   {
@@ -105,7 +107,8 @@ export const relationships: Relationship[] = [
     toProductId: "okta-iga",
     type: "direct_competitor",
     useCaseId: "uc-jml",
-    rationale: "Relevant when the buyer wants governance without leaving Okta. Okta Identity Governance features are unsourced here.",
+    rationale:
+      "Relevant when the buyer wants governance without leaving Okta. Okta Identity Governance features are unsourced here.",
     sourceId: null,
   },
   {
@@ -124,7 +127,8 @@ export const relationships: Relationship[] = [
     toProductId: "saviynt-eic",
     type: "direct_competitor",
     useCaseId: "uc-jml",
-    rationale: "Classic IGA shortlist pair. Neither has a capability checkmark in this seed.",
+    rationale:
+      "Classic IGA shortlist pair. Neither has a capability checkmark in this seed.",
     sourceId: null,
   },
   {
@@ -163,7 +167,8 @@ export const relationships: Relationship[] = [
     toProductId: "akeyless",
     type: "direct_competitor",
     useCaseId: "uc-vault",
-    rationale: "Both are secrets-management candidates. Only Vault has sourced dynamic-secret and PKI claims in this seed.",
+    rationale:
+      "Both are secrets-management candidates. Only Vault has sourced dynamic-secret and PKI claims in this seed.",
     sourceId: "src-vault-dynamic",
   },
   {
@@ -172,7 +177,8 @@ export const relationships: Relationship[] = [
     toProductId: "aws-secrets-manager",
     type: "direct_competitor",
     useCaseId: "uc-vault",
-    rationale: "They compete when the buyer is choosing where secrets live. AWS is the bundled path if the estate is AWS-only.",
+    rationale:
+      "They compete when the buyer is choosing where secrets live. AWS is the bundled path if the estate is AWS-only.",
     sourceId: null,
   },
   {
@@ -257,7 +263,8 @@ export const relationships: Relationship[] = [
     toProductId: "gitguardian",
     type: "direct_competitor",
     useCaseId: "uc-detect",
-    rationale: "Detection shortlist. GitGuardian cells are unknown in this seed.",
+    rationale:
+      "Detection shortlist. GitGuardian cells are unknown in this seed.",
     sourceId: null,
   },
   {
@@ -266,7 +273,8 @@ export const relationships: Relationship[] = [
     toProductId: "gitleaks",
     type: "direct_competitor",
     useCaseId: "uc-detect",
-    rationale: "Both are open-source scanners buyers already run. Only TruffleHog has a sourced validity check here.",
+    rationale:
+      "Both are open-source scanners buyers already run. Only TruffleHog has a sourced validity check here.",
     sourceId: "src-trufflehog",
   },
   {
@@ -285,7 +293,8 @@ export const relationships: Relationship[] = [
     toProductId: "vault",
     type: "complement",
     useCaseId: "uc-detect",
-    rationale: "Detection finds the leaked key. The vault is where a replacement might be issued. Different budget, different owner.",
+    rationale:
+      "Detection finds the leaked key. The vault is where a replacement might be issued. Different budget, different owner.",
     sourceId: "src-trufflehog",
   },
   {
@@ -354,7 +363,8 @@ export const relationships: Relationship[] = [
     toProductId: "wiz",
     type: "direct_competitor",
     useCaseId: "uc-ciem",
-    rationale: "Buyers compare them when the question is effective cloud access. Neither has a capability cell in this seed. The edge is a discovery shortlist.",
+    rationale:
+      "Buyers compare them when the question is effective cloud access. Neither has a capability cell in this seed. The edge is a discovery shortlist.",
     sourceId: null,
   },
   {
@@ -363,7 +373,8 @@ export const relationships: Relationship[] = [
     toProductId: "sailpoint-isc",
     type: "adjacent_budget",
     useCaseId: "uc-ciem",
-    rationale: "CNAPP and cloud-entitlement budget is not the IGA budget. A finding can create a governance ticket. It does not make Wiz an IGA competitor.",
+    rationale:
+      "CNAPP and cloud-entitlement budget is not the IGA budget. A finding can create a governance ticket. It does not make Wiz an IGA competitor.",
     sourceId: null,
   },
   {
@@ -372,7 +383,8 @@ export const relationships: Relationship[] = [
     toProductId: "sailpoint-isc",
     type: "complement",
     useCaseId: "uc-jml",
-    rationale: "Access intelligence is often bought beside IGA to see effective access. This atlas does not treat Veza as the joiner-mover-leaver system.",
+    rationale:
+      "Access intelligence is often bought beside IGA to see effective access. This atlas does not treat Veza as the joiner-mover-leaver system.",
     sourceId: null,
   },
   {
@@ -381,7 +393,8 @@ export const relationships: Relationship[] = [
     toProductId: "entra-id-governance",
     type: "adjacent_budget",
     useCaseId: "uc-ciam",
-    rationale: "Customer authentication and workforce access reviews are different buyers. Do not forecast one displacing the other.",
+    rationale:
+      "Customer authentication and workforce access reviews are different buyers. Do not forecast one displacing the other.",
     sourceId: null,
   },
   {
@@ -390,7 +403,8 @@ export const relationships: Relationship[] = [
     toProductId: "c1-platform",
     type: "complement",
     useCaseId: "uc-itdr",
-    rationale: "Detection of identity abuse and governance of standing access are sequential. Silverfort's capabilities are still unknown in this seed.",
+    rationale:
+      "Detection of identity abuse and governance of standing access are sequential. Silverfort's capabilities are still unknown in this seed.",
     sourceId: null,
   },
   {
@@ -819,6 +833,18 @@ export const pricingSignals: PricingSignal[] = [
       "Count active tenants and SSO connections as well as users. Confirm overage rates and which plan includes the SSO Setup Suite.",
   },
   {
+    id: "price-gitguardian-nhi-free",
+    productId: "gitguardian",
+    signalType: "public_list",
+    statement:
+      "Free includes NHI inventory for up to 500 vaulted secrets. Growth covers up to 5,000 secrets and 5,000 identities.",
+    amountLabel: "Free tier",
+    asOf: "2026-12-02",
+    sourceId: "src-gg-profile-plans",
+    caveats:
+      "These limits apply to NHI inventory. Paid contract pricing depends on the agreement.",
+  },
+  {
     id: "price-opal-zero",
     productId: "opal-zero",
     signalType: "promotional_offer",
@@ -834,10 +860,29 @@ export const pricingSignals: PricingSignal[] = [
 
 export const customerStories: CustomerStory[] = [
   {
+    id: "story-gitguardian-orange-business",
+    vendorId: "gitguardian",
+    title: "Orange Business adds push prevention in GitLab",
+    summary:
+      "GitGuardian's case study reports that Orange Business saw 80% fewer new secret leaks in GitLab after enabling its pre-receive hook. The figure describes new leaks in that rollout. A historical backlog needs a separate measure.",
+    sourceId: "src-gitguardian-orange-business",
+    proofType: "vendor_published",
+  },
+  {
+    id: "story-gitguardian-inhabit",
+    vendorId: "gitguardian",
+    title: "Inhabit expands from public exposure to private repositories",
+    summary:
+      "Joan Ging, Inhabit’s head of development, describes first looking for credentials accidentally exposed publicly and then using GitGuardian to remove secrets from private repositories. GitGuardian republished her PeerSpot review.",
+    sourceId: "src-gitguardian-inhabit",
+    proofType: "vendor_published",
+  },
+  {
     id: "story-descope-gofundme",
     vendorId: "descope",
     title: "GoFundMe adds more ways for donors to sign in",
-    summary: "GoFundMe's engineering team weighed maintaining its own authentication against buying a CIAM service. Descope's case study says GoFundMe added Google and Apple sign-in alongside passwords and migrated existing accounts as users returned.",
+    summary:
+      "GoFundMe's engineering team weighed maintaining its own authentication against buying a CIAM service. Descope's case study says GoFundMe added Google and Apple sign-in alongside passwords and migrated existing accounts as users returned.",
     sourceId: "src-descope-gofundme",
     proofType: "vendor_published",
   },

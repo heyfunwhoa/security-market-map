@@ -32,6 +32,7 @@ Reduce application risk through testing, triage, developer enablement, and owner
 - Application runtime protection (`app-runtime`)
 - Client-side web security (`client-side-web-security`)
 - Runtime-validated application security (`runtime-validated-application-security`)
+- AI coding assistant security (`ai-coding-assistant-security`)
 - Interactive application testing (`iast`)
 
 ## Pains

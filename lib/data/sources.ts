@@ -2,6 +2,36 @@ import type { Source } from "../schema";
 
 export const sources: Source[] = [
   {
+    id: "src-gitguardian-orange-business", title: "How Orange Business used a GitLab pre-receive hook",
+    publisher: "GitGuardian", author: "Soujanya Ain", sourceType: "customer_story", publishedAt: "2025-12-04",
+    retrievedAt: "2026-12-03", volatility: "moderate",
+    url: "https://blog.gitguardian.com/how-orange-business-transformed-secrets-security-with-a-prevention-first-approach/",
+    canonicalUrl: "https://blog.gitguardian.com/how-orange-business-transformed-secrets-security-with-a-prevention-first-approach/",
+    excerpt: "GitGuardian's account of the Orange Business rollout attributes a reduction in new GitLab secret leaks to a server-side pre-receive hook.",
+  },
+  {
+    id: "src-gitguardian-inhabit", title: "Inhabit’s head of development on public and private repository monitoring",
+    publisher: "GitGuardian", sourceType: "customer_story", publishedAt: null,
+    retrievedAt: "2026-12-02", volatility: "moderate",
+    url: "https://www.gitguardian.com/customer-stories/peerspot-review-from-joan-head-of-development",
+    canonicalUrl: "https://www.gitguardian.com/customer-stories/peerspot-review-from-joan-head-of-development",
+    excerpt: "In a PeerSpot review republished by GitGuardian, Joan Ging describes how her team used the platform.",
+  },
+  {
+    id: "src-gitguardian-saas-20261125", title: "GitGuardian extends NHI Governance to every SaaS plan",
+    url: "https://docs.gitguardian.com/releases/saas/2026/11/25/changelog",
+    canonicalUrl: "https://docs.gitguardian.com/releases/saas/2026/11/25/changelog",
+    publisher: "GitGuardian", sourceType: "official_docs", publishedAt: "2026-11-25",
+    retrievedAt: "2026-12-02", volatility: "fast", excerpt: "The Free plan includes inventory of up to 500 vaulted secrets. Growth adds Kubernetes and CI/CD sources and includes up to 5,000 secrets and 5,000 identities.",
+  },
+  {
+    id: "src-gitguardian-saas-20261202", title: "GitGuardian adds incident creation for selected NHI policy breaches",
+    url: "https://docs.gitguardian.com/releases/saas/2026/12/02/changelog",
+    canonicalUrl: "https://docs.gitguardian.com/releases/saas/2026/12/02/changelog",
+    publisher: "GitGuardian", sourceType: "official_docs", publishedAt: "2026-12-02",
+    retrievedAt: "2026-12-02", volatility: "fast", excerpt: "On SaaS, teams can route new breaches of selected policies to an incident owner. Tagging remains the default. Enabling the policy leaves earlier hygiene breaches in inventory.",
+  },
+  {
     id: "src-anzenna-ai-dlp",
     title: "Anzenna AI DLP",
     url: "https://www.anzenna.ai/usecases/ai-dlp/",
@@ -2658,6 +2688,20 @@ export const sources: Source[] = [
     volatility: "fast",
     excerpt:
       "Vendor changelog. ggshield and scan API results now drop secrets GitGuardian checked with the provider and found invalid, so AI hooks, git hooks and CI no longer block on them; valid and uncheckable secrets still block. On by default for SaaS workspaces with validity checks.",
+  },
+  {
+    id: "src-gitguardian-roadmap",
+    title: "GitGuardian product roadmap",
+    url: "https://docs.gitguardian.com/roadmap",
+    canonicalUrl: "https://docs.gitguardian.com/roadmap",
+    publisher: "GitGuardian",
+    author: null,
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-03",
+    volatility: "fast",
+    excerpt:
+      "Vendor roadmap grouped as Ongoing, Next, Under Consideration and Released, with a product area and target quarter for most items. The page says it is informational only and that items may change or slip at GitGuardian's discretion. It shows no last-updated date. Plans are not shipped capabilities.",
   },
   {
     id: "src-ggshield-v1561-source",

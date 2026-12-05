@@ -28,6 +28,7 @@ Own queue outcomes, coverage, staffing, and approval of safe automation.
 - Managed detection and response (`mdr`)
 - AI SOC investigation (`ai-soc-investigation`)
 - Deception and decoys (`deception`)
+- Agent observability (`agent-observability`)
 
 ## Pains
 

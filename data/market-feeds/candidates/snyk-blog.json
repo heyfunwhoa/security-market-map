@@ -2,9 +2,16 @@
   "feedId": "snyk-blog",
   "vendorId": "snyk",
   "feedUrl": "https://snyk.io/blog/feed/",
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-01",
   "since": "2026-10-25",
   "candidates": [
+    {
+      "title": "Evo Agentic Development Security and Evo Dependency Firewall Inside NVIDIA OpenShell",
+      "date": "2026-11-24",
+      "url": "https://snyk.io/blog/secure-ai-coding-agents-nvidia-openshell/",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
     {
       "title": "Why the Harness Matters: Early Lessons From the Evo Code Scanning Agent Preview",
       "date": "2026-11-19",

@@ -256,7 +256,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
     useCaseIds: ["uc-detect", "uc-finding-route", "uc-product-release"],
     related: [
       { domainId: "identity", reason: "Follow the access decision from the application to the policy or identity system.", categoryIds: ["identity-orchestration"] },
-      { domainId: "ai", reason: "Explore the model interactions and tool calls an AI-enabled application introduces.", categoryIds: ["ai-application-security", "mcp-security"] },
+      { domainId: "ai", reason: "Explore the model interactions and tool calls an AI-enabled application introduces.", categoryIds: ["ai-application-security", "mcp-security", "ai-gateway", "ai-coding-assistant-security"] },
     ],
     evaluation: { categoryId: "runtime-validated-application-security", question: "What evidence shows this finding matters in a running application?" },
   },

@@ -142,6 +142,13 @@ export const orphanCategoryOwners: Record<string, string[]> = {
   "identity-orchestration": ["security-architect"],
   "runtime-validated-application-security": ["appsec"],
   "mcp-security": ["ai-security"],
+  // Proposed 2026-12-04; ownership is a hypothesis pending taxonomy review.
+  "ai-red-teaming": ["ai-security", "product-security", "offensive-security"],
+  "ai-gateway": ["ai-security", "platform"],
+  "agent-observability": ["soc-lead", "ai-owner"],
+  "ai-coding-assistant-security": ["appsec", "ai-security"],
+  "shadow-ai-discovery": ["it-security", "ai-security"],
+  "autonomous-pentesting": ["offensive-security", "exposure-management"],
   "model-security": ["ai-owner"],
   iast: ["appsec"],
 };

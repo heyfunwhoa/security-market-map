@@ -3,7 +3,7 @@ id: "workforce-identity"
 type: "category"
 name: "Workforce identity"
 layer: "core"
-vendors: 19
+vendors: 20
 ---
 
 # Workforce identity
@@ -54,6 +54,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Island
 - Persona
 - Strata Identity
+- NewCore
 - Choreo Labs
 
 ## What buyers do instead

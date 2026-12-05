@@ -26,6 +26,8 @@ Prove controls fail safely and map findings to fixers (BAS platform ≠ pentest 
 - Penetration testing (`pentest-program`)
 - Disclosure and bug bounty (`vulnerability-disclosure`)
 - Threat modeling (`threat-modeling`)
+- AI red teaming and agent testing (`ai-red-teaming`)
+- Autonomous penetration testing (`autonomous-pentesting`)
 
 ## Pains
 
