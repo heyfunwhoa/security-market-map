@@ -2996,7 +2996,7 @@
       "kind": "supply_chain",
       "disclosedOn": "2026-08-06",
       "occurredOn": null,
-      "summary": "Singapore's Cyber Security Agency warned on 6 August 2026 (advisory AD-2026-009) of an ongoing npm supply chain attack affecting keyv and related packages, including flat-cache, file-entry-cache, cacheable-request, cache-manager and ecto. It said the Shai-Hulud malware steals developer credentials and spreads by compromising more packages, and advised treating affected systems as compromised and rotating cloud credentials, GitHub tokens, SSH keys, Kubernetes configurations and other developer secrets.",
+      "summary": "Singapore's Cyber Security Agency warned on 6 August 2026 (advisory AD-2026-009) of an ongoing npm supply chain attack affecting keyv and related packages, including flat-cache, file-entry-cache, cacheable-request, cache-manager and ecto. It said the Shai-Hulud malware steals developer credentials and spreads by compromising more packages, and advised treating affected systems as compromised and rotating cloud credentials, GitHub tokens, SSH keys, Kubernetes configurations and other developer secrets. Netskope Threat Labs reported on 4 August that 28 package versions published that day under four more namespaces (@servicetitan, @or-sdk, @onereach and @umacloud) carried a stealer payload whose hash matched the keyv-family sample. It ran from an install hook under a downloaded Bun runtime, swept SSH keys, cloud and Docker credentials, CI/CD and Vault secrets, and read its exfiltration host from an Ethereum smart contract at run time.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "npm"
@@ -3004,9 +3004,10 @@
       "uncertaintyNotes": [
         "Researchers name this variant ChainDrop and report several hundred affected packages; names and counts come from third-party research and are not recorded here.",
         "How the keyv maintainer's publishing access was obtained is reported by researchers, not by the advisory.",
+        "Netskope could not tell how the four extra namespaces were published (stolen organization tokens, worm spread from a maintainer machine, or stolen GitHub Actions OIDC credentials). Whether those namespaces were hijacked or attacker-registered is not stated.",
         "No ATT&CK technique is asserted until a separate sourced mapping review."
       ],
-      "lastReviewedOn": "2026-11-22",
+      "lastReviewedOn": "2026-12-05",
       "sources": [
         {
           "id": "source:csa-sg-ad-2026-009",
@@ -3014,6 +3015,14 @@
           "type": "government_alert",
           "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-009/",
           "publishedOn": "2026-08-06",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:netskope-npm-ethereum-c2-stealer-2026",
+          "publisher": "Netskope Threat Labs",
+          "type": "security_research",
+          "url": "https://threatlabs.netskope.com/blog/2026/08/npm-stealer-reads-its-c2-from-an-ethereum-contract",
+          "publishedOn": "2026-08-04",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
       ],
