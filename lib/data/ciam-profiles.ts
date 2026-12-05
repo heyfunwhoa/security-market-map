@@ -15,6 +15,8 @@ export type MarketProfile = {
   workflow: Citation & { section: string; statement: string; caveat: string };
   pricing: { url: string; section: string; statement: string; caveat: string };
   customer: Citation & { summary: string };
+  /** Review date when it differs from CIAM_PROFILE_CHECKED. */
+  checked?: string;
 };
 
 export const ciamProfiles = {
@@ -248,6 +250,122 @@ export const ciamProfiles = {
       summary: "AWS reports that Wiz built a migration portal around Cognito. Tenant administrators used it to configure and test SSO, move users and verify identities before retiring the old setup."
     }
   },
+  "okta-customer-identity": {
+    vendorId: "okta",
+    checked: "2026-11-30",
+    publisher: "Okta",
+    buyer: "An enterprise IT or identity team that already runs Okta for employees and needs to bring partner or customer users onto the same platform. Each partner organization wants to manage its own users without seeing anyone else’s.",
+    action: "An Okta admin creates a realm for a partner organization, limits it to that partner’s email domains and generates a Partner Admin Portal for it.",
+    control: "A delegated partner admin manages the realm’s users, groups and app assignments in the portal. The partner admin does not get access to the Okta Admin Console.",
+    evidence: "Create two test realms. Have one partner admin try to view or change a user in the other realm, then confirm the attempt is refused and appears in the logs.",
+    limitation: "Realms decide who administers which users in Okta. They do not establish how each downstream application separates one partner’s data from another’s.",
+    questions: [
+      "Is this project on Okta Customer Identity or the Auth0 Platform, and what drove that choice?",
+      "Which add-ons, such as Advanced Directory Management, and how many annual monthly active users does the proposal include?"
+    ],
+    owner: {
+      statement: "Okta provides Okta Customer Identity and describes it as built on the same platform as Okta Workforce Identity. Okta lists it separately from the Auth0 Platform.",
+      title: "Okta Customer Identity",
+      publisher: "Okta",
+      url: "https://www.okta.com/products/okta-customer-identity/"
+    },
+    workflow: {
+      title: "Manage Secure Partner Access",
+      url: "https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/external-users/manage-external-users.htm",
+      section: "Partner Admin Portal",
+      statement: "Okta documents a Partner Admin Portal where delegated partner admins manage users, groups and app assignments for an isolated population, while staying out of the Okta Admin Console.",
+      caveat: "Okta states the portal requires Secure Partner Access or Advanced Directory Management and must be enabled by Okta Support."
+    },
+    pricing: {
+      url: "https://www.okta.com/pricing/",
+      section: "Okta Customer Identity pricing",
+      statement: "Okta Customer Identity starts with a required Enterprise base product at $3,000 per month, billed annually. Add-ons are priced on usage, such as total monthly active users per year.",
+      caveat: "List the add-ons in scope and the projected annual monthly active users. Obtain a quote for the full package."
+    },
+    customer: {
+      title: "Purolator builds a customer portal. Okta makes it work.",
+      url: "https://www.okta.com/customers/purolator/",
+      summary: "Okta describes how Purolator let employees of its enterprise customer Xerox Canada reach a shared e-returns portal with their own sign-in. The story predates the Okta Customer Identity name and credits Okta Workforce Identity."
+    }
+  },
+  "entra-external-id": {
+    vendorId: "microsoft",
+    checked: "2026-12-01",
+    publisher: "Microsoft",
+    buyer: "An organization already on Microsoft Entra that needs sign-up and sign-in for its consumer or business-customer apps, kept in a directory separate from its employees.",
+    action: "The team creates an external tenant, registers the app and adds a user flow that sets the sign-in methods, the profile fields collected and the branding.",
+    control: "Customers sign up, edit their profiles, reset passwords and enroll in MFA without help-desk help. MFA is enforced through Conditional Access policies, which apply after the first sign-in factor.",
+    evidence: "Sign up a test customer through the user flow and require MFA with a Conditional Access policy. Then confirm the account sits in the external tenant, not the workforce directory.",
+    limitation: "Microsoft documents gaps: SMS can't be a first sign-in factor in external tenants, SAML apps register separately as enterprise applications, and machine-to-machine sign-in needs a paid add-on. Azure AD B2C custom policies have no migration path yet.",
+    questions: [
+      "Is this a new build or a move off Azure AD B2C, and does the current setup depend on custom policies?",
+      "Which add-ons (SMS, machine-to-machine, Go-Local) are needed, given add-ons have no free tier?"
+    ],
+    owner: {
+      statement: "Microsoft provides Entra External ID. Its external tenant configuration is exclusively for apps published to consumers or business customers and is separate from employees and organizational resources.",
+      title: "Introduction to Microsoft Entra External ID",
+      publisher: "Microsoft",
+      url: "https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview"
+    },
+    workflow: {
+      title: "Overview: Secure your apps using External ID in an external tenant",
+      url: "https://learn.microsoft.com/en-us/entra/external-id/customers/overview-customers-ciam",
+      section: "Design user flows for self-service sign-up",
+      statement: "Microsoft documents user flows that control sign-in methods, collected attributes and branding, with customer self-service for profiles, password reset and MFA enrollment.",
+      caveat: "MFA runs through Conditional Access after first-factor authentication. Machine-to-machine authentication needs the separate M2M Premium add-on."
+    },
+    pricing: {
+      url: "https://learn.microsoft.com/en-us/entra/external-id/customers/faq-customers",
+      section: "Pricing",
+      statement: "External ID is billed by monthly active users. The core offering is free for the first 50,000 MAU; add-ons such as SMS authentication and machine-to-machine authentication have no free tier and bill separately.",
+      caveat: "Billing needs a linked Azure subscription, and MAU counts combine all linked workforce and external tenants. Per-MAU rates above the free tier were not confirmed on a loaded page."
+    },
+    customer: {
+      title: "Asia’s first case study of Microsoft Entra External ID: How Japan’s bearing pioneer NSK is taking on business DX",
+      url: "https://www.microsoft.com/en/customers/story/24702-nsk-ltd-microsoft-entra-external-id",
+      summary: "Microsoft describes how NSK replaced multiple customer IDs with one account that customers create in NSK’s new apps and use across its services."
+    }
+  },
+  "pingone": {
+    vendorId: "ping",
+    checked: "2026-11-30",
+    publisher: "Ping Identity",
+    buyer: "A consumer-facing brand’s identity or digital team that wants registration, sign-on, MFA and fraud checks in one designed journey, often while moving accounts off an older system.",
+    action: "A customer starts registration or sign-on. PingOne launches a DaVinci flow that steps the user through the journey the team designed.",
+    control: "The flow calls PingOne authentication and MFA services. In Ping’s PingOne for Customers Plus solution, PingOne Protect evaluates risk by default.",
+    evidence: "Run the solution flow for a new user, a returning user and a sign-on made to look risky. Record which branch the flow took and what the application received each time.",
+    limitation: "No-code orchestration moves journey logic into flows that need their own change control and testing. Ping states the Orchestration section requires a DaVinci license.",
+    questions: [
+      "Which journeys will run in DaVinci, and who reviews and promotes flow changes to production?",
+      "Does the deployment need multi-tenant PingOne for Customers or dedicated-tenant PingOne Advanced Identity Cloud?"
+    ],
+    owner: {
+      statement: "Ping Identity is a Thoma Bravo portfolio company. Thoma Bravo combined ForgeRock into Ping Identity when it completed the ForgeRock acquisition on August 23, 2023.",
+      title: "Thoma Bravo completes acquisition of ForgeRock; combines ForgeRock into Ping Identity",
+      publisher: "Thoma Bravo",
+      url: "https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-forgerock-combines-forgerock-into-ping-identity",
+      publishedAt: "2023-08-23",
+      acquisition: true
+    },
+    workflow: {
+      title: "PingOne for Customers Plus solution",
+      url: "https://docs.pingidentity.com/pingone-solutions/pingone-customers-plus/index.html",
+      section: "Preparing the solution",
+      statement: "Ping’s PingOne for Customers Plus solution is configured in both PingOne and DaVinci. It uses PingOne Protect by default, which can be disabled if the environment does not include it.",
+      caveat: "The solution flows are a starting template. Confirm DaVinci and Protect licensing and test the customized flows before production."
+    },
+    pricing: {
+      url: "https://www.pingidentity.com/en/support/faq.html",
+      section: "Pricing",
+      statement: "Ping publishes basic pricing for its Essential and Plus cloud packages for customer identity and directs buyers to sales for pricing that fits their needs.",
+      caveat: "A per-user customer-identity rate was not confirmed on Ping’s own pages in this review. Request a quote with the projected user count and package."
+    },
+    customer: {
+      title: "5M Veterans Get Stronger Security & Smoother Experiences",
+      url: "https://www.pingidentity.com/en/customer-stories/4212-va-mortgage-lender.html",
+      summary: "Ping reports that a US mortgage provider, working with partner SDG, migrated 5 million veteran accounts to PingOne in weeks. It used PingOne Verify for passwordless MFA and DaVinci for the journeys, and Ping reports 80% cost savings."
+    }
+  },
 } satisfies Record<string, MarketProfile>;
 
 export type CiamProductSlug = keyof typeof ciamProfiles;
@@ -265,8 +383,10 @@ export const ciamEvents: CatalogEvent[] = [];
 
 for (const [productId, profile] of Object.entries<MarketProfile>(ciamProfiles)) {
   const { vendorId, publisher, workflow, owner, pricing, customer } = profile;
+  const checked = profile.checked ?? CIAM_PROFILE_CHECKED;
   workflowEntries.push({
     ...workflow, productId, key: productId, publisher, type: "official_docs", capabilityId: "cap-ciam",
+    ...(profile.checked ? { checkedAt: profile.checked } : {}),
   });
 
   const ownerId = `src-ciam-owner-${productId}`;
@@ -276,24 +396,24 @@ for (const [productId, profile] of Object.entries<MarketProfile>(ciamProfiles)) 
     {
       id: ownerId, title: owner.title, publisher: owner.publisher,
       url: owner.url, canonicalUrl: owner.url, sourceType: owner.acquisition ? "press_release" : "official_docs",
-      publishedAt: owner.publishedAt ?? null, retrievedAt: CIAM_PROFILE_CHECKED,
+      publishedAt: owner.publishedAt ?? null, retrievedAt: checked,
       volatility: "moderate", excerpt: owner.statement,
     },
     {
       id: priceId, title: `${publisher} pricing · ${pricing.section}`, publisher,
       url: pricing.url, canonicalUrl: pricing.url, sourceType: "vendor_marketing",
-      publishedAt: null, retrievedAt: CIAM_PROFILE_CHECKED, volatility: "fast", excerpt: pricing.statement,
+      publishedAt: null, retrievedAt: checked, volatility: "fast", excerpt: pricing.statement,
     },
     {
       id: storyId, title: customer.title, publisher,
       url: customer.url, canonicalUrl: customer.url, sourceType: "customer_story",
-      publishedAt: customer.publishedAt ?? null, retrievedAt: CIAM_PROFILE_CHECKED,
+      publishedAt: customer.publishedAt ?? null, retrievedAt: checked,
       volatility: "moderate", excerpt: customer.summary,
     },
   );
   ciamPricing.push({
     id: `price-ciam-${productId}`, productId, signalType: "public_list",
-    statement: pricing.statement, amountLabel: null, asOf: CIAM_PROFILE_CHECKED,
+    statement: pricing.statement, amountLabel: null, asOf: checked,
     sourceId: priceId, caveats: pricing.caveat,
   });
   ciamStories.push({

@@ -168,6 +168,7 @@ import {
   ciamWorkflowEvidence,
 } from "./data/ciam-profiles";
 import { ciamSsoRelationships, ciamSsoResearch } from "./data/ciam-sso";
+import { ciamB2bVendors, ciamB2bProducts } from "./data/ciam-b2b";
 import {
   secopsPricing,
   secopsProfileSources,
@@ -324,6 +325,13 @@ import {
   appsecAnalystClaims,
 } from "./data/appsec-analyst";
 import {
+  ciamAnalystVendors,
+  ciamAnalystProducts,
+  ciamAnalystSources,
+  ciamAnalystClaims,
+  ciamAnalystEvents,
+} from "./data/ciam-analyst";
+import {
   secopsDataAnalystSources,
   secopsDataAnalystClaims,
 } from "./data/secops-data-analyst";
@@ -418,6 +426,7 @@ function parseCatalog(): Catalog {
       ...agentStartupClaims,
       ...agentStartupProductClaims,
       ...ciamCandidateClaims,
+      ...ciamAnalystClaims,
     ]);
   return {
     // Generated from the data so the header matches the newest claim card. AS_OF is only a fallback.
@@ -449,6 +458,8 @@ function parseCatalog(): Catalog {
           ...aiAgentMarketVendors,
           ...agentStartupVendors,
           ...ciamCandidateVendors,
+          ...ciamAnalystVendors,
+          ...ciamB2bVendors,
         ]
           .map(includeSecretsDetection)
           .map(includeExpandedDspm)
@@ -481,6 +492,8 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerProducts,
         ...agentStartupProducts,
         ...ciamCandidateProducts,
+        ...ciamAnalystProducts,
+        ...ciamB2bProducts,
       ]),
     capabilities: z
       .array(capabilitySchema)
@@ -576,6 +589,7 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerSources,
         ...agentStartupSources,
         ...ciamCandidateSources,
+        ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
     relationships: z
@@ -603,6 +617,7 @@ function parseCatalog(): Catalog {
         ...workstationEvents,
         ...aiAgentMarketEvents,
         ...aiAgentPeerEvents,
+        ...ciamAnalystEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),
