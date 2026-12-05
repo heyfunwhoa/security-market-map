@@ -2,9 +2,16 @@
   "feedId": "gitlab-releases",
   "vendorId": "gitlab",
   "feedUrl": "https://about.gitlab.com/all-releases.xml",
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-01",
   "since": "2026-10-25",
   "candidates": [
+    {
+      "title": "GitLab Patch Release: 19.6.2, 19.5.9, 19.4.11, 19.3.10, 19.2.11, 19.1.11, 19.0.12, 18.11.15",
+      "date": "2026-11-25",
+      "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-2-released/",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
     {
       "title": "GitLab Critical Patch Release: 19.6.1, 19.5.8, 19.4.10",
       "date": "2026-11-20",
