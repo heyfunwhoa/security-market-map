@@ -3,7 +3,7 @@ id: "nhi"
 type: "category"
 name: "NHI and workload identity"
 layer: "core"
-vendors: 45
+vendors: 46
 ---
 
 # NHI and workload identity
@@ -82,6 +82,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Defakto
 - Riptides
 - AuthMind
+- NewCore
 
 ## What buyers do instead
 
