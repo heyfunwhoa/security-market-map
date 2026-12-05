@@ -632,6 +632,428 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       boundary: "No recorded source.",
     },
   ],
+  "opal-zero": [
+    {
+      title: "Inventory",
+      summary:
+        "Opal Zero inventories agents and maps each one to an owner and a purpose.",
+      capabilityIds: ["cap-agent-inventory"],
+      claimIds: [],
+      check:
+        "Confirm how agents are found and how ownership is assigned when no owner is obvious.",
+      boundary:
+        "Announcement-period claim; general availability is vendor-stated, not confirmed.",
+    },
+    {
+      title: "Decide",
+      summary:
+        "Paladin decides each agent request against written policy and organizational context at the time of the request.",
+      capabilityIds: ["cap-agent-decision"],
+      claimIds: [],
+      check:
+        "Send an in-policy and an off-policy test request and compare the decisions and their timing.",
+      boundary:
+        "A per-request access decision is not the same as watching what the agent does on a device.",
+    },
+    {
+      title: "Enforce",
+      summary:
+        "Gateway Sync writes each decision into an MCP gateway the enterprise already runs, as scoped, time-bound policy, without adding a second proxy.",
+      capabilityIds: ["cap-mcp-enforce"],
+      claimIds: [],
+      check:
+        "Confirm which gateways are supported beyond the two named at launch, and how quickly a revoked decision takes effect.",
+      boundary:
+        "Enforcement happens in the customer's gateway; traffic that bypasses it is out of scope.",
+    },
+    {
+      title: "Availability",
+      summary:
+        "Opal says Opal Zero is generally available from the end of September 2026.",
+      capabilityIds: [],
+      claimIds: ["claim-opal-ga"],
+      check: "Ask for current GA status and reference customers.",
+      boundary:
+        "Not independently confirmed. Describe it as announced with vendor-stated GA.",
+    },
+  ],
+  "capsule-runtime": [
+    {
+      title: "Discover",
+      summary:
+        "Capsule positions itself as mapping agent use through EDR and identity-provider integrations, across platforms such as Microsoft Copilot Studio, ServiceNow and Salesforce Agentforce.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: ["claim-rhp-capsule-platforms"],
+      check:
+        "Confirm which agent platforms and endpoint tools are supported today.",
+      boundary:
+        "Platform support is from a news brief, not vendor documentation.",
+    },
+    {
+      title: "Decide",
+      summary:
+        "Capsule says it stops malicious actions and tool abuse across agent platforms without proxies, gateways or SDKs. ClawGuard, its open-source enforcer, adds a checkpoint before agents run tool calls.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-rhp-capsule-no-proxy", "claim-rh-capsule-clawguard"],
+      check:
+        "Run a harmless off-policy tool call and confirm it is stopped before it runs, on each platform in scope.",
+      boundary:
+        "How Capsule intercepts without proxies, gateways or SDKs is not described, and the open-source enforcer may not equal the commercial product.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "noma-platform": [
+    {
+      title: "Discover",
+      summary:
+        "Noma discovers agents, MCP servers and skills on employee machines through the customer's existing EDR or MDM, with no extra endpoint agent.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check:
+        "Confirm which EDR and MDM tools are supported and how fast a new agent appears.",
+      boundary: "Discovery alone does not block anything.",
+    },
+    {
+      title: "Choose an enforcement point",
+      summary:
+        "Enforcement runs through agent hooks, an AI gateway, an MCP gateway, an agent SDK or direct APIs, depending on how each agent works.",
+      capabilityIds: [
+        "cap-agent-preexec-control",
+        "cap-agent-unhooked-coverage",
+      ],
+      claimIds: ["claim-peer-noma-enforce-points"],
+      check:
+        "For each agent in the pilot, ask which enforcement point applies and test it.",
+      boundary: "No supported-agent or hook-event list is published.",
+    },
+    {
+      title: "Decide",
+      summary:
+        "Noma inspects each action with session, data access, identity and behavior context to stop risky behavior at runtime.",
+      capabilityIds: ["cap-agent-session-context"],
+      claimIds: [],
+      check:
+        "Run a harmless risky action and confirm whether it is stopped before or after it runs.",
+      boundary:
+        "The source does not say actions are decided before they execute.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "witnessai-platform": [
+    {
+      title: "Discover",
+      summary:
+        "Agentic Control finds agents across IDEs, apps, frameworks and custom cloud agents and maps the MCP servers, tools and systems each reaches.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check:
+        "Confirm how custom cloud agents are discovered and how often the map refreshes.",
+      boundary: "Company release; discovery method not described.",
+    },
+    {
+      title: "Approve tools",
+      summary:
+        "MCP tools are scored against OWASP and CVE risk classes before approval, with org-wide allow lists of MCP servers and tools.",
+      capabilityIds: [],
+      claimIds: ["claim-peer-witnessai-control"],
+      check:
+        "Submit a known-risky test MCP server and confirm its score and whether it can be blocked from approval.",
+      boundary:
+        "A pre-approval score is a gate on which tools are allowed, not a decision on each action.",
+    },
+    {
+      title: "Enforce",
+      summary:
+        "WitnessAI applies real-time network enforcement under one policy for people and agents.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-peer-witnessai-control"],
+      check:
+        "Confirm where enforcement sits on the network and whether an off-policy action is stopped before it runs.",
+      boundary:
+        "The enforcement point and pre-execution blocking are not described.",
+    },
+    {
+      title: "Record",
+      summary: "Employees and agents are captured in a single audit log.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm retention and export.",
+      boundary: "Retention and export are not stated.",
+    },
+  ],
+  "manifold-aidr": [
+    {
+      title: "Map",
+      summary:
+        "Manifold maps agents on endpoints with the tools they call, the systems they reach (MCP servers, databases, external services) and the actions they take, citing coding agents and tools such as Claude Cowork.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: ["claim-rh-manifold-aidr", "claim-rhp-manifold-agents"],
+      check:
+        "Run a scripted agent task and confirm the map shows each tool call and system reached.",
+      boundary: "Reported in news; the collection method is not described.",
+    },
+    {
+      title: "Detect",
+      summary: "Behavioral anomalies in agent activity are flagged.",
+      capabilityIds: ["cap-agent-session-context"],
+      claimIds: ["claim-rhp-manifold-agents"],
+      check: "Change a test agent's behavior and confirm an anomaly is raised.",
+      boundary: "Detection is after the action, not a decision before it.",
+    },
+    {
+      title: "Respond",
+      summary: "Teams can quarantine, remediate or terminate rogue agents.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-rh-manifold-aidr"],
+      check:
+        "Quarantine a test agent and confirm what it can and cannot still do.",
+      boundary:
+        "Response acts on whole agents; no source describes blocking a single action before it runs.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "kontext-runtime": [
+    {
+      title: "Observe",
+      summary:
+        "Kontext starts in observe mode, evaluating each agent action against policy without blocking.",
+      capabilityIds: [],
+      claimIds: ["claim-rh-kontext-modes"],
+      check:
+        "Run observe mode on real activity and review what would have been denied.",
+      boundary: "From launch coverage.",
+    },
+    {
+      title: "Decide",
+      summary:
+        "Each action is weighed against the agent's identity, task, resource and requested action. An agent fixing a bug can read the repository but not send code outside or change unrelated infrastructure.",
+      capabilityIds: ["cap-agent-session-context", "cap-agent-preexec-control"],
+      claimIds: ["claim-rhp-kontext-task", "claim-rh-kontext-modes"],
+      check:
+        "Give a test agent a narrow task, have it try an unrelated action and confirm enforce mode denies it before it runs.",
+      boundary:
+        "How Kontext intercepts actions, and which agents it supports, is not described.",
+    },
+    {
+      title: "Record",
+      summary: "Kontext positions itself as keeping a record of each decision.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check:
+        "Confirm what each decision record contains and how it is exported.",
+      boundary: "Positioning only.",
+    },
+  ],
+  "arcjet-agent-runtime": [
+    {
+      title: "Observe",
+      summary:
+        "Arcjet's agent runtime security keeps an inventory of agents and their runs.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: ["claim-rh-arcjet-runtime"],
+      check:
+        "Confirm whether discovery needs code changes or picks up agents automatically.",
+      boundary: "From launch news.",
+    },
+    {
+      title: "Enforce",
+      summary:
+        "Policy runs on agent actions, and Guards run security rules inside tool handlers, queue consumers and workflow steps.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-rh-arcjet-runtime", "claim-rh-arcjet-guards"],
+      check:
+        "Add a Guard to a test tool handler and confirm a blocked call never reaches the tool.",
+      boundary:
+        "Guards live in the developer's code, so they cover agents the team builds, not third-party agents on laptops.",
+    },
+    {
+      title: "Audit",
+      summary: "Arcjet audits what happened in each run.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: ["claim-rh-arcjet-runtime"],
+      check: "Confirm audit fields, retention and export.",
+      boundary: "From launch news; fields not described.",
+    },
+  ],
+  "air-agent-firewall": [
+    {
+      title: "Discover",
+      summary:
+        "AIR positions itself as discovering agents across endpoints, cloud and SaaS and re-checking their components over time.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check:
+        "Confirm discovery coverage per environment and the re-check interval.",
+      boundary: "Positioning only; no recorded claim backs discovery.",
+    },
+    {
+      title: "Screen",
+      summary:
+        "AIR screens the skills, plugins and MCP servers entering an agent's context, and blocks untrusted tools and injected instructions at runtime.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-rh-air-firewall"],
+      check:
+        "Load a test skill with an injected instruction and confirm it is blocked before the agent acts on it.",
+      boundary:
+        "Screens what enters the agent. No source describes deciding on the agent's own actions.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "straiker-platform": [
+    {
+      title: "Discover",
+      summary: "Discover AI identifies agents, MCP servers and tools.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: ["claim-agent-straiker-discover-defend"],
+      check: "Confirm discovery method and environments covered.",
+      boundary: "From launch news.",
+    },
+    {
+      title: "Defend",
+      summary:
+        "Defend AI traces agent actions at runtime and can run as an inline gateway that blocks malicious actions.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-agent-straiker-discover-defend"],
+      check:
+        "Route a test agent through the inline gateway and confirm a malicious action is blocked before it completes.",
+      boundary: "Blocking applies to traffic that goes through the gateway.",
+    },
+    {
+      title: "Test",
+      summary:
+        "Straiker positions Ascend AI for adversarial testing of agents.",
+      capabilityIds: [],
+      claimIds: [],
+      check:
+        "Ask what attacks are tested and how findings feed runtime policy.",
+      boundary: "Positioning only.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "runlayer-platform": [
+    {
+      title: "Catalog",
+      summary: "Runlayer positions a catalog of vetted MCP servers.",
+      capabilityIds: [],
+      claimIds: [],
+      check: "Ask how servers are vetted and how often they are re-checked.",
+      boundary: "Positioning only.",
+    },
+    {
+      title: "Gateway",
+      summary:
+        "An MCP gateway applies request-level threat detection, with agent permissions tied to the user's own through Okta or Entra.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-mcp-runlayer-launch"],
+      check:
+        "Make an off-policy MCP request through the gateway and confirm it is blocked, and that permissions follow the signed-in user.",
+      boundary:
+        "Covers MCP traffic through the gateway only; vendor pages not reviewed.",
+    },
+    {
+      title: "Observe",
+      summary: "Runlayer gives observability on approved MCP servers.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: ["claim-mcp-runlayer-launch"],
+      check: "Confirm logged fields, retention and export.",
+      boundary: "From launch news.",
+    },
+  ],
+  "geordie-platform": [
+    {
+      title: "Discover",
+      summary:
+        "Geordie gives visibility into agents across cloud, code and endpoint environments.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: ["claim-rhp-geordie-scope"],
+      check: "Confirm discovery method in each environment.",
+      boundary: "Co-founder statement in news.",
+    },
+    {
+      title: "Remediate",
+      summary:
+        "Geordie positions Beam for runtime remediation using context engineering.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: [],
+      check:
+        "Ask what Beam changes at runtime and whether it stops an action before it runs.",
+      boundary:
+        "Positioning only; no recorded claim backs runtime remediation.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "asymptote-beacon": [
+    {
+      title: "Hook in",
+      summary:
+        "Beacon positions itself as hooking into 23+ agent harnesses, including Claude Code, Codex and Cursor.",
+      capabilityIds: [],
+      claimIds: [],
+      check: "Confirm the current list of supported harnesses and hook events.",
+      boundary: "The harness count is positioning, not a recorded claim.",
+    },
+    {
+      title: "Record",
+      summary:
+        "Open-source Beacon writes a normalized record of what each agent does across local, CI and cloud surfaces.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: ["claim-rh-asymptote-beacon"],
+      check: "Run a test agent locally and in CI and compare the two records.",
+      boundary: "From news coverage of the open-source release.",
+    },
+    {
+      title: "Detect and block",
+      summary:
+        "Asymptote positions detection and blocking in its paid platform.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: [],
+      check:
+        "Ask which actions the paid platform can block, and whether before or after they run.",
+      boundary: "Positioning only.",
+    },
+  ],
   "island-agentic-endpoint-posture": [
     {
       title: "Discover",
