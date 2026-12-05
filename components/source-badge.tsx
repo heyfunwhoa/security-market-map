@@ -20,7 +20,7 @@ export function SourceBadge({ claim }: { claim: Pick<Claim, "verificationStatus"
           aria-label={`${pillLabel(claim.verificationStatus)}, ${pillLabel(claim.sourceType)}. ${basis}`}
           className="inline-flex min-h-6 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <StatusPill status={claim.verificationStatus} />
+          <StatusPill status={claim.verificationStatus} explain={false} />
         </button>
       </TooltipTrigger>
       <TooltipContent className="block max-w-xs text-left leading-5">

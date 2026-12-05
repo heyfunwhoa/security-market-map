@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { ANSWER_LABELS, readableStatus, TRUST_TONES, trustLabel } from "@/lib/evidence-labels";
+import { ANSWER_LABELS, readableStatus, TRUST_FAMILIES, TRUST_MEANINGS, TRUST_TONES, trustLabel } from "@/lib/evidence-labels";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { AliasGroups, SearchHit } from "@/lib/search";
 import { SearchCommand } from "@/components/search-panel";
 import { KristenAingMark, StackAtlasMark } from "@/components/brand-mark";
@@ -204,12 +205,47 @@ export function pillLabel(status: string): string {
   return trustLabel(status) ?? ANSWER_LABELS[status]?.label ?? PILL_LABELS[status] ?? readableStatus(status);
 }
 
-export function StatusPill({ status }: { status: string }) {
+export function StatusPill({ status, explain = true }: {
+  status: string;
+  /**
+   * Trust pills open a popover with what the label means. Pass `false` when the pill sits inside a link or
+   * another control, where a nested button would be invalid.
+   */
+  explain?: boolean;
+}) {
   // Trust statuses share one label and tone (lib/evidence-labels.ts). Everything else is neutral.
   const trust = trustLabel(status);
   const answer = ANSWER_LABELS[status];
   const tone = trust ? TRUST_TONES[trust] : (answer?.tone ?? "border-stone-300 bg-transparent text-stone-700 dark:border-stone-600 dark:text-stone-200");
   const label = pillLabel(status);
+
+  if (trust && explain) {
+    return (
+      <Popover>
+        <PopoverTrigger asChild>
+          <button
+            type="button"
+            data-slot="trust-pill"
+            aria-label={`${label}. What this label means`}
+            className={cn(
+              "inline-flex cursor-help items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              tone,
+            )}
+          >
+            {label}
+          </button>
+        </PopoverTrigger>
+        <PopoverContent>
+          <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{TRUST_FAMILIES[trust]}</p>
+          <p className="mt-1 font-semibold">{label}</p>
+          <p className="mt-1 leading-6 text-muted-foreground">{TRUST_MEANINGS[trust]}</p>
+          <Link href="/methodology#trust-labels" className="mt-2 inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground">
+            How trust labels work
+          </Link>
+        </PopoverContent>
+      </Popover>
+    );
+  }
 
   return (
     <span
