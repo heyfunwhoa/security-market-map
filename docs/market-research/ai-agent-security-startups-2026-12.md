@@ -40,3 +40,11 @@ Older AI security companies that were acquired (Aim Security, Prompt Security, L
 - Tenet: supported agents and operating systems; US headquarters city.
 - Ultra and Helmet: gateway or proxy deployment model; overlap with existing MCP security records.
 - Trent AI: how much is runtime protection versus build-time scanning and remediation?
+
+## Product records and profiles (added 2026-12-04)
+
+Each of the seven vendors now has one product record (`onyx-platform`, `tenet-runtime`, `ultra-platform`, `helmet-platform`, `trent-platform`, `ciphero-platform`, `newcore-identity`), with low-confidence product claims that reuse the sources above and a step profile in `lib/product-profile.ts`.
+
+- No product name was confirmed on a first-party page, so names are descriptive ("<vendor> platform").
+- Deployment and availability are `unknown` for all seven. Where coverage states neither, the record says so.
+- Product claims restate the vendor descriptions in funding coverage. They are not capability verification.

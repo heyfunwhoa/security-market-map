@@ -19,6 +19,193 @@ export type ProfileStep = {
 };
 
 export const productProfileSteps: Record<string, ProfileStep[]> = {
+  "onyx-platform": [
+    {
+      title: "Discover",
+      summary: "Onyx positions discovery of AI agents across the enterprise.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check: "Ask how agents are found and which environments are covered.",
+      boundary: "Positioning only; no recorded claim backs discovery.",
+    },
+    {
+      title: "Control",
+      summary:
+        "Onyx describes a secure AI control plane giving security, governance and infrastructure teams unified control over AI agents.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-asp-onyx-control"],
+      check:
+        "Ask where control is enforced (endpoint, gateway or SaaS API) and test one off-policy action.",
+      boundary: "The control points are not described.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "tenet-runtime": [
+    {
+      title: "Sense",
+      summary:
+        "A lightweight runtime sensor watches OS behavior, network and API calls and the agent's reasoning together.",
+      capabilityIds: ["cap-agent-session-context"],
+      claimIds: [],
+      check:
+        "Confirm supported operating systems and agents, and the sensor's resource cost.",
+      boundary:
+        "From launch news; how the sensor reads agent reasoning is not described.",
+    },
+    {
+      title: "Predict and block",
+      summary:
+        "Tenet predicts an agent's next action and stops harmful ones before they execute.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: [],
+      check:
+        "Run a harmless risky action through a test agent and confirm it is stopped before it runs.",
+      boundary:
+        "Vendor description in news; no product documentation recorded.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "ultra-platform": [
+    {
+      title: "Sit in the path",
+      summary:
+        "Ultra sits between agents and the MCP servers and connectors they use, enforcing policy and governing access.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: [],
+      check:
+        "Route a test agent through Ultra and confirm an off-policy MCP call is blocked before it reaches the server.",
+      boundary:
+        "Covers MCP and connector traffic, not actions an agent takes directly on a device.",
+    },
+    {
+      title: "Log and detect",
+      summary: "Ultra logs agent activity and detects anomalies.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm logged fields, retention and export.",
+      boundary: "From launch news; fields not described.",
+    },
+  ],
+  "helmet-platform": [
+    {
+      title: "Discover",
+      summary:
+        "Helmet finds and monitors connections between AI agents and software or data, focused on MCP servers.",
+      capabilityIds: ["cap-agent-asset-inventory"],
+      claimIds: [],
+      check:
+        "Confirm how connections are discovered and how fast a new MCP server appears.",
+      boundary: "From launch news.",
+    },
+    {
+      title: "Block",
+      summary: "Helmet can block noncompliant agent connections.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-asp-helmet-block"],
+      check:
+        "Add a noncompliant test MCP server and confirm the connection is blocked.",
+      boundary:
+        "Blocks connections; deciding on individual actions is not described.",
+    },
+    {
+      title: "Record",
+      summary: "No recorded source describes logging or audit.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: [],
+      check: "Confirm event fields, retention and SIEM export.",
+      boundary: "Unknown.",
+    },
+  ],
+  "trent-platform": [
+    {
+      title: "Scan",
+      summary:
+        "Trent AI's agents scan an AI agent's code, dependencies, infrastructure and runtime behavior.",
+      capabilityIds: [],
+      claimIds: ["claim-asp-trent-scan"],
+      check:
+        "Point it at a test agent with a known vulnerable dependency and confirm the finding.",
+      boundary: "From launch news.",
+    },
+    {
+      title: "Fix",
+      summary:
+        "Trent AI patches vulnerabilities, changes configurations and validates the fixes.",
+      capabilityIds: [],
+      claimIds: ["claim-asp-trent-fix"],
+      check:
+        "Review a proposed fix and confirm it needs human approval before it is applied.",
+      boundary:
+        "Automated changes need a review and rollback path; neither is described.",
+    },
+    {
+      title: "Runtime control",
+      summary:
+        "No recorded source describes blocking agent actions at runtime.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: [],
+      check: "Ask whether any runtime enforcement exists.",
+      boundary:
+        "Positioned as finding and fixing flaws in agents, not as runtime control.",
+    },
+  ],
+  "ciphero-platform": [
+    {
+      title: "Capture",
+      summary:
+        "Ciphero captures AI interactions by people and agents, including unsanctioned AI use.",
+      capabilityIds: ["cap-agent-action-audit"],
+      claimIds: ["claim-asp-ciphero-govern"],
+      check:
+        "Confirm how interactions are captured (browser, endpoint or network) and what is stored.",
+      boundary: "Capture method not described.",
+    },
+    {
+      title: "Verify and govern",
+      summary:
+        "Ciphero verifies and governs those interactions to prevent data loss and attacks.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-asp-ciphero-govern"],
+      check:
+        "Try to send test-sensitive data to an AI tool and confirm whether it is blocked, warned or logged.",
+      boundary: "Enforcement point not described; pre-seed stage.",
+    },
+  ],
+  "newcore-identity": [
+    {
+      title: "Register",
+      summary:
+        "NewCore aims to give AI agents identities alongside human and machine identities.",
+      capabilityIds: ["cap-agent-inventory"],
+      claimIds: [],
+      check: "Ask how agents are registered and assigned an owner.",
+      boundary: "From launch coverage; registration method not described.",
+    },
+    {
+      title: "Authenticate and govern",
+      summary:
+        "NewCore aims to authenticate, govern and control agents at scale under one architecture.",
+      capabilityIds: ["cap-agent-decision"],
+      claimIds: ["claim-asp-newcore-identity"],
+      check:
+        "Confirm how an agent proves its identity and how access decisions are made per request.",
+      boundary: "Launch positioning; no product documentation recorded.",
+    },
+  ],
   "bay-platform": [
     {
       title: "Discover",
