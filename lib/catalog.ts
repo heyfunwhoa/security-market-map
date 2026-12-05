@@ -331,6 +331,7 @@ import {
   aiAgentPeerClaims,
   aiAgentPeerEvents,
 } from "./data/ai-agent-security-peers";
+import { dashVendor, dashProduct, dashClaims, dashSources, dashCustomerStory } from "./data/dash-security";
 import {
   agentStartupVendors,
   agentStartupSources,
@@ -488,6 +489,7 @@ function parseCatalog(): Catalog {
       ...aiAgentMarketClaims,
       ...observabilityClaims,
       ...aiAgentPeerClaims,
+      ...dashClaims,
       ...agentStartupClaims,
       ...agentStartupProductClaims,
       ...agentGapClaims,
@@ -534,6 +536,7 @@ function parseCatalog(): Catalog {
           ...workstationVendors,
           ...emailSecurityVendors,
           ...aiAgentMarketVendors,
+          dashVendor,
           ...agentStartupVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
@@ -576,6 +579,7 @@ function parseCatalog(): Catalog {
         ...emailSecurityProducts,
         ...observabilityProducts,
         ...aiAgentPeerProducts,
+        dashProduct,
         ...agentStartupProducts,
         ...agentGapProducts,
         ...endpointDirProducts,
@@ -685,6 +689,7 @@ function parseCatalog(): Catalog {
         ...aiAgentMarketSources,
         ...observabilitySources,
         ...aiAgentPeerSources,
+        ...dashSources,
         ...agentStartupSources,
         ...agentGapSources,
         ...endpointDirSources,
@@ -712,7 +717,7 @@ function parseCatalog(): Catalog {
       ]),
     stories: z
       .array(customerStorySchema)
-      .parse([...customerStories, ...ciamStories, ...secopsStories, ...pricingStoryCustomerStories]),
+      .parse([...customerStories, ...ciamStories, ...secopsStories, ...pricingStoryCustomerStories, dashCustomerStory]),
     pricing: z
       .array(pricingSignalSchema)
       .parse([...pricingSignals, ...ciamPricing, ...secopsPricing, ...pricingStorySignals]),
