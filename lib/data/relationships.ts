@@ -856,6 +856,18 @@ export const pricingSignals: PricingSignal[] = [
     caveats:
       "Promotional offer, not a public list price, not a field rumor, and not a quote. Eligibility is vendor-stated. Do not paste this into the three-year worksheet as an expected price.",
   },
+  {
+    id: "price-workos-list", productId: "workos", signalType: "public_list",
+    statement: "AuthKit is free for the first 1M monthly active users, then $2,500 per month for each additional 1M. Enterprise SSO costs $125 per connection per month for connections 1–15, $100 for 16–30, $80 for 31–50 and $65 for 51–100; above 100 is custom. Directory Sync uses the same per-connection tiers. A custom domain costs $99 per month.",
+    amountLabel: "AuthKit free to 1M MAU; $125 per SSO connection", asOf: "2026-12-03", sourceId: "src-ciam-pricing-workos",
+    caveats: "SSO and Directory Sync are billed separately, so a customer that needs both counts twice. List prices only; annual or volume terms depend on the agreement.",
+  },
+  {
+    id: "price-descope-list", productId: "descope", signalType: "public_list",
+    statement: "Free is $0 with 7,500 monthly active users, 10 tenants and up to 3 SSO connections. Pro is $249 per month with 10,000 users, 35 tenants and 5 connections. Growth is $799 per month with 25,000 users, 100 tenants and 10 connections. Enterprise is by quote.",
+    amountLabel: "Free tier; Pro $249/mo", asOf: "2026-12-03", sourceId: "src-descope-pricing",
+    caveats: "The comparison table lists SCIM as included in every tier while the plan cards list it only under Growth; confirm in writing. If each business customer is a tenant, the tenant allowance may bind before the user allowance. Descope also offers eligible startups Pro free for one year.",
+  },
 ];
 
 export const customerStories: CustomerStory[] = [
