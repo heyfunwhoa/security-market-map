@@ -4,8 +4,8 @@ type: "seat"
 name: "CIO / VP of IT"
 kind: "stakeholder"
 function: "it"
-sourcedPains: 1
-pains: 3
+sourcedPains: 3
+pains: 5
 ---
 
 # CIO / VP of IT
@@ -16,7 +16,7 @@ Own IT strategy and spend; frequently the CISO's manager.
 
 - director: Director of IT, Head of IT
 - vp: VP of IT
-- c-level: CIO, Chief Information Officer
+- c-level: CIO, Chief Information Officer, Chief Digital and Information Officer, CDIO
 
 ## Owns categories
 
@@ -25,6 +25,8 @@ _None recorded._
 ## Pains
 
 - Too many security vendors and tools to run and pay for — sourced ([IBM](https://newsroom.ibm.com/2025-01-28-ibm-and-palo-alto-networks-find-platformization-is-key-to-reduce-cybersecurity-complexity))
+- Operationalizing AI now outranks cybersecurity on the CIO priority list — sourced ([Evanta, a Gartner company](https://www.evanta.com/resources/cio/survey-report/top-3-priorities-for-cios-in-2026))
+- AI programs must show ROI, and few have met business goals yet — sourced ([CIO.com / Foundry](https://www.cio.com/article/4178006/state-of-the-cio-2026-cios-set-the-course-for-ai-roi.html))
 - Security and IT budgets compete — hypothesis
 - Every new tool adds support load — hypothesis
 
