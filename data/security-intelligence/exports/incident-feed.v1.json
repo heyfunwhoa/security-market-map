@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "asOf": "2026-11-26",
+  "asOf": "2026-11-30",
   "usageRules": [
     "Every fact comes from the listed sources; cite the source when you use it.",
     "Each source's rightsNote limits how it may be reused. Keep it with the citation, and check the publisher's terms before reusing any source text.",
@@ -778,6 +778,47 @@
       ]
     },
     {
+      "id": "incident:near-ai-sglang-rce-2026",
+      "slug": "near-ai-sglang-rce-2026",
+      "title": "NEAR AI: SGLang remote code execution reaches inference server; two customers' API keys found in logs",
+      "kind": "intrusion",
+      "disclosedOn": "2026-11-09",
+      "occurredOn": null,
+      "summary": "NEAR AI reported on 9 November 2026 that an attacker exploited a remote code execution vulnerability in SGLang, the open-source inference engine on its servers, ran code on one inference server and reached other infrastructure. Account details for approximately 100 users were downloaded from a system behind the deprecated Private Chat service, data from 18 agents on a legacy deployment outside its TEE environment was retrieved, and two Cloud customers had NEAR AI Cloud API keys exposed in logs; those keys were revoked. The attacker could have observed requests processed on that server on 8 November, including confidential-mode requests. A 25 November update says data on two servers hosting older IronClaw and OpenClaw agents was also reached; both were shut down on 21 November.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents",
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "NEAR AI does not name the SGLang CVE that was exploited; do not tie this to a specific SGLang advisory.",
+        "The report says access began 'as early as' 8 November; occurredOn is left null.",
+        "Observation of confidential-mode requests is stated as possible, not confirmed.",
+        "The 25 November update widens agent exposure beyond 18 without giving a figure.",
+        "NEAR AI found no indication that stored Private Chat conversations or uploaded files were accessed.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "sources": [
+        {
+          "id": "source:near-ai-sglang-incident-report-2026",
+          "publisher": "NEAR AI",
+          "type": "company_incident_report",
+          "url": "https://near.ai/blog/security-incident-report-sglang-vulnerability",
+          "publishedOn": "2026-11-09",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
       "id": "incident:dosu-invitation-rls-takeover-2026",
       "slug": "dosu-invitation-rls-takeover-2026",
       "title": "Dosu: invitation permission flaw lets an attacker redirect integration tokens and reach production",
@@ -1216,6 +1257,54 @@
       ]
     },
     {
+      "id": "incident:opsshield-cpguard-update-channel-2026",
+      "slug": "opsshield-cpguard-update-channel-2026",
+      "title": "OpsShield cPGuard update channel hijacked to push a root-level credential stealer",
+      "kind": "supply_chain",
+      "disclosedOn": "2026-11-03",
+      "occurredOn": null,
+      "summary": "OPSSHIELD disclosed on 3 November 2026 that an attacker registered a customer account on 1 November, gained command execution on its billing and licensing server, took the key used to publish cPGuard updates, and on 2 November shipped a fake update (versions 5.88.12 through 5.88.19) that ran as root. About 2,950 customer servers that were online between 02:08 and 03:20 UTC ran it. The script collected local password hashes, root SSH keys, the MySQL root configuration, root shell history and, on a few servers, /root/.s3cfg cloud storage keys, and left a hidden root shell. About 7,900 billing portal accounts (name, company, postal address, email and bcrypt password hash) were also exposed. OPSSHIELD revoked the stolen key, published clean updates and told admins to rotate root, SSH, database and cloud credentials.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas",
+        "enterprise_software"
+      ],
+      "uncertaintyNotes": [
+        "OPSSHIELD's account changed during 3 November: the earlier advisory described compromised CDN credentials and a preliminary 32 retrieved files; the later disclosure traces entry to the billing application and gives about 2,950 servers. Both are kept; the later disclosure is used for scope.",
+        "The exact request that gave the attacker access is not recorded in OPSSHIELD's logs; it says it patched two possible entry points.",
+        "The fixed version differs between notices: 5.88.25 or later (advisory) and 5.88.26 (later disclosure).",
+        "occurredOn is left null per the seed rules; OPSSHIELD dates probing and account registration to 1 November and the malicious update to 2 November.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "sources": [
+        {
+          "id": "source:opsshield-cpguard-advisory-2026",
+          "publisher": "OPSSHIELD",
+          "type": "company_incident_report",
+          "url": "https://opsshield.com/notice/cpguard-update-channel-compromise.html",
+          "publishedOn": "2026-11-03",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:opsshield-incident-disclosure-2026",
+          "publisher": "OPSSHIELD",
+          "type": "company_incident_report",
+          "url": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html",
+          "publishedOn": "2026-11-03",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
       "id": "incident:strutil-core-rubygems-worm-2026",
       "slug": "strutil-core-rubygems-worm-2026",
       "title": "strutil-core RubyGems package runs an install-time worm that steals cloud, CI and AI tool credentials",
@@ -1312,6 +1401,54 @@
           "doesNotImply": "That any software supply chain product detected or would have prevented this package. No victims are confirmed."
         }
       ]
+    },
+    {
+      "id": "incident:trigger-dev-env-vars-2026",
+      "slug": "trigger-dev-env-vars-2026",
+      "title": "Trigger.dev attacker used stolen customer root API keys to read environment variables",
+      "kind": "intrusion",
+      "disclosedOn": "2026-11-01",
+      "occurredOn": null,
+      "summary": "Trigger.dev disclosed on 1 November 2026 that an attacker gained unauthorized access to environment variables for a subset of organizations and that it had blocked the exploit. Its 6 November report says the attacker obtained customer root API keys for some environments, which give full access to an environment's settings including environment variables; this affected 0.66% of all customers. In some environments the attacker also listed recent runs, deployments and schedules. Trigger.dev revoked affected API keys, rotated internal credentials, notified law enforcement, and told affected customers to treat credentials in those environments as compromised and rotate them with each provider.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas",
+        "ai_agents"
+      ],
+      "uncertaintyNotes": [
+        "Trigger.dev withheld the attack vector, so how the root API keys were obtained is not established.",
+        "The report gives a share of customers (0.66%), not a count of organizations.",
+        "Trigger.dev says it found no evidence of access to other customer data, services, production databases or dashboard accounts, and that webhook signing secrets and self-hosted deployments were not affected.",
+        "Whether this links to other October-November AI developer platform incidents is not stated by Trigger.dev.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "sources": [
+        {
+          "id": "source:trigger-dev-status-disclosure-2026",
+          "publisher": "Trigger.dev",
+          "type": "company_incident_report",
+          "url": "https://status.trigger.dev/incident/1110434",
+          "publishedOn": "2026-11-01",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:trigger-dev-incident-report-2026",
+          "publisher": "Trigger.dev",
+          "type": "company_incident_report",
+          "url": "https://trigger.dev/blog/security-incident-report-nov-2026",
+          "publishedOn": "2026-11-06",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
     },
     {
       "id": "incident:northflank-env-vars-2026",
@@ -1986,6 +2123,46 @@
           "doesNotImply": "That any software supply chain product detected or would have prevented this release."
         }
       ]
+    },
+    {
+      "id": "incident:andromeda-credential-exposure-2026",
+      "slug": "andromeda-credential-exposure-2026",
+      "title": "Andromeda reports exposure of its own and customer credentials",
+      "kind": "intrusion",
+      "disclosedOn": "2026-10-20",
+      "occurredOn": null,
+      "summary": "Andromeda, an AI infrastructure provider, said on 20 October 2026 that it identified unauthorized access to credentials in its environment on 13 October and disabled the compromised accounts that day. Some Andromeda and customer credentials were exposed, affecting a limited number of customer accounts, which it says it notified directly. It rotated all affected keys and reports no further malicious activity since 13 October. Its investigation had not found access to customer models, datasets or training data within its perimeter.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas",
+        "ai_agents"
+      ],
+      "uncertaintyNotes": [
+        "Andromeda believes the activity began on or about 9 October as part of an industry-wide attack; occurredOn is left null because the date is approximate.",
+        "Andromeda says the source of the breach had not been determined and its forensic investigation was ongoing as of the notice.",
+        "The number of affected customers and which credentials were exposed are not stated.",
+        "Third-party roundups (e.g. Wiz's 'Black October' list) group this with other AI platform incidents; no shared attacker is established by Andromeda's notice.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-11-30",
+      "sources": [
+        {
+          "id": "source:andromeda-october-incident-2026",
+          "publisher": "Andromeda",
+          "type": "company_incident_report",
+          "url": "https://andromeda.ai/security-updates/october-2026-security-incident",
+          "publishedOn": "2026-10-20",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
     },
     {
       "id": "incident:lightning-ai-platform-credentials-2026",

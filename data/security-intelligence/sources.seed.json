@@ -858,5 +858,65 @@
     "lastReviewedOn": "2026-11-26",
     "cadence": "event_driven",
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:trigger-dev-status-disclosure-2026",
+    "publisher": "Trigger.dev",
+    "type": "company_incident_report",
+    "url": "https://status.trigger.dev/incident/1110434",
+    "publishedOn": "2026-11-01",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:trigger-dev-incident-report-2026",
+    "publisher": "Trigger.dev",
+    "type": "company_incident_report",
+    "url": "https://trigger.dev/blog/security-incident-report-nov-2026",
+    "publishedOn": "2026-11-06",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:near-ai-sglang-incident-report-2026",
+    "publisher": "NEAR AI",
+    "type": "company_incident_report",
+    "url": "https://near.ai/blog/security-incident-report-sglang-vulnerability",
+    "publishedOn": "2026-11-09",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:opsshield-cpguard-advisory-2026",
+    "publisher": "OPSSHIELD",
+    "type": "company_incident_report",
+    "url": "https://opsshield.com/notice/cpguard-update-channel-compromise.html",
+    "publishedOn": "2026-11-03",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:opsshield-incident-disclosure-2026",
+    "publisher": "OPSSHIELD",
+    "type": "company_incident_report",
+    "url": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html",
+    "publishedOn": "2026-11-03",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:andromeda-october-incident-2026",
+    "publisher": "Andromeda",
+    "type": "company_incident_report",
+    "url": "https://andromeda.ai/security-updates/october-2026-security-incident",
+    "publishedOn": "2026-10-20",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   }
 ]
