@@ -1403,5 +1403,223 @@
       "No ATT&CK technique is asserted until a separate sourced mapping review."
     ],
     "lastReviewedOn": "2026-11-26"
+  },
+  {
+    "id": "incident:redhat-cloud-services-npm-miasma-2026",
+    "title": "Red Hat @redhat-cloud-services npm packages compromised through a malware-laced VS Code extension",
+    "kind": "supply_chain",
+    "disclosedOn": "2026-06-01",
+    "occurredOn": null,
+    "summary": "Red Hat reports that on 29 May 2026 a GitHub account, compromised through a VS Code extension containing malware, was used to push unauthorized commits to repositories in its RedHatInsights GitHub organization and to alter configuration files so other developers opening those directories would be infected. 32 packages in the @redhat-cloud-services npm namespace were compromised and published to npm. The attack used the open-source malware kit Miasma (also called Mini Shai-Hulud). The packages are front-end libraries for developing the Hybrid Cloud Console; Red Hat says no product build or managed cloud service shipped a compromised version. Red Hat revoked compromised user and automation tokens, removed the packages from npm, fixed its push protection and isolated affected endpoints, and closed the incident on 17 June 2026.",
+    "epistemicStatus": "reported",
+    "reviewStatus": "seed_reviewed",
+    "affectedEcosystems": [
+      "npm",
+      "github",
+      "ide_extensions"
+    ],
+    "sourceIds": [
+      "source:redhat-rhsb-2026-006"
+    ],
+    "techniqueIds": [],
+    "packageIds": [],
+    "uncertaintyNotes": [
+      "disclosedOn is the 1 June 2026 disclosure Red Hat refers to; the bulletin read on 2026-12-04 is the completed-investigation version, and its original publication date was not captured.",
+      "Red Hat does not name the VS Code extension or say whose account was compromised.",
+      "Unit 42's figure of about 80,000 combined weekly downloads and its list of what the Miasma payload targets are secondary; Red Hat does not report confirmed credential theft from any downstream user.",
+      "occurredOn is left null per the seed rules; Red Hat dates the malicious commits to 29 May 2026.",
+      "No ATT&CK technique is asserted until a separate sourced mapping review."
+    ],
+    "lastReviewedOn": "2026-12-04"
+  },
+  {
+    "id": "incident:postmark-mcp-malicious-npm-2025",
+    "title": "Fake postmark-mcp npm package BCC'd every email sent through it to its publisher",
+    "kind": "supply_chain",
+    "disclosedOn": "2025-09-25",
+    "occurredOn": null,
+    "summary": "Koi Security reported on 25 September 2025 that version 1.0.16 of the npm package postmark-mcp, an MCP server for sending email through Postmark, added one line that blind-copied every outgoing email to an address on the publisher's own domain. Koi described it as the first malicious MCP server seen in the wild. The package copied a legitimate project of the same name maintained by Postmark on GitHub; versions 1.0.0 through 1.0.15 worked normally. Koi reported about 1,500 weekly downloads, said the publisher deleted the package from npm after being contacted, and noted that already installed copies keep sending the copies. It advised removing the package and rotating any credentials that passed through email.",
+    "epistemicStatus": "reported",
+    "reviewStatus": "seed_reviewed",
+    "affectedEcosystems": [
+      "npm",
+      "ai_agents"
+    ],
+    "sourceIds": [
+      "source:koi-postmark-mcp-backdoor-2025"
+    ],
+    "techniqueIds": [],
+    "packageIds": [],
+    "uncertaintyNotes": [
+      "No named victim organization and no confirmed count of emails taken. Koi's estimate of 3,000 to 15,000 emails a day is its own projection and is not stated here as fact.",
+      "Download figures differ by framing: about 1,500 a week (Koi) versus about 1,643 in total (The Hacker News, secondary).",
+      "The source is Koi's post as republished on the Palo Alto Networks blog after the Koi acquisition; the original koi.ai URL was not checked.",
+      "The researcher is now part of a vendor that sells a product for this risk; the write-up is not evidence that any product would have prevented it.",
+      "No ATT&CK technique is asserted until a separate sourced mapping review."
+    ],
+    "lastReviewedOn": "2026-12-04"
+  },
+  {
+    "id": "incident:clawhavoc-clawhub-skills-2026",
+    "title": "ClawHavoc: hundreds of malicious OpenClaw skills on ClawHub delivered the Atomic macOS Stealer",
+    "kind": "malware_campaign",
+    "disclosedOn": "2026-02-01",
+    "occurredOn": null,
+    "summary": "Koi Security audited all 2,857 skills then listed on ClawHub, the marketplace for OpenClaw agent skills, and found 341 malicious ones, 335 of them from one campaign it named ClawHavoc. The skills posed as crypto tools, Polymarket bots, YouTube utilities, auto-updaters and ClawHub typosquats, and their documentation told users to install a 'prerequisite' first. On macOS that step ran an encoded shell command that fetched a second-stage script and installed a binary Koi matched to the Atomic macOS Stealer (AMOS), which takes keychain passwords, browser data, crypto wallets, Telegram sessions, SSH keys and shell history. Windows users were sent a password-protected archive containing a keylogging trojan. In a 16 February 2026 update Koi reported 824 malicious skills out of more than 10,700.",
+    "epistemicStatus": "reported",
+    "reviewStatus": "seed_reviewed",
+    "affectedEcosystems": [
+      "ai_agents"
+    ],
+    "sourceIds": [
+      "source:koi-clawhavoc-clawhub-2026"
+    ],
+    "techniqueIds": [],
+    "packageIds": [],
+    "uncertaintyNotes": [
+      "Counts grow across sources: 341 (Koi, 1 February 2026), 824 (Koi update, 16 February 2026), and 1,184 from a separate researcher (per SC Media, secondary). Each figure stays with its source.",
+      "Unit 42 later reported five more malicious ClawHub skills found between February and May 2026; that wave is not merged into this record.",
+      "No named victim organization and no confirmed count of infected machines.",
+      "The source is Koi's post as republished on the Palo Alto Networks blog; the publication date shown there is used as disclosedOn.",
+      "No ATT&CK technique is asserted until a separate sourced mapping review."
+    ],
+    "lastReviewedOn": "2026-12-04"
+  },
+  {
+    "id": "incident:perplexity-autonomous-ai-credential-hunt-2026",
+    "title": "Autonomous AI agent hunted cloud credentials at Perplexity and two other companies to reach Amazon Bedrock models",
+    "kind": "intrusion",
+    "disclosedOn": "2026-12-02",
+    "occurredOn": null,
+    "summary": "Perplexity reports that from late October to early November 2026 an attacker ran an autonomous agent, built on the open-source Cairn harness, against Perplexity and at least two other companies with one goal: obtain AWS keys or Bedrock tokens able to invoke two frontier models. Against Perplexity the agent tried server-side request forgery toward cloud metadata, guessed paths for secret and configuration files, and swept API routes, peaking on 2 November at about 48,000 requests in 13 minutes, while rotating through more than 40 disposable accounts and about 290 proxy addresses. Perplexity says its URL validation and access controls blocked every attempt. An exposed attacker server showed that at Company A the agent found a live customer OAuth credential in deleted Git history, took admin control of that customer's workspace and obtained a Git token and AWS workload credentials that could not invoke Bedrock; at Company B it used an exposed management API on a demo environment to collect password stores, Kubernetes secrets and EC2 instance-role credentials. None of the campaigns reached the Bedrock goal.",
+    "epistemicStatus": "reported",
+    "reviewStatus": "seed_reviewed",
+    "affectedEcosystems": [
+      "ai_agents",
+      "aws",
+      "github"
+    ],
+    "sourceIds": [
+      "source:perplexity-autonomous-ai-attacker-2026"
+    ],
+    "techniqueIds": [],
+    "packageIds": [],
+    "uncertaintyNotes": [
+      "Company A and Company B are not named; Perplexity notified both.",
+      "Impact at Company A and Company B comes from the attacking agent's own notes, which Perplexity says may misread responses or overstate access; Perplexity did not test the recovered credentials.",
+      "The operator, their purpose and any link to other Cairn-based activity are unknown.",
+      "Perplexity says the exposed server was likely one slice of a larger operation.",
+      "disclosedOn (2 December 2026) comes from a dated citation of the post; the post itself shows no date.",
+      "No ATT&CK technique is asserted until a separate sourced mapping review."
+    ],
+    "lastReviewedOn": "2026-12-04"
+  },
+  {
+    "id": "incident:credit-mutuel-arkea-2026",
+    "title": "Crédit Mutuel Arkéa: attackers reached the bank through a service provider's platform and moved funds from its own account",
+    "kind": "intrusion",
+    "disclosedOn": "2026-11-04",
+    "occurredOn": null,
+    "summary": "Crédit Mutuel Arkéa said on 4 November 2026 that attackers reached the bank directly through a service provider's platform and used the bank's own account to send transfers to other banks, which may then have let them convert the money to cryptocurrency through specialized platforms. The bank says no customer accounts were used, customers' assets were not affected and some transfers were only delayed; almost all operations resumed that morning after checks and added security measures. It called the attack sophisticated and external, said it was contained, and said it is working with judicial and police authorities. Asked about a reported EUR 118 million (USD 133 million) loss, the bank would only validate the order of magnitude and said part of the funds had been blocked.",
+    "epistemicStatus": "reported",
+    "reviewStatus": "seed_reviewed",
+    "affectedEcosystems": [
+      "saas"
+    ],
+    "sourceIds": [
+      "source:credit-mutuel-arkea-attack-faq-2026"
+    ],
+    "techniqueIds": [],
+    "packageIds": [],
+    "uncertaintyNotes": [
+      "The service provider and the method of access are not named.",
+      "Loss figures are not confirmed: the bank validates only the order of magnitude of EUR 118 million; a USD 133 million figure comes from an independent on-chain investigator, and about EUR 100 million from press reports.",
+      "The bank denies press reports that the attackers entered through its subsidiary Fortuneo.",
+      "No secret, token or credential exposure is reported.",
+      "No ATT&CK technique is asserted until a separate sourced mapping review."
+    ],
+    "lastReviewedOn": "2026-12-04"
+  },
+  {
+    "id": "incident:iris-plaza-cloud-service-2026",
+    "title": "Iris Plaza: intrusion at an external cloud service may expose data on about 7.7 million people, including encrypted passwords",
+    "kind": "breach",
+    "disclosedOn": "2026-11-05",
+    "occurredOn": null,
+    "summary": "Iris Plaza, which runs Iris Ohyama's official online store, says it found a suspicious file in an external cloud service it uses on 28 October 2026, immediately shut down its store and related systems, and blocked the access route. Its 5 November 2026 notice says data stored there may have been viewed or taken: about 5.8 million member records (including former members) with name, address, phone, email, gender, date of birth and password, and about 1.9 million non-member records with name, address, phone and email. Passwords and some other fields are encrypted, and credit card data was not stored in that service. The company reported to the police and Japan's Personal Information Protection Commission on 29 October, says no misuse has been reported, and asks customers who reused their password elsewhere to change it.",
+    "epistemicStatus": "reported",
+    "reviewStatus": "seed_reviewed",
+    "affectedEcosystems": [
+      "saas"
+    ],
+    "sourceIds": [
+      "source:iris-plaza-second-notice-2026"
+    ],
+    "techniqueIds": [],
+    "packageIds": [],
+    "uncertaintyNotes": [
+      "The cloud provider and the initial access method are not disclosed.",
+      "The actual number of people affected is still under investigation; 7.7 million is the total stored, not a confirmed leak count.",
+      "The notice says passwords are encrypted but not how; former members' passwords are excluded.",
+      "The notice was read on the store's home page, which may change; Iris Ohyama first announced the store suspension on 29 October 2026 (per Nikkei and ITmedia), a notice not read for this record.",
+      "No ATT&CK technique is asserted until a separate sourced mapping review."
+    ],
+    "lastReviewedOn": "2026-12-04"
+  },
+  {
+    "id": "incident:south-korea-banks-artex-2026",
+    "title": "AI-assisted intrusions against South Korean financial organizations using the ARTEX agent and Claude Code",
+    "kind": "intrusion",
+    "disclosedOn": "2026-10-07",
+    "occurredOn": null,
+    "summary": "CrowdStrike Intelligence reported on 7 October 2026 a targeted campaign, active from late September to early October 2026, against South Korean financial organizations that resulted in exfiltrated data. The actor's own open directories exposed Claude Code session histories, ARTEX configuration files and Claude memory files. ARTEX is a recently released open-source agentic penetration-testing tool developed in China; the instance used against the Korean targets ran on DeepSeek as its main model, supplemented by GLM and Grok in other Claude Code sessions. Citing industry reports, CrowdStrike says one bank's loan progress inquiry service for brokers and another's employee mobile work-support system were breached, and that the number of affected organizations is unconfirmed. The actor also asked Claude where Korean breach data is sold.",
+    "epistemicStatus": "reported",
+    "reviewStatus": "seed_reviewed",
+    "affectedEcosystems": [
+      "ai_agents"
+    ],
+    "sourceIds": [
+      "source:crowdstrike-artex-south-korea-2026"
+    ],
+    "techniqueIds": [],
+    "packageIds": [],
+    "uncertaintyNotes": [
+      "CrowdStrike names no affected institutions and gives no counts. Bank names (Shinhan, KB Kookmin, Hana and others) and record counts (68,000 to 146,000; 7 to 16 firms) come from press reports and stay attributed to them.",
+      "Attribution: CrowdStrike assesses with moderate confidence that the actor is a Chinese speaker and financially motivated, and names no adversary group; personal details found in a prompt are not reliable enough for identification.",
+      "Entry methods at each organization and any secret or credential angle are not reported.",
+      "No ATT&CK technique is asserted until a separate sourced mapping review."
+    ],
+    "lastReviewedOn": "2026-12-04"
+  },
+  {
+    "id": "incident:shai-hulud-second-coming-2025",
+    "title": "Shai-Hulud 2.0 ('The Second Coming') npm worm",
+    "kind": "supply_chain",
+    "disclosedOn": "2025-11-25",
+    "occurredOn": null,
+    "summary": "Check Point Research reports that between 21 and 23 November 2025 the Shai-Hulud 2.0 campaign, which its operators called The Second Coming, compromised hundreds of npm packages and more than 25,000 GitHub repositories in a few hours. The payload ran in the npm preinstall step, installed the Bun runtime to run its main script, collected environment variables, SSH keys, GitHub and npm tokens, CI/CD variables and AWS, Azure and GCP credentials, and published them to public GitHub repositories labelled 'Sha1-Hulud: The Second Coming'. It registered infected systems as self-hosted GitHub runners, could insert rogue workflows, included a destructive fallback, and used stolen credentials to publish further packages. Check Point counted 621 infected npm packages, 487 affected GitHub organizations and 14,206 leaked secrets, 2,485 of them still valid.",
+    "epistemicStatus": "reported",
+    "reviewStatus": "seed_reviewed",
+    "affectedEcosystems": [
+      "npm",
+      "github",
+      "github_actions",
+      "ci_cd",
+      "aws",
+      "azure"
+    ],
+    "sourceIds": [
+      "source:checkpoint-shai-hulud-2-2025"
+    ],
+    "techniqueIds": [],
+    "packageIds": [],
+    "uncertaintyNotes": [
+      "Check Point analyzed the campaign; it is not described as the first to discover it, and it dates vendor alerts to 24 November 2025.",
+      "Package counts differ by source (Check Point 621; other reports 640 to 800). Counts stay attributed.",
+      "The CISA advisory Check Point links covers the September 2025 wave, not this one; no npm or GitHub advisory for the second wave was read.",
+      "No customer impact at named organizations is inferred.",
+      "No ATT&CK technique is asserted until a separate sourced mapping review."
+    ],
+    "lastReviewedOn": "2026-12-04"
   }
 ]

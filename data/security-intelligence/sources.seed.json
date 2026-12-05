@@ -858,5 +858,85 @@
     "lastReviewedOn": "2026-11-26",
     "cadence": "event_driven",
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:redhat-rhsb-2026-006",
+    "publisher": "Red Hat",
+    "type": "company_incident_report",
+    "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-006",
+    "publishedOn": "2026-06-01",
+    "lastReviewedOn": "2026-12-04",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:koi-postmark-mcp-backdoor-2025",
+    "publisher": "Koi Security (Palo Alto Networks blog)",
+    "type": "security_research",
+    "url": "https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/",
+    "publishedOn": "2025-09-25",
+    "lastReviewedOn": "2026-12-04",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:koi-clawhavoc-clawhub-2026",
+    "publisher": "Koi Security (Palo Alto Networks blog)",
+    "type": "security_research",
+    "url": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/",
+    "publishedOn": "2026-02-01",
+    "lastReviewedOn": "2026-12-04",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:perplexity-autonomous-ai-attacker-2026",
+    "publisher": "Perplexity",
+    "type": "company_incident_report",
+    "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+    "publishedOn": "2026-12-02",
+    "lastReviewedOn": "2026-12-04",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:credit-mutuel-arkea-attack-faq-2026",
+    "publisher": "Crédit Mutuel Arkéa",
+    "type": "company_incident_report",
+    "url": "https://www.cm-arkea.com/arkea/banque/assurances/pa_38386/fr/informations-complementaires-suite-a-l-attaque-dont-le-credit-mutuel-arkea-a-ete-victime",
+    "publishedOn": "2026-11-04",
+    "lastReviewedOn": "2026-12-04",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:iris-plaza-second-notice-2026",
+    "publisher": "Iris Plaza",
+    "type": "company_incident_report",
+    "url": "https://www.irisplaza.co.jp/",
+    "publishedOn": "2026-11-05",
+    "lastReviewedOn": "2026-12-04",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:crowdstrike-artex-south-korea-2026",
+    "publisher": "CrowdStrike",
+    "type": "security_research",
+    "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+    "publishedOn": "2026-10-07",
+    "lastReviewedOn": "2026-12-04",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:checkpoint-shai-hulud-2-2025",
+    "publisher": "Check Point Research",
+    "type": "security_research",
+    "url": "https://blog.checkpoint.com/research/shai-hulud-2-0-inside-the-second-coming-the-most-aggressive-npm-supply-chain-attack-of-2025/",
+    "publishedOn": "2025-11-25",
+    "lastReviewedOn": "2026-12-04",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   }
 ]

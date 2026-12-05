@@ -14,76 +14,6 @@
   "excludedReason": "Already in the seed or another batch, no named victim, or not verified.",
   "candidates": [
     {
-      "incidentId": "incident:redhat-cloud-services-npm-miasma-2026",
-      "title": "Red Hat Cloud Services npm namespace hit with Miasma credential-stealing packages",
-      "incidentKind": "supply_chain",
-      "reviewStatus": "candidate",
-      "discovery": [
-        {
-          "publisher": "Palo Alto Networks Unit 42",
-          "canonicalUrl": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/",
-          "sourceRole": "secondary",
-          "discoveredAt": "2026-11-24T04:50:00Z",
-          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
-        }
-      ],
-      "dedupeCheck": "No seed incident covers @redhat-cloud-services; Miasma appears in the seed only in other incidents.",
-      "veris": {
-        "schemaVersion": null,
-        "actor": null,
-        "action": null,
-        "asset": null,
-        "attribute": null,
-        "sourceClaimIds": []
-      },
-      "claims": [
-        {
-          "id": "claim:redhat-cloud-services-npm-miasma-2026:1",
-          "statement": "On June 1, 2026, at least 32 packages under the @redhat-cloud-services npm namespace were compromised; the malicious versions averaged about 80,000 combined weekly downloads.",
-          "epistemicStatus": "reported",
-          "sourceUrl": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/"
-        },
-        {
-          "id": "claim:redhat-cloud-services-npm-miasma-2026:2",
-          "statement": "A compromised Red Hat employee GitHub account pushed malicious orphan commits to RedHatInsights repositories, bypassing code review; workflows then published packages with valid SLSA provenance.",
-          "epistemicStatus": "reported",
-          "sourceUrl": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/"
-        },
-        {
-          "id": "claim:redhat-cloud-services-npm-miasma-2026:3",
-          "statement": "The payload, Miasma, derives from the Mini Shai-Hulud source released publicly in May and targets GitHub and npm tokens, SSH keys, AWS/GCP/Azure credentials, Kubernetes tokens, Vault secrets and CI/CD secrets.",
-          "epistemicStatus": "reported",
-          "sourceUrl": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/"
-        },
-        {
-          "id": "claim:redhat-cloud-services-npm-miasma-2026:4",
-          "statement": "Unit 42 says attribution is uncertain because the public Mini Shai-Hulud source lets other actors copy the attack.",
-          "epistemicStatus": "reported",
-          "sourceUrl": "https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/"
-        }
-      ],
-      "attackMappings": [
-        {
-          "domain": "enterprise-attack",
-          "attackId": null,
-          "stixId": null,
-          "attackDatasetVersion": null,
-          "mappingStatus": "not_evaluated",
-          "evidenceStatus": "unknown",
-          "rationale": null,
-          "sourceClaimIds": [],
-          "reviewer": null,
-          "reviewedAt": null
-        }
-      ],
-      "defensiveMappings": [],
-      "weaknessMappings": [],
-      "unresolvedQuestions": [
-        "Primary source needed: no Red Hat statement or original discoverer write-up was fetched.",
-        "Unit 42 describes what the payload targets; confirmed theft from specific victims is not reported."
-      ]
-    },
-    {
       "incidentId": "incident:npm-ethereum-c2-stealer-enterprise-scopes-2026",
       "title": "npm stealer published under four enterprise namespaces reads its C2 from an Ethereum contract",
       "incidentKind": "malware_campaign",
@@ -148,5 +78,12 @@
         "Specific credentials collected need confirming from the full post."
       ]
     }
-  ]
+  ],
+  "promotedToSeed": {
+    "promotedOn": "2026-12-04",
+    "reviewRecord": "docs/security-intelligence/review-2026-12-04.md",
+    "incidentIds": [
+      "incident:redhat-cloud-services-npm-miasma-2026"
+    ]
+  }
 }

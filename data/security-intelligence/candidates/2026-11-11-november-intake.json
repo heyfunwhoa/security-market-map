@@ -11,87 +11,7 @@
     "Cyware monthly threat briefing, October 2026: industrialization of EDR evasion"
   ],
   "excludedReason": "Threat-landscape reports with no single affected organization; candidates for the source registry, not incidents.",
-  "candidates": [
-    {
-      "incidentId": "incident:credit-mutuel-arkea-2026",
-      "title": "Crédit Mutuel Arkéa fraudulent transfers via a service provider",
-      "incidentKind": "intrusion",
-      "reviewStatus": "candidate",
-      "discovery": [
-        {
-          "publisher": "BleepingComputer (7 Nov 2026)",
-          "canonicalUrl": "https://www.bleepingcomputer.com/news/security/hackers-pull-off-133-million-french-bank-heist-via-service-provider/",
-          "sourceRole": "secondary",
-          "discoveredAt": "2026-11-11",
-          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
-        },
-        {
-          "publisher": "Help Net Security (9 Nov 2026)",
-          "canonicalUrl": "https://www.helpnetsecurity.com/2026/11/09/credit-mutuel-arkea-cyberattack-133-million/",
-          "sourceRole": "secondary",
-          "discoveredAt": "2026-11-11",
-          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
-        },
-        {
-          "publisher": "Leto (citing the bank's 4 Nov 2026 press release)",
-          "canonicalUrl": "https://www.leto.legal/news/credit-mutuel-arkea-fortuneo-cyberattaque-operations-frauduleuses-2026",
-          "sourceRole": "secondary",
-          "discoveredAt": "2026-11-11",
-          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
-        }
-      ],
-      "dedupeCheck": "Not in incidents.seed.json or another candidate batch as of 2026-11-17.",
-      "veris": {
-        "schemaVersion": null,
-        "actor": null,
-        "action": null,
-        "asset": null,
-        "attribute": null,
-        "sourceClaimIds": []
-      },
-      "claims": [
-        {
-          "id": "claim:credit-mutuel-arkea-2026:1",
-          "statement": "Secondary reporting says the bank disclosed an attack that allowed fraudulent transactions, with the attacker reaching its network through a service provider's platform.",
-          "epistemicStatus": "reported",
-          "sourceUrl": "https://www.bleepingcomputer.com/news/security/hackers-pull-off-133-million-french-bank-heist-via-service-provider/"
-        },
-        {
-          "id": "claim:credit-mutuel-arkea-2026:2",
-          "statement": "As cited from the bank's 4 November 2026 release, the incident was contained, customer assets were not affected and some transfers were delayed.",
-          "epistemicStatus": "reported",
-          "sourceUrl": "https://www.leto.legal/news/credit-mutuel-arkea-fortuneo-cyberattaque-operations-frauduleuses-2026"
-        },
-        {
-          "id": "claim:credit-mutuel-arkea-2026:3",
-          "statement": "A loss of about $133 million comes from an independent on-chain investigator; the bank has not confirmed that figure.",
-          "epistemicStatus": "unknown",
-          "sourceUrl": "https://www.helpnetsecurity.com/2026/11/09/credit-mutuel-arkea-cyberattack-133-million/"
-        }
-      ],
-      "attackMappings": [
-        {
-          "domain": "enterprise-attack",
-          "attackId": null,
-          "stixId": null,
-          "attackDatasetVersion": null,
-          "mappingStatus": "not_evaluated",
-          "evidenceStatus": "unknown",
-          "rationale": null,
-          "sourceClaimIds": [],
-          "reviewer": null,
-          "reviewedAt": null
-        }
-      ],
-      "defensiveMappings": [],
-      "weaknessMappings": [],
-      "unresolvedQuestions": [
-        "Primary source needed: the bank issued two releases on 4 November 2026 (the second around 17:30 local, acknowledging EUR 118M as the order of magnitude), widely cited but not found on arkea.com as of 2026-11-17.",
-        "Loss figures differ across reports (about EUR 100M per secondary reporting of the bank's statements, a EUR 118M order of magnitude per a second release as reported by press, about $133M per an on-chain investigator); none is confirmed exactly.",
-        "The service provider is not named."
-      ]
-    }
-  ],
+  "candidates": [],
   "promotedToSeed": {
     "promotedOn": "2026-11-17",
     "reviewRecord": "docs/security-intelligence/review-2026-11-17.md",
@@ -172,6 +92,15 @@
           "Re-checked 2026-11-17: still no company statement found. Separate, unrelated claim against AstraZeneca Türkiye (N0n, September 2026) should not be merged into this record."
         ]
       }
+    }
+  ],
+  "laterPromotions": [
+    {
+      "promotedOn": "2026-12-04",
+      "reviewRecord": "docs/security-intelligence/review-2026-12-04.md",
+      "incidentIds": [
+        "incident:credit-mutuel-arkea-2026"
+      ]
     }
   ]
 }
