@@ -9,6 +9,7 @@ import { ANSWER_LABELS, readableStatus, TRUST_TONES, trustLabel } from "@/lib/ev
 import type { AliasGroups, SearchHit } from "@/lib/search";
 import { SearchCommand } from "@/components/search-panel";
 import { KristenAingMark, StackAtlasMark } from "@/components/brand-mark";
+import { ThemeChoice } from "@/components/theme-choice";
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 
 /**
@@ -70,6 +71,7 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
           {HEADER_LINKS.map((link) => <Link key={link.href} href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined} className={cn(navLinkClass, isActive(link.href) ? "bg-muted font-semibold" : "text-muted-foreground")}>{link.label}</Link>)}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
+          <ThemeChoice />
           <SearchCommand hits={hits} aliases={aliases} />
           <Sheet>
             <SheetTrigger className={`${navLinkClass} gap-2 border border-border`}>
@@ -103,7 +105,7 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
 export function SiteFooter({ asOf }: { asOf: string }) {
   return (
     <footer data-site-chrome className="mt-16 border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <p>
           <span className="font-medium text-foreground">stack atlas</span>: the security and engineering world, mapped with sources.
           Independent research notes. Not an official Gartner, Forrester, IDC, SACR, or vendor classification,
@@ -116,6 +118,11 @@ export function SiteFooter({ asOf }: { asOf: string }) {
           <a href="https://www.kristenaing.com" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-foreground">
             <KristenAingMark size={16} />by Kristen Aing
           </a>
+        </p>
+        <p className="sm:basis-full">
+          Also in the atlas family:{" "}
+          <a href="https://detector-coverage-atlas.vercel.app/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
+          (secrets detectors compared).
         </p>
       </div>
     </footer>
