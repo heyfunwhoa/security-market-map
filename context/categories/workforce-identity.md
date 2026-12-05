@@ -8,7 +8,7 @@ vendors: 22
 
 # Workforce identity
 
-The directory, identity provider, single sign-on, MFA or passwordless, and provisioning path employees and contractors use to get into company systems.
+The directory, identity provider, single sign-on, MFA or passwordless, and provisioning path employees and contractors use to get into company systems. Customer and partner sign-in to your own product is customer identity (CIAM), a different buyer and budget.
 
 **Buyer question:** How does a person prove who they are, and how does that account get created and removed?
 
