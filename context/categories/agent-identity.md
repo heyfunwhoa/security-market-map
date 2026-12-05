@@ -3,7 +3,7 @@ id: "agent-identity"
 type: "category"
 name: "AI agent identity and runtime authorization"
 layer: "core"
-vendors: 21
+vendors: 22
 ---
 
 # AI agent identity and runtime authorization
@@ -52,6 +52,7 @@ Inventory of agents, human delegation, MCP or tool access, gateways, and a decis
 - Defakto
 - Riptides
 - AuthMind
+- Logto
 
 ## What buyers do instead
 

@@ -1,6 +1,8 @@
 # CIAM alternatives named by Descope and third-party directories (Dec 2026)
 
-**Status:** research candidate. Retrieved 2026-12-04. No typed vendor records or claims are added here.
+**Status:** research candidates. Retrieved 2026-12-04.
+
+**Typed records:** `lib/data/ciam-candidates-2026-12.ts` adds 7 products with one publisher-reported claim each, after each vendor's own page was inspected. That's 5 new vendors plus products under the existing `akamai` and `google` vendors. All are `research_candidate` or `vendor_published`.
 
 **Zoom-level placement:** Identity → `ciam` (customer identity and access management). This is a list of vendors to inspect, not a competitor matrix. A vendor appearing on Descope's comparison pages or in a directory is **not** proof of direct competition or feature parity.
 
@@ -19,17 +21,17 @@ Use cases it lists: B2C and B2B CIAM, account takeover prevention, identity orch
 
 Each row is Descope's own "Descope vs X" page, so it's **competitor-authored** and the claims are Descope's view.
 
-| Vendor                                   | Descope page                                             | In Stack Atlas `main`?                          | Note                                                                                                                                                               |
-| ---------------------------------------- | -------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Auth0 (Okta)                             | https://www.descope.com/descope-vs-auth0                 | Yes (`ciam-profiles`, `ciam-sso`)               | —                                                                                                                                                                  |
-| Ping Identity                            | https://www.descope.com/descope-vs-ping                  | Yes (PingOne CIAM in #341)                      | —                                                                                                                                                                  |
-| Okta Customer Identity                   | https://www.descope.com/descope-vs-okta-cis              | Yes (in #341)                                   | —                                                                                                                                                                  |
-| Amazon Cognito                           | https://www.descope.com/descope-vs-amazon-cognito        | Yes                                             | —                                                                                                                                                                  |
-| Keycloak                                 | https://www.descope.com/descope-vs-keycloak              | **No**                                          | Open source. Descope argues it's free to license but costly to self-host and upgrade.                                                                              |
-| Stytch                                   | https://www.descope.com/descope-vs-stytch                | Yes                                             | —                                                                                                                                                                  |
-| WorkOS                                   | https://www.descope.com/descope-vs-workos                | Yes (more in draft #348)                        | —                                                                                                                                                                  |
-| Frontegg                                 | https://www.descope.com/descope-vs-frontegg              | Yes                                             | —                                                                                                                                                                  |
-| Akamai Identity Cloud (formerly Janrain) | https://www.descope.com/descope-vs-akamai-identity-cloud | **No** (Akamai is listed only for web security) | Descope's page says it is in maintenance mode: End of Sale 2024-03-07 and full sunset 2027-12-31. **Unverified:** confirm on Akamai's own notice before recording. |
+| Vendor                                   | Descope page                                             | In Stack Atlas `main`?                          | Note                                                                                                                                                                                                     |
+| ---------------------------------------- | -------------------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Auth0 (Okta)                             | https://www.descope.com/descope-vs-auth0                 | Yes (`ciam-profiles`, `ciam-sso`)               | —                                                                                                                                                                                                        |
+| Ping Identity                            | https://www.descope.com/descope-vs-ping                  | Yes (PingOne CIAM in #341)                      | —                                                                                                                                                                                                        |
+| Okta Customer Identity                   | https://www.descope.com/descope-vs-okta-cis              | Yes (in #341)                                   | —                                                                                                                                                                                                        |
+| Amazon Cognito                           | https://www.descope.com/descope-vs-amazon-cognito        | Yes                                             | —                                                                                                                                                                                                        |
+| Keycloak                                 | https://www.descope.com/descope-vs-keycloak              | **No**                                          | Open source. Descope argues it's free to license but costly to self-host and upgrade.                                                                                                                    |
+| Stytch                                   | https://www.descope.com/descope-vs-stytch                | Yes                                             | —                                                                                                                                                                                                        |
+| WorkOS                                   | https://www.descope.com/descope-vs-workos                | Yes (more in draft #348)                        | —                                                                                                                                                                                                        |
+| Frontegg                                 | https://www.descope.com/descope-vs-frontegg              | Yes                                             | —                                                                                                                                                                                                        |
+| Akamai Identity Cloud (formerly Janrain) | https://www.descope.com/descope-vs-akamai-identity-cloud | **No** (Akamai is listed only for web security) | **Confirmed on Akamai's own product-status page:** End of Sale 2024-03-07; end-of-life announced 2024-10-31; Social Login Dashboard decommissioned 2026-03-31; all customers must migrate by 2027-12-31. |
 
 ## Alternatives listed by third-party directories
 
@@ -42,23 +44,26 @@ These are directory listings, not evidence of competition. Several are workforce
 | SSOJet comparison pages                     | Logto, Kinde, Corbado, Firebase Authentication (Google Identity Platform), Frontegg, Melody Auth | Competitor-authored (SSOJet sells CIAM) |
 | Capterra                                    | Okta, Auth0, Cisco Duo, miniOrange, OneLogin, Ping Identity                                      | Review directory                        |
 
-## Candidates to add to the CIAM research
+## Candidates added to the CIAM research
 
-Not in Stack Atlas `main`. Kinde, FusionAuth and Transmit Security are already added in open PR #341.
+Not in Stack Atlas `main` before this change. Kinde, FusionAuth and Transmit Security are already added in open PR #341.
 
-| Vendor                                             | Why it's a CIAM candidate                                                                          | Named by    | Next step                                                   |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------- |
-| Keycloak                                           | Open-source identity and access management widely self-hosted for customer login                   | Descope     | Inspect keycloak.org; record as open source and self-hosted |
-| Akamai Identity Cloud                              | Legacy enterprise CIAM (Janrain) with a reported sunset; installed base is a migration opportunity | Descope     | Confirm end-of-life dates on Akamai's own page              |
-| LoginRadius                                        | Customer identity platform                                                                         | CB Insights | Inspect the vendor site                                     |
-| Logto                                              | Open-source CIAM for SaaS and AI apps                                                              | SSOJet      | Inspect the vendor site                                     |
-| Corbado                                            | Passkey-first customer authentication                                                              | SSOJet      | Inspect the vendor site                                     |
-| Firebase Authentication / Google Identity Platform | Developer customer auth from Google Cloud                                                          | SSOJet      | Inspect Google's product pages                              |
-| SSOJet                                             | B2B SSO and CIAM (publishes the comparisons above)                                                 | Self        | Inspect the vendor site                                     |
+| Vendor                                      | Why it's a CIAM candidate                                                                                         | Named by    | Record                                                             |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------ |
+| Keycloak                                    | Open-source identity and access management (CNCF incubation project) for SSO, identity brokering and social login | Descope     | `keycloak-iam` (open source, self-hosted)                          |
+| Akamai Identity Cloud                       | Legacy enterprise CIAM (formerly Janrain), end of life 2027-12-31; the installed base must migrate                | Descope     | `akamai-identity-cloud` (availability: limited; dates from Akamai) |
+| LoginRadius                                 | CIAM identity-as-a-service for mid-market and growth-stage companies                                              | CB Insights | `loginradius-ciam`                                                 |
+| Logto                                       | Open-source auth for multi-tenant SaaS and AI agents, cloud or self-hosted                                        | SSOJet      | `logto-auth`                                                       |
+| Corbado                                     | Managed passkeys and auth observability on top of an existing IdP (a complement, not a replacement)               | SSOJet      | `corbado-passkeys`                                                 |
+| Firebase Authentication / Identity Platform | Google's developer sign-in; Identity Platform adds MFA, SAML, OIDC and multi-tenancy                              | SSOJet      | `firebase-authentication` (under `google`)                         |
+| SSOJet                                      | Enterprise SSO and SCIM for B2B SaaS (also publishes the comparisons above)                                       | Self        | `ssojet-sso`                                                       |
 
 **Likely out of scope for `ciam`:** OneLogin, Cisco Duo, miniOrange, Secret Double Octopus, Secfense. These read as workforce SSO or MFA products. Check workforce identity placement instead of adding them to CIAM.
 
 ## Sources
+
+- Akamai Identity Cloud End of Life & FAQ: https://techdocs.akamai.com/identity-cloud/docs/product-status
+- Vendor pages inspected: keycloak.org, loginradius.com, logto.io, corbado.com, firebase.google.com/docs/auth, ssojet.com
 
 - Descope homepage: https://www.descope.com/ (inspected 2026-12-04)
 - Descope comparison pages listed in the first table (two inspected in full: Keycloak and Akamai Identity Cloud)
