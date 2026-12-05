@@ -258,7 +258,7 @@ export function LandscapeBrowser({
                 </div>
                 <p className="mt-2 text-sm leading-6">{row.positioning}</p>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  {row.scopes.map(scopeLabel).join(" · ")} · {row.deployment.map(deploymentLabel).join(" · ")}
+                  {[...row.scopes.map(scopeLabel), ...row.deployment.map(deploymentLabel)].join(" · ")}
                 </p>
                 {related.length > 0 ? (
                   <ul className="mt-3 space-y-1 text-sm">

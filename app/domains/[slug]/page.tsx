@@ -79,7 +79,11 @@ function StandardDomainOverview({ domain, categories, products, seen }: {
               </p>
               <details className="mt-4 rounded-lg border border-border p-3">
                 <summary className="min-h-11 cursor-pointer rounded-sm py-2 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring">Show illustrative workflow</summary>
-                <FlowStrip flow={category.flow} />
+                {category.flow ? (
+                  <FlowStrip flow={category.flow} />
+                ) : (
+                  <p className="mt-2 text-sm leading-6">{category.exampleWorkflow}</p>
+                )}
               </details>
             </article>
           ))}

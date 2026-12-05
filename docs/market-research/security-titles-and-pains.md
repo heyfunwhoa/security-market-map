@@ -1,6 +1,6 @@
 # Security seats — functions, titles, acronyms, and pains
 
-As of: 2026-11-29. Generated from `lib/data/persona-profiles.ts`, `lib/data/stakeholders.ts`, and `lib/data/titles.ts` by `renderTitlesAndPains()`. Do not hand-edit; run `npm run docs:personas`.
+As of: 2026-12-03. Generated from `lib/data/persona-profiles.ts`, `lib/data/stakeholders.ts`, and `lib/data/titles.ts` by `renderTitlesAndPains()`. Do not hand-edit; run `npm run docs:personas`.
 
 Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to resolve a real title to seat, function, seniority, and confidence. Titles and roles are hypotheses for routing research; confirm authority and budget in discovery.
 
@@ -33,12 +33,13 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | MDR | Managed detection and response | Provider seat or the customer who buys it |
 | IRM | Insider risk management | Also integrated risk management (GRC) |
 | VM | Vulnerability management | Also virtual machine |
+| NOC | Network operations center | Network uptime, not the security operations center (SOC) |
 
 ## Security (29)
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
-| `ciso` CISO / VP of security | CISO, CSO, BISO, vCISO | **Dir:** Director of Security; Head of Security<br>**VP:** VP of Security<br>**C:** CISO; Chief Information Security Officer | Budget growth has slowed while scope keeps growing (IANS Research)<br>Credential abuse and edge-device exploitation keep leading breach entry points (Verizon)<br>Personal liability and disclosure exposure after a material incident (Proofpoint)<br>Scope keeps growing faster than team and budget (Socket)<br>Must prove business impact and ROI to get spend approved (Socket) |
+| `ciso` CISO / VP of security | CISO, CSO, BISO, vCISO | **Dir:** Director of Security; Head of Security<br>**VP:** VP of Security<br>**C:** CISO; Chief Information Security Officer | Budget growth has slowed while scope keeps growing (IANS Research)<br>Credential abuse and edge-device exploitation keep leading breach entry points (Verizon)<br>Personal liability and disclosure exposure after a material incident (Proofpoint)<br>Scope keeps growing faster than team and budget; about half say it is no longer manageable (IANS Research, Socket)<br>Must prove business impact and ROI to get spend approved (Socket) |
 | `security-architect` Security architect | BISO | **Sr IC:** Senior Security Architecture Architect; Staff Security Architecture Architect<br>**Mgr:** Security Architecture Manager; Security Architect Manager<br>**Dir:** Director of Security Architecture; Head of Security Architecture | Tool sprawl: dozens of overlapping products that do not integrate (IBM)<br>Teams buy overlapping tools that bypass shared standards<br>Design reviews happen too late to change anything |
 | `identity-security` Identity security lead | IAM, NHI, ITDR, CIAM, CIEM | **IC:** Identity Security Engineer; Identity and Access Management Engineer<br>**Sr IC:** Senior Identity Security Engineer; Staff Identity Security Engineer<br>**Mgr:** Identity Security Manager; Identity and Access Management Manager<br>**Dir:** Director of Identity Security; Head of Identity Security<br>**VP:** VP of Identity Security | Stolen and abused credentials remain a leading way in (Verizon)<br>Third-party access widens exposure beyond the identity team's view (Verizon)<br>Machine identities and credentials outnumber and outlive their owners |
 | `iga-owner` IGA program owner | IAM, IGA, HRIS | **IC:** Identity Governance Engineer; IGA Engineer<br>**Sr IC:** Senior Identity Governance Engineer; Staff Identity Governance Engineer<br>**Mgr:** Identity Governance Manager; IGA Manager<br>**Dir:** Director of Identity Governance; Head of Identity Governance | Leavers keep working access after their last day (Efficiently Connected)<br>Access reviews get rubber-stamped<br>Leavers keep access because HR and IT records disagree |
@@ -83,8 +84,8 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
-| `cio` CIO / VP of IT | CIO | **Dir:** Director of IT; Head of IT<br>**VP:** VP of IT<br>**C:** CIO; Chief Information Officer | Too many security vendors and tools to run and pay for (IBM)<br>Security and IT budgets compete<br>Every new tool adds support load |
-| `it-operations` IT operations / systems administrator | — | **IC:** IT Operations Administrator; IT Administrator<br>**Sr IC:** Senior IT Operations Administrator; Lead IT Operations Administrator<br>**Mgr:** IT Operations Manager; IT Manager<br>**Dir:** Director of IT Operations; Head of IT Operations | Edge device patches take weeks, and many never fully land (HIPAA Journal)<br>Every security tool adds agents and tickets<br>Too few people for patching and access requests |
+| `cio` CIO / VP of IT | CIO, CDIO, MIS | **Dir:** Director of IT; Head of IT<br>**VP:** VP of IT<br>**C:** CIO; Chief Information Officer | Too many security vendors and tools to run and pay for (IBM)<br>Operationalizing AI now outranks cybersecurity on the CIO priority list (Evanta, a Gartner company)<br>AI programs must show ROI, and few have met business goals yet (CIO.com / Foundry)<br>Security and IT budgets compete<br>Every new tool adds support load |
+| `it-operations` IT operations / systems administrator | MIS, NOC, ITSM | **IC:** IT Operations Administrator; IT Administrator<br>**Sr IC:** Senior IT Operations Administrator; Lead IT Operations Administrator<br>**Mgr:** IT Operations Manager; IT Manager<br>**Dir:** Director of IT Operations; Head of IT Operations | Edge device patches take weeks, and many never fully land (HIPAA Journal)<br>Every security tool adds agents and tickets<br>Too few people for patching and access requests |
 
 ## Legal & privacy (2)
 
@@ -97,7 +98,7 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
-| `cfo` CFO / finance | CFO, FP&A | **IC:** Finance Analyst; FP&A Analyst<br>**Sr IC:** Senior Finance Analyst; Lead Finance Analyst<br>**Mgr:** Finance Manager; FP&A Manager<br>**Dir:** Director of Finance; Head of Finance<br>**VP:** VP of Finance<br>**C:** CFO; Chief Financial Officer | Security spend rising without clear ROI (Socket)<br>Budget pressure on security teams has leveled off but not reversed (ISC2) |
+| `cfo` CFO / finance | CFO, FP&A | **IC:** Finance Analyst; FP&A Analyst<br>**Sr IC:** Senior Finance Analyst; Lead Finance Analyst<br>**Mgr:** Finance Manager; FP&A Manager<br>**Dir:** Director of Finance; Head of Finance<br>**VP:** VP of Finance<br>**C:** CFO; Chief Financial Officer | Security spend rising without clear ROI (Socket)<br>Security budgets are mostly flat; under half grew in 2026 (TechTarget)<br>Budget pressure on security teams has leveled off but not reversed (ISC2) |
 | `procurement` Procurement / vendor management | — | **IC:** Procurement Specialist; Sourcing Specialist<br>**Sr IC:** Senior Procurement Specialist; Lead Procurement Specialist<br>**Mgr:** Procurement Manager; Sourcing Manager<br>**Dir:** Director of Procurement; Head of Procurement<br>**VP:** VP of Procurement | Vendor security reviews delay purchases (Whistic)<br>Overlapping vendors and renewals |
 
 ## Executive & board (2)
@@ -105,7 +106,7 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
 | `ceo-founder` CEO / founder | CEO | **C:** CEO; Founder | A single breach now averages millions in cost, more in the U.S. (IBM)<br>Deals stall on customer security reviews<br>Hard to judge how much security is enough |
-| `board-audit-committee` Board / audit or risk committee | — | **C:** Board; Audit committee | Personal accountability for cyber oversight in regulated sectors (Springlex, Hannes Snellman)<br>Hard to judge security posture from management reports |
+| `board-audit-committee` Board / audit or risk committee | — | **C:** Board; Audit committee | Personal accountability for cyber oversight in regulated sectors (Springlex, Hannes Snellman)<br>Cyber oversight is formally assigned to a named board committee and disclosed (RSM US, K&L Gates)<br>Hard to judge security posture from management reports |
 
 ## People (1)
 

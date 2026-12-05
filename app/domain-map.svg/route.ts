@@ -1,4 +1,4 @@
-import { catalog } from "@/lib/catalog";
+import { catalog, securityDomains } from "@/lib/catalog";
 import { domainClaimCounts } from "@/lib/domain-evidence";
 import { domainMapSvg } from "@/lib/domain-map-svg";
 
@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 
 export function GET() {
   const svg = domainMapSvg({
-    domains: catalog.domains,
+    domains: securityDomains,
     claimCounts: domainClaimCounts(catalog),
     totalClaims: catalog.claims.length,
     asOf: catalog.asOf,

@@ -49,6 +49,7 @@ for (const feed of feeds) {
     writeFileSync(path, `${JSON.stringify(file, null, 2)}\n`);
     total += added.length;
     console.log(`${feed.id}: ${items.length} items in feed, ${added.length} new`);
+    if (added.length) console.log(`  Review current profile and proposed edits: npm run feeds:review -- ${feed.id}`);
     for (const item of added) console.log(`  ${item.date}  ${item.title}  ${item.url}`);
   } catch (error) {
     failed += 1;

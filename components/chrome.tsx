@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { ANSWER_LABELS, readableStatus, TRUST_TONES, trustLabel } from "@/lib/evidence-labels";
 import type { AliasGroups, SearchHit } from "@/lib/search";
 import { SearchCommand } from "@/components/search-panel";
+import { KristenAingMark, StackAtlasMark } from "@/components/brand-mark";
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 
 /**
@@ -29,6 +30,7 @@ const NAV_GROUPS = [
   ] },
   { title: "Research", links: [
     { href: "/incidents", label: "Incidents", description: "Reviewed, sourced security incidents with talk tracks." },
+    { href: "/deals", label: "Deals & acquisitions", description: "Announced and closed security M&A, with sources." },
     { href: "/learn", label: "Concepts & scenarios", description: "Understand terminology and practical scenarios." },
     { href: "/connections", label: "How tools connect", description: "Explore identity, secrets, and adjacent security jobs." },
     { href: "/evidence-graph", label: "Evidence graph", description: "Inspect sourced identity, secrets, and non-human identity relationships." },
@@ -57,9 +59,12 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
   return (
     <header data-site-chrome className="relative z-40 border-b border-border bg-background">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-        <Link href="/" className="min-w-0 flex-1 rounded-sm py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-          <span className="block font-heading text-lg leading-snug tracking-tight">Security Market Map</span>
-          <span className="block text-xs text-muted-foreground">Research notes · as of {formatDate(asOf)}</span>
+        <Link href="/" className="flex min-w-0 flex-1 items-center gap-2.5 rounded-sm py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <StackAtlasMark size={30} className="shrink-0" />
+          <span className="min-w-0">
+            <span className="block font-heading text-lg font-medium leading-snug tracking-tight">stack atlas</span>
+            <span className="block text-xs text-muted-foreground">by Kristen Aing · as of {formatDate(asOf)}</span>
+          </span>
         </Link>
         <nav aria-label="Primary" className="hidden items-center gap-1 xl:flex">
           {HEADER_LINKS.map((link) => <Link key={link.href} href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined} className={cn(navLinkClass, isActive(link.href) ? "bg-muted font-semibold" : "text-muted-foreground")}>{link.label}</Link>)}
@@ -100,13 +105,17 @@ export function SiteFooter({ asOf }: { asOf: string }) {
     <footer data-site-chrome className="mt-16 border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <p>
+          <span className="font-medium text-foreground">stack atlas</span>: the security and engineering world, mapped with sources.
           Independent research notes. Not an official Gartner, Forrester, IDC, SACR, or vendor classification,
-          and not a ranking.
+          and not a ranking. Formerly the Security Market Map.
         </p>
         <p className="flex flex-wrap gap-x-4 gap-y-1">
           <Link href="/methodology" className="underline underline-offset-4 hover:text-foreground">Methodology</Link>
           <Link href="/about" className="underline underline-offset-4 hover:text-foreground">About</Link>
           <span>As of {formatDate(asOf)}</span>
+          <a href="https://www.kristenaing.com" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-foreground">
+            <KristenAingMark size={16} />by Kristen Aing
+          </a>
         </p>
       </div>
     </footer>

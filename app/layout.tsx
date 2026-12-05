@@ -1,48 +1,50 @@
 import { isProductResearchSlug } from "@/lib/product-destination";
 import { productComparisonUrl } from "@/lib/landscape-shortlist";
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
 import { catalog, domainIdsForCategories, searchAliases, searchIndex } from "@/lib/catalog";
 import { incidentSearchHits } from "@/lib/incident-feed";
+import { dealSearchHits } from "@/lib/deals";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { PrintPrep } from "@/components/print-prep";
 import { Analytics } from "@vercel/analytics/next";
 
-const sourceSans = Source_Sans_3({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-source",
+  variable: "--font-geist",
 });
 
-const fraunces = Fraunces({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-geist-mono",
 });
 
 const DESCRIPTION =
-  "Browse security domains, categories and product profiles. Follow the source and date behind each claim. Identity and secrets have the deepest coverage.";
+  "The security and engineering world, mapped with sources. Sourced market intelligence: browse domains, categories and product profiles, and follow the source and date behind each claim. Formerly the Security Market Map.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Security Market Map",
-    template: "%s · Security Market Map",
+    default: "stack atlas",
+    template: "%s · stack atlas",
   },
   description: DESCRIPTION,
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Security Market Map",
-    title: "Security Market Map | Domains, categories and products",
+    siteName: "stack atlas",
+    title: "stack atlas | the security and engineering world, mapped with sources",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Security Market Map | Domains, categories and products",
+    title: "stack atlas | the security and engineering world, mapped with sources",
     description: DESCRIPTION,
   },
+  keywords: ["stack atlas", "Security Market Map", "security market map", "secrets detection", "application security", "observability"],
 };
 
 const profileComparisons = Object.fromEntries(
@@ -54,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sourceSans.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-foreground">
         <TooltipProvider>
@@ -64,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <SiteHeader profileComparisons={profileComparisons} hits={[...searchIndex(), ...incidentSearchHits(domainIdsForCategories)]} aliases={searchAliases()} asOf={catalog.asOf} />
+          <SiteHeader profileComparisons={profileComparisons} hits={[...searchIndex(), ...incidentSearchHits(domainIdsForCategories), ...dealSearchHits(domainIdsForCategories)]} aliases={searchAliases()} asOf={catalog.asOf} />
           <PrintPrep />
           <div id="content" tabIndex={-1}>{children}</div>
           <SiteFooter asOf={catalog.asOf} />

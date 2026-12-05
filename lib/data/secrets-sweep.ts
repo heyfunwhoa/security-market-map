@@ -219,10 +219,13 @@ export const secretsSweepVendors: Vendor[] = [
     "slug": "datadog",
     "name": "Datadog",
     "formerNames": [],
-    "website": "https://www.datadoghq.com/product/secret-scanning/",
-    "positioning": "Publisher or maintainer of Datadog Secret Scanning. Research candidate; see product-level evidence and scope.",
+    "website": "https://www.datadoghq.com/",
+    "positioning": "Observability and security vendor. This map covers its secret scanning and, as a KRU-398 pilot, its APM, log management and incident management documentation. Research candidate; see product-level evidence and scope.",
     "primaryCategoryIds": [
-      "secrets-detection"
+      "secrets-detection",
+      "apm-distributed-tracing",
+      "log-management",
+      "reliability-incident-management"
     ],
     "adjacentCategoryIds": [],
     "identityScopes": [
@@ -230,7 +233,8 @@ export const secretsSweepVendors: Vendor[] = [
     ],
     "verificationStatus": "research_candidate",
     "openQuestions": [
-      "Which maintained release, edition, deployment, and support terms apply?"
+      "Which maintained release, edition, deployment, and support terms apply?",
+      "How are APM, Log Management and Incident Management packaged and priced together, and which regions and deployment models apply?"
     ]
   },
   {

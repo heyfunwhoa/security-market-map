@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "1",
+  "asOf": "2026-12-03",
+  "usageRules": [
+    "Every reference comes from the listed public sources; cite the source when you use it.",
+    "A vendor naming a customer is the vendor's claim. Scope, size and outcomes are not independently confirmed unless a caveat says otherwise.",
+    "A customer reference is context for research. It is not evidence that a similar company has buying intent or is in market.",
+    "customerSegment with segmentBasis 'editorial' is the editor's classification of the named company, not a statement from the source.",
+    "Don't add private account, deal, pricing or interview facts to anything derived from this file."
+  ],
+  "references": [
+    {
+      "id": "cref-bay-micron",
+      "vendorId": "bay-security",
+      "vendorName": "Bay",
+      "productId": "bay-platform",
+      "productName": "Bay platform",
+      "customerName": "Micron Technology",
+      "relationship": "vendor_named_customer",
+      "statement": "Bay names Micron as a customer at its November 2026 launch.",
+      "publishedOn": "2026-11-10",
+      "customerIndustry": {
+        "id": "technology",
+        "name": "Technology"
+      },
+      "customerSegment": "Semiconductors",
+      "segmentBasis": "editorial",
+      "caveats": "Vendor-named customer. Micron Ventures is also a Bay investor. The 150,000-endpoint rollout is a vendor-reported outcome, not independently confirmed.",
+      "basisClaimIds": [
+        "claim-bay-customers",
+        "claim-bay-micron-rollout"
+      ],
+      "sources": [
+        {
+          "id": "src-bay-siliconangle-launch",
+          "publisher": "SiliconANGLE",
+          "url": "https://siliconangle.com/?p=853606",
+          "publishedOn": "2026-11-10",
+          "sourceType": "news"
+        },
+        {
+          "id": "src-bay-ismg",
+          "publisher": "Information Security Media Group",
+          "url": "https://www.govinfosecurity.com/bay-security-raises-50m-to-stop-rogue-ai-agent-actions-a-33343",
+          "publishedOn": null,
+          "sourceType": "news"
+        }
+      ],
+      "reviewedOn": "2026-12-03"
+    },
+    {
+      "id": "cref-bay-wix",
+      "vendorId": "bay-security",
+      "vendorName": "Bay",
+      "productId": "bay-platform",
+      "productName": "Bay platform",
+      "customerName": "Wix",
+      "relationship": "vendor_named_customer",
+      "statement": "Bay names Wix as a customer at its November 2026 launch.",
+      "publishedOn": "2026-11-10",
+      "customerIndustry": {
+        "id": "technology",
+        "name": "Technology"
+      },
+      "customerSegment": "Website-building SaaS",
+      "segmentBasis": "editorial",
+      "caveats": "Vendor-named customer reported in launch coverage; deployment scope not stated.",
+      "basisClaimIds": [
+        "claim-bay-customers"
+      ],
+      "sources": [
+        {
+          "id": "src-bay-siliconangle-launch",
+          "publisher": "SiliconANGLE",
+          "url": "https://siliconangle.com/?p=853606",
+          "publishedOn": "2026-11-10",
+          "sourceType": "news"
+        }
+      ],
+      "reviewedOn": "2026-12-03"
+    },
+    {
+      "id": "cref-bay-clickup",
+      "vendorId": "bay-security",
+      "vendorName": "Bay",
+      "productId": "bay-platform",
+      "productName": "Bay platform",
+      "customerName": "ClickUp",
+      "relationship": "vendor_named_customer",
+      "statement": "Bay names ClickUp as a customer at its November 2026 launch.",
+      "publishedOn": "2026-11-10",
+      "customerIndustry": {
+        "id": "technology",
+        "name": "Technology"
+      },
+      "customerSegment": "Work-management SaaS",
+      "segmentBasis": "editorial",
+      "caveats": "Vendor-named customer reported in launch coverage; deployment scope not stated.",
+      "basisClaimIds": [
+        "claim-bay-customers"
+      ],
+      "sources": [
+        {
+          "id": "src-bay-siliconangle-launch",
+          "publisher": "SiliconANGLE",
+          "url": "https://siliconangle.com/?p=853606",
+          "publishedOn": "2026-11-10",
+          "sourceType": "news"
+        }
+      ],
+      "reviewedOn": "2026-12-03"
+    },
+    {
+      "id": "cref-bay-peloton",
+      "vendorId": "bay-security",
+      "vendorName": "Bay",
+      "productId": "bay-platform",
+      "productName": "Bay platform",
+      "customerName": "Peloton",
+      "relationship": "vendor_named_customer",
+      "statement": "Bay names Peloton as a customer at its November 2026 launch.",
+      "publishedOn": "2026-11-10",
+      "customerIndustry": {
+        "id": "retail",
+        "name": "Retail"
+      },
+      "customerSegment": "Connected fitness (consumer hardware and subscriptions)",
+      "segmentBasis": "editorial",
+      "caveats": "Vendor-named customer reported in launch coverage; deployment scope not stated.",
+      "basisClaimIds": [
+        "claim-bay-customers"
+      ],
+      "sources": [
+        {
+          "id": "src-bay-siliconangle-launch",
+          "publisher": "SiliconANGLE",
+          "url": "https://siliconangle.com/?p=853606",
+          "publishedOn": "2026-11-10",
+          "sourceType": "news"
+        }
+      ],
+      "reviewedOn": "2026-12-03"
+    }
+  ]
+}

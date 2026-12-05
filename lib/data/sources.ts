@@ -2,6 +2,36 @@ import type { Source } from "../schema";
 
 export const sources: Source[] = [
   {
+    id: "src-gitguardian-orange-business", title: "How Orange Business used a GitLab pre-receive hook",
+    publisher: "GitGuardian", author: "Soujanya Ain", sourceType: "customer_story", publishedAt: "2025-12-04",
+    retrievedAt: "2026-12-03", volatility: "moderate",
+    url: "https://blog.gitguardian.com/how-orange-business-transformed-secrets-security-with-a-prevention-first-approach/",
+    canonicalUrl: "https://blog.gitguardian.com/how-orange-business-transformed-secrets-security-with-a-prevention-first-approach/",
+    excerpt: "GitGuardian's account of the Orange Business rollout attributes a reduction in new GitLab secret leaks to a server-side pre-receive hook.",
+  },
+  {
+    id: "src-gitguardian-inhabit", title: "Inhabit’s head of development on public and private repository monitoring",
+    publisher: "GitGuardian", sourceType: "customer_story", publishedAt: null,
+    retrievedAt: "2026-12-02", volatility: "moderate",
+    url: "https://www.gitguardian.com/customer-stories/peerspot-review-from-joan-head-of-development",
+    canonicalUrl: "https://www.gitguardian.com/customer-stories/peerspot-review-from-joan-head-of-development",
+    excerpt: "In a PeerSpot review republished by GitGuardian, Joan Ging describes how her team used the platform.",
+  },
+  {
+    id: "src-gitguardian-saas-20261125", title: "GitGuardian extends NHI Governance to every SaaS plan",
+    url: "https://docs.gitguardian.com/releases/saas/2026/11/25/changelog",
+    canonicalUrl: "https://docs.gitguardian.com/releases/saas/2026/11/25/changelog",
+    publisher: "GitGuardian", sourceType: "official_docs", publishedAt: "2026-11-25",
+    retrievedAt: "2026-12-02", volatility: "fast", excerpt: "The Free plan includes inventory of up to 500 vaulted secrets. Growth adds Kubernetes and CI/CD sources and includes up to 5,000 secrets and 5,000 identities.",
+  },
+  {
+    id: "src-gitguardian-saas-20261202", title: "GitGuardian adds incident creation for selected NHI policy breaches",
+    url: "https://docs.gitguardian.com/releases/saas/2026/12/02/changelog",
+    canonicalUrl: "https://docs.gitguardian.com/releases/saas/2026/12/02/changelog",
+    publisher: "GitGuardian", sourceType: "official_docs", publishedAt: "2026-12-02",
+    retrievedAt: "2026-12-02", volatility: "fast", excerpt: "On SaaS, teams can route new breaches of selected policies to an incident owner. Tagging remains the default. Enabling the policy leaves earlier hygiene breaches in inventory.",
+  },
+  {
     id: "src-anzenna-ai-dlp",
     title: "Anzenna AI DLP",
     url: "https://www.anzenna.ai/usecases/ai-dlp/",
@@ -829,6 +859,45 @@ export const sources: Source[] = [
       "18 Nov 2026 definitive agreement to acquire Applied Compute, a platform for post-training and inference of open-weight AI models. All stock, valued at $4.5B subject to adjustments. Expected to close in PANW's fiscal Q3 2027, subject to regulatory clearance. Not closed.",
   },
   {
+    id: "src-panw-protect-ai-agree",
+    title: "Palo Alto Networks announces intent to acquire Protect AI",
+    url: "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-announces-intent-to-acquire-protect-ai--a-game-changing-security-for-ai-company",
+    canonicalUrl: "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-announces-intent-to-acquire-protect-ai--a-game-changing-security-for-ai-company",
+    publisher: "Palo Alto Networks",
+    sourceType: "press_release",
+    publishedAt: "2025-04-28",
+    retrievedAt: "2026-12-02",
+    volatility: "stable",
+    excerpt:
+      "28 Apr 2025: Palo Alto Networks entered into a definitive agreement to acquire Protect AI, which secures AI and ML applications and models. The release states no price.",
+  },
+  {
+    id: "src-panw-protect-ai-close",
+    title: "Palo Alto Networks completes acquisition of Protect AI",
+    url: "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-completes-acquisition-of-protect-ai",
+    canonicalUrl: "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-completes-acquisition-of-protect-ai",
+    publisher: "Palo Alto Networks",
+    sourceType: "press_release",
+    publishedAt: "2025-07-22",
+    retrievedAt: "2026-12-02",
+    volatility: "stable",
+    excerpt:
+      "22 Jul 2025: Palo Alto Networks says it has completed its acquisition of Protect AI and that the technology will be a cornerstone of Prisma AIRS.",
+  },
+  {
+    id: "src-s1-prompt-agree",
+    title: "SentinelOne to acquire Prompt Security",
+    url: "https://www.sentinelone.com/press/sentinelone-to-acquire-prompt-security-to-advance-genai-security/",
+    canonicalUrl: "https://www.sentinelone.com/press/sentinelone-to-acquire-prompt-security-to-advance-genai-security/",
+    publisher: "SentinelOne",
+    sourceType: "press_release",
+    publishedAt: "2025-08-05",
+    retrievedAt: "2026-12-02",
+    volatility: "stable",
+    excerpt:
+      "5 Aug 2025: SentinelOne signed a definitive agreement to acquire Prompt Security for a combination of cash and stock, expected to close in its fiscal Q3 2026. No amount is stated. No SentinelOne close release was found on 2 Dec 2026.",
+  },
+  {
     id: "src-crowdstrike-fiddler",
     title: "CrowdStrike to acquire Fiddler",
     url: "https://www.crowdstrike.com/en-us/blog/crowdstrike-to-acquire-fiddler/",
@@ -849,10 +918,10 @@ export const sources: Source[] = [
     publisher: "Palo Alto Networks",
     sourceType: "press_release",
     publishedAt: "2025-07-30",
-    retrievedAt: "2026-09-23",
+    retrievedAt: "2026-12-02",
     volatility: "stable",
     excerpt:
-      "30 Jul 2025 announcement of a definitive agreement to acquire CyberArk. This was an agreement, not a closed deal.",
+      "30 Jul 2025 announcement of a definitive agreement to acquire CyberArk. This was an agreement, not a closed deal. Terms: $45.00 in cash and 2.2005 Palo Alto Networks shares for each CyberArk share; the release gives per-share terms, not a total value.",
   },
   {
     id: "src-panw-close",
@@ -927,10 +996,10 @@ export const sources: Source[] = [
     publisher: "IBM",
     sourceType: "press_release",
     publishedAt: "2025-02-27",
-    retrievedAt: "2026-09-23",
+    retrievedAt: "2026-12-02",
     volatility: "stable",
     excerpt:
-      "IBM said on 27 Feb 2025 that it had completed the acquisition of HashiCorp, including Vault.",
+      "IBM said on 27 Feb 2025 that it had completed the acquisition of HashiCorp, including Vault, for $35 per share in cash, representing an enterprise value of $6.4 billion.",
   },
   {
     id: "src-entra-gov",
@@ -2595,6 +2664,20 @@ export const sources: Source[] = [
     volatility: "fast",
     excerpt:
       "Vendor changelog. ggshield and scan API results now drop secrets GitGuardian checked with the provider and found invalid, so AI hooks, git hooks and CI no longer block on them; valid and uncheckable secrets still block. On by default for SaaS workspaces with validity checks.",
+  },
+  {
+    id: "src-gitguardian-roadmap",
+    title: "GitGuardian product roadmap",
+    url: "https://docs.gitguardian.com/roadmap",
+    canonicalUrl: "https://docs.gitguardian.com/roadmap",
+    publisher: "GitGuardian",
+    author: null,
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-03",
+    volatility: "fast",
+    excerpt:
+      "Vendor roadmap grouped as Ongoing, Next, Under Consideration and Released, with a product area and target quarter for most items. The page says it is informational only and that items may change or slip at GitGuardian's discretion. It shows no last-updated date. Plans are not shipped capabilities.",
   },
   {
     id: "src-ggshield-v1561-source",
