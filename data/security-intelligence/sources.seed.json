@@ -1108,5 +1108,35 @@
     "lastReviewedOn": "2026-12-05",
     "cadence": "event_driven",
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:1password-nov-2026-security-incident",
+    "publisher": "1Password",
+    "type": "company_incident_report",
+    "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+    "publishedOn": "2026-11-25",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:todoist-nov-2026-security-incident",
+    "publisher": "Doist (Todoist)",
+    "type": "company_incident_report",
+    "url": "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU",
+    "publishedOn": "2026-11-24",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:easydns-nov-2026-data-breach",
+    "publisher": "easyDNS",
+    "type": "company_incident_report",
+    "url": "https://easydns.com/blog/2026/11/27/easydns-data-breach/",
+    "publishedOn": "2026-11-27",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   }
 ]
