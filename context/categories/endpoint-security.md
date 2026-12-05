@@ -3,7 +3,7 @@ id: "endpoint-security"
 type: "category"
 name: "Endpoint security"
 layer: "core"
-vendors: 23
+vendors: 24
 ---
 
 # Endpoint security
@@ -63,6 +63,7 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Asymptote Labs
 - Cisco
 - LimaCharlie
+- Tenet Security
 
 ## What buyers do instead
 

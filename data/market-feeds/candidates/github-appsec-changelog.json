@@ -2,9 +2,23 @@
   "feedId": "github-appsec-changelog",
   "vendorId": "github",
   "feedUrl": "https://github.blog/changelog/label/application-security/feed/",
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-01",
   "since": "2026-10-25",
   "candidates": [
+    {
+      "title": "Deprecating redirect URI fragments for OAuth and GitHub Apps",
+      "date": "2026-11-30",
+      "url": "https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "GitHub Code Quality enablement and disablement fixes",
+      "date": "2026-11-30",
+      "url": "https://github.blog/changelog/2026-11-30-github-code-quality-enablement-and-disablement-fixes",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
     {
       "title": "Code coverage uploads now flag invalid report formats",
       "date": "2026-11-23",
