@@ -22,9 +22,21 @@ It is **not** a workforce identity provider for employee sign-in [E: Descope des
 | Founded                    | 1 Apr 2022 [E: Descope's 1 Apr 2026 blog post says it was founded exactly four years earlier]                                                                                                                                                                |
 | Headquarters               | Los Altos, California [E: press release datelines]                                                                                                                                                                                                           |
 | Founders listed by Descope | Slavik Markovich (CEO), Rishi Bhargava, Gilad Shriki, among others [E: S2]                                                                                                                                                                                   |
-| Funding                    | Seed round extended and closed at **$88M total** in 2025 [E: S2]. Investor list not recorded here.                                                                                                                                                           |
+| Funding                    | $88M total, all seed-stage; no Series A announced as of 2026-12-05. See the funding timeline below.                                                                                                                                                          |
 | Prior company              | Markovich and Bhargava previously built Demisto, acquired by Palo Alto Networks [secondary: press coverage; not checked against a primary source]                                                                                                            |
 | Analyst placements         | Descope reports being the only Visionary in the 2026 Gartner Magic Quadrant for CIAM and a Leader in the 2025 Frost Radar for Non-Human Identity [E: vendor-reported; S1, S7]. Treat as vendor statements about analyst reports, not the reports themselves. |
+
+## Funding timeline
+
+| Date        | Round                        | Amount | Lead                                                                         | Other investors named                                                                                                                              | Total after | Source               |
+| ----------- | ---------------------------- | ------ | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | -------------------- |
+| 15 Feb 2023 | Seed (stealth launch)        | $53M   | Lightspeed Venture Partners and GGV Capital                                  | Unusual Ventures, Dell Technologies Capital, Cerca Partners, Tech Aviv, J Ventures, Silicon Valley CISO Investments; angels including George Kurtz | $53M        | [E: F1, F2]          |
+| 30 Sep 2025 | Seed extension, round closed | $35M   | Not stated by Descope; Lightspeed describes it as led by GGV/Notable Capital | Existing investors only: Notable Capital (formerly GGV), Lightspeed, Dell Technologies Capital, Unusual Ventures, Cerca Partners, Triventures      | $88M        | [E: F3; lead per F4] |
+
+- **Stated use of the 2025 money:** R&D in agentic identity, expansion to new regions, and hiring across engineering, product and customer experience [E: F3]. Agentic Identity Hub 2.0, 2.5 and 3.0 followed within 13 months.
+- **Advisory board:** announced with the extension, drawing on customers and partners including GoFundMe, Databricks, GoodRx, MongoDB and You.com [E: F3].
+- **Valuation:** not disclosed. Caplight, a secondary-market data site, estimates about $500M [secondary estimate, not a reported figure].
+- **Reading [H]:** $88M without a Series A is unusually large. An insider-only extension usually means existing backers chose to add capital before pricing an A. A future A would likely be pitched on agent identity.
 
 ## Product map
 
@@ -126,5 +138,14 @@ Brief overlap notes, not a competitive comparison. Shared labels do not establis
 | S10 | [Agentic Identity Hub launch](https://www.descope.com/press-release/agentic-identity-hub)              | Press release, 22 Apr 2025 | 2026-12-05 (search excerpt) |
 | S11 | [Agentic Identity Hub 2.0](https://www.descope.com/press-release/agentic-identity-hub-2.0)             | Press release, 26 Jan 2026 | 2026-12-05 (search excerpt) |
 | S12 | [Agentic Identity Hub 2.5](https://www.descope.com/press-release/agentic-identity-hub-2.5)             | Press release, 9 Jun 2026  | 2026-12-05                  |
+
+Funding sources:
+
+| ID  | Source                                                                                                                                                           | Type          |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| F1  | [TechCrunch, 15 Feb 2023: Descope lands $53M seed](https://techcrunch.com/2023/02/15/passwordless-authentication-startup-descope-lands-whopping-53m-seed-round/) | Press         |
+| F2  | [citybiz: Descope raises $53M seed (investor list)](https://www.citybiz.co/?p=382860)                                                                            | Press         |
+| F3  | [Descope press release, 30 Sep 2025: seed extension and advisory board](https://www.descope.com/press-release/seed-funding-advisory-board)                       | Press release |
+| F4  | [Lightspeed: investment in Descope's seed extension](https://lsvp.com/?p=16596)                                                                                  | Investor post |
 
 Rights: short factual paraphrases of public vendor pages; nothing reproduced at length.
