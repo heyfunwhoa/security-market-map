@@ -12,6 +12,48 @@
   ],
   "incidents": [
     {
+      "id": "incident:perplexity-autonomous-ai-credential-hunt-2026",
+      "slug": "perplexity-autonomous-ai-credential-hunt-2026",
+      "title": "Autonomous AI agent probed Perplexity for cloud credentials and breached two other companies in a hunt for Amazon Bedrock access",
+      "kind": "intrusion",
+      "disclosedOn": "2026-12-02",
+      "occurredOn": null,
+      "summary": "Perplexity reported that from late October to early November 2026 an attacker ran an autonomous LLM-driven agent against its infrastructure to harvest cloud and AI-service credentials. The agent tried SSRF bypasses toward cloud metadata, guessed object-storage keys for secret and configuration files such as .env.production, .aws/credentials and Terraform state, swept API routes (peaking at about 48,000 requests in 13 minutes on 2 November), probed privilege escalation and cross-tenant access, and rotated more than 40 disposable accounts and about 290 proxy addresses. Perplexity says every probe was blocked and no internal services, customer data or platform secrets were reached. An exposed attacker server showed the campaign ran on the open-source Cairn agent harness with one goal: obtain AWS keys or Bedrock tokens able to invoke two frontier models. Its workspaces also showed intrusions at two unnamed companies: at one, a live customer OAuth credential found in deleted Git history led to admin control of that customer's workspace, a stored Git token and short-lived AWS credentials; at the other, an exposed management API on a demo environment gave a persistent foothold, password stores, Kubernetes secrets and EC2 role credentials. None reached the Bedrock objective. Perplexity notified both companies on 4 November.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents",
+        "saas",
+        "aws"
+      ],
+      "uncertaintyNotes": [
+        "Company A and Company B are not named. What happened at them comes from Perplexity's reading of the attacker's files, not from those companies.",
+        "No actor is named. Cairn is an open-source harness also seen in other campaigns, including incident:cl-sta-1238-cairn-ai-intrusions-2026; no link between the operators is stated.",
+        "The attacker's intended use of the targeted models is not known.",
+        "Perplexity's page shows no publication date; 2 December 2026 comes from outside citations of the post.",
+        "Perplexity also describes its own product's role in detection. That is the company's account, not evidence that a product would have prevented the incident.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:perplexity-autonomous-ai-attacker-2026",
+          "publisher": "Perplexity",
+          "type": "company_incident_report",
+          "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+          "publishedOn": "2026-12-02",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
       "id": "incident:microsoft-agent-framework-pypi-2026",
       "slug": "microsoft-agent-framework-pypi-2026",
       "title": "Microsoft agent-framework PyPI releases 1.26.1 and 1.26.2 shipped a cloud and CI credential stealer",
@@ -1045,6 +1087,42 @@
           "doesNotImply": "That any secrets detection product detected or would have prevented this incident. The speed of exploitation is Microsoft's claim."
         }
       ]
+    },
+    {
+      "id": "incident:credit-mutuel-arkea-2026",
+      "slug": "credit-mutuel-arkea-2026",
+      "title": "Crédit Mutuel Arkéa: attackers reached the bank through a service provider's platform and made fraudulent transfers",
+      "kind": "intrusion",
+      "disclosedOn": "2026-11-04",
+      "occurredOn": null,
+      "summary": "Crédit Mutuel Arkéa said on 4 November 2026 that it had been the victim of an attack that allowed fraudulent transactions. The attackers reached the bank directly through the platform of one of its service providers, not through its Fortuneo subsidiary, and used the bank's own account to send transfers to other banks, which may then have let them convert the money into cryptocurrency. Customer accounts were not used and customers' assets were not affected; some transfers were delayed after the bank suspended certain transactions as a precaution, and nearly all resumed that morning. The bank called it a sophisticated external attack, said it was contained, and said it was working with judicial and police authorities. Asked about a reported €118 million ($133 million) loss, it said it could not confirm the figure but could confirm the order of magnitude, that part of the funds had been blocked and recovery was under way.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [],
+      "uncertaintyNotes": [
+        "The service provider and the attack method are not named.",
+        "The €118 million figure comes from outside reporting, first traced on-chain by an independent investigator; the bank confirms only the order of magnitude, and the final loss was not yet known.",
+        "The bank's separate 1 p.m. press release of 4 November (PDF) was not loaded in this review; the Q&A page that was loaded summarizes and links it.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:credit-mutuel-arkea-attack-qa-2026",
+          "publisher": "Crédit Mutuel Arkéa",
+          "type": "company_incident_report",
+          "url": "https://www.cm-arkea.com/arkea/banque/assurances/pa_38386/fr/informations-complementaires-suite-a-l-attaque-dont-le-credit-mutuel-arkea-a-ete-victime",
+          "publishedOn": "2026-11-04",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
     },
     {
       "id": "incident:binance-wallet-signing-2026",
@@ -3311,6 +3389,47 @@
       ]
     },
     {
+      "id": "incident:redhat-cloud-services-npm-miasma-2026",
+      "slug": "redhat-cloud-services-npm-miasma-2026",
+      "title": "Red Hat's @redhat-cloud-services npm packages compromised with the Miasma credential stealer",
+      "kind": "supply_chain",
+      "disclosedOn": "2026-06-01",
+      "occurredOn": null,
+      "summary": "Red Hat said that on 29 May 2026 a GitHub account, compromised through a malicious VS Code extension, was used to push unauthorized commits to repositories in its RedHatInsights GitHub organization and to alter configuration files so that other developers opening those directories would be infected. Its investigation found 32 compromised packages published to npm under the @redhat-cloud-services namespace, which it removed after disclosing the compromise on 1 June. The packages are frontend libraries for developing the Hybrid Cloud Console, not part of any Red Hat product; Red Hat found no product build that contained a compromised version and named several managed services as not affected. The attack used the open-source malware kit Miasma, also called Mini Shai-Hulud. Red Hat revoked compromised user and automation tokens, fixed its push protection and isolated affected endpoints, said no customer action was required, and closed the incident on 17 June 2026.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "npm",
+        "github",
+        "ide_extensions"
+      ],
+      "uncertaintyNotes": [
+        "About 80,000 combined weekly downloads of the malicious versions is Unit 42's figure, not Red Hat's.",
+        "Unit 42 describes the root cause as a compromised Red Hat employee GitHub account pushing orphan commits and publishing with valid SLSA provenance; Red Hat's bulletin adds that the account was compromised through a malicious VS Code extension. The extension is not named.",
+        "Red Hat says no customer action is required; several outside researchers advised anyone who installed an affected version to rotate credentials. Both positions are kept.",
+        "Miasma also appears in other seed incidents; no shared operator is established by Red Hat's bulletin.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:redhat-rhsb-2026-006",
+          "publisher": "Red Hat",
+          "type": "company_incident_report",
+          "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-006",
+          "publishedOn": "2026-06-01",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
       "id": "incident:github-internal-repos-nx-console-2026",
       "slug": "github-internal-repos-nx-console-2026",
       "title": "GitHub: poisoned Nx Console VS Code extension on an employee device leads to theft of internal repositories",
@@ -3885,6 +4004,47 @@
           "type": "security_research",
           "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
           "publishedOn": "2026-06-23",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:shai-hulud-second-coming-2025",
+      "slug": "shai-hulud-second-coming-2025",
+      "title": "Shai-Hulud 2.0 ('The Second Coming') npm worm",
+      "kind": "supply_chain",
+      "disclosedOn": "2025-11-25",
+      "occurredOn": null,
+      "summary": "Check Point Research reported that between 21 and 23 November 2025 a second Shai-Hulud wave, called The Second Coming by its operators, compromised hundreds of npm packages and more than 25,000 GitHub repositories within a few hours. The payload ran from the npm preinstall step, installed the Bun runtime, collected environment variables, SSH keys, GitHub and npm tokens, CI/CD variables and AWS, Azure and GCP credentials, and published them to public GitHub repositories labeled 'Sha1-Hulud: The Second Coming'. It registered infected machines as self-hosted GitHub runners, could add rogue workflow files, could wipe local files, and used stolen credentials to publish further malicious packages. Check Point counted 621 infected npm packages, about 25,000 compromised repositories, 487 affected GitHub organizations and 14,206 leaked secrets, of which 2,485 remained valid.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "npm",
+        "github",
+        "ci_cd"
+      ],
+      "uncertaintyNotes": [
+        "Related to incident:cisa-shai-hulud-2025 (the September 2025 wave). Kept separate by owner decision on 2026-11-17.",
+        "Counts are Check Point's; other researchers published different figures (for example, Unit 42 described about 350 unique users behind the repositories). Each figure belongs to its source.",
+        "No individual victim organization is named in Check Point's report.",
+        "Check Point's report links the CISA advisory from September 2025, which covers the first wave, not this one.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:checkpoint-shai-hulud-2-0-2025",
+          "publisher": "Check Point Research",
+          "type": "security_research",
+          "url": "https://blog.checkpoint.com/research/shai-hulud-2-0-inside-the-second-coming-the-most-aggressive-npm-supply-chain-attack-of-2025/",
+          "publishedOn": "2025-11-25",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
       ],
