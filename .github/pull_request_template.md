@@ -33,6 +33,7 @@ Apply the [proposed canonical source-verification standard](https://github.com/h
 - Primary publisher/source URL and specific section:
 - Precise claim that source supports (not just the vendor's marketing promise):
 - Actual source inspection date (YYYY-MM-DD) or **unverified**:
+- [ ] Every cited page was loaded in full and the claim wording matched there, not in search excerpts, a regional variant or a third-party page ([full-page source check](../CONTRIBUTING.md#full-page-source-check)). Otherwise the claim is listed as unverified.
 - Confidence, limitations and counterevidence:
 - License/rights and reuse/redistribution status (unknown = review required):
 - Named reviewer, source change/review trigger:

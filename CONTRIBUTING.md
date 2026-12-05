@@ -20,11 +20,21 @@ Start with the [research intake and template index](docs/product/research-intake
 
 | State | Required evidence |
 | --- | --- |
-| Researched | Original sources inspected; draft and unknowns recorded |
+| Researched | Original sources inspected on the full cited page (see below); draft and unknowns recorded |
 | Reviewed | Named human reviewer/owner and decision recorded in PR |
 | Checks passed | Results on the current PR commit; failures and not-run checks explicit |
 | Merged | Merge commit recorded |
 | Published and verified | Deployment commit/URL plus affected vendor/category/source pages inspected; citations and Unknown states visible |
+
+### Full-page source check
+
+"Inspected" means the cited URL itself was loaded and the claim's wording was matched on that page. These do not count:
+
+- Search-result excerpts or snippets
+- A localized or regional variant when a different URL is cited (cite the page you actually read)
+- A third-party page standing in for the vendor's own page
+
+If the cited page can't be loaded, mark the claim **unverified** in the PR. A PR with unverified claims stays in **Researched** and can't be marked **Checks passed** until someone loads the page and confirms the wording. (Example: PR #311 listed a "Premium" package from search excerpts that the cited Ping FAQ did not name.)
 
 A PR is a proposal. A merge is not deployment evidence. For docs-only changes, deployment verification is not applicable; verify the merged document instead. Revert the change through a reviewed PR if incorrect; keep corrections and superseded evidence attributable.
 

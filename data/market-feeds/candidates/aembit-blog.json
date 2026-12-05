@@ -2,9 +2,37 @@
   "feedId": "aembit-blog",
   "vendorId": "aembit",
   "feedUrl": "https://aembit.io/feed/",
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-01",
   "since": "2026-10-25",
   "candidates": [
+    {
+      "title": "Your Cyber Monday Shopper Might Be an AI Agent. Do You Know Whose?",
+      "date": "2026-11-30",
+      "url": "https://aembit.io/blog/your-cyber-monday-shopper-might-be-an-ai-agent-do-you-know-whose/",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Agentic AI Security: What It Is, Top Risks, and Best Practices",
+      "date": "2026-11-25",
+      "url": "https://aembit.io/blog/agentic-ai-security-starter-kit-where-autonomous-systems-fail-and-how-to-defend-against-it/",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "A Guide to Agentic IAM: The Shift Security Teams Are Making",
+      "date": "2026-11-25",
+      "url": "https://aembit.io/blog/the-emerging-identity-imperatives-of-agentic-ai/",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "ARTEX and the Shrinking Window Between Credential Theft and Credential Abuse",
+      "date": "2026-11-24",
+      "url": "https://aembit.io/blog/artex-and-the-shrinking-window-between-credential-theft-and-credential-abuse/",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
     {
       "title": "When an AI Agent Does the Job, Who Owns the Outcome?",
       "date": "2026-11-17",
