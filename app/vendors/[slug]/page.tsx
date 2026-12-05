@@ -1,3 +1,5 @@
+import { GitGuardianBuyerQuestions, GitGuardianPlatformProfile } from "@/components/gitguardian-platform-profile";
+import { VendorRoadmap } from "@/components/vendor-roadmap";
 import { CompanyResearchGaps, companyResearchGaps } from "@/components/company-research-gaps";
 import { productDestination } from "@/lib/product-destination";
 import { productComparisonUrl, shortlistUrl } from "@/lib/landscape-shortlist";
@@ -29,6 +31,7 @@ import {
 } from "@/lib/catalog";
 import { availabilityLabel, formatDate, scopeLabel } from "@/lib/format";
 import { evidenceSummary } from "@/lib/evidence-summary";
+import { dealsForVendor } from "@/lib/deals";
 import { previewHashicorpMonitor } from "@/lib/research/vendor-monitor";
 
 export function generateStaticParams() {
@@ -54,6 +57,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
     .filter((event) => event.vendorId === vendor.id)
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
   const stories = catalog.stories.filter((story) => story.vendorId === vendor.id);
+  const vendorDeals = dealsForVendor(vendor.id);
   const prices = catalog.pricing.filter((price) => products.some((product) => product.id === price.productId));
   const timeline = vendorTimeline(events, [...vendorClaims, ...productClaims], catalog.sources);
   const monitor = vendor.id === "hashicorp" ? await previewHashicorpMonitor() : null;
@@ -105,10 +109,17 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           Suggest a correction
         </a>
       </div>
-      <p className="mt-3 text-sm text-muted-foreground">
-        Scope marked for filtering: {vendor.identityScopes.map(scopeLabel).join(", ")}. Scope is a
-        research starting point, not a certified coverage claim.
-      </p>
+      {vendor.identityScopes.length > 0 ? (
+        <p className="mt-3 text-sm text-muted-foreground">
+          Scope marked for filtering: {vendor.identityScopes.map(scopeLabel).join(", ")}. Scope is a
+          research starting point, not a certified coverage claim.
+        </p>
+      ) : null}
+      {vendor.id === "gitguardian" && <>
+        <GitGuardianBuyerQuestions />
+        <GitGuardianPlatformProfile />
+      </>}
+      <VendorRoadmap vendorId={vendor.id} vendorName={vendor.name} />
       {gaps && <a href="#research-gaps" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Research gaps</a>}
       {products.length > 1 && <nav aria-label="Find a product on this company page" className="mt-4" data-print="hide">
         <details className="rounded-lg border border-border bg-card px-4">
@@ -263,6 +274,19 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
 
       <section className="mt-10">
         <h2 className="text-2xl">Acquisitions and renames</h2>
+        {vendorDeals.length ? (
+          <p className="mt-1 text-sm text-muted-foreground">
+            {vendorDeals.map((deal, index) => (
+              <span key={deal.id}>
+                {index ? ", " : null}
+                <a href={`/deals#deal-${deal.id}`} className="text-primary underline underline-offset-4">
+                  {deal.acquirer.name} → {deal.target.name}
+                </a>
+              </span>
+            ))}{" "}
+            · <Link href="/deals" className="text-primary underline underline-offset-4">See all deals and acquisitions</Link>
+          </p>
+        ) : null}
         {events.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">No dated corporate event in this seed.</p>
         ) : (
@@ -289,7 +313,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl">Customer stories</h2>
+        <h2 id="customer-stories" className="scroll-mt-24 text-2xl">Customer stories</h2>
         {stories.length === 0 ? (
           <p className="mt-2 text-sm text-muted-foreground">
             None seeded. Vendor-published stories are not implied, and no customer logos were added to fill the page.

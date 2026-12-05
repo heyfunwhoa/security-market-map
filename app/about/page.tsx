@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/chrome";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Who maintains the Security Market Map, what it is for, and what it is not.",
+  description: "Who maintains stack atlas (formerly the Security Market Map), what it is for, and what it is not.",
 };
 
 export default function AboutPage() {
@@ -13,7 +13,7 @@ export default function AboutPage() {
       <PageIntro
         kicker="About"
         title="Why this map exists"
-        lede="Security categories overlap. This map makes those relationships easier to explore without treating every vendor as a direct competitor."
+        lede="stack atlas maps the security and engineering world, with sources. Categories overlap, and security and engineering tools increasingly meet in the same workflows. This map makes those relationships easier to explore without treating every vendor as a direct competitor. It was called the Security Market Map until December 2026."
       />
 
       <section className="mt-10" aria-labelledby="purpose">
@@ -35,6 +35,11 @@ export default function AboutPage() {
           Built and maintained by Kristen Aing as a portfolio project that combines enterprise security sales,
           competitive research, and product thinking. It is independent research and is not affiliated with any
           vendor or analyst firm named on the site.
+        </p>
+        <p className="mt-3 text-sm leading-6">
+          Disclosure: Kristen previously worked in enterprise sales at a secrets detection vendor. stack atlas is
+          an independent personal project, not employer material. Claims about every vendor, including that former
+          employer, follow the same sourcing and review rules described in the methodology.
         </p>
         <p className="mt-3 text-sm leading-6">
           The source code and research data are public on{" "}

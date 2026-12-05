@@ -807,6 +807,12 @@ export const relationships: Relationship[] = [
 
 export const pricingSignals: PricingSignal[] = [
   {
+    id: "price-gitguardian-nhi-free", productId: "gitguardian", signalType: "public_list",
+    statement: "Free includes NHI inventory for up to 500 vaulted secrets. Growth covers up to 5,000 secrets and 5,000 identities.",
+    amountLabel: "Free tier", asOf: "2026-12-02", sourceId: "src-gg-profile-plans",
+    caveats: "These limits apply to NHI inventory. Paid contract pricing depends on the agreement.",
+  },
+  {
     id: "price-opal-zero",
     productId: "opal-zero",
     signalType: "promotional_offer",
@@ -821,6 +827,18 @@ export const pricingSignals: PricingSignal[] = [
 ];
 
 export const customerStories: CustomerStory[] = [
+  {
+    id: "story-gitguardian-orange-business", vendorId: "gitguardian",
+    title: "Orange Business adds push prevention in GitLab",
+    summary: "GitGuardian's case study reports that Orange Business saw 80% fewer new secret leaks in GitLab after enabling its pre-receive hook. The figure describes new leaks in that rollout. A historical backlog needs a separate measure.",
+    sourceId: "src-gitguardian-orange-business", proofType: "vendor_published",
+  },
+  {
+    id: "story-gitguardian-inhabit", vendorId: "gitguardian",
+    title: "Inhabit expands from public exposure to private repositories",
+    summary: "Joan Ging, Inhabit’s head of development, describes first looking for credentials accidentally exposed publicly and then using GitGuardian to remove secrets from private repositories. GitGuardian republished her PeerSpot review.",
+    sourceId: "src-gitguardian-inhabit", proofType: "vendor_published",
+  },
   {
     id: "story-descope-gofundme",
     vendorId: "descope",

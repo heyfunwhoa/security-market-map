@@ -1,0 +1,890 @@
+{
+  "vendorId": "gitguardian",
+  "sourceUrl": "https://docs.gitguardian.com/roadmap",
+  "capturedAt": "2026-12-03",
+  "method": "Read through a web fetch; titles, status, target and area only. Descriptions are not stored because reuse rights are unknown.",
+  "items": [
+    {
+      "title": "Incident routing: playbook auto-assign to multiple users",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "New Token Types",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Honeytoken"
+    },
+    {
+      "title": "Red Hat Quay: support multiple organizations",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Support external ClickHouse in Self-Hosted",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Self-Hosted"
+    },
+    {
+      "title": "NHI incidents Workflow",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "NHI Governance"
+    },
+    {
+      "title": "Agent Skills for Honeytoken management",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Honeytoken"
+    },
+    {
+      "title": "Secrets & NHI Public API",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "NHI Governance"
+    },
+    {
+      "title": "Support Redis Cluster for Self-Hosted",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Self-Hosted"
+    },
+    {
+      "title": "ggshield Authentication at Scale",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Developer Tools"
+    },
+    {
+      "title": "Immediate agent analysis on new public incidents",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Custom email templates for incident notifications",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Platform"
+    },
+    {
+      "title": "Scans proof of work: in-app",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "VEX Report automation for Self-Hosted releases",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Self-Hosted"
+    },
+    {
+      "title": "Threaded notification in Slack",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q4 2026",
+      "area": "Platform"
+    },
+    {
+      "title": "Improve Secret Revocation UX",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q1 2027",
+      "area": null
+    },
+    {
+      "title": "CI/CD Honeytoken dissemination",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q1 2027",
+      "area": "Honeytoken"
+    },
+    {
+      "title": "Incident SLA & Escalation",
+      "stage": "in_progress",
+      "vendorStatus": "Ongoing",
+      "target": "Q1 2027",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Expose Secret Validity Request/Response",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q4 2026",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Bitbucket Data Center least-privilege onboarding",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q4 2026",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Intelligent attribution beyond your perimeter (Docker Hub)",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q4 2026",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Helm values helper for customers",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q4 2026",
+      "area": "Self-Hosted"
+    },
+    {
+      "title": "Presence check for Docker Hub occurrences",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q4 2026",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Direct-to-developer DM notification in Slack",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q4 2026",
+      "area": "Platform"
+    },
+    {
+      "title": "Block GitHub check runs based on incident criteria",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q4 2026",
+      "area": "Platform"
+    },
+    {
+      "title": "Customer-managed SSL private keys for GG Bridge",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q4 2026",
+      "area": "Platform"
+    },
+    {
+      "title": "Jira Cloud/Jira DC ticketing for public monitoring",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q4 2026",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Intelligent attribution (GitHub commit history)",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Scan S3 from other regions",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Filter user email alerting by incident criteria",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Platform"
+    },
+    {
+      "title": "Multi-Cloud Token Support (GCP, Azure)",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Honeytoken"
+    },
+    {
+      "title": "K8s Operator & Advanced Runtime Protection",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Honeytoken"
+    },
+    {
+      "title": "Vault Dissemination",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Honeytoken"
+    },
+    {
+      "title": "Source API & Automation",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Automated playbook: Auto-close low-risk incidents",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Splunk alerting for public monitoring",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "PagerDuty alerting for public monitoring",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q1 2027",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Discord alerting for public monitoring",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q2 2027",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Health checks for alerting and ticketing",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": "Q3 2027",
+      "area": "Platform"
+    },
+    {
+      "title": "Public Monitoring: Source Exclusions",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": null,
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Secret detection for Sonatype Nexus",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Expose decoded JWT and Base64 payloads",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Incidents code fixing",
+      "stage": "planned",
+      "vendorStatus": "Next",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "AI/ML Risk score for Self-Hosted",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Self-Hosted"
+    },
+    {
+      "title": "Automatic user and team sync with GitHub",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Platform"
+    },
+    {
+      "title": "Perimeter Page 2.0",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Platform"
+    },
+    {
+      "title": "Intelligent attribution (new GitHub commits)",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Playbook: Auto-ignore unrelated public incidents",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Continuous Docker Hub monitoring",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Check secret validity from ggscout",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "NHI Governance"
+    },
+    {
+      "title": "Token & Accounts Auto-Rotation",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Honeytoken"
+    },
+    {
+      "title": "Harbor Container Registries scanning",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Workload Identity Federation / OIDC for Google container registry",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Wiz ASPM integration (one-way)",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Platform"
+    },
+    {
+      "title": "Enhance vault metadata collection",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "NHI Governance"
+    },
+    {
+      "title": "AI coding assistant integration (Cursor, Claude hooks)",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "NHI Governance"
+    },
+    {
+      "title": "AI Hooks support for Amazon Kiro",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Developer Tools"
+    },
+    {
+      "title": "Allow Generic Detectors for non-VCS",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q4 2026",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "GitGuardian agents overview for public incidents",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q3 2026",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Full agent analysis coverage on public incidents",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q3 2026",
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "GitGuardian Bridge for Self-Hosted Isolated Networks",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q3 2026",
+      "area": "Self-Hosted"
+    },
+    {
+      "title": "Unhealthy status & transient error management",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q3 2026",
+      "area": "Platform"
+    },
+    {
+      "title": "AWS S3 secret scanning",
+      "stage": "released",
+      "vendorStatus": "Released",
+      "target": "Q3 2026",
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Secret scanning for IBM Cloud Container Registry",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "IBM Cloud Secrets Manager integration",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "NHI Governance"
+    },
+    {
+      "title": "Webex alerting",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Public incidents carry agent-proven secret metadata",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Historical scans include GitGuardian Intelligence",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "ServiceNow VR/AVR integration",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Cloudsmith container registry scanning",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Direct-to-developer DM in Microsoft Teams",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Support external RabbitMQ for Self-Hosted",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Self-Hosted"
+    },
+    {
+      "title": "Google Drive Secret Scanning",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Worker-based feature visibility controls",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Self-Hosted"
+    },
+    {
+      "title": "GitHub Issues for incident remediation",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "AWS Security Hub integration",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Enriched analytics for Public Monitoring",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Wiz ASPM integration (two-way)",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "GitHub team sync: auto-create teams",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Team and permissions sync from Jira and Confluence",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "RBAC: Custom workspace roles",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Cross-Asset Protection Analytics",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Honeytoken"
+    },
+    {
+      "title": "Attack Detection Incidents",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Honeytoken"
+    },
+    {
+      "title": "Resolve and triage incidents from Slack & Teams",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Microsoft Sentinel alerting integration",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Restrict Settings Access for Members",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Team and permissions sync from Bitbucket",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "GitLab Issues integration",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Azure DevOps Boards integration",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Custom email sender",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Native team and permission sync from GitLab",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Single Sign-On via OIDC",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Jira ticketing two-way status sync",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Team-scoped service accounts",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Notifier management via the Platform API",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Team and permissions sync from JFrog Artifactory",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Team and permissions sync from Azure DevOps",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Linear integration for incident ticketing",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Mattermost integration for incident alerting",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Google Chronicle SOAR integration",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Visibility for Migration in Self-Hosted Admin Area",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Self-Hosted"
+    },
+    {
+      "title": "Developer privacy controls",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "GitGuardian ticketing on the ServiceNow Store",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Secret detection for agent-native Git alternatives",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Credential Governance: vault, rotate, purge at scale",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "NHI Governance"
+    },
+    {
+      "title": "Instance-level scanning for self-hosted Quay",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Onboard at scale with OIDC for Amazon ECR",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Eclipse plugin",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Developer Tools"
+    },
+    {
+      "title": "Secrets detection in ServiceNow ticket attachments",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "GitHub Event (issue, PR) historical scan",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "GitHub Gist & Event incremental scan",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "JetBrains/IntelliJ ggshield plugin",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Developer Tools"
+    },
+    {
+      "title": "CircleCI NHI Integration",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "NHI Governance"
+    },
+    {
+      "title": "Historical Scanning planning",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Improve filtering & sorting by date",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Rule-based automatic tagging",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Source Metadata Collection",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Bring your own LLM: Azure AI Foundry",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Bring your own LLM: GCP Vertex AI",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Platform"
+    },
+    {
+      "title": "Red team agent",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Secret graspers in history for commits",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Users can query their data with SQL",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Incident routing: phase 2 (agentic)",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Custom source (BYOS) integration improvements",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    },
+    {
+      "title": "Developer page",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "Unified Exclusion Rules for Monitoring",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Public Monitoring"
+    },
+    {
+      "title": "SARIF format for Incidents API",
+      "stage": "exploring",
+      "vendorStatus": "Under Consideration",
+      "target": null,
+      "area": "Internal Monitoring"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "https://docs.gitguardian.com/releases/saas/2026/11/25/changelog": {
+    "section": "NHI Governance plans and pricing",
+    "currentIds": ["claim-gg-profile-plans", "price-gitguardian-nhi-free"],
+    "proposed": "Keep the current packaging wording if the published plan and unit limits still match.",
+    "guide": "https://docs.gitguardian.com/platform/user-account/plan-usage",
+    "scope": "SaaS. Separate vaulted secrets from identity inventory. Confirm contractual entitlements separately.",
+    "impact": "A buyer can size the pilot against the included inventory limits."
+  },
+  "https://docs.gitguardian.com/releases/saas/2026/11/27/changelog": {
+    "section": "Incident response and buying considerations",
+    "currentIds": ["claim-gg-profile-policies"],
+    "proposed": "On open internal and public secret incidents, teams can name multiple collaborators independently of the assignee. Each collaborator must already have access.",
+    "guide": "https://docs.gitguardian.com/platform/collaboration-and-sharing/incident-collaborators",
+    "scope": "SaaS release. Editing requires incident edit permission. Collaborators must be individual workspace members. Self-hosted version and plan eligibility need confirmation.",
+    "impact": "Security can track the people investigating or rotating a credential while keeping one accountable owner when an assignee is named."
+  }
+}

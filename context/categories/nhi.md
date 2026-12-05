@@ -3,7 +3,7 @@ id: "nhi"
 type: "category"
 name: "NHI and workload identity"
 layer: "core"
-vendors: 44
+vendors: 45
 ---
 
 # NHI and workload identity
@@ -67,6 +67,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Akeyless
 - Amazon Web Services
 - Google
+- GitGuardian
 - Wiz
 - Cyera
 - Britive

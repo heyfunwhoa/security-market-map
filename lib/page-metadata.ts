@@ -21,7 +21,7 @@ export function pageMetadata({ title, description, path }: { title: string; desc
     title,
     description: text,
     alternates: { canonical: url },
-    openGraph: { title, description: text, url, type: "article", siteName: "Security Market Map" },
+    openGraph: { title, description: text, url, type: "article", siteName: "stack atlas" },
     twitter: { card: "summary_large_image", title, description: text },
   };
 }

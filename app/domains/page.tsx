@@ -2,7 +2,8 @@ import Link from "next/link";
 import { DomainExplorer } from "@/components/domain-explorer";
 import { domainQuestions } from "@/lib/data/domain-questions";
 import { PageIntro } from "@/components/chrome";
-import { catalog } from "@/lib/catalog";
+import { catalog, otherFamilyDomains, securityDomains } from "@/lib/catalog";
+import { initialLandscapeFilters, landscapeFilterUrl } from "@/lib/landscape-filters";
 import { domainClaimCounts } from "@/lib/domain-evidence";
 
 export const metadata = { title: "Domains" };
@@ -44,8 +45,32 @@ export default function DomainsPage() {
       />
       <p className="mt-4 flex flex-wrap gap-x-4 text-sm"><Link href="/categories" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Categories A–Z</Link><a href="/domain-map.svg" download="security-market-map.svg" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Download the domain map (SVG)</a></p>
       <div className="mt-4">
-        <DomainExplorer domains={catalog.domains} claimCounts={domainClaimCounts(catalog)} />
+        <DomainExplorer domains={securityDomains} claimCounts={domainClaimCounts(catalog)} />
       </div>
+
+      {otherFamilyDomains.length > 0 ? (
+        <section className="mt-12" aria-labelledby="beyond-security">
+          <h2 id="beyond-security" className="text-3xl tracking-tight">Beyond security · pilot</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+            A first technology domain outside security, added as a reviewed pilot. It uses the same
+            rules: categories are teaching notes, vendor claims cite official pages, and anything not
+            cited stays Unknown.
+          </p>
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            {otherFamilyDomains.map((domain) => (
+              <li key={domain.id} className="rounded-xl border border-border bg-card p-4">
+                <Link href={`/domains/${domain.slug}`} className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">
+                  {domain.name}
+                </Link>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">{domain.categoryIds.length} categories · {domain.typicalOwner}</p>
+                <Link href={landscapeFilterUrl({ ...initialLandscapeFilters, domain: domain.id })} className="mt-1 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">
+                  See its products in the landscape
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="mt-12" id="questions">
         <h2 className="text-3xl tracking-tight">The question each domain answers</h2>
@@ -73,7 +98,7 @@ export default function DomainsPage() {
               </tr>
             </thead>
             <tbody>
-              {catalog.domains.flatMap((domain) =>
+              {securityDomains.flatMap((domain) =>
                 domainQuestions
                   .filter((area) => area.domainId === domain.id)
                   .map((area) => ({ area, domain })),

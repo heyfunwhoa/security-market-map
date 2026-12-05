@@ -18,6 +18,7 @@ export const SEARCH_GROUPS: { label: string; kinds: string[] }[] = [
   { label: "Buyer seats", kinds: ["Buyer seat"] },
   { label: "Terms", kinds: ["Glossary"] },
   { label: "Incidents", kinds: ["Incident"] },
+  { label: "Deals and acquisitions", kinds: ["Deal"] },
   { label: "Claims and graph", kinds: ["Claim", "Graph"] },
 ];
 
