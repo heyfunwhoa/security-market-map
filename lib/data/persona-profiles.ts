@@ -83,9 +83,9 @@ export const personaProfiles: PersonaProfileInput[] = [
         relatedCategoryIds: ["grc-controls"],
       },
       {
-        pain: "Scope keeps growing faster than team and budget",
-        evidence: "practitioner_published",
-        sourceIds: ["src-seg-hitch-2025-summary"],
+        pain: "Scope keeps growing faster than team and budget; about half say it is no longer manageable",
+        evidence: "sourced",
+        sourceIds: ["src-persona-ians-ciso-2026", "src-seg-hitch-2025-summary"],
       },
       {
         pain: "Must prove business impact and ROI to get spend approved",

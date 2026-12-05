@@ -68,7 +68,7 @@ export function domainMapSvg({
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" font-family="'Source Sans 3', 'Helvetica Neue', Arial, sans-serif">
-  <title id="title">Security Market Map: identity and secrets, mapped with evidence</title>
+  <title id="title">stack atlas: the security and engineering world, mapped with sources</title>
   <desc id="desc">${domains.length} security domains with their evidence status and claim counts, as of ${escape(formatDate(asOf))}.</desc>
   <rect width="100%" height="100%" fill="#faf7f2"/>
   <text x="${margin}" y="64" font-size="18" font-weight="700" letter-spacing="3" fill="#1f5f4a">SECURITY MARKET MAP</text>

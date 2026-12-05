@@ -461,3 +461,35 @@ Status: on branch `claude/homepage-one-taxonomy`, not merged.
 - Rules: groups describe deployment approach only; rows alphabetical within a group; every cell comes from recorded claims. The intro states Unknown is not absence and that most evidence is vendor-published.
 - Verified: desktop 1280px and mobile 390px render; the table scrolls sideways inside a focusable, labeled region; no motion, so reduced-motion needs nothing. Not verified: 200% zoom and screen-reader announcement order.
 - Agent coverage table (same page, below the decision guide): reuses the same table pattern; "Listed" text rather than icons so state is not carried by color or symbol alone; blank cells carry a screen-reader "Not listed". A unit test checks every listed agent is named in the cited claim. Products with no public agent list are named under the table.
+
+
+## Evidence overview pilot · 2026-12-02
+
+Status: implemented on branch `design/compare-dot-grid`; draft PR, not merged or deployed. Owner: repository maintainer.
+
+- **User task.** See where evidence is thin across a whole comparison or attack path before reading individual cells.
+- **Destinations.** `/compare` → new `components/evidence-dot-grid.tsx`, rendered above the existing table on `md` and wider. `/attack-path` → new `components/control-timing-lanes.tsx`, above the existing step tabs.
+- **Local components inspected.** `compare-workbench.tsx`, `comparison-evidence.tsx`, `StatusPill`, `lib/evidence-labels.ts`, `attack-path.tsx`, `evidence-graph-canvas.tsx` / `evidence-graph-explorer.tsx`.
+- **Decisions.**
+  - *Reuse:* comparison engine (`compareProducts`, `cellPillStatus`), trust labels and meanings, existing phone cards (already one card per capability), and existing table cells as the detail destination.
+  - *Adapt:* the dense matrix idea from Carbon's data table and dot-matrix summaries. Ideas only; no Carbon, TanStack, React Flow or other package added.
+  - *New:* `TrustDot` (one shape per status, so meaning never depends on colour) and the timing lane table.
+  - *Not changed:* the cytoscape evidence graph. It shows taxonomy relationships, which a lane layout would misrepresent.
+- **Data honesty.**
+  - Lanes use the existing `timing` field (before, during, after).
+  - Each control card pulls two things from its catalog category record: the `buyerOwner` text and a count of current category statements by trust label (superseded statements are excluded). Both describe the category, not whether it can act at that exact step.
+  - The step-specific label from `lib/data/brief.ts` stays separate, labelled "This step", and keeps its own wording.
+  - Owners are shown as written and not sorted into security versus engineering lanes, because that grouping would be an editorial call.
+- **Zoom level.** Overview sits above detail on the same page. Each dot links to `#cell-<capability>-<product>`, and the cell highlights with `:target`. Breadcrumbs, "Back to results" and category links are unchanged. No navigation changes.
+- **States.** Uses the workbench's existing empty states (no use case, fewer than two products). No loading or error states are introduced, because rendering is synchronous. Not a score or ranking.
+- **Accessibility.**
+  - Semantic tables with a caption and row/column headers.
+  - Each dot is a 44px link whose name includes product, capability and label.
+  - The legend repeats the labels in words.
+  - Scroll regions are labelled and focusable. No motion.
+- **Verification run.**
+  - Vitest: 985 tests pass, including 9 new.
+  - eslint, `tsc --noEmit`, and a webpack production build with mocked Google fonts all pass.
+  - Playwright Chromium with reduced motion against the built app: compare at 1280, 768 and 375 px plus dark mode; attack path at 1280 and 375 px. No page-level horizontal overflow. An earlier version overflowed on phones, because screen-reader-only labels escaped the scroll box; it is fixed by making the scroll region `relative`. Keyboard focus on a dot plus Enter moved to the matching evidence cell.
+- **Not yet checked.** 200% zoom, a real screen reader, real devices, and a Vercel preview.
+- **Rollback.** Revert the two new components, their tests, the workbench and attack-path call sites, and this record. No data or package changes.

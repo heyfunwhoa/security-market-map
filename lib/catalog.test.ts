@@ -72,7 +72,14 @@ describe("catalog integrity", () => {
 
   it("reserves verified for an independent public standard", () => {
     const verified = catalog.claims.filter((claim) => claim.verificationStatus === "verified");
-    expect(verified.map((claim) => claim.id).sort()).toEqual(["claim-owasp-nhi", "claim-owasp-nhi-top10"]);
+    expect(verified.map((claim) => claim.id).sort()).toEqual([
+      "claim-owasp-aisvs-bounded-actions",
+      "claim-owasp-asvs5-secrets",
+      "claim-owasp-llm02-2026",
+      "claim-owasp-llm03-2026",
+      "claim-owasp-nhi",
+      "claim-owasp-nhi-top10",
+    ]);
     expect(verified.every((claim) => claim.sourceType === "standard")).toBe(true);
     const vendorClaim = catalog.claims.find((claim) => claim.id === "claim-vault-dynamic");
     expect(vendorClaim?.verificationStatus).toBe("vendor_published");
@@ -115,8 +122,10 @@ describe("catalog integrity", () => {
     );
     expect(identityCategories.length).toBeGreaterThanOrEqual(12);
     expect(catalog.categories.length).toBeGreaterThanOrEqual(40);
-    expect(catalog.domains).toHaveLength(11);
-    expect(catalog.domains.map((domain) => domain.id)).toEqual([
+    // The 11 cybersecurity domains are preserved exactly; other families are added by pilots (KRU-398).
+    const security = catalog.domains.filter((domain) => domain.family === "cybersecurity");
+    expect(security).toHaveLength(11);
+    expect(security.map((domain) => domain.id)).toEqual([
       "identity",
       "corporate",
       "appsec",

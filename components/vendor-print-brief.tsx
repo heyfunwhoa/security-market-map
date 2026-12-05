@@ -30,7 +30,7 @@ export function VendorPrintBrief({
     <article data-print-brief className="hidden text-[10.5pt] leading-snug text-black print:block" aria-label={`${name}: one-page brief`}>
       <header className="flex items-end justify-between gap-4 border-b-2 border-black pb-2">
         <div>
-          <p className="text-[9pt] font-semibold tracking-widest uppercase">Security Market Map · company brief</p>
+          <p className="text-[9pt] font-semibold tracking-widest uppercase">stack atlas · company brief</p>
           <h1 className="text-[24pt] leading-tight font-semibold">{name}</h1>
         </div>
         <p className="text-right text-[9pt]">{trail.join(" › ")}<br />Printed from the catalog as of {formatDate(asOf)}</p>

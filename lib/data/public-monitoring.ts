@@ -359,10 +359,10 @@ const evidence: ProductEvidence[] = [
     caveat: "Confirm the plan and connected resources. Network reachability alone does not establish anonymous read access.", capabilityId: "cap-cspm",
   },
   {
-    key: "gitguardian-sources", productId: "gitguardian", publisher: "GitGuardian", title: "Monitored public sources",
+    key: "gitguardian-sources", checkedAt: "2026-12-02", productId: "gitguardian", publisher: "GitGuardian", title: "Monitored public sources",
     url: "https://docs.gitguardian.com/public-monitoring/sources/overview", type: "official_docs", section: "Supported sources",
     statement: "GitGuardian monitors new and historical public GitHub commits. Its historical scans also cover public Gists and, for selected workspaces, public Docker Hub image layers.",
-    caveat: "The Gist and Docker Hub entries specify historical coverage only.", capabilityId: "cap-secret-discovery",
+    caveat: "New Gists are outside ongoing monitoring. For public Docker Hub the overview says historical only, while the source guide describes daily matching. Confirm the workspace setting.", capabilityId: "cap-secret-discovery",
   },
   {
     key: "gitguardian-attribution", productId: "gitguardian", publisher: "GitGuardian", title: "Company public perimeter",

@@ -239,7 +239,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       <section className="mt-8">
         <h2 id="category-workflow" tabIndex={-1} className="scroll-mt-4 text-2xl">Illustrative flow</h2>
         <div className="mt-3">
-          <FlowStrip flow={category.flow} />
+          {category.flow ? (
+            <FlowStrip flow={category.flow} />
+          ) : (
+            <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
+              This category sits outside the security domains, so it has no access-control walk-through. The example workflow below shows how the work usually runs.
+            </p>
+          )}
         </div>
       </section>
       <dl className="mt-8 grid gap-4 text-sm leading-6 md:grid-cols-2">

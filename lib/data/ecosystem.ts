@@ -2,14 +2,14 @@ import type {
   BuyerPersona,
   Capability,
   Category,
-  Domain,
+  DomainInput,
   Product,
   Relationship,
   UseCase,
   Vendor,
 } from "../schema";
 
-type DomainSeed = Omit<Domain, "categoryIds">;
+type DomainSeed = Omit<DomainInput, "categoryIds">;
 
 export const domainSeeds: DomainSeed[] = [
   {

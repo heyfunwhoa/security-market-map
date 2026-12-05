@@ -8,7 +8,7 @@
     "start": "next start --hostname 0.0.0.0 --port 43123",
     "prepare": "node scripts/install-hooks.mjs",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:research-integrity": "node --experimental-strip-types --test scripts/catalog-integrity.test.mjs",
     "docs:personas": "UPDATE_PERSONA_DOCS=1 vitest run lib/persona-model.test.ts",
@@ -18,7 +18,10 @@
     "context:mcp": "node scripts/context-mcp-server.mjs",
     "export:stix": "node --experimental-strip-types scripts/export-stix.ts",
     "export:feed": "UPDATE_INCIDENT_FEED_EXPORT=1 vitest run lib/incident-feed-export.test.ts",
-    "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts"
+    "feeds:review": "node scripts/review-market-feed.mjs",
+    "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts",
+    "roadmap:diff": "node --experimental-strip-types scripts/roadmap-diff.mjs",
+    "export:customer-references": "UPDATE_CUSTOMER_REFERENCE_EXPORT=1 vitest run lib/customer-reference-export.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -28,7 +31,7 @@
     "cytoscape": "^3.35.0",
     "inngest": "^4.26.2",
     "lucide-react": "^1.72.0",
-    "next": "16.4.5",
+    "next": "16.4.6",
     "radix-ui": "^1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -43,7 +46,7 @@
     "@types/react-dom": "^19",
     "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^10.15.0",
-    "eslint-config-next": "16.4.5",
+    "eslint-config-next": "16.4.6",
     "storybook": "^10.6.7",
     "tailwindcss": "^4",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
@@ -52,8 +55,8 @@
   },
   "overrides": {
     "zod": "$zod",
-    "minimatch@>=9.0.0 <11.0.1": "^11.0.4",
-    "glob": "^14.0.3",
+    "minimatch@>=9.0.0 <11.0.1": "^11.0.10",
+    "glob": "^14.0.7",
     "tsconfck": {
       "typescript": "npm:@typescript/typescript6@^6.0.2"
     }
