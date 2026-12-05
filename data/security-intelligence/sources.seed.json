@@ -1098,5 +1098,15 @@
     "lastReviewedOn": "2026-12-05",
     "cadence": "event_driven",
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:netskope-npm-ethereum-c2-stealer-2026",
+    "publisher": "Netskope Threat Labs",
+    "type": "security_research",
+    "url": "https://threatlabs.netskope.com/blog/2026/08/npm-stealer-reads-its-c2-from-an-ethereum-contract",
+    "publishedOn": "2026-08-04",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   }
 ]
