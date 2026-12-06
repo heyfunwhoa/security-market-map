@@ -127,20 +127,18 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
               <p className="mt-1 text-sm text-muted-foreground">
                 {item.brief.headline}
               </p>
-              <dl className="mt-3 grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[max-content_1fr]">
-                <dt className="text-muted-foreground">How they got in</dt>
-                <dd>{item.brief.entry}</dd>
-                <dt className="text-muted-foreground">What was taken</dt>
-                <dd>{item.brief.taken}</dd>
-                {item.brief.notTaken && (
-                  <>
-                    <dt className="text-muted-foreground">Not taken</dt>
-                    <dd>{item.brief.notTaken}</dd>
-                  </>
-                )}
-                <dt className="text-muted-foreground">Secret involved</dt>
-                <dd>{SECRET_INVOLVED_LABELS[item.brief.secretInvolved]}</dd>
-              </dl>
+              <p className="mt-2 leading-7">{item.brief.overview}</p>
+              <ul className="mt-3 space-y-1 text-sm leading-6">
+                <li>
+                  <span className="font-semibold">Scale:</span> {item.brief.bullets.scale}
+                </li>
+                <li>
+                  <span className="font-semibold">Key detail:</span> {item.brief.bullets.keyDetail}
+                </li>
+                <li>
+                  <span className="font-semibold">Unknown:</span> {item.brief.bullets.unknown}
+                </li>
+              </ul>
             </section>
           )}
 
@@ -214,6 +212,25 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
                   )}
                 </dd>
               </div>
+              {item.brief && (
+                <>
+                  <div>
+                    <dt className="text-muted-foreground">How they got in</dt>
+                    <dd className="mt-1">{item.brief.entry}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">What was taken</dt>
+                    <dd className="mt-1">
+                      {item.brief.taken}
+                      {item.brief.notTaken && <span className="text-muted-foreground"> · Not taken: {item.brief.notTaken}</span>}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">Secret involved</dt>
+                    <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.secretInvolved]}</dd>
+                  </div>
+                </>
+              )}
               <div>
                 <dt className="text-muted-foreground">Ecosystems</dt>
                 <dd className="mt-1">{incident.affectedEcosystems.map(ecosystemLabel).join(", ") || "Not stated"}</dd>

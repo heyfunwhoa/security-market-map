@@ -5,6 +5,11 @@ A short read of each incident, kept in [`incident-briefs.json`](../../data/secur
 ## Fields
 
 - **Headline:** 10 words or fewer.
+- **Overview:** two sentences, 45 words or fewer.
+- **Three bullets, always the same labels:** Scale, Key detail, Unknown. Each 15 words or fewer; "Not stated" when the source is silent.
+
+These fields sit in the Classification grid, not the box:
+
 - **How they got in:** the entry point as the source states it, or "Not disclosed".
 - **What was taken:** data or access, in the source's terms.
 - **Not taken** (optional): only what the source says was not accessed.

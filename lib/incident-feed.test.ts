@@ -3,6 +3,7 @@ import { catalog } from "./catalog";
 import {
   allIncidentBriefs,
   attackUrl,
+  briefFitsFormat,
   buildIncidentFeed,
   type IncidentBrief,
   filterIncidents,
@@ -337,6 +338,8 @@ describe("incident briefs", () => {
     id: "brief:x",
     incidentId: base.id,
     headline: "Short headline for the test incident",
+    overview: "Something happened at a company. Its notice says little else.",
+    bullets: { scale: "Not stated", keyDetail: "Contact details only", unknown: "How they got in" },
     entry: "Not disclosed",
     taken: "Contact details",
     secretInvolved: "unknown",
@@ -395,7 +398,7 @@ describe("incident briefs", () => {
 
   it("keeps every brief in the data file within the format", () => {
     for (const entry of allIncidentBriefs) {
-      expect(entry.headline.trim().split(/\s+/).length).toBeLessThanOrEqual(10);
+      expect(briefFitsFormat(entry)).toBe(true);
       expect(["yes", "no", "unknown"]).toContain(entry.secretInvolved);
       expect(entry.attackVersion).toMatch(/^Enterprise v\d+\.\d+$/);
       for (const m of entry.attack) {

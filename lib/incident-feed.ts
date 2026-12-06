@@ -196,6 +196,10 @@ export type IncidentBrief = {
   id: string;
   incidentId: string;
   headline: string;
+  /** Two sentences, 45 words or fewer. */
+  overview: string;
+  /** Three fixed bullets, 15 words or fewer each. */
+  bullets: { scale: string; keyDetail: string; unknown: string };
   entry: string;
   taken: string;
   notTaken?: string;
@@ -215,6 +219,21 @@ export type PublishedBrief = IncidentBrief;
 
 const ATTACK_ID = /^T\d{4}(\.\d{3})?$/;
 
+const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+
+/** Headline ≤ 10 words, overview ≤ 2 sentences and ≤ 45 words, each bullet filled and ≤ 15 words. */
+export function briefFitsFormat(brief: Pick<IncidentBrief, "headline" | "overview" | "bullets">): boolean {
+  const sentences = brief.overview.trim().split(/[.!?](?:\s+|$)/).filter((s) => s.trim()).length;
+  const bullets = [brief.bullets.scale, brief.bullets.keyDetail, brief.bullets.unknown];
+  return (
+    words(brief.headline) <= 10 &&
+    sentences >= 1 &&
+    sentences <= 2 &&
+    words(brief.overview) <= 45 &&
+    bullets.every((b) => words(b) > 0 && words(b) <= 15)
+  );
+}
+
 export function isPublishableBrief(
   brief: IncidentBrief,
   incident: PublicIncident,
@@ -224,7 +243,7 @@ export function isPublishableBrief(
     !!brief.reviewedBy?.trim() &&
     !!brief.reviewedOn &&
     brief.incidentId === incident.id &&
-    brief.headline.trim().split(/\s+/).length <= 10 &&
+    briefFitsFormat(brief) &&
     [brief.entry, brief.taken].every((field) => field.trim().length > 0) &&
     brief.basedOnSourceIds.length > 0 &&
     brief.basedOnSourceIds.every((id) => incident.sourceIds.includes(id))
