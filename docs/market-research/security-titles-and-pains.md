@@ -36,6 +36,7 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | NOC | Network operations center | Network uptime, not the security operations center (SOC) |
 | CRO | Chief Risk Officer | Also Chief Revenue Officer (revenue-leader); confirm which |
 | CDO | Chief Data Officer | Also Chief Digital Officer, which maps closer to cio |
+| CMO | Chief Marketing Officer | In healthcare, also Chief Medical Officer |
 
 ## Security (29)
 
@@ -97,14 +98,15 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | `privacy` Privacy / DPO | DPO, CPO | **IC:** Privacy Analyst; Data Protection Analyst<br>**Sr IC:** Senior Privacy Analyst; Lead Privacy Analyst<br>**Mgr:** Privacy Manager; Data Protection Manager<br>**Dir:** Director of Privacy; Head of Privacy<br>**VP:** VP of Privacy<br>**C:** CPO; Chief Privacy Officer | Deletion and access request volume keeps climbing (DataGrail)<br>Can't say where personal data lives or who touches it<br>New privacy rules land faster than the program can adapt |
 | `legal-counsel` Legal / general counsel | GC | **IC:** Legal Counsel; Commercial Legal Counsel<br>**Sr IC:** Senior Legal Counsel; Lead Legal Counsel<br>**Mgr:** Legal Manager; Commercial Legal Manager<br>**Dir:** Director of Legal; Head of Legal<br>**VP:** VP of Legal | Short incident disclosure windows for public companies (K&L Gates)<br>Data processing terms vary by vendor and region |
 
-## Finance & procurement (2)
+## Finance & procurement (3)
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
 | `cfo` CFO / finance | CFO, FP&A | **IC:** Finance Analyst; FP&A Analyst<br>**Sr IC:** Senior Finance Analyst; Lead Finance Analyst<br>**Mgr:** Finance Manager; FP&A Manager<br>**Dir:** Director of Finance; Head of Finance<br>**VP:** VP of Finance<br>**C:** CFO; Chief Financial Officer | Security spend rising without clear ROI (Socket)<br>Security budgets are mostly flat; under half grew in 2026 (TechTarget)<br>Budget pressure on security teams has leveled off but not reversed (ISC2) |
 | `procurement` Procurement / vendor management | — | **IC:** Procurement Specialist; Sourcing Specialist<br>**Sr IC:** Senior Procurement Specialist; Lead Procurement Specialist<br>**Mgr:** Procurement Manager; Sourcing Manager<br>**Dir:** Director of Procurement; Head of Procurement<br>**VP:** VP of Procurement | Vendor security reviews delay purchases (Whistic)<br>Overlapping vendors and renewals |
+| `finance-ops` Finance operations / accounts payable and treasury | AP | **IC:** Accounts Payable Specialist; Treasury Specialist<br>**Sr IC:** Senior Accounts Payable Specialist; Lead Accounts Payable Specialist<br>**Mgr:** Accounts Payable Manager; Treasury Manager<br>**Dir:** Director of Accounts Payable; Head of Accounts Payable<br>**VP:** VP of Accounts Payable | Business email compromise cost U.S. victims about $3 billion in 2025, mostly through wire transfers (Federal Bureau of Investigation)<br>Vendor bank-change requests are hard to verify at volume<br>Deepfaked voice or video of an executive asking for an urgent payment |
 
-## Executive & board (7)
+## Executive & board (9)
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
@@ -115,6 +117,8 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | `enterprise-risk` Enterprise risk / Chief Risk Officer | CRO, ERM | **IC:** Enterprise Risk Analyst; Enterprise Risk Management Analyst<br>**Sr IC:** Senior Enterprise Risk Analyst; Lead Enterprise Risk Analyst<br>**Mgr:** Enterprise Risk Manager; Enterprise Risk Management Manager<br>**Dir:** Director of Enterprise Risk; Head of Enterprise Risk<br>**VP:** VP of Enterprise Risk<br>**C:** Chief Risk Officer | Cyber incidents are the top business risk for the fifth year running; AI is now second (Allianz Commercial)<br>Cyber risk is hard to express in dollars next to other business risks<br>Third parties and AI tools add risk the register doesn't capture yet |
 | `revenue-leader` Sales / revenue leader | CRO | **Dir:** Director of Sales; Head of Sales<br>**VP:** VP of Sales<br>**C:** Chief Revenue Officer | Deals are lost or delayed when security and sales aren't aligned on what customers need (Vanta)<br>Sales engineers spend hours on security questionnaires instead of selling<br>Enterprise buyers ask for SSO, audit logs or certifications the product doesn't have yet |
 | `chief-data-officer` Chief Data Officer / data and analytics leader | CDO, CDAO | **Dir:** Director of Data; Head of Data<br>**VP:** VP of Data<br>**C:** Chief Data Officer; Chief Data and Analytics Officer | Can't say with confidence which sensitive data is in the warehouse or who can reach it<br>Data and AI governance is now data leaders' top priority as AI use grows (Gartner C-Level Communities (Evanta))<br>Pressure to feed data into AI faster than governance can approve it<br>Security controls that slow queries or pipelines get bypassed |
+| `marketing-leader` Marketing leader / CMO | CMO | **Mgr:** Marketing Manager; Marketing Operations Manager<br>**Dir:** Director of Marketing; Head of Marketing<br>**VP:** VP of Marketing<br>**C:** Chief Marketing Officer | Bulk senders to Gmail must run SPF, DKIM and DMARC or risk delivery problems (Google)<br>Attackers impersonate the brand to phish customers<br>Marketing tools and website scripts are added without security review |
+| `communications` Communications / PR lead | — | **IC:** Communications Specialist; Corporate Communications Specialist<br>**Sr IC:** Senior Communications Specialist; Lead Communications Specialist<br>**Mgr:** Communications Manager; Corporate Communications Manager<br>**Dir:** Director of Communications; Head of Communications<br>**VP:** VP of Communications | Public companies must disclose a material cyber incident within four business days of deciding it is material (K&L Gates)<br>Communications learns about an incident late and drafts without facts<br>Executive deepfakes and impersonation spread before the company can respond |
 
 ## People (1)
 
