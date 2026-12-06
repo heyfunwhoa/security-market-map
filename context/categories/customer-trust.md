@@ -49,6 +49,7 @@ Questionnaires, penetration-test letters, and control descriptions a buyer of yo
 - SOC 2 or ISO project
 - The company needs its first SOC 2 or ISO 27001 to close enterprise deals.
 - Security questionnaires start blocking or slowing enterprise deals.
+- An enterprise prospect asks for SSO, SCIM provisioning or audit logs before signing.
 - A large funding round sets expectations for enterprise readiness.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._
