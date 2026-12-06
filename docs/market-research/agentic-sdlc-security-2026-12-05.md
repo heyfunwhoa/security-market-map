@@ -38,7 +38,7 @@ Scenario: a coding agent reads configuration while debugging a service and a cre
 
 ## Partner and commercial context
 
-AWS APN identifies GitGuardian as an AWS partner and links its Marketplace offering. Record a documented technology/distribution relationship; no claim about co-sell eligibility, deal registration, revenue, adoption or customer wins. Partner Atlas owns territory/account alignment, not a duplicate technology relationship catalog.
+AWS APN identifies GitGuardian as an AWS partner and links its Marketplace offering. Record a documented technology/distribution relationship; no claim about co-sell eligibility, deal registration, revenue, adoption or customer wins. Partner Atlas owns commercial alliance intelligence, cloud ecosystem programs and joint GTM motions as well as territory/account alignment. Link the AWS–GitGuardian relationship to the Partner Atlas alliance workstream (KRU-337); Stack Atlas remains the owner of technical integration claims and product identities. Do not duplicate mutable facts or infer enrollment or co-sell eligibility.
 
 ## Evidence governance and next steps
 
