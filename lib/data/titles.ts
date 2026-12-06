@@ -153,6 +153,11 @@ export const acronymGlossary: AcronymEntry[] = [
   { acronym: "GC", expansion: "General Counsel", seatIds: ["legal-counsel"] },
   { acronym: "FP&A", expansion: "Financial planning and analysis", seatIds: ["cfo"] },
   { acronym: "HRIS", expansion: "Human resources information system", seatIds: ["hr-people", "iga-owner"] },
+  { acronym: "CAE", expansion: "Chief Audit Executive", seatIds: ["internal-audit"] },
+  { acronym: "CRO", expansion: "Chief Risk Officer", seatIds: ["enterprise-risk", "revenue-leader"], caution: "Also Chief Revenue Officer (revenue-leader); confirm which" },
+  { acronym: "ERM", expansion: "Enterprise risk management", seatIds: ["enterprise-risk"] },
+  { acronym: "CDO", expansion: "Chief Data Officer", seatIds: ["chief-data-officer"], caution: "Also Chief Digital Officer, which maps closer to cio" },
+  { acronym: "CDAO", expansion: "Chief Data and Analytics Officer", seatIds: ["chief-data-officer"] },
 ];
 
 export type TitleForm = {
@@ -215,6 +220,11 @@ export const titleForms: Record<string, TitleForm> = {
   "legal-counsel": { stems: ["Legal", "Commercial Legal", "Corporate Legal"], icNouns: ["Counsel", "Attorney", "Paralegal"], levels: allBelowC },
   "board-audit-committee": { stems: ["Board", "Audit Committee", "Risk Committee"], icNouns: ["Director", "Member"], levels: ["c-level"] },
   "head-of-product": { stems: ["Product", "Product Management"], icNouns: [], levels: ["director", "vp", "c-level"] },
+  "internal-audit": { stems: ["Internal Audit", "IT Audit", "Audit"], icNouns: ["Auditor", "Analyst"], levels: [...allBelowC, "c-level"] },
+  "enterprise-risk": { stems: ["Enterprise Risk", "Enterprise Risk Management", "Risk Management", "Operational Risk"], icNouns: ["Analyst", "Specialist"], levels: [...allBelowC, "c-level"] },
+  "revenue-leader": { stems: ["Sales", "Revenue", "Sales Engineering", "Solutions Engineering"], icNouns: [], levels: ["director", "vp", "c-level"] },
+  "help-desk-support": { stems: ["Customer Support", "Support Operations", "Technical Support", "Customer Experience"], icNouns: ["Agent", "Specialist", "Representative"], levels: icToDirector },
+  "chief-data-officer": { stems: ["Data", "Data and Analytics", "Data Governance", "Data Platform", "Analytics"], icNouns: [], levels: ["director", "vp", "c-level"] },
   "hr-people": { stems: ["People Operations", "People", "Human Resources", "HR", "HRIS"], icNouns: ["Specialist", "Partner", "Analyst"], levels: [...allBelowC, "c-level"] },
 };
 

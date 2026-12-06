@@ -38,6 +38,7 @@ Discover sensitive data, govern access, and control egress — without collapsin
 ## Objections
 
 - "We can't give a vendor access to that data." Usually about: Privacy, residency, or contract limits on sharing code or customer data. Reframe to test: Clarify what leaves the environment, what is stored, and whether a self-hosted or scoped option exists. — hypothesis
+- "Our data catalog already handles access." Usually about: The data team trusts its own tooling and fears a second policy layer. Reframe to test: Ask whether the catalog shows who actually queried sensitive data and where copies went, not just who should have access. — hypothesis
 
 ## Qualification questions
 
@@ -47,7 +48,7 @@ Discover sensitive data, govern access, and control egress — without collapsin
 
 ## Buying triggers
 
-_None recorded._
+- A data platform migration or AI program needs internal data opened up quickly. — hypothesis
 
 ## Not a fit when
 

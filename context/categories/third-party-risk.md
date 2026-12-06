@@ -50,5 +50,6 @@ _None recorded._
 - New subprocessor
 - A supplier incident
 - An EU financial entity works through DORA ICT risk-management requirements.
+- The annual risk register or risk appetite review, or a cyber insurance renewal, puts cyber or AI risk in front of the board.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._
