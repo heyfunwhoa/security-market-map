@@ -139,6 +139,26 @@ export const stakeholders: StakeholderInput[] = [
     ],
   },
   {
+    id: "head-of-product",
+    name: "Head of Product / Chief Product Officer",
+    title: "Owns the roadmap, customer experience and what ships",
+    roleInSecurityDeals:
+      "Sponsor for security that customers see (sign-in, trust centers, AI features); competes with security for roadmap capacity.",
+    questions: [
+      "Does this change sign-up, sign-in or anything a customer sees?",
+      "Which customer or deal is asking for it?",
+      "What would we take off the roadmap to ship it?",
+    ],
+    aliases: [
+      "Head of Product",
+      "VP Product",
+      "VP of Product",
+      "Chief Product Officer",
+      "Director of Product",
+      "Group Product Manager",
+    ],
+  },
+  {
     id: "hr-people",
     name: "HR / people operations",
     title: "Owns the employee lifecycle and people-risk cases",
@@ -557,5 +577,113 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
     publicSignals: ["HRIS migration", "Layoffs or rapid hiring"],
     bySize: sizes(shared(["ceo-founder"]), dedicated(), dedicated()),
     evidence: "hypothesis",
+  },
+  {
+    ...base,
+    personaId: "head-of-product",
+    primaryDomainId: null,
+    cluster: "business",
+    orgPlacement: "executive",
+    buyingRoles: ["executive-sponsor", "budget-owner-possible", "influencer", "blocker"],
+    function: "executive",
+    job: "Decide what ships and how customers experience it; sponsors security that customers can see and resists security that costs conversion.",
+    pains: [
+      {
+        pain: "Sign-in friction costs conversion; passkeys succeed more often and sign in faster than traditional MFA",
+        evidence: "sourced",
+        sourceIds: ["src-pain-fido-passkey-index-2026"],
+        relatedCategoryIds: ["ciam"],
+      },
+      {
+        pain: "Data security concerns hold product teams back from getting more out of AI",
+        evidence: "sourced",
+        sourceIds: ["src-pain-atlassian-state-of-product-2026"],
+        relatedCategoryIds: ["ai-governance", "ai-application-security"],
+      },
+      {
+        pain: "Enterprise deals stall when security requirements surface late",
+        evidence: "sourced",
+        sourceIds: ["src-pain-vanta-security-sales-2025"],
+        relatedCategoryIds: ["customer-trust"],
+        relatedUseCaseIds: ["uc-customer-trust"],
+      },
+      {
+        pain: "Enterprise customers ask for SSO, SCIM and audit logs before they will buy",
+        evidence: "hypothesis",
+        relatedCategoryIds: ["ciam"],
+      },
+      {
+        pain: "Shipping AI agents that act for users without a clear way to scope or revoke their access",
+        evidence: "hypothesis",
+        relatedCategoryIds: ["agent-identity", "ciam"],
+        relatedUseCaseIds: ["uc-agent"],
+      },
+    ],
+    triggers: [
+      "Moving upmarket: first enterprise customer asks for SSO, SCIM or audit logs",
+      "Account takeover or fraud spike hits customers",
+      "Launching AI features or agents that act for users",
+      "Rebuilding sign-up or sign-in, or replacing homegrown auth",
+      "A deal lost or delayed on a security review",
+    ],
+    messageToTest:
+      "Show the conversion or deal-velocity gain first; the security improvement is the reason it holds up.",
+    successMeasures: [
+      "Sign-up and sign-in conversion",
+      "Enterprise deals won that required SSO or security features",
+      "Roadmap time spent on identity and security plumbing",
+      "Customer-reported account takeover",
+    ],
+    objections: [
+      "It will add friction to sign-up",
+      "Not on this quarter's roadmap",
+      "Engineering can build what we need",
+    ],
+    disconfirmation: [
+      "Product doesn't own the customer sign-in experience; engineering or growth does",
+      "Purchase is a back-office control customers never see",
+    ],
+    doNotAssume: [
+      "That product leaders hold security budget",
+      "That a Head of Product cares about the control itself rather than its effect on conversion and deals",
+    ],
+    boundary:
+      "In the deal when security changes what customers see or what enterprise buyers require; usually absent for internal controls.",
+    edges: [
+      {
+        toPersonaId: "cto",
+        type: "collides",
+        carries: "Roadmap capacity: features versus security and platform work",
+        qualify: "Who trades a feature for a security fix when both need the same team?",
+        evidence: "hypothesis",
+      },
+      {
+        toPersonaId: "ciso",
+        type: "depends-on",
+        carries: "Security answers that unblock enterprise deals",
+        evidence: "hypothesis",
+      },
+      {
+        toPersonaId: "ceo-founder",
+        type: "escalates-to",
+        carries: "Roadmap trade-offs tied to revenue",
+        evidence: "hypothesis",
+      },
+    ],
+    dealStages: ["discovery", "business-case"],
+    publicSignals: [
+      "Enterprise plan launch or SSO added to pricing page",
+      "AI feature or agent launch",
+      "New CPO or Head of Product announced",
+      "Sign-in or passkey rollout announced",
+    ],
+    bySize: sizes(
+      shared(["ceo-founder", "cto"], "Founder or CTO often owns product"),
+      dedicated(),
+      dedicated("Several product leaders; the one who owns sign-in or the AI feature matters"),
+    ),
+    evidence: "hypothesis",
+    sourceIds: ["src-pain-fido-passkey-index-2026", "src-pain-atlassian-state-of-product-2026", "src-pain-vanta-security-sales-2025"],
+    lastReviewedAt: "2026-12-06",
   },
 ];

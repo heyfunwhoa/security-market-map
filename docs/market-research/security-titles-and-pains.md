@@ -24,7 +24,7 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | CSO | Chief Security Officer | Sometimes physical security or a strategy role |
 | BISO | Business Information Security Officer | Embedded security lead for one business unit, not the company CISO |
 | vCISO | Virtual / fractional CISO | Usually an outside advisor; check who actually decides |
-| CPO | Chief Privacy Officer | Also Chief Product Officer or Chief People Officer |
+| CPO | Chief Privacy Officer | Also Chief Product Officer (head-of-product) or Chief People Officer |
 | HRM | Human risk management | Also human resources management |
 | DevSecOps | Development, security and operations | Overloaded: can mean an AppSec engineer, a platform security engineer, or a DevOps engineer with security duties |
 | CorpSec | Corporate security | Sometimes physical security |
@@ -78,7 +78,7 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | `engineering-manager` Engineering manager | EM | **Mgr:** Engineering Manager; Software Engineering Manager<br>**Dir:** Director of Engineering; Head of Engineering | Security work competes with the roadmap<br>Findings arrive without fix guidance (Latio Tech) |
 | `security-champion` Security champion | — | **IC:** Security Champion<br>**Sr IC:** Senior Security Champion | Developers lose hours a week triaging noisy security findings (Digitalisation World)<br>Security work isn't in the sprint plan<br>No time or training to triage findings |
 | `developer` Software developer | CIAM, SWE | **IC:** Software Engineer; Backend Engineer<br>**Sr IC:** Senior Software Engineer; Staff Software Engineer | Hours lost each week to false positives and duplicate findings (Digitalisation World)<br>Security gates slow shipping |
-| `cto` CTO / VP of engineering | CTO | **VP:** VP of Engineering<br>**C:** CTO; Chief Technology Officer | Security work competes with the product roadmap for the same engineers<br>Security tools that aren't developer-friendly slow delivery (Latio Tech)<br>Enterprise deals need security proof the team can't produce fast |
+| `cto` CTO / VP of engineering | CTO | **VP:** VP of Engineering<br>**C:** CTO; Chief Technology Officer | Security work competes with the product roadmap for the same engineers<br>Security tools that aren't developer-friendly slow delivery (Latio Tech)<br>Engineers lose hours each week triaging false positives and duplicate findings (Digitalisation World)<br>Enterprise deals stall or slip when security proof arrives late (Vanta)<br>AI coding tools and agents reach production systems before anyone sets access rules |
 
 ## IT (2)
 
@@ -101,12 +101,13 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | `cfo` CFO / finance | CFO, FP&A | **IC:** Finance Analyst; FP&A Analyst<br>**Sr IC:** Senior Finance Analyst; Lead Finance Analyst<br>**Mgr:** Finance Manager; FP&A Manager<br>**Dir:** Director of Finance; Head of Finance<br>**VP:** VP of Finance<br>**C:** CFO; Chief Financial Officer | Security spend rising without clear ROI (Socket)<br>Security budgets are mostly flat; under half grew in 2026 (TechTarget)<br>Budget pressure on security teams has leveled off but not reversed (ISC2) |
 | `procurement` Procurement / vendor management | — | **IC:** Procurement Specialist; Sourcing Specialist<br>**Sr IC:** Senior Procurement Specialist; Lead Procurement Specialist<br>**Mgr:** Procurement Manager; Sourcing Manager<br>**Dir:** Director of Procurement; Head of Procurement<br>**VP:** VP of Procurement | Vendor security reviews delay purchases (Whistic)<br>Overlapping vendors and renewals |
 
-## Executive & board (2)
+## Executive & board (3)
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
 | `ceo-founder` CEO / founder | CEO | **C:** CEO; Founder | A single breach now averages millions in cost, more in the U.S. (IBM)<br>Deals stall on customer security reviews<br>Hard to judge how much security is enough |
 | `board-audit-committee` Board / audit or risk committee | — | **C:** Board; Audit committee | Personal accountability for cyber oversight in regulated sectors (Springlex, Hannes Snellman)<br>Cyber oversight is formally assigned to a named board committee and disclosed (RSM US, K&L Gates)<br>Hard to judge security posture from management reports |
+| `head-of-product` Head of Product / Chief Product Officer | — | **Dir:** Director of Product; Head of Product<br>**VP:** VP of Product<br>**C:** Chief Product Officer | Sign-in friction costs conversion; passkeys succeed more often and sign in faster than traditional MFA (FIDO Alliance)<br>Data security concerns hold product teams back from getting more out of AI (Atlassian)<br>Enterprise deals stall when security requirements surface late (Vanta)<br>Enterprise customers ask for SSO, SCIM and audit logs before they will buy<br>Shipping AI agents that act for users without a clear way to scope or revoke their access |
 
 ## People (1)
 

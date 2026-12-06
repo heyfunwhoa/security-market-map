@@ -70,7 +70,7 @@ export const acronymGlossary: AcronymEntry[] = [
   { acronym: "TPRM", expansion: "Third-party risk management", seatIds: ["grc-owner"] },
   { acronym: "VRM", expansion: "Vendor risk management", seatIds: ["grc-owner"] },
   { acronym: "DPO", expansion: "Data Protection Officer", seatIds: ["privacy"] },
-  { acronym: "CPO", expansion: "Chief Privacy Officer", seatIds: ["privacy"], caution: "Also Chief Product Officer or Chief People Officer" },
+  { acronym: "CPO", expansion: "Chief Privacy Officer", seatIds: ["privacy"], caution: "Also Chief Product Officer (head-of-product) or Chief People Officer" },
   { acronym: "SATE", expansion: "Security awareness, training and education", seatIds: ["security-awareness"] },
   { acronym: "HRM", expansion: "Human risk management", seatIds: ["security-awareness"], caution: "Also human resources management" },
 
@@ -214,6 +214,7 @@ export const titleForms: Record<string, TitleForm> = {
   procurement: { stems: ["Procurement", "Sourcing", "Strategic Sourcing", "Purchasing", "Vendor Management"], icNouns: ["Specialist", "Analyst", "Buyer"], levels: allBelowC },
   "legal-counsel": { stems: ["Legal", "Commercial Legal", "Corporate Legal"], icNouns: ["Counsel", "Attorney", "Paralegal"], levels: allBelowC },
   "board-audit-committee": { stems: ["Board", "Audit Committee", "Risk Committee"], icNouns: ["Director", "Member"], levels: ["c-level"] },
+  "head-of-product": { stems: ["Product", "Product Management"], icNouns: [], levels: ["director", "vp", "c-level"] },
   "hr-people": { stems: ["People Operations", "People", "Human Resources", "HR", "HRIS"], icNouns: ["Specialist", "Partner", "Analyst"], levels: [...allBelowC, "c-level"] },
 };
 
