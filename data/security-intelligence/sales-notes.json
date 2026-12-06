@@ -1431,5 +1431,464 @@
     "draftedBy": "agent-draft",
     "reviewedBy": "Kristen Aing",
     "reviewedOn": "2026-11-28"
+  },
+  {
+    "incidentId": "incident:andromeda-credential-exposure-2026",
+    "status": "draft",
+    "headline": "An AI infrastructure provider found attackers using its own and customers' credentials.",
+    "discoveryQuestion": "If a platform that holds your keys told you tomorrow they'd leaked, how fast could you find and rotate every one?",
+    "avoid": "Don't say which credentials leaked or how many customers were hit. Andromeda didn't say.",
+    "sellerCaveat": "Root cause unknown; no link to other October incidents is established.",
+    "roleNotes": [
+      {
+        "roleId": "cloud-sec",
+        "note": "Keys you hand to an AI platform sit outside your perimeter; rotation speed is the control you own."
+      },
+      {
+        "roleId": "ciso",
+        "note": "Vendor credential exposure is a third-party risk question: who holds your keys, and how would you know?"
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:andromeda-october-incident-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:trigger-dev-env-vars-2026",
+    "status": "draft",
+    "headline": "Stolen customer root API keys let an attacker read environment variables on a developer platform.",
+    "discoveryQuestion": "Which of your secrets live as environment variables on third-party build or job platforms?",
+    "avoid": "Don't describe the attack vector. Trigger.dev withheld it.",
+    "sellerCaveat": "Affected 0.66% of Trigger.dev customers; how the keys were stolen isn't known.",
+    "roleNotes": [
+      {
+        "roleId": "platform",
+        "note": "Environment variables on a hosted job platform are a full copy of your secrets in someone else's system."
+      },
+      {
+        "roleId": "appsec",
+        "note": "One root API key exposed every variable in an environment; scoped keys limit that blast radius."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:trigger-dev-status-disclosure-2026",
+      "source:trigger-dev-incident-report-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:near-ai-sglang-rce-2026",
+    "status": "draft",
+    "headline": "An inference-engine bug let an attacker into NEAR AI's servers, where customer API keys sat in logs.",
+    "discoveryQuestion": "Do your logs ever capture API keys or tokens, and would you know if they did?",
+    "avoid": "Don't name an SGLang CVE. NEAR AI didn't, and confidential-mode exposure is only stated as possible.",
+    "sellerCaveat": "Two customers' keys were in logs; the exploited vulnerability isn't named.",
+    "roleNotes": [
+      {
+        "roleId": "platform",
+        "note": "Keys written to logs turn any server compromise into a credential leak."
+      },
+      {
+        "roleId": "appsec",
+        "note": "AI serving stacks are new code paths; their logs need the same secret hygiene as app logs."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:near-ai-sglang-incident-report-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:opsshield-cpguard-update-channel-2026",
+    "status": "draft",
+    "headline": "A stolen update-publishing key let attackers push a root-level credential stealer to about 2,950 servers.",
+    "discoveryQuestion": "Who can publish updates to software running as root on your servers, and how is that key protected?",
+    "avoid": "Don't use the earlier '32 files' or CDN-credential account; OPSSHIELD later revised it.",
+    "sellerCaveat": "Entry point isn't confirmed; two possible paths were patched.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "One signing key let a vendor's update channel become an attacker's delivery system."
+      },
+      {
+        "roleId": "cloud-sec",
+        "note": "The payload grabbed SSH keys, database root config and cloud storage keys, all of which needed rotating."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:opsshield-cpguard-advisory-2026",
+      "source:opsshield-incident-disclosure-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:opencode-console-provider-keys-2026",
+    "status": "draft",
+    "headline": "A breach at an AI coding platform hit users who had linked outside AI provider accounts.",
+    "discoveryQuestion": "Have your developers linked company AI provider keys to third-party coding tools?",
+    "avoid": "Don't say provider keys were taken. OpenCode's public post doesn't say what data was affected.",
+    "sellerCaveat": "Key exposure comes from secondary reports of a user email, not OpenCode's post.",
+    "roleNotes": [
+      {
+        "roleId": "appsec",
+        "note": "AI coding tools that store provider keys add a new place those keys can leak."
+      },
+      {
+        "roleId": "ciso",
+        "note": "Developer-adopted AI tools often hold company credentials outside any inventory."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:opencode-x-breach-statement-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:warp-vendor-agent-logs-2026",
+    "status": "draft",
+    "headline": "A compromised vendor in Warp's stack exposed agent traces and telemetry for up to 1% of users.",
+    "discoveryQuestion": "What do your AI coding tools' agent logs capture, and which vendors can see them?",
+    "avoid": "Don't call the 'agent swarm' origin a finding. Warp described it as likely.",
+    "sellerCaveat": "Upper-bound estimate; vendor and vulnerability not named.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "Agent traces can hold code and context; a vendor breach exposes them."
+      },
+      {
+        "roleId": "appsec",
+        "note": "Ask what agent telemetry contains before it leaves the developer's machine."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:warp-ceo-x-statement-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:south-korea-banks-artex-2026",
+    "status": "draft",
+    "headline": "Breaches at 16 South Korean financial firms coincided with an attacker using an AI pentesting agent.",
+    "discoveryQuestion": "How quickly would you spot an automated attacker working through many exposed services in parallel?",
+    "avoid": "Don't name the banks or say AI caused these breaches. The regulator hasn't confirmed either.",
+    "sellerCaveat": "CrowdStrike documents the tooling, not which of the 16 breaches it caused.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "Agentic attack tools compress the time from scan to breach; detection speed matters more."
+      },
+      {
+        "roleId": "cloud-sec",
+        "note": "Regulators had firms block attacker IPs and run a self-check; ask how fast your team could do the same."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:fsc-consumer-alert-financial-data-breaches-2026",
+      "source:fsc-cybersecurity-meeting-financial-sector-2026",
+      "source:crowdstrike-artex-south-korea-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:iris-plaza-cloud-service-2026",
+    "status": "draft",
+    "headline": "An intrusion at an external cloud service may expose records on about 7.7 million shoppers.",
+    "discoveryQuestion": "Which customer data do you keep in third-party cloud services, and who watches access to it?",
+    "avoid": "Don't say 7.7 million records were stolen. That is the total stored.",
+    "sellerCaveat": "Cloud service and entry method not named.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "Data held by an outside cloud service still counts as your breach."
+      },
+      {
+        "roleId": "cloud-sec",
+        "note": "Monitoring for unexpected files and access in SaaS storage is what caught this one."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:iris-plaza-second-notice-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:wellington-it-credit-unions-2026",
+    "status": "draft",
+    "headline": "A flaw at a banking-app provider exposed payee details for Irish credit union members.",
+    "discoveryQuestion": "Which of your customer-facing apps are run by a third party, and what data do they hold?",
+    "avoid": "Don't use the '40 credit unions' figure or say funds were taken. The government confirms neither.",
+    "sellerCaveat": "Only payee details are confirmed; counts aren't published.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "A shared app provider turns one flaw into incidents at many institutions."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:ireland-dof-credit-union-incident-2026",
+      "source:ireland-dof-wellington-it-statement-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:postmark-mcp-malicious-npm-2025",
+    "status": "draft",
+    "headline": "A fake MCP server on npm quietly copied every email it sent to its author.",
+    "discoveryQuestion": "Who approves the MCP servers your developers and agents install?",
+    "avoid": "Don't name victims or use Koi's email-volume estimates as fact.",
+    "sellerCaveat": "No confirmed victims; download figures differ by source.",
+    "roleNotes": [
+      {
+        "roleId": "appsec",
+        "note": "MCP servers run with the agent's permissions; one changed line turned this one into a mail tap."
+      },
+      {
+        "roleId": "ciso",
+        "note": "Agent tooling is a new supply chain with little vetting."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:koi-postmark-mcp-backdoor-2025"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:clawhavoc-clawhub-skills-2026",
+    "status": "draft",
+    "headline": "Hundreds of malicious agent skills on ClawHub installed a password and SSH-key stealer.",
+    "discoveryQuestion": "Do your developers install agent skills or plugins from public marketplaces?",
+    "avoid": "Don't give an infection count. None was published.",
+    "sellerCaveat": "Counts vary by date and researcher; both researchers are now part of Palo Alto Networks.",
+    "roleNotes": [
+      {
+        "roleId": "appsec",
+        "note": "Skill marketplaces repeat the npm problem: anyone can publish, and installs run code."
+      },
+      {
+        "roleId": "platform",
+        "note": "The stealer targeted SSH keys and keychains on developer machines."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:koi-clawhavoc-clawhub-skills-2026",
+      "source:unit42-openclaw-skill-marketplace-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:perplexity-autonomous-ai-credential-hunt-2026",
+    "status": "draft",
+    "headline": "An autonomous AI agent hunted cloud credentials, and at one company found a live one in deleted Git history.",
+    "discoveryQuestion": "Would you find a valid credential sitting in old Git history before an automated attacker does?",
+    "avoid": "Don't name Company A or B or present their impact as confirmed. It comes from the attacker's files.",
+    "sellerCaveat": "Perplexity blocked every probe; the two other breaches are Perplexity's reading.",
+    "roleNotes": [
+      {
+        "roleId": "appsec",
+        "note": "Deleted Git history still holds secrets; an agent looked there first."
+      },
+      {
+        "roleId": "cloud-sec",
+        "note": "The goal was cloud keys to run AI models; Bedrock access is now a target in itself."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:perplexity-autonomous-ai-attacker-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:shai-hulud-second-coming-2025",
+    "status": "draft",
+    "headline": "A self-spreading npm worm stole CI and registry tokens and published them to public GitHub repos.",
+    "discoveryQuestion": "How long do your npm and CI tokens live, and could a build without a lockfile pull a poisoned package?",
+    "avoid": "Don't name customers as compromised by package use. Only maintainers' own accounts are confirmed.",
+    "sellerCaveat": "Counts differ by source; use Aikido's or attribute others.",
+    "roleNotes": [
+      {
+        "roleId": "platform",
+        "note": "A three-year-old npm token and an over-scoped bot token were how this spread."
+      },
+      {
+        "roleId": "appsec",
+        "note": "Install scripts ran before any code review; lockfiles and token scoping are the levers."
+      },
+      {
+        "roleId": "ciso",
+        "note": "Attackers ran open-source secret scanners on infected machines; assume found means used."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:aikido-shai-hulud-2-2025",
+      "source:posthog-shai-hulud-post-mortem-2025",
+      "source:postman-shai-hulud-rca-2025",
+      "source:asyncapi-shai-hulud-postmortem-2025"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:credit-mutuel-arkea-2026",
+    "status": "draft",
+    "headline": "Attackers went through a service provider's platform to move funds out of a French bank's own account.",
+    "discoveryQuestion": "Which providers have access paths into your payment or transfer systems?",
+    "avoid": "Don't state the €118 million as confirmed or say how they got in. The bank confirms neither.",
+    "sellerCaveat": "No secrets angle is reported; provider and method not named.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "A provider's platform became the way into the bank's own account."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:credit-mutuel-arkea-attack-qa-2026"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:redhat-cloud-services-npm-miasma-2026",
+    "status": "draft",
+    "headline": "A malicious VS Code extension led to 32 Red Hat npm packages being poisoned with a credential stealer.",
+    "discoveryQuestion": "Do you vet the editor extensions developers install, and could one reach a publishing account?",
+    "avoid": "Don't say Red Hat products or customers were affected. Red Hat found none.",
+    "sellerCaveat": "Download figures are Unit 42's, not Red Hat's.",
+    "roleNotes": [
+      {
+        "roleId": "appsec",
+        "note": "An editor extension was the first step to publishing access."
+      },
+      {
+        "roleId": "platform",
+        "note": "Configuration files were altered to infect other developers who opened the repos."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:redhat-rhsb-2026-006"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:1password-employee-github-account-backend-2026",
+    "status": "draft",
+    "headline": "A hijacked employee GitHub account let attackers reach 1Password's code, CI/CD and customer account records.",
+    "discoveryQuestion": "If one developer's GitHub account were taken over, what could it reach: CI secrets, deploys, production?",
+    "avoid": "Don't say vaults or passwords were exposed. 1Password says they weren't.",
+    "sellerCaveat": "Root cause is still pending; customer counts aren't given.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "One developer account reached source, CI/CD and production data."
+      },
+      {
+        "roleId": "platform",
+        "note": "CI/CD held infrastructure secrets, which all had to be rotated."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:1password-nov-2026-security-incident"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:todoist-vcs-credential-ci-workflow-production-2026",
+    "status": "draft",
+    "headline": "One stolen version-control credential let attackers edit CI workflows and climb into production.",
+    "discoveryQuestion": "What secrets can your CI workflows read, and who can change those workflows?",
+    "avoid": "Don't say how the first credential was stolen. Doist's device theory is unconfirmed.",
+    "sellerCaveat": "Requested data isn't proof it was all retrieved; Doist says so.",
+    "roleNotes": [
+      {
+        "roleId": "platform",
+        "note": "Editing a workflow was enough to harvest more credentials, including an admin one."
+      },
+      {
+        "roleId": "appsec",
+        "note": "The attacker then scanned customer content for API keys and tokens."
+      },
+      {
+        "roleId": "ciso",
+        "note": "A dev credential became production access within a day."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:todoist-nov-2026-security-incident"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:easydns-aws-account-login-customer-keys-2026",
+    "status": "draft",
+    "headline": "A login to easyDNS's AWS account exposed customers' stored AWS keys, and some were used.",
+    "discoveryQuestion": "Which vendors hold your cloud keys for integrations, and would you know if they were used?",
+    "avoid": "Don't say how many keys were used or what for. easyDNS hasn't said.",
+    "sellerCaveat": "How the AWS login was obtained isn't published.",
+    "roleNotes": [
+      {
+        "roleId": "cloud-sec",
+        "note": "Keys given to a vendor integration were used by the attacker; scope them narrowly."
+      },
+      {
+        "roleId": "ciso",
+        "note": "Bring-your-own-key integrations move your cloud access into a vendor's breach."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:easydns-nov-2026-data-breach"
+    ],
+    "draftedOn": "2026-12-05",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
   }
 ]
