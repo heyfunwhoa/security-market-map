@@ -179,6 +179,7 @@ import { events, products, vendors } from "./data/market";
 import { personas } from "./data/personas";
 import { personaProfiles } from "./data/persona-profiles";
 import { personaSources } from "./data/persona-sources";
+import { complianceFrameworkSources } from "./data/compliance-frameworks";
 import { stakeholderProfiles, stakeholders } from "./data/stakeholders";
 import { segmentOverlays } from "./data/company-segments";
 import { fieldNotes } from "./data/field-notes";
@@ -570,6 +571,7 @@ function parseCatalog(): Catalog {
         ...expandedSources,
         ...developerEndpointSources,
         ...personaSources,
+        ...complianceFrameworkSources,
         ...categoryFillSources,
         ...gapBatch2Sources,
         ...bayGhosteyeSources,

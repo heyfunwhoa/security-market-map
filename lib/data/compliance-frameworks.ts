@@ -1,0 +1,658 @@
+import type { Source } from "../schema";
+
+/**
+ * Compliance framework registry: a separate, vendor-agnostic layer that names each law, regulation,
+ * certifiable standard, attestation or voluntary framework once, cites its publisher, and links it to
+ * seats, categories and segments that already exist in the catalog.
+ *
+ * Boundaries:
+ * - A framework names controls and duties, never products. Linking a category means the category
+ *   addresses some of the framework's controls, not that any vendor is "compliant".
+ * - `seats` says who usually carries the framework inside a company. Only links whose evidence is
+ *   "sourced" come from rule text that names the role; the rest are hypotheses to test in discovery.
+ * - Segments keep their free-text `frameworks`; `aliases` here resolve those strings to one record.
+ *   Identity requirements stay in lib/data/company-segments.ts with their own rule citations.
+ */
+
+export type FrameworkKind =
+  | "law-regulation"
+  | "certifiable-standard"
+  | "attestation"
+  | "government-program"
+  | "voluntary-framework"
+  | "practice-framework";
+
+export type FrameworkObligation = "mandatory-if-in-scope" | "contractual" | "voluntary";
+
+export type FrameworkSeatRole = "accountable" | "responsible" | "consulted" | "evidence";
+
+export type FrameworkSeatLink = {
+  seatId: string;
+  role: FrameworkSeatRole;
+  evidence: "sourced" | "hypothesis";
+  sourceIds?: string[];
+  note?: string;
+};
+
+export type ComplianceFramework = {
+  id: string;
+  name: string;
+  shortName: string;
+  kind: FrameworkKind;
+  obligation: FrameworkObligation;
+  issuer: string;
+  jurisdiction: string;
+  version?: string;
+  appliesTo: string;
+  /** Free-text names used elsewhere in the catalog that mean this framework. */
+  aliases: string[];
+  seats: FrameworkSeatLink[];
+  /**
+   * NIST CSF 2.0 Categories this framework's requirements mostly fall under. Editorial and coarse; it
+   * is the shared control vocabulary, not an official NIST mapping. For control-level crosswalks use
+   * NIST's informative references.
+   */
+  csfCategoryIds: string[];
+  categoryIds: string[];
+  relatedFrameworkIds: string[];
+  /** Primary or near-primary sources for the framework itself. */
+  sourceIds: string[];
+};
+
+/** NIST CSF 2.0 Core Categories (CSWP 29, Appendix A). Shared control vocabulary for the registry. */
+export const csfCategories: { id: string; name: string }[] = [
+  { id: "GV.OC", name: "Organizational Context" },
+  { id: "GV.RM", name: "Risk Management Strategy" },
+  { id: "GV.RR", name: "Roles, Responsibilities, and Authorities" },
+  { id: "GV.PO", name: "Policy" },
+  { id: "GV.OV", name: "Oversight" },
+  { id: "GV.SC", name: "Cybersecurity Supply Chain Risk Management" },
+  { id: "ID.AM", name: "Asset Management" },
+  { id: "ID.RA", name: "Risk Assessment" },
+  { id: "ID.IM", name: "Improvement" },
+  { id: "PR.AA", name: "Identity Management, Authentication, and Access Control" },
+  { id: "PR.AT", name: "Awareness and Training" },
+  { id: "PR.DS", name: "Data Security" },
+  { id: "PR.PS", name: "Platform Security" },
+  { id: "PR.IR", name: "Technology Infrastructure Resilience" },
+  { id: "DE.CM", name: "Continuous Monitoring" },
+  { id: "DE.AE", name: "Adverse Event Analysis" },
+  { id: "RS.MA", name: "Incident Management" },
+  { id: "RS.AN", name: "Incident Analysis" },
+  { id: "RS.CO", name: "Incident Response Reporting and Communication" },
+  { id: "RS.MI", name: "Incident Mitigation" },
+  { id: "RC.RP", name: "Incident Recovery Plan Execution" },
+  { id: "RC.CO", name: "Incident Recovery Communication" },
+];
+
+const RETRIEVED = "2026-12-06";
+
+/** Sources added for frameworks that had no citation in the catalog yet. Each was opened on RETRIEVED. */
+export const complianceFrameworkSources: Source[] = [
+  {
+    id: "src-fw-nist-csf-2",
+    title: "The NIST Cybersecurity Framework (CSF) 2.0 (NIST CSWP 29)",
+    url: "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+    canonicalUrl: "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+    publisher: "National Institute of Standards and Technology",
+    sourceType: "standard",
+    publishedAt: "2024-02-26",
+    retrievedAt: RETRIEVED,
+    volatility: "stable",
+    excerpt: "CSF 2.0 gives industry, government and other organizations high-level cybersecurity outcomes for managing cybersecurity risk; it does not prescribe how to achieve them.",
+  },
+  {
+    id: "src-fw-iso-27001-2022",
+    title: "ISO/IEC 27001:2022 Information security management systems — Requirements",
+    url: "https://www.iso.org/standard/27001",
+    canonicalUrl: "https://www.iso.org/standard/27001",
+    publisher: "International Organization for Standardization",
+    sourceType: "standard",
+    publishedAt: "2022-10-25",
+    retrievedAt: RETRIEVED,
+    volatility: "stable",
+    excerpt: "Requirements for establishing, implementing, maintaining and continually improving an information security management system; organizations can be certified against it.",
+  },
+  {
+    id: "src-fw-aicpa-soc-2",
+    title: "AICPA & CIMA — SOC 2 (System and Organization Controls)",
+    url: "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    canonicalUrl: "https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2",
+    publisher: "AICPA & CIMA",
+    sourceType: "standard",
+    publishedAt: null,
+    retrievedAt: RETRIEVED,
+    volatility: "stable",
+    excerpt: "SOC engagements are examinations of controls at a service organization performed by CPAs; SOC 2 reports on the Trust Services Criteria for security, availability, processing integrity, confidentiality and privacy.",
+  },
+  {
+    id: "src-fw-nist-ai-rmf",
+    title: "NIST AI Risk Management Framework",
+    url: "https://www.nist.gov/itl/ai-risk-management-framework",
+    canonicalUrl: "https://www.nist.gov/itl/ai-risk-management-framework",
+    publisher: "National Institute of Standards and Technology",
+    sourceType: "standard",
+    publishedAt: "2023-01-26",
+    retrievedAt: RETRIEVED,
+    volatility: "moderate",
+    excerpt: "AI RMF 1.0 was released January 26, 2023, with a companion playbook and roadmap, to help organizations manage risks of AI systems and promote trustworthy AI.",
+  },
+  {
+    id: "src-fw-iso-42001-2023",
+    title: "ISO/IEC 42001:2023 Information technology — Artificial intelligence — Management system",
+    url: "https://www.iso.org/standard/42001",
+    canonicalUrl: "https://www.iso.org/standard/42001",
+    publisher: "International Organization for Standardization",
+    sourceType: "standard",
+    publishedAt: "2023-12-18",
+    retrievedAt: RETRIEVED,
+    volatility: "stable",
+    excerpt: "First international standard for AI management systems: requirements for establishing, implementing, maintaining and improving an AI management system.",
+  },
+  {
+    id: "src-fw-fedramp-44usc3607",
+    title: "44 U.S.C. 3607, Definitions (FedRAMP Authorization Act)",
+    url: "https://uscode.house.gov/us/usc/t44/s3607/",
+    canonicalUrl: "https://uscode.house.gov/us/usc/t44/s3607/",
+    publisher: "Office of the Law Revision Counsel, U.S. House of Representatives",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: RETRIEVED,
+    volatility: "stable",
+    excerpt: "Defines FedRAMP as the Federal Risk and Authorization Management Program established under section 3608, and a FedRAMP authorization as a certification that a cloud product or service has completed the FedRAMP authorization process.",
+  },
+  {
+    id: "src-fw-gdpr-2016-679",
+    title: "Regulation (EU) 2016/679 (General Data Protection Regulation)",
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    canonicalUrl: "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    publisher: "European Union (EUR-Lex)",
+    sourceType: "official_docs",
+    publishedAt: "2016-05-04",
+    retrievedAt: RETRIEVED,
+    volatility: "stable",
+    excerpt: "Applies from May 25, 2018 to processing of personal data in the EU and of people in the EU; controllers and processors must implement appropriate technical and organizational measures and are accountable for compliance.",
+  },
+];
+
+const s = (seatId: string, role: FrameworkSeatRole, sourceIds: string[], note?: string): FrameworkSeatLink => ({
+  seatId,
+  role,
+  evidence: "sourced",
+  sourceIds,
+  ...(note ? { note } : {}),
+});
+const h = (seatId: string, role: FrameworkSeatRole, note?: string): FrameworkSeatLink => ({
+  seatId,
+  role,
+  evidence: "hypothesis",
+  ...(note ? { note } : {}),
+});
+
+export const complianceFrameworks: ComplianceFramework[] = [
+  // ── Voluntary and certifiable baselines ─────────────────────────
+  {
+    id: "nist-csf-2",
+    name: "NIST Cybersecurity Framework 2.0",
+    shortName: "NIST CSF 2.0",
+    kind: "voluntary-framework",
+    obligation: "voluntary",
+    issuer: "NIST",
+    jurisdiction: "United States (used globally)",
+    version: "2.0 (2024)",
+    appliesTo: "Any organization; outcome-based, not a control checklist.",
+    aliases: ["NIST CSF", "NIST CSF 2.0"],
+    seats: [h("ciso", "accountable"), h("grc-owner", "responsible"), h("board-audit-committee", "consulted", "Common board reporting frame"), h("enterprise-risk", "consulted")],
+    csfCategoryIds: ["GV.OC", "GV.RM", "GV.RR", "GV.PO", "GV.OV", "GV.SC", "ID.AM", "ID.RA", "ID.IM", "PR.AA", "PR.AT", "PR.DS", "PR.PS", "PR.IR", "DE.CM", "DE.AE", "RS.MA", "RS.AN", "RS.CO", "RS.MI", "RC.RP", "RC.CO"],
+    categoryIds: ["grc-controls"],
+    relatedFrameworkIds: ["nist-800-53", "iso-27001", "cis-controls"],
+    sourceIds: ["src-fw-nist-csf-2"],
+  },
+  {
+    id: "iso-27001",
+    name: "ISO/IEC 27001:2022",
+    shortName: "ISO 27001",
+    kind: "certifiable-standard",
+    obligation: "contractual",
+    issuer: "ISO/IEC",
+    jurisdiction: "International",
+    version: "2022",
+    appliesTo: "Organizations that want a certified information security management system, often because customers ask.",
+    aliases: ["ISO 27001", "ISO/IEC 27001"],
+    seats: [h("grc-owner", "responsible"), h("ciso", "accountable"), h("internal-audit", "evidence", "Internal audit of the ISMS is a standard requirement; certification audit is external"), h("revenue-leader", "consulted", "Often driven by customer demand")],
+    csfCategoryIds: ["GV.RM", "GV.PO", "GV.RR", "ID.RA", "ID.IM", "PR.AA", "PR.DS"],
+    categoryIds: ["grc-controls", "customer-trust"],
+    relatedFrameworkIds: ["soc-2", "nist-csf-2"],
+    sourceIds: ["src-fw-iso-27001-2022"],
+  },
+  {
+    id: "soc-2",
+    name: "SOC 2 examination (AICPA Trust Services Criteria)",
+    shortName: "SOC 2",
+    kind: "attestation",
+    obligation: "contractual",
+    issuer: "AICPA",
+    jurisdiction: "United States (used globally)",
+    appliesTo: "Service organizations whose customers need assurance over their controls; performed by a CPA firm.",
+    aliases: ["SOC 2"],
+    seats: [h("grc-owner", "responsible"), h("cto", "consulted"), h("revenue-leader", "consulted", "Usually requested in enterprise deals"), h("cfo", "consulted", "Pays the audit firm")],
+    csfCategoryIds: ["GV.PO", "GV.OV", "PR.AA", "PR.DS", "DE.CM", "RS.MA"],
+    categoryIds: ["grc-controls", "customer-trust"],
+    relatedFrameworkIds: ["iso-27001"],
+    sourceIds: ["src-fw-aicpa-soc-2"],
+  },
+  {
+    id: "cis-controls",
+    name: "CIS Critical Security Controls",
+    shortName: "CIS Controls",
+    kind: "practice-framework",
+    obligation: "voluntary",
+    issuer: "Center for Internet Security",
+    jurisdiction: "International",
+    appliesTo: "Any organization wanting a prioritized control set.",
+    aliases: ["CIS Controls"],
+    seats: [h("it-security", "responsible"), h("grc-owner", "consulted")],
+    csfCategoryIds: ["ID.AM", "PR.AA", "PR.PS", "DE.CM", "RS.MA"],
+    categoryIds: ["grc-controls", "security-asset-management", "endpoint-security"],
+    relatedFrameworkIds: ["nist-csf-2"],
+    sourceIds: ["src-persona-cis-controls"],
+  },
+  {
+    id: "nist-800-53",
+    name: "NIST SP 800-53 Rev. 5 Security and Privacy Controls",
+    shortName: "NIST 800-53",
+    kind: "government-program",
+    obligation: "mandatory-if-in-scope",
+    issuer: "NIST",
+    jurisdiction: "United States federal systems (used as a control catalog elsewhere)",
+    version: "Rev. 5, release 5.2.0",
+    appliesTo: "Federal information systems and their providers; FedRAMP baselines build on it.",
+    aliases: ["NIST SP 800-53", "NIST 800-53"],
+    seats: [h("grc-owner", "responsible"), h("ciso", "accountable")],
+    csfCategoryIds: ["GV.PO", "ID.RA", "PR.AA", "PR.DS", "PR.PS", "DE.CM", "RS.MA", "GV.SC"],
+    categoryIds: ["grc-controls"],
+    relatedFrameworkIds: ["fedramp", "nist-800-171", "nist-csf-2"],
+    sourceIds: ["src-nist-sp800-53-r520-changes"],
+  },
+  // ── U.S. government and defense ─────────────────────────────────
+  {
+    id: "fedramp",
+    name: "Federal Risk and Authorization Management Program",
+    shortName: "FedRAMP",
+    kind: "government-program",
+    obligation: "mandatory-if-in-scope",
+    issuer: "GSA (FedRAMP Authorization Act, 44 U.S.C. 3607–3616)",
+    jurisdiction: "United States federal agencies",
+    appliesTo: "Cloud products and services sold to U.S. federal agencies.",
+    aliases: ["FedRAMP"],
+    seats: [h("grc-owner", "responsible"), h("cto", "consulted"), h("revenue-leader", "consulted", "Gate to public-sector deals")],
+    csfCategoryIds: ["GV.OV", "PR.AA", "DE.CM", "RS.MA"],
+    categoryIds: ["grc-controls", "customer-trust"],
+    relatedFrameworkIds: ["nist-800-53"],
+    sourceIds: ["src-fw-fedramp-44usc3607"],
+  },
+  {
+    id: "nist-800-171",
+    name: "NIST SP 800-171 Protecting Controlled Unclassified Information",
+    shortName: "NIST 800-171",
+    kind: "government-program",
+    obligation: "mandatory-if-in-scope",
+    issuer: "NIST",
+    jurisdiction: "United States (non-federal systems handling CUI)",
+    appliesTo: "Contractors and others holding controlled unclassified information, including colleges receiving CUI.",
+    aliases: ["NIST SP 800-171", "NIST 800-171"],
+    seats: [h("grc-owner", "responsible"), h("it-security", "responsible"), h("identity-security", "responsible", "Access control and MFA requirements")],
+    csfCategoryIds: ["PR.AA", "PR.DS", "PR.AT", "DE.CM", "RS.MA"],
+    categoryIds: ["workforce-identity", "pam", "grc-controls"],
+    relatedFrameworkIds: ["cmmc", "nist-800-53"],
+    sourceIds: ["src-reg-nist-800-171r2"],
+  },
+  {
+    id: "cmmc",
+    name: "Cybersecurity Maturity Model Certification (32 CFR 170) and DFARS clauses",
+    shortName: "CMMC",
+    kind: "law-regulation",
+    obligation: "contractual",
+    issuer: "U.S. Department of Defense",
+    jurisdiction: "U.S. defense industrial base",
+    appliesTo: "Defense contractors handling federal contract information or CUI; phased into DoD solicitations.",
+    aliases: ["CMMC", "CMMC (32 CFR 170)", "DFARS"],
+    seats: [h("grc-owner", "responsible"), h("ciso", "accountable"), h("ceo-founder", "accountable", "Senior official affirms compliance at small contractors")],
+    csfCategoryIds: ["PR.AA", "PR.DS", "DE.CM", "GV.OV"],
+    categoryIds: ["grc-controls", "workforce-identity"],
+    relatedFrameworkIds: ["nist-800-171"],
+    sourceIds: ["src-seg-cmmc-program-rule", "src-seg-cmmc-dfars-rule"],
+  },
+  {
+    id: "cjis",
+    name: "FBI CJIS Security Policy",
+    shortName: "CJIS",
+    kind: "government-program",
+    obligation: "mandatory-if-in-scope",
+    issuer: "FBI Criminal Justice Information Services Division",
+    jurisdiction: "U.S. agencies and contractors accessing CJI",
+    appliesTo: "State and local agencies and their contractors that access criminal justice information.",
+    aliases: ["FBI CJIS Security Policy", "CJIS"],
+    seats: [h("cio", "accountable"), h("identity-security", "responsible"), h("it-operations", "responsible")],
+    csfCategoryIds: ["PR.AA", "PR.DS"],
+    categoryIds: ["workforce-identity"],
+    relatedFrameworkIds: [],
+    sourceIds: ["src-reg-nist-ir-8523-cjis-mfa"],
+  },
+  {
+    id: "sec-cyber-disclosure",
+    name: "SEC cybersecurity disclosure rules (Form 8-K Item 1.05, Regulation S-K Item 106)",
+    shortName: "SEC cyber rules",
+    kind: "law-regulation",
+    obligation: "mandatory-if-in-scope",
+    issuer: "U.S. Securities and Exchange Commission",
+    jurisdiction: "U.S. public companies",
+    appliesTo: "SEC registrants: incident disclosure within four business days of a materiality determination, plus annual risk management and governance disclosure.",
+    aliases: ["SEC cybersecurity disclosure rules", "SEC cyber rules"],
+    seats: [
+      h("legal-counsel", "responsible", "Materiality and filings"),
+      h("ciso", "responsible"),
+      h("board-audit-committee", "accountable", "Item 106 describes board oversight"),
+      h("communications", "consulted"),
+      h("cfo", "consulted"),
+    ],
+    csfCategoryIds: ["GV.OV", "GV.RR", "RS.CO"],
+    categoryIds: ["grc-controls", "dfir-collection"],
+    relatedFrameworkIds: [],
+    sourceIds: ["src-seg-sec-cyber-rule"],
+  },
+  // ── Industry regulation ─────────────────────────────────────────
+  {
+    id: "pci-dss",
+    name: "PCI Data Security Standard",
+    shortName: "PCI DSS",
+    kind: "certifiable-standard",
+    obligation: "contractual",
+    issuer: "PCI Security Standards Council",
+    jurisdiction: "International (card brands)",
+    version: "v4.0.1",
+    appliesTo: "Merchants and service providers that store, process or transmit payment card data.",
+    aliases: ["PCI DSS", "PCI DSS v4.0.1"],
+    seats: [h("grc-owner", "responsible"), h("identity-security", "responsible", "Requirement 8 authentication"), h("cfo", "consulted", "Card brand and acquirer relationship")],
+    csfCategoryIds: ["PR.AA", "PR.DS", "PR.PS", "DE.CM", "ID.RA"],
+    categoryIds: ["workforce-identity", "pam", "client-side-web-security"],
+    relatedFrameworkIds: [],
+    sourceIds: ["src-reg-pci-faq-842"],
+  },
+  {
+    id: "hipaa-security",
+    name: "HIPAA Security Rule (45 CFR Part 164, Subpart C)",
+    shortName: "HIPAA Security Rule",
+    kind: "law-regulation",
+    obligation: "mandatory-if-in-scope",
+    issuer: "U.S. Department of Health and Human Services",
+    jurisdiction: "United States",
+    appliesTo: "Covered entities and business associates handling electronic protected health information.",
+    aliases: ["HIPAA Security Rule", "HIPAA"],
+    seats: [s("ciso", "accountable", ["src-seg-hipaa-164308"], "Designated security official (164.308(a)(2))"), h("privacy", "consulted"), h("identity-security", "responsible", "Access control (164.312)")],
+    csfCategoryIds: ["GV.RR", "ID.RA", "PR.AA", "PR.DS", "RS.MA"],
+    categoryIds: ["workforce-identity", "data-access-governance"],
+    relatedFrameworkIds: [],
+    sourceIds: ["src-reg-hipaa-164312", "src-seg-hipaa-164308"],
+  },
+  {
+    id: "glba-safeguards",
+    name: "FTC Safeguards Rule (16 CFR Part 314, GLBA)",
+    shortName: "GLBA Safeguards Rule",
+    kind: "law-regulation",
+    obligation: "mandatory-if-in-scope",
+    issuer: "U.S. Federal Trade Commission",
+    jurisdiction: "United States",
+    appliesTo: "Non-bank financial institutions, including Title IV colleges and universities.",
+    aliases: ["GLBA Safeguards Rule", "GLBA"],
+    seats: [s("ciso", "accountable", ["src-reg-glba-safeguards-3144"], "Qualified Individual (314.4(a))"), h("internal-audit", "evidence"), h("identity-security", "responsible", "MFA (314.4(c)(5))")],
+    csfCategoryIds: ["GV.RR", "ID.RA", "PR.AA", "PR.DS", "GV.SC", "RS.MA"],
+    categoryIds: ["workforce-identity", "grc-controls"],
+    relatedFrameworkIds: ["nydfs-500"],
+    sourceIds: ["src-reg-glba-safeguards-3144", "src-reg-fsa-glba-enforcement"],
+  },
+  {
+    id: "nydfs-500",
+    name: "23 NYCRR Part 500 (NYDFS Cybersecurity Regulation)",
+    shortName: "NYDFS Part 500",
+    kind: "law-regulation",
+    obligation: "mandatory-if-in-scope",
+    issuer: "New York State Department of Financial Services",
+    jurisdiction: "New York",
+    appliesTo: "Banks, insurers and other financial services firms licensed by NYDFS.",
+    aliases: ["23 NYCRR 500", "NYDFS Part 500"],
+    seats: [s("ciso", "accountable", ["src-seg-nydfs-500"], "Named CISO"), h("board-audit-committee", "accountable"), h("pam-owner", "responsible", "Privileged access monitoring (500.7)"), h("identity-security", "responsible", "MFA (500.12)")],
+    csfCategoryIds: ["GV.RR", "GV.OV", "PR.AA", "DE.CM", "RS.CO"],
+    categoryIds: ["pam", "workforce-identity", "iga"],
+    relatedFrameworkIds: ["glba-safeguards"],
+    sourceIds: ["src-reg-nydfs-part500", "src-seg-nydfs-500"],
+  },
+  {
+    id: "nerc-cip",
+    name: "NERC Critical Infrastructure Protection standards",
+    shortName: "NERC CIP",
+    kind: "law-regulation",
+    obligation: "mandatory-if-in-scope",
+    issuer: "NERC (FERC-approved)",
+    jurisdiction: "North American bulk electric system",
+    appliesTo: "Entities that own or operate bulk electric system cyber assets.",
+    aliases: ["NERC CIP"],
+    seats: [h("ot-security", "responsible"), h("grc-owner", "responsible"), h("pam-owner", "responsible", "Interactive remote access (CIP-005)")],
+    csfCategoryIds: ["GV.RR", "ID.AM", "PR.AA", "PR.IR", "DE.CM"],
+    categoryIds: ["ot-security", "pam", "iga"],
+    relatedFrameworkIds: ["isa-iec-62443"],
+    sourceIds: ["src-seg-nerc-cip-003", "src-reg-nerc-cip-005-7"],
+  },
+  {
+    id: "isa-iec-62443",
+    name: "ISA/IEC 62443 series (industrial automation and control systems security)",
+    shortName: "ISA/IEC 62443",
+    kind: "certifiable-standard",
+    obligation: "voluntary",
+    issuer: "ISA / IEC",
+    jurisdiction: "International",
+    appliesTo: "Asset owners, integrators and suppliers of industrial automation and control systems.",
+    aliases: ["ISA/IEC 62443", "IEC 62443"],
+    seats: [h("ot-security", "responsible"), h("procurement", "consulted", "Supplier requirements")],
+    csfCategoryIds: ["ID.AM", "PR.PS", "PR.IR", "GV.SC"],
+    categoryIds: ["ot-security"],
+    relatedFrameworkIds: ["nerc-cip"],
+    sourceIds: ["src-persona-isagca-62443-cisa"],
+  },
+  // ── EU ──────────────────────────────────────────────────────────
+  {
+    id: "dora",
+    name: "Digital Operational Resilience Act (Regulation (EU) 2022/2554)",
+    shortName: "DORA",
+    kind: "law-regulation",
+    obligation: "mandatory-if-in-scope",
+    issuer: "European Union",
+    jurisdiction: "EU",
+    appliesTo: "EU financial entities and their critical ICT third-party providers.",
+    aliases: ["DORA"],
+    seats: [s("board-audit-committee", "accountable", ["src-seg-dora-article-5"], "Management body bears ultimate responsibility (Article 5)"), h("ciso", "responsible"), h("procurement", "responsible", "ICT third-party register")],
+    csfCategoryIds: ["GV.OV", "GV.SC", "PR.IR", "RS.CO", "RC.RP"],
+    categoryIds: ["grc-controls", "third-party-risk", "cyber-recovery"],
+    relatedFrameworkIds: ["nis2"],
+    sourceIds: ["src-seg-dora-article-5", "src-reg-dora-rts-2024-1774"],
+  },
+  {
+    id: "nis2",
+    name: "NIS2 Directive (Directive (EU) 2022/2555)",
+    shortName: "NIS2",
+    kind: "law-regulation",
+    obligation: "mandatory-if-in-scope",
+    issuer: "European Union (national transposition)",
+    jurisdiction: "EU member states",
+    appliesTo: "Essential and important entities as transposed by each member state.",
+    aliases: ["NIS2"],
+    seats: [s("board-audit-committee", "accountable", ["src-seg-nis2-article-20"], "Management bodies approve, oversee and can be held liable (Article 20)"), h("ciso", "responsible"), h("supply-chain-security", "responsible", "Supply chain measures (Article 21)")],
+    csfCategoryIds: ["GV.OV", "GV.SC", "PR.AA", "RS.CO"],
+    categoryIds: ["grc-controls", "workforce-identity", "third-party-risk"],
+    relatedFrameworkIds: ["dora"],
+    sourceIds: ["src-reg-nis2-directive-2022-2555", "src-seg-nis2-article-20"],
+  },
+  {
+    id: "gdpr",
+    name: "General Data Protection Regulation (Regulation (EU) 2016/679)",
+    shortName: "GDPR",
+    kind: "law-regulation",
+    obligation: "mandatory-if-in-scope",
+    issuer: "European Union",
+    jurisdiction: "EU and EEA (extraterritorial)",
+    appliesTo: "Controllers and processors handling personal data of people in the EU.",
+    aliases: ["GDPR"],
+    seats: [h("privacy", "accountable"), h("legal-counsel", "responsible"), h("data-security", "responsible"), h("chief-data-officer", "consulted"), h("marketing-leader", "consulted", "Consent and tracking")],
+    csfCategoryIds: ["PR.DS", "GV.PO", "RS.CO"],
+    categoryIds: ["privacy-governance", "dspm", "data-access-governance"],
+    relatedFrameworkIds: ["eu-ai-act"],
+    sourceIds: ["src-fw-gdpr-2016-679"],
+  },
+  // ── AI ──────────────────────────────────────────────────────────
+  {
+    id: "eu-ai-act",
+    name: "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
+    shortName: "EU AI Act",
+    kind: "law-regulation",
+    obligation: "mandatory-if-in-scope",
+    issuer: "European Union",
+    jurisdiction: "EU (extraterritorial for providers placing AI on the EU market)",
+    appliesTo: "Providers and deployers of AI systems, with the heaviest duties for high-risk systems and general-purpose models with systemic risk.",
+    aliases: ["EU AI Act"],
+    seats: [h("legal-counsel", "accountable"), h("ai-owner", "responsible"), h("ai-security", "responsible", "Robustness, cybersecurity and adversarial testing"), h("privacy", "consulted")],
+    csfCategoryIds: ["GV.RM", "ID.RA", "GV.PO"],
+    categoryIds: ["ai-governance", "ai-red-teaming", "model-security"],
+    relatedFrameworkIds: ["nist-ai-rmf", "iso-42001", "gdpr"],
+    sourceIds: ["src-eu-ai-act-2024-1689"],
+  },
+  {
+    id: "nist-ai-rmf",
+    name: "NIST AI Risk Management Framework",
+    shortName: "NIST AI RMF",
+    kind: "voluntary-framework",
+    obligation: "voluntary",
+    issuer: "NIST",
+    jurisdiction: "United States (used globally)",
+    version: "1.0 (2023)",
+    appliesTo: "Any organization designing, developing, deploying or using AI systems.",
+    aliases: ["NIST AI RMF"],
+    seats: [h("ai-owner", "responsible"), h("enterprise-risk", "consulted"), h("ai-security", "responsible"), h("grc-owner", "consulted")],
+    csfCategoryIds: ["GV.RM", "ID.RA", "GV.OV"],
+    categoryIds: ["ai-governance"],
+    relatedFrameworkIds: ["iso-42001", "eu-ai-act"],
+    sourceIds: ["src-fw-nist-ai-rmf"],
+  },
+  {
+    id: "iso-42001",
+    name: "ISO/IEC 42001:2023 AI management systems",
+    shortName: "ISO 42001",
+    kind: "certifiable-standard",
+    obligation: "contractual",
+    issuer: "ISO/IEC",
+    jurisdiction: "International",
+    version: "2023",
+    appliesTo: "Organizations that build or use AI and want a certifiable AI management system.",
+    aliases: ["ISO 42001", "ISO/IEC 42001"],
+    seats: [h("grc-owner", "responsible"), h("ai-owner", "responsible"), h("revenue-leader", "consulted", "Enterprise AI buyers may ask for it")],
+    csfCategoryIds: ["GV.RM", "GV.PO", "ID.IM"],
+    categoryIds: ["ai-governance", "customer-trust"],
+    relatedFrameworkIds: ["iso-27001", "nist-ai-rmf"],
+    sourceIds: ["src-fw-iso-42001-2023"],
+  },
+  // ── Software and application practice ───────────────────────────
+  {
+    id: "slsa",
+    name: "Supply-chain Levels for Software Artifacts",
+    shortName: "SLSA",
+    kind: "practice-framework",
+    obligation: "voluntary",
+    issuer: "OpenSSF",
+    jurisdiction: "International",
+    appliesTo: "Software producers and consumers judging build and provenance integrity.",
+    aliases: ["SLSA"],
+    seats: [h("platform-security", "responsible"), h("supply-chain-security", "consulted"), h("platform", "responsible")],
+    csfCategoryIds: ["GV.SC", "PR.PS"],
+    categoryIds: ["software-supply-chain"],
+    relatedFrameworkIds: [],
+    sourceIds: ["src-persona-openssf-slsa"],
+  },
+  {
+    id: "owasp-top-10",
+    name: "OWASP Top 10",
+    shortName: "OWASP Top 10",
+    kind: "practice-framework",
+    obligation: "voluntary",
+    issuer: "OWASP Foundation",
+    jurisdiction: "International",
+    version: "2025",
+    appliesTo: "Teams building web applications; often cited in customer and PCI requirements.",
+    aliases: ["OWASP Top 10"],
+    seats: [h("appsec", "responsible"), h("developer", "responsible"), h("security-champion", "consulted")],
+    csfCategoryIds: ["PR.PS", "ID.RA"],
+    categoryIds: ["sast", "dast", "aspm"],
+    relatedFrameworkIds: ["owasp-devsecops"],
+    sourceIds: ["src-owasp-top10-2025-program"],
+  },
+  {
+    id: "owasp-devsecops",
+    name: "OWASP DevSecOps Guideline",
+    shortName: "OWASP DevSecOps Guideline",
+    kind: "practice-framework",
+    obligation: "voluntary",
+    issuer: "OWASP Foundation",
+    jurisdiction: "International",
+    appliesTo: "Teams building security into delivery pipelines.",
+    aliases: ["OWASP DevSecOps Guideline"],
+    seats: [h("appsec", "responsible"), h("platform", "responsible"), h("security-champion", "consulted")],
+    csfCategoryIds: ["PR.PS", "GV.SC"],
+    categoryIds: ["aspm", "secrets-detection", "iac-security"],
+    relatedFrameworkIds: ["owasp-top-10", "slsa"],
+    sourceIds: ["src-persona-owasp-devsecops-roles"],
+  },
+  {
+    id: "owasp-nhi-top-10",
+    name: "OWASP Non-Human Identities Top 10",
+    shortName: "OWASP NHI Top 10",
+    kind: "practice-framework",
+    obligation: "voluntary",
+    issuer: "OWASP Foundation",
+    jurisdiction: "International",
+    version: "2025",
+    appliesTo: "Teams managing service accounts, API keys, tokens and other machine identities.",
+    aliases: ["OWASP Non-Human Identities Top 10"],
+    seats: [h("identity-security", "responsible"), h("platform-security", "consulted"), h("appsec", "consulted")],
+    csfCategoryIds: ["PR.AA", "ID.AM"],
+    categoryIds: ["secrets-management", "secrets-detection"],
+    relatedFrameworkIds: ["owasp-top-10"],
+    sourceIds: ["src-owasp-nhi-2025"],
+  },
+  {
+    id: "owasp-genai-top-10",
+    name: "OWASP GenAI Security Project Top 10 lists (LLM Applications and Agentic Applications)",
+    shortName: "OWASP GenAI Top 10",
+    kind: "practice-framework",
+    obligation: "voluntary",
+    issuer: "OWASP GenAI Security Project",
+    jurisdiction: "International",
+    version: "2026",
+    appliesTo: "Teams building or securing LLM applications and AI agents.",
+    aliases: ["OWASP Top 10 for LLM Applications (2026)", "OWASP Top 10 for LLM Applications", "OWASP Top 10 for Agentic Applications"],
+    seats: [h("ai-security", "responsible"), h("ai-owner", "consulted"), h("appsec", "consulted")],
+    csfCategoryIds: ["PR.PS", "ID.RA"],
+    categoryIds: ["ai-red-teaming", "model-security"],
+    relatedFrameworkIds: ["owasp-top-10", "nist-ai-rmf"],
+    sourceIds: ["src-persona-owasp-genai", "src-owasp-llm01-2026"],
+  },
+];
+
+/**
+ * Framework strings used elsewhere that are deliberately not compliance frameworks. NICE work roles
+ * live in role-crosswalk.ts; MITRE ATT&CK is a threat knowledge base; IDPro's Body of Knowledge is a
+ * practitioner reference, not a framework.
+ */
+export const nonFrameworkReferences = [/^NICE /, /^MITRE ATT&CK$/, /^IDPro Body of Knowledge$/];
+
+export function resolveFramework(name: string): ComplianceFramework | undefined {
+  const key = name.trim().toLowerCase();
+  return complianceFrameworks.find((fw) => fw.aliases.some((alias) => alias.toLowerCase() === key) || fw.shortName.toLowerCase() === key);
+}
