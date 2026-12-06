@@ -19,6 +19,7 @@ import {
   sourceTypeLabel,
   talkTrackText,
 } from "@/lib/incident-feed";
+import { relatedIncidentsFor } from "@/lib/incident-relations";
 
 const personaName = (id: string) => catalog.personas.find((persona) => persona.id === id)?.name ?? id;
 
@@ -40,6 +41,8 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
   if (!item) notFound();
   const { incident, sources, salesNote, categoryLinks } = item;
   const copyText = talkTrackText(item);
+  const related = relatedIncidentsFor(incident.id);
+  const hasRelated = related.followsFrom.length + related.ledTo.length + related.groups.length > 0;
   const noteSources = salesNote ? sources.filter((source) => salesNote.basedOnSourceIds.includes(source.id)) : [];
 
   return (
@@ -206,6 +209,59 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
               Location is where the first exposed secret sat. Techniques are listed only after a sourced mapping review. “Not evaluated” means nobody has reviewed it yet,
               not that the technique was absent.
             </p>
+          </section>
+
+          <section aria-labelledby="related-incidents">
+            <h2 id="related-incidents" className="text-lg font-semibold">Related incidents</h2>
+            {hasRelated ? (
+              <ul className="mt-3 space-y-3">
+                {related.followsFrom.map(({ item: other, relation }) => (
+                  <li key={relation.id} className="rounded-lg border border-border p-4 text-sm">
+                    <p className="text-muted-foreground">Followed from</p>
+                    <Link href={`/incidents/${other.slug}`} className={`font-semibold ${linkClass}`}>{other.incident.title}</Link>
+                    <p className="mt-1 leading-6">{relation.rationale}</p>
+                    <p className="mt-1 text-muted-foreground">Does not imply: {relation.doesNotImply}</p>
+                  </li>
+                ))}
+                {related.ledTo.map(({ item: other, relation }) => (
+                  <li key={relation.id} className="rounded-lg border border-border p-4 text-sm">
+                    <p className="text-muted-foreground">Led to</p>
+                    <Link href={`/incidents/${other.slug}`} className={`font-semibold ${linkClass}`}>{other.incident.title}</Link>
+                    <p className="mt-1 leading-6">{relation.rationale}</p>
+                    <p className="mt-1 text-muted-foreground">Does not imply: {relation.doesNotImply}</p>
+                  </li>
+                ))}
+                {related.groups.map((group) => (
+                  <li key={group.relation.id} className="rounded-lg border border-border p-4 text-sm">
+                    <p className="font-semibold">
+                      {group.name}
+                      {group.relation.nameAsReported && <span className="font-normal text-muted-foreground"> (source calls it {group.relation.nameAsReported})</span>}
+                    </p>
+                    <p className="mt-1 leading-6">{group.relation.rationale}</p>
+                    {group.others.length ? (
+                      <>
+                        <p className="mt-2 text-muted-foreground">
+                          {group.others.length} other {group.others.length === 1 ? "incident" : "incidents"} in this feed:
+                        </p>
+                        <ul className="mt-1 list-disc space-y-1 pl-5">
+                          {group.others.map((other) => (
+                            <li key={other.slug}>
+                              <Link href={`/incidents/${other.slug}`} className={linkClass}>{other.incident.title}</Link>
+                              <span className="text-muted-foreground"> · {formatDate(other.incident.disclosedOn)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null}
+                    <p className="mt-2 text-muted-foreground">{group.note}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-muted-foreground">
+                No reviewed links to other incidents yet. Shared ecosystems or timing alone are not treated as a link.
+              </p>
+            )}
           </section>
 
           <section aria-labelledby="market-categories">
