@@ -35,7 +35,7 @@ describe("deals and acquisitions", () => {
       expect(deal.status === "closed").toBe(Boolean(deal.closed));
     }
     expect(openDeals.map((deal) => deal.id)).toEqual(
-      expect.arrayContaining(["crowdstrike-zscaler", "workday-c1", "panw-applied-compute", "crowdstrike-fiddler", "ibm-authmind"]),
+      expect.arrayContaining(["f5-zenity", "crowdstrike-zscaler", "workday-c1", "panw-applied-compute", "crowdstrike-fiddler", "ibm-authmind"]),
     );
     expect(closedDeals.every((deal) => deal.closed?.date)).toBe(true);
   });
@@ -102,7 +102,7 @@ describe("deals and acquisitions", () => {
   });
 
   it("lays every deal on a calendar-year timeline in date order", () => {
-    const layout = timelineLayout(deals, "2026-11-29");
+    const layout = timelineLayout(deals, catalog.asOf);
     expect(layout.years.map((year) => year.year)).toEqual([2025, 2026]);
     expect(deals.find((deal) => deal.id === "menlo-votiro")?.targetCategories.length).toBeGreaterThan(0);
     expect(layout.years.reduce((sum, year) => sum + year.widthPct, 0)).toBeCloseTo(100);
@@ -131,7 +131,7 @@ describe("deals and acquisitions", () => {
 
   it("shows a value only with the source that states it", () => {
     const valued = deals.filter((deal) => deal.value);
-    expect(valued.map((deal) => deal.id).sort()).toEqual(["crowdstrike-zscaler", "cyera-oasis", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
+    expect(valued.map((deal) => deal.id).sort()).toEqual(["crowdstrike-zscaler", "cyera-oasis", "f5-zenity", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
     for (const deal of valued) {
       expect(deal.value?.sourceUrl).toMatch(/^https:\/\//);
       const seed = DEAL_SEEDS.find((item) => item.id === deal.id)!;
