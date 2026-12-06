@@ -32,6 +32,11 @@ type DealSeed = {
 };
 
 const DEAL_SEEDS: DealSeed[] = [
+  {
+    id: "f5-zenity", acquirer: "F5", acquirerVendorId: "f5", target: "Zenity", targetVendorId: "zenity",
+    announcedEventId: "evt-peer-f5-zenity-agreement", expectedClose: "F5 fiscal Q2 2027",
+    value: { amount: "Approximately $700 million", detail: "Purchase consideration subject to customary adjustments, plus employee retention equity", sourceId: "src-peer-zenity-agreement" },
+  },
   { id: "crowdstrike-zscaler", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Zscaler", targetVendorId: "zscaler", announcedEventId: "evt-zscaler-crowdstrike-agree", expectedClose: "2H of CrowdStrike FY2028", value: { amount: "About $43.9B", detail: "All-stock enterprise value; 1.135 CrowdStrike shares per Zscaler share", sourceId: "src-crowdstrike-zscaler-agree" } },
   { id: "panw-applied-compute", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Applied Compute", announcedEventId: "evt-panw-applied-compute-agree", expectedClose: "Palo Alto Networks fiscal Q3 2027", value: { amount: "$4.5B", detail: "All stock, subject to adjustments", sourceId: "src-panw-applied-compute" } },
   { id: "ibm-authmind", acquirer: "IBM", acquirerVendorId: "ibm", target: "AuthMind", targetVendorId: "authmind", announcedEventId: "evt-hashicorp-authmind", closeNotStated: true },

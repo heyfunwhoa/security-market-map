@@ -14,6 +14,10 @@ export const PRODUCT_RESEARCH_SLUGS = [
   "backslash-agentic-endpoint",
   "knostic-kirin",
   "zenity-platform",
+  "geordie-platform",
+  "neo-platform",
+  "noma-platform",
+  "sentinelone-prompt-security",
   ...(Object.keys(ciamProfiles) as CiamProductSlug[]),
   ...(Object.keys(secopsProfiles) as SecopsProductSlug[]),
 ] as const;
