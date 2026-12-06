@@ -42,6 +42,7 @@ Questionnaires, penetration-test letters, and control descriptions a buyer of yo
 
 - "Auditors won't accept tool output as evidence." — hypothesis
 - "Security doesn't move revenue." — hypothesis
+- "Security reviews are just a cost of selling to enterprises." — hypothesis
 
 ## Triggers
 

@@ -36,6 +36,7 @@ _None recorded._
 - "It's not in this year's budget." Usually about: No clear owner for the spend, or the problem hasn't been tied to a risk the board tracks. Reframe to test: Find whose existing budget this replaces or protects, and tie the problem to an exposure already on the risk register. — sourced
 - "We need multi-year terms for that price." Usually about: Procurement wants a discount and fewer renewals. Reframe to test: Trade term length for price protection and an exit tied to agreed success measures. — hypothesis
 - "Security doesn't move revenue." Usually about: Security is seen as overhead. Reframe to test: Tie it to deals blocked by security reviews or to insurance and audit requirements. — hypothesis
+- "Cyber risk is already within our appetite." Usually about: No reason to spend unless a rating moves or the board asks. Reframe to test: Name the specific risk scenario the purchase changes and what the residual rating would be without it. — hypothesis
 
 ## Qualification questions
 
@@ -45,7 +46,7 @@ _None recorded._
 
 ## Buying triggers
 
-_None recorded._
+- The annual risk register or risk appetite review, or a cyber insurance renewal, puts cyber or AI risk in front of the board. — hypothesis
 
 ## Not a fit when
 

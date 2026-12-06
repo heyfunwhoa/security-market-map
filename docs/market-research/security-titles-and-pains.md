@@ -34,6 +34,8 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | IRM | Insider risk management | Also integrated risk management (GRC) |
 | VM | Vulnerability management | Also virtual machine |
 | NOC | Network operations center | Network uptime, not the security operations center (SOC) |
+| CRO | Chief Risk Officer | Also Chief Revenue Officer (revenue-leader); confirm which |
+| CDO | Chief Data Officer | Also Chief Digital Officer, which maps closer to cio |
 
 ## Security (29)
 
@@ -80,12 +82,13 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | `developer` Software developer | CIAM, SWE | **IC:** Software Engineer; Backend Engineer<br>**Sr IC:** Senior Software Engineer; Staff Software Engineer | Hours lost each week to false positives and duplicate findings (Digitalisation World)<br>Security gates slow shipping |
 | `cto` CTO / VP of engineering | CTO | **VP:** VP of Engineering<br>**C:** CTO; Chief Technology Officer | Security work competes with the product roadmap for the same engineers<br>Security tools that aren't developer-friendly slow delivery (Latio Tech)<br>Engineers lose hours each week triaging false positives and duplicate findings (Digitalisation World)<br>Enterprise deals stall or slip when security proof arrives late (Vanta)<br>AI coding tools and agents reach production systems before anyone sets access rules |
 
-## IT (2)
+## IT (3)
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
 | `cio` CIO / VP of IT | CIO, CDIO, MIS | **Dir:** Director of IT; Head of IT<br>**VP:** VP of IT<br>**C:** CIO; Chief Information Officer | Too many security vendors and tools to run and pay for (IBM)<br>Operationalizing AI now outranks cybersecurity on the CIO priority list (Evanta, a Gartner company)<br>AI programs must show ROI, and few have met business goals yet (CIO.com / Foundry)<br>Security and IT budgets compete<br>Every new tool adds support load |
 | `it-operations` IT operations / systems administrator | MIS, NOC, ITSM | **IC:** IT Operations Administrator; IT Administrator<br>**Sr IC:** Senior IT Operations Administrator; Lead IT Operations Administrator<br>**Mgr:** IT Operations Manager; IT Manager<br>**Dir:** Director of IT Operations; Head of IT Operations | Edge device patches take weeks, and many never fully land (HIPAA Journal)<br>Every security tool adds agents and tickets<br>Too few people for patching and access requests |
+| `help-desk-support` Help desk / support lead | — | **IC:** Customer Support Agent; Support Operations Agent<br>**Sr IC:** Senior Customer Support Agent; Lead Customer Support Agent<br>**Mgr:** Customer Support Manager; Support Operations Manager<br>**Dir:** Director of Customer Support; Head of Customer Support | Attackers call the help desk posing as employees to get passwords or MFA reset (Cybersecurity and Infrastructure Security Agency)<br>Identity checks slow resets and push up handle time<br>Customer account recovery is a path for account takeover |
 
 ## Legal & privacy (2)
 
@@ -101,13 +104,17 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | `cfo` CFO / finance | CFO, FP&A | **IC:** Finance Analyst; FP&A Analyst<br>**Sr IC:** Senior Finance Analyst; Lead Finance Analyst<br>**Mgr:** Finance Manager; FP&A Manager<br>**Dir:** Director of Finance; Head of Finance<br>**VP:** VP of Finance<br>**C:** CFO; Chief Financial Officer | Security spend rising without clear ROI (Socket)<br>Security budgets are mostly flat; under half grew in 2026 (TechTarget)<br>Budget pressure on security teams has leveled off but not reversed (ISC2) |
 | `procurement` Procurement / vendor management | — | **IC:** Procurement Specialist; Sourcing Specialist<br>**Sr IC:** Senior Procurement Specialist; Lead Procurement Specialist<br>**Mgr:** Procurement Manager; Sourcing Manager<br>**Dir:** Director of Procurement; Head of Procurement<br>**VP:** VP of Procurement | Vendor security reviews delay purchases (Whistic)<br>Overlapping vendors and renewals |
 
-## Executive & board (3)
+## Executive & board (7)
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
 | `ceo-founder` CEO / founder | CEO | **C:** CEO; Founder | A single breach now averages millions in cost, more in the U.S. (IBM)<br>Deals stall on customer security reviews<br>Hard to judge how much security is enough |
 | `board-audit-committee` Board / audit or risk committee | — | **C:** Board; Audit committee | Personal accountability for cyber oversight in regulated sectors (Springlex, Hannes Snellman)<br>Cyber oversight is formally assigned to a named board committee and disclosed (RSM US, K&L Gates)<br>Hard to judge security posture from management reports |
 | `head-of-product` Head of Product / Chief Product Officer | — | **Dir:** Director of Product; Head of Product<br>**VP:** VP of Product<br>**C:** Chief Product Officer | Sign-in friction costs conversion; passkeys succeed more often and sign in faster than traditional MFA (FIDO Alliance)<br>Data security concerns hold product teams back from getting more out of AI (Atlassian)<br>Enterprise deals stall when security requirements surface late (Vanta)<br>Enterprise customers ask for SSO, SCIM and audit logs before they will buy<br>Shipping AI agents that act for users without a clear way to scope or revoke their access |
+| `internal-audit` Internal audit / Chief Audit Executive | CAE | **IC:** Internal Audit Auditor; IT Audit Auditor<br>**Sr IC:** Senior Internal Audit Auditor; Lead Internal Audit Auditor<br>**Mgr:** Internal Audit Manager; IT Audit Manager<br>**Dir:** Director of Internal Audit; Head of Internal Audit<br>**VP:** VP of Internal Audit<br>**C:** Chief Audit Executive | Cybersecurity is the top risk and the top audit priority, ahead of AI (Internal Audit Foundation (The IIA))<br>Security teams can't produce clean evidence that a control ran all year<br>Too few auditors with cloud, identity or AI depth |
+| `enterprise-risk` Enterprise risk / Chief Risk Officer | CRO, ERM | **IC:** Enterprise Risk Analyst; Enterprise Risk Management Analyst<br>**Sr IC:** Senior Enterprise Risk Analyst; Lead Enterprise Risk Analyst<br>**Mgr:** Enterprise Risk Manager; Enterprise Risk Management Manager<br>**Dir:** Director of Enterprise Risk; Head of Enterprise Risk<br>**VP:** VP of Enterprise Risk<br>**C:** Chief Risk Officer | Cyber incidents are the top business risk for the fifth year running; AI is now second (Allianz Commercial)<br>Cyber risk is hard to express in dollars next to other business risks<br>Third parties and AI tools add risk the register doesn't capture yet |
+| `revenue-leader` Sales / revenue leader | CRO | **Dir:** Director of Sales; Head of Sales<br>**VP:** VP of Sales<br>**C:** Chief Revenue Officer | Deals are lost or delayed when security and sales aren't aligned on what customers need (Vanta)<br>Sales engineers spend hours on security questionnaires instead of selling<br>Enterprise buyers ask for SSO, audit logs or certifications the product doesn't have yet |
+| `chief-data-officer` Chief Data Officer / data and analytics leader | CDO, CDAO | **Dir:** Director of Data; Head of Data<br>**VP:** VP of Data<br>**C:** Chief Data Officer; Chief Data and Analytics Officer | Can't say with confidence which sensitive data is in the warehouse or who can reach it<br>Data and AI governance is now data leaders' top priority as AI use grows (Gartner C-Level Communities (Evanta))<br>Pressure to feed data into AI faster than governance can approve it<br>Security controls that slow queries or pipelines get bypassed |
 
 ## People (1)
 

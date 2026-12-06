@@ -66,6 +66,8 @@ Improve defensible security outcomes within budget and governance; set risk appe
 - An acquisition brings in new code, cloud accounts, and identities. — hypothesis
 - An incumbent tool in the category comes up for renewal. — hypothesis
 - The MDR provider misses an incident or can't cover cloud and identity. — hypothesis
+- A caller impersonating an employee gets, or nearly gets, a password or MFA reset from the help desk. — sourced ([Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a))
+- The annual risk register or risk appetite review, or a cyber insurance renewal, puts cyber or AI risk in front of the board. — hypothesis
 
 ## Not a fit when
 
