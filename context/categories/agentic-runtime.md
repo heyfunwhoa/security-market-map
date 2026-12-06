@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 44
+vendors: 48
 ---
 
 # Agentic runtime enforcement
@@ -30,7 +30,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - C1: Formerly ConductorOne. Public pages describe an identity governance platform for human, non-human, and agent identities, including requests, reviews, and just-in-time grants. Treat detailed breadth as vendor-published until a design review. Workday signed a definitive agreement to acquire C1 on 12 Oct 2026 (announced 13 Oct 2026), expected to close by 31 Jan 2027; until a close is announced, treat C1 as an independent vendor.
 - Opal Security: Access governance company. Opal Zero, announced 17 Sep 2026, is described as just-in-time governance for AI agents, with a decision per request and enforcement in an existing MCP gateway. The core Opal platform's human JIT depth is not separately sourced in this seed.
 - Entro Security: SailPoint said on 29 Jun 2026 that it completed the Entro acquisition and that Entro's solutions are available to SailPoint customers as standalone offerings while native integration continues. entro.security presents SailPoint Entro: discovery, a human owner, lifecycle language, a Slack DLP description, and NHIDR. The product page does not restate the close date. Customer quotations and credential counts are not adopted.
-- Astrix Security: NHI and agent-security vendor. The homepage describes an inventory of AI agents, MCP servers, and non-human identities, and says Astrix is now part of Cisco. Cisco's 29 Jun 2026 update says the acquisition is complete. New standalone licenses ended 30 Jun 2026. Owner assignment and decommissioning are not on the homepage. Cisco's capability list is not a checked product cell.
+- Astrix Security: NHI and agent-security vendor. The homepage describes an inventory of AI agents, MCP servers, and non-human identities, and says Astrix is now part of Cisco. Cisco's 29 Jun 2026 update says the acquisition is complete. New standalone licenses ended 30 Jun 2026. Owner assignment and decommissioning are not on the homepage. Cisco's capability list is not a checked product cell. As of 4 Dec 2026, astrix.security redirects to Cisco Identity Intelligence; capability claims reflect the 26 Oct 2026 homepage.
 - Oasis Security: NHI security vendor. The about page describes discovery, owners, and lifecycle. Cyera's 3 Sep 2026 release says the acquisition is complete and that Oasis will operate as Cyera Identity. A combined enforcement workflow is not verified.
 - Aembit: Aembit's non-human identity page describes policy-based, secretless, just-in-time access between workloads and resources. It does not say federation, and it does not list targets. Inventory and decommissioning are not on that page.
 - Corsha: Named in SACR's 2024 NHI guide beside Aembit for machine authentication. No capability is checked.
@@ -54,6 +54,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - CodeIntegrity: Founded May 2024 near Seattle by Steven Jung (CEO) and Abi Raghuram (CTO, ex-Truveta); now San Francisco. Deterministic runtime control layer that limits which systems and data an agent can reach. The Economist cited its sub-four-hour compromise of Notion's AI features. $5M seed led by Syn Ventures, $5.25M total; piloting with regulated companies.
 - Zenity: Zenity markets an AI agent security and governance platform: agent inventory, posture management, runtime boundaries and detection across SaaS, cloud and endpoint agents.
 - Straiker: Straiker markets agent security in three products: Discover AI (inventory and posture), Ascend AI (adversarial testing) and Defend AI (runtime protection).
+- Tenet Security: Company founded in Tel Aviv and now US-based that uses a lightweight runtime sensor watching operating system behavior, network and API calls and agent reasoning to predict and block dangerous agent actions before they run.
 
 ## Vendors (adjacent)
 
@@ -74,6 +75,9 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Panguard AI
 - Pillar Security
 - WitnessAI
+- Onyx Security
+- Ultra Security
+- Trent AI
 
 ## What buyers do instead
 

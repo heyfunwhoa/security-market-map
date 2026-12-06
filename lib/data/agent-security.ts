@@ -50,7 +50,7 @@ export const agentSecurityVendors: Vendor[] = [
     positioning:
       "Straiker markets agent security in three products: Discover AI (inventory and posture), Ascend AI (adversarial testing) and Defend AI (runtime protection).",
     primaryCategoryIds: ["agentic-runtime"],
-    adjacentCategoryIds: ["mcp-security", "ai-application-security"],
+    adjacentCategoryIds: ["mcp-security", "ai-application-security", "ai-red-teaming"],
     identityScopes: ["agent"],
     verificationStatus: "research_candidate",
     openQuestions: [

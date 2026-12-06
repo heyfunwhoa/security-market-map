@@ -45,7 +45,7 @@ Discovery and classification of sensitive data in the stores a product can see, 
 - TrustLogix: TrustLogix markets TrustDSPM for data-access visibility, excessive-permission analysis and remediation recommendations.
 - Lightbeam: Lightbeam markets DSPM using its Data Identity Graph for sensitive-data discovery, contextual risk assessment and remediation.
 - DECE Software: DECE Software identifies GEODI DSPM as its platform for sensitive-data visibility across cloud, on-premises and collaboration sources.
-- Thales: Thales markets CipherTrust DSPM with discovery, data-risk analytics and integrated data-protection workflows.
+- Thales: Thales markets CipherTrust DSPM with discovery, data-risk analytics and integrated data-protection workflows. Separately, it sells the OneWelcome Identity Platform for customer and partner identity, from its 2022 OneWelcome acquisition.
 
 ## Vendors (adjacent)
 

@@ -31,11 +31,13 @@ export const expandedVendors: Vendor[] = [
     "name": "Thales",
     "formerNames": [],
     "website": "https://cpl.thalesgroup.com/encryption/data-security-posture-management",
-    "positioning": "Thales markets CipherTrust DSPM with discovery, data-risk analytics and integrated data-protection workflows.",
+    "positioning": "Thales markets CipherTrust DSPM with discovery, data-risk analytics and integrated data-protection workflows. Separately, it sells the OneWelcome Identity Platform for customer and partner identity, from its 2022 OneWelcome acquisition.",
     "primaryCategoryIds": [
       "dspm"
     ],
-    "adjacentCategoryIds": [],
+    "adjacentCategoryIds": [
+      "ciam"
+    ],
     "identityScopes": [
       "not_an_identity_control"
     ],
@@ -176,11 +178,13 @@ export const expandedProducts: Product[] = [
     "slug": "ciphertrust-dspm",
     "vendorId": "thales",
     "name": "CipherTrust DSPM",
-    "positioning": "Thales markets CipherTrust DSPM with discovery, data-risk analytics and integrated data-protection workflows.",
+    "positioning": "Thales markets CipherTrust DSPM with discovery, data-risk analytics and integrated data-protection workflows. Separately, it sells the OneWelcome Identity Platform for customer and partner identity, from its 2022 OneWelcome acquisition.",
     "primaryCategoryIds": [
       "dspm"
     ],
-    "adjacentCategoryIds": [],
+    "adjacentCategoryIds": [
+      "ciam"
+    ],
     "deployment": [
       "unknown"
     ],

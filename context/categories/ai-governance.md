@@ -3,7 +3,7 @@ id: "ai-governance"
 type: "category"
 name: "AI governance"
 layer: "core"
-vendors: 13
+vendors: 17
 ---
 
 # AI governance
@@ -31,6 +31,8 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Holistic AI: Holistic AI markets an AI governance platform that discovers AI systems into an inventory and maps them to risk and regulatory requirements.
 - NeuralTrust: AI agent and LLM application security platform built around an AI gateway (TrustGate), runtime protection (TrustGuard), observability (TrustLens) and red teaming (TrustTest). Enforces at the agent's traffic layer rather than through an OS-level endpoint agent.
 - WitnessAI: WitnessAI markets AI security and governance for the enterprise: detecting employee use of unapproved AI tools, blocking attacks on AI use and supporting compliance, now extended to agents.
+- Onyx Security: New York and Tel Aviv company (2024) selling a "secure AI control plane": discovery of AI agents in the enterprise and unified control for security, governance and infrastructure teams.
+- Ciphero: New York company from the Fakespot founders that monitors and validates AI interactions by people and autonomous agents across the enterprise to prevent data loss and attacks, including unsanctioned AI use.
 
 ## Vendors (adjacent)
 
@@ -43,6 +45,8 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Geordie AI
 - Eve Security
 - Zenity
+- Ultra Security
+- Helmet Security
 
 ## What buyers do instead
 

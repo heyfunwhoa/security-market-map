@@ -28,6 +28,10 @@ Controls for models, AI apps, agents, and AI data paths, including approved acti
 - AI agent identity and runtime authorization (`agent-identity`)
 - NHI and workload identity (`nhi`)
 - MCP and tool security (`mcp-security`)
+- AI red teaming and agent testing (`ai-red-teaming`)
+- AI gateway and LLM firewall (`ai-gateway`)
+- AI coding assistant security (`ai-coding-assistant-security`)
+- Shadow AI and AI usage discovery (`shadow-ai-discovery`)
 
 ## Pains
 

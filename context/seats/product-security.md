@@ -26,6 +26,7 @@ Make the product customers buy trustworthy: threat modeling, design review, secu
 - Threat modeling (`threat-modeling`)
 - Disclosure and bug bounty (`vulnerability-disclosure`)
 - Static analysis (SAST) (`sast`)
+- AI red teaming and agent testing (`ai-red-teaming`)
 
 ## Pains
 

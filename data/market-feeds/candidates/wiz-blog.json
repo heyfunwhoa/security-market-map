@@ -2,9 +2,65 @@
   "feedId": "wiz-blog",
   "vendorId": "wiz",
   "feedUrl": "https://www.wiz.io/feed/rss.xml",
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-01",
   "since": "2026-10-25",
   "candidates": [
+    {
+      "title": "Closing the Cloud Security Loop: From Detection to Prevention",
+      "date": "2026-11-30",
+      "url": "https://www.wiz.io/blog/closing-the-cloud-security-loop-from-detection-to-prevention",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Wiz at Re:Invent: Secure AI with the breadth, depth, and speed it demands",
+      "date": "2026-11-30",
+      "url": "https://www.wiz.io/blog/wiz-at-reinvent-2026",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Securing the Agentic Endpoint: Wiz Workstation Sensor Enters Public Preview",
+      "date": "2026-11-30",
+      "url": "https://www.wiz.io/blog/wiz-workstation-sensor-public-preview",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Introducing Wiz ADR: Strengthening Cloud and AI Detection and Response with Application Context",
+      "date": "2026-11-26",
+      "url": "https://www.wiz.io/blog/introducing-wiz-adr",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "A Feast for AI: What Wiz Agents are Thankful For",
+      "date": "2026-11-26",
+      "url": "https://www.wiz.io/blog/what-wiz-agents-are-thankful-for",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Inside Agentic Offensive Frameworks: Intent IDs",
+      "date": "2026-11-25",
+      "url": "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "“Do Good Security” and Other Lessons from Wiz’s FedRAMP VDR & VER Event",
+      "date": "2026-11-24",
+      "url": "https://www.wiz.io/blog/fedramp-vdr-ver-event-key-takeaways",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
+    {
+      "title": "Powering the OpenAI Daybreak Defense Factory with Wiz Security Intelligence",
+      "date": "2026-11-24",
+      "url": "https://www.wiz.io/blog/wiz-openai-codex-integration",
+      "firstSeen": "2026-12-01",
+      "status": "new"
+    },
     {
       "title": "Agentic Attacks: In The Wild",
       "date": "2026-11-23",
