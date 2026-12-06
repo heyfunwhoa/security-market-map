@@ -1,6 +1,7 @@
 {
   "_comment": "Pinned STIX `created` date per incident. Add an entry when an incident is first exported; never change an existing one. Seeded 2026-11-18 with the value the export emitted until then (lastReviewedOn).",
   "createdOn": {
+    "incident:1password-employee-github-account-backend-2026": "2026-12-05",
     "incident:andromeda-credential-exposure-2026": "2026-11-30",
     "incident:aomei-backupper-update-servers-2026": "2026-11-26",
     "incident:apify-internal-credential-2026": "2026-11-21",
@@ -22,6 +23,7 @@
     "incident:daemon-tools-trojanized-installers-2026": "2026-11-26",
     "incident:dosu-invitation-rls-takeover-2026": "2026-11-26",
     "incident:dreamhost-file-manager-ftp-creds-2026": "2026-11-21",
+    "incident:easydns-aws-account-login-customer-keys-2026": "2026-12-05",
     "incident:env-file-cloud-extortion-2024": "2026-11-17",
     "incident:fireworks-ai-eval-secrets-2026": "2026-11-17",
     "incident:gheist-stolen-github-tokens-2026": "2026-11-26",
@@ -67,6 +69,7 @@
     "incident:strutil-core-rubygems-worm-2026": "2026-11-21",
     "incident:tanstack-mini-shai-hulud-2026": "2026-11-22",
     "incident:tj-actions-changed-files-2025": "2026-11-17",
+    "incident:todoist-vcs-credential-ci-workflow-production-2026": "2026-12-05",
     "incident:toyota-tconnect-github-key-2022": "2026-11-17",
     "incident:trigger-dev-env-vars-2026": "2026-11-30",
     "incident:uber-contractor-mfa-push-2022": "2026-11-17",

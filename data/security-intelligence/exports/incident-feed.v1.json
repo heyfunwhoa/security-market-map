@@ -54,6 +54,125 @@
       "marketCategories": []
     },
     {
+      "id": "incident:easydns-aws-account-login-customer-keys-2026",
+      "slug": "easydns-aws-account-login-customer-keys-2026",
+      "title": "Unauthorized login to easyDNS's AWS account exposed customer data, and stored customer AWS keys were used",
+      "kind": "breach",
+      "disclosedOn": "2026-11-27",
+      "occurredOn": null,
+      "summary": "easyDNS says that on the morning of 26 November 2026 it became aware of an unauthorized login to its AWS account and received reports of unauthorized use of some customers' bring-your-own AWS keys stored for its easyRoute53 integration, and that it immediately alerted those customers. Its forensics then found that the breach went beyond the AWS keys: depending on the customer, exposed data may include names, emails, addresses and phone numbers, limited billing data for recurring-billing users (last four card digits, expiry, postal code and billing contact, but no card numbers), and for easyMail users their email address and an unsalted SHA-256 password hash. easyDNS says control-panel passwords and hashes, REST API keys, dynamic-DNS tokens and recovery data were not exposed, forced control-panel password resets anyway, told easyMail users to change their passwords, took easyRoute53 offline, and later moved easyMail hashes to salted SHA512-CRYPT.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "aws",
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "How the AWS account login was obtained is not published; easyDNS says its post-mortem continues.",
+        "easyDNS reports unauthorized use of some customers' stored AWS keys but not how many keys were exposed or used, or what they were used for.",
+        "easyDNS says the incident was not related to the php2shell vulnerabilities.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:easydns-nov-2026-data-breach",
+          "publisher": "easyDNS",
+          "type": "company_incident_report",
+          "url": "https://easydns.com/blog/2026/11/27/easydns-data-breach/",
+          "publishedOn": "2026-11-27",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:1password-employee-github-account-backend-2026",
+      "slug": "1password-employee-github-account-backend-2026",
+      "title": "Attacker used a hijacked 1Password employee GitHub account to reach source code, CI/CD and customer account records",
+      "kind": "breach",
+      "disclosedOn": "2026-11-25",
+      "occurredOn": null,
+      "summary": "1Password says that on 19 November 2026 it began investigating signs that an attacker had gained access to an employee's corporate GitHub account. The attacker used the account to access source code and push malicious code to backend services, which downloaded administrative records for a subset of customers: names, email addresses, account and user identifiers, account creation and last sign-in times, public keys, Secure Remote Password parameters, tokens in certain invitation, provisioning and account-recovery emails, and other non-secret metadata. The attacker also copied source code from private repositories and gained access to 1Password's CI/CD system, which holds infrastructure secrets; 1Password says it rotated all credentials that may have been exposed. It says vault contents, the keys protecting them, account recovery keys and its apps were not affected. It disabled the GitHub account, revoked the stolen token, lengthened invitation and recovery codes from six digits to ten characters, and on 1 December said it had finished notifying affected customers.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "github",
+        "ci_cd",
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "How the employee's GitHub account was taken over is not yet published; 1Password says a root cause analysis will follow.",
+        "1Password does not say how many customers' records were downloaded.",
+        "The invitation and recovery tokens are described by 1Password as unable to access an account on their own; it reports no evidence of account takeovers.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:1password-nov-2026-security-incident",
+          "publisher": "1Password",
+          "type": "company_incident_report",
+          "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+          "publishedOn": "2026-11-25",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:todoist-vcs-credential-ci-workflow-production-2026",
+      "slug": "todoist-vcs-credential-ci-workflow-production-2026",
+      "title": "Stolen version-control credential let an attacker edit Todoist CI workflows, take over an employee account and reach production",
+      "kind": "breach",
+      "disclosedOn": "2026-11-24",
+      "occurredOn": null,
+      "summary": "Doist says that on 22 November 2026 an attacker used a stolen credential for its version-control system to modify automated workflows in three repositories and obtain more credentials, and could read source code meanwhile; it found no changes to application code. On 23 November one of those credentials, an administrative credential for the employee sign-in system obtained through an infrastructure automation workflow, let the attacker change an employee's authentication settings, sign in to cloud infrastructure as that employee, create accounts to keep access, and reach production databases. The attacker downloaded email addresses, legacy salted SHA-1 password hashes and creation dates for about 6% of users; retrieved Todoist API and Slack integration tokens for about 0.003%, using some API tokens to read project, task and comment data; read previews of connected Outlook mailboxes for about 0.001%; and searched customer content for credentials, including with an automated scanner for patterns from GitHub, AWS, OpenAI, Anthropic, Stripe, Slack and other services. Doist began investigating at 17:01 UTC on 23 November after monitoring flagged an unexpected administrator account, then removed the attacker's access, rotated internal credentials and protected affected accounts.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ci_cd",
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "How the first version-control credential was stolen is not established; Doist's leading theory, a compromised employee device, is unconfirmed.",
+        "Doist says the recorded commands show what the attacker requested, not that every search completed or every result was retrieved.",
+        "The version-control platform is not named.",
+        "disclosedOn is the page's first publication (24 November 2026, 16:11 UTC), from its update log.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-05",
+      "sources": [
+        {
+          "id": "source:todoist-nov-2026-security-incident",
+          "publisher": "Doist (Todoist)",
+          "type": "company_incident_report",
+          "url": "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU",
+          "publishedOn": "2026-11-24",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
       "id": "incident:microsoft-agent-framework-pypi-2026",
       "slug": "microsoft-agent-framework-pypi-2026",
       "title": "Microsoft agent-framework PyPI releases 1.26.1 and 1.26.2 shipped a cloud and CI credential stealer",
