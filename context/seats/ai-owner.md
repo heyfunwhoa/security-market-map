@@ -26,6 +26,7 @@ Ship AI gateways, models, and agents; often not the owner of the security bar.
 - NHI and workload identity (`nhi`)
 - AI governance (`ai-governance`)
 - Agentic runtime enforcement (`agentic-runtime`)
+- Agent observability (`agent-observability`)
 - Model and infrastructure security (`model-security`)
 
 ## Pains

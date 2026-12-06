@@ -27,6 +27,7 @@ Find and prioritize exposures across internet-facing, cloud, and IT assets, then
 - Asset intelligence (`asset-intelligence`)
 - Cloud vulnerability management (`cloud-vulnerability`)
 - IT vulnerability management (`it-vulnerability-management`)
+- Autonomous penetration testing (`autonomous-pentesting`)
 
 ## Pains
 

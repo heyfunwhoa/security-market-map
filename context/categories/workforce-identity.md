@@ -3,12 +3,12 @@ id: "workforce-identity"
 type: "category"
 name: "Workforce identity"
 layer: "core"
-vendors: 17
+vendors: 25
 ---
 
 # Workforce identity
 
-The directory, identity provider, single sign-on, MFA or passwordless, and provisioning path employees and contractors use to get into company systems.
+The directory, identity provider, single sign-on, MFA or passwordless, and provisioning path employees and contractors use to get into company systems. Customer and partner sign-in to your own product is customer identity (CIAM), a different buyer and budget.
 
 **Buyer question:** How does a person prove who they are, and how does that account get created and removed?
 
@@ -34,11 +34,15 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 ## Vendors (primary)
 
 - Microsoft: Entra ID is the workforce directory for many accounts. ID Governance, PIM, Workload ID, and Agent ID are separate documented capabilities. Do not treat a single Entra logo as IGA, PAM, NHI, and agent authorization at once. Microsoft documents Purview DSPM for discovering, protecting and investigating sensitive-data risks; some non-Microsoft coverage depends on partner integrations. Vendor-reported DSPM scope reviewed 2026-10-13. Completed the Protect AI acquisition; Guardian model scanning is sold under Prisma AIRS (reviewed 2026-11-09).
-- Okta: Workforce identity provider, with a separate customer-identity product in Auth0 and an identity governance offer. This seed does not assert Okta Identity Governance feature parity with C1, Opal, SailPoint, or Entra ID Governance.
+- Okta: Workforce identity provider with an identity governance offer. Okta sells customer identity two ways: the developer-focused Auth0 Platform and Okta Customer Identity, which Okta builds on the same platform as its workforce product. This seed does not assert Okta Identity Governance feature parity with C1, Opal, SailPoint, or Entra ID Governance.
 - IBM: IBM Verify is a workforce identity stack. IBM closed the HashiCorp acquisition in February 2025. Keep Vault as a separate product and a separate evaluation from Verify.
 - ManageEngine: Mid-market Active Directory administration and privileged access products. Confirm which SKU is installed before comparing it to an enterprise IGA suite.
-- Ping Identity: Workforce and customer identity vendor. Not assumed to be an IGA or NHI governance suite in this seed.
+- Ping Identity: Workforce and customer identity vendor owned by Thoma Bravo, which combined ForgeRock into Ping in August 2023. For customer identity Ping offers PingOne for Customers and PingOne Advanced Identity Cloud, which Ping deploys as dedicated-tenant SaaS. Not assumed to be an IGA or NHI governance suite in this seed.
 - Cisco: Cisco provides Duo for workforce authentication and Secure Endpoint for endpoint investigation.
+- miniOrange: miniOrange sells a broad identity and security portfolio (SSO, MFA, PAM, IGA, lifecycle management, endpoint management, DLP and privacy services) plus SSO plugins for platforms such as Atlassian, WordPress and Drupal.
+- Secret Double Octopus: Secret Double Octopus sells workforce passwordless authentication (ZeroPassword) aimed at desktops, legacy and on-premises apps, remote access and hybrid identity.
+- Secfense: Secfense sells an on-premises User Access Security Broker that adds passkeys and phishing-resistant MFA to existing applications without code changes, and Ghost, which hides VPN and access gateways from unverified traffic.
+- Monokee: Padova, Italy company with a converged identity platform combining access management, identity governance and visual journey orchestration for workforce and customer identities. Journeys are drawn on a canvas rather than coded.
 
 ## Vendors (adjacent)
 
@@ -53,6 +57,10 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Island
 - Persona
 - Strata Identity
+- NewCore
+- Keycloak
+- SSOJet
+- Choreo Labs
 
 ## What buyers do instead
 

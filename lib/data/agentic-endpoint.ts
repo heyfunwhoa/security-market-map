@@ -22,7 +22,7 @@ export const agenticEndpointVendors: Vendor[] = [
     positioning:
       "Tel Aviv company founded 2022 that began in AI coding security and now calls itself an agentic AI endpoint security company: agentless discovery through MDM, an optional endpoint sensor for inline enforcement, and the Agentic Fabric Graph map of agents, MCP servers, models, skills and hooks.",
     primaryCategoryIds: ["agentic-runtime"],
-    adjacentCategoryIds: ["endpoint-control", "endpoint-security", "mcp-security", "ai-application-security"],
+    adjacentCategoryIds: ["endpoint-control", "endpoint-security", "mcp-security", "ai-application-security", "ai-coding-assistant-security"],
     openQuestions: [
       "Total funding is $27M per SecurityWeek and SiliconANGLE; a startup directory lists $29M. Use $27M until confirmed.",
       "Backslash publishes comparisons of competitors; treat its claims about other vendors as competitor-authored.",
@@ -36,7 +36,7 @@ export const agenticEndpointVendors: Vendor[] = [
     positioning:
       "Herndon, Virginia company securing coding assistants and cowork agents on the endpoint. Kirin runs inside the agent and checks each action against policy before it runs; AgentMesh scans skills, MCP servers and extensions and blocks dangerous ones before install.",
     primaryCategoryIds: ["agentic-runtime"],
-    adjacentCategoryIds: ["endpoint-control", "mcp-security", "software-supply-chain"],
+    adjacentCategoryIds: ["endpoint-control", "mcp-security", "software-supply-chain", "ai-coding-assistant-security"],
     openQuestions: [
       "Deployment as a user-space client pushed through MDM comes from a third-party profile (NHIMG), not a Knostic page.",
       "Funding, founders and customers were not checked in this batch.",
@@ -57,7 +57,7 @@ export const agenticEndpointVendors: Vendor[] = [
   vendor({
     id: "origin-technology", slug: "origin-technology", name: "Origin", formerNames: ["Prelude Security"], website: "https://www.originhq.com/",
     positioning: "Formerly Prelude Security, renamed in July 2026 as an endpoint AI observability company. A single endpoint sensor discovers AI agents and reconstructs each agent session from endpoint evidence, for monitoring and investigation rather than per-agent integrations.",
-    primaryCategoryIds: ["agentic-runtime"], adjacentCategoryIds: ["endpoint-security", "ai-governance"],
+    primaryCategoryIds: ["agentic-runtime"], adjacentCategoryIds: ["endpoint-security", "ai-governance", "agent-observability"],
     openQuestions: ["Origin cites SACR placing it in zone 3 (agent runtime observability); that is the vendor's own summary.", "Which actions, if any, Origin blocks before they run is not established."],
   }),
   vendor({
@@ -75,7 +75,7 @@ export const agenticEndpointVendors: Vendor[] = [
   vendor({
     id: "neuraltrust", slug: "neuraltrust", name: "NeuralTrust", website: "https://neuraltrust.ai/",
     positioning: "AI agent and LLM application security platform built around an AI gateway (TrustGate), runtime protection (TrustGuard), observability (TrustLens) and red teaming (TrustTest). Enforces at the agent's traffic layer rather than through an OS-level endpoint agent.",
-    primaryCategoryIds: ["ai-governance"], adjacentCategoryIds: ["agentic-runtime", "mcp-security"],
+    primaryCategoryIds: ["ai-governance"], adjacentCategoryIds: ["agentic-runtime", "mcp-security", "ai-gateway", "ai-red-teaming"],
     openQuestions: ["NeuralTrust publishes comparisons against CrowdStrike and Prompt Security; treat those as competitor-authored.", "SACR places NeuralTrust in zones 2 and 3 as an AI infrastructure control plane, per NeuralTrust's own summary."],
   }),
   vendor({
@@ -92,7 +92,7 @@ export const agenticEndpointVendors: Vendor[] = [
     positioning:
       "Tel Aviv and Palo Alto company founded 2025 that calls itself the Endpoint AI company: AI agents that inventory endpoint software, control what is allowed to run or be installed, and steer employees to managed AI tools. Launched July 2026 with a $180M Series A.",
     primaryCategoryIds: ["endpoint-control"],
-    adjacentCategoryIds: ["agentic-runtime", "endpoint-security", "ai-governance", "software-supply-chain"],
+    adjacentCategoryIds: ["agentic-runtime", "endpoint-security", "ai-governance", "software-supply-chain", "shadow-ai-discovery"],
     openQuestions: [
       "Deployment model (endpoint agent, agentless, MDM or EDR) is not stated on glow.io or in launch coverage.",
       "Whether Glow decides on individual AI agent actions before they run, or only controls software and AI tool installs, is not stated.",
