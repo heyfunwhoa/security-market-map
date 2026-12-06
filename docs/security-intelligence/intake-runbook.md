@@ -10,25 +10,36 @@ This builds on what is already here; it does not replace it:
 
 ## Scope
 
-In scope, in order of priority:
+Every security area the site covers. These are the domains in `lib/catalog.ts` (`securityDomains`); use their names so each candidate can later link to the right categories.
 
-1. Exposed or stolen secrets and credentials: API keys, tokens, CI/CD secrets, cloud keys, SSH keys, session tokens.
-2. Software supply chain: malicious or hijacked packages (npm, PyPI and others), IDE and browser extensions, build pipelines, update channels.
-3. AI platforms and agents: breaches of AI developer platforms, agent marketplaces, MCP servers, AI-driven intrusions.
-4. Developer tooling and SaaS platforms that hold customer credentials.
+| Domain | Typical incidents |
+| --- | --- |
+| Identity security | IdP and SSO compromise, MFA bypass, device-code and session-token phishing, account takeover, privileged access abuse, exposed secrets and machine credentials |
+| Corporate and IT security | Ransomware and extortion, endpoint compromise, email compromise and phishing campaigns, exploited network-edge devices |
+| Application security | Malicious or hijacked packages, tampered installers and update channels, CI/CD and build compromise, exploited web apps and APIs |
+| Product security | Flaws in a vendor's own product exploited against its customers, bug bounty and disclosure failures |
+| Cloud security | Cloud account and tenant compromise, exploited cloud services, exposed storage, stolen cloud keys |
+| Data security | Data theft and exposure, payment card theft, exposed databases, insider data loss |
+| Security operations | Intrusions with published detection and response detail, threat campaigns tied to a confirmed victim |
+| Governance, risk, and compliance | Third-party and supplier breaches that reach a customer's data, regulator actions tied to a specific incident |
+| Security validation | Offensive or red-team tooling abused in a real intrusion |
+| Platform and infrastructure security | Container, Kubernetes and infrastructure-as-code compromise |
+| AI security | AI platform and model-provider breaches, malicious agent skills and MCP servers, AI-driven intrusions, prompt and data leakage |
 
-Out of scope for automatic runs: general ransomware, consumer data breaches with no credential or supply-chain angle, vulnerability disclosures with no confirmed incident, trend reports, and research-wide studies with no single affected organization. Note them in the run summary if notable; do not add them.
+Record each candidate's main domain, and any second one, in the PR description table.
+
+Always out of scope: vulnerabilities with no confirmed exploitation or victim, trend reports and annual studies, research-wide studies with no single affected organization, and notices so thin they say nothing about what was affected. Note them under "Left out" in the PR description; do not add them.
 
 ## Window and cap
 
 - Look back 14 days from the run date, so a weekly run overlaps the previous one by a week.
-- At most **10 candidates** per run. If more qualify, keep the ones with a primary source loaded, then the most specific to the scope order above, and list the rest by name and link in the PR description under "Not added (cap)".
+- At most **15 candidates** per run, and at most **4 whose main domain is the same**, so one busy area doesn't crowd out the rest. If more qualify, keep the ones with a primary source loaded, then the ones that teach the most about how the incident happened, and list the rest by name and link in the PR description under "Not added (cap)".
 - If nothing qualifies, open no PR. Say so in the run summary.
 
 ## Steps
 
 1. **Start from current main.** Read `incidents.seed.json`, every file in `candidates/`, `candidate-backlog.md` and the latest `review-*.md`.
-2. **Search.** Use the primary and secondary sources in the registry, plus news searches scoped to the window, for example: "npm malicious package", "leaked API keys", "GitHub token compromise", "AI platform breach", "MCP server malicious", "CI/CD secrets stolen", "supply chain attack" plus the current month. Use secondary and lead-only sources only to find the original.
+2. **Search every domain.** Use the primary and secondary sources in the registry, plus at least one short news search per domain scoped to the window (short queries work better than long ones), for example: "ransomware attack disclosed", "account takeover breach", "data breach notification", "third-party vendor breach", "phishing campaign Microsoft 365", "npm malicious packages", "leaked API keys", "AI platform breach", "Kubernetes breach". Use secondary and lead-only sources only to find the original.
 3. **De-duplicate** each find against:
    - published incidents (title, organization, package names, dates);
    - open candidates, including parked and held ones;
@@ -50,15 +61,18 @@ Out of scope for automatic runs: general ransomware, consumer data breaches with
 ```
 N candidates from <start date> to <run date>.
 
-| Candidate | Type | Primary source | Loaded in full? |
-| --- | --- | --- | --- |
-| <short title> | <kind> | <publisher, link> | Yes / No: <reason> |
+| Candidate | Domain | Type | Primary source | Loaded in full? |
+| --- | --- | --- | --- | --- |
+| <short title> | <main domain; second if any> | <kind> | <publisher, link> | Yes / No: <reason> |
 
 ## Possible updates to published records
 <incident ID: what the new source adds, link> (or "None")
 
 ## Not added (cap)
 <name, link> (or "None")
+
+## Left out
+<name: reason> (or "None")
 
 ## Checks
 typecheck, lint, tests: <result>
@@ -73,4 +87,4 @@ typecheck, lint, tests: <result>
 
 ## Cost and cadence
 
-Weekly (Monday morning, Central time). A run uses web search and page-load credits, roughly a few dollars per run at the current cap. Raise the cap or the frequency only after reviews show the candidates are worth the time.
+Weekly (Monday morning, Central time). A run uses web search and page-load credits. Covering all 11 domains takes roughly 15–25 searches and 15–20 page loads per run; check the actual cost after the first few runs. Raise the cap or the frequency only after reviews show the candidates are worth the time.

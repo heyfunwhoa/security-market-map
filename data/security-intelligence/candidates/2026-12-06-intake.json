@@ -3,7 +3,7 @@
   "status": "candidate_only",
   "publishable": false,
   "framework": "docs/security-intelligence/incident-classification-framework.md",
-  "discoveryContext": "Dry run of docs/security-intelligence/intake-runbook.md on 2026-12-06 (window 2026-11-21 to 2026-12-05, cap 10). News and source-registry searches for npm/PyPI malware, leaked keys and tokens, AI platform and agent incidents, and CI/CD secrets. Each candidate's primary page was loaded in full except Radware, which has none yet.",
+  "discoveryContext": "First run of docs/security-intelligence/intake-runbook.md on 2026-12-06 (window 2026-11-21 to 2026-12-05, cap 15, at most 4 per domain), covering all 11 site domains. Each candidate's primary page was loaded in full where one exists; four candidates (Radware, Entra Connect Health, College Board, Bazaarvoice) are flagged 'Primary source needed'.",
   "excludedFromIncidents": [
     "1Password, Todoist, easyDNS, SAP (already promoted or held by PR #339)",
     "wfx-loot GitHub CI stealer (already published)",
@@ -11,7 +11,11 @@
     "Ethersphere bee-js hijack and PolinRider (disclosed before the window)",
     "Fake 'micresoft' npm packages flagged 1 December (no primary source found; only social posts)",
     "Ping Identity PingIDM KEV entries and the Strix-found Ping CI token (vulnerability findings, no confirmed incident)",
-    "Databricks npm malware study and Mandiant AI Risk report (trend research, no single incident)"
+    "Databricks npm malware study and Mandiant AI Risk report (trend research, no single incident)",
+    "Next plc supplier incident (notice says only 'benign data' and no customer data; too thin)",
+    "iQSTEL/GlobeTopper 8-K (filed 20 November, before the window)",
+    "Okta's INCEPTION extortion-site tracking (threat-actor tracking, no single confirmed victim)",
+    "myColorado, Osaic, Revolve, JPMorgan marketing-vendor, Medcom (lower relevance to the site's buyers or no primary loaded; candidates for a later run)"
   ],
   "excludedReason": "Already in the feed or backlog, outside the 14-day window, out of scope, or no primary source and too thin to propose.",
   "candidates": [
@@ -395,6 +399,473 @@
       "unresolvedQuestions": [
         "Primary source needed: no Radware-hosted statement or customer notice was found in this run; the quoted root-cause report reached the press through an anonymous source.",
         "Whether exposed keys were used is still under investigation per the press report."
+      ]
+    },
+    {
+      "incidentId": "incident:doordash-ai-tools-user-data-2026",
+      "title": "DoorDash: attackers using automated AI tools reached user contact information",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "DoorDash",
+          "canonicalUrl": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers DoorDash's November 2026 incident.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:doordash-ai-tools-user-data-2026:1",
+          "statement": "DoorDash said that in November 2026 it found unauthorized actors had used automated AI tools to gain access to information about its users; it shut down the access, patched the affected systems and opened an investigation.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
+        },
+        {
+          "id": "claim:doordash-ai-tools-user-data-2026:2",
+          "statement": "DoorDash said most of the affected data was contact information such as names, email addresses, phone numbers and delivery addresses, and that no full bank account data, payment card data, passwords or government ID numbers were accessed.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
+        },
+        {
+          "id": "claim:doordash-ai-tools-user-data-2026:3",
+          "statement": "DoorDash said it contacted law enforcement, engaged an independent cybersecurity firm and notified affected users; it has no evidence of who the actors are or of the data being used to cause harm.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "The number of affected users and the entry point are not stated.",
+        "What 'automated AI tools' means in practice is not described.",
+        "DoorDash's notice shows no publication date; press coverage dates it 3 December 2026."
+      ]
+    },
+    {
+      "incidentId": "incident:cleverbridge-payment-card-data-2026",
+      "title": "Cleverbridge: third party copied payment card data, including some CVVs, from its e-commerce platform",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Cleverbridge",
+          "canonicalUrl": "https://grow.cleverbridge.com/incident-update",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers Cleverbridge.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:cleverbridge-payment-card-data-2026:1",
+          "statement": "Cleverbridge said it detected unauthorized activity in its platform on 4 November 2026, took affected systems offline and brought them back the same day, and later found that a third party had copied a limited amount of personal data, including a small amount of payment card data.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://grow.cleverbridge.com/incident-update"
+        },
+        {
+          "id": "claim:cleverbridge-payment-card-data-2026:2",
+          "statement": "Cleverbridge said the data may include payment card details used for purchases through Cleverbridge, in a minority of cases with CVV data, and that it was not ransomware; it began notifying affected people on 20 November.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://grow.cleverbridge.com/incident-update"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "How the attacker got in and how many cardholders were affected are not stated.",
+        "Merchants whose customers were affected are not named."
+      ]
+    },
+    {
+      "incidentId": "incident:softwareok-tampered-installers-2026",
+      "title": "SoftwareOK: Q-Dir and DesktopOK installers on the official download and update channel carried a Python RAT",
+      "incidentKind": "supply_chain",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Microsoft Threat Intelligence",
+          "canonicalUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers SoftwareOK, Q-Dir or DesktopOK.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:softwareok-tampered-installers-2026:1",
+          "statement": "Microsoft reported on 2 December 2026 that installers and updaters for SoftwareOK's Q-Dir and DesktopOK utilities on the vendor's official download and update channel were tampered with to install DeviceSync, a Python remote access trojan, while launching the real application.",
+          "epistemicStatus": "observed",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+        },
+        {
+          "id": "claim:softwareok-tampered-installers-2026:2",
+          "statement": "Microsoft saw the RAT used for system discovery and for searches for AI and machine-learning software, and on some devices a separate native backdoor with its own command-and-control connections.",
+          "epistemicStatus": "observed",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+        },
+        {
+          "id": "claim:softwareok-tampered-installers-2026:3",
+          "statement": "Microsoft says it has not attributed the activity to a named actor and that how the upstream packages were modified is unconfirmed.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "SoftwareOK's own statement, if any, was not found in this run.",
+        "Press reports cite AhnLab ASEC as an earlier reporter; its report was not loaded.",
+        "The number of affected users is not stated."
+      ]
+    },
+    {
+      "incidentId": "incident:m365-device-code-phishing-rogue-devices-2026",
+      "title": "Device-code phishing campaign registers rogue Entra ID devices in hundreds of Microsoft 365 tenants",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Huntress",
+          "canonicalUrl": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers this campaign or the MH- device naming.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:m365-device-code-phishing-rogue-devices-2026:1",
+          "statement": "Huntress reported an active device-code phishing campaign in which the attacker registers its own Windows devices to compromised Microsoft 365 accounts, observing 468 registrations across 326 identities in 305 organizations during November 2026.",
+          "epistemicStatus": "observed",
+          "sourceUrl": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+        },
+        {
+          "id": "claim:m365-device-code-phishing-rogue-devices-2026:2",
+          "statement": "Huntress says most rogue devices are named MH- followed by 16 hex characters and report Windows build 10.0.19041.928, the default in the public ROADtools toolkit.",
+          "epistemicStatus": "observed",
+          "sourceUrl": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+        },
+        {
+          "id": "claim:m365-device-code-phishing-rogue-devices-2026:3",
+          "statement": "A device registered to a compromised account receives a Primary Refresh Token, which gives single sign-on to the user's Microsoft 365 apps and keeps working after a password reset.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "The victims are Huntress partner tenants and are not named.",
+        "Huntress's page shows no publication date; press coverage dates it about 3 December 2026.",
+        "Whether this is one actor or several using the same tooling is not stated."
+      ]
+    },
+    {
+      "incidentId": "incident:lifestance-vendor-data-access-2026",
+      "title": "LifeStance Health: third-party vendor incident exposes LifeStance data held on the vendor's systems",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "LifeStance Health (press release)",
+          "canonicalUrl": "https://www.benzinga.com/pressreleases/26/12/n63828199/lifestance-health-group-statement-cybersecurity-incident",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers LifeStance Health or its vendor.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:lifestance-vendor-data-access-2026:1",
+          "statement": "LifeStance Health said on 3 December 2026 that one of its third-party vendors had a cybersecurity incident that resulted in unauthorized access to certain LifeStance data held on the vendor's systems, and that its own operations were not affected.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.benzinga.com/pressreleases/26/12/n63828199/lifestance-health-group-statement-cybersecurity-incident"
+        },
+        {
+          "id": "claim:lifestance-vendor-data-access-2026:2",
+          "statement": "LifeStance said it activated incident response, engaged outside experts and had not determined the incident to be material.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.benzinga.com/pressreleases/26/12/n63828199/lifestance-health-group-statement-cybersecurity-incident"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "The vendor and the data involved are not named in the release. Press reports say a marketing vendor and patient names, phone numbers and emails; not confirmed by the loaded page.",
+        "The loaded copy is the PR Newswire release on Benzinga; LifeStance's own update page (lifestance.com/patient-update) was not loaded."
+      ]
+    },
+    {
+      "incidentId": "incident:microsoft-entra-connect-health-tenant-metadata-2026",
+      "title": "Microsoft Entra Connect Health flaw gave unauthorized read access to tenant metadata, including admin contacts",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Forbes",
+          "canonicalUrl": "https://www.forbes.com/sites/larsdaniel/2026/11/25/microsoft-entra-connect-health-flaw-exposed-admin-emails-tenant-data/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers Entra Connect Health.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:microsoft-entra-connect-health-tenant-metadata-2026:1",
+          "statement": "Forbes reported that Microsoft notified affected customers through Azure Service Health that a vulnerability in Microsoft Entra Connect Health resulted in unauthorized read-only access to tenant metadata, including administrator email addresses.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.forbes.com/sites/larsdaniel/2026/11/25/microsoft-entra-connect-health-flaw-exposed-admin-emails-tenant-data/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: Microsoft's notice went to affected tenants through Azure Service Health and was shared by administrators; no public Microsoft page was found in this run.",
+        "Secondary reports say Microsoft detected the issue on 9 November, fixed it on 19 November and began notifying on 20 November; confirm from Microsoft before promotion."
+      ]
+    },
+    {
+      "incidentId": "incident:college-board-account-financial-aid-2026",
+      "title": "College Board: attackers reach student account registration and financial-aid systems; a linked vendor is also breached",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Fox News (citing College Board)",
+          "canonicalUrl": "https://www.foxnews.com/tech/college-board-data-breach-puts-students-risk",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers College Board or the CSS Profile vendor.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:college-board-account-financial-aid-2026:1",
+          "statement": "Press reports say College Board confirmed attackers accessed systems used for student account registration and financial-aid applications, and that a third-party vendor storing submitted financial-aid information suffered a separate breach it believes is linked.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.foxnews.com/tech/college-board-data-breach-puts-students-risk"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: no College Board-hosted statement was found in this run; its statements reached the press by email.",
+        "Reports of AI tools in the attack come from press coverage, not a College Board page."
+      ]
+    },
+    {
+      "incidentId": "incident:bazaarvoice-review-platform-retailer-data-2026",
+      "title": "Bazaarvoice: attack on the product-review provider exposes retailer customer data (dm and others)",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Bitdefender (citing dm)",
+          "canonicalUrl": "https://www.bitdefender.com/en-gb/blog/hotforsecurity/dm-bazaarvoice-customer-data-breach",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers Bazaarvoice or dm.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:bazaarvoice-review-platform-retailer-data-2026:1",
+          "statement": "Bitdefender reported that German retailer dm warned customers some of their personal information was exposed in a cyberattack on Bazaarvoice, a third-party provider that manages product reviews, with customers in Austria and the Czech Republic also affected.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.bitdefender.com/en-gb/blog/hotforsecurity/dm-bazaarvoice-customer-data-breach"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: neither Bazaarvoice's nor dm's own notice was loaded in this run. Secondary reports date the attack to 15–22 October 2026.",
+        "Other retailers using Bazaarvoice may be affected; none are confirmed here."
       ]
     }
   ]
