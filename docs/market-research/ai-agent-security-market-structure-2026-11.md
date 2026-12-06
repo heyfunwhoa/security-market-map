@@ -98,6 +98,9 @@ Derived from Bay's public launch material and named customers (Micron, Peloton, 
 - Trigger events: an AI rollout deadline, an agent-caused incident or near-miss, a board question about AI risk, an audit finding on shadow AI.
 
 **Buying committee**
+
+See [Bay’s category and budget hypotheses by buying trigger](bay-ghosteye-profiles-2026-11.md#likely-budget-by-buying-trigger) for the distinction between the rollout sponsor, policy owner and potential payer.
+
 - Economic buyer: CISO or VP Security; sometimes CIO/CTO when the rollout is an AI-adoption program.
 - Champions: head of security engineering, endpoint security lead, AppSec/ProdSec lead for coding agents, AI platform or developer productivity owner.
 - Influencers and blockers: IT/endpoint admins (deployment), IAM (identity integration), GRC and privacy (policy and audit), developer experience leaders (friction), procurement.
