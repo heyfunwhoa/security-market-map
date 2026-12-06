@@ -202,6 +202,33 @@ describe("product research pages", () => {
     ]);
   });
 
+  it("links the seven workflow comparisons from Bay to profiles with matching product evidence", async () => {
+    const bay = await pageHtml("bay-platform");
+    const sources = {
+      "geordie-platform": "src-peer-geordie-beam",
+      "neo-platform": "src-peer-neo-node",
+      "noma-platform": "src-peer-noma-runtime",
+      "zenity-platform": "src-peer-zenity-copilot",
+      "crowdstrike-falcon-guardian": "src-peer-guardian-platform",
+      "palo-alto-koi": "src-peer-cortex-packaging",
+      "sentinelone-prompt-security": "src-peer-prompt-agentcore",
+    };
+    for (const [slug, sourceId] of Object.entries(sources)) {
+      const product = catalog.products.find((item) => item.slug === slug)!;
+      const source = catalog.sources.find((item) => item.id === sourceId)!;
+      const html = await pageHtml(slug);
+      expect(bay).toContain(`href="/products/${slug}"`);
+      expect(product.useCaseIds).toContain("uc-agentic-endpoint");
+      expect(html).toContain(`href="/vendors/${product.vendorId}"`);
+      expect(html).toContain(`href="${source.url}"`);
+      expect(html).toContain('href="/categories/agentic-runtime"');
+      expect(anchorIds(html).every((id) => html.includes(`id="${id}"`))).toBe(true);
+    }
+    const prompt = await pageHtml("sentinelone-prompt-security");
+    expect(prompt).toContain('href="/vendors/sentinelone#product-sentinelone-singularity-adr"');
+    expect(catalog.products.find((item) => item.id === "sentinelone-singularity-adr")?.availability).toBe("limited");
+  });
+
   it("renders Island, Koi and Falcon Guardian as source-based agentic endpoint profiles", async () => {
     const island = await pageHtml("island-agentic-endpoint-posture");
     expect(island).toContain('href="/categories/agentic-runtime"');

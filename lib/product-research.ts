@@ -21,6 +21,10 @@ const AGENTIC_RUNTIME_SLUGS = new Set<string>([
   "backslash-agentic-endpoint",
   "knostic-kirin",
   "zenity-platform",
+  "geordie-platform",
+  "neo-platform",
+  "noma-platform",
+  "sentinelone-prompt-security",
 ]);
 
 export function productResearchCategory(slug: ProductResearchSlug): { href: string; label: string } {
