@@ -821,18 +821,6 @@ export const relationships: Relationship[] = [
 
 export const pricingSignals: PricingSignal[] = [
   {
-    id: "price-descope-plans",
-    productId: "descope",
-    signalType: "public_list",
-    statement:
-      "Descope's plans set allowances for monthly active users, monthly active tenants and SSO connections. Free Forever has no overages and requires an upgrade past its limits. Paid plans are billed annually with usage-based overages.",
-    amountLabel: "Growth starts at $799/month, billed annually",
-    asOf: "2026-11-30",
-    sourceId: "src-descope-pricing",
-    caveats:
-      "Count active tenants and SSO connections as well as users. Confirm overage rates and which plan includes the SSO Setup Suite.",
-  },
-  {
     id: "price-gitguardian-nhi-free",
     productId: "gitguardian",
     signalType: "public_list",
@@ -866,7 +854,7 @@ export const pricingSignals: PricingSignal[] = [
     id: "price-descope-list", productId: "descope", signalType: "public_list",
     statement: "Free is $0 with 7,500 monthly active users, 10 tenants and up to 3 SSO connections. Pro is $249 per month with 10,000 users, 35 tenants and 5 connections. Growth is $799 per month with 25,000 users, 100 tenants and 10 connections. Enterprise is by quote.",
     amountLabel: "Free tier; Pro $249/mo", asOf: "2026-12-03", sourceId: "src-descope-pricing",
-    caveats: "The comparison table lists SCIM as included in every tier while the plan cards list it only under Growth; confirm in writing. If each business customer is a tenant, the tenant allowance may bind before the user allowance. Descope also offers eligible startups Pro free for one year.",
+    caveats: "Free Forever has no overages; paid plans are billed annually with usage-based overages, so confirm overage rates and which plan includes the SSO Setup Suite. The comparison table lists SCIM as included in every tier while the plan cards list it only under Growth; confirm in writing. If each business customer is a tenant, the tenant allowance may bind before the user allowance. Descope also offers eligible startups Pro free for one year.",
   },
 ];
 
