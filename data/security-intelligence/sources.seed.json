@@ -858,5 +858,285 @@
     "lastReviewedOn": "2026-11-26",
     "cadence": "event_driven",
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:trigger-dev-status-disclosure-2026",
+    "publisher": "Trigger.dev",
+    "type": "company_incident_report",
+    "url": "https://status.trigger.dev/incident/1110434",
+    "publishedOn": "2026-11-01",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:trigger-dev-incident-report-2026",
+    "publisher": "Trigger.dev",
+    "type": "company_incident_report",
+    "url": "https://trigger.dev/blog/security-incident-report-nov-2026",
+    "publishedOn": "2026-11-06",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:near-ai-sglang-incident-report-2026",
+    "publisher": "NEAR AI",
+    "type": "company_incident_report",
+    "url": "https://near.ai/blog/security-incident-report-sglang-vulnerability",
+    "publishedOn": "2026-11-09",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:opsshield-cpguard-advisory-2026",
+    "publisher": "OPSSHIELD",
+    "type": "company_incident_report",
+    "url": "https://opsshield.com/notice/cpguard-update-channel-compromise.html",
+    "publishedOn": "2026-11-03",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:opsshield-incident-disclosure-2026",
+    "publisher": "OPSSHIELD",
+    "type": "company_incident_report",
+    "url": "https://opsshield.com/notice/security-incident-disclosure-servermanage.html",
+    "publishedOn": "2026-11-03",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:andromeda-october-incident-2026",
+    "publisher": "Andromeda",
+    "type": "company_incident_report",
+    "url": "https://andromeda.ai/security-updates/october-2026-security-incident",
+    "publishedOn": "2026-10-20",
+    "lastReviewedOn": "2026-11-30",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:opencode-x-breach-statement-2026",
+    "publisher": "OpenCode",
+    "type": "company_incident_report",
+    "url": "https://x.com/opencode/status/2111519637049319818",
+    "publishedOn": "2026-10-17",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:warp-ceo-x-statement-2026",
+    "publisher": "Warp (CEO Zach Lloyd)",
+    "type": "company_incident_report",
+    "url": "https://x.com/zachlloydtweets/status/2114800787716972873",
+    "publishedOn": "2026-10-26",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:fsc-consumer-alert-financial-data-breaches-2026",
+    "publisher": "Financial Services Commission (Korea)",
+    "type": "government_alert",
+    "url": "https://www.fsc.go.kr/eng/pr010101/87887",
+    "publishedOn": "2026-10-06",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:fsc-cybersecurity-meeting-financial-sector-2026",
+    "publisher": "Financial Services Commission (Korea)",
+    "type": "government_alert",
+    "url": "https://www.fsc.go.kr/eng/pr010101/87928",
+    "publishedOn": "2026-10-14",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:crowdstrike-artex-south-korea-2026",
+    "publisher": "CrowdStrike",
+    "type": "security_research",
+    "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+    "publishedOn": "2026-10-07",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:iris-plaza-second-notice-2026",
+    "publisher": "Iris Ohyama (Iris Plaza)",
+    "type": "company_incident_report",
+    "url": "https://www.irisohyama.co.jp/news/2026/?date=1105",
+    "publishedOn": "2026-11-05",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:ireland-dof-credit-union-incident-2026",
+    "publisher": "Department of Finance (Ireland)",
+    "type": "government_alert",
+    "url": "https://www.gov.ie/en/department-of-finance/press-releases/t%C3%A1naiste-and-minister-troy-comment-on-suspected-cybersecurity-incident-involving-credit-unions/",
+    "publishedOn": "2026-11-17",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:ireland-dof-wellington-it-statement-2026",
+    "publisher": "Department of Finance (Ireland)",
+    "type": "government_alert",
+    "url": "https://www.gov.ie/en/department-of-finance/press-releases/statement-from-minister-of-state-robert-troy-following-meeting-with-wellington-it/",
+    "publishedOn": "2026-11-19",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:koi-postmark-mcp-backdoor-2025",
+    "publisher": "Koi Security (now part of Palo Alto Networks)",
+    "type": "security_research",
+    "url": "https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/",
+    "publishedOn": "2025-09-25",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:koi-clawhavoc-clawhub-skills-2026",
+    "publisher": "Koi Security (now part of Palo Alto Networks)",
+    "type": "security_research",
+    "url": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/",
+    "publishedOn": "2026-02-01",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:unit42-openclaw-skill-marketplace-2026",
+    "publisher": "Palo Alto Networks Unit 42",
+    "type": "security_research",
+    "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
+    "publishedOn": "2026-06-23",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:perplexity-autonomous-ai-attacker-2026",
+    "publisher": "Perplexity",
+    "type": "company_incident_report",
+    "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+    "publishedOn": "2026-12-02",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:aikido-shai-hulud-2-2025",
+    "publisher": "Aikido Security",
+    "type": "security_research",
+    "url": "https://www.aikido.dev/blog/shai-hulud-strikes-again-hitting-zapier-ensdomains",
+    "publishedOn": "2025-11-24",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:posthog-shai-hulud-post-mortem-2025",
+    "publisher": "PostHog",
+    "type": "company_incident_report",
+    "url": "https://posthog.com/blog/nov-24-shai-hulud-attack-post-mortem",
+    "publishedOn": "2025-11-26",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:postman-shai-hulud-rca-2025",
+    "publisher": "Postman",
+    "type": "company_incident_report",
+    "url": "https://blog.postman.com/engineering/root-cause-analysis-shai-halud-2-0/",
+    "publishedOn": "2025-12-04",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:asyncapi-shai-hulud-postmortem-2025",
+    "publisher": "AsyncAPI Initiative",
+    "type": "company_incident_report",
+    "url": "https://www.asyncapi.com/blog/shai-hulud-postmortem",
+    "publishedOn": null,
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:credit-mutuel-arkea-attack-qa-2026",
+    "publisher": "Crédit Mutuel Arkéa",
+    "type": "company_incident_report",
+    "url": "https://www.cm-arkea.com/arkea/banque/assurances/pa_38386/fr/informations-complementaires-suite-a-l-attaque-dont-le-credit-mutuel-arkea-a-ete-victime",
+    "publishedOn": "2026-11-04",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:redhat-rhsb-2026-006",
+    "publisher": "Red Hat",
+    "type": "company_incident_report",
+    "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-006",
+    "publishedOn": "2026-06-01",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:netskope-npm-ethereum-c2-stealer-2026",
+    "publisher": "Netskope Threat Labs",
+    "type": "security_research",
+    "url": "https://threatlabs.netskope.com/blog/2026/08/npm-stealer-reads-its-c2-from-an-ethereum-contract",
+    "publishedOn": "2026-08-04",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:1password-nov-2026-security-incident",
+    "publisher": "1Password",
+    "type": "company_incident_report",
+    "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+    "publishedOn": "2026-11-25",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:todoist-nov-2026-security-incident",
+    "publisher": "Doist (Todoist)",
+    "type": "company_incident_report",
+    "url": "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU",
+    "publishedOn": "2026-11-24",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:easydns-nov-2026-data-breach",
+    "publisher": "easyDNS",
+    "type": "company_incident_report",
+    "url": "https://easydns.com/blog/2026/11/27/easydns-data-breach/",
+    "publishedOn": "2026-11-27",
+    "lastReviewedOn": "2026-12-05",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   }
 ]

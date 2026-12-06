@@ -3,7 +3,7 @@ id: "pam"
 type: "category"
 name: "PAM and PIM"
 layer: "core"
-vendors: 17
+vendors: 18
 ---
 
 # PAM and PIM
@@ -47,6 +47,7 @@ Privileged elevation, just-in-time access, session controls, credential custody,
 - Silverfort
 - SpecterOps
 - Venafi
+- miniOrange
 
 ## What buyers do instead
 

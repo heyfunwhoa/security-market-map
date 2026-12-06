@@ -239,6 +239,17 @@ import {
   ciamCandidateClaims,
 } from "./data/ciam-candidates-2026-12";
 import {
+  workforceCandidateVendors,
+  workforceCandidateProducts,
+  workforceCandidateSources,
+  workforceCandidateClaims,
+} from "./data/workforce-identity-candidates-2026-12";
+import {
+  descopeAihProducts,
+  descopeAihSources,
+  descopeAihClaims,
+} from "./data/descope-agentic-identity-hub";
+import {
   mcpSecurityVendors,
   mcpSecurityProducts,
   mcpSecuritySources,
@@ -426,6 +437,8 @@ function parseCatalog(): Catalog {
       ...agentStartupClaims,
       ...agentStartupProductClaims,
       ...ciamCandidateClaims,
+      ...workforceCandidateClaims,
+      ...descopeAihClaims,
       ...ciamAnalystClaims,
     ]);
   return {
@@ -458,6 +471,7 @@ function parseCatalog(): Catalog {
           ...aiAgentMarketVendors,
           ...agentStartupVendors,
           ...ciamCandidateVendors,
+          ...workforceCandidateVendors,
           ...ciamAnalystVendors,
           ...ciamB2bVendors,
         ]
@@ -492,6 +506,8 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerProducts,
         ...agentStartupProducts,
         ...ciamCandidateProducts,
+        ...workforceCandidateProducts,
+        ...descopeAihProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
       ]),
@@ -589,6 +605,8 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerSources,
         ...agentStartupSources,
         ...ciamCandidateSources,
+        ...workforceCandidateSources,
+        ...descopeAihSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,

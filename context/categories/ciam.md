@@ -3,12 +3,12 @@ id: "ciam"
 type: "category"
 name: "Customer identity (CIAM)"
 layer: "core"
-vendors: 25
+vendors: 27
 ---
 
 # Customer identity (CIAM)
 
-Authentication and account experience for customers, partners, or developers using your product. This is a different buyer and budget from workforce IGA.
+Authentication and account experience for customers, partners, or developers using your product. This is a different buyer and budget from workforce identity, which covers employee sign-in to company systems.
 
 **Buyer question:** How do customers or developers sign up, sign in, and consent without becoming an employee identity?
 
@@ -54,6 +54,8 @@ Authentication and account experience for customers, partners, or developers usi
 - SlashID
 - Thales
 - AuthZed
+- miniOrange
+- Secfense
 
 ## What buyers do instead
 

@@ -41,6 +41,10 @@ describe("partial overlap relationship type", () => {
     const { catalog } = await import("./catalog");
     expect(relationshipLabel("partial_overlap")).toBe("Partial overlap");
     const overlaps = catalog.relationships.filter((r) => r.type === "partial_overlap").map((r) => r.id).sort();
-    expect(overlaps).toEqual(["rel-ae-aikido-koi", "rel-ae-bloom-island", "rel-ae-ent-bold", "rel-ae-harmonic-bay", "rel-ae-neuraltrust-zenity"]);
+    expect(overlaps).toEqual([
+      "rel-ae-aikido-koi", "rel-ae-bay-cortex", "rel-ae-bay-geordie", "rel-ae-bay-guardian",
+      "rel-ae-bay-neo", "rel-ae-bay-noma", "rel-ae-bay-sentinelone", "rel-ae-bay-zenity",
+      "rel-ae-bloom-island", "rel-ae-ent-bold", "rel-ae-harmonic-bay", "rel-ae-neuraltrust-zenity",
+    ]);
   });
 });
