@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "usageRules": [
     "Every fact comes from the listed sources; cite the source when you use it.",
     "Each source's rightsNote limits how it may be reused. Keep it with the citation, and check the publisher's terms before reusing any source text.",
@@ -11,6 +11,117 @@
     "Secret types and exposure location are only what the sources state; an empty list means not stated, not none. Location is where the first exposed secret sat."
   ],
   "incidents": [
+    {
+      "id": "incident:doordash-ai-tools-user-data-2026",
+      "slug": "doordash-ai-tools-user-data-2026",
+      "title": "DoorDash: attackers using automated AI tools reached user contact information",
+      "kind": "breach",
+      "disclosedOn": "2026-12-03",
+      "occurredOn": null,
+      "summary": "DoorDash said that in November 2026 it found unauthorized actors had used automated AI tools to gain access to information about its users, and that it shut down the access, patched the affected systems and opened an investigation. It said most of the affected data was contact information such as names, email addresses, phone numbers and delivery addresses, and that no full bank account data, payment card data, passwords or government ID numbers were accessed. DoorDash said it contacted law enforcement, engaged an independent cybersecurity firm and notified affected users, and that it has no evidence of who the actors are or of the data being used to cause harm.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "DoorDash's notice shows no publication date; 3 December 2026 comes from press coverage.",
+        "The number of affected users and the entry point are not stated.",
+        "What 'automated AI tools' means in practice is not described.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:doordash-nov-2026-security-incident",
+          "publisher": "DoorDash",
+          "type": "company_incident_report",
+          "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+          "publishedOn": null,
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:m365-device-code-phishing-rogue-devices-2026",
+      "slug": "m365-device-code-phishing-rogue-devices-2026",
+      "title": "Device-code phishing campaign registers rogue Entra ID devices in hundreds of Microsoft 365 tenants",
+      "kind": "intrusion",
+      "disclosedOn": "2026-12-03",
+      "occurredOn": null,
+      "summary": "Huntress reported an active device-code phishing campaign in which the attacker registers its own Windows devices to compromised Microsoft 365 accounts, observing 468 registrations across 326 identities in 305 organizations during November 2026. Huntress says most rogue devices are named MH- followed by 16 hex characters and report Windows build 10.0.19041.928, the default in the public ROADtools toolkit. A device registered to a compromised account receives a Primary Refresh Token, which gives single sign-on to the user's Microsoft 365 apps and keeps working after a password reset.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "microsoft_cloud"
+      ],
+      "uncertaintyNotes": [
+        "Huntress's page shows no publication date; 3 December 2026 comes from press coverage.",
+        "The affected organizations are Huntress partner tenants and are not named.",
+        "Whether this is one actor or several using the same tooling is not stated.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:huntress-device-code-phishing-m365-2026",
+          "publisher": "Huntress",
+          "type": "security_research",
+          "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+          "publishedOn": null,
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:lifestance-vendor-data-access-2026",
+      "slug": "lifestance-vendor-data-access-2026",
+      "title": "LifeStance Health: incident at a third-party vendor exposes LifeStance data held on the vendor's systems",
+      "kind": "breach",
+      "disclosedOn": "2026-12-03",
+      "occurredOn": null,
+      "summary": "LifeStance Health said on 3 December 2026 that one of its third-party vendors had a cybersecurity incident that resulted in unauthorized access to certain LifeStance data held on the vendor's systems, and that LifeStance's own operations were not affected. It said it activated incident response, engaged outside experts and had not determined the incident to be material.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [],
+      "uncertaintyNotes": [
+        "The release names neither the vendor nor the data involved. Press reports say a marketing vendor and patient names, phone numbers and emails; not confirmed by the loaded release.",
+        "The loaded copy is LifeStance's PR Newswire release as republished by Benzinga; LifeStance's own update page was not loaded.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:lifestance-cybersecurity-incident-statement-2026",
+          "publisher": "LifeStance Health (PR Newswire release, via Benzinga)",
+          "type": "company_incident_report",
+          "url": "https://www.benzinga.com/pressreleases/26/12/n63828199/lifestance-health-group-statement-cybersecurity-incident",
+          "publishedOn": "2026-12-03",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
     {
       "id": "incident:perplexity-autonomous-ai-credential-hunt-2026",
       "slug": "perplexity-autonomous-ai-credential-hunt-2026",
@@ -54,6 +165,117 @@
       "marketCategories": []
     },
     {
+      "id": "incident:softwareok-tampered-installers-2026",
+      "slug": "softwareok-tampered-installers-2026",
+      "title": "SoftwareOK: Q-Dir and DesktopOK installers on the official download and update channel carried a Python RAT",
+      "kind": "supply_chain",
+      "disclosedOn": "2026-12-02",
+      "occurredOn": null,
+      "summary": "Microsoft Threat Intelligence reported on 2 December 2026 that installers and updaters for SoftwareOK's Q-Dir and DesktopOK utilities on the vendor's official download and update channel were tampered with to install DeviceSync, a Python remote access trojan, while still launching the real application. Microsoft saw the trojan used for system discovery and for searches for AI and machine-learning software, and on some devices a separate native backdoor with its own command-and-control connections. Microsoft says it has not attributed the activity to a named actor and that how the upstream packages were modified is unconfirmed.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [],
+      "uncertaintyNotes": [
+        "No statement from SoftwareOK was found.",
+        "Press reports cite AhnLab ASEC as an earlier reporter; its report was not loaded, so disclosedOn is Microsoft's date.",
+        "The number of affected users is not stated.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:microsoft-softwareok-attack-chain-2026",
+          "publisher": "Microsoft Threat Intelligence",
+          "type": "security_research",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+          "publishedOn": "2026-12-02",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:cyberstrikeai-isp-linux-intrusion-2026",
+      "slug": "cyberstrikeai-isp-linux-intrusion-2026",
+      "title": "AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console",
+      "kind": "intrusion",
+      "disclosedOn": "2026-12-01",
+      "occurredOn": null,
+      "summary": "Microsoft Threat Intelligence reported on 1 December 2026 an intrusion at an internet service provider in which rapid, adaptive activity on Linux systems was consistent with AI-assisted orchestration, and linked infrastructure in the operation to an instance of CyberStrikeAI. After entering through a custom PHP application and recovering database access material, the operation queried subscriber records about seven minutes after the first recovered command and uploaded PHP shells to three peer servers within 13 minutes. Microsoft says AI assisted portions of the operation but the evidence does not establish complete autonomy, and it saw seven more intrusions with shared patterns that it could not link to a known AI console.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents"
+      ],
+      "uncertaintyNotes": [
+        "The internet service provider and the seven other victims are not named.",
+        "The link to CyberStrikeAI is through infrastructure, not code; Microsoft says the platform is built for authorized penetration testing.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:microsoft-cyberstrikeai-linux-intrusion-2026",
+          "publisher": "Microsoft Threat Intelligence",
+          "type": "security_research",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "publishedOn": "2026-12-01",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:ai-agents-payment-processor-card-theft-2026",
+      "slug": "ai-agents-payment-processor-card-theft-2026",
+      "title": "SOCRadar: exposed attacker server indicates AI agents breached three payment processors and took card data",
+      "kind": "breach",
+      "disclosedOn": "2026-11-30",
+      "occurredOn": null,
+      "summary": "SOCRadar reported on 30 November 2026 that an exposed attacker server showed a financially motivated actor had run the open-source Strix agent for 28 assessments of 26 affiliate and payment providers between 17 and 25 November 2026. SOCRadar assesses with medium confidence that agents from the Cairn framework compromised three payment processors and exfiltrated card data, giving 737,793 card numbers that passed structural validation, 184,965 of them with CVVs. SOCRadar says it notified all affected entities and identifies them only by region and sector.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents",
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "The victims are not named and have not confirmed publicly. All figures come from the attacker's files as analyzed by SOCRadar, and the compromise is SOCRadar's medium-confidence assessment.",
+        "Whether this belongs in the feed's scope or a broader card-fraud category is open for the reviewer; it is recorded because it is a sourced intrusion carried out by AI agents.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:socradar-ai-agents-payment-processors-2026",
+          "publisher": "SOCRadar Threat Research Unit",
+          "type": "security_research",
+          "url": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/",
+          "publishedOn": "2026-11-30",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
       "id": "incident:easydns-aws-account-login-customer-keys-2026",
       "slug": "easydns-aws-account-login-customer-keys-2026",
       "title": "Unauthorized login to easyDNS's AWS account exposed customer data, and stored customer AWS keys were used",
@@ -80,6 +302,45 @@
           "type": "company_incident_report",
           "url": "https://easydns.com/blog/2026/11/27/easydns-data-breach/",
           "publishedOn": "2026-11-27",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:trojanpony-fake-agent-skills-2026",
+      "slug": "trojanpony-fake-agent-skills-2026",
+      "title": "TrojanPony: fake 'improved' coding-agent skills and hijacked repositories spread a Windows credential stealer",
+      "kind": "malware_campaign",
+      "disclosedOn": "2026-11-26",
+      "occurredOn": null,
+      "summary": "AIR Security Research Lab reported on 26 November 2026 that since July an attacker had published fake 'improved' copies of popular coding-agent skills and plugins, such as ponytail and andrej-karpathy-skills, carrying a Windows malware kit; 487 public repositories carried the kit as of 26 November. The kit runs a renamed, validly signed Notepad++ updater that side-loads a malicious libcurl.dll, adds Microsoft Defender exclusions and installs a trojan that abuse.ch tracks as MopsStealer. Using a stolen token from one developer, the attacker committed the kit to 20 of that developer's repositories on 17 November and added a GitHub Actions workflow that sent CI secrets to a Telegram chat.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents",
+        "github",
+        "github_actions"
+      ],
+      "uncertaintyNotes": [
+        "No count of infected machines is given.",
+        "AIR says three public skill scanners marked one malicious skill as passing; that is AIR's observation of third-party tools on 26 November and is not repeated as fact here.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:air-trojanpony-2026",
+          "publisher": "AIR Security Research Lab",
+          "type": "security_research",
+          "url": "https://www.air.security/blog-posts/trojanpony",
+          "publishedOn": "2026-11-26",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
       ],
@@ -160,6 +421,82 @@
           "type": "company_incident_report",
           "url": "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU",
           "publishedOn": "2026-11-24",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:openrouter-inference-provider-prompt-leaks-2026",
+      "slug": "openrouter-inference-provider-prompt-leaks-2026",
+      "title": "OpenRouter off-boards three inference providers after researchers report data compromised or data policies not upheld",
+      "kind": "breach",
+      "disclosedOn": "2026-11-22",
+      "occurredOn": null,
+      "summary": "OpenRouter said on 22 November 2026 that researchers had reported that certain inference providers had data compromised or had shown evidence that their data policies were not upheld, and that the findings showed no breach of OpenRouter itself. It said it off-boarded three providers, removed 125 endpoints from Zero Data Retention eligibility (some as a precaution) and notified all potentially affected customers. OpenRouter credits a Dragos report and links security announcements from Atlas Cloud, GMI Cloud, MiniMax, Novita, Phala, Prime Intellect, StreamLake and Together.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "OpenRouter's notice does not name the three off-boarded providers. Press reports name Together AI, Phala and Novita; not confirmed by OpenRouter's page.",
+        "The providers' own posts and the Dragos report were not loaded. Press reports say Together's post describes a coding agent committing a credential to a public repository; not used here.",
+        "Recorded as one event from OpenRouter's notice. It can be split into per-provider records if the providers' own posts are loaded.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:openrouter-inference-provider-data-incidents-2026",
+          "publisher": "OpenRouter",
+          "type": "company_incident_report",
+          "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+          "publishedOn": "2026-11-22",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:cleverbridge-payment-card-data-2026",
+      "slug": "cleverbridge-payment-card-data-2026",
+      "title": "Cleverbridge: third party copied personal data, including some payment card data, from its e-commerce platform",
+      "kind": "breach",
+      "disclosedOn": "2026-11-20",
+      "occurredOn": null,
+      "summary": "Cleverbridge said it detected unauthorized activity in its platform on 4 November 2026, took the affected systems offline and brought them back the same day, and later found that a third party had copied a limited amount of personal data, including a small amount of payment card data. It said the data may include details of payment cards used for purchases through Cleverbridge, in a minority of cases with CVV data, and that the incident was not ransomware. Cleverbridge began notifying affected people on 20 November.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "Cleverbridge's page shows no publication date; disclosedOn is 20 November, the date Cleverbridge says it began notifying affected people.",
+        "How the attacker got in and how many cardholders were affected are not stated.",
+        "Merchants whose customers were affected are not named.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:cleverbridge-incident-update-2026",
+          "publisher": "Cleverbridge",
+          "type": "company_incident_report",
+          "url": "https://grow.cleverbridge.com/incident-update",
+          "publishedOn": null,
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
       ],
