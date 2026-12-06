@@ -1,10 +1,23 @@
 # Incident candidate backlog
 
-**Snapshot:** 2026-12-05, branch `intake/2026-12-03-late-november` (stacked on #364, #363, #362 and #316). This page is a status view only. The batch files in [`data/security-intelligence/candidates/`](../../data/security-intelligence/candidates/) and the dated review records stay authoritative. Nothing here promotes, rejects or changes a candidate.
+**Snapshot:** 2026-12-06, branch `intake/2026-12-06`. This page is a status view only. The batch files in [`data/security-intelligence/candidates/`](../../data/security-intelligence/candidates/) and the dated review records stay authoritative. Nothing here promotes, rejects or changes a candidate.
 
 **Method:** every `incidentId` in a candidate batch that is not in `incidents.seed.json` is listed. Its status comes from the latest review record that names it. "Not reviewed" means no review record mentions the ID.
 
-**Totals:** 8 pending: 3 parked, 5 held for a primary source, 0 likely duplicates, 0 not reviewed. Counts assume #316, #362, #363, #364 and #339 are merged.
+**Totals:** 14 pending: 3 parked, 5 held for a primary source, 0 likely duplicates, 6 not reviewed.
+
+## Not reviewed yet (6)
+
+From the first intake run under the [intake runbook](intake-runbook.md).
+
+| Batch | Incident ID | Primary source loaded? |
+| --- | --- | --- |
+| 2026-12-06-intake | `incident:openrouter-inference-provider-prompt-leaks-2026` | Yes (OpenRouter) |
+| 2026-12-06-intake | `incident:cyberstrikeai-isp-linux-intrusion-2026` | Yes (Microsoft) |
+| 2026-12-06-intake | `incident:trojanpony-fake-agent-skills-2026` | Yes (AIR Security) |
+| 2026-12-06-intake | `incident:ai-agents-payment-processor-card-theft-2026` | Yes (SOCRadar) |
+| 2026-12-06-intake | `incident:azure-apim-classic-secrets-exploitation-2026` | Yes (CISA, Microsoft) |
+| 2026-12-06-intake | `incident:radware-cloud-waf-api-customer-keys-2026` | No: no Radware statement found |
 
 ## Held: needs a primary source (5)
 

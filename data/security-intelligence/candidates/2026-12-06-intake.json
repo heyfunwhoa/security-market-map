@@ -1,0 +1,401 @@
+{
+  "batch": "2026-12-06-intake",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "Dry run of docs/security-intelligence/intake-runbook.md on 2026-12-06 (window 2026-11-21 to 2026-12-05, cap 10). News and source-registry searches for npm/PyPI malware, leaked keys and tokens, AI platform and agent incidents, and CI/CD secrets. Each candidate's primary page was loaded in full except Radware, which has none yet.",
+  "excludedFromIncidents": [
+    "1Password, Todoist, easyDNS, SAP (already promoted or held by PR #339)",
+    "wfx-loot GitHub CI stealer (already published)",
+    "Perplexity autonomous AI attack (already published)",
+    "Ethersphere bee-js hijack and PolinRider (disclosed before the window)",
+    "Fake 'micresoft' npm packages flagged 1 December (no primary source found; only social posts)",
+    "Ping Identity PingIDM KEV entries and the Strix-found Ping CI token (vulnerability findings, no confirmed incident)",
+    "Databricks npm malware study and Mandiant AI Risk report (trend research, no single incident)"
+  ],
+  "excludedReason": "Already in the feed or backlog, outside the 14-day window, out of scope, or no primary source and too thin to propose.",
+  "candidates": [
+    {
+      "incidentId": "incident:openrouter-inference-provider-prompt-leaks-2026",
+      "title": "OpenRouter drops three inference providers after researchers find prompt data leaving them",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "OpenRouter",
+          "canonicalUrl": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers OpenRouter, Together AI, Phala, Novita or the Dragos canary-token research.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:openrouter-inference-provider-prompt-leaks-2026:1",
+          "statement": "On 22 November 2026 OpenRouter said researchers had reported that certain inference providers had data compromised or had shown evidence that their data policies were not upheld; OpenRouter said the findings showed no breach of OpenRouter itself.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+        },
+        {
+          "id": "claim:openrouter-inference-provider-prompt-leaks-2026:2",
+          "statement": "OpenRouter said it off-boarded three providers, removed 125 endpoints from Zero Data Retention eligibility (including some as a precaution), and notified all potentially affected customers.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+        },
+        {
+          "id": "claim:openrouter-inference-provider-prompt-leaks-2026:3",
+          "statement": "OpenRouter credits a Dragos report and links security announcements from Atlas Cloud, GMI Cloud, MiniMax, Novita, Phala, Prime Intellect, StreamLake and Together.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "OpenRouter's notice does not name the three off-boarded providers. Press reports name Together AI, Phala and Novita; not confirmed by the loaded page.",
+        "The providers' own posts and the Dragos report were not loaded in this run. Together's post (per press) describes a coding agent committing a credential to a public repository; confirm from Together's page before promotion.",
+        "Whether this should be one record or one per provider is a reviewer decision."
+      ]
+    },
+    {
+      "incidentId": "incident:cyberstrikeai-isp-linux-intrusion-2026",
+      "title": "AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Microsoft Threat Intelligence",
+          "canonicalUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers CyberStrikeAI or this ISP intrusion. Related in theme to published AI-driven intrusion records (Cairn, Artex), with no shared infrastructure stated.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:cyberstrikeai-isp-linux-intrusion-2026:1",
+          "statement": "Microsoft reported on 1 December 2026 an intrusion at an internet service provider where rapid, adaptive activity on Linux systems was consistent with AI-assisted orchestration, and linked infrastructure in the operation to an instance of CyberStrikeAI.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+        },
+        {
+          "id": "claim:cyberstrikeai-isp-linux-intrusion-2026:2",
+          "statement": "About seven minutes after the first recovered command the operation queried subscriber records, and within 13 minutes it uploaded PHP shells to three peer servers, after entering through a custom PHP application and recovering database access material.",
+          "epistemicStatus": "observed",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+        },
+        {
+          "id": "claim:cyberstrikeai-isp-linux-intrusion-2026:3",
+          "statement": "Microsoft says AI capabilities assisted portions of the operation but the evidence does not establish complete autonomy, and it observed seven more intrusions with shared patterns that it could not link to a known AI console.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "The ISP and the seven other victims are not named.",
+        "The link to CyberStrikeAI is infrastructure, not code; Microsoft says the platform is built for authorized penetration testing."
+      ]
+    },
+    {
+      "incidentId": "incident:trojanpony-fake-agent-skills-2026",
+      "title": "TrojanPony: fake 'improved' coding-agent skills and hijacked repos spread a Windows credential stealer",
+      "incidentKind": "malware_campaign",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "AIR Security Research Lab",
+          "canonicalUrl": "https://www.air.security/blog-posts/trojanpony",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers TrojanPony or MopsStealer. Distinct from ClawHavoc (different marketplace, payload and operator).",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:trojanpony-fake-agent-skills-2026:1",
+          "statement": "AIR reported on 26 November 2026 that since July an attacker published fake 'improved' copies of popular coding-agent skills and plugins, such as ponytail and andrej-karpathy-skills, carrying a Windows malware kit; 487 public repositories carried the kit as of 26 November.",
+          "epistemicStatus": "observed",
+          "sourceUrl": "https://www.air.security/blog-posts/trojanpony"
+        },
+        {
+          "id": "claim:trojanpony-fake-agent-skills-2026:2",
+          "statement": "The kit runs a renamed, validly signed Notepad++ updater that side-loads a malicious libcurl.dll, adds Defender exclusions and installs a trojan that abuse.ch tracks as MopsStealer.",
+          "epistemicStatus": "observed",
+          "sourceUrl": "https://www.air.security/blog-posts/trojanpony"
+        },
+        {
+          "id": "claim:trojanpony-fake-agent-skills-2026:3",
+          "statement": "With a stolen token from one developer, the attacker committed the kit to 20 of that developer's repositories on 17 November and added a workflow sending CI secrets to a Telegram chat.",
+          "epistemicStatus": "observed",
+          "sourceUrl": "https://www.air.security/blog-posts/trojanpony"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "No count of infected machines is given.",
+        "AIR says three public skill scanners marked one malicious skill as passing; that is AIR's observation of third-party tools on 26 November."
+      ]
+    },
+    {
+      "incidentId": "incident:ai-agents-payment-processor-card-theft-2026",
+      "title": "Exposed attacker server shows AI agents breached payment processors and took card data",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "SOCRadar Threat Research Unit",
+          "canonicalUrl": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "Shares the Cairn framework with incident:cl-sta-1238-cairn-ai-intrusions-2026 and the Perplexity record; SOCRadar names no link to those operators. Treated as a separate incident.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:ai-agents-payment-processor-card-theft-2026:1",
+          "statement": "SOCRadar reported on 30 November 2026 that an exposed attacker server showed a financially motivated actor ran the open-source Strix agent for 28 assessments of 26 affiliate and payment providers between 17 and 25 November 2026.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/"
+        },
+        {
+          "id": "claim:ai-agents-payment-processor-card-theft-2026:2",
+          "statement": "SOCRadar assesses with medium confidence that agents from the Cairn framework compromised three payment processors and exfiltrated card data, giving 737,793 card numbers that passed structural validation, 184,965 with CVVs.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/"
+        },
+        {
+          "id": "claim:ai-agents-payment-processor-card-theft-2026:3",
+          "statement": "SOCRadar says it notified all affected entities and identifies them only by region and sector.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "The victims are not named, and their confirmation is not public; all figures come from the attacker's files as analyzed by SOCRadar.",
+        "Whether this fits the feed's scope (credential theft by AI agents) or belongs in a broader card-fraud category is a reviewer decision."
+      ]
+    },
+    {
+      "incidentId": "incident:azure-apim-classic-secrets-exploitation-2026",
+      "title": "Azure API Management Classic flaw exploited to reach stored secrets",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "CISA",
+          "canonicalUrl": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "Microsoft (Tech Community)",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "SecurityWeek",
+          "canonicalUrl": "https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers CVE-2026-139934 or the Norwegian energy-sector reports.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:azure-apim-classic-secrets-exploitation-2026:1",
+          "statement": "CISA added CVE-2026-139934, a Microsoft Azure API Management incorrect-authorization vulnerability, to its Known Exploited Vulnerabilities catalog on 4 December 2026 based on evidence of active exploitation.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "id": "claim:azure-apim-classic-secrets-exploitation-2026:2",
+          "statement": "Microsoft published guidance on 21 November 2026 for finding and rotating secrets stored in Azure API Management instances, noting that updating a value in API Management does not revoke the old credential at its issuer.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Microsoft's loaded guide does not itself describe exploitation. The KEV catalog entry (seen only as a search excerpt) says the flaw lets an unauthenticated attacker perform administrative operations, including secrets management, on Classic-tier instances; load it before promotion.",
+        "Which organizations were affected is not stated by the loaded primaries. Press reports name Norwegian energy firms, including Skagerak Energi; not confirmed here.",
+        "This may be better recorded as one exploitation campaign or as per-victim incidents; reviewer decision."
+      ]
+    },
+    {
+      "incidentId": "incident:radware-cloud-waf-api-customer-keys-2026",
+      "title": "Radware: exposed internal Cloud WAF management API leaks customer cloud access keys",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "BleepingComputer",
+          "canonicalUrl": "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers Radware.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:radware-cloud-waf-api-customer-keys-2026:1",
+          "statement": "BleepingComputer reported that a Radware root-cause report, shared by an anonymous source, says an unauthorized party accessed an internal-only Cloud WAF management API reachable from the internet without authentication on 19 November 2026, exposing customer account details and, for some customers, cloud access keys.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: no Radware-hosted statement or customer notice was found in this run; the quoted root-cause report reached the press through an anonymous source.",
+        "Whether exposed keys were used is still under investigation per the press report."
+      ]
+    }
+  ]
+}
