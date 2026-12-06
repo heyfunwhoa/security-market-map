@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
 import {
+  allIncidentBriefs,
+  attackUrl,
   buildIncidentFeed,
+  type IncidentBrief,
   filterIncidents,
   incidentBySlug,
   incidentFeed,
@@ -325,6 +328,82 @@ describe("secret exposure fields", () => {
       const item = incidentFeed.find((feedItem) => feedItem.incident.id === e.incidentId);
       expect(item, `${e.incidentId} is not a published incident`).toBeDefined();
       if (e.status === "reviewed") expect(isPublishableExposure(e, item!.incident), `${e.id} fails the publication gate`).toBe(true);
+    }
+  });
+});
+
+describe("incident briefs", () => {
+  const brief: IncidentBrief = {
+    id: "brief:x",
+    incidentId: base.id,
+    headline: "Short headline for the test incident",
+    entry: "Not disclosed",
+    taken: "Contact details",
+    secretInvolved: "unknown",
+    attack: [
+      {
+        attackId: "T1098.005",
+        name: "Device Registration",
+        evidence: "Source says a device was registered.",
+        mappingStatus: "reviewed_supported",
+      },
+      {
+        attackId: "T1570",
+        name: "Lateral Tool Transfer",
+        evidence: "Source says tools were copied.",
+        mappingStatus: "candidate",
+      },
+    ],
+    attackVersion: "Enterprise v20.1",
+    basedOnSourceIds: [source.id],
+    status: "reviewed",
+    proposedBy: "agent-draft",
+    proposedOn: "2026-12-06",
+    reviewedBy: "Kristen Aing",
+    reviewedOn: "2026-12-06",
+  };
+
+  it("publishes a reviewed brief with reviewed ATT&CK mappings only", () => {
+    const [item] = buildIncidentFeed([base], [source], [], [], [], [], [brief]);
+    expect(item.brief?.headline).toBe(brief.headline);
+    expect(item.brief?.attack.map((m) => m.attackId)).toEqual(["T1098.005"]);
+  });
+
+  it("keeps proposed, over-long or unsourced briefs out", () => {
+    const cases: IncidentBrief[] = [
+      { ...brief, status: "proposed", reviewedBy: null, reviewedOn: null },
+      {
+        ...brief,
+        headline: "one two three four five six seven eight nine ten eleven",
+      },
+      { ...brief, basedOnSourceIds: ["source:elsewhere"] },
+    ];
+    for (const entry of cases)
+      expect(
+        buildIncidentFeed([base], [source], [], [], [], [], [entry])[0].brief,
+      ).toBeNull();
+  });
+
+  it("links ATT&CK IDs to the official technique page", () => {
+    expect(attackUrl("T1098.005")).toBe(
+      "https://attack.mitre.org/techniques/T1098/005/",
+    );
+    expect(attackUrl("T1570")).toBe(
+      "https://attack.mitre.org/techniques/T1570/",
+    );
+  });
+
+  it("keeps every brief in the data file within the format", () => {
+    for (const entry of allIncidentBriefs) {
+      expect(entry.headline.trim().split(/\s+/).length).toBeLessThanOrEqual(10);
+      expect(["yes", "no", "unknown"]).toContain(entry.secretInvolved);
+      expect(entry.attackVersion).toMatch(/^Enterprise v\d+\.\d+$/);
+      for (const m of entry.attack) {
+        expect(m.attackId).toMatch(/^T\d{4}(\.\d{3})?$/);
+        expect(m.evidence.trim().length).toBeGreaterThan(0);
+        if (m.mappingStatus === "reviewed_supported")
+          expect(entry.status).toBe("reviewed");
+      }
     }
   });
 });

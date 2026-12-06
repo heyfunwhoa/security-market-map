@@ -493,3 +493,12 @@ Status: implemented on branch `design/compare-dot-grid`; draft PR, not merged or
   - Playwright Chromium with reduced motion against the built app: compare at 1280, 768 and 375 px plus dark mode; attack path at 1280 and 375 px. No page-level horizontal overflow. An earlier version overflowed on phones, because screen-reader-only labels escaped the scroll box; it is fixed by making the scroll region `relative`. Keyboard focus on a dot plus Enter moved to the matching evidence cell.
 - **Not yet checked.** 200% zoom, a real screen reader, real devices, and a Vercel preview.
 - **Rollback.** Revert the two new components, their tests, the workbench and attack-path call sites, and this record. No data or package changes.
+
+## Incident "At a glance" brief · 2026-12-06
+
+- **Reuse:** the incident page's existing bordered section, `dl` layout and link class; no new component.
+- **Adapt:** an "At a glance" box above "What was reported", and the ATT&CK cell in Classification now lists reviewed techniques as links to the official ATT&CK page, with the pinned version.
+- **New:** none.
+- **States:** the box renders only for a reviewed brief; "Not taken" only when the source states it. Without reviewed mappings the ATT&CK cell keeps the "not evaluated" pill.
+- **Responsive / keyboard / motion:** the `dl` stacks to one column below `sm`; links are ordinary focusable anchors with screen-reader text naming the external site; no motion.
+

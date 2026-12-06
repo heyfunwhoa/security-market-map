@@ -1,0 +1,217 @@
+[
+  {
+    "id": "brief:openrouter-inference-provider-prompt-leaks-2026",
+    "incidentId": "incident:openrouter-inference-provider-prompt-leaks-2026",
+    "headline": "OpenRouter drops three inference providers over data reports",
+    "entry": "Not disclosed",
+    "taken": "Not specified; researchers reported some providers' data compromised or data policies not upheld",
+    "secretInvolved": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:openrouter-inference-provider-data-incidents-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:cyberstrikeai-isp-linux-intrusion-2026",
+    "incidentId": "incident:cyberstrikeai-isp-linux-intrusion-2026",
+    "headline": "AI-assisted intrusion at an ISP, linked to CyberStrikeAI",
+    "entry": "A custom PHP web application",
+    "taken": "Subscriber records queried; database access material recovered",
+    "secretInvolved": "yes",
+    "attack": [
+      {
+        "attackId": "T1505.003",
+        "name": "Web Shell",
+        "evidence": "Microsoft says the operation uploaded PHP shells to three peer servers.",
+        "mappingStatus": "candidate"
+      },
+      {
+        "attackId": "T1570",
+        "name": "Lateral Tool Transfer",
+        "evidence": "Microsoft says the shells were uploaded to three peer servers within 13 minutes.",
+        "mappingStatus": "candidate"
+      }
+    ],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:microsoft-cyberstrikeai-linux-intrusion-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:trojanpony-fake-agent-skills-2026",
+    "incidentId": "incident:trojanpony-fake-agent-skills-2026",
+    "headline": "Fake coding-agent skills spread a Windows credential stealer",
+    "entry": "Fake 'improved' agent skills; one stolen developer token",
+    "taken": "Windows credentials (stealer); CI secrets from a hijacked workflow",
+    "secretInvolved": "yes",
+    "attack": [
+      {
+        "attackId": "T1574.001",
+        "name": "DLL",
+        "evidence": "AIR says a signed Notepad++ updater side-loads a malicious libcurl.dll.",
+        "mappingStatus": "candidate"
+      },
+      {
+        "attackId": "T1685",
+        "name": "Disable or Modify Tools",
+        "evidence": "AIR says the kit adds Microsoft Defender exclusions.",
+        "mappingStatus": "candidate"
+      },
+      {
+        "attackId": "T1567",
+        "name": "Exfiltration Over Web Service",
+        "evidence": "AIR says an added workflow sent CI secrets to a Telegram chat.",
+        "mappingStatus": "candidate"
+      }
+    ],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:air-trojanpony-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:ai-agents-payment-processor-card-theft-2026",
+    "incidentId": "incident:ai-agents-payment-processor-card-theft-2026",
+    "headline": "AI agents breached three payment processors, SOCRadar says",
+    "entry": "Not disclosed",
+    "taken": "737,793 card numbers, 184,965 with CVVs (SOCRadar's analysis)",
+    "secretInvolved": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:socradar-ai-agents-payment-processors-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:doordash-ai-tools-user-data-2026",
+    "incidentId": "incident:doordash-ai-tools-user-data-2026",
+    "headline": "Attackers using AI tools reached DoorDash user contact data",
+    "entry": "Not disclosed",
+    "taken": "Names, emails, phone numbers, delivery addresses",
+    "notTaken": "Full bank or card data, passwords, government IDs",
+    "secretInvolved": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:doordash-nov-2026-security-incident"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:cleverbridge-payment-card-data-2026",
+    "incidentId": "incident:cleverbridge-payment-card-data-2026",
+    "headline": "Cleverbridge: personal and some card data copied",
+    "entry": "Not disclosed",
+    "taken": "Limited personal data; some payment card data, a few with CVVs",
+    "secretInvolved": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:cleverbridge-incident-update-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:softwareok-tampered-installers-2026",
+    "incidentId": "incident:softwareok-tampered-installers-2026",
+    "headline": "SoftwareOK installers carried a Python remote access trojan",
+    "entry": "Tampered installers on the vendor's official download and update channel",
+    "taken": "System information; searches for AI and machine-learning software",
+    "secretInvolved": "unknown",
+    "attack": [
+      {
+        "attackId": "T1195.002",
+        "name": "Compromise Software Supply Chain",
+        "evidence": "Microsoft says installers and updaters on the official channel were tampered with.",
+        "mappingStatus": "candidate"
+      },
+      {
+        "attackId": "T1082",
+        "name": "System Information Discovery",
+        "evidence": "Microsoft saw the trojan used for system discovery.",
+        "mappingStatus": "candidate"
+      }
+    ],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:microsoft-softwareok-attack-chain-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:m365-device-code-phishing-rogue-devices-2026",
+    "incidentId": "incident:m365-device-code-phishing-rogue-devices-2026",
+    "headline": "Device-code phishing adds rogue devices to Microsoft 365 accounts",
+    "entry": "Device-code phishing",
+    "taken": "Primary Refresh Tokens that survive a password reset",
+    "secretInvolved": "yes",
+    "attack": [
+      {
+        "attackId": "T1098.005",
+        "name": "Device Registration",
+        "evidence": "Huntress says the attacker registers its own Windows devices to compromised accounts.",
+        "mappingStatus": "candidate"
+      }
+    ],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:huntress-device-code-phishing-m365-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:lifestance-vendor-data-access-2026",
+    "incidentId": "incident:lifestance-vendor-data-access-2026",
+    "headline": "LifeStance data exposed at a third-party vendor",
+    "entry": "A third-party vendor's systems",
+    "taken": "Not specified",
+    "secretInvolved": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:lifestance-cybersecurity-incident-statement-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": null,
+    "reviewedOn": null
+  }
+]
