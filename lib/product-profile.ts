@@ -482,7 +482,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Neo positions itself as discovering AI agents, AI-enabled apps, skills, plug-ins and extensions on the endpoint.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: [],
+      claimIds: ["claim-peer-neo-surfaces"],
       check: "Ask for the list of agent types and components it detects.",
       boundary: "Positioning only; no recorded claim backs the inventory yet.",
     },
@@ -501,7 +501,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Neo positions itself as scoring risk, attributing actions and enforcing policy before risky activity runs.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: [],
+      claimIds: ["claim-peer-neo-node"],
       check:
         "Run a harmless risky action through a test agent and confirm it is stopped before it runs.",
       boundary:
@@ -715,7 +715,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Noma discovers agents, MCP servers and skills on employee machines through the customer's existing EDR or MDM, with no extra endpoint agent.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: [],
+      claimIds: ["claim-peer-cap-noma-inventory"],
       check:
         "Confirm which EDR and MDM tools are supported and how fast a new agent appears.",
       boundary: "Discovery alone does not block anything.",
@@ -738,7 +738,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Noma inspects each action with session, data access, identity and behavior context to stop risky behavior at runtime.",
       capabilityIds: ["cap-agent-session-context"],
-      claimIds: [],
+      claimIds: ["claim-peer-noma-runtime"],
       check:
         "Run a harmless risky action and confirm whether it is stopped before or after it runs.",
       boundary:
@@ -1000,7 +1000,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Geordie gives visibility into agents across cloud, code and endpoint environments.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-rhp-geordie-scope"],
+      claimIds: [
+        "claim-rhp-geordie-scope",
+        "claim-peer-geordie-inventory",
+        "claim-peer-geordie-owkin",
+      ],
       check: "Confirm discovery method in each environment.",
       boundary: "Co-founder statement in news.",
     },
@@ -1009,7 +1013,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Geordie positions Beam for runtime remediation using context engineering.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: [],
+      claimIds: ["claim-peer-geordie-beam"],
       check:
         "Ask what Beam changes at runtime and whether it stops an action before it runs.",
       boundary:
@@ -1106,7 +1110,12 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "An endpoint component, rolled out through Palo Alto's deployment portal or as a script through MDM or EDR, inventories agents, packages, extensions, IDE plugins, MCP servers and models.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-koi-deploy", "claim-ae-koi-mdm-script", "claim-ae-sacr-koi-deploy", "claim-peer-cortex-packaging"],
+      claimIds: [
+        "claim-ae-koi-deploy",
+        "claim-ae-koi-mdm-script",
+        "claim-ae-sacr-koi-deploy",
+        "claim-peer-cortex-packaging",
+      ],
       check:
         "Ask which pieces the pilot needs (endpoint package, registry proxy, SASE routing) and confirm macOS, Windows and Linux coverage on real devices.",
       boundary:
@@ -1117,7 +1126,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Guardrails stop unverified packages and browser add-ons before they run, and remediation removes flagged plugins, npm packages and connectors.",
       capabilityIds: [],
-      claimIds: ["claim-ae-koi-remediate", "claim-ae-koi-cogentrix", "claim-ae-koi-wwt"],
+      claimIds: [
+        "claim-ae-koi-remediate",
+        "claim-ae-koi-cogentrix",
+        "claim-ae-koi-wwt",
+      ],
       check:
         "Install a benign test package and extension that policy should block, then confirm removal and that the registry proxy stops reinstall.",
       boundary:
@@ -1127,7 +1140,10 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       title: "Decide",
       summary:
         "Runtime policies block, or pause for user approval, shell, file, MCP tool, skill and network actions before they run, for Cursor, Claude Code and Antigravity.",
-      capabilityIds: ["cap-agent-preexec-control", "cap-agent-unhooked-coverage"],
+      capabilityIds: [
+        "cap-agent-preexec-control",
+        "cap-agent-unhooked-coverage",
+      ],
       claimIds: [],
       check:
         "Run a harmless synthetic action in each named agent and confirm Block and Ask both fire before it runs; repeat in an agent outside the list.",
@@ -1152,7 +1168,10 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "The existing Falcon sensor inventories known and shadow AI agents, running or dormant, on Windows and macOS.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-guardian-nov-status", "claim-peer-guardian-platform"],
+      claimIds: [
+        "claim-ae-guardian-nov-status",
+        "claim-peer-guardian-platform",
+      ],
       check:
         "Confirm the sensor version and licence needed, and how quickly a newly installed agent appears in the inventory.",
       boundary:
@@ -1162,7 +1181,10 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       title: "Decide",
       summary:
         "Agent Access Controls allow or block whole agents. For Claude Code, OpenAI Codex, GitHub Copilot, OpenCode and Cursor, agent hooks block harmful actions before they run.",
-      capabilityIds: ["cap-agent-preexec-control", "cap-agent-unhooked-coverage"],
+      capabilityIds: [
+        "cap-agent-preexec-control",
+        "cap-agent-unhooked-coverage",
+      ],
       claimIds: ["claim-ae-guardian-access", "claim-ae-guardian-siliconangle"],
       check:
         "Block an unapproved test agent, then run a harmless risky action inside each supported agent and confirm it stops before it runs.",
@@ -1177,8 +1199,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       claimIds: [],
       check:
         "Run a scripted agent task and confirm the execution chain shows the prompt, tool call and resulting process or file change.",
-      boundary:
-        "Visibility after the fact is not prevention.",
+      boundary: "Visibility after the fact is not prevention.",
     },
     {
       title: "Record",
@@ -1188,8 +1209,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       claimIds: ["claim-ae-guardian-siem"],
       check:
         "Confirm which fields reach the SIEM, the retention period and the licence it needs.",
-      boundary:
-        "No field list or retention period is stated.",
+      boundary: "No field list or retention period is stated.",
     },
   ],
   "backslash-agentic-endpoint": [
@@ -1208,7 +1228,10 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       title: "Decide",
       summary:
         "Backslash's on-host component blocks risky agent actions inline before they run, using allow-lists, deny-lists and per-team policy.",
-      capabilityIds: ["cap-agent-preexec-control", "cap-agent-unhooked-coverage"],
+      capabilityIds: [
+        "cap-agent-preexec-control",
+        "cap-agent-unhooked-coverage",
+      ],
       claimIds: ["claim-ae-backslash-model", "claim-ae-backslash-onhost"],
       check:
         "Run the pilot with and without the on-host component and confirm which mode blocks a harmless synthetic action before it runs.",
@@ -1243,7 +1266,10 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       title: "Decide",
       summary:
         "Kirin runs inside supported agents and checks every tool call against policy before it runs.",
-      capabilityIds: ["cap-agent-preexec-control", "cap-agent-unhooked-coverage"],
+      capabilityIds: [
+        "cap-agent-preexec-control",
+        "cap-agent-unhooked-coverage",
+      ],
       claimIds: ["claim-ae-knostic-agents", "claim-ae-knostic-deploy"],
       check:
         "Run a harmless risky command in each supported agent and confirm it is stopped before it runs; repeat in an agent not on the list.",
@@ -1254,7 +1280,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       title: "Discover and record",
       summary:
         "Blocked actions, drift and vulnerabilities roll up into one dashboard and the SIEM.",
-      capabilityIds: ["cap-agent-asset-inventory", "cap-agent-session-context", "cap-agent-action-audit"],
+      capabilityIds: [
+        "cap-agent-asset-inventory",
+        "cap-agent-session-context",
+        "cap-agent-action-audit",
+      ],
       claimIds: [],
       check:
         "Confirm which fields reach the SIEM, how long they are kept, and whether the inventory finds agents Kirin is not installed in.",
@@ -1262,76 +1292,28 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
         "Knostic's page shows an Inventory screen but does not explain how discovery works.",
     },
   ],
-  "geordie-platform": [
-    {
-      title: "Map agent access",
-      summary: "Correlate a deployed agent with its tools, permissions and connected systems.",
-      capabilityIds: [],
-      claimIds: ["claim-peer-geordie-inventory", "claim-peer-geordie-owkin"],
-      check: "Compare a known desktop assistant and a hosted agent with their inventory records.",
-      boundary: "Inventory completeness depends on the sources connected.",
-    },
-    {
-      title: "Guide or request confirmation",
-      summary: "Beam can guide an assistant toward an approved connector or hold an action for a human decision.",
-      capabilityIds: [],
-      claimIds: ["claim-peer-geordie-beam"],
-      check: "Use two test connectors to the same fictional CRM. Record the selected connector and whether the permitted task completes.",
-      boundary: "Confirm which interventions the runtime makes mandatory.",
-    },
-  ],
-  "neo-platform": [
-    {
-      title: "Map access and decide locally",
-      summary: "Neo demonstrates a coding agent with reachable connectors and a repository push subject to approval or denial.",
-      capabilityIds: [],
-      claimIds: ["claim-peer-neo-node"],
-      check: "Permit a benign read and require approval for an update to a test repository. Collect the local decision record.",
-      boundary: "The walkthrough identifies the supported device path. Confirm agent and OS versions.",
-    },
-    {
-      title: "Follow work into SaaS or cloud",
-      summary: "Neo lists personal and corporate AI accounts, Cursor Cloud, GitHub Actions and Bedrock as coverage areas.",
-      capabilityIds: [],
-      claimIds: ["claim-peer-neo-surfaces"],
-      check: "Repeat the policy goal using a personal account and a hosted workflow with dummy data.",
-      boundary: "A listed integration does not specify its enforcement depth.",
-    },
-  ],
-  "noma-platform": [
-    {
-      title: "Discover through device management",
-      summary: "Noma describes discovering endpoint agents and MCP servers through existing EDR or MDM.",
-      capabilityIds: [],
-      claimIds: ["claim-peer-cap-noma-inventory"],
-      check: "Compare discovered agents and connectors with a known pilot inventory.",
-      boundary: "Finding an agent establishes visibility. Validate enforcement separately.",
-    },
-    {
-      title: "Follow the policy across runtimes",
-      summary: "Noma evaluates identity, session and data context and can alert, mask, block or request a human decision.",
-      capabilityIds: [],
-      claimIds: ["claim-peer-noma-runtime"],
-      check: "Run an allowed read and an approval-required change using a test record locally and in a supported hosted session.",
-      boundary: "Document the integration required for each decision and any handoff in ownership.",
-    },
-  ],
   "sentinelone-prompt-security": [
     {
       title: "Protect employee AI use",
-      summary: "SentinelOne describes detecting sensitive information in employee prompts and applying redaction or block policies.",
+      summary:
+        "SentinelOne describes detecting sensitive information in employee prompts and applying redaction or block policies.",
       capabilityIds: [],
       claimIds: ["claim-agent-prompt-security"],
-      check: "Use synthetic sensitive text to check the supported corporate and personal AI tools in scope.",
-      boundary: "Supported clients and rollout requirements vary by deployment.",
+      check:
+        "Use synthetic sensitive text to check the supported corporate and personal AI tools in scope.",
+      boundary:
+        "Supported clients and rollout requirements vary by deployment.",
     },
     {
       title: "Evaluate a hosted action",
-      summary: "Prompt Security returns a result to AWS Policy in AgentCore for selected actions.",
+      summary:
+        "Prompt Security returns a result to AWS Policy in AgentCore for selected actions.",
       capabilityIds: [],
       claimIds: ["claim-peer-prompt-agentcore"],
-      check: "Send two dummy records through a configured AgentCore workflow. Verify the permitted record proceeds and the restricted one is denied.",
-      boundary: "The AWS decision has a defined scope. Test employee-device enforcement separately.",
+      check:
+        "Send two dummy records through a configured AgentCore workflow. Verify the permitted record proceeds and the restricted one is denied.",
+      boundary:
+        "The AWS decision has a defined scope. Test employee-device enforcement separately.",
     },
   ],
   "zenity-platform": [
@@ -1350,8 +1332,16 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       title: "Decide",
       summary:
         "Native agent hooks and the Zenity MCP gateway block or modify a dangerous tool call before it runs, using the prompt, tool calls, commands and memory to infer intent.",
-      capabilityIds: ["cap-agent-preexec-control", "cap-agent-session-context", "cap-agent-unhooked-coverage"],
-      claimIds: ["claim-ae-zenity-hooks", "claim-ae-zenity-gateway", "claim-peer-zenity-copilot"],
+      capabilityIds: [
+        "cap-agent-preexec-control",
+        "cap-agent-session-context",
+        "cap-agent-unhooked-coverage",
+      ],
+      claimIds: [
+        "claim-ae-zenity-hooks",
+        "claim-ae-zenity-gateway",
+        "claim-peer-zenity-copilot",
+      ],
       check:
         "Trigger a harmless risky tool call in each listed agent, once through a hook and once through the MCP gateway, and confirm both stop it before it runs.",
       boundary:
@@ -1359,14 +1349,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     },
     {
       title: "Record",
-      summary:
-        "Zenity lists audit trails among its governance features.",
+      summary: "Zenity lists audit trails among its governance features.",
       capabilityIds: ["cap-agent-action-audit"],
       claimIds: [],
-      check:
-        "Ask for the audit event fields, retention and SIEM export.",
-      boundary:
-        "Audit trails are named but not described.",
+      check: "Ask for the audit event fields, retention and SIEM export.",
+      boundary: "Audit trails are named but not described.",
     },
   ],
   "gitguardian-developer-endpoint": [
