@@ -17,10 +17,10 @@ The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" mea
 |---|---|---|---|---|
 | `ceo-founder` CEO / founder | — | 11-1011 Chief Executives | CMMC (accountable) |  |
 | `board-audit-committee` Board / audit or risk committee | — | — | NIST CSF 2.0 (consulted); SEC cyber rules (accountable); NYDFS Part 500 (accountable); DORA (accountable, sourced); NIS2 (accountable, sourced) | Directors are a governance body, not an SOC occupation. |
-| `head-of-product` Head of Product / Chief Product Officer | — | — | — | SOC has no product manager occupation; left unmapped rather than guessed. |
-| `internal-audit` Internal audit / Chief Audit Executive | OG-WRL-016 Technology Program Auditing | 13-2011 Accountants and Auditors | ISO 27001 (evidence); GLBA Safeguards Rule (evidence) |  |
+| `head-of-product` Head of Product / Chief Product Officer | — | — | EU CRA (accountable); FDA 524B (accountable); UK PSTI (accountable) | SOC has no product manager occupation; left unmapped rather than guessed. |
+| `internal-audit` Internal audit / Chief Audit Executive | OG-WRL-016 Technology Program Auditing | 13-2011 Accountants and Auditors | ISO 27001 (evidence); GLBA Safeguards Rule (evidence); CCPA cybersecurity audits (evidence) |  |
 | `enterprise-risk` Enterprise risk / Chief Risk Officer | — | 13-2054 Financial Risk Specialists (partial); 11-1021 General and Operations Managers (partial) | NIST CSF 2.0 (consulted); NIST AI RMF (consulted) | SOC has no chief risk officer occupation; 13-2054 covers financial risk analysts. |
-| `revenue-leader` Sales / revenue leader | — | 11-2022 Sales Managers | ISO 27001 (consulted); SOC 2 (consulted); FedRAMP (consulted); ISO 42001 (consulted) |  |
+| `revenue-leader` Sales / revenue leader | — | 11-2022 Sales Managers | ISO 27001 (consulted); SOC 2 (consulted); FedRAMP (consulted); ISO 42001 (consulted); HITRUST CSF (consulted) |  |
 | `chief-data-officer` Chief Data Officer / data and analytics leader | IO-WRL-001 Data Analysis (partial); IO-WRL-003 Knowledge Management (partial) | 15-2051 Data Scientists (partial); 11-3021 Computer and Information Systems Managers (partial) | GDPR (consulted) | No single SOC occupation for data leaders. |
 | `marketing-leader` Marketing leader / CMO | — | 11-2021 Marketing Managers | GDPR (consulted) |  |
 | `communications` Communications / PR lead | — | 11-2032 Public Relations Managers | SEC cyber rules (consulted) |  |
@@ -29,34 +29,34 @@ The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" mea
 
 | Seat | NICE work roles | SOC occupations | Frameworks carried | Note |
 |---|---|---|---|---|
-| `ciso` CISO / VP of security | OG-WRL-007 Executive Cybersecurity Leadership; OG-WRL-002 Cybersecurity Policy and Planning (partial); OG-WRL-014 Systems Security Management (partial) | 11-3021 Computer and Information Systems Managers | NIST CSF 2.0 (accountable); ISO 27001 (accountable); NIST 800-53 (accountable); CMMC (accountable); SEC cyber rules (responsible); HIPAA Security Rule (accountable, sourced); GLBA Safeguards Rule (accountable, sourced); NYDFS Part 500 (accountable, sourced); DORA (responsible); NIS2 (responsible) |  |
-| `security-architect` Security architect | DD-WRL-001 Cybersecurity Architecture; DD-WRL-002 Enterprise Architecture (partial) | 15-1212 Information Security Analysts; 15-1241 Computer Network Architects (partial) | — |  |
-| `identity-security` Identity security lead | DD-WRL-001 Cybersecurity Architecture (partial); IO-WRL-005 Systems Administration (partial) | 15-1212 Information Security Analysts; 15-1244 Network and Computer Systems Administrators (partial) | NIST 800-171 (responsible); CJIS (responsible); PCI DSS (responsible); HIPAA Security Rule (responsible); GLBA Safeguards Rule (responsible); NYDFS Part 500 (responsible); OWASP NHI Top 10 (responsible) | NICE has no identity-specific work role; identity work is spread across architecture and administration. |
+| `ciso` CISO / VP of security | OG-WRL-007 Executive Cybersecurity Leadership; OG-WRL-002 Cybersecurity Policy and Planning (partial); OG-WRL-014 Systems Security Management (partial) | 11-3021 Computer and Information Systems Managers | NIST CSF 2.0 (accountable); ISO 27001 (accountable); NIST 800-53 (accountable); CMMC (accountable); SEC cyber rules (responsible); HIPAA Security Rule (accountable, sourced); GLBA Safeguards Rule (accountable, sourced); NYDFS Part 500 (accountable, sourced); DORA (responsible); NIS2 (responsible); CIRCIA (accountable); UK Cyber Security and Resilience Bill (accountable); SEC Reg S-P (responsible); TSA security directives (accountable); NIST 800-207 (accountable); HITRUST CSF (accountable) |  |
+| `security-architect` Security architect | DD-WRL-001 Cybersecurity Architecture; DD-WRL-002 Enterprise Architecture (partial) | 15-1212 Information Security Analysts; 15-1241 Computer Network Architects (partial) | NIST 800-207 (responsible) |  |
+| `identity-security` Identity security lead | DD-WRL-001 Cybersecurity Architecture (partial); IO-WRL-005 Systems Administration (partial) | 15-1212 Information Security Analysts; 15-1244 Network and Computer Systems Administrators (partial) | NIST 800-171 (responsible); CJIS (responsible); PCI DSS (responsible); HIPAA Security Rule (responsible); GLBA Safeguards Rule (responsible); NYDFS Part 500 (responsible); OWASP NHI Top 10 (responsible); NIST 800-207 (responsible) | NICE has no identity-specific work role; identity work is spread across architecture and administration. |
 | `iga-owner` IGA program owner | IO-WRL-005 Systems Administration (partial); OG-WRL-012 Security Control Assessment (partial) | 15-1212 Information Security Analysts | — | No IGA-specific NICE work role. |
 | `pam-owner` PAM owner | IO-WRL-005 Systems Administration (partial); PD-WRL-004 Infrastructure Support (partial) | 15-1212 Information Security Analysts; 15-1244 Network and Computer Systems Administrators (partial) | NYDFS Part 500 (responsible); NERC CIP (responsible) | No PAM-specific NICE work role. |
-| `appsec` AppSec lead | DD-WRL-005 Software Security Assessment; DD-WRL-003 Secure Software Development (partial) | 15-1212 Information Security Analysts; 15-1252 Software Developers (partial) | OWASP Top 10 (responsible); OWASP DevSecOps Guideline (responsible); OWASP NHI Top 10 (consulted); OWASP GenAI Top 10 (consulted) |  |
-| `cloud-sec` Cloud security | DD-WRL-001 Cybersecurity Architecture; DD-WRL-004 Secure Systems Development (partial); PD-WRL-001 Defensive Cybersecurity (partial) | 15-1212 Information Security Analysts; 15-1241 Computer Network Architects (partial) | — |  |
+| `appsec` AppSec lead | DD-WRL-005 Software Security Assessment; DD-WRL-003 Secure Software Development (partial) | 15-1212 Information Security Analysts; 15-1252 Software Developers (partial) | OWASP Top 10 (responsible); OWASP DevSecOps Guideline (responsible); OWASP NHI Top 10 (consulted); OWASP GenAI Top 10 (consulted); EU CRA (responsible); FDA 524B (consulted); NIST SSDF (responsible) |  |
+| `cloud-sec` Cloud security | DD-WRL-001 Cybersecurity Architecture; DD-WRL-004 Secure Systems Development (partial); PD-WRL-001 Defensive Cybersecurity (partial) | 15-1212 Information Security Analysts; 15-1241 Computer Network Architects (partial) | CSA CCM (responsible) |  |
 | `data-security` Data security | PD-WRL-001 Defensive Cybersecurity (partial); OG-WRL-008 Privacy Compliance (partial); IO-WRL-002 Database Administration (partial) | 15-1212 Information Security Analysts | GDPR (responsible) |  |
 | `ai-security` AI security | PD-WRL-007 Vulnerability Analysis (partial); DD-WRL-008 Technology Research and Development (partial) | 15-1212 Information Security Analysts | EU AI Act (responsible); NIST AI RMF (responsible); OWASP GenAI Top 10 (responsible) | NICE treats AI security as a competency area, not a work role. |
 | `it-security` IT / corporate security | IO-WRL-006 Systems Security Analysis; PD-WRL-004 Infrastructure Support (partial) | 15-1212 Information Security Analysts | CIS Controls (responsible); NIST 800-171 (responsible) |  |
-| `product-security` Product security lead | DD-WRL-003 Secure Software Development; DD-WRL-005 Software Security Assessment | 15-1212 Information Security Analysts | — |  |
-| `platform-security` Platform security | DD-WRL-004 Secure Systems Development; DD-WRL-001 Cybersecurity Architecture (partial) | 15-1212 Information Security Analysts | SLSA (responsible); OWASP NHI Top 10 (consulted) |  |
+| `product-security` Product security lead | DD-WRL-003 Secure Software Development; DD-WRL-005 Software Security Assessment | 15-1212 Information Security Analysts | EU CRA (responsible); FDA 524B (responsible); UNECE R155 (responsible); UK PSTI (responsible); NIST SSDF (responsible) |  |
+| `platform-security` Platform security | DD-WRL-004 Secure Systems Development; DD-WRL-001 Cybersecurity Architecture (partial) | 15-1212 Information Security Analysts | SLSA (responsible); OWASP NHI Top 10 (consulted); NIST SSDF (responsible) |  |
 | `soc-lead` SOC manager | PD-WRL-001 Defensive Cybersecurity; PD-WRL-003 Incident Response (partial) | 15-1212 Information Security Analysts; 11-3021 Computer and Information Systems Managers (partial) | — |  |
 | `detection-engineer` Detection engineer | PD-WRL-001 Defensive Cybersecurity | 15-1212 Information Security Analysts | — |  |
 | `offensive-security` Security validation / offensive | PD-WRL-007 Vulnerability Analysis | 15-1212 Information Security Analysts | — |  |
-| `grc-owner` GRC or trust lead | OG-WRL-002 Cybersecurity Policy and Planning; OG-WRL-012 Security Control Assessment; OG-WRL-013 Systems Authorization (partial) | 13-1041 Compliance Officers; 15-1212 Information Security Analysts (partial) | NIST CSF 2.0 (responsible); ISO 27001 (responsible); SOC 2 (responsible); CIS Controls (consulted); NIST 800-53 (responsible); FedRAMP (responsible); NIST 800-171 (responsible); CMMC (responsible); PCI DSS (responsible); NERC CIP (responsible); NIST AI RMF (consulted); ISO 42001 (responsible) |  |
+| `grc-owner` GRC or trust lead | OG-WRL-002 Cybersecurity Policy and Planning; OG-WRL-012 Security Control Assessment; OG-WRL-013 Systems Authorization (partial) | 13-1041 Compliance Officers; 15-1212 Information Security Analysts (partial) | NIST CSF 2.0 (responsible); ISO 27001 (responsible); SOC 2 (responsible); CIS Controls (consulted); NIST 800-53 (responsible); FedRAMP (responsible); NIST 800-171 (responsible); CMMC (responsible); PCI DSS (responsible); NERC CIP (responsible); NIST AI RMF (consulted); ISO 42001 (responsible); CCPA cybersecurity audits (responsible); CSA CCM (responsible); HITRUST CSF (responsible) |  |
 | `soc-analyst` SOC analyst | PD-WRL-001 Defensive Cybersecurity | 15-1212 Information Security Analysts | — |  |
-| `incident-response` Incident responder | PD-WRL-003 Incident Response | 15-1212 Information Security Analysts | — |  |
+| `incident-response` Incident responder | PD-WRL-003 Incident Response | 15-1212 Information Security Analysts | CIRCIA (responsible) |  |
 | `threat-hunter` Threat hunter | PD-WRL-001 Defensive Cybersecurity; PD-WRL-006 Threat Analysis (partial) | 15-1212 Information Security Analysts | — |  |
 | `threat-intel` Threat intelligence analyst | PD-WRL-006 Threat Analysis | 15-1212 Information Security Analysts | — |  |
 | `digital-forensics` Digital forensics | PD-WRL-002 Digital Forensics; IN-WRL-002 Digital Evidence Analysis (partial) | 15-1212 Information Security Analysts | — |  |
 | `insider-risk` Insider risk | PD-WRL-005 Insider Threat Analysis | 15-1212 Information Security Analysts | — |  |
-| `network-security` Network security | PD-WRL-004 Infrastructure Support; IO-WRL-004 Network Operations (partial) | 15-1212 Information Security Analysts; 15-1244 Network and Computer Systems Administrators (partial) | — |  |
+| `network-security` Network security | PD-WRL-004 Infrastructure Support; IO-WRL-004 Network Operations (partial) | 15-1212 Information Security Analysts; 15-1244 Network and Computer Systems Administrators (partial) | TSA security directives (responsible); NIST 800-207 (responsible) |  |
 | `saas-security` SaaS security | IO-WRL-006 Systems Security Analysis (partial); PD-WRL-001 Defensive Cybersecurity (partial) | 15-1212 Information Security Analysts | — |  |
-| `ot-security` OT / ICS security | DD-WRL-009 Operational Technology (OT) Cybersecurity Engineering | 15-1212 Information Security Analysts | NERC CIP (responsible); ISA/IEC 62443 (responsible) |  |
+| `ot-security` OT / ICS security | DD-WRL-009 Operational Technology (OT) Cybersecurity Engineering | 15-1212 Information Security Analysts | NERC CIP (responsible); ISA/IEC 62443 (responsible); UNECE R155 (consulted); TSA security directives (responsible) |  |
 | `exposure-management` Exposure / attack-surface owner | PD-WRL-007 Vulnerability Analysis | 15-1212 Information Security Analysts | — |  |
 | `cyber-recovery` Cyber recovery / resilience | PD-WRL-003 Incident Response (partial); IO-WRL-005 Systems Administration (partial) | 15-1244 Network and Computer Systems Administrators; 15-1212 Information Security Analysts (partial) | — |  |
-| `supply-chain-security` Software supply-chain security | OG-WRL-017 Cybersecurity Supply Chain Risk Management | 15-1212 Information Security Analysts (partial); 13-1041 Compliance Officers (partial) | NIS2 (responsible); SLSA (consulted) |  |
+| `supply-chain-security` Software supply-chain security | OG-WRL-017 Cybersecurity Supply Chain Risk Management | 15-1212 Information Security Analysts (partial); 13-1041 Compliance Officers (partial) | NIS2 (responsible); SLSA (consulted); UNECE R155 (consulted) |  |
 | `security-awareness` Security awareness / people security | OG-WRL-005 Cybersecurity Instruction; OG-WRL-004 Cybersecurity Curriculum Development | 11-3131 Training and Development Managers (partial); 15-1212 Information Security Analysts (partial) | — |  |
 
 ## Engineering and product (6)
@@ -68,7 +68,7 @@ The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" mea
 | `engineering-manager` Engineering manager | OG-WRL-011 Secure Project Management (partial) | 11-3021 Computer and Information Systems Managers; 11-9041 Architectural and Engineering Managers (partial) | — |  |
 | `security-champion` Security champion | DD-WRL-003 Secure Software Development (partial) | 15-1252 Software Developers | OWASP Top 10 (consulted); OWASP DevSecOps Guideline (consulted) | A developer with a security side role, not a separate job. |
 | `developer` Software developer | DD-WRL-003 Secure Software Development (partial) | 15-1252 Software Developers; 15-1253 Software Quality Assurance Analysts and Testers (partial) | OWASP Top 10 (responsible) |  |
-| `cto` CTO / VP of engineering | OG-WRL-015 Technology Portfolio Management (partial); OG-WRL-007 Executive Cybersecurity Leadership (partial) | 11-3021 Computer and Information Systems Managers | SOC 2 (consulted); FedRAMP (consulted) |  |
+| `cto` CTO / VP of engineering | OG-WRL-015 Technology Portfolio Management (partial); OG-WRL-007 Executive Cybersecurity Leadership (partial) | 11-3021 Computer and Information Systems Managers | SOC 2 (consulted); FedRAMP (consulted); NIST SSDF (accountable) |  |
 
 ## IT (3)
 
@@ -82,15 +82,15 @@ The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" mea
 
 | Seat | NICE work roles | SOC occupations | Frameworks carried | Note |
 |---|---|---|---|---|
-| `privacy` Privacy / DPO | OG-WRL-008 Privacy Compliance | 13-1041 Compliance Officers; 23-1011 Lawyers (partial) | HIPAA Security Rule (consulted); GDPR (accountable); EU AI Act (consulted) |  |
-| `legal-counsel` Legal / general counsel | OG-WRL-006 Cybersecurity Legal Advice | 23-1011 Lawyers; 23-2011 Paralegals and Legal Assistants (partial) | SEC cyber rules (responsible); GDPR (responsible); EU AI Act (accountable) |  |
+| `privacy` Privacy / DPO | OG-WRL-008 Privacy Compliance | 13-1041 Compliance Officers; 23-1011 Lawyers (partial) | HIPAA Security Rule (consulted); GDPR (accountable); EU AI Act (consulted); CCPA cybersecurity audits (accountable) |  |
+| `legal-counsel` Legal / general counsel | OG-WRL-006 Cybersecurity Legal Advice | 23-1011 Lawyers; 23-2011 Paralegals and Legal Assistants (partial) | SEC cyber rules (responsible); GDPR (responsible); EU AI Act (accountable); EU CRA (consulted); CIRCIA (consulted); UK Cyber Security and Resilience Bill (consulted); SEC Reg S-P (accountable) |  |
 
 ## Finance and procurement (3)
 
 | Seat | NICE work roles | SOC occupations | Frameworks carried | Note |
 |---|---|---|---|---|
 | `cfo` CFO / finance | — | 11-3031 Financial Managers | SOC 2 (consulted); SEC cyber rules (consulted); PCI DSS (consulted) |  |
-| `procurement` Procurement / vendor management | OG-WRL-017 Cybersecurity Supply Chain Risk Management (partial) | 11-3061 Purchasing Managers; 13-1023 Purchasing Agents, Except Wholesale, Retail, and Farm Products | ISA/IEC 62443 (consulted); DORA (responsible) |  |
+| `procurement` Procurement / vendor management | OG-WRL-017 Cybersecurity Supply Chain Risk Management (partial) | 11-3061 Purchasing Managers; 13-1023 Purchasing Agents, Except Wholesale, Retail, and Farm Products | ISA/IEC 62443 (consulted); DORA (responsible); SEC Reg S-P (consulted); CSA CCM (consulted) |  |
 | `finance-ops` Finance operations / accounts payable and treasury | — | 11-3031 Financial Managers; 13-2011 Accountants and Auditors (partial) | — |  |
 
 ## People (1)
@@ -103,7 +103,7 @@ The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" mea
 
 | Seat | NICE work roles | SOC occupations | Frameworks carried | Note |
 |---|---|---|---|---|
-| `mssp-ops` MSSP / MDR operations lead | PD-WRL-001 Defensive Cybersecurity; PD-WRL-003 Incident Response (partial) | 15-1212 Information Security Analysts | — | Works for a provider, not the buying company. |
+| `mssp-ops` MSSP / MDR operations lead | PD-WRL-001 Defensive Cybersecurity; PD-WRL-003 Incident Response (partial) | 15-1212 Information Security Analysts | UK Cyber Security and Resilience Bill (responsible) | Works for a provider, not the buying company. |
 
 ## NICE work roles with no seat
 
