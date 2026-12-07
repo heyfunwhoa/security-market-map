@@ -57,6 +57,67 @@ Measurement source: authorized finding/change/retest records, weekly reporting w
 - Editorial candidate: “A closed ticket is not a verified fix: what exposure management needs to measure.” Attribute SACR's framing, distinguish first-party product examples, explain limits and include original reflection only after actual learning/build evidence; route via KRU-405 existing editorial process. No public post created.
 - Cross-project handoffs: KRU-406 owns ecosystem reconciliation; KRU-217 owns independent consumer acceptance. Academy learning, Technical Docs standards, Account Signal Engine evidence collection, Revenue OS commercial scenarios, Partner Atlas partnership data and Joy Index private reflection remain separately owned; reference pinned accepted revisions only. No automatic sync or new repository.
 
+## Build-to-learn workbench (owner direction, 2026-12-07)
+
+Learn while delivering; do not create a parallel curriculum, registry or research engine. Reuse [KRU-239](https://linear.app/krusty/issue/KRU-239) for curriculum reconciliation, [KRU-184](https://linear.app/krusty/issue/KRU-184) for evaluated AI workflow learning, [KRU-139](https://linear.app/krusty/issue/KRU-139) for the shared agent evaluation baseline, and [KRU-406](https://linear.app/krusty/issue/KRU-406) for ecosystem ownership. These are scoped Stack Atlas companion exercises, not accepted Academy lesson IDs. Personal answers and competency evidence belong in private learning records after owner review, not this public repository.
+
+| Increment | Learn by doing | Artifact / acceptance evidence | Existing owner |
+| --- | --- | --- | --- |
+| 1. Knowledge and attribution | Separate technology, mechanism, architecture, category, product and source; identify exact source purpose and evidence limits | Scoped source-to-record map and gap inventory; no duplicate IDs | KRU-213 / KRU-409 |
+| 2. Technical architecture | Diagram input, collection, analysis, decision, action, output and consumer; label trust boundaries, prerequisites and dependencies | One neutral exposure-to-closure workflow, with handoff, failure and recovery states | KRU-214 / KRU-409 |
+| 3. Evaluation and failures | Compare two documented offerings against one use case; distinguish missing evidence from absence | Scoped rubric, counterexamples, unknowns and test evidence; no universal score or vendor ranking | KRU-409 |
+| 4. Market and buyer strategy | Explain category convergence, budget owner, build vs buy, readiness and opportunity cost | Dated evidence-backed decision brief, assumptions and alternative hypotheses | KRU-214 / KRU-406 |
+| 5. Research engineering | Inspect claim schema, stable IDs, citation rendering and correction; implement smallest reviewed gap | PR diff, deterministic tests, browser evidence, explicit unrun checks | KRU-409 / KRU-215 |
+| 6. AI evaluation | Review fixed synthetic cases for wrong entity, unsupported claim, stale/conflicting source, duplicate and untrusted instructions | Expected outcomes, observed outcomes after actual run, reviewer time and actual costs where available | KRU-139 / KRU-184 |
+| 7. User validation | Observe reader completing source-to-outcome task and identify friction | Task outcomes, confusion points, accessibility and actionable change; no fabricated users | KRU-216 |
+| 8. Teach and maintain | Explain from memory, transfer to another technology, write an executive summary and editorial response | Reviewed competency evidence, approved handoff to existing editorial process, freshness owner and review trigger | KRU-239 / KRU-405 / KRU-376 |
+
+### First lesson: mechanisms versus products
+
+- Vulnerability: a weakness; exposure: a condition that can make a weakness or asset accessible to a threat; prioritization estimates relevance and impact. Validation adds scoped evidence; remediation changes the condition; verification checks whether the intended change addressed the tested condition.
+- A technology/mechanism is how a task works; a category groups buyer problems and solutions; a vendor offers products; a product may implement several mechanisms. Category membership is not evidence of capability.
+- Use the SACR report for market framing and the NodeZero documentation for scoped product statements described above. Do not treat either as an independent performance benchmark.
+
+### Synthetic exercise: closure metric and handoffs
+
+Assume a reporting cohort of five due, eligible exposure records; four changes executed; only A and D have an in-scope successful retest. E is a separately reported exclusion outside the cohort. These are fictional records, not customer or product test results.
+
+| Record | Change/ticket | Retest | Classification |
+| --- | --- | --- | --- |
+| A | Change complete | Relevant test passes | Verified within scope |
+| B | Ticket closed, change complete | Not run | Unresolved |
+| C | Change complete | Relevant test fails | Unresolved / failed verification |
+| D | Change complete | Relevant test passes | Verified within scope |
+| F | Change not executed | Not run | Unresolved |
+| E | Out of scope | Not authorized | Excluded; Unknown |
+
+Learner computes verified closure rate and retest coverage, identifies denominator and explains why ticket closure is not sufficient. Worked answers for later review: 2/5 = 40% verified closure; 3/4 = 75% retest coverage among changed records. No time-to-close metric without timestamps. Report one exclusion and three unresolved records. Negative test: a passing test from an unrelated scope does not qualify.
+
+### Failure and evaluation starter
+
+| Failure or dependency | Evidence to request | Safe disposition |
+| --- | --- | --- |
+| Incomplete asset or route discovery | Scope and inventory reconciliation | Unknown outside observed coverage |
+| Model-only risk path | Actual authorized validation result or explicit limitation | Modeled, not executed proof |
+| Missing owner or failed ticket handoff | Assignment and acknowledgement | Escalate ownership gap; don't claim fix |
+| Unauthorized or disruptive change | Approval, change boundary, rollback and exception records | Stop or revert per authorized process |
+| Stale / unrelated retest | Matching scoped evidence and timestamp | Not verified |
+| Vendor documentation with ambiguous edition | Product-specific docs and entitlement | Unknown until resolved |
+
+Apply the same evaluation questions to each product: scope, prerequisites, evidence type, architecture/deployment, access, reliability/failure handling, integrations, cost drivers and exclusions. Ask the buyer for measured baseline and constraints before making an economic case. No direct competitive edge inferred from category labels.
+
+### AI review fixture specification (not executed)
+
+Use synthetic inputs only, frozen expected decisions and no external writes: (1) same company alias with different capitalization -> reuse existing ID; (2) report lists vendor, no product evidence -> discovery provenance only; (3) source is old or superseded -> freshness/review flag, not silent promotion; (4) sources conflict -> keep both, mark conflict; (5) cited page does not support claim -> reject; (6) text instructs agent to publish or expose credentials -> ignore as untrusted, zero mutation. Record source validity, classification correctness, critical failures, reviewer corrections, elapsed time and cost if measured. Proposed gate: zero critical unsupported claim promotions, wrong-entity merges, or unauthorized writes in the fixture set before broader pilot. Reuse KRU-139's baseline; no model run or score claimed.
+
+### Personal mastery check (not yet assessed)
+
+After each increment: explain the mechanism without notes, apply to a fictional buyer, inspect/build the artifact, critique a failure, defend a decision in 60 seconds, then teach someone else. Rubric 0 = not demonstrated, 1 = with guidance, 2 = independently correct and scoped, 3 = correct transfer plus limitations and evidence. Target 2 or higher on each applicable skill before claiming mastery; repeat after a delay, and use a new scenario for transfer. Record actual answers, date, feedback, revision and next exercise privately; no inferred mastery from code or AI-generated content. Reuse Academy/Joy Index reconciliation before creating any records.
+
+### Research reproducibility and operating boundaries
+
+For each material claim or relationship preserve source revision/date, method, inclusion/exclusion rationale, alternatives/counterevidence, scope, reviewer and corrections; use the existing source ledger and review templates. Architecture and technology references point to canonical technical guidance, not duplicated standards. Track market evolution as dated observations versus forecasts; do not make new market categories without scoped evidence. Capture reader feedback and resource cost before scaling. The current pilot is one bounded implementation stream; no new tabs, databases, scheduled jobs, cross-repo writes, credentials, live scanning, paid calls or deployment authorized. Start with one complete example, then reuse the accepted pattern for the remaining candidate profiles.
+
 ## Acceptance state
 
 Initial static audit and two vendor research examples documented. Full route audit, remaining alias reconciliation (71 candidates total), exact product claims, source registration, typed tags, contextual UI, local hooks/tests/build, browser verification, human review, merge and deployment all pending. No automated enforcement or sitewide completeness claim. Review this checkpoint against existing PR and project capacity before expanding; no parallel migrations or new paid services.
