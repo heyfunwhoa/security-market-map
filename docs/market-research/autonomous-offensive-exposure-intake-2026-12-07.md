@@ -136,6 +136,23 @@ Candidate mapping: it-vulnerability-management as adjacent only; proposed patch-
 - [PwC announcement, 2026-12-01](https://www.pwc.com/us/en/about-us/newsroom/press-releases/pwc-armadin-collaboration.html): candidate partner evidence for Armadin, not a substitute for product documentation.
 - [SACR report](https://softwareanalyst.io/reports/agentic-exposure-management-the-changing-economics-of-cyber-offense-and-defense) prose describes Surf AI as asset intelligence; the header puts it in remediation. Preserve both and verify first-party scope; no automatic category change.
 
+## Public attribution and source-ledger handoff (proposed)
+
+Suggested visible note for the landscape and affected category pages:
+
+> Market discovery informed by Sean Sosnowski, [Agentic Exposure Management: The Changing Economics of Cyber Offense and Defense](https://softwareanalyst.io/reports/agentic-exposure-management-the-changing-economics-of-cyber-offense-and-defense), Software Analyst Cyber Research (SACR), December 3, 2026; updated December 7, 2026. Stack Atlas independently organizes categories and evaluates product evidence. Inclusion does not imply ranking, endorsement or independently verified capability.
+
+The original report's executive summary, market-map section and methodology were checked on December 7, 2026. SACR explicitly describes overlapping segments and non-ranking placements. The report distinguishes pre-fix exposure validation from post-fix verification. Use those scoped statements as attributed market context; do not transfer analyst vendor placements to capability claims.
+
+Reuse the existing typed Sources registry and category claim pattern (see lib/data/appsec-analyst.ts and lib/data/secops-data-analyst.ts), not a parallel citations registry. Candidate source ID: `src-sacr-agentic-exposure-management-20261203` (check for URL/ID reuse before implementation). Publisher: Software Analyst Cyber Research; author: Sean Sosnowski; type: analyst; publishedAt: 2026-12-03; retrievedAt: 2026-12-07; volatility: fast. Original URL is linked above. Use source-ledger permalink `/sources?source=<resolved-source-id>` after actual registration.
+
+- Category/domain: a visible, contextual “Market research sources” note near the relevant landscape or category explanation; identify which framing the publication informed.
+- Vendor/product: distinguish discovery provenance (identified in the SACR landscape) from technical capability evidence; attach direct first-party or independent evidence to specific claims. Existing products must not receive unsupported capability tags.
+- Global source ledger: register the report once and link back to it from all relevant records; show publisher, author, dates and source type.
+- Sitewide practice: apply this attribution pattern to future third-party market-map imports. Do not reproduce graphics or extensive text without rights; do not imply endorsement or sponsorship.
+
+Acceptance: visible local citation and clickable original source; canonical ledger entry linked from applicable pages; market discovery distinguishable from product evidence; no duplicated source record; mobile/keyboard accessibility and link verification. Existing routes/components first; no global footer as the only attribution. Implementation and checks pending, not live.
+
 ## Promotion and acceptance
 
 - [x] Inspect original analyst report and full image; account for cropped frontier lab column and repeated OpenAI.
