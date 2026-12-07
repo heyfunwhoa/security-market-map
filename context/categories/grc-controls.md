@@ -49,6 +49,7 @@ The risk register, control tests, and audit evidence. GRC platforms track whethe
 - "Auditors won't accept tool output as evidence." — hypothesis
 - "Security doesn't move revenue." — hypothesis
 - "The board needs a simple answer, not more detail." — hypothesis
+- "Audit won't accept a vendor's report as evidence." — hypothesis
 
 ## Triggers
 
@@ -61,5 +62,6 @@ The risk register, control tests, and audit evidence. GRC platforms track whethe
 - The company needs its first SOC 2 or ISO 27001 to close enterprise deals.
 - Security questionnaires start blocking or slowing enterprise deals.
 - A large funding round sets expectations for enterprise readiness.
+- The annual risk register or risk appetite review, or a cyber insurance renewal, puts cyber or AI risk in front of the board.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._
