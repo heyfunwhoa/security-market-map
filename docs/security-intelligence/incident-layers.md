@@ -5,7 +5,7 @@ Every incident is read in three layers, in this order. A later layer can point a
 ## 1. Facts: what the source says
 
 - Record, summary, brief (headline, overview, Scale / Key detail / Unknown), dates, sources.
-- Status on every incident, from `epistemicStatus`: **Reported** (the affected organization or a government body said it), **Observed** (a researcher saw it directly), **Disputed**, **Unknown**. Plus the date it was last reviewed.
+- Status on every incident: **Reported** (a cited source states it) or **Observed** (seen directly in this project's own review; not used yet), from `epistemicStatus`. Disputed, hypothesis and unknown records never publish. Shown with who reported it (company notice, security research or government alert, from the source's `type`) and the date it was last reviewed.
 - Fact fields such as "Secret involved" and "Attacker used AI" take Yes, No or Not stated, and Yes only when the source says so.
 - Files: `incidents.seed.json`, `sources.seed.json`, `incident-briefs.json`.
 
