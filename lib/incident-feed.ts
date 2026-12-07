@@ -204,6 +204,8 @@ export type IncidentBrief = {
   taken: string;
   notTaken?: string;
   secretInvolved: "yes" | "no" | "unknown";
+  /** Whether the source says the attacker used AI tools or agents. A fact about the attack, not a market category. */
+  attackerUsedAi: "yes" | "no" | "unknown";
   attack: AttackMapping[];
   attackVersion: string;
   basedOnSourceIds: string[];

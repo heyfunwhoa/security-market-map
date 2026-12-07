@@ -12,6 +12,7 @@
     "entry": "Not disclosed",
     "taken": "Not specified; researchers reported some providers' data compromised or data policies not upheld",
     "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
     "attack": [],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
@@ -36,6 +37,7 @@
     "entry": "A custom PHP web application",
     "taken": "Subscriber records queried; database access material recovered",
     "secretInvolved": "yes",
+    "attackerUsedAi": "yes",
     "attack": [
       {
         "attackId": "T1505.003",
@@ -73,6 +75,7 @@
     "entry": "Fake 'improved' agent skills; one stolen developer token",
     "taken": "Windows credentials (stealer); CI secrets from a hijacked workflow",
     "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
     "attack": [
       {
         "attackId": "T1574.001",
@@ -116,6 +119,7 @@
     "entry": "Not disclosed",
     "taken": "737,793 card numbers, 184,965 with CVVs (SOCRadar's analysis)",
     "secretInvolved": "unknown",
+    "attackerUsedAi": "yes",
     "attack": [],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
@@ -141,6 +145,7 @@
     "taken": "Names, emails, phone numbers, delivery addresses",
     "notTaken": "Full bank or card data, passwords, government IDs",
     "secretInvolved": "unknown",
+    "attackerUsedAi": "yes",
     "attack": [],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
@@ -165,6 +170,7 @@
     "entry": "Not disclosed",
     "taken": "Limited personal data; some payment card data, a few with CVVs",
     "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
     "attack": [],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
@@ -189,6 +195,7 @@
     "entry": "Tampered installers on the vendor's official download and update channel",
     "taken": "System information; searches for AI and machine-learning software",
     "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
     "attack": [
       {
         "attackId": "T1195.002",
@@ -226,6 +233,7 @@
     "entry": "Device-code phishing",
     "taken": "Primary Refresh Tokens that survive a password reset",
     "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
     "attack": [
       {
         "attackId": "T1098.005",
@@ -257,6 +265,7 @@
     "entry": "A third-party vendor's systems",
     "taken": "Not specified",
     "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
     "attack": [],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [

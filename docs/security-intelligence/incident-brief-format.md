@@ -14,6 +14,7 @@ These fields sit in the Classification grid, not the box:
 - **What was taken:** data or access, in the source's terms.
 - **Not taken** (optional): only what the source says was not accessed.
 - **Secret involved:** Yes, No or Not stated (`unknown`).
+- **Attacker used AI:** Yes, No or Not stated. Yes only when the source says the attacker used AI tools or agents. A fact about the attack, not a market category.
 - **MITRE ATT&CK®:** technique IDs with the source's evidence for each, pinned to an ATT&CK version.
 
 ## Rules
