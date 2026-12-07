@@ -10,7 +10,7 @@ One record per framework, linked to seats, segments, product categories and NIST
 - Wording comes from primary sources. Current status and deadlines live in the Account Workshop seller reference, which changes faster.
 - ISO and PCI texts are copyrighted; this registry paraphrases and cites.
 
-## Laws and regulations (10)
+## Laws and regulations (18)
 
 ### CMMC — `cmmc`
 
@@ -142,7 +142,111 @@ EU Artificial Intelligence Act (Regulation (EU) 2024/1689). European Union; EU (
 - **Related:** `nist-ai-rmf`, `iso-42001`, `gdpr`
 - **Sources:** [European Parliament and Council of the EU (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689)
 
-## Government programs (4)
+### EU CRA — `eu-cra`
+
+EU Cyber Resilience Act (Regulation (EU) 2024/2847). European Union; EU (extraterritorial for products placed on the EU market); Obligations phase in 2026–2027.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Manufacturers, importers and distributors of hardware and software products with digital elements sold in the EU.
+- **Who carries it:** Product security lead (responsible); Head of Product / Chief Product Officer (accountable); Legal / general counsel (consulted); AppSec lead (responsible: Vulnerability handling and security updates)
+- **CSF 2.0 Categories:** PR.PS, ID.RA, GV.SC, RS.CO
+- **Product categories:** `product-security-program`, `vulnerability-disclosure`, `sca`
+- **ICP segments:** —
+- **Related:** `nist-ssdf`, `uk-psti`
+- **Sources:** [European Union (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj)
+
+### CIRCIA — `circia`
+
+Cyber Incident Reporting for Critical Infrastructure Act of 2022. U.S. Congress; CISA rulemaking; U.S. critical infrastructure; Statute 2022; reporting rule not final as of 2026-12-07.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Covered critical infrastructure entities, once CISA's final rule takes effect: 72-hour incident and 24-hour ransom payment reports.
+- **Who carries it:** CISO / VP of security (accountable); Incident responder (responsible); Legal / general counsel (consulted)
+- **CSF 2.0 Categories:** RS.CO, RS.MA
+- **Product categories:** `dfir-collection`
+- **ICP segments:** —
+- **Related:** `sec-cyber-disclosure`, `tsa-security-directives`
+- **Sources:** [Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia)
+
+### FDA 524B — `fda-524b`
+
+FD&C Act section 524B (cyber devices). U.S. Food and Drug Administration; United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Medical device makers submitting premarket applications for cyber devices since March 29, 2023.
+- **Who carries it:** Product security lead (responsible); Head of Product / Chief Product Officer (accountable: Premarket submission owner); AppSec lead (consulted: SBOM and vulnerability plans)
+- **CSF 2.0 Categories:** PR.PS, ID.AM, ID.RA, GV.SC
+- **Product categories:** `product-security-program`, `sca`, `vulnerability-disclosure`
+- **ICP segments:** —
+- **Related:** `eu-cra`, `hipaa-security`
+- **Sources:** [U.S. Food and Drug Administration](https://www.fda.gov/medical-devices/medical-device-cybersecurity/cybersecurity-resources-medical-device-manufacturers-guidance-resources-and-faqs)
+
+### UNECE R155 — `unece-r155`
+
+UN Regulation No. 155 (vehicle cyber security management system). UNECE WP.29; Markets that apply UN vehicle regulations, including the EU.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Vehicle manufacturers seeking type approval for passenger cars, trucks and buses. Companion R156 (software updates) not yet checked here.
+- **Who carries it:** Product security lead (responsible); OT / ICS security (consulted); Software supply-chain security (consulted: Supplier risks are part of the CSMS)
+- **CSF 2.0 Categories:** GV.SC, ID.RA, PR.PS, DE.CM
+- **Product categories:** `product-security-program`, `ot-security`
+- **ICP segments:** —
+- **Related:** `isa-iec-62443`
+- **Sources:** [United Nations Economic Commission for Europe](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security)
+
+### UK Cyber Security and Resilience Bill — `uk-csr-bill`
+
+UK Cyber Security and Resilience (Network and Information Systems) Bill. UK Parliament; United Kingdom; Bill, not yet law as of 2026-12-07.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Operators already under UK NIS, plus medium and large managed service providers and data centres the bill brings into scope.
+- **Who carries it:** CISO / VP of security (accountable); MSSP / MDR operations lead (responsible: MSPs become regulated); Legal / general counsel (consulted)
+- **CSF 2.0 Categories:** GV.SC, RS.CO, GV.OV
+- **Product categories:** `third-party-risk`, `dfir-collection`
+- **ICP segments:** —
+- **Related:** `nis2`
+- **Sources:** [UK Government (GOV.UK)](https://www.gov.uk/government/publications/cyber-security-and-resilience-network-and-information-systems-bill-factsheets/summary-of-the-bill)
+
+### SEC Reg S-P — `sec-reg-sp`
+
+SEC Regulation S-P (2024 amendments). U.S. Securities and Exchange Commission; United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Broker-dealers, investment companies, registered investment advisers and transfer agents.
+- **Who carries it:** CISO / VP of security (responsible); Legal / general counsel (accountable: Customer notices); Procurement / vendor management (consulted: Service provider oversight)
+- **CSF 2.0 Categories:** RS.MA, RS.CO, GV.SC, PR.DS
+- **Product categories:** `dfir-collection`, `third-party-risk`
+- **ICP segments:** —
+- **Related:** `sec-cyber-disclosure`, `glba-safeguards`
+- **Sources:** [U.S. Securities and Exchange Commission](https://www.sec.gov/newsroom/press-releases/2024-58)
+
+### CCPA cybersecurity audits — `ccpa-cyber-audits`
+
+CCPA cybersecurity audit regulations (California). California Privacy Protection Agency; California.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Businesses whose processing of Californians' personal information meets the regulations' risk thresholds.
+- **Who carries it:** Privacy / DPO (accountable); GRC or trust lead (responsible); Internal audit / Chief Audit Executive (evidence)
+- **CSF 2.0 Categories:** GV.OV, PR.AA, PR.DS, ID.RA
+- **Product categories:** `privacy-governance`, `grc-controls`
+- **ICP segments:** —
+- **Related:** `gdpr`
+- **Sources:** [California Privacy Protection Agency](https://cppa.ca.gov/regulations/ccpa_updates.html)
+
+### UK PSTI — `uk-psti`
+
+UK Product Security and Telecommunications Infrastructure Act 2022 (Part 1) and 2023 regulations. UK Parliament; Department for Science, Innovation and Technology; United Kingdom.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Manufacturers, importers and distributors of consumer connectable products sold to UK consumers.
+- **Who carries it:** Product security lead (responsible); Head of Product / Chief Product Officer (accountable)
+- **CSF 2.0 Categories:** PR.AA, PR.PS
+- **Product categories:** `product-security-program`, `vulnerability-disclosure`
+- **ICP segments:** —
+- **Related:** `eu-cra`
+- **Sources:** [UK Government (GOV.UK)](https://www.gov.uk/guidance/regulations-consumer-connectable-product-security)
+
+## Government programs (5)
 
 ### NIST 800-53 — `nist-800-53`
 
@@ -196,7 +300,20 @@ FBI CJIS Security Policy. FBI Criminal Justice Information Services Division; U.
 - **Related:** —
 - **Sources:** [National Institute of Standards and Technology](https://www.nist.gov/node/1897086)
 
-## Certifiable standards (4)
+### TSA security directives — `tsa-security-directives`
+
+TSA pipeline and rail cybersecurity security directives. Transportation Security Administration; United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Owners and operators of critical hazardous liquid and natural gas pipelines, LNG facilities, and freight and passenger rail.
+- **Who carries it:** OT / ICS security (responsible); CISO / VP of security (accountable); Network security (responsible: IT/OT segmentation)
+- **CSF 2.0 Categories:** PR.IR, PR.AA, DE.CM, RS.CO
+- **Product categories:** `ot-security`, `microsegmentation`, `dfir-collection`
+- **ICP segments:** —
+- **Related:** `circia`, `nerc-cip`
+- **Sources:** [Transportation Security Administration](https://www.tsa.gov/sd-and-ea)
+
+## Certifiable standards (5)
 
 ### ISO 27001 — `iso-27001`
 
@@ -250,6 +367,19 @@ ISO/IEC 42001:2023 AI management systems. ISO/IEC; International; 2023.
 - **Related:** `iso-27001`, `nist-ai-rmf`
 - **Sources:** [International Organization for Standardization](https://www.iso.org/standard/42001)
 
+### HITRUST CSF — `hitrust-csf`
+
+HITRUST CSF. HITRUST Alliance; United States (healthcare-heavy).
+
+- **Obligation:** Contractual or customer-driven
+- **Applies to:** Organizations, often healthcare vendors, asked by customers for an e1, i1 or r2 assessment or certification.
+- **Who carries it:** GRC or trust lead (responsible); Sales / revenue leader (consulted: Customer-driven in healthcare deals); CISO / VP of security (accountable)
+- **CSF 2.0 Categories:** GV.PO, PR.AA, PR.DS, DE.CM
+- **Product categories:** `grc-controls`, `customer-trust`
+- **ICP segments:** —
+- **Related:** `hipaa-security`, `iso-27001`
+- **Sources:** [HITRUST Alliance](https://hitrustalliance.net/hitrust-framework)
+
 ## Attestations (1)
 
 ### SOC 2 — `soc-2`
@@ -265,7 +395,7 @@ SOC 2 examination (AICPA Trust Services Criteria). AICPA; United States (used gl
 - **Related:** `iso-27001`
 - **Sources:** [AICPA & CIMA](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2)
 
-## Voluntary frameworks (2)
+## Voluntary frameworks (5)
 
 ### NIST CSF 2.0 — `nist-csf-2`
 
@@ -292,6 +422,45 @@ NIST AI Risk Management Framework. NIST; United States (used globally); 1.0 (202
 - **ICP segments:** —
 - **Related:** `iso-42001`, `eu-ai-act`
 - **Sources:** [National Institute of Standards and Technology](https://www.nist.gov/itl/ai-risk-management-framework)
+
+### NIST SSDF — `nist-ssdf`
+
+NIST SP 800-218 Secure Software Development Framework. NIST; United States (used globally); 1.1 (2022).
+
+- **Obligation:** Voluntary
+- **Applies to:** Software producers, and buyers who ask suppliers about secure development.
+- **Who carries it:** AppSec lead (responsible); Platform security (responsible); CTO / VP of engineering (accountable); Product security lead (responsible)
+- **CSF 2.0 Categories:** PR.PS, GV.SC, ID.RA
+- **Product categories:** `aspm`, `sca`, `software-supply-chain`, `secrets-detection`
+- **ICP segments:** —
+- **Related:** `slsa`, `owasp-devsecops`, `eu-cra`
+- **Sources:** [National Institute of Standards and Technology](https://csrc.nist.gov/pubs/sp/800/218/final)
+
+### NIST 800-207 — `nist-800-207`
+
+NIST SP 800-207 Zero Trust Architecture. NIST; United States (used globally); 2020.
+
+- **Obligation:** Voluntary
+- **Applies to:** Any organization planning enterprise architecture without implicit trust from network location.
+- **Who carries it:** Security architect (responsible); Identity security lead (responsible); Network security (responsible); CISO / VP of security (accountable)
+- **CSF 2.0 Categories:** PR.AA, PR.IR, DE.CM
+- **Product categories:** `workforce-identity`, `microsegmentation`
+- **ICP segments:** —
+- **Related:** `nist-800-53`
+- **Sources:** [National Institute of Standards and Technology](https://csrc.nist.gov/pubs/sp/800/207/final)
+
+### CSA CCM — `csa-ccm`
+
+CSA Cloud Controls Matrix. Cloud Security Alliance; International; 4.1.
+
+- **Obligation:** Voluntary
+- **Applies to:** Cloud providers and cloud customers splitting control ownership; often used for vendor questionnaires (CAIQ).
+- **Who carries it:** Cloud security (responsible); GRC or trust lead (responsible); Procurement / vendor management (consulted: Vendor questionnaires)
+- **CSF 2.0 Categories:** GV.SC, PR.AA, PR.DS, PR.PS
+- **Product categories:** `cspm`, `cnapp`, `customer-trust`, `third-party-risk`
+- **ICP segments:** —
+- **Related:** `iso-27001`, `soc-2`
+- **Sources:** [Cloud Security Alliance](https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1)
 
 ## Practice frameworks (6)
 
@@ -380,22 +549,22 @@ OWASP GenAI Security Project Top 10 lists (LLM Applications and Agentic Applicat
 | GV.OC Organizational Context | — |
 | GV.RM Risk Management Strategy | ISO 27001, EU AI Act, NIST AI RMF, ISO 42001 |
 | GV.RR Roles, Responsibilities, and Authorities | ISO 27001, SEC cyber rules, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP |
-| GV.PO Policy | ISO 27001, SOC 2, NIST 800-53, GDPR, EU AI Act, ISO 42001 |
-| GV.OV Oversight | SOC 2, FedRAMP, CMMC, SEC cyber rules, NYDFS Part 500, DORA, NIS2, NIST AI RMF |
-| GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline |
-| ID.AM Asset Management | CIS Controls, NERC CIP, ISA/IEC 62443, OWASP NHI Top 10 |
-| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10 |
+| GV.PO Policy | ISO 27001, SOC 2, NIST 800-53, GDPR, EU AI Act, ISO 42001, HITRUST CSF |
+| GV.OV Oversight | SOC 2, FedRAMP, CMMC, SEC cyber rules, NYDFS Part 500, DORA, NIS2, NIST AI RMF, UK Cyber Security and Resilience Bill, CCPA cybersecurity audits |
+| GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline, EU CRA, FDA 524B, UNECE R155, UK Cyber Security and Resilience Bill, SEC Reg S-P, NIST SSDF, CSA CCM |
+| ID.AM Asset Management | CIS Controls, NERC CIP, ISA/IEC 62443, OWASP NHI Top 10, FDA 524B |
+| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF |
 | ID.IM Improvement | ISO 27001, ISO 42001 |
-| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10 |
+| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF |
 | PR.AT Awareness and Training | NIST 800-171 |
-| PR.DS Data Security | ISO 27001, SOC 2, NIST 800-53, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, GDPR |
-| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10 |
-| PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA |
-| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP |
+| PR.DS Data Security | ISO 27001, SOC 2, NIST 800-53, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, GDPR, SEC Reg S-P, CCPA cybersecurity audits, CSA CCM, HITRUST CSF |
+| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM |
+| PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA, TSA security directives, NIST 800-207 |
+| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF |
 | DE.AE Adverse Event Analysis | — |
-| RS.MA Incident Management | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, HIPAA Security Rule, GLBA Safeguards Rule |
+| RS.MA Incident Management | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, HIPAA Security Rule, GLBA Safeguards Rule, CIRCIA, SEC Reg S-P |
 | RS.AN Incident Analysis | — |
-| RS.CO Incident Response Reporting and Communication | SEC cyber rules, NYDFS Part 500, DORA, NIS2, GDPR |
+| RS.CO Incident Response Reporting and Communication | SEC cyber rules, NYDFS Part 500, DORA, NIS2, GDPR, EU CRA, CIRCIA, UK Cyber Security and Resilience Bill, SEC Reg S-P, TSA security directives |
 | RS.MI Incident Mitigation | — |
 | RC.RP Incident Recovery Plan Execution | DORA |
 | RC.CO Incident Recovery Communication | — |
