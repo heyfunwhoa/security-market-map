@@ -1,0 +1,115 @@
+# Organization map — seats, NICE work roles and SOC occupations
+
+Generated from `lib/data/role-crosswalk.ts` and the seat data. Run `npm run docs:org-map` after changing either.
+
+Two public taxonomies anchor the map:
+
+- **NICE Framework Components v2.2.0** (NIST SP 800-181r1, source `src-ref-nice-components-v220`): 42 cybersecurity work roles in five categories. NIST says work roles are groupings of work, not jobs.
+- **2018 Standard Occupational Classification** (OMB/BLS, source `src-ref-bls-soc-2018`): every paid occupation, used for business seats and as a second anchor for security seats.
+
+The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" means the role or occupation covers part of the seat's work. A dash means no reasonable match.
+
+## Executive and business leadership (9)
+
+| Seat | NICE work roles | SOC occupations | Note |
+|---|---|---|---|
+| `ceo-founder` CEO / founder | — | 11-1011 Chief Executives |  |
+| `board-audit-committee` Board / audit or risk committee | — | — | Directors are a governance body, not an SOC occupation. |
+| `head-of-product` Head of Product / Chief Product Officer | — | — | SOC has no product manager occupation; left unmapped rather than guessed. |
+| `internal-audit` Internal audit / Chief Audit Executive | OG-WRL-016 Technology Program Auditing | 13-2011 Accountants and Auditors |  |
+| `enterprise-risk` Enterprise risk / Chief Risk Officer | — | 13-2054 Financial Risk Specialists (partial); 11-1021 General and Operations Managers (partial) | SOC has no chief risk officer occupation; 13-2054 covers financial risk analysts. |
+| `revenue-leader` Sales / revenue leader | — | 11-2022 Sales Managers |  |
+| `chief-data-officer` Chief Data Officer / data and analytics leader | IO-WRL-001 Data Analysis (partial); IO-WRL-003 Knowledge Management (partial) | 15-2051 Data Scientists (partial); 11-3021 Computer and Information Systems Managers (partial) | No single SOC occupation for data leaders. |
+| `marketing-leader` Marketing leader / CMO | — | 11-2021 Marketing Managers |  |
+| `communications` Communications / PR lead | — | 11-2032 Public Relations Managers |  |
+
+## Security (29)
+
+| Seat | NICE work roles | SOC occupations | Note |
+|---|---|---|---|
+| `ciso` CISO / VP of security | OG-WRL-007 Executive Cybersecurity Leadership; OG-WRL-002 Cybersecurity Policy and Planning (partial); OG-WRL-014 Systems Security Management (partial) | 11-3021 Computer and Information Systems Managers |  |
+| `security-architect` Security architect | DD-WRL-001 Cybersecurity Architecture; DD-WRL-002 Enterprise Architecture (partial) | 15-1212 Information Security Analysts; 15-1241 Computer Network Architects (partial) |  |
+| `identity-security` Identity security lead | DD-WRL-001 Cybersecurity Architecture (partial); IO-WRL-005 Systems Administration (partial) | 15-1212 Information Security Analysts; 15-1244 Network and Computer Systems Administrators (partial) | NICE has no identity-specific work role; identity work is spread across architecture and administration. |
+| `iga-owner` IGA program owner | IO-WRL-005 Systems Administration (partial); OG-WRL-012 Security Control Assessment (partial) | 15-1212 Information Security Analysts | No IGA-specific NICE work role. |
+| `pam-owner` PAM owner | IO-WRL-005 Systems Administration (partial); PD-WRL-004 Infrastructure Support (partial) | 15-1212 Information Security Analysts; 15-1244 Network and Computer Systems Administrators (partial) | No PAM-specific NICE work role. |
+| `appsec` AppSec lead | DD-WRL-005 Software Security Assessment; DD-WRL-003 Secure Software Development (partial) | 15-1212 Information Security Analysts; 15-1252 Software Developers (partial) |  |
+| `cloud-sec` Cloud security | DD-WRL-001 Cybersecurity Architecture; DD-WRL-004 Secure Systems Development (partial); PD-WRL-001 Defensive Cybersecurity (partial) | 15-1212 Information Security Analysts; 15-1241 Computer Network Architects (partial) |  |
+| `data-security` Data security | PD-WRL-001 Defensive Cybersecurity (partial); OG-WRL-008 Privacy Compliance (partial); IO-WRL-002 Database Administration (partial) | 15-1212 Information Security Analysts |  |
+| `ai-security` AI security | PD-WRL-007 Vulnerability Analysis (partial); DD-WRL-008 Technology Research and Development (partial) | 15-1212 Information Security Analysts | NICE treats AI security as a competency area, not a work role. |
+| `it-security` IT / corporate security | IO-WRL-006 Systems Security Analysis; PD-WRL-004 Infrastructure Support (partial) | 15-1212 Information Security Analysts |  |
+| `product-security` Product security lead | DD-WRL-003 Secure Software Development; DD-WRL-005 Software Security Assessment | 15-1212 Information Security Analysts |  |
+| `platform-security` Platform security | DD-WRL-004 Secure Systems Development; DD-WRL-001 Cybersecurity Architecture (partial) | 15-1212 Information Security Analysts |  |
+| `soc-lead` SOC manager | PD-WRL-001 Defensive Cybersecurity; PD-WRL-003 Incident Response (partial) | 15-1212 Information Security Analysts; 11-3021 Computer and Information Systems Managers (partial) |  |
+| `detection-engineer` Detection engineer | PD-WRL-001 Defensive Cybersecurity | 15-1212 Information Security Analysts |  |
+| `offensive-security` Security validation / offensive | PD-WRL-007 Vulnerability Analysis | 15-1212 Information Security Analysts |  |
+| `grc-owner` GRC or trust lead | OG-WRL-002 Cybersecurity Policy and Planning; OG-WRL-012 Security Control Assessment; OG-WRL-013 Systems Authorization (partial) | 13-1041 Compliance Officers; 15-1212 Information Security Analysts (partial) |  |
+| `soc-analyst` SOC analyst | PD-WRL-001 Defensive Cybersecurity | 15-1212 Information Security Analysts |  |
+| `incident-response` Incident responder | PD-WRL-003 Incident Response | 15-1212 Information Security Analysts |  |
+| `threat-hunter` Threat hunter | PD-WRL-001 Defensive Cybersecurity; PD-WRL-006 Threat Analysis (partial) | 15-1212 Information Security Analysts |  |
+| `threat-intel` Threat intelligence analyst | PD-WRL-006 Threat Analysis | 15-1212 Information Security Analysts |  |
+| `digital-forensics` Digital forensics | PD-WRL-002 Digital Forensics; IN-WRL-002 Digital Evidence Analysis (partial) | 15-1212 Information Security Analysts |  |
+| `insider-risk` Insider risk | PD-WRL-005 Insider Threat Analysis | 15-1212 Information Security Analysts |  |
+| `network-security` Network security | PD-WRL-004 Infrastructure Support; IO-WRL-004 Network Operations (partial) | 15-1212 Information Security Analysts; 15-1244 Network and Computer Systems Administrators (partial) |  |
+| `saas-security` SaaS security | IO-WRL-006 Systems Security Analysis (partial); PD-WRL-001 Defensive Cybersecurity (partial) | 15-1212 Information Security Analysts |  |
+| `ot-security` OT / ICS security | DD-WRL-009 Operational Technology (OT) Cybersecurity Engineering | 15-1212 Information Security Analysts |  |
+| `exposure-management` Exposure / attack-surface owner | PD-WRL-007 Vulnerability Analysis | 15-1212 Information Security Analysts |  |
+| `cyber-recovery` Cyber recovery / resilience | PD-WRL-003 Incident Response (partial); IO-WRL-005 Systems Administration (partial) | 15-1244 Network and Computer Systems Administrators; 15-1212 Information Security Analysts (partial) |  |
+| `supply-chain-security` Software supply-chain security | OG-WRL-017 Cybersecurity Supply Chain Risk Management | 15-1212 Information Security Analysts (partial); 13-1041 Compliance Officers (partial) |  |
+| `security-awareness` Security awareness / people security | OG-WRL-005 Cybersecurity Instruction; OG-WRL-004 Cybersecurity Curriculum Development | 11-3131 Training and Development Managers (partial); 15-1212 Information Security Analysts (partial) |  |
+
+## Engineering and product (6)
+
+| Seat | NICE work roles | SOC occupations | Note |
+|---|---|---|---|
+| `platform` DevOps / platform engineering | IO-WRL-005 Systems Administration (partial); DD-WRL-004 Secure Systems Development (partial) | 15-1244 Network and Computer Systems Administrators; 15-1252 Software Developers (partial) |  |
+| `ai-owner` AI platform owner | DD-WRL-008 Technology Research and Development (partial) | 15-2051 Data Scientists; 15-1252 Software Developers (partial) |  |
+| `engineering-manager` Engineering manager | OG-WRL-011 Secure Project Management (partial) | 11-3021 Computer and Information Systems Managers; 11-9041 Architectural and Engineering Managers (partial) |  |
+| `security-champion` Security champion | DD-WRL-003 Secure Software Development (partial) | 15-1252 Software Developers | A developer with a security side role, not a separate job. |
+| `developer` Software developer | DD-WRL-003 Secure Software Development (partial) | 15-1252 Software Developers; 15-1253 Software Quality Assurance Analysts and Testers (partial) |  |
+| `cto` CTO / VP of engineering | OG-WRL-015 Technology Portfolio Management (partial); OG-WRL-007 Executive Cybersecurity Leadership (partial) | 11-3021 Computer and Information Systems Managers |  |
+
+## IT (3)
+
+| Seat | NICE work roles | SOC occupations | Note |
+|---|---|---|---|
+| `cio` CIO / VP of IT | OG-WRL-015 Technology Portfolio Management (partial); OG-WRL-007 Executive Cybersecurity Leadership (partial) | 11-3021 Computer and Information Systems Managers |  |
+| `it-operations` IT operations / systems administrator | IO-WRL-005 Systems Administration; IO-WRL-004 Network Operations (partial); IO-WRL-007 Technical Support (partial) | 15-1244 Network and Computer Systems Administrators; 15-1232 Computer User Support Specialists (partial) |  |
+| `help-desk-support` Help desk / support lead | IO-WRL-007 Technical Support | 15-1232 Computer User Support Specialists; 43-4051 Customer Service Representatives (partial) | 15-1232 for the IT service desk; 43-4051 for customer support. |
+
+## Legal and privacy (2)
+
+| Seat | NICE work roles | SOC occupations | Note |
+|---|---|---|---|
+| `privacy` Privacy / DPO | OG-WRL-008 Privacy Compliance | 13-1041 Compliance Officers; 23-1011 Lawyers (partial) |  |
+| `legal-counsel` Legal / general counsel | OG-WRL-006 Cybersecurity Legal Advice | 23-1011 Lawyers; 23-2011 Paralegals and Legal Assistants (partial) |  |
+
+## Finance and procurement (3)
+
+| Seat | NICE work roles | SOC occupations | Note |
+|---|---|---|---|
+| `cfo` CFO / finance | — | 11-3031 Financial Managers |  |
+| `procurement` Procurement / vendor management | OG-WRL-017 Cybersecurity Supply Chain Risk Management (partial) | 11-3061 Purchasing Managers; 13-1023 Purchasing Agents, Except Wholesale, Retail, and Farm Products |  |
+| `finance-ops` Finance operations / accounts payable and treasury | — | 11-3031 Financial Managers; 13-2011 Accountants and Auditors (partial) |  |
+
+## People (1)
+
+| Seat | NICE work roles | SOC occupations | Note |
+|---|---|---|---|
+| `hr-people` HR / people operations | OG-WRL-003 Cybersecurity Workforce Management (partial) | 11-3121 Human Resources Managers |  |
+
+## External providers (1)
+
+| Seat | NICE work roles | SOC occupations | Note |
+|---|---|---|---|
+| `mssp-ops` MSSP / MDR operations lead | PD-WRL-001 Defensive Cybersecurity; PD-WRL-003 Incident Response (partial) | 15-1212 Information Security Analysts | Works for a provider, not the buying company. |
+
+## NICE work roles with no seat
+
+Mostly government or specialist work that rarely appears in a commercial buying group.
+
+- OG-WRL-001 Communications Security (COMSEC) Management (Oversight and Governance)
+- OG-WRL-009 Product Support Management (Oversight and Governance)
+- OG-WRL-010 Program Management (Oversight and Governance)
+- DD-WRL-006 Systems Requirements Planning (Design and Development)
+- DD-WRL-007 Systems Testing and Evaluation (Design and Development)
+- IN-WRL-001 Cybercrime Investigation (Investigation)

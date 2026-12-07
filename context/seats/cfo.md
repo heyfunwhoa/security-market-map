@@ -37,6 +37,7 @@ _None recorded._
 - "We need multi-year terms for that price." Usually about: Procurement wants a discount and fewer renewals. Reframe to test: Trade term length for price protection and an exit tied to agreed success measures. — hypothesis
 - "Security doesn't move revenue." Usually about: Security is seen as overhead. Reframe to test: Tie it to deals blocked by security reviews or to insurance and audit requirements. — hypothesis
 - "Cyber risk is already within our appetite." Usually about: No reason to spend unless a rating moves or the board asks. Reframe to test: Name the specific risk scenario the purchase changes and what the residual rating would be without it. — hypothesis
+- "Our callback process already stops payment fraud." Usually about: Finance trusts its process and sees no gap. Reframe to test: Ask how the callback number is found; if it comes from the email or invoice, the attacker controls it. — hypothesis
 
 ## Qualification questions
 
