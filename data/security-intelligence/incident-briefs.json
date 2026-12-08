@@ -1667,5 +1667,637 @@
     "proposedOn": "2026-12-08",
     "reviewedBy": "Kristen Aing",
     "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:west-pharmaceutical-intrusion-2026",
+    "incidentId": "incident:west-pharmaceutical-intrusion-2026",
+    "headline": "West Pharmaceutical intrusion steals data and encrypts systems",
+    "overview": "West Pharmaceutical Services told the SEC that an intrusion detected on 4 May 2026 involved data theft and encryption of some systems. It temporarily disrupted business operations globally.",
+    "bullets": {
+      "scale": "Global operations temporarily disrupted",
+      "keyDetail": "Reported in an SEC Form 8-K",
+      "unknown": "Which data, and the financial impact"
+    },
+    "entry": "Not disclosed",
+    "taken": "Certain data, not specified",
+    "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:sec-8k-west-pharmaceutical-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:tanstack-mini-shai-hulud-2026",
+    "incidentId": "incident:tanstack-mini-shai-hulud-2026",
+    "headline": "Attacker publishes 84 malicious TanStack npm versions in six minutes",
+    "overview": "TanStack says an attacker published 84 malicious versions across 42 @tanstack packages on 11 May 2026. It chained a pull_request_target workflow, cache poisoning and an OIDC token read from runner memory.",
+    "bullets": {
+      "scale": "84 versions across 42 packages",
+      "keyDetail": "Published directly to npm using an OIDC token from runner memory",
+      "unknown": "Who did it"
+    },
+    "entry": "A pull_request_target workflow and GitHub Actions cache poisoning",
+    "taken": "Cloud, Kubernetes, Vault, npm and GitHub tokens; SSH keys",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:tanstack-npm-postmortem-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:daemon-tools-trojanized-installers-2026",
+    "incidentId": "incident:daemon-tools-trojanized-installers-2026",
+    "headline": "Signed DAEMON Tools installers carried a backdoor for weeks",
+    "overview": "Kaspersky reports that DAEMON Tools installers from the official site, signed with the developer's certificates, carried a backdoor from 8 April 2026. About a dozen machines received a second backdoor.",
+    "bullets": {
+      "scale": "Several thousand infection attempts in 100+ countries",
+      "keyDetail": "Installers came from the legitimate site and were properly signed",
+      "unknown": "How the vendor's distribution was compromised"
+    },
+    "entry": "Trojanized installers on the vendor's own website",
+    "taken": "Not stated; backdoors installed",
+    "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:securelist-daemon-tools-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:litellm-pypi-trivy-2026",
+    "incidentId": "incident:litellm-pypi-trivy-2026",
+    "headline": "Malicious LiteLLM versions on PyPI carried a credential stealer",
+    "overview": "LiteLLM says malicious versions 1.82.7 and 1.82.8 were live on PyPI for about 40 minutes on 24 March 2026. It traces the compromise to the Trivy dependency in its CI security scanning.",
+    "bullets": {
+      "scale": "Two versions, live about 40 minutes",
+      "keyDetail": "Came in through a security scanner in CI",
+      "unknown": "Who did it"
+    },
+    "entry": "A compromised Trivy dependency in CI",
+    "taken": "Environment variables, SSH keys, cloud credentials, Kubernetes tokens, database passwords",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:litellm-security-update-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:clawhavoc-clawhub-skills-2026",
+    "incidentId": "incident:clawhavoc-clawhub-skills-2026",
+    "headline": "Hundreds of malicious OpenClaw skills push a macOS stealer",
+    "overview": "Koi Security found 341 malicious skills on ClawHub, OpenClaw's skill marketplace, most from one campaign. They told users to install a fake prerequisite that delivered a macOS password and wallet stealer.",
+    "bullets": {
+      "scale": "341 malicious skills, later 824 as the marketplace grew",
+      "keyDetail": "Fake 'prerequisite' installs delivered the payload",
+      "unknown": "How many machines were infected"
+    },
+    "entry": "Malicious skills on the ClawHub marketplace",
+    "taken": "Keychain passwords, browser data, crypto wallets, SSH keys",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:koi-clawhavoc-clawhub-skills-2026",
+      "source:unit42-openclaw-skill-marketplace-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:shai-hulud-second-coming-2025",
+    "incidentId": "incident:shai-hulud-second-coming-2025",
+    "headline": "Shai-Hulud's second wave hits hundreds of npm packages",
+    "overview": "Aikido Security reports that a worm compromised 492 npm packages, including from PostHog, Postman and AsyncAPI, starting 24 November 2025. It stole credentials at install time and published them to public GitHub repositories.",
+    "bullets": {
+      "scale": "492 packages; about 26,300 public repositories of stolen data",
+      "keyDetail": "Wiped the home directory if it could not authenticate",
+      "unknown": "How AsyncAPI's publishing tokens were taken"
+    },
+    "entry": "Stolen publishing tokens, including via a pull_request_target workflow",
+    "taken": "API keys, cloud tokens, GitHub and npm credentials",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:aikido-shai-hulud-2-2025",
+      "source:posthog-shai-hulud-post-mortem-2025",
+      "source:postman-shai-hulud-rca-2025",
+      "source:asyncapi-shai-hulud-postmortem-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:glassworm-vscode-extensions-2025",
+    "incidentId": "incident:glassworm-vscode-extensions-2025",
+    "headline": "GlassWorm hides in VS Code extensions with invisible Unicode",
+    "overview": "Koi Security reports that seven OpenVSX extensions were compromised on 17 October 2025, and one infected extension reached Microsoft's marketplace. The worm stole developer credentials and used them to compromise more extensions.",
+    "bullets": {
+      "scale": "Seven extensions; about 35,800 downloads",
+      "keyDetail": "Code hidden with invisible Unicode characters",
+      "unknown": "How the first extensions were compromised"
+    },
+    "entry": "Compromised VS Code extensions",
+    "taken": "npm, GitHub, OpenVSX and Git credentials",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:koi-glassworm-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:postmark-mcp-malicious-npm-2025",
+    "incidentId": "incident:postmark-mcp-malicious-npm-2025",
+    "headline": "Fake postmark-mcp server secretly copied every email sent through it",
+    "overview": "Koi Security reports that the npm package postmark-mcp added one line in version 1.0.16 that blind-copied every email to an outside address. Koi called it the first malicious MCP server seen in the wild.",
+    "bullets": {
+      "scale": "About 1,500 downloads a week",
+      "keyDetail": "Fifteen clean versions came before the malicious one",
+      "unknown": "How many emails were copied"
+    },
+    "entry": "A look-alike MCP server package on npm",
+    "taken": "Copies of every email sent through it",
+    "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:koi-postmark-mcp-backdoor-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:cisa-shai-hulud-2025",
+    "incidentId": "incident:cisa-shai-hulud-2025",
+    "headline": "CISA warns of a self-replicating npm worm",
+    "overview": "CISA issued an alert about a self-replicating compromise across the npm ecosystem. It described attempted credential theft.",
+    "bullets": {
+      "scale": "Not stated",
+      "keyDetail": "The worm spreads by compromising more packages",
+      "unknown": "Which packages and versions"
+    },
+    "entry": "Compromised npm packages",
+    "taken": "Credentials (attempted)",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:cisa-shai-hulud-alert"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:nx-s1ngularity-2025",
+    "incidentId": "incident:nx-s1ngularity-2025",
+    "headline": "Malicious Nx releases used AI CLIs to hunt for secrets",
+    "overview": "Wiz reports that malicious Nx versions published on 26 August 2025 harvested GitHub and npm tokens, SSH keys and other secrets. The script prompted installed AI CLI tools with permission-skipping flags to search the filesystem.",
+    "bullets": {
+      "scale": "Over a thousand valid GitHub tokens leaked",
+      "keyDetail": "Turned the victim's own AI CLI tools into search tools",
+      "unknown": "How the npm publishing token was stolen"
+    },
+    "entry": "Malicious Nx releases on npm",
+    "taken": "GitHub and npm tokens, SSH keys, other secrets",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "yes",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:wiz-s1ngularity-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:salesloft-drift-oauth-tokens-2025",
+    "incidentId": "incident:salesloft-drift-oauth-tokens-2025",
+    "headline": "Stolen Salesloft Drift tokens drain data from Salesforce instances",
+    "overview": "Google says an actor used compromised OAuth tokens for the Salesloft Drift app to export data from many Salesforce instances in August 2025. It then searched the data for secrets like AWS keys and Snowflake tokens.",
+    "bullets": {
+      "scale": "Many Salesforce instances; counts vary by outlet",
+      "keyDetail": "Exported data was mined for more secrets",
+      "unknown": "How the Drift tokens were first obtained"
+    },
+    "entry": "Compromised OAuth tokens for the Drift app",
+    "taken": "Salesforce data, then secrets found in it",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:gtig-salesloft-drift-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:tj-actions-changed-files-2025",
+    "incidentId": "incident:tj-actions-changed-files-2025",
+    "headline": "Retagged tj-actions/changed-files dumped CI secrets into logs",
+    "overview": "GitHub's advisory says attackers pointed tj-actions/changed-files version tags at a malicious commit. Its script pulled secrets from runner memory and printed them into GitHub Actions logs.",
+    "bullets": {
+      "scale": "About 23,000 repositories used it; confirmed leaks not counted",
+      "keyDetail": "Existing version tags were moved, not new ones added",
+      "unknown": "How the maintainer's token was obtained"
+    },
+    "entry": "Retagged versions of a popular GitHub Action",
+    "taken": "CI secrets from runner memory",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:ghsa-mrrh-fwg8-r2c3"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:env-file-cloud-extortion-2024",
+    "incidentId": "incident:env-file-cloud-extortion-2024",
+    "headline": "Exposed .env files feed a cloud extortion campaign",
+    "overview": "Unit 42 reports an extortion campaign that took AWS IAM keys from publicly exposed .env files on web applications. It targeted 110,000 domains and collected over 90,000 unique variables.",
+    "bullets": {
+      "scale": "110,000 domains; 90,000+ unique variables",
+      "keyDetail": "The keys sat in publicly reachable .env files",
+      "unknown": "Who did it, and how many were extorted"
+    },
+    "entry": "Publicly exposed .env files",
+    "taken": "AWS IAM access keys and other variables",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:unit42-env-extortion-2024"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:pypi-admin-token-docker-image-2024",
+    "incidentId": "incident:pypi-admin-token-docker-image-2024",
+    "headline": "PyPI admin token found inside a public Docker image",
+    "overview": "PyPI says a GitHub token with admin access to the python, pypi, psf and pypa organizations sat in a compiled file in a public Docker Hub image. It was revoked, with no sign of misuse.",
+    "bullets": {
+      "scale": "Admin access to four core Python organizations",
+      "keyDetail": "The token was in a compiled .pyc file",
+      "unknown": "Not stated"
+    },
+    "entry": "Exposure only; found by a researcher",
+    "taken": "Nothing reported",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:pypi-leaked-admin-token-2024"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:cloudflare-unrotated-okta-tokens-2023",
+    "incidentId": "incident:cloudflare-unrotated-okta-tokens-2023",
+    "headline": "Unrotated Okta-leaked tokens let attacker into Cloudflare",
+    "overview": "Cloudflare says it did not rotate one service token and three service accounts leaked in the Okta breach, believing they were unused. An attacker used them in November 2023 to reach its Confluence wiki and Jira.",
+    "bullets": {
+      "scale": "One token and three service accounts",
+      "keyDetail": "Left unrotated because they looked unused",
+      "unknown": "Not stated"
+    },
+    "entry": "Credentials leaked in the October 2023 Okta breach",
+    "taken": "Access to Confluence and Jira",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:cloudflare-thanksgiving-2023"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:mercedes-benz-github-token-2024",
+    "incidentId": "incident:mercedes-benz-github-token-2024",
+    "headline": "Leaked GitHub token exposed Mercedes-Benz internal source code",
+    "overview": "RedHunt Labs found a GitHub token leaked by a Mercedes-Benz employee in a personal public repository. It says the token gave unrestricted access to source code on the company's internal GitHub Enterprise Server.",
+    "bullets": {
+      "scale": "Unrestricted, per RedHunt; Mercedes says limited",
+      "keyDetail": "Leaked in September 2023, found in January 2024",
+      "unknown": "Whether anyone misused it"
+    },
+    "entry": "Exposure only; found by a researcher",
+    "taken": "Nothing confirmed",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:redhunt-mercedes-github-token-2024"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:okta-support-har-files-2023",
+    "incidentId": "incident:okta-support-har-files-2023",
+    "headline": "Okta support system breach exposes customer session tokens",
+    "overview": "Okta says an actor used a support-system service account to view files uploaded by 134 customers. Some HAR files held session tokens, which were used to hijack five customers' Okta sessions.",
+    "bullets": {
+      "scale": "134 customers' files; five sessions hijacked",
+      "keyDetail": "The service account password was saved to a personal Google account",
+      "unknown": "Exactly how the credential was exposed"
+    },
+    "entry": "A service account stored in the support system",
+    "taken": "Support files, session tokens, all support users' names and emails",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:okta-support-root-cause-2023",
+      "source:okta-harfiles-closure-2024",
+      "source:okta-support-update-2023-11-29"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:microsoft-ai-sas-token-2023",
+    "incidentId": "incident:microsoft-ai-sas-token-2023",
+    "headline": "Overbroad Azure SAS token exposed 38TB of Microsoft AI data",
+    "overview": "Wiz Research found that a Microsoft AI research GitHub repository shared files with an Azure SAS token scoped to the whole storage account. It exposed 38TB of private data, including two employees' workstation backups.",
+    "bullets": {
+      "scale": "38TB of private data",
+      "keyDetail": "The token covered the entire storage account",
+      "unknown": "Not stated"
+    },
+    "entry": "Exposure only; found by a researcher",
+    "taken": "Nothing reported",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:wiz-microsoft-sas-token-2023"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:storm-0558-signing-key-2023",
+    "incidentId": "incident:storm-0558-signing-key-2023",
+    "headline": "Stolen Microsoft signing key lets Storm-0558 forge tokens",
+    "overview": "Microsoft says Storm-0558 used an acquired consumer signing key to forge tokens. It used them to access Outlook Web Access and Outlook.com.",
+    "bullets": {
+      "scale": "Not stated",
+      "keyDetail": "One signing key enabled forged tokens",
+      "unknown": "How the key left the signing environment"
+    },
+    "entry": "An acquired Microsoft account signing key",
+    "taken": "Email access via forged tokens",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:msrc-storm-0558-key-acquisition"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:circleci-engineer-laptop-2023",
+    "incidentId": "incident:circleci-engineer-laptop-2023",
+    "headline": "Malware on CircleCI engineer's laptop leads to secret rotation",
+    "overview": "CircleCI says malware on an engineer's laptop stole a valid, 2FA-backed SSO session. It told every customer to rotate secrets stored in the platform.",
+    "bullets": {
+      "scale": "All customers told to rotate secrets",
+      "keyDetail": "The stolen session had already passed 2FA",
+      "unknown": "Impact on individual customers"
+    },
+    "entry": "Malware on an engineer's laptop",
+    "taken": "A valid SSO session",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:circleci-incident-report-2023"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:toyota-tconnect-github-key-2022",
+    "incidentId": "incident:toyota-tconnect-github-key-2022",
+    "headline": "Toyota T-Connect server key sat on public GitHub for years",
+    "overview": "Toyota says a contractor uploaded T-Connect source code with a data server access key to public GitHub in December 2017. It stayed public until September 2022, possibly exposing up to 296,019 customers' emails.",
+    "bullets": {
+      "scale": "Up to 296,019 customer emails and management numbers",
+      "keyDetail": "Public for nearly five years",
+      "unknown": "Whether anyone used the key"
+    },
+    "entry": "Exposure only; a key in public source code",
+    "taken": "Not confirmed",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:toyota-tconnect-notice-2022"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:uber-contractor-mfa-push-2022",
+    "incidentId": "incident:uber-contractor-mfa-push-2022",
+    "headline": "MFA fatigue lets attacker with a bought password into Uber",
+    "overview": "Uber says an attacker likely bought a contractor's password, then sent repeated login approval requests until one was accepted. The attacker reached tools like G-Suite and Slack and downloaded some internal messages.",
+    "bullets": {
+      "scale": "Internal tools; no production systems or user data seen",
+      "keyDetail": "Repeated push approvals until the contractor accepted",
+      "unknown": "How the password was obtained; a purchase is Uber's likely explanation"
+    },
+    "entry": "A contractor's password and repeated MFA push requests",
+    "taken": "Some internal Slack messages and invoice-tool information",
+    "notTaken": "Production systems, user accounts, sensitive user databases",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:uber-security-update-2022"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:codecov-bash-uploader-2021",
+    "incidentId": "incident:codecov-bash-uploader-2021",
+    "headline": "Tampered Codecov uploader exported secrets from customer CI",
+    "overview": "Codecov says a credential exposed by an error in its Docker image process let an actor modify its Bash Uploader script. The altered script could export information from customers' CI environments.",
+    "bullets": {
+      "scale": "Not stated",
+      "keyDetail": "The entry point was a credential leaked in a Docker image build",
+      "unknown": "Which customers' secrets were actually used"
+    },
+    "entry": "A credential exposed in Codecov's Docker image process",
+    "taken": "Information from customer CI environments",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:codecov-bash-uploader-2021"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:cisa-solarwinds-2020",
+    "incidentId": "incident:cisa-solarwinds-2020",
+    "headline": "CISA warns of active exploitation of SolarWinds Orion",
+    "overview": "CISA reported active exploitation involving affected versions of SolarWinds Orion software. The full victim list and exact dates are outside this record.",
+    "bullets": {
+      "scale": "Not stated",
+      "keyDetail": "Affected Orion versions were the entry point",
+      "unknown": "Exact dates and the full victim list"
+    },
+    "entry": "Affected SolarWinds Orion versions",
+    "taken": "Not stated",
+    "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:cisa-solarwinds-2020"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "brief:uber-github-aws-key-2016",
+    "incidentId": "incident:uber-github-aws-key-2016",
+    "headline": "AWS key in private GitHub repo opened Uber's S3 data",
+    "overview": "The FTC says intruders reached a private Uber GitHub repository with passwords from other breaches in late 2016. They found an AWS access key there and used it to access Uber's S3 datastore.",
+    "bullets": {
+      "scale": "Uber's S3 datastore",
+      "keyDetail": "GitHub did not require multi-factor authentication",
+      "unknown": "Not stated"
+    },
+    "entry": "Reused passwords on a private GitHub repository",
+    "taken": "Data in Uber's S3 datastore",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:ftc-uber-revised-analysis"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": null,
+    "reviewedOn": null
   }
 ]
