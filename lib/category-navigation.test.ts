@@ -26,7 +26,7 @@ describe("category navigation", () => {
     expect(empty).not.toContain('aria-label="Jump to a letter"');
   });
 
-  it("links the recorded parent domains and places the buyer question and roster before workflow", async () => {
+  it("links the recorded parent domains and renders sections in template order", async () => {
     for (const slug of ["ciam", "secrets-detection"]) {
       const category = catalog.categories.find((item) => item.slug === slug)!;
       const html = renderToStaticMarkup(await CategoryPage({ params: Promise.resolve({ slug }) }));
@@ -34,7 +34,8 @@ describe("category navigation", () => {
       for (const domain of catalog.domains) {
         expect(breadcrumb.includes(`href="/domains/${domain.slug}"`)).toBe(category.domainIds.includes(domain.id));
       }
-      const sections = ["category-buyer", "category-products", "category-workflow", "category-adjacent", "category-evidence"];
+      // Template order (see docs/product/page-templates.md): framing, owners, evidence, products, flow, context, neighbors, extras.
+      const sections = ["category-buyer", "category-owners", "category-evidence", "category-products", "category-workflow", "category-adjacent", "category-more"];
       const positions = sections.map((id) => html.indexOf(`id="${id}"`));
       expect(positions.every((pos) => pos >= 0)).toBe(true);
       expect(positions).toEqual([...positions].sort((a, b) => a - b));
