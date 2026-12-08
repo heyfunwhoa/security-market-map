@@ -1,5 +1,6 @@
 "use client";
 
+import { CopyTalkTrack } from "@/components/copy-talk-track";
 import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import type { LandscapeEdge, LandscapeRow } from "@/components/landscape-browser";
@@ -25,24 +26,6 @@ export function sortLandscapeRows(rows: LandscapeRow[], key: SortKey): Landscape
     key === "company" ? a.vendorName.localeCompare(b.vendorName) || byName(a, b)
     : key === "availability" ? rank(a) - rank(b) || byName(a, b)
     : byName(a, b));
-}
-
-function CopyLinkButton() {
-  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setStatus("copied");
-    } catch {
-      setStatus("failed");
-    }
-  };
-  return <>
-    <button type="button" onClick={copy} className={action}>Copy link to this view</button>
-    <span role="status" aria-live="polite" className="inline-flex min-h-11 items-center text-sm text-muted-foreground">
-      {status === "copied" ? "Link copied. It includes your filters and shortlist." : status === "failed" ? "Couldn't copy. Copy the address bar instead." : ""}
-    </span>
-  </>;
 }
 
 const action = "inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -76,7 +59,7 @@ export function LandscapeResults({ rows, allRows, edges, categories, useCases, u
       {selected.length > 0 && <ul className="mt-3 flex flex-wrap gap-2">{selected.map((id) => <li key={id}><button type="button" className={action} onClick={() => toggle(id, true)} aria-label={`Remove ${allRows.find((row) => row.productId === id)?.productName ?? id} from comparison`}>{allRows.find((row) => row.productId === id)?.productName ?? id} ×</button></li>)}</ul>}
       <div className="mt-3 flex flex-wrap gap-2">
         {selected.length >= 2 ? <Link href={withCatalogReturn(shortlistUrl(selected, useCase), catalogUrl)} className={`${action} bg-primary text-primary-foreground`}>Compare selected</Link> : <button type="button" disabled className={`${action} opacity-50 max-sm:hidden`}>Select at least 2 to compare</button>}
-        <CopyLinkButton />
+        <CopyTalkTrack label="Copy link to this view" copiedMessage="Link copied. It keeps your filters and shortlist." />
         {selected.length > 0 && <button type="button" onClick={() => { updateShortlist(null); setAnnouncement("Shortlist cleared. 0 of 4 selected."); summaryRef.current?.focus(); }} className={action}>Clear shortlist</button>}
       </div>
     </section>
