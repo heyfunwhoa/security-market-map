@@ -3,9 +3,17 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { catalog } from "@/lib/catalog";
 import {
+  filterIncidents,
+  incidentFilterUrl,
+  NO_INCIDENT_FILTERS,
+  readIncidentFilters,
+  type FeedIncident,
+} from "@/lib/incident-feed";
+import {
   incidentInLens,
   incidentLenses,
   lensCategoryIds,
+  lensOptions,
 } from "@/lib/incident-lenses";
 
 const categoryIds = new Set(catalog.categories.map((c) => c.id));
@@ -85,5 +93,60 @@ describe("lens membership", () => {
       incidentInLens({ categoryLinks: [link("ai-data-security")] }, secrets),
     ).toBe(false);
     expect(incidentInLens({ categoryLinks: [] }, ai)).toBe(false);
+  });
+});
+
+describe("lens filter on the list page", () => {
+  const item = (slug: string, categoryIds: string[]) =>
+    ({
+      slug,
+      incident: { kind: "breach", affectedEcosystems: [] },
+      industries: [],
+      secretTypes: [],
+      exposureLocations: [],
+      categoryLinks: categoryIds.map((categoryId) => ({ categoryId })),
+    }) as unknown as FeedIncident;
+  const feed = [
+    item("a", ["ai-data-security"]),
+    item("b", ["sca"]),
+    item("c", []),
+  ];
+  const options = lensOptions(feed);
+
+  it("offers only lenses with at least one incident, with catalog names", () => {
+    const ids = options.map((o) => o.id);
+    expect(ids).toContain("ai");
+    expect(ids).toContain("supply-chain");
+    expect(ids).not.toContain("secrets");
+    expect(options.find((o) => o.id === "ai")?.categoryNames[0]).toMatch(
+      /\(domain\)$/,
+    );
+    expect(
+      options.find((o) => o.id === "supply-chain")?.categoryNames,
+    ).toContain("Third-party risk");
+    expect(options.every((o) => o.count > 0)).toBe(true);
+  });
+
+  it("filters by lens, reads it from the URL and writes it back", () => {
+    expect(
+      filterIncidents(
+        feed,
+        { ...NO_INCIDENT_FILTERS, lens: "ai" },
+        options,
+      ).map((i) => i.slug),
+    ).toEqual(["a"]);
+    expect(
+      filterIncidents(feed, { ...NO_INCIDENT_FILTERS, lens: "all" }, options),
+    ).toHaveLength(3);
+    expect(
+      readIncidentFilters(new URLSearchParams("lens=ai"), feed, options).lens,
+    ).toBe("ai");
+    expect(
+      readIncidentFilters(new URLSearchParams("lens=secrets"), feed, options)
+        .lens,
+    ).toBe("all");
+    expect(
+      incidentFilterUrl({ ...NO_INCIDENT_FILTERS, lens: "supply-chain" }),
+    ).toBe("/incidents?lens=supply-chain");
   });
 });
