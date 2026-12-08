@@ -64,7 +64,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Certiv: Seattle company that came out of stealth in March 2026 with a $4.2M pre-seed. Certiv Scout, a lightweight endpoint agent deployed through MDM or directly, discovers agents and watches whole sessions; the Policy Engine stops risky actions before they execute based on intent.
 - Agen.co: Tel Aviv company with a US presence, founded 2019. Agen.co's gateway discovers, brokers and audits agents; AgenShield is an on-device agent that decides every agent tool call before it runs, under the same policy plane.
 - Unbound: San Francisco company. Unbound AASB governs AI coding agents through the agents' own hooks and managed settings, pushed with a short MDM configuration (Jamf, Intune, Kandji): every command, file write and MCP call is checked before it runs. A gateway mode is also offered; model requests go straight to the provider.
-- BotAris: Based in Plano, United States, founded 2026. Governs what AI agents may decide: evaluates agent actions against an authority model (allow, constrain, escalate, deny) and keeps a ledger of decisions.
+- BotAris: Governs what AI agents may decide: evaluates agent actions against an authority model (allow, constrain, escalate, deny) and keeps a ledger of decisions.
 
 ## Vendors (adjacent)
 

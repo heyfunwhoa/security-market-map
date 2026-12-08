@@ -38,9 +38,9 @@ The path from a dependency, image, or build to what runs in production. SCA, SBO
 - Legit Security: Software supply-chain and ASPM vendor. Capabilities unverified.
 - Socket: Dependency supply-chain vendor. A malicious-package signal is not a CVE scanner unless that is what they show.
 - Sonatype: Sonatype helps software teams review the open source components requested by their developers and build systems.
-- Cloudsmith: Based in Belfast, United Kingdom, founded 2016. Cloud artifact management platform for packages, container images and ML models in 30+ formats, with vulnerability and malware scanning and OPA-based policy.
+- Cloudsmith: Cloud artifact management platform for packages, container images and ML models in 30+ formats, with vulnerability and malware scanning and OPA-based policy.
 - Karambit.AI: Binary static analysis that checks compiled software for safety, security and functionality behaviors without source code, producing a Software Bill of Behaviors.
-- BoostSecurity: Based in Montreal, Canada, founded 2020. DevSecOps automation for CI/CD pipeline and software supply chain security, with ASPM.
+- BoostSecurity: DevSecOps automation for CI/CD pipeline and software supply chain security, with ASPM.
 
 ## Vendors (adjacent)
 

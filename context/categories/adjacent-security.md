@@ -26,7 +26,7 @@ CNAPP and CSPM, AppSec, DSPM and data access governance, SaaS security, and GRC.
 
 ## Vendors (primary)
 
-- Reach Security: Based in San Francisco, United States, founded 2021. AI system that finds gaps and configuration drift in a customer's existing security tools and applies fixes; listed by CybersecTools for safe AI use.
+- Reach Security: AI system that finds gaps and configuration drift in a customer's existing security tools and applies fixes; listed by CybersecTools for safe AI use.
 
 ## Vendors (adjacent)
 

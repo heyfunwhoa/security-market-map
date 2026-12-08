@@ -865,6 +865,11 @@ export function catalogProblems(catalog: Catalog): string[] {
       problems.push(`Source ${source.id} canonical URL differs from URL`);
     }
   }
+  for (const vendor of catalog.vendors) {
+    for (const fact of vendor.facts ?? []) {
+      if (!sourceIds.has(fact.sourceId)) problems.push(`Vendor ${vendor.id} fact "${fact.label}" source missing`);
+    }
+  }
   for (const claim of catalog.claims) {
     if (!sourceIds.has(claim.sourceId))
       problems.push(`Claim ${claim.id} source missing`);

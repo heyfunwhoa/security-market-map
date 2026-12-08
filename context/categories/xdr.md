@@ -37,7 +37,7 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-- Trellix: Based in Plano, United States. Endpoint, email, network and data security vendor formed from McAfee Enterprise and FireEye products; owned by Symphony Technology Group. Owner: Symphony Technology Group.
+- Trellix: Endpoint, email, network and data security vendor formed from McAfee Enterprise and FireEye products; owned by Symphony Technology Group.
 
 ## Vendors (adjacent)
 

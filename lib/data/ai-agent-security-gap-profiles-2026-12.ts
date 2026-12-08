@@ -54,6 +54,7 @@ export const agentGapVendors: Vendor[] = [
     primaryCategoryIds: ["app-runtime"],
     adjacentCategoryIds: ["agentic-runtime", "sca", "cnapp"],
     openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts. raven.io confirmed as the company site.", "Vendor describes low-overhead runtime instrumentation; the eBPF detail comes from a third-party profile.", "AI agent coverage is for agents inside the customer's production applications, not employee endpoints."],
+    facts: [{"label": "Headquarters", "value": "Palo Alto, California, United States", "sourceId": "src-gp-raven-securityweek"}, {"label": "Founded", "value": "2023", "sourceId": "src-gp-raven-securityweek"}, {"label": "Funding", "value": "$20M seed and post-seed, Mar 2026, led by Norwest and Elron Ventures", "sourceId": "src-gp-raven-securityweek"}],
   }),
 ];
 
