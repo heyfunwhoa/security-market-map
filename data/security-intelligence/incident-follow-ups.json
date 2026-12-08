@@ -1,0 +1,256 @@
+[
+  {
+    "id": "followup:1password-employee-github-account-backend-2026:root-cause",
+    "incidentId": "incident:1password-employee-github-account-backend-2026",
+    "question": "How was the employee's GitHub account taken over? 1Password says a root cause analysis will follow.",
+    "whyItMatters": "Decides whether a secret-exposure starting location can be set, and which category links fit.",
+    "watchSourceIds": [
+      "source:1password-nov-2026-security-incident"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2026-12-12",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:easydns-aws-account-login-customer-keys-2026:root-cause",
+    "incidentId": "incident:easydns-aws-account-login-customer-keys-2026",
+    "question": "How was easyDNS's AWS account login obtained? Its post-mortem was still in progress.",
+    "whyItMatters": "Sets the exposure starting location and may add a secret type.",
+    "watchSourceIds": [
+      "source:easydns-nov-2026-data-breach"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2026-12-12",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:todoist-vcs-credential-ci-workflow-production-2026:first-credential",
+    "incidentId": "incident:todoist-vcs-credential-ci-workflow-production-2026",
+    "question": "Has Doist confirmed how the first version-control credential was stolen (its leading theory is a compromised employee device)?",
+    "whyItMatters": "Sets the exposure starting location.",
+    "watchSourceIds": [
+      "source:todoist-nov-2026-security-incident"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2026-12-12",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:andromeda-credential-exposure-2026:root-cause",
+    "incidentId": "incident:andromeda-credential-exposure-2026",
+    "question": "What was the source of the breach, and which credentials were exposed? Andromeda's forensics were ongoing.",
+    "whyItMatters": "Andromeda's exposure entry has no secret types yet.",
+    "watchSourceIds": [
+      "source:andromeda-october-incident-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2026-12-12",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:warp-vendor-agent-logs-2026:investigation",
+    "incidentId": "incident:warp-vendor-agent-logs-2026",
+    "question": "Has Warp published CrowdStrike's findings, named the vendor, or firmed up the 1% upper bound?",
+    "whyItMatters": "The record rests on a CEO post and working assessments.",
+    "watchSourceIds": [
+      "source:warp-ceo-x-statement-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2026-12-12",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:opencode-console-provider-keys-2026:data-taken",
+    "incidentId": "incident:opencode-console-provider-keys-2026",
+    "question": "Has OpenCode publicly said what data was taken, including whether saved provider keys were exposed?",
+    "whyItMatters": "Provider keys are currently only in a note, from secondary reports.",
+    "watchSourceIds": [
+      "source:opencode-x-breach-statement-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2026-12-12",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:apify-internal-credential-2026:preliminary-report",
+    "incidentId": "incident:apify-internal-credential-2026",
+    "question": "Has Apify published the preliminary report it promised for 20 November?",
+    "whyItMatters": "Root cause and the origin of the first credential are missing.",
+    "watchSourceIds": [
+      "source:apify-status-incident-2026",
+      "source:bleepingcomputer-apify-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2026-12-12",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:south-korea-banks-artex-2026:linkage",
+    "incidentId": "incident:south-korea-banks-artex-2026",
+    "question": "Have the FSS and Financial Security Institute said whether the 16 breaches are linked, share an attacker, or involved AI?",
+    "whyItMatters": "Would confirm or undercut the AI-tooling angle.",
+    "watchSourceIds": [
+      "source:fsc-consumer-alert-financial-data-breaches-2026",
+      "source:fsc-cybersecurity-meeting-financial-sector-2026",
+      "source:crowdstrike-artex-south-korea-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:iris-plaza-cloud-service-2026:confirmed-count",
+    "incidentId": "incident:iris-plaza-cloud-service-2026",
+    "question": "Has Iris Plaza confirmed how many records were actually taken?",
+    "whyItMatters": "7.7 million is the number stored, not a confirmed count.",
+    "watchSourceIds": [
+      "source:iris-plaza-second-notice-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:credit-mutuel-arkea-2026:loss-and-method",
+    "incidentId": "incident:credit-mutuel-arkea-2026",
+    "question": "Has Crédit Mutuel Arkéa confirmed the loss figure or named the provider or method?",
+    "whyItMatters": "The loss figure is outside reporting the bank only partly confirms.",
+    "watchSourceIds": [
+      "source:credit-mutuel-arkea-attack-qa-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:wellington-it-credit-unions-2026:scope",
+    "incidentId": "incident:wellington-it-credit-unions-2026",
+    "question": "Have the Department of Finance or Wellington IT published counts of affected credit unions or members, or confirmed the reported recovery of the dataset?",
+    "whyItMatters": "Counts and the recovery are press-only today.",
+    "watchSourceIds": [
+      "source:ireland-dof-credit-union-incident-2026",
+      "source:ireland-dof-wellington-it-statement-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:github-internal-repos-nx-console-2026:full-report",
+    "incidentId": "incident:github-internal-repos-nx-console-2026",
+    "question": "Has GitHub published the fuller report it promised?",
+    "whyItMatters": "Customer impact is unconfirmed either way.",
+    "watchSourceIds": [
+      "source:github-internal-repositories-investigation-2026",
+      "source:nx-console-advisory-ghsa-c9j4-9m59-847w"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:west-pharmaceutical-intrusion-2026:extent",
+    "incidentId": "incident:west-pharmaceutical-intrusion-2026",
+    "question": "Has West Pharmaceutical filed an update on the extent of affected data or material impact?",
+    "whyItMatters": "Extent was still under investigation at filing.",
+    "watchSourceIds": [
+      "source:sec-8k-west-pharmaceutical-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:nitori-customer-records-2026:cause",
+    "incidentId": "incident:nitori-customer-records-2026",
+    "question": "Has Nitori published the entry point or cause?",
+    "whyItMatters": "No credential or secrets angle is reported yet.",
+    "watchSourceIds": [
+      "source:nitori-disclosure-2026",
+      "source:bleepingcomputer-nitori-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:fireworks-ai-eval-secrets-2026:second-incident",
+    "incidentId": "incident:fireworks-ai-eval-secrets-2026",
+    "question": "Fireworks' 17 November update describes a second incident (23 to 30 October). Should it be its own record?",
+    "whyItMatters": "The Notion and Cursor links point at this record; the second incident may be the one that reached them.",
+    "watchSourceIds": [
+      "source:fireworks-security-bulletin-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2026-12-12",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:nx-s1ngularity-2025:maintainer-advisory",
+    "incidentId": "incident:nx-s1ngularity-2025",
+    "question": "Capture the Nx maintainers' own advisory as a source.",
+    "whyItMatters": "The record rests on Wiz only; how the publishing token was stolen is secondary-only.",
+    "watchSourceIds": [],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:microsoft-ai-sas-token-2023:msrc-source",
+    "incidentId": "incident:microsoft-ai-sas-token-2023",
+    "question": "Capture Microsoft's own MSRC post as a source.",
+    "whyItMatters": "Adds the affected organization's own account.",
+    "watchSourceIds": [],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  },
+  {
+    "id": "followup:litellm-pypi-trivy-2026:upstream-trivy",
+    "incidentId": "incident:litellm-pypi-trivy-2026",
+    "question": "Should the upstream Trivy compromise get its own record?",
+    "whyItMatters": "LiteLLM traces its compromise to it.",
+    "watchSourceIds": [
+      "source:litellm-security-update-2026"
+    ],
+    "openedOn": "2026-12-05",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2027-01-05",
+    "status": "open",
+    "answer": null
+  }
+]
