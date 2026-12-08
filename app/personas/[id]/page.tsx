@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { CopyTalkTrack } from "@/components/copy-talk-track";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -56,7 +58,11 @@ function problemLink(id: string) {
 
 function joinNodes(nodes: (React.ReactNode | null)[]) {
   const present = nodes.filter(Boolean);
-  return present.flatMap((node, index) => (index === 0 ? [node] : [", ", node]));
+  return present.flatMap((node, index) =>
+    index === 0
+      ? [<Fragment key={index}>{node}</Fragment>]
+      : [<Fragment key={`sep-${index}`}>, </Fragment>, <Fragment key={index}>{node}</Fragment>],
+  );
 }
 
 export default async function PersonaPage({ params }: { params: Promise<{ id: string }> }) {
@@ -82,6 +88,9 @@ export default async function PersonaPage({ params }: { params: Promise<{ id: st
         current={seat.name}
       />
       <PageIntro kicker={`${FUNCTION_LABEL[profile.function]} · ${humanize(profile.cluster)}`} title={seat.name} lede={profile.job} />
+      <div className="mt-3">
+        <CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." />
+      </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-8 text-sm leading-6">
