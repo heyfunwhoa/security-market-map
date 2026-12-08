@@ -7,14 +7,14 @@ export const alt = "stack atlas: the security and engineering world, mapped with
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** stack atlas light-theme colours (see the brand kit tokens). */
-const INK = "#2E241D";
-const MUTED = "#5F554C";
-const PAPER = "#F9F5ED";
+/** Family light colours (kristenaing.com base) with stack atlas harbor as the accent. */
+const INK = "#232936";
+const MUTED = "#5F6472";
+const PAPER = "#F3EFE6";
 const HARBOR = "#1A3A48";
 const VERIFIED = "#2F7D5B";
 const VERIFIED_SOFT = "#DCEDE4";
-const LINE = "#DDD7CC";
+const LINE = "#CFC3B3";
 const BRONZE = "#8A6040";
 
 export default function Image() {
@@ -46,7 +46,7 @@ export default function Image() {
                 padding: "10px 14px",
                 borderRadius: 12,
                 border: `2px solid ${domain.depth === "evidenced" ? VERIFIED : LINE}`,
-                background: domain.depth === "evidenced" ? VERIFIED_SOFT : "#FFFDF8",
+                background: domain.depth === "evidenced" ? VERIFIED_SOFT : "#FBF8F2",
               }}
             >
               <div style={{ fontSize: 18, fontWeight: 700 }}>{domain.name}</div>

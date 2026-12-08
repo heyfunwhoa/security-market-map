@@ -40,6 +40,8 @@ Own evidence and outside questions — audits, third parties, customer trust que
 - "We don't have anyone to run another tool." Usually about: The last tool created alerts nobody owned. Reframe to test: Size the work the tool removes against the work it adds, and agree up front who owns its output. — sourced
 - "Auditors won't accept tool output as evidence." Usually about: Past attempts at automated evidence were rejected. Reframe to test: Ask the auditor which evidence format they accept, then map the tool's output to it before buying. — hypothesis
 - "You haven't passed our security review yet." Usually about: Procurement or legal needs paperwork before anyone will sign. Reframe to test: Send the security pack, DPA, and data-flow summary early so the review runs in parallel with evaluation. — hypothesis
+- "Audit won't accept a vendor's report as evidence." Usually about: Audit must test controls independently; a dashboard alone doesn't show the control ran all period. Reframe to test: Show exportable, time-stamped records audit can sample and re-perform, not a summary score. — hypothesis
+- "Security reviews are just a cost of selling to enterprises." Usually about: Sales sees questionnaires as unavoidable friction, not something tooling can shorten. Reframe to test: Count the days and deals lost to reviews last quarter; compare against answering from a maintained library or trust center. — hypothesis
 
 ## Qualification questions
 
