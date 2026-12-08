@@ -343,6 +343,7 @@ describe("incident briefs", () => {
     entry: "Not disclosed",
     taken: "Contact details",
     secretInvolved: "unknown",
+    attackerUsedAi: "unknown",
     attack: [
       {
         attackId: "T1098.005",
@@ -400,6 +401,7 @@ describe("incident briefs", () => {
     for (const entry of allIncidentBriefs) {
       expect(briefFitsFormat(entry)).toBe(true);
       expect(["yes", "no", "unknown"]).toContain(entry.secretInvolved);
+      expect(["yes", "no", "unknown"]).toContain(entry.attackerUsedAi);
       expect(entry.attackVersion).toMatch(/^Enterprise v\d+\.\d+$/);
       for (const m of entry.attack) {
         expect(m.attackId).toMatch(/^T\d{4}(\.\d{3})?$/);

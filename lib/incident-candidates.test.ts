@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { briefFitsFormat } from "@/lib/incident-feed";
 
 // Candidate batches follow docs/security-intelligence/incident-classification-framework.md.
 // They stay candidate-only: no reviewed mappings, no VERIS values, no publication.
@@ -51,6 +52,22 @@ type Candidate = {
   defensiveMappings: unknown[];
   weaknessMappings: unknown[];
   unresolvedQuestions: string[];
+  /** Optional draft of the short brief, written only from a primary page loaded in full. */
+  proposedBrief?: {
+    headline: string;
+    overview: string;
+    bullets: { scale: string; keyDetail: string; unknown: string };
+    entry: string;
+    taken: string;
+    secretInvolved: string;
+    attackerUsedAi: string;
+  };
+  /** Optional draft catalog category links; IDs are checked by lib/incident-lenses.test.ts. */
+  proposedCategoryLinks?: {
+    categoryId: string;
+    rationale: string;
+    doesNotImply: string;
+  }[];
 };
 type Batch = { status: string; publishable: boolean; candidates: Candidate[] };
 
@@ -151,4 +168,42 @@ describe.each(batches)("candidate batch %s", (_name, batch) => {
       expect(c.weaknessMappings).toEqual([]);
     },
   );
+});
+
+describe("candidate drafts for briefs and category links", () => {
+  const all = batches.flatMap(([file, batch]) =>
+    batch.candidates.map((c) => [file, c] as const),
+  );
+  const primaryNeeded = (c: Candidate) =>
+    c.unresolvedQuestions.some((q) => q.startsWith("Primary source needed"));
+
+  it("drafts a brief only from a loaded primary page, within the format", () => {
+    for (const [file, c] of all) {
+      if (!c.proposedBrief) continue;
+      expect(primaryNeeded(c), `${file}: ${c.incidentId}`).toBe(false);
+      expect(briefFitsFormat(c.proposedBrief), `${file}: ${c.incidentId}`).toBe(
+        true,
+      );
+      for (const v of [
+        c.proposedBrief.secretInvolved,
+        c.proposedBrief.attackerUsedAi,
+      ])
+        expect(["yes", "no", "unknown"]).toContain(v);
+    }
+  });
+
+  it("gives every draft category link a rationale and a does-not-imply line", () => {
+    for (const [file, c] of all) {
+      for (const link of c.proposedCategoryLinks ?? []) {
+        expect(
+          link.rationale.trim().length,
+          `${file}: ${c.incidentId}`,
+        ).toBeGreaterThan(0);
+        expect(
+          link.doesNotImply.trim().length,
+          `${file}: ${c.incidentId}`,
+        ).toBeGreaterThan(0);
+      }
+    }
+  });
 });

@@ -51,10 +51,16 @@ Always out of scope: vulnerabilities with no confirmed exploitation or victim, t
    - Not loadable or not found: keep the candidate, add "Primary source needed: <why>" as the first unresolved question, and base claims on the best secondary source, labeled as such.
 
    Never base a claim on a search-result excerpt.
-5. **Write one batch file**: `data/security-intelligence/candidates/YYYY-MM-DD-intake.json`, using the run date, in the template's format, with `status: "candidate_only"` and `publishable: false`. Paraphrase; quote at most a few words.
-6. **Update `candidate-backlog.md`**: add each new candidate under "Not reviewed yet" and update the totals.
-7. **Run the local checks**: `npm run typecheck`, `npm run lint`, `npm test`. Fix failures caused by the batch. Never use `--no-verify`.
-8. **Open a draft PR** from branch `intake/YYYY-MM-DD` with the title `Incident intake: YYYY-MM-DD (N candidates)`. Use the description format below.
+5. **Draft the brief and category links** for each candidate whose primary page was loaded in full (skip the rest; a "Primary source needed" candidate gets neither):
+   - `proposedBrief`: headline of 10 words or fewer; two-sentence overview of 45 words or fewer; `bullets` Scale, Key detail, Unknown (15 words or fewer each, "Not stated" when the source is silent); `entry`; `taken`; `secretInvolved` and `attackerUsedAi` as `yes`, `no` or `unknown` (yes only when the source says so). Format: [incident-brief-format.md](incident-brief-format.md).
+   - `proposedCategoryLinks`: catalog category IDs only (from `lib/catalog.ts`; never invent one), each with a `rationale` from the source and a `doesNotImply` line. No link when the source doesn't show a category's problem. Rules: [incident-lenses.md](incident-lenses.md).
+   - Facts only. Role notes and seller notes are not drafted here ([incident-layers.md](incident-layers.md)).
+   - On promotion, the reviewer's accepted drafts move to `incident-briefs.json` and `incident-category-links.json` with status `proposed`.
+6. **Write one batch file**: `data/security-intelligence/candidates/YYYY-MM-DD-intake.json`, using the run date, in the template's format, with `status: "candidate_only"` and `publishable: false`. Paraphrase; quote at most a few words.
+7. **Update `candidate-backlog.md`**: add each new candidate under "Not reviewed yet" and update the totals.
+8. **List records due for recheck**: published incidents whose `lastReviewedOn` is more than 90 days before the run date. Name up to 10, oldest first, under "Due for recheck" in the PR. Don't edit them.
+9. **Run the local checks**: `npm run typecheck`, `npm run lint`, `npm test`. Fix failures caused by the batch. Never use `--no-verify`.
+10. **Open a draft PR** from branch `intake/YYYY-MM-DD` with the title `Incident intake: YYYY-MM-DD (N candidates)`. Use the description format below.
 
 ## PR description format
 
@@ -67,6 +73,9 @@ N candidates from <start date> to <run date>.
 
 ## Possible updates to published records
 <incident ID: what the new source adds, link> (or "None")
+
+## Due for recheck
+<incident ID: last reviewed YYYY-MM-DD> (or "None")
 
 ## Not added (cap)
 <name, link> (or "None")

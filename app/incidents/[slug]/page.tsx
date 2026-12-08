@@ -229,6 +229,10 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
                     <dt className="text-muted-foreground">Secret involved</dt>
                     <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.secretInvolved]}</dd>
                   </div>
+                  <div>
+                    <dt className="text-muted-foreground">Attacker used AI</dt>
+                    <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.attackerUsedAi]}</dd>
+                  </div>
                 </>
               )}
               <div>
