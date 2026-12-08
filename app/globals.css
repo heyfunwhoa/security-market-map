@@ -430,3 +430,21 @@
 }
 @keyframes roadmap-card-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes roadmap-now-ping { from { opacity: .45; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+
+/* Vendor profile: after a jump from "On this page", tint the section briefly so the reader
+   sees where they landed. The disclosure body settles in and the chevron turns. Still by
+   default for reduced motion; the landed section gets a static outline instead. */
+.vp-section:focus { outline: none; }
+@keyframes vp-landed {
+  from { box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 55%, transparent); }
+  to { box-shadow: 0 0 0 3px transparent; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vp-section:focus { animation: vp-landed 1.4s ease-out; border-radius: .75rem; }
+  .vp-disclosure[open] > div { animation: workflow-reveal .18s ease-out; }
+  .vp-chevron { transition: transform .18s ease-out; }
+  @keyframes workflow-reveal { from { opacity: .65; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vp-section:focus-visible, .vp-section:focus { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: .75rem; }
+}

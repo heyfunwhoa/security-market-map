@@ -1,6 +1,19 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
+import { Banknote, Building2, CalendarDays, Clock, Globe, MapPin, Tag, type LucideIcon } from "lucide-react";
 import type { Category, Source, Vendor } from "@/lib/schema";
 import { formatDate } from "@/lib/format";
+
+const FACT_ICONS: Record<string, LucideIcon> = { Headquarters: MapPin, Founded: CalendarDays, Ownership: Building2, Funding: Banknote };
+
+function Term({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
+  return (
+    <dt className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+      <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+      {children}
+    </dt>
+  );
+}
 
 /** How strong a fact's source is, in plain words. Neutral styling: colour on this site means trust, and these are source types. */
 export function factSourceKind(source: Source | undefined): string {
@@ -40,14 +53,14 @@ export function VendorAtAGlance({
   const primary = categories.filter((category) => vendor.primaryCategoryIds.includes(category.id));
   const facts = vendor.facts ?? [];
   return (
-    <section aria-labelledby="at-a-glance" className="mt-6 rounded-xl border border-border bg-card p-4">
-      <h2 id="at-a-glance" className="text-lg font-semibold">At a glance</h2>
+    <section id="at-a-glance" tabIndex={-1} aria-labelledby="at-a-glance-heading" className="vp-section mt-6 scroll-mt-24 rounded-xl border border-border bg-card p-4">
+      <h2 id="at-a-glance-heading" className="text-lg font-semibold">At a glance</h2>
       <dl className="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
         {facts.map((fact) => {
           const source = sourceFor(fact.sourceId);
           return (
             <div key={`${fact.label}-${fact.value}`} className="min-w-0">
-              <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{fact.label}</dt>
+              <Term icon={FACT_ICONS[fact.label] ?? Tag}>{fact.label}</Term>
               <dd className="mt-1 text-sm leading-6 break-words">{fact.value}</dd>
               <dd className="text-xs text-muted-foreground">
                 {source ? (
@@ -66,7 +79,7 @@ export function VendorAtAGlance({
           );
         })}
         <div className="min-w-0">
-          <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Website</dt>
+          <Term icon={Globe}>Website</Term>
           <dd className="mt-1 text-sm leading-6 break-all">
             <a href={vendor.website} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 sm:min-h-0">
               {vendor.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
@@ -75,9 +88,7 @@ export function VendorAtAGlance({
         </div>
         {primary.length > 0 ? (
           <div className="min-w-0">
-            <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              {primary.length > 1 ? "Categories" : "Category"}
-            </dt>
+            <Term icon={Tag}>{primary.length > 1 ? "Categories" : "Category"}</Term>
             <dd className="mt-1 text-sm leading-6">
               {primary.map((category, index) => (
                 <span key={category.id}>
@@ -92,7 +103,7 @@ export function VendorAtAGlance({
         ) : null}
         {lastChecked ? (
           <div className="min-w-0">
-            <dt className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Last checked</dt>
+            <Term icon={Clock}>Last checked</Term>
             <dd className="mt-1 text-sm leading-6">{formatDate(lastChecked)}</dd>
           </div>
         ) : null}

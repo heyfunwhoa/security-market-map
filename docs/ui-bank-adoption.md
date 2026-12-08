@@ -552,3 +552,16 @@ Status: implemented on `ui/header-menu-cleanup` (from `main`); not merged or dep
 - Remaining: Vercel preview, screen reader pass for `aria-current`.
 - Rollback: revert the commit; no data change.
 - Follow-up (same PR): regrouped into **Explore the market → Learn → Prepare a conversation → News**, plus "About this map" in the footer/drawer. "Research" was renamed "Learn" because it held concept pages; Incidents and Deals moved into "News" so recent events sit together (Incidents is now two clicks instead of one). Explore the market now runs broad to specific: Domains, Use cases, Categories A–Z, Products & vendors, Compare products. Learn runs basics to advanced, Evidence graph last. Standards page kicker changed from "Research" to "Learn". All four dropdowns stay inside the viewport at 1024 and 1280px.
+
+## Vendor profile navigation and motion · 2026-12-07
+
+Status: implemented on `ui/vendor-profile-navigation-motion`, stacked on PR #392; not merged or deployed. Owner: repository maintainer.
+
+- User task: scan a company profile, jump to the part you need, and see where you landed. Destination: `/vendors/[slug]`.
+- References read: [central UI reference audit](https://github.com/heyfunwhoa/technical-docs-platform/blob/309a75c/engineering/ui-reference-audit.md) and the portfolio [component source audit](https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/3279641/docs/design/component-source-audit.md) and [Design Lab motion rules](https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/3279641/docs/design/design-lab.md#motion). Both say: reuse local Radix/shadcn first, CSS motion by default, motion only to explain a change.
+- Reuse: `ProductSectionNav` (already on product pages) for "On this page"; `ui/timeline` (shape-coded markers, no colour-only state) for "What changed"; `TRUST_TONES` for evidence count chips; `lucide-react` icons already installed; native `<details>`.
+- Adapt: CSS only. A landed section gets a 1.4s ring fade after a jump; the buyer-context body settles in over 180ms and its chevron turns. Under reduced motion the landed section gets a static outline and nothing moves.
+- New: no package, no new primitive family. Motion for React, AutoAnimate and Motion-Primitives were considered and not added; nothing on this page reorders or hands off layout, so CSS is enough.
+- Checks run: tsc, full vitest (1069), research-integrity, eslint, new `lib/vendor-profile-page.test.ts`. Browser (Chromium, `next dev`): no horizontal overflow at 390/768/1280px and at 640px with 2× scale (200% zoom approximation); keyboard Enter on a nav link moves focus to the section; Enter/Space toggles the disclosure; reduced motion gives no animation and a visible outline.
+- Remaining: Vercel preview review, real 200% browser zoom, screen reader pass.
+- Rollback: revert the commit; no data or schema change.

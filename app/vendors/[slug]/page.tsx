@@ -8,6 +8,10 @@ import { productComparisonUrl, shortlistUrl } from "@/lib/landscape-shortlist";
 import { landscapeFilterUrl, initialLandscapeFilters, productSectionId } from "@/lib/landscape-filters";
 import { ProductBuyerContext } from "@/components/product-buyer-context";
 import { VendorAtAGlance } from "@/components/vendor-at-a-glance";
+import { ProductSectionNav } from "@/components/product-section-nav";
+import { Timeline, TimelineContent, TimelineItem } from "@/components/ui/timeline";
+import { TRUST_TONES, type TrustLabel } from "@/lib/evidence-labels";
+import { ChevronDown } from "lucide-react";
 import { isProductResearchSlug } from "@/lib/product-research";
 import { ProfileBreadcrumbs, ProfileLink } from "@/components/catalog-profile-navigation";
 import Link from "next/link";
@@ -87,6 +91,16 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
     prices.length === 0 && "pricing",
   ].filter((item): item is string => Boolean(item));
 
+  const pageSections = [
+    { id: "at-a-glance", label: "At a glance" },
+    { id: "evidence", label: "Evidence" },
+    { id: "products", label: products.length === 1 ? "Product" : `Products (${products.length})` },
+    { id: gaps ? "research-gaps" : "open-questions", label: "Open questions" },
+    ...(vendorDeals.length > 0 || events.length > 0 ? [{ id: "deals", label: "Acquisitions" }] : []),
+    ...(vendorClaims.length > 0 ? [{ id: "company-claims", label: "Company claims" }] : []),
+    { id: "change-log", label: "What changed" },
+  ];
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <VendorPrintBrief
@@ -118,6 +132,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           Suggest a correction
         </a>
       </div>
+      <ProductSectionNav sections={pageSections} />
       <VendorAtAGlance vendor={vendor} categories={catalog.categories} sourceFor={sourceById} lastChecked={summary.lastChecked ?? null} />
       {vendor.id === "gitguardian" && <>
         <GitGuardianBuyerQuestions />
@@ -135,7 +150,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           </ul>
         </details>
       </nav>}
-      <section aria-labelledby="evidence-summary" className="mt-6 rounded-xl border border-border bg-card p-4">
+      <section id="evidence" tabIndex={-1} aria-labelledby="evidence-summary" className="vp-section mt-6 scroll-mt-24 rounded-xl border border-border bg-card p-4">
         <h2 id="evidence-summary" className="text-lg font-semibold">Evidence on this page</h2>
         {summary.total === 0 ? (
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -143,10 +158,14 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           </p>
         ) : (
           <>
-            <p className="mt-2 text-sm leading-6">
-              {summary.labelCounts.map(([label, count]) => `${count} ${label}`).join(" · ")}
-              {summary.lastChecked ? ` · last checked ${formatDate(summary.lastChecked)}` : ""}
-            </p>
+            <ul aria-label="Claims by how far they were checked" className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+              {summary.labelCounts.map(([label, count]) => (
+                <li key={label} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${TRUST_TONES[label as TrustLabel] ?? "border-border"}`}>
+                  <span className="font-semibold tabular-nums">{count}</span> {label}
+                </li>
+              ))}
+              {summary.lastChecked ? <li className="text-muted-foreground">Last checked {formatDate(summary.lastChecked)}</li> : null}
+            </ul>
             {summary.capabilityNames.length > 0 ? (
               <ul aria-label="Capabilities with a claim" className="mt-3 flex flex-wrap gap-2">
                 {summary.capabilityNames.map((name) => (
@@ -181,7 +200,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
       </section>
       {monitor ? <ResearchPanelLive initial={monitor} /> : null}
 
-      <section className="mt-8">
+      <section id="products" tabIndex={-1} className="vp-section mt-8 scroll-mt-24">
         <h2 className="text-2xl">Products</h2>
         {products.length === 0 && <div className="mt-2 text-sm">
           <p>No product is mapped to this company yet.</p>
@@ -209,8 +228,11 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
               <div className="mt-3">
                 <h4 className="mb-3 font-semibold">Product evidence and research gaps</h4>
                 <ClaimList claims={claimsForSubject("product", product.id)} linkable />
-                <details className="mt-4 rounded-lg border border-border px-4">
-                  <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">Who buys this, and the decision they make</summary>
+                <details className="vp-disclosure group mt-4 rounded-lg border border-border px-4">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                    Who buys this, and the decision they make
+                    <ChevronDown aria-hidden="true" className="vp-chevron size-4 shrink-0 text-muted-foreground group-open:rotate-180" />
+                  </summary>
                   <div className="pb-4">
                     <ProductBuyerContext categories={catalog.categories} primaryIds={product.primaryCategoryIds} adjacentIds={product.adjacentCategoryIds} />
                   </div>
@@ -224,7 +246,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
       {gaps ? (
         <CompanyResearchGaps gaps={gaps} questions={vendor.openQuestions} claims={productClaims} />
       ) : (
-        <section className="mt-10">
+        <section id="open-questions" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
           <h2 className="text-2xl">Open questions</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
             {vendor.openQuestions.map((question) => <li key={question}>{question}</li>)}
@@ -278,7 +300,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
         ))}
       </section> : null}
 
-      {vendorDeals.length > 0 || events.length > 0 ? <section className="mt-10">
+      {vendorDeals.length > 0 || events.length > 0 ? <section id="deals" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
         <h2 className="text-2xl">Acquisitions and renames</h2>
         {vendorDeals.length ? (
           <p className="mt-1 text-sm text-muted-foreground">
@@ -309,7 +331,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
         ) : null}
       </section> : null}
 
-      {vendorClaims.length > 0 ? <section className="mt-10">
+      {vendorClaims.length > 0 ? <section id="company-claims" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
         <h2 className="text-2xl">Company-level claims</h2>
         <div className="mt-3">
           <ClaimList claims={vendorClaims} />
@@ -355,22 +377,23 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
         </section>
       ) : null}
 
-      <section className="mt-10" aria-labelledby="change-log">
-        <h2 id="change-log" className="text-2xl">What changed</h2>
+      <section id="change-log" tabIndex={-1} className="vp-section mt-10 scroll-mt-24" aria-labelledby="change-log-heading">
+        <h2 id="change-log-heading" className="text-2xl">What changed</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Built from the dates on this company&apos;s events and claims. Nothing here is added by hand. The full claims are above.</p>
         {timeline.length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">No dated change yet.</p>
         ) : (
-          <ol className="mt-4 space-y-4 border-l-2 border-border pl-5">
-            {timeline.slice(0, 12).map((entry, index) => (
-              <li key={`${entry.date}-${entry.kind}-${index}`} className="relative text-sm leading-6">
-                <span aria-hidden="true" className={`absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-background ${entry.kind === "checked" ? "bg-stone-400" : "bg-primary"}`} />
+          <Timeline className="mt-4">
+            {timeline.slice(0, 12).map((entry, index, shown) => (
+              <TimelineItem key={`${entry.date}-${entry.kind}-${index}`} state={entry.kind === "checked" ? "future" : "past"} last={index === shown.length - 1}>
                 <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{formatDate(entry.date)} · {entry.label}</p>
-                <p className="mt-0.5 line-clamp-3">{entry.text}</p>
-                {entry.href ? <a href={entry.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source</a> : null}
-              </li>
+                <TimelineContent className="mt-0.5">
+                  <p className="line-clamp-3">{entry.text}</p>
+                  {entry.href ? <a href={entry.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source</a> : null}
+                </TimelineContent>
+              </TimelineItem>
             ))}
-          </ol>
+          </Timeline>
         )}
         {timeline.length > 12 ? <p className="mt-3 text-sm text-muted-foreground">Showing the 12 most recent of {timeline.length} entries.</p> : null}
       </section>
