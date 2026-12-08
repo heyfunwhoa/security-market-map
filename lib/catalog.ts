@@ -330,6 +330,7 @@ import {
   gapBatchSources,
   gapBatchClaims,
 } from "./data/appsec-ai-endpoint-gap-batch-2026-12";
+import { verificationSources, verificationClaims } from "./data/vendor-verification-2026-12";
 import {
   runtimeHumanVendors,
   runtimeHumanProducts,
@@ -462,6 +463,7 @@ function parseCatalog(): Catalog {
       ...endpointDirClaims,
       ...endpointDirProductClaims,
       ...gapBatchClaims,
+      ...verificationClaims,
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,
       ...descopeAihClaims,
@@ -640,6 +642,7 @@ function parseCatalog(): Catalog {
         ...agentGapSources,
         ...endpointDirSources,
         ...gapBatchSources,
+        ...verificationSources,
         ...ciamCandidateSources,
         ...workforceCandidateSources,
         ...descopeAihSources,

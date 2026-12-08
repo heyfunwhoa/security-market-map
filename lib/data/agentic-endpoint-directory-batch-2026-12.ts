@@ -33,10 +33,10 @@ export const endpointDirVendors: Vendor[] = [
     name: "Airlock Digital",
     website: "https://www.airlockdigital.com/",
     positioning:
-      "Application allowlisting vendor that extends its deny-by-default endpoint control to AI agents: discovers agentic apps on endpoints and checks agent commands against policy before they run.",
+      "Adelaide, Australia application allowlisting vendor that extends its deny-by-default endpoint control to AI agents. Its Agentic Control capability uses the existing Airlock Enforcement Agent to evaluate an agent's proposed commands before they run and returns the policy decision to the agent (Agentic Steering).",
     primaryCategoryIds: ["endpoint-control"],
     adjacentCategoryIds: ["agentic-runtime", "ai-governance"],
-    openQuestions: [CST_NOTE, "Release date of the agentic AI module not found."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Founding year and funding not stated on the vendor site."],
   }),
   vendor({
     id: "autonomous-security",
@@ -45,10 +45,10 @@ export const endpointDirVendors: Vendor[] = [
     formerNames: ["MCPTotal"],
     website: "https://a16y.ai/",
     positioning:
-      "Endpoint platform for AI coding agents such as Cursor and Claude Code: inventories agents, skills, plugins and MCP servers, blocks rogue MCP servers and malicious skills on Windows, Mac and Linux, and runs MCP servers in an isolated cloud with a token vault.",
+      "New York company founded in 2025 as MCPTotal and renamed Autonomous Security. Native endpoint agent for macOS, Windows and Linux (one-command or MDM install) inventories AI agents, skills, plugins and MCP servers and blocks dangerous commands before they run where the agent exposes hooks; also a browser extension, MCP gateway with sandboxed hosted MCP servers and a token vault, and AI SaaS compliance-API connectors.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security", "ai-coding-assistant-security", "secrets-management"],
-    openQuestions: [CST_NOTE, "Rename from MCPTotal comes from the directory; date not found.", "Funding and headquarters not found."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Funding not stated on the vendor site.", "New policies start off or in monitor mode; blocking begins when a policy is set to enforce."],
   }),
   vendor({
     id: "canyon-road",
@@ -59,7 +59,7 @@ export const endpointDirVendors: Vendor[] = [
       "Execution-layer security for AI tools. Its Beacon endpoint agent for macOS and Windows attributes network, shell and file actions to the AI tool that caused them and can block or ask for approval; AgentSH covers unattended agents and Watchtower is the control plane.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security"],
-    openQuestions: [CST_NOTE, "Funding and headquarters not found."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Headquarters, founding year and funding not stated on the vendor site."],
   }),
   vendor({
     id: "pointguard-ai",
@@ -67,10 +67,10 @@ export const endpointDirVendors: Vendor[] = [
     name: "PointGuard AI",
     website: "https://www.pointguardai.com/",
     positioning:
-      "AI security vendor whose Agentic Endpoint Security product finds coding agents, AI browsers, desktop AI apps, local models and MCP servers on employee devices and applies central policy, deployed through Intune, Jamf or Kandji.",
+      "San Jose, California AI security vendor founded in 2022. Its Agentic Endpoint Security product finds coding agents, AI browsers, computer-use agents, desktop AI apps, local models and MCP servers on employee devices (macOS, Windows, Linux) and evaluates proposed commands, API requests and file changes before they execute. Deployed through Intune, Jamf, Kandji or a browser plugin.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security", "ai-governance"],
-    openQuestions: [CST_NOTE, "Broader PointGuard AI portfolio, funding and headquarters not checked."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Funding not stated on the vendor site."],
   }),
   vendor({
     id: "magicmirror-security",
@@ -78,11 +78,11 @@ export const endpointDirVendors: Vendor[] = [
     name: "MagicMirror Security",
     website: "https://www.magicmirrorsecurity.com/",
     positioning:
-      "Endpoint agent (Marv) plus browser extension that sits between apps and LLM providers to scan AI interactions, intercept tool calls and tool results, redact sensitive data and block prompt injection before it reaches the model.",
+      "Irvine, California company founded in 2024. MagicMirror for Agents is a single on-device service (Marv) with hooks, an API proxy, an MCP proxy and a browser extension that classify and policy-check AI actions locally before they execute, with redaction of sensitive data.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["ai-data-security", "mcp-security", "dlp"],
     identityScopes: ["human", "agent"],
-    openQuestions: [CST_NOTE + " Listing is vendor-claimed.", "Funding and headquarters not found."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Funding not stated.", "Vendor says synchronous coding-agent hooks fail open if the daemon is unreachable; clipboard movement is detected, not prevented; cloud-hosted agents are out of scope."],
   }),
   vendor({
     id: "anomity",
@@ -94,7 +94,7 @@ export const endpointDirVendors: Vendor[] = [
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security", "enterprise-browser", "ai-governance"],
     identityScopes: ["human", "agent"],
-    openQuestions: [CST_NOTE + " Listing is vendor-claimed.", "SOC 2 Type II and metadata-only collection are vendor statements."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "The endpoint sensor discovers and reports only; blocking happens at the agent hook handler, so it covers agents that expose hooks.", "Headquarters, founding year and funding not stated on the vendor site."],
   }),
   vendor({
     id: "certiv",
@@ -102,10 +102,10 @@ export const endpointDirVendors: Vendor[] = [
     name: "Certiv",
     website: "https://certiv.ai/",
     positioning:
-      "Seattle-area runtime assurance company for AI agents: a lightweight endpoint agent discovers agents, watches whole sessions, scores risk against behavioral baselines and blocks risky actions before they run based on intent.",
+      "Seattle company that came out of stealth in March 2026 with a $4.2M pre-seed. Certiv Scout, a lightweight endpoint agent deployed through MDM or directly, discovers agents and watches whole sessions; the Policy Engine stops risky actions before they execute based on intent.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security", "agent-observability"],
-    openQuestions: [CST_NOTE, "Seattle location and March 2026 emergence from stealth come from GeekWire coverage of another company; funding not found."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Vendor says Scout fails open by default and needs one reboot, with no kernel extensions."],
   }),
   vendor({
     id: "daylight-security",
@@ -129,11 +129,11 @@ export const endpointDirVendors: Vendor[] = [
     name: "Agen.co",
     website: "https://agen.co/",
     positioning:
-      "Identity-native AI agent governance company: a gateway that discovers, brokers and audits agents, plus AgenShield, an on-device agent that blocks dangerous agent actions before they run under the same policy plane.",
+      "Tel Aviv company with a US presence, founded 2019. Agen.co's gateway discovers, brokers and audits agents; AgenShield is an on-device agent that decides every agent tool call before it runs, under the same policy plane.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["agent-identity", "endpoint-control", "ai-data-security", "mcp-security"],
     identityScopes: ["human", "agent"],
-    openQuestions: [CST_NOTE, "Funding and headquarters not found."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Funding not stated on the vendor site."],
   }),
   vendor({
     id: "agentic-fabriq",
@@ -157,7 +157,7 @@ export const endpointDirVendors: Vendor[] = [
     primaryCategoryIds: ["ai-governance"],
     adjacentCategoryIds: ["agentic-runtime", "mcp-security", "api-security", "ai-data-security"],
     identityScopes: ["human", "agent"],
-    openQuestions: [CST_NOTE + " Listing information supplied by Akto, Nov 2026.", "Akto is mentioned elsewhere in the catalog without a vendor record; this adds one."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts. Founded 2022 per vendor.", "Funding and headquarters not stated on the pages read."],
   }),
   vendor({
     id: "unbound-ai",
@@ -165,11 +165,11 @@ export const endpointDirVendors: Vendor[] = [
     name: "Unbound",
     website: "https://getunbound.ai/",
     positioning:
-      "Governance layer for AI coding agents that works by swapping in OpenAI-compatible API keys: discovers coding tools, MCP servers and agent rules (orchestrated through MDM), monitors terminal commands and MCP actions, and restricts use to sanctioned tools.",
-    primaryCategoryIds: ["ai-governance"],
-    adjacentCategoryIds: ["agentic-runtime", "ai-coding-assistant-security", "mcp-security"],
+      "San Francisco company. Unbound AASB governs AI coding agents through the agents' own hooks and managed settings, pushed with a short MDM configuration (Jamf, Intune, Kandji): every command, file write and MCP call is checked before it runs. A gateway mode is also offered; model requests go straight to the provider.",
+    primaryCategoryIds: ["agentic-runtime"],
+    adjacentCategoryIds: ["ai-coding-assistant-security", "ai-governance", "mcp-security"],
     identityScopes: ["human", "agent"],
-    openQuestions: [CST_NOTE, "Directory lists pricing from $20 per user per month.", "Control point is the model API key route plus MDM-run discovery, not a blocking endpoint sensor."],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Earlier directory description (OpenAI-compatible API key routing, monitoring only) is outdated; vendor now leads with hooks-based enforcement.", "Funding not stated on the pages read."],
   }),
 ];
 
@@ -186,14 +186,14 @@ export const endpointDirProducts: Product[] = [
     id: "airlock-agentic-ai-usage-control",
     slug: "airlock-agentic-ai-usage-control",
     vendorId: "airlock-digital",
-    name: "Airlock Digital Agentic AI Usage Control",
+    name: "Airlock Digital Agentic Control",
     positioning:
-      "Extension of Airlock's application control: discovers AI agents on endpoints, evaluates each agent command against deny-by-default policy, and shows session- and command-level activity including files touched, credentials exposed and token cost. CybersecTools names Copilot, Claude and Codex.",
+      "Uses the Airlock Enforcement Agent on Windows, macOS and Linux endpoints to discover AI agents and evaluate each proposed command against central policy before execution; Agentic Steering sends the decision (and an approved alternative where configured) back to the agent. Vendor names Codex and Claude as supported.",
     primaryCategoryIds: ["endpoint-control"],
     adjacentCategoryIds: ["agentic-runtime", "ai-governance"],
     deployment: ["hybrid"],
     availability: "generally_available",
-    availabilityNote: "Listed and ranked #7 of 8 on a CybersecTools agentic AI security shortlist, Dec 2026.",
+    availabilityNote: "Available to Airlock Digital customers with v7.1 for Codex and Claude, per the vendor; previewed at Black Hat USA 2026 as Agentic AI Control & Governance.",
     officialUrl: "https://www.airlockdigital.com/agentic-ai-usage-control",
   }),
   product({
@@ -202,12 +202,12 @@ export const endpointDirProducts: Product[] = [
     vendorId: "autonomous-security",
     name: "Autonomous Security platform",
     positioning:
-      "Shadow AI and agent discovery (agents, skills, plugins, MCP servers, exposed configs and hardcoded secrets), runtime enforcement that blocks rogue MCP servers and malicious skills and intercepts MCP traffic, a sandboxed MCP cloud with a token vault, and policy-based approvals for prompts, shells and tools.",
+      "Endpoint agent (macOS, Windows, Linux) plus browser extension, MCP gateway and SaaS connectors. Discovers agents, skills, plugins and MCP servers; blocks dangerous commands before they run on agents that expose hooks; runs hosted MCP servers in isolated sandboxes with a token vault. Vendor names Cursor, Claude Code, Codex, ChatGPT Desktop and Gemini CLI among 60+ agents.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security"],
     deployment: ["hybrid"],
     availability: "generally_available",
-    availabilityNote: "Directory listing, Dec 2026.",
+    availabilityNote: "Vendor does not state GA or beta; free trial and pricing pages are live.",
     officialUrl: "https://a16y.ai/",
   }),
   product({
@@ -220,8 +220,8 @@ export const endpointDirProducts: Product[] = [
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security"],
     deployment: ["hybrid"],
-    availability: "generally_available",
-    availabilityNote: "Directory lists Free (1 endpoint), Team (up to 5) and Enterprise tiers.",
+    availability: "limited",
+    availabilityNote: "Early access per the vendor's Beacon page, 2026-12-07. Free, Team and Enterprise tiers are described in the directory listing.",
     officialUrl: "https://www.canyonroad.ai/products/beacon/",
   }),
   product({
@@ -242,7 +242,7 @@ export const endpointDirProducts: Product[] = [
     id: "magicmirror-marv",
     slug: "magicmirror-marv",
     vendorId: "magicmirror-security",
-    name: "MagicMirror On-the-edge (Marv)",
+    name: "MagicMirror for Agents (Marv)",
     positioning:
       "Endpoint agent with browser extension, hooks, API proxy and MCP proxy adapters, plus file and clipboard monitors. Scans AI interactions before they reach the model, intercepts tool calls and tool results, blocks prompt injection, and redacts or tokenizes sensitive data; SaaS control plane for policy.",
     primaryCategoryIds: ["agentic-runtime"],
@@ -250,7 +250,7 @@ export const endpointDirProducts: Product[] = [
     identityScopes: ["human", "agent"],
     deployment: ["hybrid"],
     availability: "generally_available",
-    availabilityNote: "Vendor-claimed directory listing, Dec 2026.",
+    availabilityNote: "Vendor pages live 2026-12-07; GA status not stated. Observe-only mode available.",
     officialUrl: "https://www.magicmirrorsecurity.com/our-architecture",
   }),
   product({
@@ -272,14 +272,14 @@ export const endpointDirProducts: Product[] = [
     id: "certiv-platform",
     slug: "certiv-platform",
     vendorId: "certiv",
-    name: "Certiv runtime assurance platform",
+    name: "Certiv AI Agent Assurance (Scout)",
     positioning:
       "Lightweight endpoint agent with no proxy or network changes: discovers agents, tools, MCP servers, models and spend; watches full sessions; scores risk against baselines; and enforces intent-based policies that block risky actions before they run. Detections mapped to the OWASP Top 10 for Agentic Applications.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security"],
     deployment: ["hybrid"],
     availability: "generally_available",
-    availabilityNote: "Directory listing, Dec 2026.",
+    availabilityNote: "Launched from stealth Mar 2026 per the vendor's press release; GA status not stated.",
     officialUrl: "https://certiv.ai/product/",
   }),
   product({
@@ -304,13 +304,13 @@ export const endpointDirProducts: Product[] = [
     vendorId: "agen-co",
     name: "Agen Shield (AgenShield and BrowserShield)",
     positioning:
-      "AgenShield is an on-device agent, deployed through existing MDM, that blocks dangerous agent actions such as reading production secrets or mass-deleting files before they run. BrowserShield (early access) blocks sensitive data pasted into AI tools. Both share the Agen.co gateway's policy and identity model.",
+      "AgenShield is an endpoint agent for Macs, installed by command or MDM profile with no gateway or proxy, that evaluates every agent tool call against policy before it runs (monitor, audit and enforce modes). Vendor names Claude Code, Cursor, Codex CLI, Gemini CLI, GitHub Copilot, Windsurf, Aider and Claude Desktop. BrowserShield (early access) blocks sensitive pastes into AI tools.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "ai-data-security", "enterprise-browser"],
     identityScopes: ["human", "agent"],
     deployment: ["hybrid"],
     availability: "generally_available",
-    availabilityNote: "AgenShield listed as available; BrowserShield is early access per the directory.",
+    availabilityNote: "GA on macOS 14+ with Apple silicon per vendor docs. Windows enforcement not yet at parity; Linux in development; BrowserShield early access.",
     officialUrl: "https://agen.co/shield",
   }),
   product({
@@ -319,13 +319,13 @@ export const endpointDirProducts: Product[] = [
     vendorId: "agentic-fabriq",
     name: "Agentic Fabriq Coding Agents",
     positioning:
-      "Admins enable specific coding agents (Claude Code, Cursor, Codex); developers sign in with OAuth; credentials stay in a vault and are injected at call time through a broker; offboarding or an org-wide disable cuts agent access; every call is logged with developer, agent, tool and verdict.",
+      "A local MCP broker on developer machines: admins enable specific coding agents (Claude Code, Cursor, Codex), developers sign in through the broker, provider credentials stay server-side, and calls can be denied before execution. Disabling an agent blocks new sessions; revoking a developer session closes open ones.",
     primaryCategoryIds: ["agent-identity"],
     adjacentCategoryIds: ["agentic-runtime", "secrets-management"],
     identityScopes: ["human", "agent"],
     deployment: ["saas"],
-    availability: "generally_available",
-    availabilityNote: "Directory listing, Dec 2026.",
+    availability: "limited",
+    availabilityNote: "Early access per the vendor's site, 2026-12-07.",
     officialUrl: "https://www.agenticfabriq.com/product/coding-agents",
   }),
   product({
@@ -334,13 +334,13 @@ export const endpointDirProducts: Product[] = [
     vendorId: "akto",
     name: "Akto Atlas (employee AI usage security)",
     positioning:
-      "Discovers AI tools employees use and enforces policy across browser AI tools, desktop AI apps and coding assistants such as Claude Code, Cursor and Copilot in IDEs and CLIs: blocks credentials and sensitive data in prompts, restricts personal accounts, and allows only approved MCP servers. Monitor mode before enforcement.",
+      "An AI Endpoint Shield agent (MDM, standalone or EDR-based install), browser extensions, per-tool CLI and IDE hooks and a system proxy for desktop apps let Atlas discover employee AI use and apply policy locally, including allowing or denying prompts and MCP connections inline before they run. Vendor lists many tools, including Claude Code, Cursor, Copilot, Codex CLI, Gemini CLI and ChatGPT desktop.",
     primaryCategoryIds: ["ai-governance"],
     adjacentCategoryIds: ["agentic-runtime", "mcp-security", "ai-data-security"],
     identityScopes: ["human", "agent"],
     deployment: ["hybrid"],
     availability: "generally_available",
-    availabilityNote: "Listing information provided by Akto, Nov 2026.",
+    availabilityNote: "Vendor docs live 2026-12-07; overall GA status not stated. Endpoint Shield installer is obtained from Akto support.",
     officialUrl: "https://www.akto.io/akto-for-employees",
   }),
   product({
@@ -354,7 +354,7 @@ export const endpointDirProducts: Product[] = [
     adjacentCategoryIds: ["ai-coding-assistant-security", "software-supply-chain", "mcp-security"],
     deployment: ["saas"],
     availability: "generally_available",
-    availabilityNote: "Directory listing; demo and free trial offered.",
+    availabilityNote: "Vendor pages and docs live 2026-12-07. Vendor states hooks are a guardrail around agent behavior, not a sandbox, firewall or hardened security boundary; no separate endpoint agent is required.",
     officialUrl: "https://www.endorlabs.com/use-case/coding-agent-governance",
   }),
   product({
@@ -368,23 +368,23 @@ export const endpointDirProducts: Product[] = [
     adjacentCategoryIds: ["agentic-runtime", "software-supply-chain", "mcp-security"],
     deployment: ["saas"],
     availability: "generally_available",
-    availabilityNote: "Directory listing; free signup offered. Where the action guardrail runs (hook, extension, proxy) is not stated.",
+    availabilityNote: "A local VibeSec daemon with native coding-agent hooks (for example Cursor Hooks) runs the guardrails; install per device or org-wide through MDM. A forward proxy is optional for outbound traffic.",
     officialUrl: "https://www.ox.security/vibesec/",
   }),
   product({
     id: "unbound-governance-layer",
     slug: "unbound-governance-layer",
     vendorId: "unbound-ai",
-    name: "Unbound Governance Layer",
+    name: "Unbound AASB",
     positioning:
-      "Routes AI coding tools through OpenAI-compatible keys to monitor terminal commands, MCP actions and tool use, flag risky operations such as production changes or database edits, restrict to sanctioned tools and MCP servers, and mask data; MDM-orchestrated discovery.",
-    primaryCategoryIds: ["ai-governance"],
-    adjacentCategoryIds: ["agentic-runtime", "ai-coding-assistant-security"],
+      "Hooks Mode uses coding agents' native hooks and managed settings, distributed by MDM, to check every command, file write and MCP call before it runs, with audit-to-enforce rollout; Gateway Mode is an alternative. Vendor names Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI, Windsurf and Cline.",
+    primaryCategoryIds: ["agentic-runtime"],
+    adjacentCategoryIds: ["ai-coding-assistant-security", "ai-governance"],
     identityScopes: ["human", "agent"],
     deployment: ["saas"],
     availability: "generally_available",
-    availabilityNote: "Directory lists pricing from $20 per user per month.",
-    officialUrl: "https://getunbound.ai/",
+    availabilityNote: "Available now per the vendor; announced at RSAC 2026.",
+    officialUrl: "https://getunbound.ai/product",
   }),
 ];
 
