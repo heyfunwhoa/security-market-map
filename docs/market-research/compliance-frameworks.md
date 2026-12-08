@@ -1,0 +1,570 @@
+# Compliance frameworks — registry
+
+Generated from `lib/data/compliance-frameworks.ts`. Run `npm run docs:frameworks` after changing it.
+
+One record per framework, linked to seats, segments, product categories and NIST CSF 2.0 Categories. Boundaries:
+
+- Frameworks name duties and controls, not products. A linked category addresses some controls; it never makes a vendor "compliant".
+- Seat links marked **sourced** come from rule text that names the role. Every other seat link is a hypothesis to test in discovery.
+- CSF 2.0 Categories are the shared control vocabulary. The framework-to-CSF links are editorial and coarse; use NIST's informative references for control-level crosswalks.
+- Wording comes from primary sources. Current status and deadlines live in the Account Workshop seller reference, which changes faster.
+- ISO and PCI texts are copyrighted; this registry paraphrases and cites.
+
+## Laws and regulations (18)
+
+### CMMC — `cmmc`
+
+Cybersecurity Maturity Model Certification (32 CFR 170) and DFARS clauses. U.S. Department of Defense; U.S. defense industrial base.
+
+- **Obligation:** Contractual or customer-driven
+- **Applies to:** Defense contractors handling federal contract information or CUI; phased into DoD solicitations.
+- **Who carries it:** GRC or trust lead (responsible); CISO / VP of security (accountable); CEO / founder (accountable: Senior official affirms compliance at small contractors)
+- **CSF 2.0 Categories:** PR.AA, PR.DS, DE.CM, GV.OV
+- **Product categories:** `grc-controls`, `workforce-identity`
+- **ICP segments:** `defense-industrial-base`
+- **Related:** `nist-800-171`
+- **Sources:** [U.S. Department of Defense](https://www.govinfo.gov/content/pkg/FR-2024-10-15/html/2024-22905.htm), [U.S. Department of Defense](https://www.govinfo.gov/content/pkg/FR-2025-09-10/html/2025-17359.htm)
+
+### SEC cyber rules — `sec-cyber-disclosure`
+
+SEC cybersecurity disclosure rules (Form 8-K Item 1.05, Regulation S-K Item 106). U.S. Securities and Exchange Commission; U.S. public companies.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** SEC registrants: incident disclosure within four business days of a materiality determination, plus annual risk management and governance disclosure.
+- **Who carries it:** Legal / general counsel (responsible: Materiality and filings); CISO / VP of security (responsible); Board / audit or risk committee (accountable: Item 106 describes board oversight); Communications / PR lead (consulted); CFO / finance (consulted)
+- **CSF 2.0 Categories:** GV.OV, GV.RR, RS.CO
+- **Product categories:** `grc-controls`, `dfir-collection`
+- **ICP segments:** `us-public-company`
+- **Related:** —
+- **Sources:** [K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023)
+
+### HIPAA Security Rule — `hipaa-security`
+
+HIPAA Security Rule (45 CFR Part 164, Subpart C). U.S. Department of Health and Human Services; United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Covered entities and business associates handling electronic protected health information.
+- **Who carries it:** CISO / VP of security (accountable, sourced: Designated security official (164.308(a)(2))); Privacy / DPO (consulted); Identity security lead (responsible: Access control (164.312))
+- **CSF 2.0 Categories:** GV.RR, ID.RA, PR.AA, PR.DS, RS.MA
+- **Product categories:** `workforce-identity`, `data-access-governance`
+- **ICP segments:** `healthcare-hipaa`
+- **Related:** —
+- **Sources:** [U.S. Government Publishing Office (eCFR)](https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-45?part=164&section=164.312), [Compliancy Group](https://compliancy-group.com/45-cfr-164-308/)
+
+### GLBA Safeguards Rule — `glba-safeguards`
+
+FTC Safeguards Rule (16 CFR Part 314, GLBA). U.S. Federal Trade Commission; United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Non-bank financial institutions, including Title IV colleges and universities.
+- **Who carries it:** CISO / VP of security (accountable, sourced: Qualified Individual (314.4(a))); Internal audit / Chief Audit Executive (evidence); Identity security lead (responsible: MFA (314.4(c)(5)))
+- **CSF 2.0 Categories:** GV.RR, ID.RA, PR.AA, PR.DS, GV.SC, RS.MA
+- **Product categories:** `workforce-identity`, `grc-controls`
+- **ICP segments:** `higher-education`
+- **Related:** `nydfs-500`
+- **Sources:** [U.S. Government Publishing Office (eCFR)](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314/section-314.4), [U.S. Department of Education, Federal Student Aid](https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2020-02-28/enforcement-cybersecurity-requirements-under-gramm-leach-bliley-act)
+
+### NYDFS Part 500 — `nydfs-500`
+
+23 NYCRR Part 500 (NYDFS Cybersecurity Regulation). New York State Department of Financial Services; New York.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Banks, insurers and other financial services firms licensed by NYDFS.
+- **Who carries it:** CISO / VP of security (accountable, sourced: Named CISO); Board / audit or risk committee (accountable); PAM owner (responsible: Privileged access monitoring (500.7)); Identity security lead (responsible: MFA (500.12))
+- **CSF 2.0 Categories:** GV.RR, GV.OV, PR.AA, DE.CM, RS.CO
+- **Product categories:** `pam`, `workforce-identity`, `iga`
+- **ICP segments:** `financial-services-ny`
+- **Related:** `glba-safeguards`
+- **Sources:** [New York State Department of Financial Services](https://www.dfs.ny.gov/cybersecurity/23-NYCRR-Part-500), [Mondaq](https://www.mondaq.com/unitedstates/security/1396442/ydfs-finalizes-amendments-to-cybersecurity-regulations)
+
+### NERC CIP — `nerc-cip`
+
+NERC Critical Infrastructure Protection standards. NERC (FERC-approved); North American bulk electric system.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Entities that own or operate bulk electric system cyber assets.
+- **Who carries it:** OT / ICS security (responsible); GRC or trust lead (responsible); PAM owner (responsible: Interactive remote access (CIP-005))
+- **CSF 2.0 Categories:** GV.RR, ID.AM, PR.AA, PR.IR, DE.CM
+- **Product categories:** `ot-security`, `pam`, `iga`
+- **ICP segments:** `energy-utilities`
+- **Related:** `isa-iec-62443`
+- **Sources:** [NERC](https://www.nerc.com/pa/Stand/Standards%20Efficiency%20Review%20DL/CIP_SER_Working_Recommendations_Justifications_08062021.pdf), [North American Electric Reliability Corporation](https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-005-7.pdf)
+
+### DORA — `dora`
+
+Digital Operational Resilience Act (Regulation (EU) 2022/2554). European Union; EU.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** EU financial entities and their critical ICT third-party providers.
+- **Who carries it:** Board / audit or risk committee (accountable, sourced: Management body bears ultimate responsibility (Article 5)); CISO / VP of security (responsible); Procurement / vendor management (responsible: ICT third-party register)
+- **CSF 2.0 Categories:** GV.OV, GV.SC, PR.IR, RS.CO, RC.RP
+- **Product categories:** `grc-controls`, `third-party-risk`, `cyber-recovery`
+- **ICP segments:** `financial-services-eu`
+- **Related:** `nis2`
+- **Sources:** [Hannes Snellman](https://digitalhorizon.hannessnellman.com/?p=5896), [European Commission (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1774)
+
+### NIS2 — `nis2`
+
+NIS2 Directive (Directive (EU) 2022/2555). European Union (national transposition); EU member states.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Essential and important entities as transposed by each member state.
+- **Who carries it:** Board / audit or risk committee (accountable, sourced: Management bodies approve, oversee and can be held liable (Article 20)); CISO / VP of security (responsible); Software supply-chain security (responsible: Supply chain measures (Article 21))
+- **CSF 2.0 Categories:** GV.OV, GV.SC, PR.AA, RS.CO
+- **Product categories:** `grc-controls`, `workforce-identity`, `third-party-risk`
+- **ICP segments:** `eu-essential-important`
+- **Related:** `dora`
+- **Sources:** [European Union (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555), [Springlex](https://www.springlex.eu/en/packages/nis2/nis2-directive/article-20/)
+
+### GDPR — `gdpr`
+
+General Data Protection Regulation (Regulation (EU) 2016/679). European Union; EU and EEA (extraterritorial).
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Controllers and processors handling personal data of people in the EU.
+- **Who carries it:** Privacy / DPO (accountable); Legal / general counsel (responsible); Data security (responsible); Chief Data Officer / data and analytics leader (consulted); Marketing leader / CMO (consulted: Consent and tracking)
+- **CSF 2.0 Categories:** PR.DS, GV.PO, RS.CO
+- **Product categories:** `privacy-governance`, `dspm`, `data-access-governance`
+- **ICP segments:** —
+- **Related:** `eu-ai-act`
+- **Sources:** [European Union (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+
+### EU AI Act — `eu-ai-act`
+
+EU Artificial Intelligence Act (Regulation (EU) 2024/1689). European Union; EU (extraterritorial for providers placing AI on the EU market).
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Providers and deployers of AI systems, with the heaviest duties for high-risk systems and general-purpose models with systemic risk.
+- **Who carries it:** Legal / general counsel (accountable); AI platform owner (responsible); AI security (responsible: Robustness, cybersecurity and adversarial testing); Privacy / DPO (consulted)
+- **CSF 2.0 Categories:** GV.RM, ID.RA, GV.PO
+- **Product categories:** `ai-governance`, `ai-red-teaming`, `model-security`
+- **ICP segments:** —
+- **Related:** `nist-ai-rmf`, `iso-42001`, `gdpr`
+- **Sources:** [European Parliament and Council of the EU (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689)
+
+### EU CRA — `eu-cra`
+
+EU Cyber Resilience Act (Regulation (EU) 2024/2847). European Union; EU (extraterritorial for products placed on the EU market); Obligations phase in 2026–2027.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Manufacturers, importers and distributors of hardware and software products with digital elements sold in the EU.
+- **Who carries it:** Product security lead (responsible); Head of Product / Chief Product Officer (accountable); Legal / general counsel (consulted); AppSec lead (responsible: Vulnerability handling and security updates)
+- **CSF 2.0 Categories:** PR.PS, ID.RA, GV.SC, RS.CO
+- **Product categories:** `product-security-program`, `vulnerability-disclosure`, `sca`
+- **ICP segments:** —
+- **Related:** `nist-ssdf`, `uk-psti`
+- **Sources:** [European Union (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2024/2847/oj)
+
+### CIRCIA — `circia`
+
+Cyber Incident Reporting for Critical Infrastructure Act of 2022. U.S. Congress; CISA rulemaking; U.S. critical infrastructure; Statute 2022; reporting rule not final as of 2026-12-07.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Covered critical infrastructure entities, once CISA's final rule takes effect: 72-hour incident and 24-hour ransom payment reports.
+- **Who carries it:** CISO / VP of security (accountable); Incident responder (responsible); Legal / general counsel (consulted)
+- **CSF 2.0 Categories:** RS.CO, RS.MA
+- **Product categories:** `dfir-collection`
+- **ICP segments:** —
+- **Related:** `sec-cyber-disclosure`, `tsa-security-directives`
+- **Sources:** [Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia)
+
+### FDA 524B — `fda-524b`
+
+FD&C Act section 524B (cyber devices). U.S. Food and Drug Administration; United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Medical device makers submitting premarket applications for cyber devices since March 29, 2023.
+- **Who carries it:** Product security lead (responsible); Head of Product / Chief Product Officer (accountable: Premarket submission owner); AppSec lead (consulted: SBOM and vulnerability plans)
+- **CSF 2.0 Categories:** PR.PS, ID.AM, ID.RA, GV.SC
+- **Product categories:** `product-security-program`, `sca`, `vulnerability-disclosure`
+- **ICP segments:** —
+- **Related:** `eu-cra`, `hipaa-security`
+- **Sources:** [U.S. Food and Drug Administration](https://www.fda.gov/medical-devices/medical-device-cybersecurity/cybersecurity-resources-medical-device-manufacturers-guidance-resources-and-faqs)
+
+### UNECE R155 — `unece-r155`
+
+UN Regulation No. 155 (vehicle cyber security management system). UNECE WP.29; Markets that apply UN vehicle regulations, including the EU.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Vehicle manufacturers seeking type approval for passenger cars, trucks and buses. Companion R156 (software updates) not yet checked here.
+- **Who carries it:** Product security lead (responsible); OT / ICS security (consulted); Software supply-chain security (consulted: Supplier risks are part of the CSMS)
+- **CSF 2.0 Categories:** GV.SC, ID.RA, PR.PS, DE.CM
+- **Product categories:** `product-security-program`, `ot-security`
+- **ICP segments:** —
+- **Related:** `isa-iec-62443`
+- **Sources:** [United Nations Economic Commission for Europe](https://unece.org/transport/documents/2021/03/standards/un-regulation-no-155-cyber-security-and-cyber-security)
+
+### UK Cyber Security and Resilience Bill — `uk-csr-bill`
+
+UK Cyber Security and Resilience (Network and Information Systems) Bill. UK Parliament; United Kingdom; Bill, not yet law as of 2026-12-07.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Operators already under UK NIS, plus medium and large managed service providers and data centres the bill brings into scope.
+- **Who carries it:** CISO / VP of security (accountable); MSSP / MDR operations lead (responsible: MSPs become regulated); Legal / general counsel (consulted)
+- **CSF 2.0 Categories:** GV.SC, RS.CO, GV.OV
+- **Product categories:** `third-party-risk`, `dfir-collection`
+- **ICP segments:** —
+- **Related:** `nis2`
+- **Sources:** [UK Government (GOV.UK)](https://www.gov.uk/government/publications/cyber-security-and-resilience-network-and-information-systems-bill-factsheets/summary-of-the-bill)
+
+### SEC Reg S-P — `sec-reg-sp`
+
+SEC Regulation S-P (2024 amendments). U.S. Securities and Exchange Commission; United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Broker-dealers, investment companies, registered investment advisers and transfer agents.
+- **Who carries it:** CISO / VP of security (responsible); Legal / general counsel (accountable: Customer notices); Procurement / vendor management (consulted: Service provider oversight)
+- **CSF 2.0 Categories:** RS.MA, RS.CO, GV.SC, PR.DS
+- **Product categories:** `dfir-collection`, `third-party-risk`
+- **ICP segments:** —
+- **Related:** `sec-cyber-disclosure`, `glba-safeguards`
+- **Sources:** [U.S. Securities and Exchange Commission](https://www.sec.gov/newsroom/press-releases/2024-58)
+
+### CCPA cybersecurity audits — `ccpa-cyber-audits`
+
+CCPA cybersecurity audit regulations (California). California Privacy Protection Agency; California.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Businesses whose processing of Californians' personal information meets the regulations' risk thresholds.
+- **Who carries it:** Privacy / DPO (accountable); GRC or trust lead (responsible); Internal audit / Chief Audit Executive (evidence)
+- **CSF 2.0 Categories:** GV.OV, PR.AA, PR.DS, ID.RA
+- **Product categories:** `privacy-governance`, `grc-controls`
+- **ICP segments:** —
+- **Related:** `gdpr`
+- **Sources:** [California Privacy Protection Agency](https://cppa.ca.gov/regulations/ccpa_updates.html)
+
+### UK PSTI — `uk-psti`
+
+UK Product Security and Telecommunications Infrastructure Act 2022 (Part 1) and 2023 regulations. UK Parliament; Department for Science, Innovation and Technology; United Kingdom.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Manufacturers, importers and distributors of consumer connectable products sold to UK consumers.
+- **Who carries it:** Product security lead (responsible); Head of Product / Chief Product Officer (accountable)
+- **CSF 2.0 Categories:** PR.AA, PR.PS
+- **Product categories:** `product-security-program`, `vulnerability-disclosure`
+- **ICP segments:** —
+- **Related:** `eu-cra`
+- **Sources:** [UK Government (GOV.UK)](https://www.gov.uk/guidance/regulations-consumer-connectable-product-security)
+
+## Government programs (5)
+
+### NIST 800-53 — `nist-800-53`
+
+NIST SP 800-53 Rev. 5 Security and Privacy Controls. NIST; United States federal systems (used as a control catalog elsewhere); Rev. 5, release 5.2.0.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Federal information systems and their providers; FedRAMP baselines build on it.
+- **Who carries it:** GRC or trust lead (responsible); CISO / VP of security (accountable)
+- **CSF 2.0 Categories:** GV.PO, ID.RA, PR.AA, PR.DS, PR.PS, DE.CM, RS.MA, GV.SC
+- **Product categories:** `grc-controls`
+- **ICP segments:** —
+- **Related:** `fedramp`, `nist-800-171`, `nist-csf-2`
+- **Sources:** [NIST](https://csrc.nist.gov/files/projects/Risk-Management/800-53%20Comment%20Site/SP800-53-r5.2.0-changes.pdf)
+
+### FedRAMP — `fedramp`
+
+Federal Risk and Authorization Management Program. GSA (FedRAMP Authorization Act, 44 U.S.C. 3607–3616); United States federal agencies.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Cloud products and services sold to U.S. federal agencies.
+- **Who carries it:** GRC or trust lead (responsible); CTO / VP of engineering (consulted); Sales / revenue leader (consulted: Gate to public-sector deals)
+- **CSF 2.0 Categories:** GV.OV, PR.AA, DE.CM, RS.MA
+- **Product categories:** `grc-controls`, `customer-trust`
+- **ICP segments:** —
+- **Related:** `nist-800-53`
+- **Sources:** [Office of the Law Revision Counsel, U.S. House of Representatives](https://uscode.house.gov/us/usc/t44/s3607/)
+
+### NIST 800-171 — `nist-800-171`
+
+NIST SP 800-171 Protecting Controlled Unclassified Information. NIST; United States (non-federal systems handling CUI).
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Contractors and others holding controlled unclassified information, including colleges receiving CUI.
+- **Who carries it:** GRC or trust lead (responsible); IT / corporate security (responsible); Identity security lead (responsible: Access control and MFA requirements)
+- **CSF 2.0 Categories:** PR.AA, PR.DS, PR.AT, DE.CM, RS.MA
+- **Product categories:** `workforce-identity`, `pam`, `grc-controls`
+- **ICP segments:** `higher-education`
+- **Related:** `cmmc`, `nist-800-53`
+- **Sources:** [National Institute of Standards and Technology](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-171r2.pdf)
+
+### CJIS — `cjis`
+
+FBI CJIS Security Policy. FBI Criminal Justice Information Services Division; U.S. agencies and contractors accessing CJI.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** State and local agencies and their contractors that access criminal justice information.
+- **Who carries it:** CIO / VP of IT (accountable); Identity security lead (responsible); IT operations / systems administrator (responsible)
+- **CSF 2.0 Categories:** PR.AA, PR.DS
+- **Product categories:** `workforce-identity`
+- **ICP segments:** `state-local-government-cjis`
+- **Related:** —
+- **Sources:** [National Institute of Standards and Technology](https://www.nist.gov/node/1897086)
+
+### TSA security directives — `tsa-security-directives`
+
+TSA pipeline and rail cybersecurity security directives. Transportation Security Administration; United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Owners and operators of critical hazardous liquid and natural gas pipelines, LNG facilities, and freight and passenger rail.
+- **Who carries it:** OT / ICS security (responsible); CISO / VP of security (accountable); Network security (responsible: IT/OT segmentation)
+- **CSF 2.0 Categories:** PR.IR, PR.AA, DE.CM, RS.CO
+- **Product categories:** `ot-security`, `microsegmentation`, `dfir-collection`
+- **ICP segments:** —
+- **Related:** `circia`, `nerc-cip`
+- **Sources:** [Transportation Security Administration](https://www.tsa.gov/sd-and-ea)
+
+## Certifiable standards (5)
+
+### ISO 27001 — `iso-27001`
+
+ISO/IEC 27001:2022. ISO/IEC; International; 2022.
+
+- **Obligation:** Contractual or customer-driven
+- **Applies to:** Organizations that want a certified information security management system, often because customers ask.
+- **Who carries it:** GRC or trust lead (responsible); CISO / VP of security (accountable); Internal audit / Chief Audit Executive (evidence: Internal audit of the ISMS is a standard requirement; certification audit is external); Sales / revenue leader (consulted: Often driven by customer demand)
+- **CSF 2.0 Categories:** GV.RM, GV.PO, GV.RR, ID.RA, ID.IM, PR.AA, PR.DS
+- **Product categories:** `grc-controls`, `customer-trust`
+- **ICP segments:** —
+- **Related:** `soc-2`, `nist-csf-2`
+- **Sources:** [International Organization for Standardization](https://www.iso.org/standard/27001)
+
+### PCI DSS — `pci-dss`
+
+PCI Data Security Standard. PCI Security Standards Council; International (card brands); v4.0.1.
+
+- **Obligation:** Contractual or customer-driven
+- **Applies to:** Merchants and service providers that store, process or transmit payment card data.
+- **Who carries it:** GRC or trust lead (responsible); Identity security lead (responsible: Requirement 8 authentication); CFO / finance (consulted: Card brand and acquirer relationship)
+- **CSF 2.0 Categories:** PR.AA, PR.DS, PR.PS, DE.CM, ID.RA
+- **Product categories:** `workforce-identity`, `pam`, `client-side-web-security`
+- **ICP segments:** `retail-ecommerce-pci`
+- **Related:** —
+- **Sources:** [PCI Security Standards Council](https://www.pcisecuritystandards.org/faqs/why-do-requirements-8-3-9-and-8-3-10-1-focus-on-passwords-passphrases-used-for-single-factor-authentication-when-multi-factor-authentication-is-required-for-all-access-into-the-cde/)
+
+### ISA/IEC 62443 — `isa-iec-62443`
+
+ISA/IEC 62443 series (industrial automation and control systems security). ISA / IEC; International.
+
+- **Obligation:** Voluntary
+- **Applies to:** Asset owners, integrators and suppliers of industrial automation and control systems.
+- **Who carries it:** OT / ICS security (responsible); Procurement / vendor management (consulted: Supplier requirements)
+- **CSF 2.0 Categories:** ID.AM, PR.PS, PR.IR, GV.SC
+- **Product categories:** `ot-security`
+- **ICP segments:** `energy-utilities`
+- **Related:** `nerc-cip`
+- **Sources:** [ISA Global Cybersecurity Alliance](https://gca.isa.org/blog/isa-iec-62443-cited-in-cisa-ot-cybersecurity-guidance)
+
+### ISO 42001 — `iso-42001`
+
+ISO/IEC 42001:2023 AI management systems. ISO/IEC; International; 2023.
+
+- **Obligation:** Contractual or customer-driven
+- **Applies to:** Organizations that build or use AI and want a certifiable AI management system.
+- **Who carries it:** GRC or trust lead (responsible); AI platform owner (responsible); Sales / revenue leader (consulted: Enterprise AI buyers may ask for it)
+- **CSF 2.0 Categories:** GV.RM, GV.PO, ID.IM
+- **Product categories:** `ai-governance`, `customer-trust`
+- **ICP segments:** —
+- **Related:** `iso-27001`, `nist-ai-rmf`
+- **Sources:** [International Organization for Standardization](https://www.iso.org/standard/42001)
+
+### HITRUST CSF — `hitrust-csf`
+
+HITRUST CSF. HITRUST Alliance; United States (healthcare-heavy).
+
+- **Obligation:** Contractual or customer-driven
+- **Applies to:** Organizations, often healthcare vendors, asked by customers for an e1, i1 or r2 assessment or certification.
+- **Who carries it:** GRC or trust lead (responsible); Sales / revenue leader (consulted: Customer-driven in healthcare deals); CISO / VP of security (accountable)
+- **CSF 2.0 Categories:** GV.PO, PR.AA, PR.DS, DE.CM
+- **Product categories:** `grc-controls`, `customer-trust`
+- **ICP segments:** —
+- **Related:** `hipaa-security`, `iso-27001`
+- **Sources:** [HITRUST Alliance](https://hitrustalliance.net/hitrust-framework)
+
+## Attestations (1)
+
+### SOC 2 — `soc-2`
+
+SOC 2 examination (AICPA Trust Services Criteria). AICPA; United States (used globally).
+
+- **Obligation:** Contractual or customer-driven
+- **Applies to:** Service organizations whose customers need assurance over their controls; performed by a CPA firm.
+- **Who carries it:** GRC or trust lead (responsible); CTO / VP of engineering (consulted); Sales / revenue leader (consulted: Usually requested in enterprise deals); CFO / finance (consulted: Pays the audit firm)
+- **CSF 2.0 Categories:** GV.PO, GV.OV, PR.AA, PR.DS, DE.CM, RS.MA
+- **Product categories:** `grc-controls`, `customer-trust`
+- **ICP segments:** —
+- **Related:** `iso-27001`
+- **Sources:** [AICPA & CIMA](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2)
+
+## Voluntary frameworks (5)
+
+### NIST CSF 2.0 — `nist-csf-2`
+
+NIST Cybersecurity Framework 2.0. NIST; United States (used globally); 2.0 (2024).
+
+- **Obligation:** Voluntary
+- **Applies to:** Any organization; outcome-based, not a control checklist.
+- **Who carries it:** CISO / VP of security (accountable); GRC or trust lead (responsible); Board / audit or risk committee (consulted: Common board reporting frame); Enterprise risk / Chief Risk Officer (consulted)
+- **CSF 2.0 Categories:** GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, GV.SC, ID.AM, ID.RA, ID.IM, PR.AA, PR.AT, PR.DS, PR.PS, PR.IR, DE.CM, DE.AE, RS.MA, RS.AN, RS.CO, RS.MI, RC.RP, RC.CO
+- **Product categories:** `grc-controls`
+- **ICP segments:** —
+- **Related:** `nist-800-53`, `iso-27001`, `cis-controls`
+- **Sources:** [National Institute of Standards and Technology](https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20)
+
+### NIST AI RMF — `nist-ai-rmf`
+
+NIST AI Risk Management Framework. NIST; United States (used globally); 1.0 (2023).
+
+- **Obligation:** Voluntary
+- **Applies to:** Any organization designing, developing, deploying or using AI systems.
+- **Who carries it:** AI platform owner (responsible); Enterprise risk / Chief Risk Officer (consulted); AI security (responsible); GRC or trust lead (consulted)
+- **CSF 2.0 Categories:** GV.RM, ID.RA, GV.OV
+- **Product categories:** `ai-governance`
+- **ICP segments:** —
+- **Related:** `iso-42001`, `eu-ai-act`
+- **Sources:** [National Institute of Standards and Technology](https://www.nist.gov/itl/ai-risk-management-framework)
+
+### NIST SSDF — `nist-ssdf`
+
+NIST SP 800-218 Secure Software Development Framework. NIST; United States (used globally); 1.1 (2022).
+
+- **Obligation:** Voluntary
+- **Applies to:** Software producers, and buyers who ask suppliers about secure development.
+- **Who carries it:** AppSec lead (responsible); Platform security (responsible); CTO / VP of engineering (accountable); Product security lead (responsible)
+- **CSF 2.0 Categories:** PR.PS, GV.SC, ID.RA
+- **Product categories:** `aspm`, `sca`, `software-supply-chain`, `secrets-detection`
+- **ICP segments:** —
+- **Related:** `slsa`, `owasp-devsecops`, `eu-cra`
+- **Sources:** [National Institute of Standards and Technology](https://csrc.nist.gov/pubs/sp/800/218/final)
+
+### NIST 800-207 — `nist-800-207`
+
+NIST SP 800-207 Zero Trust Architecture. NIST; United States (used globally); 2020.
+
+- **Obligation:** Voluntary
+- **Applies to:** Any organization planning enterprise architecture without implicit trust from network location.
+- **Who carries it:** Security architect (responsible); Identity security lead (responsible); Network security (responsible); CISO / VP of security (accountable)
+- **CSF 2.0 Categories:** PR.AA, PR.IR, DE.CM
+- **Product categories:** `workforce-identity`, `microsegmentation`
+- **ICP segments:** —
+- **Related:** `nist-800-53`
+- **Sources:** [National Institute of Standards and Technology](https://csrc.nist.gov/pubs/sp/800/207/final)
+
+### CSA CCM — `csa-ccm`
+
+CSA Cloud Controls Matrix. Cloud Security Alliance; International; 4.1.
+
+- **Obligation:** Voluntary
+- **Applies to:** Cloud providers and cloud customers splitting control ownership; often used for vendor questionnaires (CAIQ).
+- **Who carries it:** Cloud security (responsible); GRC or trust lead (responsible); Procurement / vendor management (consulted: Vendor questionnaires)
+- **CSF 2.0 Categories:** GV.SC, PR.AA, PR.DS, PR.PS
+- **Product categories:** `cspm`, `cnapp`, `customer-trust`, `third-party-risk`
+- **ICP segments:** —
+- **Related:** `iso-27001`, `soc-2`
+- **Sources:** [Cloud Security Alliance](https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1)
+
+## Practice frameworks (6)
+
+### CIS Controls — `cis-controls`
+
+CIS Critical Security Controls. Center for Internet Security; International.
+
+- **Obligation:** Voluntary
+- **Applies to:** Any organization wanting a prioritized control set.
+- **Who carries it:** IT / corporate security (responsible); GRC or trust lead (consulted)
+- **CSF 2.0 Categories:** ID.AM, PR.AA, PR.PS, DE.CM, RS.MA
+- **Product categories:** `grc-controls`, `security-asset-management`, `endpoint-security`
+- **ICP segments:** —
+- **Related:** `nist-csf-2`
+- **Sources:** [Center for Internet Security](https://www.cisecurity.org/controls)
+
+### SLSA — `slsa`
+
+Supply-chain Levels for Software Artifacts. OpenSSF; International.
+
+- **Obligation:** Voluntary
+- **Applies to:** Software producers and consumers judging build and provenance integrity.
+- **Who carries it:** Platform security (responsible); Software supply-chain security (consulted); DevOps / platform engineering (responsible)
+- **CSF 2.0 Categories:** GV.SC, PR.PS
+- **Product categories:** `software-supply-chain`
+- **ICP segments:** —
+- **Related:** —
+- **Sources:** [OpenSSF](https://openssf.org/projects/slsa/)
+
+### OWASP Top 10 — `owasp-top-10`
+
+OWASP Top 10. OWASP Foundation; International; 2025.
+
+- **Obligation:** Voluntary
+- **Applies to:** Teams building web applications; often cited in customer and PCI requirements.
+- **Who carries it:** AppSec lead (responsible); Software developer (responsible); Security champion (consulted)
+- **CSF 2.0 Categories:** PR.PS, ID.RA
+- **Product categories:** `sast`, `dast`, `aspm`
+- **ICP segments:** —
+- **Related:** `owasp-devsecops`
+- **Sources:** [OWASP](https://raw.githubusercontent.com/OWASP/Top10/master/2025/docs/en/0x03_2025-Establishing_a_Modern_Application_Security_Program.md)
+
+### OWASP DevSecOps Guideline — `owasp-devsecops`
+
+OWASP DevSecOps Guideline. OWASP Foundation; International.
+
+- **Obligation:** Voluntary
+- **Applies to:** Teams building security into delivery pipelines.
+- **Who carries it:** AppSec lead (responsible); DevOps / platform engineering (responsible); Security champion (consulted)
+- **CSF 2.0 Categories:** PR.PS, GV.SC
+- **Product categories:** `aspm`, `secrets-detection`, `iac-security`
+- **ICP segments:** —
+- **Related:** `owasp-top-10`, `slsa`
+- **Sources:** [OWASP](https://owasp.github.io/DevSecOpsGuideline/1-People/1-1-Shape-the-team/1-1-2-Roles-and-Responsibilities/)
+
+### OWASP NHI Top 10 — `owasp-nhi-top-10`
+
+OWASP Non-Human Identities Top 10. OWASP Foundation; International; 2025.
+
+- **Obligation:** Voluntary
+- **Applies to:** Teams managing service accounts, API keys, tokens and other machine identities.
+- **Who carries it:** Identity security lead (responsible); Platform security (consulted); AppSec lead (consulted)
+- **CSF 2.0 Categories:** PR.AA, ID.AM
+- **Product categories:** `secrets-management`, `secrets-detection`
+- **ICP segments:** —
+- **Related:** `owasp-top-10`
+- **Sources:** [OWASP](https://owasp.org/www-project-non-human-identities-top-10/2025/table-of-contents/)
+
+### OWASP GenAI Top 10 — `owasp-genai-top-10`
+
+OWASP GenAI Security Project Top 10 lists (LLM Applications and Agentic Applications). OWASP GenAI Security Project; International; 2026.
+
+- **Obligation:** Voluntary
+- **Applies to:** Teams building or securing LLM applications and AI agents.
+- **Who carries it:** AI security (responsible); AI platform owner (consulted); AppSec lead (consulted)
+- **CSF 2.0 Categories:** PR.PS, ID.RA
+- **Product categories:** `ai-red-teaming`, `model-security`
+- **ICP segments:** —
+- **Related:** `owasp-top-10`, `nist-ai-rmf`
+- **Sources:** [OWASP GenAI Security Project](https://genai.owasp.org/announcement/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/), [OWASP](https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/2026/final/LLM01_PromptInjection.md)
+
+## CSF 2.0 Categories by framework count
+
+| CSF Category | Frameworks |
+|---|---|
+| GV.OC Organizational Context | — |
+| GV.RM Risk Management Strategy | ISO 27001, EU AI Act, NIST AI RMF, ISO 42001 |
+| GV.RR Roles, Responsibilities, and Authorities | ISO 27001, SEC cyber rules, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP |
+| GV.PO Policy | ISO 27001, SOC 2, NIST 800-53, GDPR, EU AI Act, ISO 42001, HITRUST CSF |
+| GV.OV Oversight | SOC 2, FedRAMP, CMMC, SEC cyber rules, NYDFS Part 500, DORA, NIS2, NIST AI RMF, UK Cyber Security and Resilience Bill, CCPA cybersecurity audits |
+| GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline, EU CRA, FDA 524B, UNECE R155, UK Cyber Security and Resilience Bill, SEC Reg S-P, NIST SSDF, CSA CCM |
+| ID.AM Asset Management | CIS Controls, NERC CIP, ISA/IEC 62443, OWASP NHI Top 10, FDA 524B |
+| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF |
+| ID.IM Improvement | ISO 27001, ISO 42001 |
+| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF |
+| PR.AT Awareness and Training | NIST 800-171 |
+| PR.DS Data Security | ISO 27001, SOC 2, NIST 800-53, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, GDPR, SEC Reg S-P, CCPA cybersecurity audits, CSA CCM, HITRUST CSF |
+| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM |
+| PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA, TSA security directives, NIST 800-207 |
+| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF |
+| DE.AE Adverse Event Analysis | — |
+| RS.MA Incident Management | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, HIPAA Security Rule, GLBA Safeguards Rule, CIRCIA, SEC Reg S-P |
+| RS.AN Incident Analysis | — |
+| RS.CO Incident Response Reporting and Communication | SEC cyber rules, NYDFS Part 500, DORA, NIS2, GDPR, EU CRA, CIRCIA, UK Cyber Security and Resilience Bill, SEC Reg S-P, TSA security directives |
+| RS.MI Incident Mitigation | — |
+| RC.RP Incident Recovery Plan Execution | DORA |
+| RC.CO Incident Recovery Communication | — |

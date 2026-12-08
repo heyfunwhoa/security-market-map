@@ -34,6 +34,7 @@ _None recorded._
 - "Our backups are fine." Usually about: Backups exist, but recovery hasn't been tested under attack. Reframe to test: Ask when a full restore was last tested, and whether the attacker's credentials could reach the backups. — hypothesis
 - "My team will end up supporting this." Usually about: Security tools create tickets and agents for IT. Reframe to test: Ask who deploys, maintains, and answers tickets, and agree on it before buying. — hypothesis
 - "HR data isn't clean enough to drive access." Usually about: Joiner, mover and leaver events in HR are late or wrong. Reframe to test: Start with leavers and contractors, where late changes create the most risk. — hypothesis
+- "Stronger caller checks will slow every ticket." Usually about: The desk is measured on handle time; any extra step hurts its numbers. Reframe to test: Apply the stronger check only to password and MFA resets, and show the handle-time change on those tickets alone. — hypothesis
 
 ## Qualification questions
 
@@ -43,7 +44,7 @@ _None recorded._
 
 ## Buying triggers
 
-_None recorded._
+- A caller impersonating an employee gets, or nearly gets, a password or MFA reset from the help desk. — sourced ([Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a))
 
 ## Not a fit when
 

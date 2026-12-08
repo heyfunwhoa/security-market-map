@@ -56,6 +56,17 @@ export const segmentOverlays: SegmentOverlayInput[] = [
     notes: "Fewer product security seats; corporate IT, identity, and third-party risk carry more of the program.",
     evidence: "hypothesis",
   },
+  {
+    ...base,
+    id: "ai-native-software",
+    name: "AI-native software company",
+    kind: "business-model",
+    appliesTo: "Companies whose core product is built on models or agents, usually venture-backed and growing fast.",
+    elevatedPersonaIds: ["cto", "head-of-product", "ai-owner", "ai-security", "platform"],
+    addedTriggers: ["Agent or MCP feature launch", "First enterprise customer AI security review", "Model provider or data-use terms change"],
+    notes: "Security is often owned by the CTO until an enterprise customer forces a dedicated hire; agent access, secrets in AI tooling and customer data in prompts come up early.",
+    evidence: "hypothesis",
+  },
 
   // ── Industry and regulation ─────────────────────────────────────
   {
@@ -295,6 +306,76 @@ export const segmentOverlays: SegmentOverlayInput[] = [
     ],
     evidence: "sourced",
     sourceIds: ["src-seg-nis2-article-20"],
+  },
+
+  {
+    ...base,
+    id: "retail-ecommerce-pci",
+    name: "Retail and e-commerce (PCI DSS)",
+    kind: "industry",
+    appliesTo: "Merchants and service providers that store, process or transmit payment card data.",
+    elevatedPersonaIds: ["grc-owner", "identity-security", "it-security", "help-desk-support", "revenue-leader"],
+    addedTriggers: ["Annual PCI assessment", "Holiday peak freeze", "Card-skimming or checkout incident", "Account takeover on loyalty or customer accounts"],
+    frameworks: ["PCI DSS v4.0.1"],
+    identityRequirements: [
+      {
+        id: "pci-842-cde-mfa",
+        requirement: "Require MFA for all access into the cardholder data environment, including access from components that can connect into it.",
+        rule: "PCI DSS v4.0.1 Requirement 8.4.2 (PCI SSC FAQ)",
+        categoryIds: ["workforce-identity", "pam"],
+        sourceIds: ["src-reg-pci-faq-842"],
+      },
+    ],
+    notes: "Customer account takeover and help desk resets matter as much as workforce controls in retail; those are hypotheses here, the MFA rule is sourced.",
+    evidence: "sourced",
+    sourceIds: ["src-reg-pci-faq-842"],
+  },
+  {
+    ...base,
+    id: "higher-education",
+    name: "Higher education (GLBA Safeguards Rule)",
+    kind: "industry",
+    appliesTo: "U.S. colleges and universities that take part in federal student aid (Title IV) programs.",
+    mandatedSeats: [
+      { title: "Qualified Individual", personaId: "ciso", rule: "16 CFR 314.4(a): designate a Qualified Individual to oversee and implement the information security program.", sourceIds: ["src-reg-glba-safeguards-3144"] },
+    ],
+    elevatedPersonaIds: ["ciso", "identity-security", "internal-audit", "it-operations", "help-desk-support"],
+    addedTriggers: ["Annual Title IV compliance audit", "Federal student aid audit finding", "Semester start (account and reset surge)"],
+    frameworks: ["GLBA Safeguards Rule", "NIST SP 800-171"],
+    identityRequirements: [
+      {
+        id: "glba-3144-mfa",
+        requirement: "Require MFA for anyone accessing any information system, unless the Qualified Individual approves equivalent or stronger controls in writing.",
+        rule: "16 CFR 314.4(c)(5)",
+        categoryIds: ["workforce-identity"],
+        sourceIds: ["src-reg-glba-safeguards-3144"],
+      },
+    ],
+    notes: "The FTC treats Title IV institutions as financial institutions under GLBA, and the Department of Education checks compliance in annual audits. Large student and alumni populations make identity scale and resets a heavy load.",
+    evidence: "sourced",
+    sourceIds: ["src-reg-glba-safeguards-3144", "src-reg-fsa-glba-enforcement"],
+  },
+  {
+    ...base,
+    id: "state-local-government-cjis",
+    name: "State and local government (CJIS)",
+    kind: "industry",
+    appliesTo: "State and local agencies, and their contractors, that access FBI criminal justice information.",
+    elevatedPersonaIds: ["cio", "identity-security", "it-operations", "grc-owner"],
+    addedTriggers: ["CJIS audit", "Budget cycle or grant award", "Ransomware at a peer agency"],
+    frameworks: ["FBI CJIS Security Policy"],
+    identityRequirements: [
+      {
+        id: "cjis-mfa",
+        requirement: "Require MFA to protect access to criminal justice information.",
+        rule: "FBI CJIS Security Policy v5.9.2 and later (as summarized by NIST IR 8523)",
+        categoryIds: ["workforce-identity"],
+        sourceIds: ["src-reg-nist-ir-8523-cjis-mfa"],
+      },
+    ],
+    notes: "NIST IR 8523 is written for state CJIS information security officers and CJIS systems officers; procurement runs on budget cycles and cooperative contracts. Policy text itself not read here; requirement cites NIST's summary.",
+    evidence: "sourced",
+    sourceIds: ["src-reg-nist-ir-8523-cjis-mfa"],
   },
 
   // ── Ownership ───────────────────────────────────────────────────

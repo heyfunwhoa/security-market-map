@@ -60,11 +60,14 @@ Improve defensible security outcomes within budget and governance; set risk appe
 - A New York-regulated financial firm prepares its annual NYDFS Part 500 certification. — sourced ([Mondaq](https://www.mondaq.com/unitedstates/security/1396442/ydfs-finalizes-amendments-to-cybersecurity-regulations))
 - An EU financial entity works through DORA ICT risk-management requirements. — sourced ([Hannes Snellman](https://digitalhorizon.hannessnellman.com/?p=5896))
 - An audit flags access reviews, privileged access, or evidence gaps. — hypothesis
+- Account takeover or sign-up fraud against customers rises sharply. — hypothesis
 - A new CISO or head of security joins. — hypothesis
 - Teams start deploying AI agents or MCP servers with access to internal systems. — hypothesis
 - An acquisition brings in new code, cloud accounts, and identities. — hypothesis
 - An incumbent tool in the category comes up for renewal. — hypothesis
 - The MDR provider misses an incident or can't cover cloud and identity. — hypothesis
+- A caller impersonating an employee gets, or nearly gets, a password or MFA reset from the help desk. — sourced ([Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a))
+- The annual risk register or risk appetite review, or a cyber insurance renewal, puts cyber or AI risk in front of the board. — hypothesis
 
 ## Not a fit when
 

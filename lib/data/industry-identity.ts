@@ -123,4 +123,56 @@ export const industryIdentitySources: Source[] = [
     excerpt:
       "For digital infrastructure and digital provider entities, including managed service and managed security service providers, the Annex requires access rights on need-to-know and least privilege, policies for privileged and administration accounts with strong authentication, full identity life-cycle management, and multi-factor or continuous authentication.",
   },
+  {
+    id: "src-reg-pci-faq-842",
+    title: "PCI SSC FAQ: why Requirements 8.3.9 and 8.3.10.1 focus on single-factor passwords when MFA is required for all access into the CDE",
+    url: "https://www.pcisecuritystandards.org/faqs/why-do-requirements-8-3-9-and-8-3-10-1-focus-on-passwords-passphrases-used-for-single-factor-authentication-when-multi-factor-authentication-is-required-for-all-access-into-the-cde/",
+    canonicalUrl: "https://www.pcisecuritystandards.org/faqs/why-do-requirements-8-3-9-and-8-3-10-1-focus-on-passwords-passphrases-used-for-single-factor-authentication-when-multi-factor-authentication-is-required-for-all-access-into-the-cde/",
+    publisher: "PCI Security Standards Council",
+    sourceType: "standard",
+    publishedAt: null,
+    retrievedAt: "2026-12-06",
+    volatility: "stable",
+    excerpt:
+      "Requirement 8.4.2 requires MFA for all access into the cardholder data environment. It is not mandatory for in-scope components outside the CDE, but if a user's access to a component can be used to connect into the CDE, MFA is required.",
+  },
+  {
+    id: "src-reg-glba-safeguards-3144",
+    title: "16 CFR 314.4, Elements of the FTC Safeguards Rule (eCFR)",
+    url: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314/section-314.4",
+    canonicalUrl: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314/section-314.4",
+    publisher: "U.S. Government Publishing Office (eCFR)",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-06",
+    volatility: "stable",
+    excerpt:
+      "314.4(a) requires designating a Qualified Individual to oversee and implement the information security program. 314.4(c)(5) requires multi-factor authentication for any individual accessing any information system, unless the Qualified Individual approves equivalent or stronger controls in writing.",
+  },
+  {
+    id: "src-reg-fsa-glba-enforcement",
+    title: "Federal Student Aid: Enforcement of Cybersecurity Requirements under the Gramm-Leach-Bliley Act",
+    url: "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2020-02-28/enforcement-cybersecurity-requirements-under-gramm-leach-bliley-act",
+    canonicalUrl: "https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2020-02-28/enforcement-cybersecurity-requirements-under-gramm-leach-bliley-act",
+    publisher: "U.S. Department of Education, Federal Student Aid",
+    sourceType: "official_docs",
+    publishedAt: "2020-02-28",
+    retrievedAt: "2026-12-06",
+    volatility: "stable",
+    excerpt:
+      "The FTC has determined that institutions of higher education are financial institutions under GLBA. The Department enforces GLBA requirements through annual compliance audits of Title IV institutions and servicers and refers findings to the FTC.",
+  },
+  {
+    id: "src-reg-nist-ir-8523-cjis-mfa",
+    title: "NIST IR 8523, Multi-Factor Authentication for Criminal Justice Information Systems (final publication notice)",
+    url: "https://www.nist.gov/node/1897086",
+    canonicalUrl: "https://www.nist.gov/node/1897086",
+    publisher: "National Institute of Standards and Technology",
+    sourceType: "official_docs",
+    publishedAt: "2025-09-03",
+    retrievedAt: "2026-12-06",
+    volatility: "stable",
+    excerpt:
+      "The FBI CJIS Security Policy, versions 5.9.2 and later, requires multi-factor authentication to protect access to criminal justice information. NIST IR 8523 gives implementation considerations for state and local agencies.",
+  },
 ];
