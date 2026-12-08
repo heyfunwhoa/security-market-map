@@ -997,5 +997,133 @@
     "proposedOn": "2026-11-26",
     "reviewedBy": "Kristen Aing",
     "reviewedOn": "2026-11-28"
+  },
+  {
+    "id": "link:m365-device-code-phishing-rogue-devices-2026:itdr",
+    "incidentId": "incident:m365-device-code-phishing-rogue-devices-2026",
+    "categoryId": "itdr",
+    "predicate": "related_to",
+    "rationale": "Huntress describes attackers registering their own devices to compromised accounts and keeping access through tokens that survive a password reset, the identity-persistence risk identity threat detection tools are bought to find.",
+    "doesNotImply": "That any identity threat detection product detected or would have stopped this campaign.",
+    "basedOnSourceIds": [
+      "source:huntress-device-code-phishing-m365-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "link:lifestance-vendor-data-access-2026:third-party-risk",
+    "incidentId": "incident:lifestance-vendor-data-access-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "LifeStance says the unauthorized access happened on a third-party vendor's systems holding LifeStance data, the vendor-exposure risk third-party risk programs are bought to manage.",
+    "doesNotImply": "That a third-party risk tool would have flagged this vendor, which LifeStance does not name.",
+    "basedOnSourceIds": [
+      "source:lifestance-cybersecurity-incident-statement-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "link:softwareok-tampered-installers-2026:software-supply-chain",
+    "incidentId": "incident:softwareok-tampered-installers-2026",
+    "categoryId": "software-supply-chain",
+    "predicate": "related_to",
+    "rationale": "Microsoft describes installers and updaters on the vendor's official download and update channel tampered with to deliver a remote access trojan, a compromise of the software delivery chain.",
+    "doesNotImply": "That software supply chain tools cover consumer download sites or would have caught this tampering.",
+    "basedOnSourceIds": [
+      "source:microsoft-softwareok-attack-chain-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "link:softwareok-tampered-installers-2026:malware-analysis",
+    "incidentId": "incident:softwareok-tampered-installers-2026",
+    "categoryId": "malware-analysis",
+    "predicate": "related_to",
+    "rationale": "Microsoft analyzed the delivered Python trojan and a separate native backdoor, the file-level analysis this category exists for.",
+    "doesNotImply": "That a malware analysis product was used by Microsoft or would have flagged these files earlier.",
+    "basedOnSourceIds": [
+      "source:microsoft-softwareok-attack-chain-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "link:trojanpony-fake-agent-skills-2026:ai-coding-assistant-security",
+    "incidentId": "incident:trojanpony-fake-agent-skills-2026",
+    "categoryId": "ai-coding-assistant-security",
+    "predicate": "related_to",
+    "rationale": "AIR describes fake copies of popular coding-agent skills and plugins delivering malware, the risk from what developers add to AI coding assistants.",
+    "doesNotImply": "That any AI coding assistant security product detected these skills.",
+    "basedOnSourceIds": [
+      "source:air-trojanpony-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "link:trojanpony-fake-agent-skills-2026:software-supply-chain",
+    "incidentId": "incident:trojanpony-fake-agent-skills-2026",
+    "categoryId": "software-supply-chain",
+    "predicate": "related_to",
+    "rationale": "AIR describes 487 public repositories carrying the kit and a stolen token used to commit it to one developer's repositories with a malicious workflow, a source and build pipeline compromise.",
+    "doesNotImply": "That software supply chain tools would have blocked the commits or the workflow.",
+    "basedOnSourceIds": [
+      "source:air-trojanpony-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "link:openrouter-inference-provider-prompt-leaks-2026:third-party-risk",
+    "incidentId": "incident:openrouter-inference-provider-prompt-leaks-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "OpenRouter off-boarded three inference providers it routes customer requests to after reports that some providers' data was compromised or their data policies were not upheld.",
+    "doesNotImply": "That a third-party risk program would have surfaced these provider issues first.",
+    "basedOnSourceIds": [
+      "source:openrouter-inference-provider-data-incidents-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "link:openrouter-inference-provider-prompt-leaks-2026:ai-data-security",
+    "incidentId": "incident:openrouter-inference-provider-prompt-leaks-2026",
+    "categoryId": "ai-data-security",
+    "predicate": "related_to",
+    "rationale": "The reported issue is how inference providers handled data sent to AI models, the exposure AI data security tools are bought to control.",
+    "doesNotImply": "That any AI data security product would have prevented the provider-side issues.",
+    "basedOnSourceIds": [
+      "source:openrouter-inference-provider-data-incidents-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-06",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   }
 ]

@@ -30,7 +30,34 @@ export function DomainSearchButton() {
   </Button>;
 }
 
-export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; aliases?: AliasGroups }) {
+type SearchData = { hits: SearchHit[]; aliases: AliasGroups };
+let searchData: Promise<SearchData> | null = null;
+
+/** Fetches the search index once per page load; later calls reuse the same request. */
+export function loadSearchData(): Promise<SearchData> {
+  searchData ??= fetch("/api/search-index")
+    .then((response) => {
+      if (!response.ok) throw new Error(`search index ${response.status}`);
+      return response.json() as Promise<SearchData>;
+    })
+    .catch((error) => {
+      searchData = null; // allow a retry on the next open
+      throw error;
+    });
+  return searchData;
+}
+
+export function SearchCommand() {
+  const [data, setData] = useState<SearchData | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const hits = useMemo(() => data?.hits ?? [], [data]);
+  const aliases = useMemo(() => data?.aliases ?? [], [data]);
+  // Fetch the index the first time search is opened or about to be (button hover or focus,
+  // the home search, Ctrl K). loadSearchData reuses one request, so repeat calls are cheap.
+  const ensureData = () => {
+    setLoadFailed(false);
+    loadSearchData().then(setData, () => setLoadFailed(true));
+  };
   const router = useRouter();
   const pathname = usePathname();
   const domain = useMemo(() => hits.find((hit) => hit.kind === "Domain" && hit.href === pathname), [hits, pathname]);
@@ -51,13 +78,13 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
   // on other plans this call is ignored.
   useEffect(() => {
     const text = query.trim().toLowerCase();
-    if (text.length < 2 || text === lastTracked.current) return;
+    if (!data || text.length < 2 || text === lastTracked.current) return;
     const timer = window.setTimeout(() => {
       lastTracked.current = text;
       track("search", { query: text.slice(0, 100), results: ranked.length });
     }, 1200);
     return () => window.clearTimeout(timer);
-  }, [query, ranked]);
+  }, [query, ranked, data]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -69,6 +96,7 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
         } else {
           openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
           setInDomain(false);
+          ensureData();
           setOpen(true);
         }
       }
@@ -78,6 +106,7 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
       openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setQuery(detail?.query ?? "");
       setInDomain(detail?.inDomain ?? false);
+      ensureData();
       setOpen(true);
     }
     window.addEventListener("keydown", onKey);
@@ -115,11 +144,13 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
         size="sm"
         className="min-h-11 min-w-11 px-3"
         onClick={() => openSearch()}
+        onPointerEnter={ensureData}
+        onFocus={ensureData}
         aria-label="Search the map"
         aria-keyshortcuts="Control+K Meta+K"
       >
         <Search />
-        <span className="hidden sm:inline">Search</span>
+        <span className="hidden sm:inline lg:hidden xl:inline">Search</span>
       </Button>
       <CommandDialog
         open={open}
@@ -162,7 +193,7 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
         </div>}
         <CommandList aria-label="Search results">
           <CommandEmpty>
-            {query.trim().length < 2 ? "Type at least two letters." : domainId ? "No matches in this domain. Try Whole map or another term." : "No matches. Try another name, acronym or problem."}
+            {loadFailed ? "Search didn't load. Close and try again." : !data ? "Loading search…" : query.trim().length < 2 ? "Type at least two letters." : domainId ? "No matches in this domain. Try Whole map or another term." : "No matches. Try another name, acronym or problem."}
           </CommandEmpty>
           {groups.map((group) => (
             <CommandGroup key={group.label} heading={group.label}>

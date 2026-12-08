@@ -932,4 +932,16 @@ export const personaSources: Source[] = [
     volatility: "moderate",
     excerpt: "Since February 1, 2024, senders of more than 5,000 messages a day to Gmail must set up SPF, DKIM and DMARC for the sending domain, support one-click unsubscribe, and keep spam rates below 0.30%.",
   },
+  {
+    id: "src-pain-microsoft-multicloud-2024",
+    title: "Microsoft — 2024 State of Multicloud Security Report",
+    url: "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-product-and-services/security/pdf/2024-State-of-Multicloud-Security-Risk-Report.pdf",
+    canonicalUrl: "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-product-and-services/security/pdf/2024-State-of-Multicloud-Security-Risk-Report.pdf",
+    publisher: "Microsoft",
+    sourceType: "vendor_marketing",
+    publishedAt: null,
+    retrievedAt: "2026-12-08",
+    volatility: "moderate",
+    excerpt: "Vendor analysis of its own customers' 2023 usage data: Entra Permissions Management found 209M identities; of the permissions granted to them, about 2% were used and half were rated high-risk.",
+  },
 ];

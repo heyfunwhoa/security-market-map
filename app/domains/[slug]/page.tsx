@@ -1,3 +1,5 @@
+import { CoverageLine } from "@/components/coverage-line";
+import { categoryCoverage } from "@/lib/research-coverage";
 import { industrySecurityDomains, industrySecurityPath } from "@/lib/data/industry-security";
 import { formatDate, verificationLabel } from "@/lib/format";
 import type { Category, Domain, Product } from "@/lib/schema";
@@ -72,6 +74,7 @@ function StandardDomainOverview({ domain, categories, products, seen }: {
                   {category.name}
                 </Link>
               </h3>
+              <CoverageLine coverage={categoryCoverage(category.id)} kind="category" className="mt-1" />
               <p className="mt-2 text-sm leading-6"><AnnotatedText text={category.definition} seen={seen} /></p>
               <p className="mt-3 text-sm leading-6">
                 <span className="font-semibold">Buyer question. </span>

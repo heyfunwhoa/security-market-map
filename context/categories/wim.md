@@ -32,7 +32,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-- Aembit: Aembit's non-human identity page describes policy-based, secretless, just-in-time access between workloads and resources. It does not say federation, and it does not list targets. Inventory and decommissioning are not on that page.
+- Aembit: Aembit's non-human identity page describes policy-based, secretless, just-in-time access between workloads and resources. Its Credential Providers docs, checked 7 Dec 2026, name AWS, Azure and GCP workload identity federation and describe injecting a credential into the request after attestation. Inventory and decommissioning are not on those pages.
 - SPIFFE / SPIRE (CNCF): Open-source workload identity standards (SPIFFE) and reference implementation (SPIRE). Project documentation describes short-lived SVIDs and node and workload attestation. A project, not a commercial vendor.
 - Defakto: Defakto describes a non-human IAM platform built on SPIFFE that replaces secrets and standing access with short-lived, verified identities for workloads, CI/CD jobs, machines and AI agents. It is also listed on the SPIFFE project's implementer table.
 - Riptides: Riptides describes kernel-level, SPIFFE-based workload identity, secretless credentials, automatic mTLS and per-agent controls for AI agents.

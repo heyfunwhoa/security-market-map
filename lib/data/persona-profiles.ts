@@ -820,9 +820,10 @@ export const personaProfiles: PersonaProfileInput[] = [
         relatedUseCaseIds: ["uc-itdr"],
       },
       {
-        pain: "Machine identities and credentials outnumber and outlive their owners",
+        pain: "Service accounts and keys stay active after the service or owner they served is gone",
         relatedCapabilityIds: ["cap-nhi-inventory", "cap-nhi-ownership", "cap-nhi-lifecycle"],
-        evidence: "hypothesis",
+        evidence: "sourced",
+        sourceIds: ["src-owasp-nhi"],
         relatedCategoryIds: ["nhi", "secrets-management"],
         relatedUseCaseIds: ["uc-nhi"],
       },
@@ -936,6 +937,13 @@ export const personaProfiles: PersonaProfileInput[] = [
         evidence: "sourced",
         sourceIds: ["src-pain-datadog-cloud-2025"],
         relatedCategoryIds: ["pam", "secrets-management", "nhi"],
+      },
+      {
+        pain: "Most permissions granted to cloud identities are never used, so standing privilege builds up",
+        evidence: "sourced",
+        sourceIds: ["src-pain-microsoft-multicloud-2024"],
+        relatedCategoryIds: ["pam", "ciem"],
+        relatedUseCaseIds: ["uc-jit"],
       },
       {
         pain: "Standing admin privilege is hard to remove",
