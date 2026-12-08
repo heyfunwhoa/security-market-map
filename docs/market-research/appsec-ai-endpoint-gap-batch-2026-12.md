@@ -24,7 +24,7 @@ Checked 2026-12-07. Research candidates only. Data: `lib/data/appsec-ai-endpoint
 
 ## Placement notes
 
-- **No mobile app security category exists.** Mobile vendors are placed under `app-runtime` (shielding and RASP) or `dast` (testing). Proposed: a mobile app security category under application security, if the owner wants one. Not created here.
+- **Mobile app security category added** (`mobile-app-security`, application security domain). Covers testing and shielding the iOS and Android apps a company ships to customers. Mobile threat defense for employees' phones stays in `endpoint-security`. Primary: Zimperium, Promon, NowSecure, Guardsquare, Appdome, Appknox. Adjacent: Data Theorem, PreEmptive, Lookout and iVerify (the last two are device-side mobile threat defense). The category is linked from the AppSec study path (testing group), the existing MASVS mobile-data buyer question, the AppSec persona, and two "what buyers do instead" alternatives.
 - Reach Security sells control configuration and drift fixes, not AI security; placed in `adjacent-security`. `ctem` is a gated category and was not used.
 - Product records are one generic "<vendor> platform" record per vendor, with named products listed in the positioning text and deployment recorded as unknown.
 - Nearby means "listed as competitor or similar by a directory," not a direct-competitor relationship. No relationships were added.

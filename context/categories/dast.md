@@ -3,7 +3,7 @@ id: "dast"
 type: "category"
 name: "Dynamic testing (DAST)"
 layer: "core"
-vendors: 15
+vendors: 14
 ---
 
 # Dynamic testing (DAST)
@@ -31,8 +31,6 @@ Testing a running application from the outside. Useful against what is deployed.
 - Invicti: Dynamic application testing vendor. Capabilities unverified.
 - StackHawk: Named on application-testing shortlists beside SAST and DAST vendors. No scan capability is checked.
 - Probely: Application-testing vendor named beside StackHawk and the SAST incumbents. Capabilities unverified.
-- NowSecure: Mobile app security testing of compiled iOS and Android apps on real devices, plus expert testing services.
-- Appknox: Based in Singapore, founded 2014. Mobile application security testing that finds vulnerabilities in iOS and Android apps, with SBOM output.
 
 ## Vendors (adjacent)
 
@@ -42,7 +40,8 @@ Testing a running application from the outside. Useful against what is deployed.
 - Strix
 - Tenzai
 - Cytix
-- Zimperium
+- NowSecure
+- Appknox
 - Data Theorem
 - Whitespots
 

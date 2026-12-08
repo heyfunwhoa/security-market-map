@@ -79,7 +79,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
       {
         workflowId: "workflow-test", title: "How do we find weaknesses in our code or a running app?",
         question: "Review source code, test a running application and route exposed credentials to an owner.",
-        categoryIds: ["sast", "dast", "iast", "secrets-detection"],
+        categoryIds: ["sast", "dast", "iast", "secrets-detection", "mobile-app-security"],
         examples: [
           {
             id: "compare-sast-dast", title: "Choose between SAST and DAST for a release",
@@ -123,6 +123,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
             owner: "Mobile engineering owns client behavior. AppSec verifies the release on the supported platforms.",
             evidence: "A release-specific review records the platforms tested, what was stored, and whether logs or backups contained sensitive test data.",
             guidance: [{ id: "masvs", section: "storage" }],
+            tools: [{ categoryId: "mobile-app-security", reason: "Scan the release build for data left in logs, storage and backups." }],
           },
         ],
       },

@@ -3,7 +3,7 @@ id: "sast"
 type: "category"
 name: "Static analysis (SAST)"
 layer: "core"
-vendors: 32
+vendors: 30
 ---
 
 # Static analysis (SAST)
@@ -62,8 +62,6 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Strix
 - Qodo
 - Nullify
-- Zimperium
-- NowSecure
 - Guardsquare
 - Appknox
 - Data Theorem
