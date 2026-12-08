@@ -1687,11 +1687,11 @@
     "basedOnSourceIds": [
       "source:sec-8k-west-pharmaceutical-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:tanstack-mini-shai-hulud-2026",
@@ -1712,11 +1712,11 @@
     "basedOnSourceIds": [
       "source:tanstack-npm-postmortem-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:daemon-tools-trojanized-installers-2026",
@@ -1737,11 +1737,11 @@
     "basedOnSourceIds": [
       "source:securelist-daemon-tools-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:litellm-pypi-trivy-2026",
@@ -1762,11 +1762,11 @@
     "basedOnSourceIds": [
       "source:litellm-security-update-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:clawhavoc-clawhub-skills-2026",
@@ -1788,11 +1788,11 @@
       "source:koi-clawhavoc-clawhub-skills-2026",
       "source:unit42-openclaw-skill-marketplace-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:shai-hulud-second-coming-2025",
@@ -1816,11 +1816,11 @@
       "source:postman-shai-hulud-rca-2025",
       "source:asyncapi-shai-hulud-postmortem-2025"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:glassworm-vscode-extensions-2025",
@@ -1841,11 +1841,11 @@
     "basedOnSourceIds": [
       "source:koi-glassworm-2025"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:postmark-mcp-malicious-npm-2025",
@@ -1866,11 +1866,11 @@
     "basedOnSourceIds": [
       "source:koi-postmark-mcp-backdoor-2025"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:cisa-shai-hulud-2025",
@@ -1891,11 +1891,11 @@
     "basedOnSourceIds": [
       "source:cisa-shai-hulud-alert"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:nx-s1ngularity-2025",
@@ -1916,11 +1916,11 @@
     "basedOnSourceIds": [
       "source:wiz-s1ngularity-2025"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:salesloft-drift-oauth-tokens-2025",
@@ -1941,11 +1941,11 @@
     "basedOnSourceIds": [
       "source:gtig-salesloft-drift-2025"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:tj-actions-changed-files-2025",
@@ -1966,11 +1966,11 @@
     "basedOnSourceIds": [
       "source:ghsa-mrrh-fwg8-r2c3"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:env-file-cloud-extortion-2024",
@@ -1991,11 +1991,11 @@
     "basedOnSourceIds": [
       "source:unit42-env-extortion-2024"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:pypi-admin-token-docker-image-2024",
@@ -2016,11 +2016,11 @@
     "basedOnSourceIds": [
       "source:pypi-leaked-admin-token-2024"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:cloudflare-unrotated-okta-tokens-2023",
@@ -2041,11 +2041,11 @@
     "basedOnSourceIds": [
       "source:cloudflare-thanksgiving-2023"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:mercedes-benz-github-token-2024",
@@ -2066,11 +2066,11 @@
     "basedOnSourceIds": [
       "source:redhunt-mercedes-github-token-2024"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:okta-support-har-files-2023",
@@ -2093,11 +2093,11 @@
       "source:okta-harfiles-closure-2024",
       "source:okta-support-update-2023-11-29"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:microsoft-ai-sas-token-2023",
@@ -2118,11 +2118,11 @@
     "basedOnSourceIds": [
       "source:wiz-microsoft-sas-token-2023"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:storm-0558-signing-key-2023",
@@ -2143,11 +2143,11 @@
     "basedOnSourceIds": [
       "source:msrc-storm-0558-key-acquisition"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:circleci-engineer-laptop-2023",
@@ -2168,11 +2168,11 @@
     "basedOnSourceIds": [
       "source:circleci-incident-report-2023"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:toyota-tconnect-github-key-2022",
@@ -2193,11 +2193,11 @@
     "basedOnSourceIds": [
       "source:toyota-tconnect-notice-2022"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:uber-contractor-mfa-push-2022",
@@ -2219,16 +2219,16 @@
     "basedOnSourceIds": [
       "source:uber-security-update-2022"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:codecov-bash-uploader-2021",
     "incidentId": "incident:codecov-bash-uploader-2021",
-    "headline": "Tampered Codecov uploader exported secrets from customer CI",
+    "headline": "Tampered Codecov uploader could export data from customer CI",
     "overview": "Codecov says a credential exposed by an error in its Docker image process let an actor modify its Bash Uploader script. The altered script could export information from customers' CI environments.",
     "bullets": {
       "scale": "Not stated",
@@ -2244,17 +2244,17 @@
     "basedOnSourceIds": [
       "source:codecov-bash-uploader-2021"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:cisa-solarwinds-2020",
     "incidentId": "incident:cisa-solarwinds-2020",
     "headline": "CISA warns of active exploitation of SolarWinds Orion",
-    "overview": "CISA reported active exploitation involving affected versions of SolarWinds Orion software. The full victim list and exact dates are outside this record.",
+    "overview": "CISA reported active exploitation involving affected versions of SolarWinds Orion software. The full victim list and exact dates are not covered here.",
     "bullets": {
       "scale": "Not stated",
       "keyDetail": "Affected Orion versions were the entry point",
@@ -2269,11 +2269,11 @@
     "basedOnSourceIds": [
       "source:cisa-solarwinds-2020"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:uber-github-aws-key-2016",
@@ -2294,10 +2294,10 @@
     "basedOnSourceIds": [
       "source:ftc-uber-revised-analysis"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   }
 ]
