@@ -81,5 +81,6 @@ From 7 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Attack-path assessment
 - A breach or near-miss starts with stolen or abused credentials.
 - The MDR provider misses an incident or can't cover cloud and identity.
+- A caller impersonating an employee gets, or nearly gets, a password or MFA reset from the help desk.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

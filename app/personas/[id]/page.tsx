@@ -6,6 +6,9 @@ import { catalog } from "@/lib/catalog";
 import { seatById, seatContext, seats } from "@/lib/persona-graph";
 import { EVIDENCE_LABEL, FUNCTION_LABEL, PRESENCE_LABEL, SIZE_LABEL, humanize } from "@/lib/persona-labels";
 import { typicalTitles } from "@/lib/title-match";
+import { frameworksForSeat } from "@/lib/compliance-frameworks";
+import { niceWorkRoles, seatCrosswalk, socOccupations } from "@/lib/data/role-crosswalk";
+import { SEAT_ROLE_LABEL } from "@/lib/framework-labels";
 import type { CompanySize, SeniorityLevel } from "@/lib/schema";
 
 const SIZES: CompanySize[] = ["small", "mid-market", "enterprise"];
@@ -182,6 +185,51 @@ export default async function PersonaPage({ params }: { params: Promise<{ id: st
             </section>
           ) : null}
 
+          <section aria-labelledby="org-anchors">
+            <h2 id="org-anchors" className="text-2xl">Work roles and frameworks</h2>
+            {(() => {
+              const crosswalk = seatCrosswalk[id];
+              const frameworks = frameworksForSeat(id);
+              const nice = new Map(niceWorkRoles.map((role) => [role.id, role.title]));
+              const soc = new Map(socOccupations.map((occupation) => [occupation.code, occupation.title]));
+              return (
+                <div className="mt-2 space-y-3">
+                  <p>
+                    <span className="font-medium">NICE work roles:</span>{" "}
+                    {crosswalk?.nice.length
+                      ? crosswalk.nice.map((link) => `${link.id} ${nice.get(link.id)}${link.fit === "partial" ? " (partial)" : ""}`).join("; ")
+                      : "none"}
+                  </p>
+                  <p>
+                    <span className="font-medium">SOC occupations:</span>{" "}
+                    {crosswalk?.soc.length
+                      ? crosswalk.soc.map((link) => `${link.id} ${soc.get(link.id)}${link.fit === "partial" ? " (partial)" : ""}`).join("; ")
+                      : "none"}
+                  </p>
+                  {crosswalk?.note ? <p className="text-muted-foreground">{crosswalk.note}</p> : null}
+                  {frameworks.length > 0 ? (
+                    <ul className="list-disc space-y-1 pl-5">
+                      {frameworks.map(({ framework, role, sourced }) => (
+                        <li key={`${framework.id}-${role}`}>
+                          <span className="font-medium">{SEAT_ROLE_LABEL[role as keyof typeof SEAT_ROLE_LABEL]}:</span>{" "}
+                          <Link href={`/standards/frameworks/${framework.id}`} className={linkClass}>
+                            {framework.shortName}
+                          </Link>
+                          <span className="text-muted-foreground"> ({sourced ? "named by the rule" : "hypothesis"})</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-muted-foreground">No compliance framework records name this seat yet.</p>
+                  )}
+                  <p className="text-muted-foreground">
+                    Mappings are editorial. <Link href="/personas/organization" className={linkClass}>See the organization map</Link>.
+                  </p>
+                </div>
+              );
+            })()}
+          </section>
+
           <section aria-labelledby="links">
             <h2 id="links" className="text-2xl">Connected seats</h2>
             {links.length === 0 ? (
@@ -318,6 +366,7 @@ export default async function PersonaPage({ params }: { params: Promise<{ id: st
 
       <nav aria-label="Broaden" className="mt-10 flex flex-wrap gap-4 text-sm">
         <Link href="/personas" className={linkClass}>All buyer seats</Link>
+        <Link href="/personas/organization" className={linkClass}>Organization map</Link>
         <Link href="/use-cases" className={linkClass}>Use cases</Link>
         <Link href="/domains" className={linkClass}>Security domains</Link>
       </nav>

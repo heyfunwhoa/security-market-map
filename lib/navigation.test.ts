@@ -17,7 +17,8 @@ describe("site menu", () => {
     expect(new Set(NAV_HREFS).size).toBe(NAV_HREFS.length);
   });
 
-  it("puts domain and product browsing first in the header", () => {
-    expect(HEADER_LINKS.map((link) => link.href)).toEqual(["/domains", "/landscape", "/use-cases", "/compare"]);
+  it("shows every group as a desktop dropdown and Incidents as a direct header link", () => {
+    expect(HEADER_LINKS.map((link) => link.href)).toEqual(["/incidents"]);
+    expect(NAV_HREFS).toContain("/incidents");
   });
 });
