@@ -96,7 +96,11 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
               return <NavigationMenuItem key={group.title}>
                 <NavigationMenuTrigger className={cn(groupActive && "font-semibold text-foreground")}>{group.title}</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className={cn("grid gap-1", group.links.length > 4 ? "w-[36rem] grid-cols-2 xl:w-[40rem]" : "w-[22rem]")}>
+                  <ul
+                    className={cn("grid gap-1", group.links.length > 4 ? "w-[36rem] grid-flow-col grid-cols-2 xl:w-[40rem]" : "w-[22rem]")}
+                    // Two-column groups fill the left column first, so the list reads top to bottom in menu order.
+                    style={group.links.length > 4 ? { gridTemplateRows: `repeat(${Math.ceil(group.links.length / 2)}, auto)` } : undefined}
+                  >
                     {group.links.map((link) => <li key={link.href}>
                       <NavigationMenuLink asChild active={isActive(link.href)}>
                         <Link href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined}>
