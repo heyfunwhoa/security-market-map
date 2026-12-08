@@ -332,6 +332,7 @@ import {
 } from "./data/appsec-ai-endpoint-gap-batch-2026-12";
 import { verificationSources, verificationClaims, verificationEvents } from "./data/vendor-verification-2026-12";
 import { productSplitSources, productSplitProducts, productSplitClaims } from "./data/product-split-2026-12";
+import { pricingStorySources, pricingStoryCustomerStories, pricingStorySignals } from "./data/pricing-stories-2026-12";
 import {
   runtimeHumanVendors,
   runtimeHumanProducts,
@@ -647,6 +648,7 @@ function parseCatalog(): Catalog {
         ...gapBatchSources,
         ...verificationSources,
         ...productSplitSources,
+        ...pricingStorySources,
         ...ciamCandidateSources,
         ...workforceCandidateSources,
         ...descopeAihSources,
@@ -663,10 +665,10 @@ function parseCatalog(): Catalog {
       ]),
     stories: z
       .array(customerStorySchema)
-      .parse([...customerStories, ...ciamStories, ...secopsStories]),
+      .parse([...customerStories, ...ciamStories, ...secopsStories, ...pricingStoryCustomerStories]),
     pricing: z
       .array(pricingSignalSchema)
-      .parse([...pricingSignals, ...ciamPricing, ...secopsPricing]),
+      .parse([...pricingSignals, ...ciamPricing, ...secopsPricing, ...pricingStorySignals]),
     events: z
       .array(eventSchema)
       .parse([

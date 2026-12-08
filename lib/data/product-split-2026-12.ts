@@ -8,7 +8,7 @@ import type { Claim, Product, Source } from "../schema";
 const CHECKED = "2026-12-08";
 
 const page = (id: string, publisher: string, title: string, url: string, excerpt: string, sourceType: Source["sourceType"] = "vendor_marketing", publishedAt: string | null = null): Source => ({
-  id, publisher, title: `${publisher} — ${title}`, url, canonicalUrl: url, sourceType, publishedAt,
+  id, publisher, title, url, canonicalUrl: url, sourceType, publishedAt,
   retrievedAt: CHECKED, volatility: publishedAt ? "stable" : "fast", excerpt,
 });
 

@@ -24,3 +24,10 @@ Each product sits in the existing category that matches its buyer decision; no n
 - ThreatLocker Detect is described on a ThreatLocker blog post, not a product page.
 - Lookout's offering is now called Mobile AI Security; earlier records used Mobile Endpoint Security.
 - Spot-checked against the live pages: Oligo private preview, Halcyon RDR included at no extra cost, zDefend as an in-app RASP SDK. A former name for zDefend and the RDR release date could not be confirmed and were left out.
+
+## Pricing and customer stories (same day)
+
+Data: `lib/data/pricing-stories-2026-12.ts`. Vendor sites only.
+
+- **Public prices (4):** Huntress Managed EDR $8.99/month per endpoint and Managed ITDR $4.80/month per licensed identity (both confirmed on the live pricing page); $4.00/month per source shown under Managed SIEM with an "Extended Retention" label, so it may not be the base SIEM price; Data Theorem Code Secure from $50/seat/month, stated in its 2024 launch release and not confirmed on a current pricing page. The other seven vendors publish no prices.
+- **Customer stories (16):** two each for Zimperium, ThreatLocker, Halcyon, Oligo, Huntress, Tanium, Data Theorem and Lookout. Outcomes are the vendor's own numbers. No named Guardsquare case study was found on its site.
