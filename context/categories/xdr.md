@@ -3,7 +3,7 @@ id: "xdr"
 type: "category"
 name: "Extended detection and response"
 layer: "core"
-vendors: 8
+vendors: 13
 ---
 
 # Extended detection and response
@@ -37,7 +37,7 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-_None recorded._
+- Trellix: Based in Plano, United States. Endpoint, email, network and data security vendor formed from McAfee Enterprise and FireEye products; owned by Symphony Technology Group. Owned by or acquired by Symphony Technology Group.
 
 ## Vendors (adjacent)
 
@@ -49,6 +49,10 @@ _None recorded._
 - ExtraHop
 - Vectra AI
 - Darktrace
+- Bitdefender
+- Sophos
+- ESET
+- Xcitium
 
 ## What buyers do instead
 

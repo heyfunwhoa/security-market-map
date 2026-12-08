@@ -3,7 +3,7 @@ id: "shadow-ai-discovery"
 type: "category"
 name: "Shadow AI and AI usage discovery"
 layer: "core"
-vendors: 2
+vendors: 4
 ---
 
 # Shadow AI and AI usage discovery
@@ -33,6 +33,8 @@ _None recorded._
 
 - Glow
 - Ciphero
+- Aurascape
+- Aona AI
 
 ## What buyers do instead
 

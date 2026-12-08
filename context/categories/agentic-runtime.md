@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 63
+vendors: 70
 ---
 
 # Agentic runtime enforcement
@@ -63,6 +63,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Anomity: Discovers AI usage across managed endpoints, browsers and cloud tenants, and enforces policy on agent tool calls through agent hook interfaces (for example Claude Code PreToolUse), allowing or denying each call before it runs.
 - Certiv: Seattle-area runtime assurance company for AI agents: a lightweight endpoint agent discovers agents, watches whole sessions, scores risk against behavioral baselines and blocks risky actions before they run based on intent.
 - Agen.co: Identity-native AI agent governance company: a gateway that discovers, brokers and audits agents, plus AgenShield, an on-device agent that blocks dangerous agent actions before they run under the same policy plane.
+- BotAris: Based in Plano, United States, founded 2026. Governs what AI agents may decide: evaluates agent actions against an authority model (allow, constrain, escalate, deny) and keeps a ledger of decisions.
 
 ## Vendors (adjacent)
 
@@ -93,6 +94,12 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Agentic Fabriq
 - Akto
 - Unbound
+- Corridor
+- Opsin
+- DeepKeep
+- Repello AI
+- 1stProtect.ai
+- Nestria AI
 
 ## What buyers do instead
 

@@ -3,7 +3,7 @@ id: "endpoint-control"
 type: "category"
 name: "Endpoint control and prevention"
 layer: "core"
-vendors: 19
+vendors: 22
 ---
 
 # Endpoint control and prevention
@@ -31,6 +31,7 @@ Controls aimed at what a device is doing above the file and the process: develop
 - Bloom Security: Tel Aviv company that came out of stealth in July 2026 with a $20M seed. Inventories AI agents, MCP servers, browser extensions, IDE plugins and code packages on employee devices and sets guardrails on what agents may access, execute and transmit.
 - Glow: Tel Aviv and Palo Alto company founded 2025 that calls itself the Endpoint AI company: AI agents that inventory endpoint software, control what is allowed to run or be installed, and steer employees to managed AI tools. Launched July 2026 with a $180M Series A.
 - Airlock Digital: Application allowlisting vendor that extends its deny-by-default endpoint control to AI agents: discovers agentic apps on endpoints and checks agent commands against policy before they run.
+- ThreatLocker: Based in Orlando, United States, founded 2017. Zero trust endpoint platform built on application allowlisting, with storage, network, privilege and detection modules.
 
 ## Vendors (adjacent)
 
@@ -48,6 +49,8 @@ Controls aimed at what a device is doing above the file and the process: develop
 - Anomity
 - Certiv
 - Agen.co
+- Remedio
+- 1stProtect.ai
 
 ## What buyers do instead
 

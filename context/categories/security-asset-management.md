@@ -3,7 +3,7 @@ id: "security-asset-management"
 type: "category"
 name: "Cyber asset management"
 layer: "core"
-vendors: 3
+vendors: 5
 ---
 
 # Cyber asset management
@@ -32,6 +32,8 @@ A consolidated inventory of devices, accounts, and cloud assets from the tools t
 ## Vendors (adjacent)
 
 - Armis
+- Tanium
+- Iru
 
 ## What buyers do instead
 

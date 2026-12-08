@@ -3,7 +3,7 @@ id: "ai-red-teaming"
 type: "category"
 name: "AI red teaming and agent testing"
 layer: "core"
-vendors: 2
+vendors: 12
 ---
 
 # AI red teaming and agent testing
@@ -28,12 +28,21 @@ Attacking a model, AI application or agent before and after release to find prom
 
 ## Vendors (primary)
 
-_None recorded._
+- AIM Intelligence: Based in Seoul, South Korea, founded 2024. AI red teaming, guardrails and safety evaluation for AI systems, including computer-using agents.
+- Gray Swan: Based in Pittsburgh, United States, founded 2023. Vulnerability assessment, automated testing and protection for AI models and deployments.
+- Repello AI: Based in San Francisco, United States, founded 2023. AI asset inventory, red teaming and runtime guardrails for production AI systems and employee workstations.
+- Mindgard: Based in London, United Kingdom, founded 2022. Automated AI red teaming, discovery and threat response for AI agents, models and applications.
+- HydroX AI: Based in Palo Alto, United States, founded 2023. AI security platform for red teaming, evaluation and protection of AI models and apps.
+- TestSavant: Based in Dover, Delaware, United States, founded 2024. AI security assurance: red teaming, guardrails and compliance checks for AI applications.
+- Giskard: Based in Paris, France, founded 2021. Continuous red teaming and testing of LLM apps and agents for prompt injection, data leakage and bias before production.
 
 ## Vendors (adjacent)
 
 - NeuralTrust
 - Straiker
+- Alice
+- DeepKeep
+- Protect AI
 
 ## What buyers do instead
 

@@ -3,7 +3,7 @@ id: "agent-identity"
 type: "category"
 name: "AI agent identity and runtime authorization"
 layer: "core"
-vendors: 26
+vendors: 27
 ---
 
 # AI agent identity and runtime authorization
@@ -55,6 +55,7 @@ Inventory of agents, human delegation, MCP or tool access, gateways, and a decis
 - AuthMind
 - Tego AI
 - Agen.co
+- BotAris
 - Logto
 - Strivacity
 

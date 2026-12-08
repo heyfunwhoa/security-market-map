@@ -3,7 +3,7 @@ id: "sca"
 type: "category"
 name: "Software composition analysis"
 layer: "core"
-vendors: 21
+vendors: 27
 ---
 
 # Software composition analysis
@@ -40,6 +40,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Endor Labs: Dependency and reachability vendor on SCA shortlists. No reachability claim is checked.
 - Aikido Security: AppSec vendor named across SCA, SAST, and secrets. Do not treat the logo as all three licensed.
 - Socket: Dependency supply-chain vendor. A malicious-package signal is not a CVE scanner unless that is what they show.
+- Labrador Labs: Based in South Korea, founded 2018. Software supply chain security vendor for SBOM generation, open-source vulnerability detection and license compliance.
 
 ## Vendors (adjacent)
 
@@ -57,6 +58,11 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Black Duck
 - Codacy
 - Raven
+- Cloudsmith
+- Nullify
+- Karambit.AI
+- Whitespots
+- Oligo Security
 
 ## What buyers do instead
 

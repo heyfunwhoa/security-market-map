@@ -3,7 +3,7 @@ id: "enterprise-browser"
 type: "category"
 name: "Enterprise browser"
 layer: "core"
-vendors: 5
+vendors: 8
 ---
 
 # Enterprise browser
@@ -30,6 +30,9 @@ A managed browser as the work surface, used alongside virtual desktop and secure
 - Island: Enterprise browser vendor. It still depends on the workforce identity provider.
 - Menlo Security: Menlo Security sells secure enterprise browser and workspace security. It announced the acquisition of Votiro, a CDR and data detection and response vendor, on 2025-02-19, and votiro.com now redirects to Menlo.
 - Push Security: Browser-based security vendor. It says it observes how users actually log in, including accounts, authentication methods and shadow apps, and guides MFA and SSO adoption in the browser.
+- DefensX: Based in New York, United States, founded 2020. Zero trust secure browser extension and enterprise browser for web isolation and endpoint protection.
+- Garrison Technology: Based in London, United Kingdom, founded 2014. Hardware-enforced browser isolation and cross-domain solutions; acquired by Everfox. Owned by or acquired by Everfox.
+- Authentic8: Based in Redwood City, United States, founded 2010. Cloud web isolation (Silo) for secure browsing and online research without exposing the endpoint.
 
 ## Vendors (adjacent)
 

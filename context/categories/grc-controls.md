@@ -3,7 +3,7 @@ id: "grc-controls"
 type: "category"
 name: "Control evidence and risk"
 layer: "core"
-vendors: 9
+vendors: 12
 ---
 
 # Control evidence and risk
@@ -39,6 +39,9 @@ The risk register, control tests, and audit evidence. GRC platforms track whethe
 - Cohesity
 - Credo AI
 - Drata
+- CalCom Software
+- Senteon
+- Cimcor
 
 ## What buyers do instead
 
