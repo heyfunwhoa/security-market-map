@@ -119,7 +119,7 @@ export function SearchCommand({ hits, aliases = [] }: { hits: SearchHit[]; alias
         aria-keyshortcuts="Control+K Meta+K"
       >
         <Search />
-        <span className="hidden sm:inline">Search</span>
+        <span className="hidden sm:inline lg:hidden xl:inline">Search</span>
       </Button>
       <CommandDialog
         open={open}

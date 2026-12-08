@@ -42,6 +42,8 @@ const NAV_GROUPS = [
     { href: "/control-map", label: "Security controls", description: "Explore the controls that address security problems." },
     { href: "/standards", label: "Standards & practices", description: "Find official security guidance, scoped requirements and the buyer questions they support." },
     { href: "/frameworks", label: "Analyst frameworks", description: "Explore emerging frameworks from security market research." },
+  ] },
+  { title: "About this map", links: [
     { href: "/methodology", label: "Methodology", description: "How evidence, status labels, and Unknown work on this map." },
     { href: "/sources", label: "Sources & references", description: "Inspect the references behind the research." },
     { href: "/about", label: "About", description: "Who maintains the map and what it is for." },
@@ -49,10 +51,18 @@ const NAV_GROUPS = [
 ];
 
 /**
- * Desktop header: one dropdown per menu group (every page reachable without the drawer), plus Incidents as a
- * direct link because sellers open it most. Groups with more than four pages lay out in two columns.
+ * Desktop header: one dropdown per research group, plus Incidents as a direct link because sellers open it most
+ * (so the Research dropdown leaves it out rather than listing it twice). "About this map" pages explain the site
+ * rather than the market, so they sit in the footer on desktop and in the drawer on smaller screens.
+ * Groups with more than four pages lay out in two columns.
  */
 const HEADER_DIRECT_HREFS = ["/incidents"];
+const FOOTER_GROUP = "About this map";
+export const DESKTOP_DROPDOWNS = NAV_GROUPS.filter((group) => group.title !== FOOTER_GROUP).map((group) => ({
+  ...group,
+  links: group.links.filter((link) => !HEADER_DIRECT_HREFS.includes(link.href)),
+}));
+export const FOOTER_LINKS = NAV_GROUPS.find((group) => group.title === FOOTER_GROUP)!.links;
 export const HEADER_LINKS = HEADER_DIRECT_HREFS.map((href) => NAV_GROUPS.flatMap((group) => group.links).find((link) => link.href === href)!);
 export const NAV_GROUP_TITLES = NAV_GROUPS.map((group) => group.title);
 export const NAV_HREFS = NAV_GROUPS.flatMap((group) => group.links.map((link) => link.href));
@@ -72,17 +82,17 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
           <StackAtlasMark size={30} className="shrink-0" />
           <span className="min-w-0">
             <span className="block font-heading text-lg font-medium leading-snug tracking-tight">stack atlas</span>
-            <span className="block text-xs text-muted-foreground">by Kristen Aing · as of {formatDate(asOf)}</span>
+            <span className="hidden text-xs text-muted-foreground sm:block">by Kristen Aing · as of {formatDate(asOf)}</span>
           </span>
         </Link>
-        <NavigationMenu aria-label="Primary" className="hidden xl:flex">
+        <NavigationMenu aria-label="Primary" className="hidden lg:flex">
           <NavigationMenuList>
-            {NAV_GROUPS.map((group) => {
+            {DESKTOP_DROPDOWNS.map((group) => {
               const groupActive = group.links.some((link) => isActive(link.href));
               return <NavigationMenuItem key={group.title}>
                 <NavigationMenuTrigger className={cn(groupActive && "font-semibold text-foreground")}>{group.title}</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className={cn("grid gap-1", group.links.length > 4 ? "w-[40rem] grid-cols-2" : "w-[22rem]")}>
+                  <ul className={cn("grid gap-1", group.links.length > 4 ? "w-[36rem] grid-cols-2 xl:w-[40rem]" : "w-[22rem]")}>
                     {group.links.map((link) => <li key={link.href}>
                       <NavigationMenuLink asChild active={isActive(link.href)}>
                         <Link href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined}>
@@ -103,10 +113,10 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
           </NavigationMenuList>
         </NavigationMenu>
         <div className="flex shrink-0 items-center gap-2">
-          <ThemeChoice />
+          <div className="hidden xl:block"><ThemeChoice /></div>
           <SearchCommand hits={hits} aliases={aliases} />
           <Sheet>
-            <SheetTrigger className={`${navLinkClass} gap-2 border border-border xl:hidden`}>
+            <SheetTrigger className={`${navLinkClass} gap-2 border border-border lg:hidden`}>
               <Menu className="size-4" aria-hidden="true" />Menu
             </SheetTrigger>
             <SheetContent showCloseButton={false} className="data-[side=right]:w-full data-[side=right]:sm:max-w-lg overflow-y-auto overscroll-contain motion-reduce:animate-none motion-reduce:transition-none">
@@ -115,6 +125,10 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
                 <SheetDescription>Explore the market, compare products, prepare a conversation, or look up research.</SheetDescription>
               </SheetHeader>
               <nav aria-label="All pages" className="space-y-6 px-5 pb-6">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm text-muted-foreground">Theme</span>
+                  <ThemeChoice />
+                </div>
                 <SheetClose asChild><Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`${navLinkClass} border border-border`}>Home overview</Link></SheetClose>
                 {/* Groups fold so the drawer opens short: the group holding the current page starts open (Explore on other pages). */}
                 <Accordion type="multiple" defaultValue={openGroups}>
@@ -151,13 +165,16 @@ export function SiteFooter({ asOf }: { asOf: string }) {
           and not a ranking. Formerly the Security Market Map.
         </p>
         <p className="flex flex-wrap gap-x-4 gap-y-1">
-          <Link href="/methodology" className="underline underline-offset-4 hover:text-foreground">Methodology</Link>
-          <Link href="/about" className="underline underline-offset-4 hover:text-foreground">About</Link>
+          {FOOTER_LINKS.map((link) => <Link key={link.href} href={link.href} className="underline underline-offset-4 hover:text-foreground">{link.label}</Link>)}
           <span>As of {formatDate(asOf)}</span>
           <a href="https://www.kristenaing.com" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-foreground">
             <KristenAingMark size={16} />by Kristen Aing
           </a>
         </p>
+        <div className="flex items-center gap-3 xl:hidden">
+          <span>Theme</span>
+          <ThemeChoice />
+        </div>
         <p className="sm:basis-full">
           Also in the atlas family:{" "}
           <a href="https://detector-coverage-atlas.vercel.app/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
