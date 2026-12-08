@@ -61,5 +61,6 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - An unsanctioned copilot
 - A customer asking how AI is governed
 - Teams start deploying AI agents or MCP servers with access to internal systems.
+- A data platform migration or AI program needs internal data opened up quickly.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

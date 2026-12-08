@@ -820,9 +820,10 @@ export const personaProfiles: PersonaProfileInput[] = [
         relatedUseCaseIds: ["uc-itdr"],
       },
       {
-        pain: "Machine identities and credentials outnumber and outlive their owners",
+        pain: "Service accounts and keys stay active after the service or owner they served is gone",
         relatedCapabilityIds: ["cap-nhi-inventory", "cap-nhi-ownership", "cap-nhi-lifecycle"],
-        evidence: "hypothesis",
+        evidence: "sourced",
+        sourceIds: ["src-owasp-nhi"],
         relatedCategoryIds: ["nhi", "secrets-management"],
         relatedUseCaseIds: ["uc-nhi"],
       },
@@ -936,6 +937,13 @@ export const personaProfiles: PersonaProfileInput[] = [
         evidence: "sourced",
         sourceIds: ["src-pain-datadog-cloud-2025"],
         relatedCategoryIds: ["pam", "secrets-management", "nhi"],
+      },
+      {
+        pain: "Most permissions granted to cloud identities are never used, so standing privilege builds up",
+        evidence: "sourced",
+        sourceIds: ["src-pain-microsoft-multicloud-2024"],
+        relatedCategoryIds: ["pam", "ciem"],
+        relatedUseCaseIds: ["uc-jit"],
       },
       {
         pain: "Standing admin privilege is hard to remove",
@@ -1924,9 +1932,9 @@ export const personaProfiles: PersonaProfileInput[] = [
     primaryDomainId: null,
     cluster: "engineering-ai",
     orgPlacement: "engineering",
-    buyingRoles: ["economic-buyer", "executive-sponsor", "approver"],
+    buyingRoles: ["economic-buyer", "executive-sponsor", "approver", "blocker"],
     function: "engineering",
-    job: "Engineering strategy; co-sponsors platform and developer-security buys.",
+    job: "Engineering strategy and delivery; co-sponsors platform and developer-security buys and can veto tools engineers won't adopt.",
     pains: [
       {
         pain: "Security work competes with the product roadmap for the same engineers",
@@ -1941,11 +1949,31 @@ export const personaProfiles: PersonaProfileInput[] = [
         relatedCategoryIds: ["aspm", "secrets-management"],
       },
       {
-        pain: "Enterprise deals need security proof the team can't produce fast",
-        evidence: "hypothesis",
+        pain: "Engineers lose hours each week triaging false positives and duplicate findings",
+        evidence: "sourced",
+        sourceIds: ["src-pain-idc-dev-time"],
+        relatedCategoryIds: ["aspm", "sast", "sca"],
+      },
+      {
+        pain: "Enterprise deals stall or slip when security proof arrives late",
+        evidence: "sourced",
+        sourceIds: ["src-pain-vanta-security-sales-2025"],
         relatedCategoryIds: ["customer-trust", "grc-controls"],
         relatedUseCaseIds: ["uc-customer-trust"],
       },
+      {
+        pain: "AI coding tools and agents reach production systems before anyone sets access rules",
+        evidence: "hypothesis",
+        relatedCategoryIds: ["agent-identity", "ai-governance"],
+        relatedUseCaseIds: ["uc-agent"],
+      },
+    ],
+    triggers: [
+      "First enterprise customer asks for SOC 2, a pen test or a security questionnaire",
+      "A leaked credential or supply-chain alert pulls engineers off the roadmap",
+      "Engineering adopts AI coding agents broadly",
+      "First AppSec or product security hire",
+      "Platform consolidation or a build-versus-buy review",
     ],
     messageToTest:
       "Show how this removes security toil from engineers rather than adding a new queue.",
@@ -1953,12 +1981,25 @@ export const personaProfiles: PersonaProfileInput[] = [
       "Engineering hours spent on security fixes",
       "Enterprise deals unblocked by security evidence",
       "Deploy frequency held steady after rollout",
+      "Mean time to fix high-severity findings",
     ],
     objections: [
       "Our developers will ignore another tool",
       "We'll build it ourselves",
       "Not a priority until a customer asks",
+      "It has to fit our existing CI and developer workflow",
     ],
+    disconfirmation: [
+      "Security reports to the CIO and engineering never sees the tool",
+      "A dedicated CISO owns the budget and the CTO only signs off on integration",
+    ],
+    doNotAssume: [
+      "That the CTO owns security budget at mid-market and enterprise companies",
+      "That a title of VP Engineering means the same scope as CTO",
+      "That developer-friendly marketing satisfies the CTO without a pilot",
+    ],
+    boundary:
+      "Buys for delivery speed and enterprise readiness; at larger companies hands security policy to the CISO and keeps the veto on developer experience.",
     edges: [
       {
         toPersonaId: "platform",
@@ -1967,11 +2008,33 @@ export const personaProfiles: PersonaProfileInput[] = [
         qualify: "Engineering-owned platform buy or security-owned control?",
         evidence: "hypothesis",
       },
+      {
+        toPersonaId: "ciso",
+        type: "co-owns",
+        carries: "Product and AppSec risk decisions",
+        qualify: "Who decides when a security fix blocks a release?",
+        evidence: "hypothesis",
+      },
+      {
+        toPersonaId: "product-security",
+        type: "sponsors",
+        carries: "Headcount and secure-by-default engineering standards",
+        evidence: "hypothesis",
+      },
+      {
+        toPersonaId: "head-of-product",
+        type: "collides",
+        carries: "Roadmap capacity: features versus security and platform work",
+        qualify: "Who trades a feature for a security fix when both need the same team?",
+        evidence: "hypothesis",
+      },
     ],
-    dealStages: ["business-case", "close"],
+    dealStages: ["business-case", "technical-evaluation", "close"],
     publicSignals: [
       "New CTO announced",
       "Engineering blog or conference talks",
+      "First AppSec or product security posting",
+      "Trust center or SOC 2 announcement",
     ],
     bySize: sizes(
       dedicated("Often the security owner"),
@@ -1979,6 +2042,8 @@ export const personaProfiles: PersonaProfileInput[] = [
       dedicated("At non-tech enterprises the CIO may carry more weight"),
     ),
     evidence: "hypothesis",
+    sourceIds: ["src-pain-latio-appsec-2026", "src-pain-idc-dev-time", "src-pain-vanta-security-sales-2025"],
+    lastReviewedAt: "2026-12-06",
   },
   {
     ...base,

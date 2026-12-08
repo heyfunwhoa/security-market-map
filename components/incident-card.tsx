@@ -32,7 +32,7 @@ export function IncidentCard({ item }: { item: FeedIncident }) {
           {incident.title}
         </Link>
       </h2>
-      <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{incident.summary}</p>
+      <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{item.brief?.overview ?? incident.summary}</p>
 
       <div className="mt-4 border-l-2 border-primary/40 pl-3">
         <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-foreground">
@@ -98,7 +98,13 @@ export function IncidentCard({ item }: { item: FeedIncident }) {
         )}
         <div>
           <dt className="inline text-muted-foreground">ATT&CK: </dt>
-          <dd className="inline">{incident.techniqueIds.length ? incident.techniqueIds.join(", ") : "Not evaluated"}</dd>
+          <dd className="inline">
+            {item.brief?.attack.length
+              ? item.brief.attack.map((m) => m.attackId).join(", ")
+              : incident.techniqueIds.length
+                ? incident.techniqueIds.join(", ")
+                : "Not evaluated"}
+          </dd>
         </div>
         {incident.uncertaintyNotes.length > 0 && (
           <div>

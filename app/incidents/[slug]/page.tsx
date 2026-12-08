@@ -6,7 +6,7 @@ import { CopyTalkTrack } from "@/components/copy-talk-track";
 import { catalog } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
 import {
-
+  attackUrl,
   ecosystemLabel,
   INCIDENT_KIND_LABELS,
   incidentBySlug,
@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   return { title: incidentBySlug(slug)?.incident.title ?? "Incident" };
 }
+
+const SECRET_INVOLVED_LABELS = { yes: "Yes", no: "No", unknown: "Not stated" } as const;
 
 const linkClass =
   "rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -114,6 +116,32 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
         </aside>
 
         <div className="space-y-8 lg:order-1">
+          {item.brief && (
+            <section
+              aria-labelledby="at-a-glance"
+              className="rounded-lg border border-border p-4"
+            >
+              <h2 id="at-a-glance" className="text-lg font-semibold">
+                At a glance
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {item.brief.headline}
+              </p>
+              <p className="mt-2 leading-7">{item.brief.overview}</p>
+              <ul className="mt-3 space-y-1 text-sm leading-6">
+                <li>
+                  <span className="font-semibold">Scale:</span> {item.brief.bullets.scale}
+                </li>
+                <li>
+                  <span className="font-semibold">Key detail:</span> {item.brief.bullets.keyDetail}
+                </li>
+                <li>
+                  <span className="font-semibold">Unknown:</span> {item.brief.bullets.unknown}
+                </li>
+              </ul>
+            </section>
+          )}
+
           <section aria-labelledby="reported">
             <h2 id="reported" className="text-lg font-semibold">What was reported</h2>
             <p className="mt-2 leading-7">{incident.summary}</p>
@@ -156,9 +184,57 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
               <div>
                 <dt className="text-muted-foreground">MITRE ATT&CK</dt>
                 <dd className="mt-1">
-                  {incident.techniqueIds.length ? incident.techniqueIds.join(", ") : <StatusPill status="not_evaluated" />}
+                  {item.brief?.attack.length ? (
+                    <ul className="space-y-1">
+                      {item.brief.attack.map((m) => (
+                        <li key={m.attackId}>
+                          <a
+                            href={attackUrl(m.attackId)}
+                            className={linkClass}
+                            rel="noreferrer"
+                          >
+                            {m.attackId} {m.name}
+                            <span className="sr-only">
+                              {" "}
+                              on the MITRE ATT&CK site (external site)
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                      <li className="text-muted-foreground">
+                        {item.brief.attackVersion}
+                      </li>
+                    </ul>
+                  ) : incident.techniqueIds.length ? (
+                    incident.techniqueIds.join(", ")
+                  ) : (
+                    <StatusPill status="not_evaluated" />
+                  )}
                 </dd>
               </div>
+              {item.brief && (
+                <>
+                  <div>
+                    <dt className="text-muted-foreground">How they got in</dt>
+                    <dd className="mt-1">{item.brief.entry}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">What was taken</dt>
+                    <dd className="mt-1">
+                      {item.brief.taken}
+                      {item.brief.notTaken && <span className="text-muted-foreground"> · Not taken: {item.brief.notTaken}</span>}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">Secret involved</dt>
+                    <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.secretInvolved]}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">Attacker used AI</dt>
+                    <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.attackerUsedAi]}</dd>
+                  </div>
+                </>
+              )}
               <div>
                 <dt className="text-muted-foreground">Ecosystems</dt>
                 <dd className="mt-1">{incident.affectedEcosystems.map(ecosystemLabel).join(", ") || "Not stated"}</dd>
