@@ -54,11 +54,12 @@ Policy on who may query or read a dataset, usually at a catalog, warehouse, or d
 
 ## Objections
 
-_None recorded._
+- "Our data catalog already handles access." — hypothesis
 
 ## Triggers
 
 - A warehouse everyone can read
 - A privacy review of access
+- A data platform migration or AI program needs internal data opened up quickly.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

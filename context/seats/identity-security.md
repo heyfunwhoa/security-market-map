@@ -4,7 +4,7 @@ type: "seat"
 name: "Identity security lead"
 kind: "persona"
 function: "security"
-sourcedPains: 2
+sourcedPains: 3
 pains: 3
 ---
 
@@ -38,7 +38,7 @@ One coherent identity story across workforce, privilege, cloud entitlements, and
 
 - Stolen and abused credentials remain a leading way in — sourced ([Verizon](https://www.verizongov.com/resources/reports/2025-dbir-executive-summary.pdf))
 - Third-party access widens exposure beyond the identity team's view — sourced ([Verizon](https://www.verizongov.com/resources/reports/2025-dbir-executive-summary.pdf))
-- Machine identities and credentials outnumber and outlive their owners — hypothesis
+- Service accounts and keys stay active after the service or owner they served is gone — sourced ([OWASP](https://owasp.org/www-project-non-human-identities-top-10/2025/top-10-2025/))
 
 ## Objections
 
@@ -58,6 +58,7 @@ One coherent identity story across workforce, privilege, cloud entitlements, and
 - A New York-regulated financial firm prepares its annual NYDFS Part 500 certification. — sourced ([Mondaq](https://www.mondaq.com/unitedstates/security/1396442/ydfs-finalizes-amendments-to-cybersecurity-regulations))
 - An audit flags access reviews, privileged access, or evidence gaps. — hypothesis
 - An acquisition brings in new code, cloud accounts, and identities. — hypothesis
+- A caller impersonating an employee gets, or nearly gets, a password or MFA reset from the help desk. — sourced ([Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a))
 
 ## Not a fit when
 

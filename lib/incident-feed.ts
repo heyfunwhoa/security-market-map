@@ -1,3 +1,4 @@
+import briefsSeed from "@/data/security-intelligence/incident-briefs.json";
 import categoryLinksSeed from "@/data/security-intelligence/incident-category-links.json";
 import industriesSeed from "@/data/security-intelligence/incident-industries.json";
 import exposuresSeed from "@/data/security-intelligence/incident-secret-exposures.json";
@@ -176,6 +177,98 @@ export function isPublishableExposure(entry: SecretExposure, incident: PublicInc
   );
 }
 
+/**
+ * A short, plain-language read of an incident: a headline under ten words, how the attacker got in,
+ * what was taken, and whether a secret was involved, all as the sources state them. Kept in its own
+ * reviewed file. MITRE ATT&CK® candidates live here too; only mappings marked reviewed_supported on a
+ * reviewed brief are shown, per the accepted rules in docs/security-intelligence/incident-classification-framework.md.
+ * See docs/security-intelligence/incident-brief-format.md.
+ */
+export type AttackMapping = {
+  attackId: string;
+  name: string;
+  /** The source's own statement of the behavior, paraphrased. */
+  evidence: string;
+  mappingStatus: "candidate" | "reviewed_supported" | "disputed" | "rejected";
+};
+
+export type IncidentBrief = {
+  id: string;
+  incidentId: string;
+  headline: string;
+  /** Two sentences, 45 words or fewer. */
+  overview: string;
+  /** Three fixed bullets, 15 words or fewer each. */
+  bullets: { scale: string; keyDetail: string; unknown: string };
+  entry: string;
+  taken: string;
+  notTaken?: string;
+  secretInvolved: "yes" | "no" | "unknown";
+  /** Whether the source says the attacker used AI tools or agents. A fact about the attack, not a market category. */
+  attackerUsedAi: "yes" | "no" | "unknown";
+  attack: AttackMapping[];
+  attackVersion: string;
+  basedOnSourceIds: string[];
+  status: "proposed" | "reviewed" | "rejected";
+  proposedBy: string;
+  proposedOn: string;
+  reviewedBy: string | null;
+  reviewedOn: string | null;
+};
+
+/** The published part of a reviewed brief: reviewed ATT&CK mappings only. */
+export type PublishedBrief = IncidentBrief;
+
+const ATTACK_ID = /^T\d{4}(\.\d{3})?$/;
+
+const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+
+/** Headline ≤ 10 words, overview ≤ 2 sentences and ≤ 45 words, each bullet filled and ≤ 15 words. */
+export function briefFitsFormat(brief: Pick<IncidentBrief, "headline" | "overview" | "bullets">): boolean {
+  const sentences = brief.overview.trim().split(/[.!?](?:\s+|$)/).filter((s) => s.trim()).length;
+  const bullets = [brief.bullets.scale, brief.bullets.keyDetail, brief.bullets.unknown];
+  return (
+    words(brief.headline) <= 10 &&
+    sentences >= 1 &&
+    sentences <= 2 &&
+    words(brief.overview) <= 45 &&
+    bullets.every((b) => words(b) > 0 && words(b) <= 15)
+  );
+}
+
+export function isPublishableBrief(
+  brief: IncidentBrief,
+  incident: PublicIncident,
+): boolean {
+  return (
+    brief.status === "reviewed" &&
+    !!brief.reviewedBy?.trim() &&
+    !!brief.reviewedOn &&
+    brief.incidentId === incident.id &&
+    briefFitsFormat(brief) &&
+    [brief.entry, brief.taken].every((field) => field.trim().length > 0) &&
+    brief.basedOnSourceIds.length > 0 &&
+    brief.basedOnSourceIds.every((id) => incident.sourceIds.includes(id))
+  );
+}
+
+export function publishedBrief(brief: IncidentBrief): PublishedBrief {
+  return {
+    ...brief,
+    attack: brief.attack.filter(
+      (m) =>
+        m.mappingStatus === "reviewed_supported" &&
+        ATTACK_ID.test(m.attackId) &&
+        m.evidence.trim().length > 0,
+    ),
+  };
+}
+
+/** Official ATT&CK page for a technique or sub-technique ID. */
+export function attackUrl(attackId: string): string {
+  return `https://attack.mitre.org/techniques/${attackId.replace(".", "/")}/`;
+}
+
 export type FeedIncident = {
   slug: string;
   incident: PublicIncident;
@@ -191,9 +284,13 @@ export type FeedIncident = {
   exposureLocations: string[];
   /** Note on the reviewed exposure entry, if any. */
   exposureNote: string | null;
+  /** Reviewed short brief, if any. */
+  brief: PublishedBrief | null;
 };
 
 export type IncidentFilters = {
+  /** A lens ID from lib/data/incident-lenses.ts, or "all". */
+  lens: string;
   kind: string;
   ecosystem: string;
   category: string;
@@ -203,6 +300,7 @@ export type IncidentFilters = {
 };
 
 export const NO_INCIDENT_FILTERS: IncidentFilters = {
+  lens: "all",
   kind: "all",
   ecosystem: "all",
   category: "all",
@@ -279,6 +377,7 @@ export function buildIncidentFeed(
   links: readonly CategoryLink[] = [],
   industries: readonly IndustryTag[] = [],
   exposures: readonly SecretExposure[] = [],
+  briefs: readonly IncidentBrief[] = [],
 ): FeedIncident[] {
   const sourceById = new Map(sources.map((source) => [source.id, source]));
   const feed: FeedIncident[] = [];
@@ -304,9 +403,15 @@ export function buildIncidentFeed(
         ...new Set(industries.filter((tag) => isPublishableIndustry(tag, sourced.incident)).map((tag) => tag.industry)),
       ],
       ...exposureFields(exposures.filter((entry) => isPublishableExposure(entry, sourced.incident))),
+      brief: briefFor(briefs, sourced.incident),
     });
   }
   return feed.sort((a, b) => b.incident.disclosedOn.localeCompare(a.incident.disclosedOn));
+}
+
+function briefFor(briefs: readonly IncidentBrief[], incident: PublicIncident): PublishedBrief | null {
+  const found = briefs.find((entry) => isPublishableBrief(entry, incident));
+  return found ? publishedBrief(found) : null;
 }
 
 function exposureFields(entries: readonly SecretExposure[]) {
@@ -317,9 +422,21 @@ function exposureFields(entries: readonly SecretExposure[]) {
   };
 }
 
-export function filterIncidents(feed: readonly FeedIncident[], filters: IncidentFilters): FeedIncident[] {
+/**
+ * A lens as the list page uses it: catalog category IDs already expanded from its domains on the
+ * server (lib/incident-lenses.ts), so the client never loads the catalog.
+ */
+export type LensOption = { id: string; label: string; description: string; categoryIds: string[] };
+
+export function filterIncidents(
+  feed: readonly FeedIncident[],
+  filters: IncidentFilters,
+  lenses: readonly LensOption[] = [],
+): FeedIncident[] {
+  const lens = lenses.find((option) => option.id === filters.lens);
   return feed.filter(
     (item) =>
+      (!lens || item.categoryLinks.some((link) => lens.categoryIds.includes(link.categoryId))) &&
       (filters.kind === "all" || item.incident.kind === filters.kind) &&
       (filters.ecosystem === "all" || item.incident.affectedEcosystems.includes(filters.ecosystem)) &&
       (filters.category === "all" || item.categoryLinks.some((link) => link.categoryId === filters.category)) &&
@@ -332,7 +449,9 @@ export function filterIncidents(feed: readonly FeedIncident[], filters: Incident
 export function readIncidentFilters(
   params: { get(name: string): string | null },
   feed: readonly FeedIncident[],
+  lenses: readonly LensOption[] = [],
 ): IncidentFilters {
+  const lens = params.get("lens") ?? "all";
   const kind = params.get("kind") ?? "all";
   const ecosystem = params.get("ecosystem") ?? "all";
   const category = params.get("category") ?? "all";
@@ -340,6 +459,7 @@ export function readIncidentFilters(
   const secret = params.get("secret") ?? "all";
   const location = params.get("location") ?? "all";
   return {
+    lens: lenses.some((option) => option.id === lens) ? lens : "all",
     kind: kind in INCIDENT_KIND_LABELS ? kind : "all",
     ecosystem: feed.some((item) => item.incident.affectedEcosystems.includes(ecosystem)) ? ecosystem : "all",
     category: feed.some((item) => item.categoryLinks.some((link) => link.categoryId === category)) ? category : "all",
@@ -351,6 +471,7 @@ export function readIncidentFilters(
 
 export function incidentFilterUrl(filters: IncidentFilters): string {
   const params = new URLSearchParams();
+  if (filters.lens !== "all") params.set("lens", filters.lens);
   if (filters.kind !== "all") params.set("kind", filters.kind);
   if (filters.ecosystem !== "all") params.set("ecosystem", filters.ecosystem);
   if (filters.category !== "all") params.set("category", filters.category);
@@ -398,7 +519,11 @@ export const incidentFeed: FeedIncident[] = buildIncidentFeed(
   categoryLinksSeed as CategoryLink[],
   industriesSeed as IndustryTag[],
   exposuresSeed as SecretExposure[],
+  briefsSeed as IncidentBrief[],
 );
+
+/** Every brief in the data file, including proposed ones. For review tooling and tests only. */
+export const allIncidentBriefs: readonly IncidentBrief[] = briefsSeed as IncidentBrief[];
 
 /** Every secret-exposure entry in the data file, including proposed ones. For review tooling and tests only. */
 export const allSecretExposures: readonly SecretExposure[] = exposuresSeed as SecretExposure[];

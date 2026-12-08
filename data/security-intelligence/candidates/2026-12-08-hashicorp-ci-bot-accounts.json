@@ -1,0 +1,134 @@
+{
+  "batch": "2026-12-08-hashicorp-ci-bot-accounts",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "Manual lead on 2026-12-08 from a RoseSecurity blog post about a HashiCorp automation account pushing probe branches. That post is a single-author analysis with no vendor confirmation, so it is not used as evidence. Searched for the original disclosure and independent analyses; Aikido Security's 7 December post is the original research. StepSecurity and SafeDep posts were loaded in full and agree on the core facts. Commit 28e1901 in hashicorp/vault (zz-probe-6518.yml, author hc-github-team-secure-vault-core) was checked on GitHub. No HashiCorp or IBM statement was found.",
+  "excludedFromIncidents": [
+    "RoseSecurity 'Hiding in Plain Sight' post (lead only; single-author commit reading, no vendor confirmation, superseded by Aikido's original disclosure)",
+    "News rewrites (GBHackers, Cybersecurity News, Cryptika, aggregator pages) that repeat Aikido without new evidence"
+  ],
+  "excludedReason": "Lead or secondary coverage that adds no evidence beyond the sources cited.",
+  "candidates": [
+    {
+      "incidentId": "incident:hashicorp-ci-bot-accounts-release-secrets-2026",
+      "title": "Compromised HashiCorp bot accounts push secret-stealing CI code to 12 repos; release-signing secrets appear exposed",
+      "incidentKind": "supply_chain",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Aikido Security",
+          "canonicalUrl": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-08T05:45:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "StepSecurity",
+          "canonicalUrl": "https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-08T05:45:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "SafeDep",
+          "canonicalUrl": "https://safedep.io/blog/hashicorp-ci-bot-secret-theft",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-08T05:45:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "GitHub (hashicorp/vault)",
+          "canonicalUrl": "https://github.com/hashicorp/vault/commit/28e1901a45b560c2086b9ce1c0ce621be87b8f4f",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-08T05:45:00Z",
+          "usageRights": "Public commit metadata; cite by URL. MPL/BUSL licensed repository content is not copied."
+        }
+      ],
+      "dedupeCheck": "No seed incident, candidate batch or open PR (checked #366, #368, #371) mentions HashiCorp or its bot accounts. Related but separate: the published wfx-loot GitHub CI stealer campaign (different accounts and payloads; no source links the two).",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:hashicorp-ci-bot-accounts-release-secrets-2026:1",
+          "statement": "Aikido reported that on 5 December 2026 two HashiCorp bot accounts, hc-github-team-secure-vault-core and hashibot-web, pushed branches and pull requests containing GitHub Actions workflows and Go test files that collected CI secrets and cloud identity tokens, with unsigned commits.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"
+        },
+        {
+          "id": "claim:hashicorp-ci-bot-accounts-release-secrets-2026:2",
+          "statement": "Aikido said run logs show credentials leaving the CI environments of terraform-provider-azurerm, vault, terraform-provider-google, terraform-provider-aws, dev-portal and packer, very likely also terraform-provider-hcp, and described release-signing keys, Signore signing credentials, an Artifactory token and a Terraform Registry sync token as appearing to have been taken.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"
+        },
+        {
+          "id": "claim:hashicorp-ci-bot-accounts-release-secrets-2026:3",
+          "statement": "Aikido reported that attempts to log in to HashiCorp's internal CI Vault failed and AWS rejected the enos role assumptions, so no Vault secrets were read.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"
+        },
+        {
+          "id": "claim:hashicorp-ci-bot-accounts-release-secrets-2026:4",
+          "statement": "As of its 7 December post, Aikido had found no malicious release on any default branch, release branch, release or production deploy of the developer site.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk"
+        },
+        {
+          "id": "claim:hashicorp-ci-bot-accounts-release-secrets-2026:5",
+          "statement": "StepSecurity reported the attacker changed technique six times in about 80 minutes, and that after GitHub held some runs for approval the attacker moved to payloads that wrote secrets to artifacts or encoded them in logs.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline"
+        },
+        {
+          "id": "claim:hashicorp-ci-bot-accounts-release-secrets-2026:6",
+          "statement": "SafeDep reported that in terraform-provider-google the attacker's workflows wrote Signore credentials, production and staging release keys and a Terraform Registry sync token into workflow artifacts, and that terraform-provider-azurerm PR #34090 and terraform-provider-hcp PR #1560 used a Go test init() function rather than a new workflow.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://safedep.io/blog/hashicorp-ci-bot-secret-theft"
+        },
+        {
+          "id": "claim:hashicorp-ci-bot-accounts-release-secrets-2026:7",
+          "statement": "Commit 28e1901 in hashicorp/vault, authored by hc-github-team-secure-vault-core with the message 'chore: add docs link check', adds .github/workflows/zz-probe-6518.yml, which requests a GitHub OIDC token for HashiCorp's CI Vault on a self-hosted runner and contains no link checking.",
+          "epistemicStatus": "observed",
+          "sourceUrl": "https://github.com/hashicorp/vault/commit/28e1901a45b560c2086b9ce1c0ce621be87b8f4f"
+        },
+        {
+          "id": "claim:hashicorp-ci-bot-accounts-release-secrets-2026:8",
+          "statement": "StepSecurity reported that as of 7 December 16:23 UTC neither HashiCorp nor IBM had publicly confirmed the incident, and it was unknown whether exposed credentials had been rotated.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Vendor confirmation needed: no HashiCorp or IBM statement, advisory or key-rotation notice found as of 2026-12-08. Aikido (original research) is the primary source; the affected company has not spoken.",
+        "Unknown: how the two bot accounts were compromised. No source discloses initial access.",
+        "Sources disagree on certainty: Aikido says logs show credentials leaving CI but describes most named secrets as 'appear to' be taken; StepSecurity deliberately did not read run logs or artifacts and does not confirm receipt; SafeDep says the attacker received secrets from vault, azurerm, go-discover and enos. Keep 'exposed' language until HashiCorp confirms.",
+        "Vault outcome detail differs slightly: Aikido reports logins failed; SafeDep reports the 14:28 OIDC login timed out from GitHub-hosted runners; StepSecurity says the self-hosted variant was cancelled in about 70 seconds. All agree no Vault secrets were read.",
+        "Affected run pages now return 404 per Aikido; evidence was captured via GitHub's API at the time of writing and cannot be rechecked from the run pages.",
+        "ATT&CK candidates for owner review (not added to attackMappings; needs pinned dataset): T1078 Valid Accounts (bot accounts, claim 1); T1036 Masquerading (workflow labeled as docs link check, claim 7); T1528 Steal Application Access Token (OIDC token requests, claims 1 and 7); T1552 Unsecured Credentials (secrets in CI environment, artifacts and logs, claims 2 and 6). Exfiltration technique left unmapped until a primary passage is pinned. T1195.002 not proposed: no tampered release is reported (claim 4).",
+        "Follow-up: recheck for a HashiCorp statement, credential rotation, or any release signed after 5 December before promotion."
+      ]
+    }
+  ]
+}
