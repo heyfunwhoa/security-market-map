@@ -45,6 +45,7 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "cyera-oasis", acquirer: "Cyera", acquirerVendorId: "cyera", target: "Oasis", targetVendorId: "oasis", announcedEventId: "evt-cyera-oasis", closedEventId: "evt-oasis-cyera", value: { amount: "$1B", detail: "Value stated by Cyera at close", sourceId: "src-cyera-oasis-close" } },
   { id: "cisco-astrix", acquirer: "Cisco", acquirerVendorId: "cisco", target: "Astrix", targetVendorId: "astrix", announcedEventId: "evt-astrix-cisco-intent", closedEventId: "evt-astrix-cisco-close" },
   { id: "sailpoint-entro", acquirer: "SailPoint", acquirerVendorId: "sailpoint", target: "Entro", targetVendorId: "entro", announcedEventId: "evt-entro-intent", closedEventId: "evt-entro-close" },
+  { id: "silverfort-fabrix", acquirer: "Silverfort", acquirerVendorId: "silverfort", target: "Fabrix Security", announcedEventId: "evt-vf-silverfort-fabrix", closeNotStated: true },
   { id: "panw-koi", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Koi", announcedEventId: "evt-ae-koi-intent", closedEventId: "evt-ae-koi-close" },
   { id: "s1-prompt-security", acquirer: "SentinelOne", acquirerVendorId: "sentinelone", target: "Prompt Security", targetProductId: "sentinelone-prompt-security", announcedEventId: "evt-s1-prompt-agree", closeNotStated: true },
   { id: "panw-protect-ai", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Protect AI", targetProductId: "protect-ai-guardian", announcedEventId: "evt-panw-protect-ai-agree", closedEventId: "evt-panw-protect-ai-close" },

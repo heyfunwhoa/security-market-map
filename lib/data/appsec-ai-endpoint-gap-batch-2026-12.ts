@@ -117,7 +117,7 @@ export const gapBatchVendors: Vendor[] = [
     positioning: "Based in Dallas, Texas, United States. Mobile security vendor: mobile threat defense for devices and an app protection suite for testing, shielding and runtime protection of iOS and Android apps. Owner: Liberty Strategic Capital (about $525M, announced Mar 2022; SoftBank Corp. remains a minority investor).",
     primaryCategoryIds: ["mobile-app-security"],
     adjacentCategoryIds: ["endpoint-security", "app-runtime"],
-    openQuestions: ["Founding year not confirmed.", "Company facts come mainly from Mandos and CybersecTools directory pages, gathered with an automated extraction pass; check against the vendor before promoting."],
+    openQuestions: ["Founding year not confirmed.", "Key company facts checked against the vendor's own pages on 2026-12-07; see vendor-verification-2026-12.ts."],
   }),
   vendor({
     id: "promon",
@@ -348,7 +348,7 @@ export const gapBatchVendors: Vendor[] = [
     positioning: "Based in Orlando, United States, founded 2017. Zero trust endpoint platform built on application allowlisting, with storage, network, privilege and detection modules.",
     primaryCategoryIds: ["endpoint-control"],
     adjacentCategoryIds: ["endpoint-security", "pam"],
-    openQuestions: ["Company facts come mainly from Mandos and CybersecTools directory pages, gathered with an automated extraction pass; check against the vendor before promoting."],
+    openQuestions: ["Key company facts checked against the vendor's own pages on 2026-12-07; see vendor-verification-2026-12.ts."],
   }),
   vendor({
     id: "defensx",
@@ -388,7 +388,7 @@ export const gapBatchVendors: Vendor[] = [
     positioning: "Based in Austin, United States, founded 2021. Anti-ransomware platform that detects, blocks and recovers from ransomware on endpoints alongside existing EDR.",
     primaryCategoryIds: ["endpoint-security"],
     adjacentCategoryIds: ["cyber-recovery"],
-    openQuestions: ["Company facts come mainly from Mandos and CybersecTools directory pages, gathered with an automated extraction pass; check against the vendor before promoting."],
+    openQuestions: ["Key company facts checked against the vendor's own pages on 2026-12-07; see vendor-verification-2026-12.ts."],
   }),
   vendor({
     id: "sophos",
@@ -548,7 +548,7 @@ export const gapBatchVendors: Vendor[] = [
     positioning: "Based in Tel Aviv, Israel, founded 2022. Runtime application security: an eBPF sensor inspects running applications at function and syscall level to find exploitable open-source flaws, detect attacks and block exploits in the kernel, including in AI applications and agents.",
     primaryCategoryIds: ["app-runtime"],
     adjacentCategoryIds: ["sca", "cloud-detection", "ai-application-security"],
-    openQuestions: ["Company facts come mainly from Mandos and CybersecTools directory pages, gathered with an automated extraction pass; check against the vendor before promoting."],
+    openQuestions: ["Key company facts checked against the vendor's own pages on 2026-12-07; see vendor-verification-2026-12.ts."],
   }),
   vendor({
     id: "wabbi",
@@ -1647,7 +1647,7 @@ export const gapBatchProducts: Product[] = [
 export const gapBatchSources: Source[] = [
   src({
     id: "src-gb-depthfirst-1",
-    title: "depthfirst.com — Depthfirst (series-b-announcement)",
+    title: "Depthfirst — series b announcement",
     url: "https://depthfirst.com/post/series-b-announcement",
     publisher: "depthfirst.com",
     sourceType: "vendor_marketing",
@@ -1657,7 +1657,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-depthfirst-2",
-    title: "Mandos — Depthfirst (fastest-growing-application-security-companies)",
+    title: "Mandos — Pacesetters Q3 2026 ranking",
     url: "https://mandos.io/pacesetters/fastest-growing-application-security-companies",
     publisher: "Mandos",
     sourceType: "review",
@@ -1667,7 +1667,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-cytix-1",
-    title: "CybersecTools — Cytix (cytix)",
+    title: "CybersecTools — Cytix listing",
     url: "https://cybersectools.com/tools/cytix",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -1677,7 +1677,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-shared-mandos-fastest-growing-application-security-companies",
-    title: "Mandos — Cytix (fastest-growing-application-security-companies)",
+    title: "Mandos — Pacesetters Q3 2026 ranking",
     url: "https://mandos.io/pacesetters/fastest-growing-application-security-companies",
     publisher: "Mandos",
     sourceType: "review",
@@ -1687,7 +1687,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-cloudsmith-1",
-    title: "cloudsmith.com — Cloudsmith (series-a2-announcement)",
+    title: "Cloudsmith — series a2 announcement",
     url: "https://cloudsmith.com/company/press/series-a2-announcement",
     publisher: "cloudsmith.com",
     sourceType: "vendor_marketing",
@@ -1697,7 +1697,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-qodo-1",
-    title: "qodo.ai — Qodo",
+    title: "Qodo — homepage",
     url: "https://www.qodo.ai/",
     publisher: "qodo.ai",
     sourceType: "vendor_marketing",
@@ -1707,7 +1707,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-labrador-labs-1",
-    title: "Mandos — Labrador Labs (labrador-labs)",
+    title: "Mandos — Labrador Labs company profile",
     url: "https://mandos.io/data/companies/labrador-labs",
     publisher: "Mandos",
     sourceType: "review",
@@ -1717,7 +1717,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-labrador-labs-2",
-    title: "labradorlabs.ai — Labrador Labs (about-us)",
+    title: "Labrador Labs — about us",
     url: "https://labradorlabs.ai/company/about-us/",
     publisher: "labradorlabs.ai",
     sourceType: "vendor_marketing",
@@ -1727,7 +1727,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-secure-code-warrior-1",
-    title: "securecodewarrior.com — Secure Code Warrior (secure-code-warrior-ushers-in-next-era-in-developer-driven-security-with-50m-series-c-funding-round)",
+    title: "Secure Code Warrior — secure code warrior ushers in next era in developer driven security with 50m ser",
     url: "https://www.securecodewarrior.com/news-articles/secure-code-warrior-ushers-in-next-era-in-developer-driven-security-with-50m-series-c-funding-round",
     publisher: "securecodewarrior.com",
     sourceType: "vendor_marketing",
@@ -1737,7 +1737,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-secure-code-warrior-2",
-    title: "CybersecTools — Secure Code Warrior (best-application-security-solutions)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/shortlists/best-application-security-solutions",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -1747,7 +1747,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-runsafe-security-1",
-    title: "runsafesecurity.com — RunSafe Security (runsafe-security-raises-12-million-in-series-b-funding-led-by-critical-ventures-and-sinewave-venture-partners)",
+    title: "RunSafe Security — runsafe security raises 12 million in series b funding led by critical ventures ",
     url: "https://runsafesecurity.com/press-releases/runsafe-security-raises-12-million-in-series-b-funding-led-by-critical-ventures-and-sinewave-venture-partners/",
     publisher: "runsafesecurity.com",
     sourceType: "vendor_marketing",
@@ -1757,7 +1757,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-runsafe-security-2",
-    title: "CybersecTools — RunSafe Security (best-application-security-solutions)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/shortlists/best-application-security-solutions",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -1767,7 +1767,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-nullify-1",
-    title: "CybersecTools — Nullify (nullify)",
+    title: "CybersecTools — Nullify listing",
     url: "https://cybersectools.com/tools/nullify",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -1777,7 +1777,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-nullify-2",
-    title: "securityweek.com — Nullify (nullify-secures-12-5-million-in-seed-funding-for-cybersecurity-ai-workforce)",
+    title: "securityweek.com — coverage of Nullify",
     url: "https://www.securityweek.com/nullify-secures-12-5-million-in-seed-funding-for-cybersecurity-ai-workforce/",
     publisher: "securityweek.com",
     sourceType: "news",
@@ -1787,7 +1787,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-zimperium-1",
-    title: "zimperium.com — Zimperium (zimperium-acquired-by-liberty-strategic-capital)",
+    title: "Zimperium — zimperium acquired by liberty strategic capital",
     url: "https://zimperium.com/resources/press-releases/zimperium-acquired-by-liberty-strategic-capital",
     publisher: "zimperium.com",
     sourceType: "vendor_marketing",
@@ -1797,7 +1797,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-zimperium-2",
-    title: "zimperium.com — Zimperium (maps)",
+    title: "Zimperium — maps",
     url: "https://zimperium.com/maps",
     publisher: "zimperium.com",
     sourceType: "vendor_marketing",
@@ -1807,7 +1807,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-promon-1",
-    title: "Mandos — Promon (promon-as)",
+    title: "Mandos — Promon company profile",
     url: "https://mandos.io/data/companies/promon-as",
     publisher: "Mandos",
     sourceType: "review",
@@ -1817,7 +1817,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-promon-2",
-    title: "CybersecTools — Promon (best-mobile-app-security-solutions)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/shortlists/best-mobile-app-security-solutions",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -1827,7 +1827,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-nowsecure-1",
-    title: "nowsecure.com — NowSecure (company)",
+    title: "NowSecure — company",
     url: "https://www.nowsecure.com/company/",
     publisher: "nowsecure.com",
     sourceType: "vendor_marketing",
@@ -1837,7 +1837,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-nowsecure-2",
-    title: "CybersecTools — NowSecure (best-mobile-app-security-solutions)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/shortlists/best-mobile-app-security-solutions",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -1847,7 +1847,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-guardsquare-1",
-    title: "Mandos — Guardsquare (guardsquare)",
+    title: "Mandos — Guardsquare company profile",
     url: "https://mandos.io/data/companies/guardsquare",
     publisher: "Mandos",
     sourceType: "review",
@@ -1857,7 +1857,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-guardsquare-2",
-    title: "guardsquare.com — Guardsquare",
+    title: "Guardsquare — homepage",
     url: "https://www.guardsquare.com/",
     publisher: "guardsquare.com",
     sourceType: "vendor_marketing",
@@ -1867,7 +1867,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-appdome-1",
-    title: "appdome.com — Appdome (about)",
+    title: "Appdome — about",
     url: "https://www.appdome.com/about/",
     publisher: "appdome.com",
     sourceType: "vendor_marketing",
@@ -1877,7 +1877,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-appdome-2",
-    title: "CybersecTools — Appdome (best-mobile-app-security-solutions)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/shortlists/best-mobile-app-security-solutions",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -1887,7 +1887,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-appknox-1",
-    title: "CybersecTools — Appknox (appknox)",
+    title: "CybersecTools — Appknox listing",
     url: "https://cybersectools.com/companies/appknox",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -1897,7 +1897,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-appknox-2",
-    title: "appknox.com — Appknox (about-us)",
+    title: "Appknox — about us",
     url: "https://www.appknox.com/about-us",
     publisher: "appknox.com",
     sourceType: "vendor_marketing",
@@ -1907,7 +1907,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-data-theorem-1",
-    title: "Mandos — Data Theorem (data-theorem)",
+    title: "Mandos — Data Theorem company profile",
     url: "https://mandos.io/data/companies/data-theorem",
     publisher: "Mandos",
     sourceType: "review",
@@ -1917,7 +1917,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-data-theorem-2",
-    title: "datatheorem.com — Data Theorem",
+    title: "Data Theorem — homepage",
     url: "https://www.datatheorem.com/",
     publisher: "datatheorem.com",
     sourceType: "vendor_marketing",
@@ -1927,7 +1927,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-mobb-1",
-    title: "mobb.ai — Mobb (about-us)",
+    title: "Mobb — about us",
     url: "https://mobb.ai/about-us",
     publisher: "mobb.ai",
     sourceType: "vendor_marketing",
@@ -1937,7 +1937,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-corridor-1",
-    title: "corridor.dev — Corridor (about)",
+    title: "Corridor — about",
     url: "https://corridor.dev/about/",
     publisher: "corridor.dev",
     sourceType: "vendor_marketing",
@@ -1947,7 +1947,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-corridor-2",
-    title: "CybersecTools — Corridor (corridor)",
+    title: "CybersecTools — Corridor listing",
     url: "https://cybersectools.com/tools/corridor",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -1957,7 +1957,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-aim-intelligence-1",
-    title: "Mandos — AIM Intelligence (aim-intelligence)",
+    title: "Mandos — AIM Intelligence company profile",
     url: "https://mandos.io/data/companies/aim-intelligence",
     publisher: "Mandos",
     sourceType: "review",
@@ -1967,7 +1967,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-aim-intelligence-2",
-    title: "aim-intelligence.com — AIM Intelligence",
+    title: "AIM Intelligence — homepage",
     url: "https://www.aim-intelligence.com/",
     publisher: "aim-intelligence.com",
     sourceType: "vendor_marketing",
@@ -1977,7 +1977,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-alice-1",
-    title: "Mandos — Alice (alice)",
+    title: "Mandos — Alice company profile",
     url: "https://mandos.io/data/companies/alice",
     publisher: "Mandos",
     sourceType: "review",
@@ -1987,7 +1987,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-alice-2",
-    title: "alice.io — Alice",
+    title: "Alice — homepage",
     url: "https://www.alice.io/",
     publisher: "alice.io",
     sourceType: "vendor_marketing",
@@ -1997,7 +1997,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-gray-swan-1",
-    title: "Mandos — Gray Swan (gray-swan)",
+    title: "Mandos — Gray Swan company profile",
     url: "https://mandos.io/data/companies/gray-swan",
     publisher: "Mandos",
     sourceType: "review",
@@ -2007,7 +2007,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-gray-swan-2",
-    title: "technical.ly — Gray Swan (gray-swan-ai-security-40m-series-a)",
+    title: "technical.ly — coverage of Gray Swan",
     url: "https://technical.ly/entrepreneurship/gray-swan-ai-security-40m-series-a/",
     publisher: "technical.ly",
     sourceType: "news",
@@ -2017,7 +2017,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-opsin-1",
-    title: "Mandos — Opsin (opsin)",
+    title: "Mandos — Opsin company profile",
     url: "https://mandos.io/data/companies/opsin",
     publisher: "Mandos",
     sourceType: "review",
@@ -2027,7 +2027,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-opsin-2",
-    title: "opsinsecurity.com — Opsin (about)",
+    title: "Opsin — about",
     url: "https://www.opsinsecurity.com/about",
     publisher: "opsinsecurity.com",
     sourceType: "vendor_marketing",
@@ -2037,7 +2037,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-aurascape-1",
-    title: "Mandos — Aurascape (aurascape)",
+    title: "Mandos — Aurascape company profile",
     url: "https://mandos.io/data/companies/aurascape",
     publisher: "Mandos",
     sourceType: "review",
@@ -2047,7 +2047,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-aurascape-2",
-    title: "CybersecTools — Aurascape (best-ai-spm-solutions)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/shortlists/best-ai-spm-solutions",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2057,7 +2057,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-deepkeep-1",
-    title: "Mandos — DeepKeep (deepkeep)",
+    title: "Mandos — DeepKeep company profile",
     url: "https://mandos.io/data/companies/deepkeep",
     publisher: "Mandos",
     sourceType: "review",
@@ -2067,7 +2067,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-deepkeep-2",
-    title: "deepkeep.ai — DeepKeep",
+    title: "DeepKeep — homepage",
     url: "https://www.deepkeep.ai/",
     publisher: "deepkeep.ai",
     sourceType: "vendor_marketing",
@@ -2077,7 +2077,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-repello-ai-1",
-    title: "Mandos — Repello AI (repello-ai)",
+    title: "Mandos — Repello AI company profile",
     url: "https://mandos.io/data/companies/repello-ai",
     publisher: "Mandos",
     sourceType: "review",
@@ -2087,7 +2087,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-repello-ai-2",
-    title: "repello.ai — Repello AI (about-us)",
+    title: "Repello AI — about us",
     url: "https://repello.ai/about-us",
     publisher: "repello.ai",
     sourceType: "vendor_marketing",
@@ -2097,7 +2097,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-aona-ai-1",
-    title: "Mandos — Aona AI (aona-ai)",
+    title: "Mandos — Aona AI company profile",
     url: "https://mandos.io/data/companies/aona-ai",
     publisher: "Mandos",
     sourceType: "review",
@@ -2107,7 +2107,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-aona-ai-2",
-    title: "aona.ai — Aona AI (about)",
+    title: "Aona AI — about",
     url: "https://aona.ai/about/",
     publisher: "aona.ai",
     sourceType: "vendor_marketing",
@@ -2117,7 +2117,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-reach-security-1",
-    title: "Mandos — Reach Security (reach-security)",
+    title: "Mandos — Reach Security company profile",
     url: "https://mandos.io/data/companies/reach-security",
     publisher: "Mandos",
     sourceType: "review",
@@ -2127,7 +2127,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-reach-security-2",
-    title: "globenewswire.com — Reach Security (reach-security-raises-more-than-50m-series-b-to-stop-ai-powered-attacks-by-autonomously-closing-the-gaps-they-target.html)",
+    title: "Reach Security press release (globenewswire.com)",
     url: "https://www.globenewswire.com/news-release/2026/10/13/3379991/0/en/reach-security-raises-more-than-50m-series-b-to-stop-ai-powered-attacks-by-autonomously-closing-the-gaps-they-target.html",
     publisher: "globenewswire.com",
     sourceType: "press_release",
@@ -2137,7 +2137,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-mindgard-1",
-    title: "mindgard.ai — Mindgard (about)",
+    title: "Mindgard — about",
     url: "https://mindgard.ai/about",
     publisher: "mindgard.ai",
     sourceType: "vendor_marketing",
@@ -2147,7 +2147,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-mindgard-2",
-    title: "securityweek.com — Mindgard (mindgard-raises-30-million-to-protect-ai-systems)",
+    title: "securityweek.com — coverage of Mindgard",
     url: "https://www.securityweek.com/mindgard-raises-30-million-to-protect-ai-systems/",
     publisher: "securityweek.com",
     sourceType: "news",
@@ -2157,7 +2157,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-protect-ai-1",
-    title: "Mandos — Protect AI (protect-ai)",
+    title: "Mandos — Protect AI company profile",
     url: "https://mandos.io/data/companies/protect-ai",
     publisher: "Mandos",
     sourceType: "review",
@@ -2167,7 +2167,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-protect-ai-2",
-    title: "investors.paloaltonetworks.com — Protect AI (palo-alto-networks-completes-acquisition-protect-ai)",
+    title: "Protect AI press release (investors.paloaltonetworks.com)",
     url: "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-completes-acquisition-protect-ai",
     publisher: "investors.paloaltonetworks.com",
     sourceType: "press_release",
@@ -2177,7 +2177,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-remedio-1",
-    title: "Mandos — Remedio (remedio)",
+    title: "Mandos — Remedio company profile",
     url: "https://mandos.io/data/companies/remedio",
     publisher: "Mandos",
     sourceType: "review",
@@ -2187,7 +2187,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-remedio-2",
-    title: "securityweek.com — Remedio (endpoint-security-firm-remedio-raises-65-million-in-first-funding-round)",
+    title: "securityweek.com — coverage of Remedio",
     url: "https://securityweek.com/endpoint-security-firm-remedio-raises-65-million-in-first-funding-round/",
     publisher: "securityweek.com",
     sourceType: "news",
@@ -2197,7 +2197,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-nucleon-security-1",
-    title: "Mandos — Nucleon Security (nucleon-security)",
+    title: "Mandos — Nucleon Security company profile",
     url: "https://mandos.io/data/companies/nucleon-security",
     publisher: "Mandos",
     sourceType: "review",
@@ -2207,7 +2207,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-nucleon-security-2",
-    title: "nucleon-security.com — Nucleon Security (nucleon_security_raises_3m_euro_to_accelerate_expansion_and_industrialize_its_zero_trust_ai)",
+    title: "Nucleon Security — nucleon_security_raises_3m_euro_to_accelerate_expansion_and_industrialize_its_ze",
     url: "https://nucleon-security.com/en/press/nucleon_security_raises_3m_euro_to_accelerate_expansion_and_industrialize_its_zero_trust_ai",
     publisher: "nucleon-security.com",
     sourceType: "vendor_marketing",
@@ -2217,7 +2217,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-1stprotect-1",
-    title: "securityweek.com — 1stProtect.ai (1stprotect-emerges-from-stealth-with-20-million-in-funding)",
+    title: "securityweek.com — coverage of 1stProtect.ai",
     url: "https://www.securityweek.com/1stprotect-emerges-from-stealth-with-20-million-in-funding/",
     publisher: "securityweek.com",
     sourceType: "news",
@@ -2227,7 +2227,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-1stprotect-2",
-    title: "Mandos — 1stProtect.ai (1stprotectai)",
+    title: "Mandos — 1stProtect.ai company profile",
     url: "https://mandos.io/data/companies/1stprotectai",
     publisher: "Mandos",
     sourceType: "review",
@@ -2237,7 +2237,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-threatlocker-1",
-    title: "threatlocker.com — ThreatLocker (threatlocker-secures-190-million-in-series-f-funding-to-drive-product-innovation-and-global-expansion)",
+    title: "ThreatLocker — threatlocker secures 190 million in series f funding to drive product innovation",
     url: "https://www.threatlocker.com/press-release/threatlocker-secures-190-million-in-series-f-funding-to-drive-product-innovation-and-global-expansion",
     publisher: "threatlocker.com",
     sourceType: "vendor_marketing",
@@ -2247,7 +2247,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-threatlocker-2",
-    title: "Mandos — ThreatLocker (threatlocker)",
+    title: "Mandos — ThreatLocker company profile",
     url: "https://mandos.io/data/companies/threatlocker",
     publisher: "Mandos",
     sourceType: "review",
@@ -2257,7 +2257,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-defensx-1",
-    title: "Mandos — DefensX (defensx)",
+    title: "Mandos — DefensX company profile",
     url: "https://mandos.io/data/companies/defensx",
     publisher: "Mandos",
     sourceType: "review",
@@ -2267,7 +2267,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-defensx-2",
-    title: "CybersecTools — DefensX (defensx)",
+    title: "CybersecTools — DefensX listing",
     url: "https://cybersectools.com/companies/defensx",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2277,7 +2277,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-iverify-1",
-    title: "Mandos — iVerify (iverify)",
+    title: "Mandos — iVerify company profile",
     url: "https://mandos.io/data/companies/iverify",
     publisher: "Mandos",
     sourceType: "review",
@@ -2287,7 +2287,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-iverify-2",
-    title: "CybersecTools — iVerify (iverify)",
+    title: "CybersecTools — iVerify listing",
     url: "https://cybersectools.com/companies/iverify",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2297,7 +2297,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-bitdefender-1",
-    title: "Mandos — Bitdefender (bitdefender)",
+    title: "Mandos — Bitdefender company profile",
     url: "https://mandos.io/data/companies/bitdefender",
     publisher: "Mandos",
     sourceType: "review",
@@ -2307,7 +2307,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-bitdefender-2",
-    title: "CybersecTools — Bitdefender (bitdefender)",
+    title: "CybersecTools — Bitdefender listing",
     url: "https://cybersectools.com/companies/bitdefender",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2317,7 +2317,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-halcyon-1",
-    title: "halcyon.ai — Halcyon (halcyon-closes-100m-series-c-funding-round-at-1-billion-valuation-to-protect-society-from-ransomware-disruption)",
+    title: "Halcyon — halcyon closes 100m series c funding round at 1 billion valuation to protect soc",
     url: "https://www.halcyon.ai/press/halcyon-closes-100m-series-c-funding-round-at-1-billion-valuation-to-protect-society-from-ransomware-disruption",
     publisher: "halcyon.ai",
     sourceType: "vendor_marketing",
@@ -2327,7 +2327,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-halcyon-2",
-    title: "Mandos — Halcyon (halcyon)",
+    title: "Mandos — Halcyon company profile",
     url: "https://mandos.io/data/companies/halcyon",
     publisher: "Mandos",
     sourceType: "review",
@@ -2337,7 +2337,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-halcyon-3",
-    title: "CybersecTools — Halcyon (halcyon)",
+    title: "CybersecTools — Halcyon listing",
     url: "https://cybersectools.com/companies/halcyon",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2347,7 +2347,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-sophos-1",
-    title: "Mandos — Sophos (sophos)",
+    title: "Mandos — Sophos company profile",
     url: "https://mandos.io/data/companies/sophos",
     publisher: "Mandos",
     sourceType: "review",
@@ -2357,7 +2357,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-sophos-2",
-    title: "thomabravo.com — Sophos (sophos-announces-completion-of-take-private-acquisition-by-thoma-bravo)",
+    title: "Sophos press release (thomabravo.com)",
     url: "https://www.thomabravo.com/press-releases/sophos-announces-completion-of-take-private-acquisition-by-thoma-bravo",
     publisher: "thomabravo.com",
     sourceType: "press_release",
@@ -2367,7 +2367,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-tanium-1",
-    title: "Mandos — Tanium (tanium)",
+    title: "Mandos — Tanium company profile",
     url: "https://mandos.io/data/companies/tanium",
     publisher: "Mandos",
     sourceType: "review",
@@ -2377,7 +2377,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-tanium-2",
-    title: "CybersecTools — Tanium (best-edr-solutions)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/shortlists/best-edr-solutions",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2387,7 +2387,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-kaseya-1",
-    title: "Mandos — Kaseya (kaseya)",
+    title: "Mandos — Kaseya company profile",
     url: "https://mandos.io/data/companies/kaseya",
     publisher: "Mandos",
     sourceType: "review",
@@ -2397,7 +2397,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-kaseya-2",
-    title: "CybersecTools — Kaseya (best-edr-solutions)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/shortlists/best-edr-solutions",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2407,7 +2407,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-watchguard-1",
-    title: "Mandos — WatchGuard (watchguard)",
+    title: "Mandos — WatchGuard company profile",
     url: "https://mandos.io/data/companies/watchguard",
     publisher: "Mandos",
     sourceType: "review",
@@ -2417,7 +2417,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-watchguard-2",
-    title: "CybersecTools — WatchGuard (best-edr-solutions)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/shortlists/best-edr-solutions",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2427,7 +2427,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-iru-1",
-    title: "iru.com — Iru (about)",
+    title: "Iru — about",
     url: "https://www.iru.com/company/about",
     publisher: "iru.com",
     sourceType: "vendor_marketing",
@@ -2437,7 +2437,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-iru-2",
-    title: "Mandos — Iru (iru)",
+    title: "Mandos — Iru company profile",
     url: "https://mandos.io/data/companies/iru",
     publisher: "Mandos",
     sourceType: "review",
@@ -2447,7 +2447,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-huntress-1",
-    title: "huntress.com — Huntress (series-d)",
+    title: "Huntress — series d",
     url: "https://www.huntress.com/company/series-d",
     publisher: "huntress.com",
     sourceType: "vendor_marketing",
@@ -2457,7 +2457,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-huntress-2",
-    title: "Mandos — Huntress (huntress)",
+    title: "Mandos — Huntress company profile",
     url: "https://mandos.io/data/companies/huntress",
     publisher: "Mandos",
     sourceType: "review",
@@ -2467,7 +2467,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-eset-1",
-    title: "eset.com — ESET (about)",
+    title: "ESET — about",
     url: "https://www.eset.com/int/about/",
     publisher: "eset.com",
     sourceType: "vendor_marketing",
@@ -2477,7 +2477,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-eset-2",
-    title: "Mandos — ESET (eset)",
+    title: "Mandos — ESET company profile",
     url: "https://mandos.io/data/companies/eset",
     publisher: "Mandos",
     sourceType: "review",
@@ -2487,7 +2487,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-trellix-1",
-    title: "trellix.com — Trellix (about)",
+    title: "Trellix — about",
     url: "https://www.trellix.com/about/",
     publisher: "trellix.com",
     sourceType: "vendor_marketing",
@@ -2497,7 +2497,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-trellix-2",
-    title: "Mandos — Trellix (trellix)",
+    title: "Mandos — Trellix company profile",
     url: "https://mandos.io/data/companies/trellix",
     publisher: "Mandos",
     sourceType: "review",
@@ -2507,7 +2507,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-karambit-ai-1",
-    title: "karambit.ai — Karambit.AI (our-product)",
+    title: "Karambit.AI — our product",
     url: "https://karambit.ai/our-product",
     publisher: "karambit.ai",
     sourceType: "vendor_marketing",
@@ -2517,7 +2517,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-karambit-ai-2",
-    title: "fintech.global — Karambit.AI (karambit-ai-collects-grant-to-help-protect-software-supply-chains)",
+    title: "fintech.global — coverage of Karambit.AI",
     url: "https://fintech.global/2023/02/21/karambit-ai-collects-grant-to-help-protect-software-supply-chains/",
     publisher: "fintech.global",
     sourceType: "news",
@@ -2527,7 +2527,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-exein-1",
-    title: "exein.io — Exein (exein-raises-eu15m-in-series-b-funding-as-it-sets-global-standard-for-embedded-cybersecurity)",
+    title: "Exein — exein raises eu15m in series b funding as it sets global standard for embedded c",
     url: "https://www.exein.io/blog/exein-raises-eu15m-in-series-b-funding-as-it-sets-global-standard-for-embedded-cybersecurity",
     publisher: "exein.io",
     sourceType: "vendor_marketing",
@@ -2537,7 +2537,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-exein-2",
-    title: "exein.io — Exein",
+    title: "Exein — homepage",
     url: "https://www.exein.io/",
     publisher: "exein.io",
     sourceType: "vendor_marketing",
@@ -2547,7 +2547,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-sternum-1",
-    title: "techcrunch.com — Sternum (cybersecurity-startup-sternum-raises-27m-to-immunize-iot-devices)",
+    title: "techcrunch.com — coverage of Sternum",
     url: "https://techcrunch.com/2021/09/23/cybersecurity-startup-sternum-raises-27m-to-immunize-iot-devices/",
     publisher: "techcrunch.com",
     sourceType: "news",
@@ -2557,7 +2557,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-sternum-2",
-    title: "CybersecTools — Sternum (sternum-runtime-protection-vs-sternum-iot-security-and-observability-platform)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/compare/sternum-runtime-protection-vs-sternum-iot-security-and-observability-platform",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2567,7 +2567,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-whitespots-1",
-    title: "whitespots.io — Whitespots",
+    title: "Whitespots — homepage",
     url: "https://whitespots.io/",
     publisher: "whitespots.io",
     sourceType: "vendor_marketing",
@@ -2577,7 +2577,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-preemptive-1",
-    title: "preemptive.com — PreEmptive",
+    title: "PreEmptive — homepage",
     url: "https://www.preemptive.com/",
     publisher: "preemptive.com",
     sourceType: "vendor_marketing",
@@ -2587,7 +2587,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-boostsecurity-1",
-    title: "Mandos — BoostSecurity (boostsecurity)",
+    title: "Mandos — BoostSecurity company profile",
     url: "https://mandos.io/data/companies/boostsecurity",
     publisher: "Mandos",
     sourceType: "review",
@@ -2597,7 +2597,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-boostsecurity-2",
-    title: "boostsecurity.io — BoostSecurity (boostsecurity-raises-12m-in-seed-funding)",
+    title: "BoostSecurity — boostsecurity raises 12m in seed funding",
     url: "https://boostsecurity.io/blog/boostsecurity-raises-12m-in-seed-funding",
     publisher: "boostsecurity.io",
     sourceType: "vendor_marketing",
@@ -2607,7 +2607,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-lookout-1",
-    title: "lookout.com — Lookout (andreessen-horowitz-investment)",
+    title: "Lookout — andreessen horowitz investment",
     url: "https://www.lookout.com/news-release/andreessen-horowitz-investment",
     publisher: "lookout.com",
     sourceType: "vendor_marketing",
@@ -2617,7 +2617,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-lookout-2",
-    title: "tracxn.com — Lookout (__LqisQasfRwSKHrrhZEWhQTPJGkV7HIdj1_iOHflmKaY)",
+    title: "tracxn.com — coverage of Lookout",
     url: "https://tracxn.com/d/companies/lookout/__LqisQasfRwSKHrrhZEWhQTPJGkV7HIdj1_iOHflmKaY",
     publisher: "tracxn.com",
     sourceType: "news",
@@ -2627,7 +2627,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-oligo-security-1",
-    title: "businesswire.com — Oligo Security (Oligo-Security-Raises-50M-Series-B-to-Redefine-Security-for-Modern-Applications)",
+    title: "Oligo Security press release (businesswire.com)",
     url: "https://www.businesswire.com/news/home/20250129117162/en/Oligo-Security-Raises-50M-Series-B-to-Redefine-Security-for-Modern-Applications",
     publisher: "businesswire.com",
     sourceType: "press_release",
@@ -2637,7 +2637,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-oligo-security-2",
-    title: "oligo.security — Oligo Security",
+    title: "Oligo Security — homepage",
     url: "https://www.oligo.security/",
     publisher: "oligo.security",
     sourceType: "vendor_marketing",
@@ -2647,7 +2647,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-oligo-security-3",
-    title: "securityweek.com — Oligo Security (oligo-raises-60-million-for-runtime-security)",
+    title: "securityweek.com — coverage of Oligo Security",
     url: "https://www.securityweek.com/oligo-raises-60-million-for-runtime-security/",
     publisher: "securityweek.com",
     sourceType: "news",
@@ -2657,7 +2657,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-oligo-security-4",
-    title: "Mandos — Oligo Security (oligo-security)",
+    title: "Mandos — Oligo Security company profile",
     url: "https://mandos.io/data/companies/oligo-security",
     publisher: "Mandos",
     sourceType: "review",
@@ -2667,7 +2667,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-wabbi-1",
-    title: "Mandos — Wabbi (wabbi)",
+    title: "Mandos — Wabbi company profile",
     url: "https://mandos.io/data/companies/wabbi",
     publisher: "Mandos",
     sourceType: "review",
@@ -2677,7 +2677,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-hydrox-ai-1",
-    title: "Mandos — HydroX AI (hydrox-ai)",
+    title: "Mandos — HydroX AI company profile",
     url: "https://mandos.io/data/companies/hydrox-ai",
     publisher: "Mandos",
     sourceType: "review",
@@ -2687,7 +2687,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-hydrox-ai-2",
-    title: "hydrox.ai — HydroX AI",
+    title: "HydroX AI — homepage",
     url: "https://hydrox.ai/",
     publisher: "hydrox.ai",
     sourceType: "vendor_marketing",
@@ -2697,7 +2697,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-testsavant-1",
-    title: "Mandos — TestSavant (testsavant)",
+    title: "Mandos — TestSavant company profile",
     url: "https://mandos.io/data/companies/testsavant",
     publisher: "Mandos",
     sourceType: "review",
@@ -2707,7 +2707,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-testsavant-2",
-    title: "testsavant.ai — TestSavant",
+    title: "TestSavant — homepage",
     url: "https://testsavant.ai/",
     publisher: "testsavant.ai",
     sourceType: "vendor_marketing",
@@ -2717,7 +2717,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-giskard-1",
-    title: "Mandos — Giskard (giskard)",
+    title: "Mandos — Giskard company profile",
     url: "https://mandos.io/data/companies/giskard",
     publisher: "Mandos",
     sourceType: "review",
@@ -2727,7 +2727,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-giskard-2",
-    title: "giskard.ai — Giskard (about)",
+    title: "Giskard — about",
     url: "https://giskard.ai/about",
     publisher: "giskard.ai",
     sourceType: "vendor_marketing",
@@ -2737,7 +2737,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-botaris-1",
-    title: "Mandos — BotAris (botaris)",
+    title: "Mandos — BotAris company profile",
     url: "https://mandos.io/data/companies/botaris",
     publisher: "Mandos",
     sourceType: "review",
@@ -2747,7 +2747,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-botaris-2",
-    title: "CybersecTools — BotAris (bay-security-agentic-endpoint-security)",
+    title: "CybersecTools — shortlist or comparison page",
     url: "https://cybersectools.com/alternatives/bay-security-agentic-endpoint-security",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2757,7 +2757,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-nestria-ai-1",
-    title: "Mandos — Nestria AI (nestria-ai)",
+    title: "Mandos — Nestria AI company profile",
     url: "https://mandos.io/data/companies/nestria-ai",
     publisher: "Mandos",
     sourceType: "review",
@@ -2767,7 +2767,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-nestria-ai-2",
-    title: "nestria.ai — Nestria AI",
+    title: "Nestria AI — homepage",
     url: "https://nestria.ai/",
     publisher: "nestria.ai",
     sourceType: "vendor_marketing",
@@ -2777,7 +2777,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-calcom-software-1",
-    title: "Mandos — CalCom Software (calcom-software)",
+    title: "Mandos — CalCom Software company profile",
     url: "https://mandos.io/data/companies/calcom-software",
     publisher: "Mandos",
     sourceType: "review",
@@ -2787,7 +2787,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-calcom-software-2",
-    title: "calcomsoftware.com — CalCom Software",
+    title: "CalCom Software — homepage",
     url: "https://calcomsoftware.com/",
     publisher: "calcomsoftware.com",
     sourceType: "vendor_marketing",
@@ -2797,7 +2797,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-senteon-1",
-    title: "Mandos — Senteon (senteon)",
+    title: "Mandos — Senteon company profile",
     url: "https://mandos.io/data/companies/senteon",
     publisher: "Mandos",
     sourceType: "review",
@@ -2807,7 +2807,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-senteon-2",
-    title: "senteon.co — Senteon",
+    title: "Senteon — homepage",
     url: "https://senteon.co/",
     publisher: "senteon.co",
     sourceType: "vendor_marketing",
@@ -2817,7 +2817,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-cimcor-1",
-    title: "Mandos — Cimcor (cimcor)",
+    title: "Mandos — Cimcor company profile",
     url: "https://mandos.io/data/companies/cimcor",
     publisher: "Mandos",
     sourceType: "review",
@@ -2827,7 +2827,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-cimcor-2",
-    title: "cimcor.com — Cimcor (company)",
+    title: "Cimcor — company",
     url: "https://www.cimcor.com/company",
     publisher: "cimcor.com",
     sourceType: "vendor_marketing",
@@ -2837,7 +2837,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-glimps-1",
-    title: "Mandos — GLIMPS (glimps)",
+    title: "Mandos — GLIMPS company profile",
     url: "https://mandos.io/data/companies/glimps",
     publisher: "Mandos",
     sourceType: "review",
@@ -2847,7 +2847,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-glimps-2",
-    title: "glimps.re — GLIMPS (glimps-company)",
+    title: "GLIMPS — glimps company",
     url: "https://www.glimps.re/en/glimps-company/",
     publisher: "glimps.re",
     sourceType: "vendor_marketing",
@@ -2857,7 +2857,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-xcitium-1",
-    title: "Mandos — Xcitium (xcitium)",
+    title: "Mandos — Xcitium company profile",
     url: "https://mandos.io/data/companies/xcitium",
     publisher: "Mandos",
     sourceType: "review",
@@ -2867,7 +2867,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-xcitium-2",
-    title: "xcitium.com — Xcitium",
+    title: "Xcitium — homepage",
     url: "https://www.xcitium.com/",
     publisher: "xcitium.com",
     sourceType: "vendor_marketing",
@@ -2877,7 +2877,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-garrison-technology-1",
-    title: "Mandos — Garrison Technology (garrison-technology)",
+    title: "Mandos — Garrison Technology company profile",
     url: "https://mandos.io/data/companies/garrison-technology",
     publisher: "Mandos",
     sourceType: "review",
@@ -2887,7 +2887,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-garrison-technology-2",
-    title: "garrison.com — Garrison Technology (garrison-secures-record-30m-series-b-funding)",
+    title: "Garrison Technology — garrison secures record 30m series b funding",
     url: "https://www.garrison.com/en/press-release/garrison-secures-record-30m-series-b-funding",
     publisher: "garrison.com",
     sourceType: "vendor_marketing",
@@ -2897,7 +2897,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-authentic8-1",
-    title: "Mandos — Authentic8 (authentic8)",
+    title: "Mandos — Authentic8 company profile",
     url: "https://mandos.io/data/companies/authentic8",
     publisher: "Mandos",
     sourceType: "review",
@@ -2907,7 +2907,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-authentic8-2",
-    title: "vistaragrowth.com — Authentic8 (vistara-growth-invests-12m-in-authentic8)",
+    title: "vistaragrowth.com — coverage of Authentic8",
     url: "https://vistaragrowth.com/portfolio-news/vistara-growth-invests-12m-in-authentic8/",
     publisher: "vistaragrowth.com",
     sourceType: "news",
@@ -2917,7 +2917,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-malwarebytes-1",
-    title: "Mandos — Malwarebytes (malwarebytes)",
+    title: "Mandos — Malwarebytes company profile",
     url: "https://mandos.io/data/companies/malwarebytes",
     publisher: "Mandos",
     sourceType: "review",
@@ -2927,7 +2927,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-malwarebytes-2",
-    title: "CybersecTools — Malwarebytes (malwarebytes)",
+    title: "CybersecTools — Malwarebytes listing",
     url: "https://cybersectools.com/companies/malwarebytes",
     publisher: "CybersecTools",
     sourceType: "review",
@@ -2937,7 +2937,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-antiy-labs-1",
-    title: "Mandos — Antiy Labs (antiy-labs)",
+    title: "Mandos — Antiy Labs company profile",
     url: "https://mandos.io/data/companies/antiy-labs",
     publisher: "Mandos",
     sourceType: "review",
@@ -2947,7 +2947,7 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-antiy-labs-2",
-    title: "antiy.net — Antiy Labs",
+    title: "Antiy Labs — homepage",
     url: "https://antiy.net/",
     publisher: "antiy.net",
     sourceType: "vendor_marketing",
@@ -2996,7 +2996,6 @@ export const gapBatchClaims: Claim[] = [
   claim("claim-gb-runsafe-security-company", "RunSafe Security: Based in McLean, Virginia, United States.", "runsafe-security", s["src-gb-runsafe-security-1"], "Directory or vendor company facts."),
   claim("claim-gb-nullify-company", "Nullify: Based in San Francisco, United States.", "nullify", s["src-gb-nullify-1"], "Directory or vendor company facts."),
   claim("claim-gb-zimperium-company", "Zimperium: Based in Dallas, Texas, United States.", "zimperium", s["src-gb-zimperium-1"], "Directory or vendor company facts."),
-  claim("claim-gb-zimperium-owner", "Zimperium is owned by Liberty Strategic Capital (about $525M, announced Mar 2022; SoftBank Corp. remains a minority investor).", "zimperium", s["src-gb-zimperium-2"], "Ownership as reported by the source."),
   claim("claim-gb-promon-company", "Promon: Based in Oslo, Norway, founded 2006.", "promon", s["src-gb-promon-1"], "Directory or vendor company facts."),
   claim("claim-gb-guardsquare-funding", "Guardsquare latest reported funding: Venture round, Jul 2025, total $29.56M.", "guardsquare", s["src-gb-guardsquare-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-guardsquare-company", "Guardsquare: Based in Leuven, Belgium, founded 2014.", "guardsquare", s["src-gb-guardsquare-1"], "Directory or vendor company facts."),
@@ -3036,14 +3035,12 @@ export const gapBatchClaims: Claim[] = [
   claim("claim-gb-nucleon-security-company", "Nucleon Security: Based in Paris, France, founded 2019.", "nucleon-security", s["src-gb-nucleon-security-1"], "Directory or vendor company facts."),
   claim("claim-gb-1stprotect-funding", "1stProtect.ai latest reported funding: Seed, $20M, Mar 2026, total $20M.", "1stprotect", s["src-gb-1stprotect-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-1stprotect-company", "1stProtect.ai: Based in San Francisco, United States, founded 2025.", "1stprotect", s["src-gb-1stprotect-1"], "Directory or vendor company facts."),
-  claim("claim-gb-threatlocker-funding", "ThreatLocker latest reported funding: Series F, $190M, Jul 2026, led by Elephant, total $553.34M.", "threatlocker", s["src-gb-threatlocker-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-threatlocker-company", "ThreatLocker: Based in Orlando, United States, founded 2017.", "threatlocker", s["src-gb-threatlocker-1"], "Directory or vendor company facts."),
   claim("claim-gb-defensx-funding", "DefensX latest reported funding: Venture round, Jul 2026, total $17.4M.", "defensx", s["src-gb-defensx-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-defensx-company", "DefensX: Based in New York, United States, founded 2020.", "defensx", s["src-gb-defensx-1"], "Directory or vendor company facts."),
   claim("claim-gb-iverify-funding", "iVerify latest reported funding: Venture round, $17M, Oct 2026, total $45.33M.", "iverify", s["src-gb-iverify-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-iverify-company", "iVerify: Based in New York, United States, founded 2023.", "iverify", s["src-gb-iverify-1"], "Directory or vendor company facts."),
   claim("claim-gb-bitdefender-company", "Bitdefender: Based in Bucharest, Romania, founded 2001.", "bitdefender", s["src-gb-bitdefender-1"], "Directory or vendor company facts."),
-  claim("claim-gb-halcyon-funding", "Halcyon latest reported funding: Series C, $100M, Nov 2024, led by Evolution Equity Partners at a $1B valuation, total $190M.", "halcyon", s["src-gb-halcyon-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-halcyon-company", "Halcyon: Based in Austin, United States, founded 2021.", "halcyon", s["src-gb-halcyon-1"], "Directory or vendor company facts."),
   claim("claim-gb-sophos-company", "Sophos: Based in Abingdon, United Kingdom, founded 1985.", "sophos", s["src-gb-sophos-1"], "Directory or vendor company facts."),
   claim("claim-gb-sophos-owner", "Sophos is owned by Thoma Bravo (take-private).", "sophos", s["src-gb-sophos-2"], "Ownership as reported by the source."),
@@ -3058,7 +3055,7 @@ export const gapBatchClaims: Claim[] = [
   claim("claim-gb-huntress-company", "Huntress: Based in Columbia, Maryland, United States, founded 2015.", "huntress", s["src-gb-huntress-1"], "Directory or vendor company facts."),
   claim("claim-gb-eset-company", "ESET: Based in Bratislava, Slovakia, founded 1987.", "eset", s["src-gb-eset-1"], "Directory or vendor company facts."),
   claim("claim-gb-trellix-company", "Trellix: Based in Plano, United States.", "trellix", s["src-gb-trellix-1"], "Directory or vendor company facts."),
-  claim("claim-gb-trellix-owner", "Trellix is owned by Symphony Technology Group.", "trellix", s["src-gb-trellix-2"], "Ownership as reported by the source."),
+  claim("claim-gb-trellix-owner", "Trellix is owned by Symphony Technology Group.", "trellix", s["src-gb-trellix-1"], "Ownership as reported by the source."),
   claim("claim-gb-karambit-ai-funding", "Karambit.AI latest reported funding: Grant, $75K, Feb 2023.", "karambit-ai", s["src-gb-karambit-ai-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-exein-funding", "Exein latest reported funding: Series B, EUR 15M, Jul 2024.", "exein", s["src-gb-exein-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-exein-company", "Exein: Based in Rome, Italy, founded 2018.", "exein", s["src-gb-exein-1"], "Directory or vendor company facts."),
@@ -3067,7 +3064,6 @@ export const gapBatchClaims: Claim[] = [
   claim("claim-gb-boostsecurity-funding", "BoostSecurity latest reported funding: Venture round, $4M, May 2026, total $13M.", "boostsecurity", s["src-gb-boostsecurity-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-boostsecurity-company", "BoostSecurity: Based in Montreal, Canada, founded 2020.", "boostsecurity", s["src-gb-boostsecurity-1"], "Directory or vendor company facts."),
   claim("claim-gb-lookout-company", "Lookout: Based in San Francisco, United States, founded 2007.", "lookout", s["src-gb-lookout-1"], "Directory or vendor company facts."),
-  claim("claim-gb-oligo-security-funding", "Oligo Security latest reported funding: Series B, $50M, Jan 2025, led by Greenfield Partners (vendor); news reports a $60M Series C in Aug 2026, total $80M as of the Series B.", "oligo-security", s["src-gb-oligo-security-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-oligo-security-company", "Oligo Security: Based in Tel Aviv, Israel, founded 2022.", "oligo-security", s["src-gb-oligo-security-1"], "Directory or vendor company facts."),
   claim("claim-gb-wabbi-funding", "Wabbi latest reported funding: Seed, Nov 2021, total $2M.", "wabbi", s["src-gb-wabbi-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-wabbi-company", "Wabbi: Based in Boston, United States, founded 2018.", "wabbi", s["src-gb-wabbi-1"], "Directory or vendor company facts."),
@@ -3080,7 +3076,7 @@ export const gapBatchClaims: Claim[] = [
   claim("claim-gb-nestria-ai-funding", "Nestria AI latest reported funding: Pre-seed, Jun 2025.", "nestria-ai", s["src-gb-nestria-ai-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-nestria-ai-company", "Nestria AI: Based in Singapore, founded 2025.", "nestria-ai", s["src-gb-nestria-ai-1"], "Directory or vendor company facts."),
   claim("claim-gb-calcom-software-company", "CalCom Software: Based in Lod, Israel, founded 2001.", "calcom-software", s["src-gb-calcom-software-1"], "Directory or vendor company facts."),
-  claim("claim-gb-calcom-software-owner", "CalCom Software is owned by Undisclosed private equity firm.", "calcom-software", s["src-gb-calcom-software-2"], "Ownership as reported by the source."),
+  claim("claim-gb-calcom-software-owner", "CalCom Software is owned by Undisclosed private equity firm.", "calcom-software", s["src-gb-calcom-software-1"], "Ownership as reported by the source."),
   claim("claim-gb-senteon-funding", "Senteon latest reported funding: Seed, Dec 2024, total $2.07M.", "senteon", s["src-gb-senteon-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-senteon-company", "Senteon: Based in Marietta, Georgia, United States, founded 2019.", "senteon", s["src-gb-senteon-1"], "Directory or vendor company facts."),
   claim("claim-gb-cimcor-company", "Cimcor: Based in Merrillville, Indiana, United States, founded 1997.", "cimcor", s["src-gb-cimcor-1"], "Directory or vendor company facts."),
@@ -3089,7 +3085,7 @@ export const gapBatchClaims: Claim[] = [
   claim("claim-gb-xcitium-company", "Xcitium: Based in Bloomfield, New Jersey, United States, founded 1998.", "xcitium", s["src-gb-xcitium-1"], "Directory or vendor company facts."),
   claim("claim-gb-garrison-technology-funding", "Garrison Technology latest reported funding: Series B, $30M, Oct 2018, total $44.81M.", "garrison-technology", s["src-gb-garrison-technology-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-garrison-technology-company", "Garrison Technology: Based in London, United Kingdom, founded 2014.", "garrison-technology", s["src-gb-garrison-technology-1"], "Directory or vendor company facts."),
-  claim("claim-gb-garrison-technology-owner", "Garrison Technology is owned by Everfox.", "garrison-technology", s["src-gb-garrison-technology-2"], "Ownership as reported by the source."),
+  claim("claim-gb-garrison-technology-owner", "Garrison Technology is owned by Everfox.", "garrison-technology", s["src-gb-garrison-technology-1"], "Ownership as reported by the source."),
   claim("claim-gb-authentic8-funding", "Authentic8 latest reported funding: Debt financing, $12M, Oct 2025.", "authentic8", s["src-gb-authentic8-1"], "Funding as listed by the source; amounts and dates not cross-checked."),
   claim("claim-gb-authentic8-company", "Authentic8: Based in Redwood City, United States, founded 2010.", "authentic8", s["src-gb-authentic8-1"], "Directory or vendor company facts."),
   claim("claim-gb-malwarebytes-funding", "Malwarebytes latest reported funding: Private equity, Sep 2022, total $180M.", "malwarebytes", s["src-gb-malwarebytes-1"], "Funding as listed by the source; amounts and dates not cross-checked."),

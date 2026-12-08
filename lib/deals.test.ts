@@ -18,13 +18,14 @@ describe("deals and acquisitions", () => {
     const listed = new Set(DEAL_SEEDS.flatMap((seed) => [seed.announcedEventId, seed.closedEventId]));
     // The CrowdStrike copy of the Zscaler agreement and Astrix's undated "part of Cisco" note duplicate listed events.
     // Older ownership notes on CIAM profiles (Auth0 2021, ForgeRock into Ping 2023, OneWelcome 2022) explain who owns a
-    // product today; they aren't tracked as deals on the 2025+ timeline.
+    // product today; they aren't tracked as deals on the 2025+ timeline. Zimperium's 2022 sale to Liberty is the same kind of note.
     const duplicates = new Set([
       "evt-crowdstrike-zscaler-agree",
       "evt-astrix",
       "event-ciam-auth0-acquisition",
       "event-ciam-pingone-acquisition",
       "evt-thales-onewelcome",
+      "evt-vf-zimperium-liberty",
     ]);
     const missing = catalog.events.filter((event) => event.kind === "acquisition" && !listed.has(event.id) && !duplicates.has(event.id));
     expect(missing.map((event) => event.id)).toEqual([]);

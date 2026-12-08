@@ -1,4 +1,4 @@
-import type { Claim, Source } from "../schema";
+import type { CatalogEvent, Claim, Source } from "../schema";
 
 // First-party verification pass, 2026-12-07. Checks priority vendors from the Dec 2026 batches against the
 // vendor's own site, docs and press releases (including wire-service releases and acquirer releases), and
@@ -25,6 +25,8 @@ export const verificationSources: Source[] = [
   pr("src-vf-airlock-launch", "Airlock Digital", "Airlock Digital launches Agentic Control", "https://www.airlockdigital.com/press-release-airlock-digital-launches-agentic-control", null,
     "Launch release; available to customers with v7.1 for Codex and Claude; previewed at Black Hat USA 2026."),
   vm("src-vf-a16y-about", "Autonomous Security", "About", "https://a16y.ai/about", "New York company that began as MCPTotal in early 2025."),
+  vm("src-vf-a16y-rename", "Autonomous Security", "From MCPTotal to Autonomous Security", "https://a16y.ai/blog/from-mcptotal-to-autonomous-security-a-name-for-the-ai-era",
+    "Blog post explaining the rename from MCPTotal to Autonomous Security."),
   vm("src-vf-a16y-platform", "Autonomous Security", "Platform", "https://a16y.ai/platform",
     "Native endpoint agent for macOS, Windows and Linux; blocks dangerous commands before they run where agents expose hooks; MCP gateway, browser extension and SaaS connectors."),
   vm("src-vf-canyon-beacon", "Canyon Road", "Beacon", "https://www.canyonroad.ai/products/beacon/",
@@ -154,4 +156,14 @@ export const verificationClaims: Claim[] = [
   claim("claim-vf-zimperium-liberty", V, "zimperium", null, "Liberty Strategic Capital acquired a controlling interest in Zimperium for about $525M, announced 29 Mar 2022; SoftBank Corp. remains a minority investor.", s["src-vf-zimperium-liberty"], "high", "Vendor release."),
   claim("claim-vf-oligo-seriesb", V, "oligo-security", null, "Oligo announced a $50M Series B led by Greenfield Partners on 29 Jan 2025, bringing total funding to $80M.", s["src-vf-oligo-seriesb"], "high", "Vendor release. A $60M Series C in Aug 2026 is reported by news but not found on the vendor's site."),
   claim("claim-vf-oligo-blocking", P, "oligo-security-platform", PRE, "Oligo says its eBPF sensor blocks exploits in the kernel before attackers can execute them, including in AI applications and agents.", s["src-vf-oligo-blocking"], "medium", "Vendor blog."),
+];
+
+export const verificationEvents: CatalogEvent[] = [
+  { id: "evt-vf-zimperium-liberty", vendorId: "zimperium", date: "2022-03-29", kind: "acquisition", title: "Liberty Strategic Capital acquires Zimperium", summary: "Controlling interest acquired for about $525M; SoftBank Corp. stays a minority investor.", sourceId: "src-vf-zimperium-liberty" },
+  { id: "evt-vf-silverfort-fabrix", vendorId: "silverfort", date: "2026-04-28", kind: "acquisition", title: "Silverfort acquires Fabrix Security", summary: "Fabrix's AI decisioning engine to be combined with Silverfort runtime access protection; most joint capabilities expected in the second half of 2026.", sourceId: "src-vf-silverfort-fabrix" },
+  { id: "evt-vf-a16y-rename", vendorId: "autonomous-security", date: null, kind: "rename", title: "MCPTotal renames to Autonomous Security", summary: "The company that began as MCPTotal in early 2025 now operates as Autonomous Security.", sourceId: "src-vf-a16y-rename" },
+  { id: "evt-vf-certiv-launch", vendorId: "certiv", date: "2026-03-16", kind: "launch", title: "Certiv comes out of stealth", summary: "Launch with a $4.2M pre-seed and a runtime assurance layer for AI agents.", sourceId: "src-vf-certiv-launch" },
+  { id: "evt-vf-rubrik-rac-ga", vendorId: "rubrik", date: "2026-02-18", kind: "availability_note", title: "Rubrik Agent Cloud generally available", summary: "Agent Cloud's monitoring and governance pillars announced as generally available.", sourceId: "src-vf-rubrik-rac-blog" },
+  { id: "evt-vf-rubrik-rewind-ea", vendorId: "rubrik", date: "2026-10-28", kind: "availability_note", title: "Updated Agent Rewind enters early access", summary: "Early access for Salesforce, Microsoft 365 and Google Workspace.", sourceId: "src-vf-rubrik-rewind-ea" },
+  { id: "evt-vf-airlock-agentic", vendorId: "airlock-digital", date: null, kind: "launch", title: "Airlock Digital launches Agentic Control", summary: "Available with v7.1 for Codex and Claude after a Black Hat USA 2026 preview.", sourceId: "src-vf-airlock-launch" },
 ];
