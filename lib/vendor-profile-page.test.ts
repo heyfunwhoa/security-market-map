@@ -30,7 +30,7 @@ describe("vendor profile page", () => {
   });
 
   it("folds empty sections into one honest line instead of empty headings", async () => {
-    const html = await vendorHtml("zimperium");
+    const html = await vendorHtml("guardsquare");
     expect(html).toContain("Not researched yet");
     expect(html).toContain("not that none exists");
     expect(html).not.toContain("Customer stories</h2>");
