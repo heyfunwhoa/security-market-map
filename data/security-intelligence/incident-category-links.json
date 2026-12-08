@@ -1008,11 +1008,11 @@
     "basedOnSourceIds": [
       "source:huntress-device-code-phishing-m365-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "link:lifestance-vendor-data-access-2026:third-party-risk",
@@ -1024,11 +1024,11 @@
     "basedOnSourceIds": [
       "source:lifestance-cybersecurity-incident-statement-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "link:softwareok-tampered-installers-2026:software-supply-chain",
@@ -1040,11 +1040,11 @@
     "basedOnSourceIds": [
       "source:microsoft-softwareok-attack-chain-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "link:softwareok-tampered-installers-2026:malware-analysis",
@@ -1056,11 +1056,11 @@
     "basedOnSourceIds": [
       "source:microsoft-softwareok-attack-chain-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "link:trojanpony-fake-agent-skills-2026:ai-coding-assistant-security",
@@ -1072,11 +1072,11 @@
     "basedOnSourceIds": [
       "source:air-trojanpony-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "link:trojanpony-fake-agent-skills-2026:software-supply-chain",
@@ -1088,11 +1088,11 @@
     "basedOnSourceIds": [
       "source:air-trojanpony-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "link:openrouter-inference-provider-prompt-leaks-2026:third-party-risk",
@@ -1104,11 +1104,11 @@
     "basedOnSourceIds": [
       "source:openrouter-inference-provider-data-incidents-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "link:openrouter-inference-provider-prompt-leaks-2026:ai-data-security",
@@ -1120,10 +1120,10 @@
     "basedOnSourceIds": [
       "source:openrouter-inference-provider-data-incidents-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   }
 ]
