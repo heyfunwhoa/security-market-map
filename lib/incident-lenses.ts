@@ -1,6 +1,6 @@
 import { catalog } from "@/lib/catalog";
 import { incidentLenses, type IncidentLens } from "@/lib/data/incident-lenses";
-import type { FeedIncident } from "@/lib/incident-feed";
+import type { FeedIncident, LensOption } from "@/lib/incident-feed";
 
 export { incidentLenses, type IncidentLens };
 
@@ -22,4 +22,35 @@ export function incidentInLens(
 ): boolean {
   const ids = lensCategoryIds(lens);
   return item.categoryLinks.some((link) => ids.has(link.categoryId));
+}
+
+/** Lenses with at least one reviewed incident, ready for the list page. Categories listed by catalog name. */
+export function lensOptions(
+  feed: readonly Pick<FeedIncident, "categoryLinks">[],
+): (LensOption & { count: number; categoryNames: string[] })[] {
+  return incidentLenses
+    .map((lens) => {
+      const ids = lensCategoryIds(lens);
+      const categoryIds = [...ids];
+      return {
+        id: lens.id,
+        label: lens.label,
+        description: lens.description,
+        categoryIds,
+        // Domain lenses name the domain; category lenses name their categories.
+        categoryNames: [
+          ...lens.domainIds.flatMap((id) => {
+            const domain = catalog.domains.find((d) => d.id === id);
+            return domain ? [`${domain.name} (domain)`] : [];
+          }),
+          ...catalog.categories
+            .filter((c) => lens.categoryIds.includes(c.id))
+            .map((c) => c.name),
+        ],
+        count: feed.filter((item) =>
+          item.categoryLinks.some((link) => ids.has(link.categoryId)),
+        ).length,
+      };
+    })
+    .filter((lens) => lens.count > 0);
 }

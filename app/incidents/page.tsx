@@ -5,6 +5,7 @@ import { IncidentCardList } from "@/components/incident-card";
 import { IncidentFeed, type CategoryVendors } from "@/components/incident-feed";
 import { catalog, vendorById } from "@/lib/catalog";
 import { incidentFeed } from "@/lib/incident-feed";
+import { lensOptions } from "@/lib/incident-lenses";
 
 export const metadata = { title: "Incidents" };
 
@@ -13,6 +14,7 @@ export default function IncidentsPage() {
   const categories = catalog.categories
     .filter((category) => linkedCategoryIds.has(category.id))
     .map((category) => ({ id: category.id, label: category.name }));
+  const lenses = lensOptions(incidentFeed);
   const vendorsByCategory: Record<string, CategoryVendors> = {};
   for (const category of catalog.categories.filter((item) => linkedCategoryIds.has(item.id))) {
     const vendorIds = [
@@ -41,7 +43,7 @@ export default function IncidentsPage() {
       />
       {/* The fallback is the full, unfiltered list so the first paint and no-JS readers get every card. */}
       <Suspense fallback={<div className="mt-8"><IncidentCardList items={incidentFeed} /></div>}>
-        <IncidentFeed feed={incidentFeed} categories={categories} vendorsByCategory={vendorsByCategory} />
+        <IncidentFeed feed={incidentFeed} lenses={lenses} categories={categories} vendorsByCategory={vendorsByCategory} />
       </Suspense>
     </main>
   );

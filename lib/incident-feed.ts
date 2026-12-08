@@ -289,6 +289,8 @@ export type FeedIncident = {
 };
 
 export type IncidentFilters = {
+  /** A lens ID from lib/data/incident-lenses.ts, or "all". */
+  lens: string;
   kind: string;
   ecosystem: string;
   category: string;
@@ -298,6 +300,7 @@ export type IncidentFilters = {
 };
 
 export const NO_INCIDENT_FILTERS: IncidentFilters = {
+  lens: "all",
   kind: "all",
   ecosystem: "all",
   category: "all",
@@ -419,9 +422,21 @@ function exposureFields(entries: readonly SecretExposure[]) {
   };
 }
 
-export function filterIncidents(feed: readonly FeedIncident[], filters: IncidentFilters): FeedIncident[] {
+/**
+ * A lens as the list page uses it: catalog category IDs already expanded from its domains on the
+ * server (lib/incident-lenses.ts), so the client never loads the catalog.
+ */
+export type LensOption = { id: string; label: string; description: string; categoryIds: string[] };
+
+export function filterIncidents(
+  feed: readonly FeedIncident[],
+  filters: IncidentFilters,
+  lenses: readonly LensOption[] = [],
+): FeedIncident[] {
+  const lens = lenses.find((option) => option.id === filters.lens);
   return feed.filter(
     (item) =>
+      (!lens || item.categoryLinks.some((link) => lens.categoryIds.includes(link.categoryId))) &&
       (filters.kind === "all" || item.incident.kind === filters.kind) &&
       (filters.ecosystem === "all" || item.incident.affectedEcosystems.includes(filters.ecosystem)) &&
       (filters.category === "all" || item.categoryLinks.some((link) => link.categoryId === filters.category)) &&
@@ -434,7 +449,9 @@ export function filterIncidents(feed: readonly FeedIncident[], filters: Incident
 export function readIncidentFilters(
   params: { get(name: string): string | null },
   feed: readonly FeedIncident[],
+  lenses: readonly LensOption[] = [],
 ): IncidentFilters {
+  const lens = params.get("lens") ?? "all";
   const kind = params.get("kind") ?? "all";
   const ecosystem = params.get("ecosystem") ?? "all";
   const category = params.get("category") ?? "all";
@@ -442,6 +459,7 @@ export function readIncidentFilters(
   const secret = params.get("secret") ?? "all";
   const location = params.get("location") ?? "all";
   return {
+    lens: lenses.some((option) => option.id === lens) ? lens : "all",
     kind: kind in INCIDENT_KIND_LABELS ? kind : "all",
     ecosystem: feed.some((item) => item.incident.affectedEcosystems.includes(ecosystem)) ? ecosystem : "all",
     category: feed.some((item) => item.categoryLinks.some((link) => link.categoryId === category)) ? category : "all",
@@ -453,6 +471,7 @@ export function readIncidentFilters(
 
 export function incidentFilterUrl(filters: IncidentFilters): string {
   const params = new URLSearchParams();
+  if (filters.lens !== "all") params.set("lens", filters.lens);
   if (filters.kind !== "all") params.set("kind", filters.kind);
   if (filters.ecosystem !== "all") params.set("ecosystem", filters.ecosystem);
   if (filters.category !== "all") params.set("category", filters.category);
