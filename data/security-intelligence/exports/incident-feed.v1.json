@@ -64,8 +64,7 @@
       "uncertaintyNotes": [
         "Huntress's page shows no publication date; 3 December 2026 comes from press coverage.",
         "The affected organizations are Huntress partner tenants and are not named.",
-        "Whether this is one actor or several using the same tooling is not stated.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "Whether this is one actor or several using the same tooling is not stated."
       ],
       "lastReviewedOn": "2026-12-06",
       "sources": [
@@ -177,8 +176,7 @@
       "uncertaintyNotes": [
         "No statement from SoftwareOK was found.",
         "Press reports cite AhnLab ASEC as an earlier reporter; its report was not loaded, so disclosedOn is Microsoft's date.",
-        "The number of affected users is not stated.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "The number of affected users is not stated."
       ],
       "lastReviewedOn": "2026-12-06",
       "sources": [
@@ -214,8 +212,7 @@
       ],
       "uncertaintyNotes": [
         "The internet service provider and the seven other victims are not named.",
-        "The link to CyberStrikeAI is through infrastructure, not code; Microsoft says the platform is built for authorized penetration testing.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "The link to CyberStrikeAI is through infrastructure, not code; Microsoft says the platform is built for authorized penetration testing."
       ],
       "lastReviewedOn": "2026-12-06",
       "sources": [
@@ -330,8 +327,7 @@
       ],
       "uncertaintyNotes": [
         "No count of infected machines is given.",
-        "AIR says three public skill scanners marked one malicious skill as passing; that is AIR's observation of third-party tools on 26 November and is not repeated as fact here.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "AIR says three public skill scanners marked one malicious skill as passing; that is AIR's observation of third-party tools on 26 November and is not repeated as fact here."
       ],
       "lastReviewedOn": "2026-12-06",
       "sources": [

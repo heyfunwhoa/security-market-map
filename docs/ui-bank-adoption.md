@@ -494,6 +494,14 @@ Status: implemented on branch `design/compare-dot-grid`; draft PR, not merged or
 - **Not yet checked.** 200% zoom, a real screen reader, real devices, and a Vercel preview.
 - **Rollback.** Revert the two new components, their tests, the workbench and attack-path call sites, and this record. No data or package changes.
 
+## Incident "At a glance" brief · 2026-12-06
+
+- **Reuse:** the incident page's existing bordered section, `dl` layout and link class; no new component.
+- **Adapt:** an "At a glance" box above "What was reported" (headline, two-sentence overview, three labeled bullets); "How they got in", "What was taken" and "Secret involved" join the Classification grid; the ATT&CK cell in Classification now lists reviewed techniques as links to the official ATT&CK page, with the pinned version.
+- **New:** none.
+- **States:** the box renders only for a reviewed brief; "Not taken" only when the source states it. Without reviewed mappings the ATT&CK cell keeps the "not evaluated" pill.
+- **Responsive / keyboard / motion:** the `dl` stacks to one column below `sm`; links are ordinary focusable anchors with screen-reader text naming the external site; no motion.
+
 ## Desktop header dropdowns · 2026-12-02
 
 Status: implemented on branch `design/header-navigation-menu` (draft PR); not merged or deployed. Owner: repository maintainer.
