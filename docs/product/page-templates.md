@@ -34,10 +34,20 @@ a nav link only on the pages that have them.
 
 ## Vendor (`app/vendors/[slug]`)
 
-Uses the shared header with `VendorAtAGlance` (#392) and its section nav (#393). Target order for
-the next pass: at a glance, what it does (claims with labels, limits and Unknowns), products, where
-it's bought, changes (acquisitions, renames, timeline), commercial signals (pricing, customer
-stories), questions for the call, sources.
+| # | Section | Anchor |
+|---|---------|--------|
+| 1 | At a glance (`VendorAtAGlance`) | `at-a-glance` |
+| 2 | Evidence: what the sources say, with labels and Unknowns | `evidence` |
+| 3 | Company-level claims, next to the evidence | `company-claims` |
+| 4 | Products | `products` |
+| 5 | Where it's bought: alternatives and complements in a named buyer scenario | `related-heading` |
+| 6 | Changes: acquisitions and renames, then the dated change log | `deals`, `change-log` |
+| 7 | Commercial signals: customer stories, pricing | (no nav link) |
+| 8 | Questions for the call (or research gaps when recorded) | `open-questions` / `research-gaps` |
+| 9 | Not researched yet, then About this profile | (no nav link) |
+
+Vendor-specific panels (for example GitGuardian's) and the roadmap stay just under At a glance.
+`lib/vendor-profile-page.test.ts` checks this order.
 
 ## Still to template
 

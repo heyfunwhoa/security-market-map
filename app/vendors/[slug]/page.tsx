@@ -91,14 +91,18 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
     prices.length === 0 && "pricing",
   ].filter((item): item is string => Boolean(item));
 
+  // Template order for every vendor page (docs/product/page-templates.md): what it is, what it
+  // does, what it sells, where it's bought, what changed, commercial signals, then the questions
+  // still open for the call.
   const pageSections = [
     { id: "at-a-glance", label: "At a glance" },
     { id: "evidence", label: "Evidence" },
-    { id: "products", label: products.length === 1 ? "Product" : `Products (${products.length})` },
-    { id: gaps ? "research-gaps" : "open-questions", label: "Open questions" },
-    ...(vendorDeals.length > 0 || events.length > 0 ? [{ id: "deals", label: "Acquisitions" }] : []),
     ...(vendorClaims.length > 0 ? [{ id: "company-claims", label: "Company claims" }] : []),
+    { id: "products", label: products.length === 1 ? "Product" : `Products (${products.length})` },
+    ...(related.length > 0 ? [{ id: "related-heading", label: "Where it's bought" }] : []),
+    ...(vendorDeals.length > 0 || events.length > 0 ? [{ id: "deals", label: "Acquisitions" }] : []),
     { id: "change-log", label: "What changed" },
+    { id: gaps ? "research-gaps" : "open-questions", label: "Questions for the call" },
   ];
 
   return (
@@ -200,6 +204,13 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
       </section>
       {monitor ? <ResearchPanelLive initial={monitor} /> : null}
 
+      {vendorClaims.length > 0 ? <section id="company-claims" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
+        <h2 className="text-2xl">Company-level claims</h2>
+        <div className="mt-3">
+          <ClaimList claims={vendorClaims} />
+        </div>
+      </section> : null}
+
       <section id="products" tabIndex={-1} className="vp-section mt-8 scroll-mt-24">
         <h2 className="text-2xl">Products</h2>
         {products.length === 0 && <div className="mt-2 text-sm">
@@ -243,19 +254,8 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
         </ul>
       </section>
 
-      {gaps ? (
-        <CompanyResearchGaps gaps={gaps} questions={vendor.openQuestions} claims={productClaims} />
-      ) : (
-        <section id="open-questions" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
-          <h2 className="text-2xl">Open questions</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
-            {vendor.openQuestions.map((question) => <li key={question}>{question}</li>)}
-          </ul>
-        </section>
-      )}
-
       {related.length > 0 ? <section className="mt-10" aria-labelledby="related-heading">
-        <h2 id="related-heading" className="text-2xl">Related products by use case</h2>
+        <h2 id="related-heading" tabIndex={-1} className="scroll-mt-24 text-2xl">Related products by use case</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Only links recorded with a reason, in a named buyer scenario. Products are never paired because they share a category.</p>
         {related.map((group) => (
           <div key={group.heading} className="mt-5">
@@ -331,12 +331,26 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
         ) : null}
       </section> : null}
 
-      {vendorClaims.length > 0 ? <section id="company-claims" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
-        <h2 className="text-2xl">Company-level claims</h2>
-        <div className="mt-3">
-          <ClaimList claims={vendorClaims} />
-        </div>
-      </section> : null}
+      <section id="change-log" tabIndex={-1} className="vp-section mt-10 scroll-mt-24" aria-labelledby="change-log-heading">
+        <h2 id="change-log-heading" className="text-2xl">What changed</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Built from the dates on this company&apos;s events and claims. Nothing here is added by hand. The full claims are above.</p>
+        {timeline.length === 0 ? (
+          <p className="mt-3 text-sm text-muted-foreground">No dated change yet.</p>
+        ) : (
+          <Timeline className="mt-4">
+            {timeline.slice(0, 12).map((entry, index, shown) => (
+              <TimelineItem key={`${entry.date}-${entry.kind}-${index}`} state={entry.kind === "checked" ? "future" : "past"} last={index === shown.length - 1}>
+                <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{formatDate(entry.date)} · {entry.label}</p>
+                <TimelineContent className="mt-0.5">
+                  <p className="line-clamp-3">{entry.text}</p>
+                  {entry.href ? <a href={entry.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source</a> : null}
+                </TimelineContent>
+              </TimelineItem>
+            ))}
+          </Timeline>
+        )}
+        {timeline.length > 12 ? <p className="mt-3 text-sm text-muted-foreground">Showing the 12 most recent of {timeline.length} entries.</p> : null}
+      </section>
 
       {stories.length > 0 ? <section className="mt-10">
         <h2 id="customer-stories" className="scroll-mt-24 text-2xl">Customer stories</h2>
@@ -368,6 +382,17 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           </ul>
       </section> : null}
 
+      {gaps ? (
+        <CompanyResearchGaps gaps={gaps} questions={vendor.openQuestions} claims={productClaims} />
+      ) : (
+        <section id="open-questions" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
+          <h2 className="text-2xl">Open questions</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
+            {vendor.openQuestions.map((question) => <li key={question}>{question}</li>)}
+          </ul>
+        </section>
+      )}
+
       {notResearched.length > 0 ? (
         <section className="mt-10" aria-labelledby="not-researched">
           <h2 id="not-researched" className="text-lg font-semibold">Not researched yet</h2>
@@ -376,27 +401,6 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           </p>
         </section>
       ) : null}
-
-      <section id="change-log" tabIndex={-1} className="vp-section mt-10 scroll-mt-24" aria-labelledby="change-log-heading">
-        <h2 id="change-log-heading" className="text-2xl">What changed</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Built from the dates on this company&apos;s events and claims. Nothing here is added by hand. The full claims are above.</p>
-        {timeline.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">No dated change yet.</p>
-        ) : (
-          <Timeline className="mt-4">
-            {timeline.slice(0, 12).map((entry, index, shown) => (
-              <TimelineItem key={`${entry.date}-${entry.kind}-${index}`} state={entry.kind === "checked" ? "future" : "past"} last={index === shown.length - 1}>
-                <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{formatDate(entry.date)} · {entry.label}</p>
-                <TimelineContent className="mt-0.5">
-                  <p className="line-clamp-3">{entry.text}</p>
-                  {entry.href ? <a href={entry.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source</a> : null}
-                </TimelineContent>
-              </TimelineItem>
-            ))}
-          </Timeline>
-        )}
-        {timeline.length > 12 ? <p className="mt-3 text-sm text-muted-foreground">Showing the 12 most recent of {timeline.length} entries.</p> : null}
-      </section>
 
       <section className="mt-10 border-t border-border pt-6 text-sm leading-6 text-muted-foreground" aria-labelledby="about-profile">
         <h2 id="about-profile" className="text-base font-semibold text-foreground">About this profile</h2>
