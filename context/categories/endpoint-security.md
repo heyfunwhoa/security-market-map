@@ -47,13 +47,13 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - iVerify: Based in New York, United States, founded 2023. Mobile security that detects spyware and compromised iOS and Android devices without an MDM profile.
 - Bitdefender: Based in Bucharest, Romania, founded 2001. Endpoint security vendor for consumers and businesses; GravityZone covers EPP, EDR, XDR and cloud posture.
 - Halcyon: Based in Austin, United States, founded 2021. Anti-ransomware platform that detects, blocks and recovers from ransomware on endpoints alongside existing EDR.
-- Sophos: Based in Abingdon, United Kingdom, founded 1985. Endpoint, firewall, email and MDR vendor managed through Sophos Central; owned by Thoma Bravo. Owned by or acquired by Thoma Bravo (take-private).
+- Sophos: Based in Abingdon, United Kingdom, founded 1985. Endpoint, firewall, email and MDR vendor managed through Sophos Central; owned by Thoma Bravo. Owner: Thoma Bravo (take-private).
 - Tanium: Based in Kirkland, United States, founded 2007. Endpoint management and security platform for real-time visibility, patching, compliance and threat response.
 - Kaseya: Based in Miami, United States, founded 2000. IT management and security suite sold largely to MSPs, including EDR, patching, backup and MDR.
 - Iru: Based in Miami, United States, founded 2018. Combined IT management and security platform for users, apps and devices, including Iru Endpoint.
 - ESET: Based in Bratislava, Slovakia, founded 1987. Privately owned endpoint protection vendor for consumers and businesses (ESET PROTECT).
 - Lookout: Based in San Francisco, United States, founded 2007. Mobile endpoint security against malware, spyware, phishing and device compromise, plus mobile threat intelligence.
-- CalCom Software: Based in Lod, Israel, founded 2001. Server hardening that enforces secure configuration baselines (CIS and similar) without breaking production. Owned by or acquired by Undisclosed private equity firm.
+- CalCom Software: Based in Lod, Israel, founded 2001. Server hardening that enforces secure configuration baselines (CIS and similar) without breaking production. Owner: Undisclosed private equity firm.
 - Senteon: Based in Marietta, Georgia, United States, founded 2019. Continuous endpoint hardening that enforces compliance-aligned configurations.
 - Cimcor: Based in Merrillville, Indiana, United States, founded 1997. File integrity monitoring and system integrity assurance software (CimTrak) for compliance.
 - Xcitium: Based in Bloomfield, New Jersey, United States, founded 1998. Endpoint protection built on ZeroDwell containment of unknown files, with EDR, XDR and cloud products; formerly Comodo's security business.

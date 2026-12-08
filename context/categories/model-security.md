@@ -26,7 +26,7 @@ The model supply chain, how a model is deployed, and protection of the runtime t
 
 ## Vendors (primary)
 
-- Protect AI: Based in Seattle, United States, founded 2022. Model scanning, AI posture, red teaming and runtime protection for ML models and AI apps; acquired by Palo Alto Networks. Owned by or acquired by Palo Alto Networks (Jul 2025).
+- Protect AI: Based in Seattle, United States, founded 2022. Model scanning, AI posture, red teaming and runtime protection for ML models and AI apps; acquired by Palo Alto Networks. Owner: Palo Alto Networks (Jul 2025).
 
 ## Vendors (adjacent)
 
