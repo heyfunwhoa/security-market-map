@@ -6,7 +6,7 @@ import { CopyTalkTrack } from "@/components/copy-talk-track";
 import { catalog } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
 import {
-
+  attackUrl,
   ecosystemLabel,
   INCIDENT_KIND_LABELS,
   incidentBySlug,
@@ -19,6 +19,7 @@ import {
   sourceTypeLabel,
   talkTrackText,
 } from "@/lib/incident-feed";
+import { relatedIncidentsFor } from "@/lib/incident-relations";
 
 const personaName = (id: string) => catalog.personas.find((persona) => persona.id === id)?.name ?? id;
 
@@ -31,6 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: incidentBySlug(slug)?.incident.title ?? "Incident" };
 }
 
+const SECRET_INVOLVED_LABELS = { yes: "Yes", no: "No", unknown: "Not stated" } as const;
+
 const linkClass =
   "rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
@@ -40,6 +43,8 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
   if (!item) notFound();
   const { incident, sources, salesNote, categoryLinks } = item;
   const copyText = talkTrackText(item);
+  const related = relatedIncidentsFor(incident.id);
+  const hasRelated = related.followsFrom.length + related.ledTo.length + related.groups.length > 0;
   const noteSources = salesNote ? sources.filter((source) => salesNote.basedOnSourceIds.includes(source.id)) : [];
 
   return (
@@ -114,6 +119,32 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
         </aside>
 
         <div className="space-y-8 lg:order-1">
+          {item.brief && (
+            <section
+              aria-labelledby="at-a-glance"
+              className="rounded-lg border border-border p-4"
+            >
+              <h2 id="at-a-glance" className="text-lg font-semibold">
+                At a glance
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {item.brief.headline}
+              </p>
+              <p className="mt-2 leading-7">{item.brief.overview}</p>
+              <ul className="mt-3 space-y-1 text-sm leading-6">
+                <li>
+                  <span className="font-semibold">Scale:</span> {item.brief.bullets.scale}
+                </li>
+                <li>
+                  <span className="font-semibold">Key detail:</span> {item.brief.bullets.keyDetail}
+                </li>
+                <li>
+                  <span className="font-semibold">Unknown:</span> {item.brief.bullets.unknown}
+                </li>
+              </ul>
+            </section>
+          )}
+
           <section aria-labelledby="reported">
             <h2 id="reported" className="text-lg font-semibold">What was reported</h2>
             <p className="mt-2 leading-7">{incident.summary}</p>
@@ -156,9 +187,57 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
               <div>
                 <dt className="text-muted-foreground">MITRE ATT&CK</dt>
                 <dd className="mt-1">
-                  {incident.techniqueIds.length ? incident.techniqueIds.join(", ") : <StatusPill status="not_evaluated" />}
+                  {item.brief?.attack.length ? (
+                    <ul className="space-y-1">
+                      {item.brief.attack.map((m) => (
+                        <li key={m.attackId}>
+                          <a
+                            href={attackUrl(m.attackId)}
+                            className={linkClass}
+                            rel="noreferrer"
+                          >
+                            {m.attackId} {m.name}
+                            <span className="sr-only">
+                              {" "}
+                              on the MITRE ATT&CK site (external site)
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                      <li className="text-muted-foreground">
+                        {item.brief.attackVersion}
+                      </li>
+                    </ul>
+                  ) : incident.techniqueIds.length ? (
+                    incident.techniqueIds.join(", ")
+                  ) : (
+                    <StatusPill status="not_evaluated" />
+                  )}
                 </dd>
               </div>
+              {item.brief && (
+                <>
+                  <div>
+                    <dt className="text-muted-foreground">How they got in</dt>
+                    <dd className="mt-1">{item.brief.entry}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">What was taken</dt>
+                    <dd className="mt-1">
+                      {item.brief.taken}
+                      {item.brief.notTaken && <span className="text-muted-foreground"> · Not taken: {item.brief.notTaken}</span>}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">Secret involved</dt>
+                    <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.secretInvolved]}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-muted-foreground">Attacker used AI</dt>
+                    <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.attackerUsedAi]}</dd>
+                  </div>
+                </>
+              )}
               <div>
                 <dt className="text-muted-foreground">Ecosystems</dt>
                 <dd className="mt-1">{incident.affectedEcosystems.map(ecosystemLabel).join(", ") || "Not stated"}</dd>
@@ -206,6 +285,59 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
               Location is where the first exposed secret sat. Techniques are listed only after a sourced mapping review. “Not evaluated” means nobody has reviewed it yet,
               not that the technique was absent.
             </p>
+          </section>
+
+          <section aria-labelledby="related-incidents">
+            <h2 id="related-incidents" className="text-lg font-semibold">Related incidents</h2>
+            {hasRelated ? (
+              <ul className="mt-3 space-y-3">
+                {related.followsFrom.map(({ item: other, relation }) => (
+                  <li key={relation.id} className="rounded-lg border border-border p-4 text-sm">
+                    <p className="text-muted-foreground">Followed from</p>
+                    <Link href={`/incidents/${other.slug}`} className={`font-semibold ${linkClass}`}>{other.incident.title}</Link>
+                    <p className="mt-1 leading-6">{relation.rationale}</p>
+                    <p className="mt-1 text-muted-foreground">Does not imply: {relation.doesNotImply}</p>
+                  </li>
+                ))}
+                {related.ledTo.map(({ item: other, relation }) => (
+                  <li key={relation.id} className="rounded-lg border border-border p-4 text-sm">
+                    <p className="text-muted-foreground">Led to</p>
+                    <Link href={`/incidents/${other.slug}`} className={`font-semibold ${linkClass}`}>{other.incident.title}</Link>
+                    <p className="mt-1 leading-6">{relation.rationale}</p>
+                    <p className="mt-1 text-muted-foreground">Does not imply: {relation.doesNotImply}</p>
+                  </li>
+                ))}
+                {related.groups.map((group) => (
+                  <li key={group.relation.id} className="rounded-lg border border-border p-4 text-sm">
+                    <p className="font-semibold">
+                      {group.name}
+                      {group.relation.nameAsReported && <span className="font-normal text-muted-foreground"> (source calls it {group.relation.nameAsReported})</span>}
+                    </p>
+                    <p className="mt-1 leading-6">{group.relation.rationale}</p>
+                    {group.others.length ? (
+                      <>
+                        <p className="mt-2 text-muted-foreground">
+                          {group.others.length} other {group.others.length === 1 ? "incident" : "incidents"} in this feed:
+                        </p>
+                        <ul className="mt-1 list-disc space-y-1 pl-5">
+                          {group.others.map((other) => (
+                            <li key={other.slug}>
+                              <Link href={`/incidents/${other.slug}`} className={linkClass}>{other.incident.title}</Link>
+                              <span className="text-muted-foreground"> · {formatDate(other.incident.disclosedOn)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null}
+                    <p className="mt-2 text-muted-foreground">{group.note}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-muted-foreground">
+                No reviewed links to other incidents yet. Shared ecosystems or timing alone are not treated as a link.
+              </p>
+            )}
           </section>
 
           <section aria-labelledby="market-categories">

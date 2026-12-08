@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StatusPill } from "@/components/chrome";
 import { HeroSearch } from "@/components/hero-search";
+import { HomeJobs } from "@/components/home-jobs";
 import { StackAtlasHero } from "@/components/stack-atlas-hero";
 import { catalog, productById, securityClaims, securityDomains, sourceById, vendorById } from "@/lib/catalog";
 import {
@@ -14,6 +15,10 @@ import { claimSubject, domainProductCounts, featuredUseCases, recentlyChecked, S
 import { INCIDENT_KIND_LABELS, incidentFeed, latestIncidents } from "@/lib/incident-feed";
 import { DEAL_STATUS_LABELS, deals, openDeals } from "@/lib/deals";
 import { productDestination } from "@/lib/product-destination";
+import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: SITE_URL } };
 
 /** Domain tiles shown on phones before "See all"; tablet and desktop show every domain. */
 const PHONE_DOMAIN_TILES = 6;
@@ -66,24 +71,27 @@ export default function HomePage() {
           ))}
         </nav>
 
-        {sample && sampleSubject ? (
-          <figure aria-labelledby="sample-claim" className="mt-6 rounded-xl border border-border border-l-4 border-l-sky-700 bg-card p-5 dark:border-l-sky-400">
-            <figcaption id="sample-claim" className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              What every claim here looks like
-            </figcaption>
-            <p className="mt-2 text-base leading-7">{sample.statement}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-              <StatusPill status={sample.verificationStatus} />
-              {sampleSubject.href ? <Link href={sampleSubject.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{sampleSubject.name}</Link> : <span>{sampleSubject.name}</span>}
-              <a href={sample.sourceUrl} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source{sampleSource ? `: ${sampleSource.publisher}` : ""}</a>
-              <span>Checked {formatDate(sample.lastCheckedAt)}</span>
-              <Link href="/methodology" className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">What the labels mean</Link>
-            </div>
-          </figure>
-        ) : null}
       </section>
       <StackAtlasHero className="hidden w-full lg:mt-6 lg:block" />
       </div>
+
+      <HomeJobs />
+
+      {sample && sampleSubject ? (
+        <figure aria-labelledby="sample-claim" className="mt-10 max-w-3xl rounded-xl border border-border border-l-4 border-l-sky-700 bg-card p-5 dark:border-l-sky-400">
+          <figcaption id="sample-claim" className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            What every claim here looks like
+          </figcaption>
+          <p className="mt-2 text-base leading-7">{sample.statement}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+            <StatusPill status={sample.verificationStatus} />
+            {sampleSubject.href ? <Link href={sampleSubject.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{sampleSubject.name}</Link> : <span>{sampleSubject.name}</span>}
+            <a href={sample.sourceUrl} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source{sampleSource ? `: ${sampleSource.publisher}` : ""}</a>
+            <span>Checked {formatDate(sample.lastCheckedAt)}</span>
+            <Link href="/methodology" className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">What the labels mean</Link>
+          </div>
+        </figure>
+      ) : null}
 
       <section className="mt-14" aria-labelledby="market-domains">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
