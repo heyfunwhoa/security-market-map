@@ -341,7 +341,8 @@ describe("catalog integrity", () => {
     expect(evidenceCell(catalog.claims, "sentinelone-platform", "cap-endpoint-detect", "2026-10-26").status).toBe(
       "unknown",
     );
-    expect(evidenceCell(catalog.claims, "crowdstrike-identity", "cap-itdr", "2026-10-26").status).toBe("unknown");
+    // Dec 2026: filled from CrowdStrike's own ITDR page (claim-crowdstrike-identity-itdr), not from the company name.
+    expect(evidenceCell(catalog.claims, "crowdstrike-identity", "cap-itdr", "2026-10-26").status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "proofpoint", "cap-dlp", "2026-10-26").status).toBe("unknown");
     expect(evidenceCell(catalog.claims, "anzenna-platform", "cap-dlp", "2026-11-27").status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "gitguardian-developer-endpoint", "cap-dev-local-secret-scan", "2026-10-30").status).toBe("evidenced");
