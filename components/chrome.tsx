@@ -7,7 +7,6 @@ import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { ANSWER_LABELS, readableStatus, TRUST_FAMILIES, TRUST_MEANINGS, TRUST_TONES, trustLabel } from "@/lib/evidence-labels";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import type { AliasGroups, SearchHit } from "@/lib/search";
 import { SearchCommand } from "@/components/search-panel";
 import { KristenAingMark, StackAtlasMark } from "@/components/brand-mark";
 import { ThemeChoice } from "@/components/theme-choice";
@@ -73,7 +72,7 @@ export const NAV_HREFS = NAV_GROUPS.flatMap((group) => group.links.map((link) =>
 
 const navLinkClass = "inline-flex min-h-11 items-center rounded-md px-3 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { hits: SearchHit[]; aliases?: AliasGroups; asOf: string; profileComparisons: Record<string, string> }) {
+export function SiteHeader({ asOf, profileComparisons }: { asOf: string; profileComparisons: Record<string, string> }) {
   const pathname = usePathname();
   const destination = (href: string) => href === "/compare" ? profileComparisons[pathname] ?? href : href;
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -122,7 +121,7 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
         </NavigationMenu>
         <div className="flex shrink-0 items-center gap-2">
           <div className="hidden xl:block"><ThemeChoice /></div>
-          <SearchCommand hits={hits} aliases={aliases} />
+          <SearchCommand />
           <Sheet>
             <SheetTrigger className={`${navLinkClass} gap-2 border border-border lg:hidden`}>
               <Menu className="size-4" aria-hidden="true" />Menu

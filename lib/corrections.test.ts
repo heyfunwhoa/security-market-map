@@ -9,7 +9,7 @@ describe("correction links", () => {
     expect(url.origin + url.pathname).toBe("https://github.com/heyfunwhoa/security-market-map/issues/new");
     expect(url.searchParams.get("template")).toBe("correction.yml");
     expect(url.searchParams.get("title")).toBe("Correction: Entro Security");
-    expect(url.searchParams.get("page")).toBe("https://security-market-map.vercel.app/vendors/entro");
+    expect(url.searchParams.get("page")).toBe("https://stack.kristenaing.com/vendors/entro");
     expect(url.searchParams.get("record")).toBe("vendor:entro");
     expect(url.searchParams.get("claim")).toBe("c-1");
   });
@@ -29,7 +29,7 @@ describe("page metadata", () => {
 
   it("sets a canonical URL and link-preview text", () => {
     const meta = pageMetadata({ title: "Entro Security", description: "Short.", path: "/vendors/entro" });
-    expect(meta.alternates?.canonical).toBe("https://security-market-map.vercel.app/vendors/entro");
+    expect(meta.alternates?.canonical).toBe("https://stack.kristenaing.com/vendors/entro");
     expect(meta.openGraph?.description).toBe("Short.");
   });
 });

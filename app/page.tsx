@@ -14,6 +14,10 @@ import { claimSubject, domainProductCounts, featuredUseCases, recentlyChecked, S
 import { INCIDENT_KIND_LABELS, incidentFeed, latestIncidents } from "@/lib/incident-feed";
 import { DEAL_STATUS_LABELS, deals, openDeals } from "@/lib/deals";
 import { productDestination } from "@/lib/product-destination";
+import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: SITE_URL } };
 
 /** Domain tiles shown on phones before "See all"; tablet and desktop show every domain. */
 const PHONE_DOMAIN_TILES = 6;
