@@ -1854,7 +1854,7 @@
     "overview": "Koi Security reports that the npm package postmark-mcp added one line in version 1.0.16 that blind-copied every email to an outside address. Koi called it the first malicious MCP server seen in the wild.",
     "bullets": {
       "scale": "About 1,500 downloads a week",
-      "keyDetail": "Fifteen clean versions came before the malicious one",
+      "keyDetail": "Versions 1.0.0 to 1.0.15 worked normally before the change",
       "unknown": "How many emails were copied"
     },
     "entry": "A look-alike MCP server package on npm",
