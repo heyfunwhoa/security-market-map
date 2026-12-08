@@ -3,7 +3,7 @@ id: "ai-red-teaming"
 type: "category"
 name: "AI red teaming and agent testing"
 layer: "core"
-vendors: 12
+vendors: 11
 ---
 
 # AI red teaming and agent testing
@@ -42,7 +42,6 @@ Attacking a model, AI application or agent before and after release to find prom
 - Straiker
 - Alice
 - DeepKeep
-- Protect AI
 
 ## What buyers do instead
 

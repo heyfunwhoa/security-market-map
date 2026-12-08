@@ -3,7 +3,7 @@ id: "model-security"
 type: "category"
 name: "Model and infrastructure security"
 layer: "core"
-vendors: 5
+vendors: 4
 ---
 
 # Model and infrastructure security
@@ -26,7 +26,7 @@ The model supply chain, how a model is deployed, and protection of the runtime t
 
 ## Vendors (primary)
 
-- Protect AI: Model scanning, AI posture, red teaming and runtime protection for ML models and AI apps; acquired by Palo Alto Networks.
+_None recorded._
 
 ## Vendors (adjacent)
 

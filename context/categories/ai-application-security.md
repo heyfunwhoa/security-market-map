@@ -3,7 +3,7 @@ id: "ai-application-security"
 type: "category"
 name: "AI application security"
 layer: "core"
-vendors: 22
+vendors: 21
 ---
 
 # AI application security
@@ -46,7 +46,6 @@ Controls aimed at models and AI features, including prompt injection and model a
 - AIM Intelligence
 - Gray Swan
 - Mindgard
-- Protect AI
 - Oligo Security
 - HydroX AI
 - TestSavant

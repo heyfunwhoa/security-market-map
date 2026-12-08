@@ -155,7 +155,7 @@ export const verificationClaims: Claim[] = [
   claim("claim-vf-threatlocker-seriesf", V, "threatlocker", null, "ThreatLocker announced a $190M Series F led by Elephant on 29 Jul 2026.", s["src-vf-threatlocker-seriesf"], "high", "Vendor release."),
   claim("claim-vf-zimperium-liberty", V, "zimperium", null, "Liberty Strategic Capital acquired a controlling interest in Zimperium for about $525M, announced 29 Mar 2022; SoftBank Corp. remains a minority investor.", s["src-vf-zimperium-liberty"], "high", "Vendor release."),
   claim("claim-vf-oligo-seriesb", V, "oligo-security", null, "Oligo announced a $50M Series B led by Greenfield Partners on 29 Jan 2025, bringing total funding to $80M.", s["src-vf-oligo-seriesb"], "high", "Vendor release. A $60M Series C in Aug 2026 is reported by news but not found on the vendor's site."),
-  claim("claim-vf-oligo-blocking", P, "oligo-security-platform", PRE, "Oligo says its eBPF sensor blocks exploits in the kernel before attackers can execute them, including in AI applications and agents.", s["src-vf-oligo-blocking"], "medium", "Vendor blog."),
+  claim("claim-vf-oligo-blocking", P, "oligo-runtime-platform", PRE, "Oligo says its eBPF sensor blocks exploits in the kernel before attackers can execute them, including in AI applications and agents.", s["src-vf-oligo-blocking"], "medium", "Vendor blog."),
 ];
 
 export const verificationEvents: CatalogEvent[] = [
