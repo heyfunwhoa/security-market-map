@@ -1125,5 +1125,369 @@
     "proposedOn": "2026-12-06",
     "reviewedBy": "Kristen Aing",
     "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "link:trigger-dev-env-vars-2026:secrets-management",
+    "incidentId": "incident:trigger-dev-env-vars-2026",
+    "categoryId": "secrets-management",
+    "predicate": "related_to",
+    "rationale": "Customer secrets stored as environment variables on a hosted platform were read with stolen root API keys.",
+    "doesNotImply": "That a secrets management product would have prevented this.",
+    "basedOnSourceIds": [
+      "source:trigger-dev-status-disclosure-2026",
+      "source:trigger-dev-incident-report-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:trigger-dev-env-vars-2026:third-party-risk",
+    "incidentId": "incident:trigger-dev-env-vars-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "A platform holding customers' secrets was the breached party.",
+    "doesNotImply": "That any third-party risk product detected or would have prevented it.",
+    "basedOnSourceIds": [
+      "source:trigger-dev-status-disclosure-2026",
+      "source:trigger-dev-incident-report-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:near-ai-sglang-rce-2026:secrets-detection",
+    "incidentId": "incident:near-ai-sglang-rce-2026",
+    "categoryId": "secrets-detection",
+    "predicate": "related_to",
+    "rationale": "Customer API keys were found in server logs after the intrusion.",
+    "doesNotImply": "That a secrets detection product would have found these keys.",
+    "basedOnSourceIds": [
+      "source:near-ai-sglang-incident-report-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:opsshield-cpguard-update-channel-2026:software-supply-chain",
+    "incidentId": "incident:opsshield-cpguard-update-channel-2026",
+    "categoryId": "software-supply-chain",
+    "predicate": "related_to",
+    "rationale": "A stolen publishing key turned a vendor's update channel into malware delivery.",
+    "doesNotImply": "That a software supply chain product would have prevented it.",
+    "basedOnSourceIds": [
+      "source:opsshield-cpguard-advisory-2026",
+      "source:opsshield-incident-disclosure-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:opsshield-cpguard-update-channel-2026:third-party-risk",
+    "incidentId": "incident:opsshield-cpguard-update-channel-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "Customers were compromised through a security vendor's own update channel.",
+    "doesNotImply": "That any third-party risk product detected it.",
+    "basedOnSourceIds": [
+      "source:opsshield-cpguard-advisory-2026",
+      "source:opsshield-incident-disclosure-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:opencode-console-provider-keys-2026:third-party-risk",
+    "incidentId": "incident:opencode-console-provider-keys-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "Users' linked AI provider accounts were affected through a breach at the tool that held them.",
+    "doesNotImply": "That provider keys were confirmed taken.",
+    "basedOnSourceIds": [
+      "source:opencode-x-breach-statement-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:warp-vendor-agent-logs-2026:third-party-risk",
+    "incidentId": "incident:warp-vendor-agent-logs-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "Warp says an exploited vendor in its infrastructure exposed user data.",
+    "doesNotImply": "That the vendor is identified or that any product would have prevented it.",
+    "basedOnSourceIds": [
+      "source:warp-ceo-x-statement-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:iris-plaza-cloud-service-2026:third-party-risk",
+    "incidentId": "incident:iris-plaza-cloud-service-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "Customer data was exposed through an external cloud service the company used.",
+    "doesNotImply": "That the cloud provider itself was at fault.",
+    "basedOnSourceIds": [
+      "source:iris-plaza-second-notice-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:wellington-it-credit-unions-2026:third-party-risk",
+    "incidentId": "incident:wellington-it-credit-unions-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "A shared software provider's flaw exposed data across multiple credit unions.",
+    "doesNotImply": "That any third-party risk product detected it.",
+    "basedOnSourceIds": [
+      "source:ireland-dof-credit-union-incident-2026",
+      "source:ireland-dof-wellington-it-statement-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:postmark-mcp-malicious-npm-2025:software-supply-chain",
+    "incidentId": "incident:postmark-mcp-malicious-npm-2025",
+    "categoryId": "software-supply-chain",
+    "predicate": "related_to",
+    "rationale": "A malicious package impersonating a vendor's tool was distributed through npm.",
+    "doesNotImply": "That a software supply chain product would have blocked it.",
+    "basedOnSourceIds": [
+      "source:koi-postmark-mcp-backdoor-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:postmark-mcp-malicious-npm-2025:mcp-security",
+    "incidentId": "incident:postmark-mcp-malicious-npm-2025",
+    "categoryId": "mcp-security",
+    "predicate": "related_to",
+    "rationale": "The malicious package was an MCP server used by AI agents.",
+    "doesNotImply": "That any MCP security product detected it.",
+    "basedOnSourceIds": [
+      "source:koi-postmark-mcp-backdoor-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:clawhavoc-clawhub-skills-2026:software-supply-chain",
+    "incidentId": "incident:clawhavoc-clawhub-skills-2026",
+    "categoryId": "software-supply-chain",
+    "predicate": "related_to",
+    "rationale": "Malicious agent skills were distributed through a public marketplace.",
+    "doesNotImply": "That a software supply chain product would have blocked them.",
+    "basedOnSourceIds": [
+      "source:koi-clawhavoc-clawhub-skills-2026",
+      "source:unit42-openclaw-skill-marketplace-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:perplexity-autonomous-ai-credential-hunt-2026:secrets-detection",
+    "incidentId": "incident:perplexity-autonomous-ai-credential-hunt-2026",
+    "categoryId": "secrets-detection",
+    "predicate": "related_to",
+    "rationale": "A live credential in deleted Git history gave the attacker its foothold at one company.",
+    "doesNotImply": "That a secrets detection product would have found it, or that the affected company is confirmed.",
+    "basedOnSourceIds": [
+      "source:perplexity-autonomous-ai-attacker-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:perplexity-autonomous-ai-credential-hunt-2026:nhi",
+    "incidentId": "incident:perplexity-autonomous-ai-credential-hunt-2026",
+    "categoryId": "nhi",
+    "predicate": "related_to",
+    "rationale": "The campaign aimed at machine credentials: cloud keys and model-access tokens.",
+    "doesNotImply": "That any NHI product would have prevented it.",
+    "basedOnSourceIds": [
+      "source:perplexity-autonomous-ai-attacker-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:shai-hulud-second-coming-2025:software-supply-chain",
+    "incidentId": "incident:shai-hulud-second-coming-2025",
+    "categoryId": "software-supply-chain",
+    "predicate": "related_to",
+    "rationale": "A self-spreading worm compromised hundreds of npm packages.",
+    "doesNotImply": "That a software supply chain product detected or would have prevented it.",
+    "basedOnSourceIds": [
+      "source:aikido-shai-hulud-2-2025",
+      "source:posthog-shai-hulud-post-mortem-2025",
+      "source:postman-shai-hulud-rca-2025",
+      "source:asyncapi-shai-hulud-postmortem-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:shai-hulud-second-coming-2025:secrets-detection",
+    "incidentId": "incident:shai-hulud-second-coming-2025",
+    "categoryId": "secrets-detection",
+    "predicate": "related_to",
+    "rationale": "The worm harvested tokens and secrets from machines and published them to public repositories.",
+    "doesNotImply": "That a secrets detection product would have prevented the spread.",
+    "basedOnSourceIds": [
+      "source:aikido-shai-hulud-2-2025",
+      "source:posthog-shai-hulud-post-mortem-2025",
+      "source:postman-shai-hulud-rca-2025",
+      "source:asyncapi-shai-hulud-postmortem-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:credit-mutuel-arkea-2026:third-party-risk",
+    "incidentId": "incident:credit-mutuel-arkea-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "The bank says attackers came in through a service provider's platform.",
+    "doesNotImply": "That the provider or method is identified.",
+    "basedOnSourceIds": [
+      "source:credit-mutuel-arkea-attack-qa-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:redhat-cloud-services-npm-miasma-2026:software-supply-chain",
+    "incidentId": "incident:redhat-cloud-services-npm-miasma-2026",
+    "categoryId": "software-supply-chain",
+    "predicate": "related_to",
+    "rationale": "Compromised npm packages were published under a vendor's namespace.",
+    "doesNotImply": "That Red Hat products or customers were affected.",
+    "basedOnSourceIds": [
+      "source:redhat-rhsb-2026-006"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:1password-employee-github-account-backend-2026:itdr",
+    "incidentId": "incident:1password-employee-github-account-backend-2026",
+    "categoryId": "itdr",
+    "predicate": "related_to",
+    "rationale": "An employee's corporate GitHub account was taken over and used to reach backend systems.",
+    "doesNotImply": "That an ITDR product would have detected or prevented it.",
+    "basedOnSourceIds": [
+      "source:1password-nov-2026-security-incident"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:todoist-vcs-credential-ci-workflow-production-2026:secrets-detection",
+    "incidentId": "incident:todoist-vcs-credential-ci-workflow-production-2026",
+    "categoryId": "secrets-detection",
+    "predicate": "related_to",
+    "rationale": "A stolen version-control credential and workflow-exposed secrets led to production, and the attacker scanned customer content for credentials.",
+    "doesNotImply": "That a secrets detection product would have prevented it.",
+    "basedOnSourceIds": [
+      "source:todoist-nov-2026-security-incident"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:todoist-vcs-credential-ci-workflow-production-2026:nhi",
+    "incidentId": "incident:todoist-vcs-credential-ci-workflow-production-2026",
+    "categoryId": "nhi",
+    "predicate": "related_to",
+    "rationale": "Automation credentials obtained through CI workflows, including an administrative one, drove the escalation.",
+    "doesNotImply": "That any NHI product would have prevented it.",
+    "basedOnSourceIds": [
+      "source:todoist-nov-2026-security-incident"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "link:easydns-aws-account-login-customer-keys-2026:third-party-risk",
+    "incidentId": "incident:easydns-aws-account-login-customer-keys-2026",
+    "categoryId": "third-party-risk",
+    "predicate": "related_to",
+    "rationale": "Customers' AWS keys held by a vendor integration were used after the vendor's breach.",
+    "doesNotImply": "That any third-party risk product detected it.",
+    "basedOnSourceIds": [
+      "source:easydns-nov-2026-data-breach"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
   }
 ]
