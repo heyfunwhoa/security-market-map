@@ -42,4 +42,16 @@ describe("vendor profile page", () => {
     expect(html).not.toMatch(/<details[^>]*vp-disclosure[^>]*open/);
     expect(html.indexOf("About this profile")).toBeGreaterThan(html.indexOf("What changed"));
   });
+
+  it("renders sections in the vendor template order (docs/product/page-templates.md)", async () => {
+    for (const slug of ["okta", "saviynt", "descope", "zimperium"]) {
+      const html = await vendorHtml(slug);
+      const targets = navTargets(html);
+      expect(targets.slice(0, 2)).toEqual(["at-a-glance", "evidence"]);
+      expect(targets.at(-1)).toMatch(/^(open-questions|research-gaps)$/);
+      const positions = targets.map((id) => html.indexOf(`id="${id}"`));
+      expect(positions.every((pos) => pos >= 0)).toBe(true);
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    }
+  });
 });
