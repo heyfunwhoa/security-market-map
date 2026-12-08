@@ -529,3 +529,13 @@ Status: implemented on branch `design/trust-label-popover` (draft PR); not merge
 - **Motion and dismissal:** opens on click or tap, not hover, and stays open while it's read (moving the pointer away doesn't close it). Closes on an outside click, Escape or a second tap. Enter 200 ms ease-out, exit 150 ms ease-in, matching the header menus. Measured: an outside click removes it in ~140 ms.
 - **Not verified:** production build (the sandbox can't fetch Google Fonts), screen-reader announcement, 200% zoom.
 - **Rollback:** revert `components/chrome.tsx`, `components/ui/popover.tsx`, the two `explain={false}` call sites and this section. No data or dependency changes.
+
+## Incident lens bar · 2026-12-07
+
+- **Reuse:** the list's existing filter model (`readIncidentFilters`, `filterIncidents`, `incidentFilterUrl`, URL state with `pushState`), the theme's `primary` and `muted` tokens, and the `FilterGroup` button pattern (`aria-pressed`, 44px targets).
+- **Adapt:** a row of lens buttons above the filters, styled as an underlined tab row, each with its count; one line under it says what the lens covers by catalog domain or category name. Lenses come from `lib/data/incident-lenses.ts`, built on the server so the client never loads the catalog.
+- **New:** none beyond the `LensBar` function in `components/incident-feed.tsx`.
+- **States:** only lenses with at least one reviewed incident appear; "All incidents" is the default; an unknown `?lens=` falls back to All; Clear filters also clears the lens.
+- **Responsive / keyboard / motion:** the row wraps on phones (checked at 390px) and stays above the folded Filters button; buttons are focusable and toggle with Enter (checked); no motion.
+- Card ATT&CK line now shows reviewed brief techniques before falling back to `techniqueIds`.
+- Cards show the reviewed brief's two-sentence overview when one exists, otherwise the summary.
