@@ -155,6 +155,25 @@ Independent evidence is thin for all four. What exists:
 
 The step counts on each profile label these "third-party" by publisher, not as independent tests.
 
+## Source recheck, 1 Dec 2026 (proposed, needs owner review)
+
+All 44 `src-ae-` sources and the four Bay sources in [bay-ghosteye.ts](../../lib/data/bay-ghosteye.ts) were reopened on 2026-12-01. Claims whose source still supports them keep their status with a new `lastCheckedAt`. Changed claims are marked `superseded` and replaced by a `-2026-12` claim; nothing was deleted.
+
+**Changed claims:** Island's supported-client list (adds Claude Cowork and the Microsoft 365 Copilot app); Defender for Endpoint discovery (no longer marked preview, posture data now licensed); Harmonic's endpoint agent (inline prompt controls are Windows-only); Glow's module names (now Agent Runtime Control, AI Tools Governance and Software Risk Prevention); Koi's MDM script claim (koi.ai/platform now redirects to the Cortex Agentic Endpoint Security page; replaced by the Cogentrix customer story's rollout); Bay's Micron rollout (the source doesn't say MDM or EDR); Backslash's inventory claim (the press release doesn't say MDM-pushed). Origin's unhooked-coverage claim is superseded without a replacement because its page is gone; that cell is Unknown again.
+
+**Open questions with new evidence (vendor-published unless noted):**
+
+- **Bay OS coverage and pricing.** Bay's AWS Marketplace listing now names Windows, macOS and Linux, and shows 12-month contract pricing per 100 endpoints, 100 cloud workloads or 100 browser licenses. This is first-party, replacing SACR as the only source for OS coverage. Supported agents are still not published.
+- **Bay Lighthouse baselining.** Still unresolved: SiliconANGLE says 30 days, the AWS listing says no baselining period, and Ynet gives no period.
+- **Backslash agentless mode.** The explainer says the agentless script can't block; inline enforcement needs the on-host component. This answers the Backslash part of the agentless-enforcement question.
+- **Island.** The product page now names an EDR as the collection path for devices without Island Desktop, while the blog says MDM or EDR. Posture controls act on assets, clients and accounts; action-level control is in a separate product. Whether agentless mode enforces in real time is still not stated.
+- **Koi.** A Cogentrix customer story describes rolling out the Koi agent script through the customer's endpoint management tool. WWT (a Palo Alto partner) describes hooks in the agent's execution path, but Palo Alto doesn't state the interception mechanism. WWT lists macOS and Windows for the portal; Palo Alto's August post adds Linux.
+- **Falcon Guardian.** Agent Access Controls are still described at the agent or agent-type level. Pre-execution blocking is attributed to the agent hooks. CrowdStrike's 1 Sep blog says discovery covers Linux; the release and the 3 Nov update say Windows and macOS, with Linux in pre-beta.
+- **Microsoft support matrix (follow-up 2).** Microsoft's AI agent support matrix lists runtime protection as Windows-only and in preview. Agent-hook inspection covers Claude Code, GitHub Copilot CLI and app, Claude Desktop (Code mode) and the VS Code Copilot and Claude Code extensions. Network inspection covers OpenClaw, Ollama Desktop and ChatGPT. The matrix doesn't list Codex CLI for runtime protection, though the overview page names it. This matrix is not yet a recorded source.
+- **Neo and Knostic (follow-up 3, secondary sources only).** Bessemer says it led Neo's $100M Series A and names CPO Shlomi Salem and CTO Eran Shirazi. NHIMG reports funding figures for Knostic that don't add up to its stated total. Neither is recorded.
+
+**Dead or moved links:** Bessemer's Neo post moved (URL updated). Knostic and Zenity pages moved to new paths (URLs updated). SiliconANGLE's Bay launch link now resolves to its dated URL (updated). koi.ai/platform redirects to a Palo Alto page that no longer supports the claim, and originhq.com/approach redirects to the homepage. Both records keep the original URL and note the redirect.
+
 ## Follow-ups (need owner review)
 
 1. Confirm Koi's original ClawHavoc and postmark-mcp posts before promoting either incident.

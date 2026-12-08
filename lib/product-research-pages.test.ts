@@ -190,7 +190,7 @@ describe("product research pages", () => {
     expect(html).toContain("detection mode");
     expect(html).toContain("Company, customers and news");
     expect(html).toContain("Bay launches from stealth");
-    expect(html).toContain("No sourced pricing recorded.");
+    expect(html).toContain("prices Bay Endpoint at $24,000 for 100 endpoints");
     expect(html).toContain("What the vendor says");
     expect(html).toContain("What analysts say");
     expect(html).toContain("Press and third parties");
