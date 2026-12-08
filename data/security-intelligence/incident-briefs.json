@@ -292,7 +292,20 @@
     "notTaken": "Perplexity customer data and platform secrets",
     "secretInvolved": "yes",
     "attackerUsedAi": "yes",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1552.001",
+        "name": "Credentials In Files",
+        "evidence": "At one victim, a live customer OAuth credential was found in deleted Git history.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1552.005",
+        "name": "Cloud Instance Metadata API",
+        "evidence": "Perplexity says the agent tried SSRF bypasses toward cloud metadata; all were blocked.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:perplexity-autonomous-ai-attacker-2026"
@@ -318,7 +331,14 @@
     "notTaken": "Card numbers, control-panel passwords, API keys",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1078.004",
+        "name": "Cloud Accounts",
+        "evidence": "easyDNS reports an unauthorized login to its AWS account.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:easydns-nov-2026-data-breach"
@@ -344,7 +364,20 @@
     "notTaken": "Vault contents, keys protecting them, account recovery keys",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1078.004",
+        "name": "Cloud Accounts",
+        "evidence": "1Password says the attacker used an employee's corporate GitHub account.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1213.003",
+        "name": "Code Repositories",
+        "evidence": "1Password says source code was copied from private repositories.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:1password-nov-2026-security-incident"
@@ -369,7 +402,26 @@
     "taken": "Emails, old password hashes, some API and Slack tokens, mailbox previews",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1078",
+        "name": "Valid Accounts",
+        "evidence": "Doist says the attacker used a stolen version-control credential.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1136.003",
+        "name": "Cloud Account",
+        "evidence": "Doist says the attacker created accounts to keep access.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1213.003",
+        "name": "Code Repositories",
+        "evidence": "Doist says the attacker could read source code.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:todoist-nov-2026-security-incident"
@@ -394,7 +446,26 @@
     "taken": "Credential files, environment secrets, attempted CI and cloud tokens",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1195.002",
+        "name": "Compromise Software Supply Chain",
+        "evidence": "StepSecurity says releases 1.26.1 and 1.26.2 on PyPI carried a stealer.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1552.001",
+        "name": "Credentials In Files",
+        "evidence": "StepSecurity says it collected up to 80 credential files.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1567",
+        "name": "Exfiltration Over Web Service",
+        "evidence": "StepSecurity says data was sent to a webhook.site endpoint.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:stepsecurity-agent-framework-pypi-2026"
@@ -472,7 +543,14 @@
     "taken": "Not stated; a backdoor was installed",
     "secretInvolved": "unknown",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1204.004",
+        "name": "Malicious Copy and Paste",
+        "evidence": "Google says the cluster used ClickFix lures.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:gtig-ai-threat-tracker-nov-2026"
@@ -522,7 +600,14 @@
     "taken": "Account credentials and access to related accounts",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1078",
+        "name": "Valid Accounts",
+        "evidence": "Apify says an unauthorized party used a compromised credential.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:apify-status-incident-2026",
@@ -548,7 +633,14 @@
     "taken": "GitHub Actions secrets and cloud credentials",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1078.004",
+        "name": "Cloud Accounts",
+        "evidence": "Aikido says the actor used stolen credentials for 4,837 GitHub accounts.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:aikido-wfx-loot-2026",
@@ -599,7 +691,20 @@
     "taken": "Secrets across about 10 cloud accounts",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1078.004",
+        "name": "Cloud Accounts",
+        "evidence": "Barracuda says the attacker used an unretired cloud access key.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1199",
+        "name": "Trusted Relationship",
+        "evidence": "The key had been given to a third-party AI vendor whose environment was compromised.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:barracuda-intrusion-2026"
@@ -650,7 +755,32 @@
     "taken": "S3 data, Secrets Manager secrets, SSM parameters, Lambda environment variables",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1199",
+        "name": "Trusted Relationship",
+        "evidence": "Wiz says the attacker assumed integration roles customers created to trust Qubole.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1078.004",
+        "name": "Cloud Accounts",
+        "evidence": "Wiz says IAM credentials from a Qubole-associated AWS account were used.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1530",
+        "name": "Data from Cloud Storage",
+        "evidence": "Wiz says the attacker downloaded S3 data.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1555.006",
+        "name": "Cloud Secrets Management Stores",
+        "evidence": "Wiz says the attacker read Secrets Manager secrets.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:wiz-qubole-2026",
@@ -677,7 +807,14 @@
     "notTaken": "Stored Private Chat conversations and uploaded files",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "evidence": "NEAR AI says an attacker exploited a remote code execution flaw in SGLang on its inference server.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:near-ai-sglang-incident-report-2026"
@@ -703,7 +840,14 @@
     "notTaken": "Stored integration credentials (encrypted) and API keys (hashed)",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "evidence": "Dosu says an incorrect row-level security check let the attacker create invitations to any organization.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:dosu-incident-2026-11-02"
@@ -728,7 +872,26 @@
     "taken": "Storage keys, connection strings and other credentials",
     "secretInvolved": "yes",
     "attackerUsedAi": "yes",
-    "attack": [],
+    "attack": [
+      {
+        "attackId": "T1593.003",
+        "name": "Code Repositories",
+        "evidence": "Microsoft says the framework sent large volumes of GitHub searches for credentials and AI API keys.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1078.004",
+        "name": "Cloud Accounts",
+        "evidence": "Microsoft says leaked application credentials were used to sign in to Entra ID tenants as service principals.",
+        "mappingStatus": "reviewed_supported"
+      },
+      {
+        "attackId": "T1555.006",
+        "name": "Cloud Secrets Management Stores",
+        "evidence": "Microsoft describes Azure Key Vault exfiltration in one case.",
+        "mappingStatus": "reviewed_supported"
+      }
+    ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:microsoft-artex-secrets-2026",
