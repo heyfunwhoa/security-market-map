@@ -29,7 +29,7 @@ export function HomeJobs() {
   const nhi = categoryBySlug("nhi");
 
   return (
-    <section className="mt-12" aria-labelledby="jobs-heading">
+    <section className="mt-10" aria-labelledby="jobs-heading">
       <h2 id="jobs-heading" className="text-3xl tracking-tight">What do you need to do?</h2>
       <ol className="mt-4 grid gap-4 lg:grid-cols-3">
         <li className="flex flex-col rounded-xl border border-border bg-card p-5">
