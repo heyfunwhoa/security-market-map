@@ -5,6 +5,14 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   async redirects() {
     return [
+      // The old production address. Only this exact host moves, so preview and
+      // deployment URLs on other *.vercel.app hosts keep working.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "security-market-map.vercel.app" }],
+        destination: "https://stack.kristenaing.com/:path*",
+        permanent: true,
+      },
       // The synthetic classification lab is a reviewer tool, not the reader-facing incident view.
       { source: "/frameworks/incident-lab", destination: "/review/incident-lab", permanent: true },
       // One taxonomy: the market-view pages are now sections of their canonical domain page.
