@@ -21,7 +21,9 @@
     "feeds:review": "node scripts/review-market-feed.mjs",
     "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts",
     "roadmap:diff": "node --experimental-strip-types scripts/roadmap-diff.mjs",
-    "export:customer-references": "UPDATE_CUSTOMER_REFERENCE_EXPORT=1 vitest run lib/customer-reference-export.test.ts"
+    "export:customer-references": "UPDATE_CUSTOMER_REFERENCE_EXPORT=1 vitest run lib/customer-reference-export.test.ts",
+    "docs:org-map": "UPDATE_ORG_MAP=1 vitest run lib/org-map.test.ts",
+    "docs:frameworks": "UPDATE_FRAMEWORKS_DOC=1 vitest run lib/compliance-frameworks.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

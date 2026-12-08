@@ -17,6 +17,11 @@ export default function PersonasPage() {
         title="Who buys, uses, approves, and blocks"
         lede="Security and non-security seats, grouped by function. Open a seat for its pains, titles by level, who covers it at each company size, and the categories it touches. Pains marked hypothesis still need discovery."
       />
+      <p className="mt-4 text-sm">
+        <Link className="text-primary underline underline-offset-4" href="/personas/organization">
+          Organization map: seats with NICE work roles, SOC occupations and the frameworks they carry
+        </Link>
+      </p>
       <div className="mt-8 space-y-10">
         {FUNCTION_ORDER.map((fn) => {
           const group = all.filter((seat) => seat.profile.function === fn);
