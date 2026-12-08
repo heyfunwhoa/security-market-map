@@ -1138,5 +1138,95 @@
     "lastReviewedOn": "2026-12-05",
     "cadence": "event_driven",
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:openrouter-inference-provider-data-incidents-2026",
+    "publisher": "OpenRouter",
+    "type": "company_incident_report",
+    "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+    "publishedOn": "2026-11-22",
+    "lastReviewedOn": "2026-12-06",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:microsoft-cyberstrikeai-linux-intrusion-2026",
+    "publisher": "Microsoft Threat Intelligence",
+    "type": "security_research",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+    "publishedOn": "2026-12-01",
+    "lastReviewedOn": "2026-12-06",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:air-trojanpony-2026",
+    "publisher": "AIR Security Research Lab",
+    "type": "security_research",
+    "url": "https://www.air.security/blog-posts/trojanpony",
+    "publishedOn": "2026-11-26",
+    "lastReviewedOn": "2026-12-06",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:socradar-ai-agents-payment-processors-2026",
+    "publisher": "SOCRadar Threat Research Unit",
+    "type": "security_research",
+    "url": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/",
+    "publishedOn": "2026-11-30",
+    "lastReviewedOn": "2026-12-06",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:doordash-nov-2026-security-incident",
+    "publisher": "DoorDash",
+    "type": "company_incident_report",
+    "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+    "publishedOn": null,
+    "lastReviewedOn": "2026-12-06",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:cleverbridge-incident-update-2026",
+    "publisher": "Cleverbridge",
+    "type": "company_incident_report",
+    "url": "https://grow.cleverbridge.com/incident-update",
+    "publishedOn": null,
+    "lastReviewedOn": "2026-12-06",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:microsoft-softwareok-attack-chain-2026",
+    "publisher": "Microsoft Threat Intelligence",
+    "type": "security_research",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+    "publishedOn": "2026-12-02",
+    "lastReviewedOn": "2026-12-06",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:huntress-device-code-phishing-m365-2026",
+    "publisher": "Huntress",
+    "type": "security_research",
+    "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+    "publishedOn": null,
+    "lastReviewedOn": "2026-12-06",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:lifestance-cybersecurity-incident-statement-2026",
+    "publisher": "LifeStance Health (PR Newswire release, via Benzinga)",
+    "type": "company_incident_report",
+    "url": "https://www.benzinga.com/pressreleases/26/12/n63828199/lifestance-health-group-statement-cybersecurity-incident",
+    "publishedOn": "2026-12-03",
+    "lastReviewedOn": "2026-12-06",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   }
 ]
