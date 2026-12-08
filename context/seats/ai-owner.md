@@ -48,6 +48,7 @@ Ship AI gateways, models, and agents; often not the owner of the security bar.
 ## Buying triggers
 
 - Teams start deploying AI agents or MCP servers with access to internal systems. — hypothesis
+- A data platform migration or AI program needs internal data opened up quickly. — hypothesis
 
 ## Not a fit when
 

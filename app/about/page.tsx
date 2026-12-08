@@ -37,9 +37,9 @@ export default function AboutPage() {
           vendor or analyst firm named on the site.
         </p>
         <p className="mt-3 text-sm leading-6">
-          Disclosure: Kristen previously worked in enterprise sales at a secrets detection vendor. stack atlas is
-          an independent personal project, not employer material. Claims about every vendor, including that former
-          employer, follow the same sourcing and review rules described in the methodology.
+          Disclosure: Kristen&apos;s enterprise sales work includes a secrets detection vendor. stack atlas is an
+          independent personal project, not employer material. Claims about every vendor, including that one,
+          follow the same sourcing and review rules described in the methodology.
         </p>
         <p className="mt-3 text-sm leading-6">
           The source code and research data are public on{" "}

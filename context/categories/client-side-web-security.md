@@ -39,7 +39,7 @@ _None recorded._
 
 ## Objections
 
-_None recorded._
+- "This will slow our campaigns." — hypothesis
 
 ## Triggers
 

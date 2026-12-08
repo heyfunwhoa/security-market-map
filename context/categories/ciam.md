@@ -64,12 +64,14 @@ Authentication and account experience for customers, partners, or developers usi
 
 ## Objections
 
-_None recorded._
+- "It will add friction to sign-up and sign-in." — sourced
 
 ## Triggers
 
 - New customer-facing product
 - Auth0 or homegrown auth replacement
 - Partner portal
+- An enterprise prospect asks for SSO, SCIM provisioning or audit logs before signing.
+- Account takeover or sign-up fraud against customers rises sharply.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

@@ -56,7 +56,8 @@ Inbound and outbound mail controls: phishing, impersonation, and data leaving by
 
 ## Objections
 
-_None recorded._
+- "Our callback process already stops payment fraud." — hypothesis
+- "This will slow our campaigns." — hypothesis
 
 ## Triggers
 

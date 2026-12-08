@@ -71,10 +71,12 @@ Discovery and classification of sensitive data in the stores a product can see, 
 ## Objections
 
 - "We can't give a vendor access to that data." — hypothesis
+- "Our data catalog already handles access." — hypothesis
 
 ## Triggers
 
 - Unknown data stores
 - Privacy review
+- A data platform migration or AI program needs internal data opened up quickly.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._
