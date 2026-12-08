@@ -1115,8 +1115,10 @@ describe("Cyera Identity and the NHI shortlist", () => {
     expect(evidenceCell(catalog.claims, "entro", "cap-nhi-lifecycle", asOf).status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "clutch", "cap-nhi-inventory", asOf).status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "clutch", "cap-nhi-ownership", asOf).status).toBe("unknown");
-    expect(evidenceCell(catalog.claims, "clutch", "cap-nhi-lifecycle", asOf).status).toBe("unknown");
-    expect(evidenceCell(catalog.claims, "aembit", "cap-workload-federation", asOf).status).toBe("unknown");
+    // Dec 2026: Clutch's lifecycle page states creation through decommissioning (claim-clutch-lifecycle).
+    expect(evidenceCell(catalog.claims, "clutch", "cap-nhi-lifecycle", asOf).status).toBe("evidenced");
+    // Dec 2026: Aembit's Credential Providers docs name AWS, Azure and GCP federation (claim-aembit-cloud-federation).
+    expect(evidenceCell(catalog.claims, "aembit", "cap-workload-federation", asOf).status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "aembit", "cap-nhi-inventory", asOf).status).toBe("unknown");
     expect(catalog.claims.find((claim) => claim.id === "claim-aembit-secretless")?.capabilityId).toBeNull();
 
