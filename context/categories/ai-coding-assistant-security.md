@@ -3,7 +3,7 @@ id: "ai-coding-assistant-security"
 type: "category"
 name: "AI coding assistant security"
 layer: "core"
-vendors: 3
+vendors: 6
 ---
 
 # AI coding assistant security
@@ -34,6 +34,9 @@ _None recorded._
 - Backslash Security
 - Knostic
 - Ovalix
+- Autonomous Security
+- Agentic Fabriq
+- Unbound
 
 ## What buyers do instead
 

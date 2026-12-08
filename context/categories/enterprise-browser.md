@@ -3,7 +3,7 @@ id: "enterprise-browser"
 type: "category"
 name: "Enterprise browser"
 layer: "core"
-vendors: 4
+vendors: 5
 ---
 
 # Enterprise browser
@@ -34,6 +34,7 @@ A managed browser as the work surface, used alongside virtual desktop and secure
 ## Vendors (adjacent)
 
 - Palo Alto Networks
+- Anomity
 
 ## What buyers do instead
 

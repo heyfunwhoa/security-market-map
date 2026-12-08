@@ -3,7 +3,7 @@ id: "ai-data-security"
 type: "category"
 name: "AI data security"
 layer: "core"
-vendors: 12
+vendors: 15
 ---
 
 # AI data security
@@ -41,6 +41,9 @@ Sensitive data entering a prompt, retrieved by an agent, or leaving through a to
 - WitnessAI
 - Ciphero
 - Ovalix
+- MagicMirror Security
+- Agen.co
+- Akto
 
 ## What buyers do instead
 

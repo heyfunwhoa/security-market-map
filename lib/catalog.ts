@@ -318,6 +318,13 @@ import {
   agentGapProductClaims,
 } from "./data/ai-agent-security-gap-profiles-2026-12";
 import {
+  endpointDirVendors,
+  endpointDirProducts,
+  endpointDirSources,
+  endpointDirClaims,
+  endpointDirProductClaims,
+} from "./data/agentic-endpoint-directory-batch-2026-12";
+import {
   runtimeHumanVendors,
   runtimeHumanProducts,
   runtimeHumanSources,
@@ -446,6 +453,8 @@ function parseCatalog(): Catalog {
       ...agentStartupProductClaims,
       ...agentGapClaims,
       ...agentGapProductClaims,
+      ...endpointDirClaims,
+      ...endpointDirProductClaims,
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,
       ...descopeAihClaims,
@@ -481,6 +490,7 @@ function parseCatalog(): Catalog {
           ...aiAgentMarketVendors,
           ...agentStartupVendors,
           ...agentGapVendors,
+          ...endpointDirVendors,
           ...ciamCandidateVendors,
           ...workforceCandidateVendors,
           ...ciamAnalystVendors,
@@ -517,6 +527,7 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerProducts,
         ...agentStartupProducts,
         ...agentGapProducts,
+        ...endpointDirProducts,
         ...ciamCandidateProducts,
         ...workforceCandidateProducts,
         ...descopeAihProducts,
@@ -618,6 +629,7 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerSources,
         ...agentStartupSources,
         ...agentGapSources,
+        ...endpointDirSources,
         ...ciamCandidateSources,
         ...workforceCandidateSources,
         ...descopeAihSources,

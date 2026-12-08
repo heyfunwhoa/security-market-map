@@ -3,7 +3,7 @@ id: "mcp-security"
 type: "category"
 name: "MCP and tool security"
 layer: "core"
-vendors: 19
+vendors: 28
 ---
 
 # MCP and tool security
@@ -48,6 +48,15 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - Pillar Security
 - Straiker
 - Ovalix
+- Autonomous Security
+- Canyon Road
+- PointGuard AI
+- MagicMirror Security
+- Anomity
+- Certiv
+- Agen.co
+- Akto
+- Unbound
 
 ## What buyers do instead
 
