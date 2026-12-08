@@ -30,11 +30,7 @@ export const agentGapVendors: Vendor[] = [
       "Israeli company founded July 2025 that calls its product a runtime layer for governing AI agents: it maps sanctioned and shadow agents, builds a purpose profile for each one, and limits each agent's access to the task at hand, blocking a step that drifts before it runs.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["agent-identity", "ai-governance"],
-    openQuestions: [
-      "Founding date, founders and a Sept 2025 seed come from startup directories, not a Tego page. Seed amount not stated.",
-      "Deployment model (endpoint, gateway, API connectors) is not stated on tego.ai.",
-      "AWS Marketplace listing names Bedrock, Claude, Copilot, ChatGPT, Cursor and MCP; tego.ai itself shows only Copilot Studio.",
-    ],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Founding date and founders come from a directory; vendor names Unusual Ventures, Geek Ventures, Crescendo Ventures and J-Ventures as backers without amounts.", "Vendor does not state GA or beta."],
   }),
   vendor({
     id: "ovalix",
@@ -46,11 +42,7 @@ export const agentGapVendors: Vendor[] = [
     primaryCategoryIds: ["ai-governance"],
     adjacentCategoryIds: ["agentic-runtime", "ai-data-security", "mcp-security", "ai-coding-assistant-security"],
     identityScopes: ["human", "agent"],
-    openQuestions: [
-      "Israel headquarters and 2023 founding come from a directory (CybersecTools), not an Ovalix page.",
-      "Funding and investors not found.",
-      "The endpoint inventory of AI apps, coding agents, MCP servers and skills comes from a third-party profile (NHIMG); Ovalix's own page does not state deployment.",
-    ],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Israel headquarters and 2023 founding come from a directory. Vendor names S Capital VC as a backer without an amount.", "Deployment model is not stated by the vendor."],
   }),
   vendor({
     id: "raven-io",
@@ -61,11 +53,7 @@ export const agentGapVendors: Vendor[] = [
       "Palo Alto company founded 2023 that protects cloud-native applications at runtime, blocking exploits from how code actually executes in production. A Runtime AI-Agents module finds agents running inside production applications, monitors their behavior and can block unsafe actions.",
     primaryCategoryIds: ["app-runtime"],
     adjacentCategoryIds: ["agentic-runtime", "sca", "cnapp"],
-    openQuestions: [
-      "Website raven.io taken from coverage that names the company RAVEN.IO; site not read in this batch.",
-      "eBPF sensor deployment comes from a third-party profile (NHIMG), not a Raven page.",
-      "AI agent coverage is for agents inside the customer's production applications, not employee endpoints.",
-    ],
+    openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts. raven.io confirmed as the company site.", "Vendor describes low-overhead runtime instrumentation; the eBPF detail comes from a third-party profile.", "AI agent coverage is for agents inside the customer's production applications, not employee endpoints."],
   }),
 ];
 
@@ -87,10 +75,10 @@ export const agentGapProducts: Product[] = [
       "Discover (Sprawl Map of sanctioned and shadow agents with tools, permissions and risk posture), Understand (a Purpose Profile per agent compared with what it actually does) and Control (Scope Enforcement that limits access to the current task and blocks drifting steps before they run).",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["agent-identity", "ai-governance"],
-    deployment: ["unknown"],
+    deployment: ["saas"],
     availability: "generally_available",
     availabilityNote:
-      "Sold on AWS Marketplace under contract units as of 2026-12-07; a unit is not defined there. Deployment not stated.",
+      "Cloud control plane; cloud agents connect by API token and local agents through a lightweight script, per the vendor. GA status not stated; sold on AWS Marketplace.",
     officialUrl: "https://tego.ai/",
   }),
   product({
@@ -131,13 +119,13 @@ export const agentGapProducts: Product[] = [
     vendorId: "rubrik",
     name: "Rubrik Agent Cloud",
     positioning:
-      "Agent operations platform: discovers agents built on platforms such as OpenAI, Copilot Studio and Bedrock, governs their behavior in real time, and undoes harmful changes to data and configuration with Agent Rewind, which uses Rubrik's backups. A June 2026 Claude Code and Cowork edition adds codebase snapshots and agent configuration backup.",
+      "Agent operations platform that discovers agents (including Copilot Studio, OpenAI, Bedrock and endpoint agents), governs them through a control layer between apps, agents and LLMs that can block risky writes before they execute, and reverses harmful changes with Agent Rewind. A June 2026 Claude Code and Cowork edition adds codebase snapshots and agent configuration backup.",
     primaryCategoryIds: ["ai-governance"],
     adjacentCategoryIds: ["agentic-runtime", "cyber-recovery"],
     deployment: ["saas"],
-    availability: "unknown",
+    availability: "generally_available",
     availabilityNote:
-      "Launched 22 Oct 2025; Agent Rewind announced Aug 2025. The Jun 2026 Claude Code release does not say which features are generally available.",
+      "Generally available since 18 Feb 2026 per Rubrik. An updated Agent Rewind entered early access on 28 Oct 2026 for Salesforce, Microsoft 365 and Google Workspace.",
     officialUrl: "https://www.rubrik.com/products/rubrik-agent-cloud",
   }),
   product({
@@ -146,14 +134,14 @@ export const agentGapProducts: Product[] = [
     vendorId: "silverfort",
     name: "Silverfort AI Agent Security",
     positioning:
-      "Treats AI agents as identities: ties each agent to a responsible human, discovers and classifies agents from behavior, and sits inline between the agent and MCP servers (and, since Jun 2026, Copilot Studio tool calls) to allow or deny each request before it reaches the resource.",
+      "Treats AI agents as identities: ties each agent to a responsible human and enforces inline, through an MCP gateway that every redirected tool call passes first and through native integrations with Copilot Studio, Google Cloud Agent Gateway and Amazon Bedrock AgentCore Gateway, blocking unauthorized access before execution.",
     primaryCategoryIds: ["agent-identity"],
     adjacentCategoryIds: ["mcp-security", "itdr", "agentic-runtime"],
     identityScopes: ["human", "agent"],
     deployment: ["unknown"],
     availability: "unknown",
     availabilityNote:
-      "Introduced Jun 2025 with a design-partner invitation to Silverfort customers. Copilot Studio integration announced 8 Jun 2026 and reported as early access.",
+      "Released 18 Jun 2025. The Copilot Studio integration is in an early-access program. Silverfort announced the Fabrix Security acquisition on 28 Apr 2026, with most joint capabilities expected in the second half of 2026.",
     officialUrl: "https://www.silverfort.com/ai-agents-security-signup/",
   }),
 ];
