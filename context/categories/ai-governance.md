@@ -35,9 +35,9 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Ciphero: New York company from the Fakespot founders that monitors and validates AI interactions by people and autonomous agents across the enterprise to prevent data loss and attacks, including unsanctioned AI use.
 - Ovalix: AI security and governance company covering public GenAI tools, homegrown AI apps, coding agents and autonomous agents. Its autonomous-AI product says it maps agent decisions, enforces guardrails and blocks invalid or malicious actions.
 - Akto: API and AI security vendor. Its Atlas product discovers the AI tools employees use and enforces policy in browsers, desktop AI apps, IDEs and CLIs, including blocking unapproved MCP servers and sensitive data in prompts.
-- Aurascape: Based in Santa Clara, United States, founded 2024. Visibility and control over employee and enterprise use of AI applications.
-- Aona AI: Based in Sydney, Australia, founded 2023. Workforce AI security: discovers employee AI use, enforces policy and protects sensitive prompts and files.
-- Nestria AI: Based in Singapore, founded 2025. Security and governance for agentic AI in regulated, data-sensitive and IP-sensitive industries.
+- Aurascape: Visibility and control over employee and enterprise use of AI applications.
+- Aona AI: Workforce AI security: discovers employee AI use, enforces policy and protects sensitive prompts and files.
+- Nestria AI: Security and governance for agentic AI in regulated, data-sensitive and IP-sensitive industries.
 
 ## Vendors (adjacent)
 

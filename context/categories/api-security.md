@@ -32,7 +32,7 @@ Inventory and abuse of APIs the product exposes. Overlaps DAST, gateways, and ru
 - Cequence: API and application-runtime vendor. Bot and API protection are different modules until the quote says otherwise.
 - ClearVector: Named on the application-runtime row beside API and WAF vendors. No enforcement claim is checked.
 - Wallarm: Wallarm offers API security tools, including discovery of API hosts visible from outside an organization.
-- Data Theorem: Based in Palo Alto, United States, founded 2013. Application security vendor covering mobile apps, APIs, web apps, code and cloud, with mobile runtime protection.
+- Data Theorem: Application security vendor covering mobile apps, APIs, web apps, code and cloud, with mobile runtime protection.
 
 ## Vendors (adjacent)
 

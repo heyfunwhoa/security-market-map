@@ -26,12 +26,12 @@ Testing and protecting the iOS and Android apps a company ships to customers: sc
 
 ## Vendors (primary)
 
-- Zimperium: Based in Dallas, Texas, United States. Mobile security vendor: mobile threat defense for devices and an app protection suite for testing, shielding and runtime protection of iOS and Android apps. Owner: Liberty Strategic Capital (about $525M, announced Mar 2022; SoftBank Corp. remains a minority investor).
-- Promon: Based in Oslo, Norway, founded 2006. Mobile app shielding that protects apps at runtime, including on rooted or jailbroken phones, without code changes.
+- Zimperium: Mobile security vendor: mobile threat defense for devices and an app protection suite for testing, shielding and runtime protection of iOS and Android apps.
+- Promon: Mobile app shielding that protects apps at runtime, including on rooted or jailbroken phones, without code changes.
 - NowSecure: Mobile app security testing of compiled iOS and Android apps on real devices, plus expert testing services.
-- Guardsquare: Based in Leuven, Belgium, founded 2014. Mobile app protection, testing and threat monitoring for Android and iOS apps and SDKs (DexGuard, iXGuard, AppSweep, ThreatCast).
+- Guardsquare: Mobile app protection, testing and threat monitoring for Android and iOS apps and SDKs (DexGuard, iXGuard, AppSweep, ThreatCast).
 - Appdome: No-code platform that adds security and anti-fraud protections to Android and iOS apps at build time.
-- Appknox: Based in Singapore, founded 2014. Mobile application security testing that finds vulnerabilities in iOS and Android apps, with SBOM output.
+- Appknox: Mobile application security testing that finds vulnerabilities in iOS and Android apps, with SBOM output.
 
 ## Vendors (adjacent)
 

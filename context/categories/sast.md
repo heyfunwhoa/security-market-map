@@ -43,7 +43,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Mend: Named on SCA and SAST shortlists. Former name WhiteSource. No dependency claim is checked.
 - Synopsys: Named on application-testing shortlists. The software-integrity business has been discussed separately from the chip business. Confirm the current product name before a comparison.
 - Aikido Security: AppSec vendor named across SCA, SAST, and secrets. Do not treat the logo as all three licensed.
-- Depthfirst: Based in San Francisco, United States. Applied AI lab selling an AI security platform that reasons across code and business logic to find exploitable flaws and propose fixes.
+- Depthfirst: Applied AI lab selling an AI security platform that reasons across code and business logic to find exploitable flaws and propose fixes.
 
 ## Vendors (adjacent)
 

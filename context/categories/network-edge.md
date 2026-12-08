@@ -32,7 +32,7 @@ Firewalls, secure web gateways, ZTNA, and SASE. Buyers collapse these into one d
 - Netskope: Security service edge vendor named beside Zscaler. Not an identity provider.
 - Fortinet: Network security vendor on firewall and SASE shortlists beside Palo Alto Networks. Modules unverified.
 - Check Point: Firewall and network security incumbent. A shortlist name, not a sourced feature comparison.
-- WatchGuard: Based in Seattle, United States, founded 1996. Firewall, endpoint, MDR and NDR vendor sold largely through partners and MSPs.
+- WatchGuard: Firewall, endpoint, MDR and NDR vendor sold largely through partners and MSPs.
 
 ## Vendors (adjacent)
 

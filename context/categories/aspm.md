@@ -45,10 +45,10 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Apiiro: Application-security posture vendor. Correlation is not the same as scanning.
 - OX Security: Supply-chain and ASPM candidate. Unverified.
 - Legit Security: Software supply-chain and ASPM vendor. Capabilities unverified.
-- Nullify: Based in San Francisco, United States. AI product security platform that triages, prioritizes and helps fix vulnerabilities across the lifecycle, modeled on security engineer workflows.
-- Mobb: founded 2021. Auto-remediation that turns scanner findings into code fixes committed to the repository.
+- Nullify: AI product security platform that triages, prioritizes and helps fix vulnerabilities across the lifecycle, modeled on security engineer workflows.
+- Mobb: Auto-remediation that turns scanner findings into code fixes committed to the repository.
 - Whitespots: Self-hosted application security platform that runs SAST, DAST, SCA, IaC and custom scanners in one workflow.
-- Wabbi: Based in Boston, United States, founded 2018. Orchestration platform that applies application security policy and release gates across the development lifecycle.
+- Wabbi: Orchestration platform that applies application security policy and release gates across the development lifecycle.
 
 ## Vendors (adjacent)
 

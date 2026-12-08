@@ -49,6 +49,7 @@ export const endpointDirVendors: Vendor[] = [
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security", "ai-coding-assistant-security", "secrets-management"],
     openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Funding not stated on the vendor site.", "New policies start off or in monitor mode; blocking begins when a policy is set to enforce."],
+    facts: [{"label": "Headquarters", "value": "New York, United States", "sourceId": "src-vf-a16y-about"}, {"label": "Founded", "value": "2025 (as MCPTotal)", "sourceId": "src-vf-a16y-about"}],
   }),
   vendor({
     id: "canyon-road",
@@ -71,6 +72,7 @@ export const endpointDirVendors: Vendor[] = [
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security", "ai-governance"],
     openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Funding not stated on the vendor site."],
+    facts: [{"label": "Headquarters", "value": "San Jose, California, United States", "sourceId": "src-vf-pointguard-about"}, {"label": "Founded", "value": "2022", "sourceId": "src-vf-pointguard-about"}],
   }),
   vendor({
     id: "magicmirror-security",
@@ -83,6 +85,7 @@ export const endpointDirVendors: Vendor[] = [
     adjacentCategoryIds: ["ai-data-security", "mcp-security", "dlp"],
     identityScopes: ["human", "agent"],
     openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Funding not stated.", "Vendor says synchronous coding-agent hooks fail open if the daemon is unreachable; clipboard movement is detected, not prevented; cloud-hosted agents are out of scope."],
+    facts: [{"label": "Headquarters", "value": "Irvine, California, United States", "sourceId": "src-vf-magicmirror-about"}, {"label": "Founded", "value": "2024", "sourceId": "src-vf-magicmirror-about"}],
   }),
   vendor({
     id: "anomity",
@@ -106,6 +109,7 @@ export const endpointDirVendors: Vendor[] = [
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-control", "mcp-security", "agent-observability"],
     openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Vendor says Scout fails open by default and needs one reboot, with no kernel extensions."],
+    facts: [{"label": "Headquarters", "value": "Seattle, United States", "sourceId": "src-vf-certiv-launch"}, {"label": "Funding", "value": "$4.2M pre-seed, Mar 2026", "sourceId": "src-vf-certiv-launch"}],
   }),
   vendor({
     id: "daylight-security",
@@ -122,6 +126,7 @@ export const endpointDirVendors: Vendor[] = [
       "Total funding reported as $120M after the $80M Series B; earlier rounds were a $7M seed and a $33M Series A.",
       "Not an endpoint agent product. Customers connect their existing EDR (CrowdStrike, SentinelOne) per Sacra.",
     ],
+    facts: [{"label": "Funding", "value": "$80M Series B led by Goldman Sachs Alternatives, Nov 2026; $120M total", "sourceId": "src-ed-daylight-series-b"}, {"label": "Headquarters", "value": "New York per Series B coverage; Tel Aviv per Sacra", "sourceId": "src-ed-daylight-series-b"}],
   }),
   vendor({
     id: "agen-co",
@@ -134,6 +139,7 @@ export const endpointDirVendors: Vendor[] = [
     adjacentCategoryIds: ["agent-identity", "endpoint-control", "ai-data-security", "mcp-security"],
     identityScopes: ["human", "agent"],
     openQuestions: ["Checked against the vendor's own pages 2026-12-07; see vendor-verification-2026-12.ts.", "Funding not stated on the vendor site."],
+    facts: [{"label": "Headquarters", "value": "Tel Aviv, Israel (with US presence)", "sourceId": "src-vf-agen-company"}, {"label": "Founded", "value": "2019", "sourceId": "src-vf-agen-company"}],
   }),
   vendor({
     id: "agentic-fabriq",

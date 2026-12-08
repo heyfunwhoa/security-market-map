@@ -32,8 +32,8 @@ Controls aimed at models and AI features, including prompt injection and model a
 - Noma Security: Named in SACR's runtime note for agent visibility beyond an MCP gateway. AI application security and runtime enforcement are not separated by a sourced claim here.
 - Pillar Security: Pillar Security markets one platform to discover, test, secure and govern AI agents, with an inventory of agents, models, MCP servers and skills.
 - Trent AI: London company (2025) founded by former AWS engineering leaders. Collaborating agents scan an agent's code, dependencies, infrastructure and runtime behavior, then patch vulnerabilities, change configurations and validate fixes across the agent lifecycle.
-- Alice: Based in Binyamina, Israel, founded 2018. Platform for testing, protecting and governing generative AI and agentic applications, with trust and safety roots.
-- DeepKeep: Based in Tel Aviv, Israel, founded 2021. Security across the AI lifecycle: model scanning, red teaming, an AI firewall and controls for AI applications and agents.
+- Alice: Platform for testing, protecting and governing generative AI and agentic applications, with trust and safety roots.
+- DeepKeep: Security across the AI lifecycle: model scanning, red teaming, an AI firewall and controls for AI applications and agents.
 
 ## Vendors (adjacent)
 
