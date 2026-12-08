@@ -3,7 +3,7 @@ id: "app-runtime"
 type: "category"
 name: "Application runtime protection"
 layer: "core"
-vendors: 6
+vendors: 7
 ---
 
 # Application runtime protection
@@ -28,6 +28,7 @@ WAF, bot controls, and RASP in front of or inside a running application. This is
 
 - Cloudflare: Application edge and WAF conversations often start here. Not an AppSec scanner and not an identity governance suite.
 - Contrast Security: Contrast markets runtime application security: instrumentation inside the app for testing and for application detection and response (ADR). It says Gartner's 2026 AppSec Hype Cycle names it a Sample Vendor for ADR (vendor-reported).
+- Raven: Palo Alto company founded 2023 that protects cloud-native applications at runtime, blocking exploits from how code actually executes in production. A Runtime AI-Agents module finds agents running inside production applications, monitors their behavior and can block unsafe actions.
 
 ## Vendors (adjacent)
 

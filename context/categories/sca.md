@@ -3,7 +3,7 @@ id: "sca"
 type: "category"
 name: "Software composition analysis"
 layer: "core"
-vendors: 20
+vendors: 21
 ---
 
 # Software composition analysis
@@ -56,6 +56,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Stacklok
 - Black Duck
 - Codacy
+- Raven
 
 ## What buyers do instead
 

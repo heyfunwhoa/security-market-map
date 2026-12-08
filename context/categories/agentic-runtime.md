@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 48
+vendors: 51
 ---
 
 # Agentic runtime enforcement
@@ -55,6 +55,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Zenity: Zenity markets an AI agent security and governance platform: agent inventory, posture management, runtime boundaries and detection across SaaS, cloud and endpoint agents.
 - Straiker: Straiker markets agent security in three products: Discover AI (inventory and posture), Ascend AI (adversarial testing) and Defend AI (runtime protection).
 - Tenet Security: Company founded in Tel Aviv and now US-based that uses a lightweight runtime sensor watching operating system behavior, network and API calls and agent reasoning to predict and block dangerous agent actions before they run.
+- Tego AI: Israeli company founded July 2025 that calls its product a runtime layer for governing AI agents: it maps sanctioned and shadow agents, builds a purpose profile for each one, and limits each agent's access to the task at hand, blocking a step that drifts before it runs.
 
 ## Vendors (adjacent)
 
@@ -78,6 +79,8 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Onyx Security
 - Ultra Security
 - Trent AI
+- Ovalix
+- Raven
 
 ## What buyers do instead
 

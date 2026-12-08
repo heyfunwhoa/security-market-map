@@ -3,7 +3,7 @@ id: "ai-governance"
 type: "category"
 name: "AI governance"
 layer: "core"
-vendors: 17
+vendors: 19
 ---
 
 # AI governance
@@ -33,6 +33,7 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - WitnessAI: WitnessAI markets AI security and governance for the enterprise: detecting employee use of unapproved AI tools, blocking attacks on AI use and supporting compliance, now extended to agents.
 - Onyx Security: New York and Tel Aviv company (2024) selling a "secure AI control plane": discovery of AI agents in the enterprise and unified control for security, governance and infrastructure teams.
 - Ciphero: New York company from the Fakespot founders that monitors and validates AI interactions by people and autonomous agents across the enterprise to prevent data loss and attacks, including unsanctioned AI use.
+- Ovalix: AI security and governance company covering public GenAI tools, homegrown AI apps, coding agents and autonomous agents. Its autonomous-AI product says it maps agent decisions, enforces guardrails and blocks invalid or malicious actions.
 
 ## Vendors (adjacent)
 
@@ -47,6 +48,7 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Zenity
 - Ultra Security
 - Helmet Security
+- Tego AI
 
 ## What buyers do instead
 

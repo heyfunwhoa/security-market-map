@@ -311,6 +311,13 @@ import {
   agentStartupProductClaims,
 } from "./data/ai-agent-security-startups-2026-12";
 import {
+  agentGapVendors,
+  agentGapProducts,
+  agentGapSources,
+  agentGapClaims,
+  agentGapProductClaims,
+} from "./data/ai-agent-security-gap-profiles-2026-12";
+import {
   runtimeHumanVendors,
   runtimeHumanProducts,
   runtimeHumanSources,
@@ -437,6 +444,8 @@ function parseCatalog(): Catalog {
       ...aiAgentPeerClaims,
       ...agentStartupClaims,
       ...agentStartupProductClaims,
+      ...agentGapClaims,
+      ...agentGapProductClaims,
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,
       ...descopeAihClaims,
@@ -471,6 +480,7 @@ function parseCatalog(): Catalog {
           ...emailSecurityVendors,
           ...aiAgentMarketVendors,
           ...agentStartupVendors,
+          ...agentGapVendors,
           ...ciamCandidateVendors,
           ...workforceCandidateVendors,
           ...ciamAnalystVendors,
@@ -506,6 +516,7 @@ function parseCatalog(): Catalog {
         ...observabilityProducts,
         ...aiAgentPeerProducts,
         ...agentStartupProducts,
+        ...agentGapProducts,
         ...ciamCandidateProducts,
         ...workforceCandidateProducts,
         ...descopeAihProducts,
@@ -606,6 +617,7 @@ function parseCatalog(): Catalog {
         ...observabilitySources,
         ...aiAgentPeerSources,
         ...agentStartupSources,
+        ...agentGapSources,
         ...ciamCandidateSources,
         ...workforceCandidateSources,
         ...descopeAihSources,

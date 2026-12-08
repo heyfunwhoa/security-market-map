@@ -3,7 +3,7 @@ id: "ai-data-security"
 type: "category"
 name: "AI data security"
 layer: "core"
-vendors: 11
+vendors: 12
 ---
 
 # AI data security
@@ -40,6 +40,7 @@ Sensitive data entering a prompt, retrieved by an agent, or leaving through a to
 - Bold Security
 - WitnessAI
 - Ciphero
+- Ovalix
 
 ## What buyers do instead
 
