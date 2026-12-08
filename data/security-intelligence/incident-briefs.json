@@ -297,11 +297,11 @@
     "basedOnSourceIds": [
       "source:perplexity-autonomous-ai-attacker-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:easydns-aws-account-login-customer-keys-2026",
@@ -323,11 +323,11 @@
     "basedOnSourceIds": [
       "source:easydns-nov-2026-data-breach"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:1password-employee-github-account-backend-2026",
@@ -349,11 +349,11 @@
     "basedOnSourceIds": [
       "source:1password-nov-2026-security-incident"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:todoist-vcs-credential-ci-workflow-production-2026",
@@ -374,11 +374,11 @@
     "basedOnSourceIds": [
       "source:todoist-nov-2026-security-incident"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:microsoft-agent-framework-pypi-2026",
@@ -399,11 +399,11 @@
     "basedOnSourceIds": [
       "source:stepsecurity-agent-framework-pypi-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:wellington-it-credit-unions-2026",
@@ -426,11 +426,11 @@
       "source:ireland-dof-credit-union-incident-2026",
       "source:ireland-dof-wellington-it-statement-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:ipsos-internal-system-2026",
@@ -452,11 +452,11 @@
       "source:ipsos-press-release-2026",
       "source:securityweek-ipsos-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:midnight-neptune-claude-code-settings-2026",
@@ -477,11 +477,11 @@
     "basedOnSourceIds": [
       "source:gtig-ai-threat-tracker-nov-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:cl-sta-1238-cairn-ai-intrusions-2026",
@@ -502,11 +502,11 @@
     "basedOnSourceIds": [
       "source:unit42-cairn-ai-intrusions-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:apify-internal-credential-2026",
@@ -528,11 +528,11 @@
       "source:apify-status-incident-2026",
       "source:bleepingcomputer-apify-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:wfx-loot-github-ci-stealer-2026",
@@ -554,11 +554,11 @@
       "source:aikido-wfx-loot-2026",
       "source:dailysecurityreview-wfx-loot-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:notion-fireworks-ai-chats-2026",
@@ -579,11 +579,11 @@
     "basedOnSourceIds": [
       "source:notion-fireworks-advisory-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:barracuda-unretired-vendor-key-2026",
@@ -604,11 +604,11 @@
     "basedOnSourceIds": [
       "source:barracuda-intrusion-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:nitori-customer-records-2026",
@@ -630,11 +630,11 @@
       "source:nitori-disclosure-2026",
       "source:bleepingcomputer-nitori-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:qubole-cross-account-roles-2026",
@@ -656,11 +656,11 @@
       "source:wiz-qubole-2026",
       "source:csoonline-qubole-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:near-ai-sglang-rce-2026",
@@ -682,11 +682,11 @@
     "basedOnSourceIds": [
       "source:near-ai-sglang-incident-report-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:dosu-invitation-rls-takeover-2026",
@@ -708,11 +708,11 @@
     "basedOnSourceIds": [
       "source:dosu-incident-2026-11-02"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:artex-github-secrets-entra-2026",
@@ -734,10 +734,10 @@
       "source:microsoft-artex-secrets-2026",
       "source:cybersecuritydive-artex-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-08",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   }
 ]
