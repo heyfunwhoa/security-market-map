@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { StatusPill } from "@/components/chrome";
 import { HeroSearch } from "@/components/hero-search";
+import { HomeJobs } from "@/components/home-jobs";
 import { StackAtlasHero } from "@/components/stack-atlas-hero";
 import { catalog, productById, securityClaims, securityDomains, sourceById, vendorById } from "@/lib/catalog";
 import {
@@ -88,6 +89,8 @@ export default function HomePage() {
       </section>
       <StackAtlasHero className="hidden w-full lg:mt-6 lg:block" />
       </div>
+
+      <HomeJobs />
 
       <section className="mt-14" aria-labelledby="market-domains">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">

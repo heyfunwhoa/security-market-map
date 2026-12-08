@@ -10,7 +10,8 @@ export function CopyTalkTrack({
   accessibleLabel,
   copiedMessage = "Copied, including the source.",
 }: {
-  text: string;
+  /** Text to copy. Leave it out to copy the address of the page the button is on. */
+  text?: string;
   label?: string;
   /** Distinct name when several copy buttons share a page, e.g. one per feed card. */
   accessibleLabel?: string;
@@ -19,7 +20,7 @@ export function CopyTalkTrack({
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(text ?? window.location.href);
       setStatus("copied");
     } catch {
       setStatus("failed");
