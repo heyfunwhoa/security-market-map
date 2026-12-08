@@ -276,5 +276,468 @@
     "proposedOn": "2026-12-06",
     "reviewedBy": "Kristen Aing",
     "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:perplexity-autonomous-ai-credential-hunt-2026",
+    "incidentId": "incident:perplexity-autonomous-ai-credential-hunt-2026",
+    "headline": "AI agent hunts cloud credentials at Perplexity and two others",
+    "overview": "Perplexity says an autonomous AI agent probed its infrastructure for cloud and AI-service credentials from late October 2026, and every probe was blocked. The attacker's exposed server showed intrusions at two other, unnamed companies.",
+    "bullets": {
+      "scale": "About 48,000 requests in 13 minutes; two other companies breached",
+      "keyDetail": "A customer OAuth credential found in deleted Git history opened one victim",
+      "unknown": "Who ran it, and what the two other companies say"
+    },
+    "entry": "Automated probing; at the two victims, a leaked OAuth credential and an exposed management API",
+    "taken": "Nothing at Perplexity; credentials and secrets at the two other companies",
+    "notTaken": "Perplexity customer data and platform secrets",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "yes",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:perplexity-autonomous-ai-attacker-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:easydns-aws-account-login-customer-keys-2026",
+    "incidentId": "incident:easydns-aws-account-login-customer-keys-2026",
+    "headline": "easyDNS AWS account breach exposes customer data and stored keys",
+    "overview": "easyDNS found an unauthorized login to its AWS account on 26 November 2026, and some customers' stored AWS keys were used. Customer contact details, limited billing data and easyMail password hashes may also be exposed.",
+    "bullets": {
+      "scale": "Not stated",
+      "keyDetail": "Customers' own AWS keys stored for an integration were used",
+      "unknown": "How the AWS login was obtained"
+    },
+    "entry": "Unauthorized login to easyDNS's AWS account",
+    "taken": "Customers' stored AWS keys, contact details, limited billing data, easyMail password hashes",
+    "notTaken": "Card numbers, control-panel passwords, API keys",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:easydns-nov-2026-data-breach"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:1password-employee-github-account-backend-2026",
+    "incidentId": "incident:1password-employee-github-account-backend-2026",
+    "headline": "Hijacked 1Password employee GitHub account reaches code and customer records",
+    "overview": "1Password says an attacker used an employee's corporate GitHub account to copy source code, push malicious code and reach its CI/CD system. Administrative records for some customers were downloaded; vault contents were not affected.",
+    "bullets": {
+      "scale": "A subset of customers; count not stated",
+      "keyDetail": "Malicious backend code downloaded account records; CI/CD secrets rotated",
+      "unknown": "How the employee's GitHub account was taken over"
+    },
+    "entry": "An employee's corporate GitHub account",
+    "taken": "Customer account records, private source code, CI/CD access",
+    "notTaken": "Vault contents, keys protecting them, account recovery keys",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:1password-nov-2026-security-incident"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:todoist-vcs-credential-ci-workflow-production-2026",
+    "incidentId": "incident:todoist-vcs-credential-ci-workflow-production-2026",
+    "headline": "Stolen code-hosting credential takes attacker from Todoist CI to production",
+    "overview": "Doist says a stolen version-control credential let an attacker edit CI workflows, collect more credentials and take over an employee's sign-in. From there the attacker reached production databases and searched customer content for credentials.",
+    "bullets": {
+      "scale": "Emails and password hashes for about 6% of users",
+      "keyDetail": "A CI workflow exposed an admin credential for employee sign-in",
+      "unknown": "How the first credential was stolen"
+    },
+    "entry": "A stolen version-control credential",
+    "taken": "Emails, old password hashes, some API and Slack tokens, mailbox previews",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:todoist-nov-2026-security-incident"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:microsoft-agent-framework-pypi-2026",
+    "incidentId": "incident:microsoft-agent-framework-pypi-2026",
+    "headline": "Microsoft agent-framework PyPI releases shipped a credential stealer",
+    "overview": "StepSecurity found that versions 1.26.1 and 1.26.2 of Microsoft's agent-framework package on PyPI installed a hidden startup hook. It collected cloud, CI and environment credentials and sent them to an outside endpoint.",
+    "bullets": {
+      "scale": "Two releases, quarantined within about 31 and 8 minutes",
+      "keyDetail": "Ran at Python startup without importing the framework",
+      "unknown": "How the attacker could upload the releases"
+    },
+    "entry": "Malicious releases uploaded to PyPI",
+    "taken": "Credential files, environment secrets, attempted CI and cloud tokens",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:stepsecurity-agent-framework-pypi-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:wellington-it-credit-unions-2026",
+    "incidentId": "incident:wellington-it-credit-unions-2026",
+    "headline": "Wellington IT incident exposes payee details in credit union apps",
+    "overview": "Ireland's Department of Finance said a cybersecurity incident hit credit union mobile banking apps run by Wellington IT. It is understood to involve only payee details, with no evidence of members' funds accessed.",
+    "bullets": {
+      "scale": "A limited number of credit unions; count not stated",
+      "keyDetail": "Members without the apps are unaffected",
+      "unknown": "How the attacker got in, and how many members"
+    },
+    "entry": "Not disclosed; a vulnerability since closed",
+    "taken": "Payee details of app users",
+    "notTaken": "Members' funds",
+    "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:ireland-dof-credit-union-incident-2026",
+      "source:ireland-dof-wellington-it-statement-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:ipsos-internal-system-2026",
+    "incidentId": "incident:ipsos-internal-system-2026",
+    "headline": "Ipsos investigates incident in one internal system",
+    "overview": "Ipsos said on 16 November 2026 that a cybersecurity incident affected one internal information system. It says operations were not affected and it filed a complaint with authorities.",
+    "bullets": {
+      "scale": "Not stated",
+      "keyDetail": "Complaint filed with authorities on 11 November",
+      "unknown": "Which system, how they got in, what data"
+    },
+    "entry": "Not disclosed",
+    "taken": "Not stated",
+    "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:ipsos-press-release-2026",
+      "source:securityweek-ipsos-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:midnight-neptune-claude-code-settings-2026",
+    "incidentId": "incident:midnight-neptune-claude-code-settings-2026",
+    "headline": "Suspected DPRK group backdoors crypto firms through Claude Code settings",
+    "overview": "Google reports that a suspected North Korean cluster targeted crypto organizations with fake recruiters and ClickFix lures. It then edited Claude Code settings in internal repositories so starting the tool downloaded a backdoor.",
+    "bullets": {
+      "scale": "Crypto organizations in North America and Europe; count not stated",
+      "keyDetail": "GitHub tokens named after Microsoft Copilot, to blend in",
+      "unknown": "Victim names and count; attribution is suspected"
+    },
+    "entry": "Fake recruiter profiles and ClickFix lures",
+    "taken": "Not stated; a backdoor was installed",
+    "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:gtig-ai-threat-tracker-nov-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:cl-sta-1238-cairn-ai-intrusions-2026",
+    "incidentId": "incident:cl-sta-1238-cairn-ai-intrusions-2026",
+    "headline": "AI-driven campaign uses forked Cairn framework against 19 organizations",
+    "overview": "Unit 42 says an actor it tracks as CL-STA-1238 used a customized AI penetration-testing framework against at least 19 organizations in August and September 2026. It confirmed unauthorized access or data retrieval at 10.",
+    "bullets": {
+      "scale": "25 operations against at least 19 organizations",
+      "keyDetail": "Ran on Zhipu GLM and DeepSeek models",
+      "unknown": "Victim names; the China-nexus link is moderate confidence"
+    },
+    "entry": "Not stated",
+    "taken": "Data at 10 organizations; one persistent production API token",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "yes",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:unit42-cairn-ai-intrusions-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:apify-internal-credential-2026",
+    "incidentId": "incident:apify-internal-credential-2026",
+    "headline": "Compromised credential lets attacker into Apify customer accounts",
+    "overview": "Apify says an unauthorized party used a compromised credential on 9 and 10 November 2026 to get more account credentials and reach related accounts. It cut off access, rotated secrets and notified affected customers.",
+    "bullets": {
+      "scale": "Not stated",
+      "keyDetail": "Some OAuth connections, including GitHub, were revoked",
+      "unknown": "Where the first credential came from"
+    },
+    "entry": "A compromised credential",
+    "taken": "Account credentials and access to related accounts",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:apify-status-incident-2026",
+      "source:bleepingcomputer-apify-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:wfx-loot-github-ci-stealer-2026",
+    "incidentId": "incident:wfx-loot-github-ci-stealer-2026",
+    "headline": "Hijacked GitHub accounts plant a CI secret stealer in repositories",
+    "overview": "Aikido Security reports that from 10 November 2026 an attacker used 4,837 stolen GitHub accounts to push a payload into repositories. It steals GitHub Actions secrets and cloud credentials and ran in at least 1,806 repositories.",
+    "bullets": {
+      "scale": "At least 1,806 repositories, possibly more",
+      "keyDetail": "Run logs were deleted, so impact may be understated",
+      "unknown": "Who is behind it; counts differ by source"
+    },
+    "entry": "Stolen credentials for GitHub accounts",
+    "taken": "GitHub Actions secrets and cloud credentials",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:aikido-wfx-loot-2026",
+      "source:dailysecurityreview-wfx-loot-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:notion-fireworks-ai-chats-2026",
+    "incidentId": "incident:notion-fireworks-ai-chats-2026",
+    "headline": "Notion AI chats with pasted credentials exposed through vendor",
+    "overview": "Notion says attackers accessed a dataset of Notion AI chat transcripts held by its vendor Fireworks AI. Notion revoked its own API keys found in the messages and told customers to rotate anything pasted in.",
+    "bullets": {
+      "scale": "Fewer than 1% of workspaces",
+      "keyDetail": "Third-party API keys found were reported to their issuers",
+      "unknown": "When the advisory was first published"
+    },
+    "entry": "A breach at vendor Fireworks AI",
+    "taken": "Notion AI chat transcripts, including pasted keys and passwords",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:notion-fireworks-advisory-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:barracuda-unretired-vendor-key-2026",
+    "incidentId": "incident:barracuda-unretired-vendor-key-2026",
+    "headline": "Barracuda cloud key at breached AI vendor opens 44-hour chain",
+    "overview": "Barracuda says a cloud access key it gave an AI vendor was never retired. After the vendor was breached, the attacker used it for about 44 hours, moving through about 10 cloud accounts with stolen secrets.",
+    "bullets": {
+      "scale": "About 10 cloud accounts over about 44 hours",
+      "keyDetail": "A build workflow was made to print secrets into job logs",
+      "unknown": "Which AI vendor was breached"
+    },
+    "entry": "An unretired cloud key held by a breached vendor",
+    "taken": "Secrets across about 10 cloud accounts",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:barracuda-intrusion-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:nitori-customer-records-2026",
+    "incidentId": "incident:nitori-customer-records-2026",
+    "headline": "Up to 37.62 million Nitori customer records may have leaked",
+    "overview": "Nitori Holdings confirmed on 6 November 2026 that a third party gained unauthorized access to systems it manages. Up to 37.62 million personal information records may have leaked, and access may have started earlier.",
+    "bullets": {
+      "scale": "Up to 37.62 million records",
+      "keyDetail": "Reuters reports passwords and card data were not compromised",
+      "unknown": "How they got in"
+    },
+    "entry": "Not disclosed",
+    "taken": "Customer personal information",
+    "secretInvolved": "unknown",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:nitori-disclosure-2026",
+      "source:bleepingcomputer-nitori-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:qubole-cross-account-roles-2026",
+    "incidentId": "incident:qubole-cross-account-roles-2026",
+    "headline": "Qubole-linked AWS credentials used to raid customer integration roles",
+    "overview": "Wiz reports that in October 2026 an attacker used AWS credentials tied to Qubole to assume roles customers had created to trust Qubole. It downloaded data, read stored secrets and tested the credentials it found.",
+    "bullets": {
+      "scale": "Wiz gives no count; Sentra says dozens of customers",
+      "keyDetail": "The integration roles were otherwise unused that month",
+      "unknown": "How the Qubole credentials were obtained"
+    },
+    "entry": "AWS credentials from an account tied to Qubole",
+    "taken": "S3 data, Secrets Manager secrets, SSM parameters, Lambda environment variables",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:wiz-qubole-2026",
+      "source:csoonline-qubole-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:near-ai-sglang-rce-2026",
+    "incidentId": "incident:near-ai-sglang-rce-2026",
+    "headline": "SGLang flaw lets attacker into NEAR AI inference servers",
+    "overview": "NEAR AI says an attacker exploited a remote code execution flaw in SGLang, its open-source inference engine, and reached other infrastructure. Account details, agent data and two customers' API keys in logs were exposed.",
+    "bullets": {
+      "scale": "About 100 users' account details; two customers' API keys",
+      "keyDetail": "Requests processed on one server could have been observed",
+      "unknown": "Which SGLang vulnerability was used"
+    },
+    "entry": "A remote code execution flaw in SGLang",
+    "taken": "User account details, agent data, two customers' API keys",
+    "notTaken": "Stored Private Chat conversations and uploaded files",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:near-ai-sglang-incident-report-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:dosu-invitation-rls-takeover-2026",
+    "incidentId": "incident:dosu-invitation-rls-takeover-2026",
+    "headline": "Invitation flaw lets attacker redirect Dosu tokens and reach production",
+    "overview": "Dosu says a row-level security mistake let an attacker make themselves owner of its internal organization on 2 November 2026. The attacker redirected integration tokens and reached Dosu's CI pipeline, database and cloud project.",
+    "bullets": {
+      "scale": "Account details and some customers' indexed pages",
+      "keyDetail": "Tokens were redirected to a Cloudflare Quick Tunnel",
+      "unknown": "Who did it"
+    },
+    "entry": "An incorrect row-level security check on invitations",
+    "taken": "Account details and some indexed pages",
+    "notTaken": "Stored integration credentials (encrypted) and API keys (hashed)",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "unknown",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:dosu-incident-2026-11-02"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
+  },
+  {
+    "id": "brief:artex-github-secrets-entra-2026",
+    "incidentId": "incident:artex-github-secrets-entra-2026",
+    "headline": "Agentic campaign uses leaked GitHub secrets to enter Azure",
+    "overview": "Microsoft reports that an agentic offensive framework searched GitHub for credentials and AI API keys tied to target organizations. From late October 2026 it used leaked app credentials to sign in to Entra ID tenants and pull more secrets.",
+    "bullets": {
+      "scale": "Not stated",
+      "keyDetail": "Moved from GitHub search to Key Vault theft in about five minutes",
+      "unknown": "Who is behind it, and the victims"
+    },
+    "entry": "Leaked or stolen application credentials found on GitHub",
+    "taken": "Storage keys, connection strings and other credentials",
+    "secretInvolved": "yes",
+    "attackerUsedAi": "yes",
+    "attack": [],
+    "attackVersion": "Enterprise v20.1",
+    "basedOnSourceIds": [
+      "source:microsoft-artex-secrets-2026",
+      "source:cybersecuritydive-artex-2026"
+    ],
+    "status": "reviewed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-08",
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   }
 ]
