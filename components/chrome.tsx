@@ -20,28 +20,32 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
  * Every page keeps its address; only the grouping and order changed.
  */
 const NAV_GROUPS = [
+  // Broad to specific: area, buyer problem, category, products, then the evidence side by side.
   { title: "Explore the market", links: [
     { href: "/domains", label: "Explore domains", description: "Start with broad security areas and their categories." },
-    { href: "/categories", label: "Categories A–Z", description: "Find a category by name or acronym and see its domains." },
-    { href: "/landscape", label: "Browse products", description: "Filter vendors and products, inspect details, and build a shortlist." },
     { href: "/use-cases", label: "Use cases", description: "Browse the problems buyers are evaluating." },
-    { href: "/compare", label: "Compare evidence", description: "Compare product evidence for a specific use case." },
+    { href: "/categories", label: "Categories A–Z", description: "Find a category by name or acronym and see its domains." },
+    { href: "/landscape", label: "Products & vendors", description: "Filter vendors and products, inspect details, and build a shortlist." },
+    { href: "/compare", label: "Compare products", description: "Compare product evidence side by side for a specific use case." },
+  ] },
+  // Basics first, then how pieces fit, then outside frameworks; the graph last because it assumes the rest.
+  { title: "Learn", links: [
+    { href: "/learn", label: "Concepts & scenarios", description: "Understand terminology and practical scenarios." },
+    { href: "/control-map", label: "Security controls", description: "Explore the controls that address security problems." },
+    { href: "/connections", label: "How tools connect", description: "Explore identity, secrets, and adjacent security jobs." },
+    { href: "/attack-path", label: "Attack paths", description: "Follow how an exposure can lead to an attack." },
+    { href: "/standards", label: "Standards & practices", description: "Find official security guidance, scoped requirements and the buyer questions they support." },
+    { href: "/frameworks", label: "Analyst frameworks", description: "Explore emerging frameworks from security market research." },
+    { href: "/evidence-graph", label: "Evidence graph", description: "Inspect sourced identity, secrets, and non-human identity relationships." },
   ] },
   { title: "Prepare a conversation", links: [
     { href: "/personas", label: "Buyer seats", description: "Who buys, uses, approves, and blocks, with pains and titles." },
     { href: "/territory", label: "Territory planning", description: "Organize account and territory research." },
     { href: "/budget", label: "Budget worksheet", description: "Work through price signals and budget assumptions." },
   ] },
-  { title: "Research", links: [
+  { title: "News", links: [
     { href: "/incidents", label: "Incidents", description: "Reviewed, sourced security incidents with talk tracks." },
     { href: "/deals", label: "Deals & acquisitions", description: "Announced and closed security M&A, with sources." },
-    { href: "/learn", label: "Concepts & scenarios", description: "Understand terminology and practical scenarios." },
-    { href: "/connections", label: "How tools connect", description: "Explore identity, secrets, and adjacent security jobs." },
-    { href: "/evidence-graph", label: "Evidence graph", description: "Inspect sourced identity, secrets, and non-human identity relationships." },
-    { href: "/attack-path", label: "Attack paths", description: "Follow how an exposure can lead to an attack." },
-    { href: "/control-map", label: "Security controls", description: "Explore the controls that address security problems." },
-    { href: "/standards", label: "Standards & practices", description: "Find official security guidance, scoped requirements and the buyer questions they support." },
-    { href: "/frameworks", label: "Analyst frameworks", description: "Explore emerging frameworks from security market research." },
   ] },
   { title: "About this map", links: [
     { href: "/methodology", label: "Methodology", description: "How evidence, status labels, and Unknown work on this map." },
@@ -51,12 +55,12 @@ const NAV_GROUPS = [
 ];
 
 /**
- * Desktop header: one dropdown per research group, plus Incidents as a direct link because sellers open it most
- * (so the Research dropdown leaves it out rather than listing it twice). "About this map" pages explain the site
- * rather than the market, so they sit in the footer on desktop and in the drawer on smaller screens.
- * Groups with more than four pages lay out in two columns.
+ * Desktop header: one dropdown per group. Incidents and Deals share "News", so what just happened is in one
+ * place. "About this map" pages explain the site rather than the market, so they sit in the footer on desktop
+ * and in the drawer on smaller screens. Groups with more than four pages lay out in two columns.
+ * HEADER_DIRECT_HREFS lists pages to show as plain header links instead; it is empty for now.
  */
-const HEADER_DIRECT_HREFS = ["/incidents"];
+const HEADER_DIRECT_HREFS: string[] = [];
 const FOOTER_GROUP = "About this map";
 export const DESKTOP_DROPDOWNS = NAV_GROUPS.filter((group) => group.title !== FOOTER_GROUP).map((group) => ({
   ...group,
@@ -122,7 +126,7 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
             <SheetContent showCloseButton={false} className="data-[side=right]:w-full data-[side=right]:sm:max-w-lg overflow-y-auto overscroll-contain motion-reduce:animate-none motion-reduce:transition-none">
               <SheetHeader className="border-b border-border p-5">
                 <div className="flex items-center justify-between gap-3"><SheetTitle className="text-xl">Explore the map</SheetTitle><SheetClose className={`${navLinkClass} border border-border`}>Close</SheetClose></div>
-                <SheetDescription>Explore the market, compare products, prepare a conversation, or look up research.</SheetDescription>
+                <SheetDescription>Explore the market, learn the concepts, prepare a conversation, or catch up on news.</SheetDescription>
               </SheetHeader>
               <nav aria-label="All pages" className="space-y-6 px-5 pb-6">
                 <div className="flex items-center justify-between gap-3">
