@@ -1,3 +1,5 @@
+import { CoverageLine } from "@/components/coverage-line";
+import { categoryCoverage } from "@/lib/research-coverage";
 import { CiamEvaluationGuide } from "@/components/ciam-evaluation-guide";
 import { EndpointEvaluationGuide } from "@/components/endpoint-evaluation-guide";
 import { SacrMarketGroups } from "@/components/sacr-market-groups";
@@ -83,6 +85,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     <main className="mx-auto max-w-6xl px-4 py-10">
       <Breadcrumbs parents={[{ href: "/", label: "Home" }]} domains={domains.map((domain) => ({ href: `/domains/${domain.slug}`, label: domain.name }))} current={category.name} />
       <PageIntro kicker={category.layer === "adjacent" ? "Adjacent" : "Category"} title={category.name} lede={category.definition} />
+      <CoverageLine coverage={categoryCoverage(category.id)} kind="category" className="mt-2" />
       <p id="category-buyer" tabIndex={-1} className="mt-4 max-w-3xl scroll-mt-24 text-sm leading-6 focus-visible:outline-2 focus-visible:outline-ring">
         <span className="font-semibold">Buyer question. </span>
         {category.buyerQuestion}
