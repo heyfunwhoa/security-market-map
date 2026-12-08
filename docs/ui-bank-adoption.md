@@ -539,3 +539,16 @@ Status: implemented on branch `design/trust-label-popover` (draft PR); not merge
 - **Responsive / keyboard / motion:** the row wraps on phones (checked at 390px) and stays above the folded Filters button; buttons are focusable and toggle with Enter (checked); no motion.
 - Card ATT&CK line now shows reviewed brief techniques before falling back to `techniqueIds`.
 - Cards show the reviewed brief's two-sentence overview when one exists, otherwise the summary.
+
+## Header menu and section bar cleanup · 2026-12-07
+
+Status: implemented on `ui/header-menu-cleanup` (from `main`); not merged or deployed. Owner: repository maintainer.
+
+- User task: reach any page from the header on phone, laptop and desktop; know where you are on a long page. Destinations: `SiteHeader`, `SiteFooter`, `ProductSectionNav`.
+- Problems observed in the browser: on a 390px phone the brand line wrapped into a seven-line column beside the theme switch; the Research dropdown mixed nine research pages with three pages about the site and listed Incidents twice; the full menu only appeared from 1280px; the "On this page" chips were clipped on phones with no hint, and no chip showed the current section.
+- Reuse/adapt: same Radix NavigationMenu, Sheet, Accordion and `ThemeChoice`; no new component or dependency. A fourth group, "About this map" (Methodology, Sources, About), lives in the phone drawer and the desktop footer. Incidents stays a direct header link and leaves the Research dropdown. The full menu shows from 1024px; between 1024 and 1279px the theme switch moves to the footer and Search shows its icon. The phone header drops the "by … as of" line (still in the footer) and the theme switch moves into the drawer.
+- Section bar: a scroll listener marks the section being read with `aria-current="location"` (last section above the upper third of the screen, or the last one on screen at the page bottom); a CSS mask fades whichever edge has more chips. Without JavaScript it stays a plain anchor list.
+- Checks run: tsc, full vitest (1067, navigation test updated so every page stays reachable on desktop through dropdowns, the direct link or the footer), research-integrity, eslint. Browser (Chromium, `next dev`): header height 69px on a phone (was ~190px); no overflow at 390/768/1024/1280; every dropdown stays inside the 1024px viewport; current-section chip updates while scrolling on desktop and phone; no hydration warnings.
+- Remaining: Vercel preview, screen reader pass for `aria-current`.
+- Rollback: revert the commit; no data change.
+- Follow-up (same PR): regrouped into **Explore the market → Learn → Prepare a conversation → News**, plus "About this map" in the footer/drawer. "Research" was renamed "Learn" because it held concept pages; Incidents and Deals moved into "News" so recent events sit together (Incidents is now two clicks instead of one). Explore the market now runs broad to specific: Domains, Use cases, Categories A–Z, Products & vendors, Compare products. Learn runs basics to advanced, Evidence graph last. Standards page kicker changed from "Research" to "Learn". All four dropdowns stay inside the viewport at 1024 and 1280px.

@@ -20,28 +20,34 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
  * Every page keeps its address; only the grouping and order changed.
  */
 const NAV_GROUPS = [
+  // Broad to specific: area, buyer problem, category, products, then the evidence side by side.
   { title: "Explore the market", links: [
     { href: "/domains", label: "Explore domains", description: "Start with broad security areas and their categories." },
-    { href: "/categories", label: "Categories A–Z", description: "Find a category by name or acronym and see its domains." },
-    { href: "/landscape", label: "Browse products", description: "Filter vendors and products, inspect details, and build a shortlist." },
     { href: "/use-cases", label: "Use cases", description: "Browse the problems buyers are evaluating." },
-    { href: "/compare", label: "Compare evidence", description: "Compare product evidence for a specific use case." },
+    { href: "/categories", label: "Categories A–Z", description: "Find a category by name or acronym and see its domains." },
+    { href: "/landscape", label: "Products & vendors", description: "Filter vendors and products, inspect details, and build a shortlist." },
+    { href: "/compare", label: "Compare products", description: "Compare product evidence side by side for a specific use case." },
+  ] },
+  // Basics first, then how pieces fit, then outside frameworks; the graph last because it assumes the rest.
+  { title: "Learn", links: [
+    { href: "/learn", label: "Concepts & scenarios", description: "Understand terminology and practical scenarios." },
+    { href: "/control-map", label: "Security controls", description: "Explore the controls that address security problems." },
+    { href: "/connections", label: "How tools connect", description: "Explore identity, secrets, and adjacent security jobs." },
+    { href: "/attack-path", label: "Attack paths", description: "Follow how an exposure can lead to an attack." },
+    { href: "/standards", label: "Standards & practices", description: "Find official security guidance, scoped requirements and the buyer questions they support." },
+    { href: "/frameworks", label: "Analyst frameworks", description: "Explore emerging frameworks from security market research." },
+    { href: "/evidence-graph", label: "Evidence graph", description: "Inspect sourced identity, secrets, and non-human identity relationships." },
   ] },
   { title: "Prepare a conversation", links: [
     { href: "/personas", label: "Buyer seats", description: "Who buys, uses, approves, and blocks, with pains and titles." },
     { href: "/territory", label: "Territory planning", description: "Organize account and territory research." },
     { href: "/budget", label: "Budget worksheet", description: "Work through price signals and budget assumptions." },
   ] },
-  { title: "Research", links: [
+  { title: "News", links: [
     { href: "/incidents", label: "Incidents", description: "Reviewed, sourced security incidents with talk tracks." },
     { href: "/deals", label: "Deals & acquisitions", description: "Announced and closed security M&A, with sources." },
-    { href: "/learn", label: "Concepts & scenarios", description: "Understand terminology and practical scenarios." },
-    { href: "/connections", label: "How tools connect", description: "Explore identity, secrets, and adjacent security jobs." },
-    { href: "/evidence-graph", label: "Evidence graph", description: "Inspect sourced identity, secrets, and non-human identity relationships." },
-    { href: "/attack-path", label: "Attack paths", description: "Follow how an exposure can lead to an attack." },
-    { href: "/control-map", label: "Security controls", description: "Explore the controls that address security problems." },
-    { href: "/standards", label: "Standards & practices", description: "Find official security guidance, scoped requirements and the buyer questions they support." },
-    { href: "/frameworks", label: "Analyst frameworks", description: "Explore emerging frameworks from security market research." },
+  ] },
+  { title: "About this map", links: [
     { href: "/methodology", label: "Methodology", description: "How evidence, status labels, and Unknown work on this map." },
     { href: "/sources", label: "Sources & references", description: "Inspect the references behind the research." },
     { href: "/about", label: "About", description: "Who maintains the map and what it is for." },
@@ -49,10 +55,18 @@ const NAV_GROUPS = [
 ];
 
 /**
- * Desktop header: one dropdown per menu group (every page reachable without the drawer), plus Incidents as a
- * direct link because sellers open it most. Groups with more than four pages lay out in two columns.
+ * Desktop header: one dropdown per group. Incidents and Deals share "News", so what just happened is in one
+ * place. "About this map" pages explain the site rather than the market, so they sit in the footer on desktop
+ * and in the drawer on smaller screens. Groups with more than four pages lay out in two columns.
+ * HEADER_DIRECT_HREFS lists pages to show as plain header links instead; it is empty for now.
  */
-const HEADER_DIRECT_HREFS = ["/incidents"];
+const HEADER_DIRECT_HREFS: string[] = [];
+const FOOTER_GROUP = "About this map";
+export const DESKTOP_DROPDOWNS = NAV_GROUPS.filter((group) => group.title !== FOOTER_GROUP).map((group) => ({
+  ...group,
+  links: group.links.filter((link) => !HEADER_DIRECT_HREFS.includes(link.href)),
+}));
+export const FOOTER_LINKS = NAV_GROUPS.find((group) => group.title === FOOTER_GROUP)!.links;
 export const HEADER_LINKS = HEADER_DIRECT_HREFS.map((href) => NAV_GROUPS.flatMap((group) => group.links).find((link) => link.href === href)!);
 export const NAV_GROUP_TITLES = NAV_GROUPS.map((group) => group.title);
 export const NAV_HREFS = NAV_GROUPS.flatMap((group) => group.links.map((link) => link.href));
@@ -72,17 +86,21 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
           <StackAtlasMark size={30} className="shrink-0" />
           <span className="min-w-0">
             <span className="block font-heading text-lg font-medium leading-snug tracking-tight">stack atlas</span>
-            <span className="block text-xs text-muted-foreground">by Kristen Aing · as of {formatDate(asOf)}</span>
+            <span className="hidden text-xs text-muted-foreground sm:block">by Kristen Aing · as of {formatDate(asOf)}</span>
           </span>
         </Link>
-        <NavigationMenu aria-label="Primary" className="hidden xl:flex">
+        <NavigationMenu aria-label="Primary" className="hidden lg:flex">
           <NavigationMenuList>
-            {NAV_GROUPS.map((group) => {
+            {DESKTOP_DROPDOWNS.map((group) => {
               const groupActive = group.links.some((link) => isActive(link.href));
               return <NavigationMenuItem key={group.title}>
                 <NavigationMenuTrigger className={cn(groupActive && "font-semibold text-foreground")}>{group.title}</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className={cn("grid gap-1", group.links.length > 4 ? "w-[40rem] grid-cols-2" : "w-[22rem]")}>
+                  <ul
+                    className={cn("grid gap-1", group.links.length > 4 ? "w-[36rem] grid-flow-col grid-cols-2 xl:w-[40rem]" : "w-[22rem]")}
+                    // Two-column groups fill the left column first, so the list reads top to bottom in menu order.
+                    style={group.links.length > 4 ? { gridTemplateRows: `repeat(${Math.ceil(group.links.length / 2)}, auto)` } : undefined}
+                  >
                     {group.links.map((link) => <li key={link.href}>
                       <NavigationMenuLink asChild active={isActive(link.href)}>
                         <Link href={destination(link.href)} aria-current={pathname === link.href ? "page" : undefined}>
@@ -103,18 +121,22 @@ export function SiteHeader({ hits, aliases = [], asOf, profileComparisons }: { h
           </NavigationMenuList>
         </NavigationMenu>
         <div className="flex shrink-0 items-center gap-2">
-          <ThemeChoice />
+          <div className="hidden xl:block"><ThemeChoice /></div>
           <SearchCommand hits={hits} aliases={aliases} />
           <Sheet>
-            <SheetTrigger className={`${navLinkClass} gap-2 border border-border xl:hidden`}>
+            <SheetTrigger className={`${navLinkClass} gap-2 border border-border lg:hidden`}>
               <Menu className="size-4" aria-hidden="true" />Menu
             </SheetTrigger>
             <SheetContent showCloseButton={false} className="data-[side=right]:w-full data-[side=right]:sm:max-w-lg overflow-y-auto overscroll-contain motion-reduce:animate-none motion-reduce:transition-none">
               <SheetHeader className="border-b border-border p-5">
                 <div className="flex items-center justify-between gap-3"><SheetTitle className="text-xl">Explore the map</SheetTitle><SheetClose className={`${navLinkClass} border border-border`}>Close</SheetClose></div>
-                <SheetDescription>Explore the market, compare products, prepare a conversation, or look up research.</SheetDescription>
+                <SheetDescription>Explore the market, learn the concepts, prepare a conversation, or catch up on news.</SheetDescription>
               </SheetHeader>
               <nav aria-label="All pages" className="space-y-6 px-5 pb-6">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm text-muted-foreground">Theme</span>
+                  <ThemeChoice />
+                </div>
                 <SheetClose asChild><Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={`${navLinkClass} border border-border`}>Home overview</Link></SheetClose>
                 {/* Groups fold so the drawer opens short: the group holding the current page starts open (Explore on other pages). */}
                 <Accordion type="multiple" defaultValue={openGroups}>
@@ -151,13 +173,16 @@ export function SiteFooter({ asOf }: { asOf: string }) {
           and not a ranking. Formerly the Security Market Map.
         </p>
         <p className="flex flex-wrap gap-x-4 gap-y-1">
-          <Link href="/methodology" className="underline underline-offset-4 hover:text-foreground">Methodology</Link>
-          <Link href="/about" className="underline underline-offset-4 hover:text-foreground">About</Link>
+          {FOOTER_LINKS.map((link) => <Link key={link.href} href={link.href} className="underline underline-offset-4 hover:text-foreground">{link.label}</Link>)}
           <span>As of {formatDate(asOf)}</span>
           <a href="https://www.kristenaing.com" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-foreground">
             <KristenAingMark size={16} />by Kristen Aing
           </a>
         </p>
+        <div className="flex items-center gap-3 xl:hidden">
+          <span>Theme</span>
+          <ThemeChoice />
+        </div>
         <p className="sm:basis-full">
           Also in the atlas family:{" "}
           <a href="https://detector-coverage-atlas.vercel.app/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
