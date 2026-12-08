@@ -18,11 +18,11 @@
     "basedOnSourceIds": [
       "source:openrouter-inference-provider-data-incidents-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:cyberstrikeai-isp-linux-intrusion-2026",
@@ -43,24 +43,24 @@
         "attackId": "T1505.003",
         "name": "Web Shell",
         "evidence": "Microsoft says the operation uploaded PHP shells to three peer servers.",
-        "mappingStatus": "candidate"
+        "mappingStatus": "reviewed_supported"
       },
       {
         "attackId": "T1570",
         "name": "Lateral Tool Transfer",
         "evidence": "Microsoft says the shells were uploaded to three peer servers within 13 minutes.",
-        "mappingStatus": "candidate"
+        "mappingStatus": "reviewed_supported"
       }
     ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:microsoft-cyberstrikeai-linux-intrusion-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:trojanpony-fake-agent-skills-2026",
@@ -81,30 +81,30 @@
         "attackId": "T1574.001",
         "name": "DLL",
         "evidence": "AIR says a signed Notepad++ updater side-loads a malicious libcurl.dll.",
-        "mappingStatus": "candidate"
+        "mappingStatus": "reviewed_supported"
       },
       {
         "attackId": "T1685",
         "name": "Disable or Modify Tools",
         "evidence": "AIR says the kit adds Microsoft Defender exclusions.",
-        "mappingStatus": "candidate"
+        "mappingStatus": "reviewed_supported"
       },
       {
         "attackId": "T1567",
         "name": "Exfiltration Over Web Service",
         "evidence": "AIR says an added workflow sent CI secrets to a Telegram chat.",
-        "mappingStatus": "candidate"
+        "mappingStatus": "reviewed_supported"
       }
     ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:air-trojanpony-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:ai-agents-payment-processor-card-theft-2026",
@@ -125,11 +125,11 @@
     "basedOnSourceIds": [
       "source:socradar-ai-agents-payment-processors-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:doordash-ai-tools-user-data-2026",
@@ -151,11 +151,11 @@
     "basedOnSourceIds": [
       "source:doordash-nov-2026-security-incident"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:cleverbridge-payment-card-data-2026",
@@ -176,11 +176,11 @@
     "basedOnSourceIds": [
       "source:cleverbridge-incident-update-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:softwareok-tampered-installers-2026",
@@ -201,24 +201,24 @@
         "attackId": "T1195.002",
         "name": "Compromise Software Supply Chain",
         "evidence": "Microsoft says installers and updaters on the official channel were tampered with.",
-        "mappingStatus": "candidate"
+        "mappingStatus": "reviewed_supported"
       },
       {
         "attackId": "T1082",
         "name": "System Information Discovery",
         "evidence": "Microsoft saw the trojan used for system discovery.",
-        "mappingStatus": "candidate"
+        "mappingStatus": "reviewed_supported"
       }
     ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:microsoft-softwareok-attack-chain-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:m365-device-code-phishing-rogue-devices-2026",
@@ -239,18 +239,18 @@
         "attackId": "T1098.005",
         "name": "Device Registration",
         "evidence": "Huntress says the attacker registers its own Windows devices to compromised accounts.",
-        "mappingStatus": "candidate"
+        "mappingStatus": "reviewed_supported"
       }
     ],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
       "source:huntress-device-code-phishing-m365-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   },
   {
     "id": "brief:lifestance-vendor-data-access-2026",
@@ -271,10 +271,10 @@
     "basedOnSourceIds": [
       "source:lifestance-cybersecurity-incident-statement-2026"
     ],
-    "status": "proposed",
+    "status": "reviewed",
     "proposedBy": "agent-draft",
     "proposedOn": "2026-12-06",
-    "reviewedBy": null,
-    "reviewedOn": null
+    "reviewedBy": "Kristen Aing",
+    "reviewedOn": "2026-12-07"
   }
 ]
