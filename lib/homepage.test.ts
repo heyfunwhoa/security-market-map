@@ -72,4 +72,15 @@ describe("attack path flow", () => {
     expect(html.match(/class="hidden sm:block"/g)).toHaveLength(securityDomains.length - 6);
     expect(html).toContain(`See all ${securityDomains.length} domains`);
   });
+
+  it("offers the three jobs, each pointing at existing pages", () => {
+    const html = home();
+    expect(html).toContain('id="jobs-heading"');
+    expect(html.indexOf('id="jobs-heading"')).toBeLessThan(html.indexOf('id="market-domains"'));
+    for (const id of ["identity-security", "iga-owner", "pam-owner"]) expect(html).toContain(`href="/personas/${id}"`);
+    expect(html).toContain('href="/categories/nhi"');
+    expect(html).toContain('href="/domains/identity"');
+    expect(html).toContain('href="/incidents"');
+    expect(html).toContain('href="/deals"');
+  });
 });
