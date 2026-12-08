@@ -3,7 +3,7 @@ id: "agent-observability"
 type: "category"
 name: "Agent observability"
 layer: "core"
-vendors: 2
+vendors: 3
 ---
 
 # Agent observability
@@ -33,6 +33,7 @@ _None recorded._
 
 - Origin
 - Asymptote Labs
+- Certiv
 
 ## What buyers do instead
 

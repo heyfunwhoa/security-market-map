@@ -3,7 +3,7 @@ id: "model-security"
 type: "category"
 name: "Model and infrastructure security"
 layer: "core"
-vendors: 2
+vendors: 5
 ---
 
 # Model and infrastructure security
@@ -26,12 +26,14 @@ The model supply chain, how a model is deployed, and protection of the runtime t
 
 ## Vendors (primary)
 
-_None recorded._
+- Protect AI: Based in Seattle, United States, founded 2022. Model scanning, AI posture, red teaming and runtime protection for ML models and AI apps; acquired by Palo Alto Networks. Owner: Palo Alto Networks (Jul 2025).
 
 ## Vendors (adjacent)
 
 - Palo Alto Networks
 - HiddenLayer
+- Gray Swan
+- DeepKeep
 
 ## What buyers do instead
 

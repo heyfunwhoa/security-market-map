@@ -3,7 +3,7 @@ id: "ndr"
 type: "category"
 name: "Network detection and response"
 layer: "core"
-vendors: 7
+vendors: 9
 ---
 
 # Network detection and response
@@ -38,6 +38,8 @@ Detection from network traffic and metadata. This map keeps it as its own catego
 - Illumio
 - Claroty
 - Nozomi Networks
+- WatchGuard
+- Trellix
 
 ## What buyers do instead
 

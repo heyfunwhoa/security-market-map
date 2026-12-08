@@ -3,7 +3,7 @@ id: "itdr"
 type: "category"
 name: "Identity threat detection and posture (ITDR, ISPM)"
 layer: "core"
-vendors: 22
+vendors: 23
 ---
 
 # Identity threat detection and posture (ITDR, ISPM)
@@ -61,6 +61,7 @@ From 7 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Push Security
 - Searchlight Cyber
 - Material Security
+- Huntress
 
 ## What buyers do instead
 

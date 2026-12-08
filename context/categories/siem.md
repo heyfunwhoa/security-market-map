@@ -3,7 +3,7 @@ id: "siem"
 type: "category"
 name: "SIEM"
 layer: "core"
-vendors: 18
+vendors: 20
 ---
 
 # SIEM
@@ -60,6 +60,8 @@ From 5 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Tenzir
 - DataBahn
 - Anvilogic
+- Daylight
+- Huntress
 
 ## What buyers do instead
 

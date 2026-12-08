@@ -3,7 +3,7 @@ id: "secrets-management"
 type: "category"
 name: "Secrets management"
 layer: "core"
-vendors: 25
+vendors: 27
 ---
 
 # Secrets management
@@ -63,6 +63,8 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Keycard
 - Fortanix
 - SPIFFE / SPIRE (CNCF)
+- Autonomous Security
+- Agentic Fabriq
 
 ## What buyers do instead
 

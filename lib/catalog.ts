@@ -311,6 +311,26 @@ import {
   agentStartupProductClaims,
 } from "./data/ai-agent-security-startups-2026-12";
 import {
+  agentGapVendors,
+  agentGapProducts,
+  agentGapSources,
+  agentGapClaims,
+  agentGapProductClaims,
+} from "./data/ai-agent-security-gap-profiles-2026-12";
+import {
+  endpointDirVendors,
+  endpointDirProducts,
+  endpointDirSources,
+  endpointDirClaims,
+  endpointDirProductClaims,
+} from "./data/agentic-endpoint-directory-batch-2026-12";
+import {
+  gapBatchVendors,
+  gapBatchProducts,
+  gapBatchSources,
+  gapBatchClaims,
+} from "./data/appsec-ai-endpoint-gap-batch-2026-12";
+import {
   runtimeHumanVendors,
   runtimeHumanProducts,
   runtimeHumanSources,
@@ -437,6 +457,11 @@ function parseCatalog(): Catalog {
       ...aiAgentPeerClaims,
       ...agentStartupClaims,
       ...agentStartupProductClaims,
+      ...agentGapClaims,
+      ...agentGapProductClaims,
+      ...endpointDirClaims,
+      ...endpointDirProductClaims,
+      ...gapBatchClaims,
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,
       ...descopeAihClaims,
@@ -471,6 +496,9 @@ function parseCatalog(): Catalog {
           ...emailSecurityVendors,
           ...aiAgentMarketVendors,
           ...agentStartupVendors,
+          ...agentGapVendors,
+          ...endpointDirVendors,
+          ...gapBatchVendors,
           ...ciamCandidateVendors,
           ...workforceCandidateVendors,
           ...ciamAnalystVendors,
@@ -506,6 +534,9 @@ function parseCatalog(): Catalog {
         ...observabilityProducts,
         ...aiAgentPeerProducts,
         ...agentStartupProducts,
+        ...agentGapProducts,
+        ...endpointDirProducts,
+        ...gapBatchProducts,
         ...ciamCandidateProducts,
         ...workforceCandidateProducts,
         ...descopeAihProducts,
@@ -606,6 +637,9 @@ function parseCatalog(): Catalog {
         ...observabilitySources,
         ...aiAgentPeerSources,
         ...agentStartupSources,
+        ...agentGapSources,
+        ...endpointDirSources,
+        ...gapBatchSources,
         ...ciamCandidateSources,
         ...workforceCandidateSources,
         ...descopeAihSources,

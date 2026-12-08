@@ -3,7 +3,7 @@ id: "cyber-recovery"
 type: "category"
 name: "Cyber recovery"
 layer: "core"
-vendors: 4
+vendors: 5
 ---
 
 # Cyber recovery
@@ -33,7 +33,7 @@ Backup and recovery built for a ransomware event: immutable copies and a tested 
 
 ## Vendors (adjacent)
 
-_None recorded._
+- Halcyon
 
 ## What buyers do instead
 

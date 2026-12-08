@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 48
+vendors: 70
 ---
 
 # Agentic runtime enforcement
@@ -55,6 +55,15 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Zenity: Zenity markets an AI agent security and governance platform: agent inventory, posture management, runtime boundaries and detection across SaaS, cloud and endpoint agents.
 - Straiker: Straiker markets agent security in three products: Discover AI (inventory and posture), Ascend AI (adversarial testing) and Defend AI (runtime protection).
 - Tenet Security: Company founded in Tel Aviv and now US-based that uses a lightweight runtime sensor watching operating system behavior, network and API calls and agent reasoning to predict and block dangerous agent actions before they run.
+- Tego AI: Israeli company founded July 2025 that calls its product a runtime layer for governing AI agents: it maps sanctioned and shadow agents, builds a purpose profile for each one, and limits each agent's access to the task at hand, blocking a step that drifts before it runs.
+- Autonomous Security: Endpoint platform for AI coding agents such as Cursor and Claude Code: inventories agents, skills, plugins and MCP servers, blocks rogue MCP servers and malicious skills on Windows, Mac and Linux, and runs MCP servers in an isolated cloud with a token vault.
+- Canyon Road: Execution-layer security for AI tools. Its Beacon endpoint agent for macOS and Windows attributes network, shell and file actions to the AI tool that caused them and can block or ask for approval; AgentSH covers unattended agents and Watchtower is the control plane.
+- PointGuard AI: AI security vendor whose Agentic Endpoint Security product finds coding agents, AI browsers, desktop AI apps, local models and MCP servers on employee devices and applies central policy, deployed through Intune, Jamf or Kandji.
+- MagicMirror Security: Endpoint agent (Marv) plus browser extension that sits between apps and LLM providers to scan AI interactions, intercept tool calls and tool results, redact sensitive data and block prompt injection before it reaches the model.
+- Anomity: Discovers AI usage across managed endpoints, browsers and cloud tenants, and enforces policy on agent tool calls through agent hook interfaces (for example Claude Code PreToolUse), allowing or denying each call before it runs.
+- Certiv: Seattle-area runtime assurance company for AI agents: a lightweight endpoint agent discovers agents, watches whole sessions, scores risk against behavioral baselines and blocks risky actions before they run based on intent.
+- Agen.co: Identity-native AI agent governance company: a gateway that discovers, brokers and audits agents, plus AgenShield, an on-device agent that blocks dangerous agent actions before they run under the same policy plane.
+- BotAris: Based in Plano, United States, founded 2026. Governs what AI agents may decide: evaluates agent actions against an authority model (allow, constrain, escalate, deny) and keeps a ledger of decisions.
 
 ## Vendors (adjacent)
 
@@ -78,6 +87,19 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Onyx Security
 - Ultra Security
 - Trent AI
+- Ovalix
+- Raven
+- Airlock Digital
+- Daylight
+- Agentic Fabriq
+- Akto
+- Unbound
+- Corridor
+- Opsin
+- DeepKeep
+- Repello AI
+- 1stProtect.ai
+- Nestria AI
 
 ## What buyers do instead
 

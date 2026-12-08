@@ -3,7 +3,7 @@ id: "ai-coding-assistant-security"
 type: "category"
 name: "AI coding assistant security"
 layer: "core"
-vendors: 2
+vendors: 8
 ---
 
 # AI coding assistant security
@@ -27,12 +27,17 @@ Controls for coding agents such as Cursor, Claude Code, Copilot and Codex: what 
 
 ## Vendors (primary)
 
-_None recorded._
+- Qodo: Based in United States, founded 2022. AI code review platform that checks pull requests and IDE changes for bugs, missing tests and violations of team and security rules.
+- Corridor: Based in San Francisco, United States, founded 2025. Code security for AI coding agents: guardrails that steer agents toward secure code and checks before changes ship.
 
 ## Vendors (adjacent)
 
 - Backslash Security
 - Knostic
+- Ovalix
+- Autonomous Security
+- Agentic Fabriq
+- Unbound
 
 ## What buyers do instead
 

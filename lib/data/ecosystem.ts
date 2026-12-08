@@ -482,6 +482,30 @@ export const ecosystemCategories: Category[] = [
     },
   }),
   category({
+    id: "mobile-app-security",
+    name: "Mobile app security",
+    group: "appsec",
+    domainIds: ["appsec"],
+    definition:
+      "Testing and protecting the iOS and Android apps a company ships to customers: scanning compiled builds for flaws and data leaks, and shielding the app once it runs on phones the company does not control (obfuscation, anti-tamper, jailbreak and root detection, runtime self-protection). Securing employees' own phones is mobile threat defense, an endpoint category, not this one.",
+    buyerQuestion: "Can someone reverse, tamper with, or pull data out of our app once it is on a customer's phone?",
+    buyerOwner: "AppSec with the mobile engineering lead; fraud teams often co-own shielding in banking and payments.",
+    budgetSource: "Application security or mobile engineering. Fraud or digital channels budget in banks.",
+    triggers: ["New mobile banking or payments feature", "App store or regulator review", "Cloned or repackaged app found", "MASVS or PCI MPoC requirement"],
+    outcomes: ["Release builds tested against MASVS", "Tampered or repackaged apps detected or blocked", "Fewer secrets and personal data left on the device"],
+    adjacentCategoryIds: ["app-runtime", "sast", "dast", "api-security", "endpoint-security"],
+    exampleWorkflow:
+      "The release pipeline scans the signed build, the protection step wraps it with anti-tamper checks, and runtime signals from customer phones feed the fraud team.",
+    flow: {
+      actor: "Customer's mobile app on a device the company does not manage",
+      credential: "App session token, API keys or certificates shipped in the build",
+      permission: "The backend APIs the app is allowed to call",
+      decision: "In-app integrity checks (tamper, hook, root or jailbreak) and app attestation at the API",
+      action: "Run normally, degrade, or refuse to run or to call the API",
+      evidence: "Build scan report and runtime threat telemetry from the app",
+    },
+  }),
+  category({
     id: "product-security-program",
     name: "Product security program",
     group: "product",
