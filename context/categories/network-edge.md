@@ -3,7 +3,7 @@ id: "network-edge"
 type: "category"
 name: "Network edge"
 layer: "core"
-vendors: 13
+vendors: 14
 ---
 
 # Network edge
@@ -33,6 +33,7 @@ Firewalls, secure web gateways, ZTNA, and SASE. Buyers collapse these into one d
 - Fortinet: Network security vendor on firewall and SASE shortlists beside Palo Alto Networks. Modules unverified.
 - Check Point: Firewall and network security incumbent. A shortlist name, not a sourced feature comparison.
 - WatchGuard: Firewall, endpoint, MDR and NDR vendor sold largely through partners and MSPs.
+- Pomerium: Identity-aware proxy that evaluates identity, context and policy on every request to private apps and services, now extended to AI agents: per-user permissions in shared ('multiplayer') agent sessions, blocking unauthorized tool calls and logging access decisions.
 
 ## Vendors (adjacent)
 

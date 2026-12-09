@@ -265,6 +265,13 @@ import {
   sacrIdentityGapEvents,
 } from "./data/sacr-identity-gap-batch-2026-12";
 import {
+  sacrRemainingVendors,
+  sacrRemainingProducts,
+  sacrRemainingSources,
+  sacrRemainingClaims,
+  sacrRemainingEvents,
+} from "./data/sacr-remaining-batch-2026-12";
+import {
   mcpSecurityVendors,
   mcpSecurityProducts,
   mcpSecuritySources,
@@ -486,6 +493,7 @@ function parseCatalog(): Catalog {
       ...descopeAihClaims,
       ...hushClaims,
       ...sacrIdentityGapClaims,
+      ...sacrRemainingClaims,
       ...ciamAnalystClaims,
     ]);
   return {
@@ -522,6 +530,7 @@ function parseCatalog(): Catalog {
           ...gapBatchVendors,
           ...hushVendors,
           ...sacrIdentityGapVendors,
+          ...sacrRemainingVendors,
           ...ciamCandidateVendors,
           ...workforceCandidateVendors,
           ...ciamAnalystVendors,
@@ -566,6 +575,7 @@ function parseCatalog(): Catalog {
         ...descopeAihProducts,
         ...hushProducts,
         ...sacrIdentityGapProducts,
+        ...sacrRemainingProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
       ]),
@@ -674,6 +684,7 @@ function parseCatalog(): Catalog {
         ...descopeAihSources,
         ...hushSources,
         ...sacrIdentityGapSources,
+        ...sacrRemainingSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
@@ -706,6 +717,7 @@ function parseCatalog(): Catalog {
         ...ciamAnalystEvents,
         ...hushEvents,
         ...sacrIdentityGapEvents,
+        ...sacrRemainingEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),

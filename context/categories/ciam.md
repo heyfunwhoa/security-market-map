@@ -3,7 +3,7 @@ id: "ciam"
 type: "category"
 name: "Customer identity (CIAM)"
 layer: "core"
-vendors: 27
+vendors: 28
 ---
 
 # Customer identity (CIAM)
@@ -32,6 +32,7 @@ Authentication and account experience for customers, partners, or developers usi
 - Descope: Descope helps product and engineering teams manage how customers and partners sign in to their applications. Its Agentic Identity Hub also lets a customer's identity provider govern which agents can access an application on a user's behalf.
 - Stytch: Stytch, acquired by Twilio in November 2025, provides authentication for customer applications. Its B2B offering organizes users into customer workspaces.
 - Frontegg: Frontegg gives B2B software teams a customer identity service with a portal where tenant administrators can manage their own SSO setup.
+- Ory: API-first, open-source-rooted identity and access management for customers, business customers and AI agents: Customer Identity (CIAM), B2B Identity, and AI Agent Identity, deployable as open source, a supported enterprise build (OEL) or the managed Ory Network.
 - Keycloak: Keycloak is an open-source identity and access management project, a Cloud Native Computing Foundation incubation project, used for single sign-on and identity brokering.
 - LoginRadius: LoginRadius sells a customer identity and access management (CIAM) identity-as-a-service platform for mid-market and growth-stage companies.
 - Logto: Logto is open-source authentication infrastructure for multi-tenant SaaS and AI agents, available as Logto Cloud or self-hosted.

@@ -3,7 +3,7 @@ id: "ai-data-security"
 type: "category"
 name: "AI data security"
 layer: "core"
-vendors: 18
+vendors: 19
 ---
 
 # AI data security
@@ -47,6 +47,7 @@ Sensitive data entering a prompt, retrieved by an agent, or leaving through a to
 - Akto
 - Aurascape
 - Aona AI
+- Pangea
 
 ## What buyers do instead
 

@@ -3,7 +3,7 @@ id: "asset-intelligence"
 type: "category"
 name: "Asset intelligence"
 layer: "adjacent"
-vendors: 1
+vendors: 2
 ---
 
 # Asset intelligence
@@ -31,6 +31,7 @@ _None recorded._
 ## Vendors (adjacent)
 
 - Axonius
+- runZero
 
 ## What buyers do instead
 

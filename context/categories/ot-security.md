@@ -3,7 +3,7 @@ id: "ot-security"
 type: "category"
 name: "OT and IoT security"
 layer: "core"
-vendors: 9
+vendors: 11
 ---
 
 # OT and IoT security
@@ -38,6 +38,8 @@ Visibility and detection for operational technology and unmanaged devices. This 
 - OPSWAT
 - Acalvio
 - RunSafe Security
+- Xage Security
+- runZero
 
 ## What buyers do instead
 

@@ -3,7 +3,7 @@ id: "third-party-risk"
 type: "category"
 name: "Third-party risk"
 layer: "core"
-vendors: 7
+vendors: 8
 ---
 
 # Third-party risk
@@ -28,6 +28,7 @@ Assessments of vendors and subprocessors. Related to customer trust when you are
 
 - OneTrust: Privacy and third-party risk platform. Privacy governance is not DSPM.
 - UpGuard: UpGuard gives third-party risk teams a way to monitor suppliers and track requests for remediation.
+- SAFE Security: Autonomous cyber risk management with SafeX, a workforce of 100+ AI agents: a CTEM AI Co-Worker that ties exposures to business context, validates exploitability and drives remediation, and a TPRM AI Co-Worker for vendor intake, signal correlation and risk prioritization.
 
 ## Vendors (adjacent)
 
