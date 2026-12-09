@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import type { Claim } from "./schema";
 import type { Deal } from "./deals";
 import type { FeedIncident } from "./incident-feed";
-import { whatsNew } from "./whats-new";
+import { itemVendorIds, whatsNew } from "./whats-new";
 import { deals } from "./deals";
 import { incidentFeed } from "./incident-feed";
-import { securityClaims } from "./catalog";
+import { productById, securityClaims } from "./catalog";
 
 const incident = (slug: string, disclosedOn: string) => ({ slug, incident: { disclosedOn } }) as unknown as FeedIncident;
-const deal = (id: string, sortDate: string) => ({ id, sortDate }) as unknown as Deal;
+const deal = (id: string, sortDate: string) => ({ id, sortDate, acquirer: { name: "A" }, target: { name: "T" } }) as unknown as Deal;
 const claim = (id: string, lastCheckedAt: string, verificationStatus = "needs_review") => ({ id, lastCheckedAt, verificationStatus }) as unknown as Claim;
 
 describe("what's new feed", () => {
@@ -26,8 +26,22 @@ describe("what's new feed", () => {
     expect(items.map((item) => item.kind)).toEqual(["incident", "deal", "claim"]);
   });
 
-  it("builds a mixed, dated feed from the real catalog", () => {
-    const items = whatsNew({ incidents: incidentFeed, deals, claims: securityClaims });
+  it("keeps one item per vendor across claims and deals", () => {
+    const vclaim = (id: string, vendor: string, date: string) => ({ id, lastCheckedAt: date, verificationStatus: "vendor_published", subjectType: "vendor", subjectId: vendor }) as unknown as Claim;
+    const pclaim = (id: string, product: string, date: string) => ({ id, lastCheckedAt: date, verificationStatus: "vendor_published", subjectType: "product", subjectId: product }) as unknown as Claim;
+    const d = { id: "d1", sortDate: "2026-12-01", acquirer: { name: "A", vendorId: "acme" }, target: { name: "B", vendorId: "beta" } } as unknown as Deal;
+    const items = whatsNew(
+      { incidents: [], deals: [d], claims: [vclaim("c1", "acme", "2026-12-05"), pclaim("c2", "p-acme", "2026-12-04"), vclaim("c3", "beta", "2026-12-03"), vclaim("c4", "gamma", "2026-12-02")] },
+      { productVendor: (id) => (id === "p-acme" ? "acme" : undefined) },
+    );
+    expect(items.map((item) => item.key)).toEqual(["claim-c1", "claim-c3", "claim-c4"]);
+  });
+
+  it("builds a mixed, dated feed from the real catalog with no vendor twice", () => {
+    const productVendor = (id: string) => productById(id)?.vendorId;
+    const items = whatsNew({ incidents: incidentFeed, deals, claims: securityClaims }, { productVendor });
+    const vendors = items.flatMap((item) => itemVendorIds(item, productVendor));
+    expect(new Set(vendors).size).toBe(vendors.length);
     expect(items.length).toBeGreaterThan(0);
     expect(items.length).toBeLessThanOrEqual(9);
     expect(new Set(items.map((item) => item.kind)).size).toBeGreaterThan(1);

@@ -7,13 +7,13 @@ import { Button } from "@/components/ui/button";
 import { readSaved, readSavedOnServer, subscribeSaved, toggleSaved, writeSaved, type SavedKind } from "@/lib/saved";
 
 /** Save or unsave this page to the visitor's own Saved list (this browser only). */
-export function SaveButton({ kind, href, name }: { kind: SavedKind; href: string; name: string }) {
+export function SaveButton({ kind, href, name, asOf }: { kind: SavedKind; href: string; name: string; asOf?: string }) {
   const items = useSyncExternalStore(subscribeSaved, readSaved, readSavedOnServer);
   const saved = items.some((item) => item.href === href);
   const [message, setMessage] = useState("");
 
   const onClick = () => {
-    const ok = writeSaved(toggleSaved(readSaved(), { kind, href, name }));
+    const ok = writeSaved(toggleSaved(readSaved(), { kind, href, name, asOf }));
     if (!ok) setMessage("This browser blocked saving. Try a normal (not private) window.");
     else setMessage(saved ? "Removed from Saved." : "Saved in this browser.");
   };
