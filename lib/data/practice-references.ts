@@ -101,6 +101,9 @@ export const practiceSources = [
   officialSource("src-pci-dss-4-0-1", "PCI DSS v4.0.1, Requirements and Testing Procedures",
     "https://www.pcisecuritystandards.org/document_library/?class=pcidss&doc=pci_dss", "PCI Security Standards Council",
     "Requirement 6 covers secure systems and software. Section 6.5.1 addresses changes to production systems in assessment scope."),
+  officialSource("src-nist-sp800-61r3", "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+    "https://csrc.nist.gov/pubs/sp/800/61/r3/final", "NIST",
+    "A CSF 2.0 Community Profile for preparing for incidents and improving detection, response and recovery. Published April 2025; supersedes Rev. 2 (2012)."),
 ];
 
 type PracticeReference = {
@@ -167,6 +170,10 @@ export const practiceReferences = {
     name: "OWASP Secrets Management Cheat Sheet", edition: "Living guide", kind: "Practice guide", sourceId: "src-owasp-secrets-cheat-sheet",
     scope: "Manage credentials throughout their lifecycle and respond when a secret is exposed.",
     sections: { revocation: "2.7.3 · Revocation" },
+  },
+  "incident-response": {
+    name: "NIST Incident Response Recommendations", edition: "SP 800-61 Rev. 3", kind: "Practice guide", sourceId: "src-nist-sp800-61r3",
+    scope: "Fold incident preparation, detection, response and recovery into cybersecurity risk management, organized by the CSF 2.0 functions.", sections: {},
   },
   authentication: {
     name: "NIST Digital Identity Guidelines", edition: "SP 800-63B-4", kind: "Practice guide", sourceId: "src-nist-sp800-63b-4",

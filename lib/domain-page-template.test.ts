@@ -20,11 +20,22 @@ describe("domain page template (docs/product/page-templates.md)", () => {
   });
 
   it("puts the owner and budget above the categories, and folds long product lists", async () => {
-    for (const slug of ["cloud", "secops", "data"]) {
+    for (const slug of ["cloud", "ai", "data"]) {
       const page = await html(slug);
       expect(page.indexOf("Typical owner")).toBeLessThan(page.indexOf('id="study-categories"'));
       expect(page).toMatch(/<summary[^>]*>\s*Show all \d+ products/);
       expect(page).toMatch(/<summary[^>]*>\s*Browse the remaining \d+ claims/);
     }
+  });
+
+  it("groups every SecOps category under exactly one buyer question", async () => {
+    const { domainBuyerGuides } = await import("./data/domain-buyer-guides");
+    const grouped = domainBuyerGuides.secops!.groups.flatMap((group) => group.categoryIds);
+    const secopsCategories = catalog.categories.filter((category) => category.domainIds.includes("secops")).map((category) => category.id);
+    expect(new Set(grouped).size).toBe(grouped.length);
+    expect([...grouped].sort()).toEqual([...secopsCategories].sort());
+    const page = await html("secops");
+    expect(page).toContain("Explore by buyer question");
+    expect(page).toContain('id="secops-buyer-guide"');
   });
 });

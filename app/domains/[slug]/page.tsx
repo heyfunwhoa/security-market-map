@@ -289,7 +289,10 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
         <Link href={industrySecurityPath} className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Compare industry security and AI requirements</Link>
       </p>}
       {guide ? (
-        <DomainBuyerGuide domain={domain} guide={guide} categories={categories} primaryProducts={products} claimCount={claims.length} />
+        <>
+          <DomainBuyerGuide domain={domain} guide={guide} categories={categories} primaryProducts={products} claimCount={claims.length} />
+          {domain.id === "secops" && <SecOpsBuyerGuide />}
+        </>
       ) : (
         <StandardDomainOverview domain={domain} categories={categories} products={products} claimCount={claims.length} seen={seen} />
       )}
