@@ -81,7 +81,7 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
               {filtered.slice(start, start + pageSize).map((source) => (
                 <tr key={source.id} className="border-t border-border align-top">
                   <td className="p-3">
-                    <a className="font-medium text-primary hover:underline [overflow-wrap:anywhere]" href={source.url}>
+                    <a data-atlas-citation className="font-medium text-primary hover:underline [overflow-wrap:anywhere]" href={source.url}>
                       {source.title}
                     </a>
                     <p className="mt-1 text-xs text-muted-foreground">
@@ -137,7 +137,7 @@ async function ResearchReview() {
         <ul className="mt-3 space-y-2 text-sm">
           {stale.map((source) => (
             <li key={source.id}>
-              <a className="text-primary underline underline-offset-4" href={source.url}>
+              <a data-atlas-citation className="text-primary underline underline-offset-4" href={source.url}>
                 {source.title}
               </a>{" "}
               <span className="text-muted-foreground">

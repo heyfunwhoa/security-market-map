@@ -20,7 +20,7 @@ export function SacrMarketGroups({ categoryId }: { categoryId: string }) {
               </div>
             ))}
           </dl>
-          <a href={report.source} className="text-sm text-primary underline">Read the SACR report on {report.title}</a>
+          <a data-atlas-citation href={report.source} className="text-sm text-primary underline">Read the SACR report on {report.title}</a>
         </details>
       ))}
     </section>

@@ -50,7 +50,7 @@ export default function AppSecSecureDevelopmentPage() {
             return <li key={sourceId} className="rounded-xl border border-border p-4 text-sm leading-6">
               <h3 className="font-semibold">{label} · {edition}</h3>
               <p>{scope}</p>
-              <a className={link} href={source.canonicalUrl}>{source.publisher} source</a>
+              <a data-atlas-citation className={link} href={source.canonicalUrl}>{source.publisher} source</a>
             </li>;
           })}
         </ul>

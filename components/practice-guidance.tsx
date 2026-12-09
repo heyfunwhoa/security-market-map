@@ -44,7 +44,7 @@ export function BuyerExampleCard({ example, currentUseCaseId, variant = "card", 
             <p>{term.definition}</p>
             <p><strong>Illustrative evidence</strong> {sample}</p>
             <p><strong>Ask in a pilot</strong> {question}</p>
-            {source && <p><a className={textLink} href={source.canonicalUrl}>{source.title}</a></p>}
+            {source && <p><a data-atlas-citation className={textLink} href={source.canonicalUrl}>{source.title}</a></p>}
           </dd>
         </div>;
       })}

@@ -56,7 +56,7 @@ export default function CheckoutReleasePage() {
             </div>
             <ul className="flex flex-wrap gap-x-4 text-sm">{sourceIds.map((id) => {
               const source = sourceById(id)!;
-              return <li key={id}><a className={link} href={source.canonicalUrl}>{source.title}</a></li>;
+              return <li key={id}><a data-atlas-citation className={link} href={source.canonicalUrl}>{source.title}</a></li>;
             })}</ul>
           </div>
         ))}
@@ -103,7 +103,7 @@ export default function CheckoutReleasePage() {
                   <div><dt className="font-semibold">Plan or edition in this pilot</dt><dd>Unknown until scoped. {prerequisite}</dd></div>
                   <div><dt className="font-semibold">Pilot outcome</dt><dd>Unknown until measured against the scorecard below.</dd></div>
                 </dl>
-                <a className={`${link} text-sm`} href={source.canonicalUrl}>{source.title}</a>
+                <a data-atlas-citation className={`${link} text-sm`} href={source.canonicalUrl}>{source.title}</a>
                 <p className="text-xs text-muted-foreground">Source checked {formatDate(claim.lastCheckedAt)}</p>
               </article>
             );
