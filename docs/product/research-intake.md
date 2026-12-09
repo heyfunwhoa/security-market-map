@@ -31,6 +31,41 @@ The product template has implemented baseline examples, not automatic adoption f
 
 Do not create new production IDs or a parallel source registry through these documents. Propose schema changes separately against existing catalog contracts.
 
+## UI intake pilot and incremental profile enrichment (2026-12-09)
+
+Status: implementation proposal in [draft PR #451](https://github.com/heyfunwhoa/security-market-map/pull/451); tests and human review pending. Builds on the completed editorial intake exercise [KRU-218](https://linear.app/krusty/issue/KRU-218) under [KRU-211](https://linear.app/krusty/issue/KRU-211), not a replacement for it. Keep existing implementation/release gates.
+
+### Reuse map
+
+| Existing surface | Purpose in this workflow | Boundary |
+| --- | --- | --- |
+| Landscape search and `searchLandscape` | Match company, product and former names; broaden filtered matches before offering intake | Default catalog only; not a pending-request resolver |
+| Vendor profile and `vendorCoverage` / `CompanyResearchGaps` | Show existing public profile and evidence counts or scoped questions | Counts are evidence presence, not completeness or efficacy |
+| Shared GitHub vendor-addition form | New company/product or existing profile enrichment; canonical vendor ID on existing profile | Public request, not automated research or publication |
+| `/sources?view=review`, `SourceIntake`, `reviewQueue`, `conflictingClaims`, `staleSources` | Inspect sources and review evidence; manual local preview | Preview queue is browser-local; not a durable intake queue |
+| Research Hub and the accepted Research Evidence Boundary ADR | Collect and review approved public evidence; hand off versioned packages | Stack Atlas is read-only consumer; no new collection service or shared writable DB |
+| Typed catalog and reviewed pull request | Canonical public records, claims, categories and publication | Human approval and exact-head checks before release |
+
+### Route an intake request
+
+1. Check the existing landscape without filters; identify vendor, product, parent and former names. A hidden result should broaden the view, not create a new vendor.
+2. Existing vendor: open its profile and use Suggest profile research. The shared form receives its canonical public identity, not the visitor's search. New vendor: use the empty-state intake link; manually enter public company name and official source.
+3. Before research, the maintainer checks official domains and aliases against current catalog, open GitHub issues/PRs and relevant Linear tasks. Reuse any existing pending work. This check is manual for now; do not claim the UI resolves pending requests.
+4. Classify as new vendor/product, enrichment, lifecycle change, category, source or correction using the existing template table. A correction uses the existing correction form. Other research types continue through existing editorial templates, not a new generic record type.
+5. Inspect the existing profile, its linked products, sources, current claims and research questions. Compare each candidate change against current evidence: add, amend, supersede, retain, defer, or reject. Preserve identifiers and prior decisions. Never auto-create a missing field or infer a feature, outcome, direct competitor or customer relationship.
+6. Prepare a reviewed change in the existing catalog and source registry. Use public evidence only. Separate facts, publisher claims, editorial hypotheses and Unknowns. Reuse the source review view, track pending work in GitHub/Linear, and hand off only accepted revisions.
+7. Verify exact-head integrity/tests, typecheck, lint, build and browser flows, then obtain human release approval. Publication and deployment verification are separate.
+
+### Next bounded slices (not yet implemented)
+
+- Finish PR #451 with source re-review, catalog integrity, keyboard, small viewport, 200% zoom, focus and privacy checks. Exercise both new-company and existing-profile paths. Sondera is the first new-company candidate; a second user-selected intake is pending. Existing-profile fixture: known vendor with a new source, no duplicate vendor.
+- Extend the resolver with normalized exact domain matches and pending-request lookup using reviewed public-safe metadata, after defining ambiguity and failure behavior. Never make a live privileged lookup from the public browser. A collision or unavailable lookup remains unresolved; no automatic merge. Do not duplicate the catalog or Linear queue.
+- Extend the existing coverage helpers and research-gaps presentation only after mapping actual schema-backed fields. For company facts, products, capabilities, deployment, sources, customers and pricing, distinguish no recorded evidence, present, needs review, conflicting and stale. Do not generate a universal percentage or claim that a present field is complete. Use existing volatility windows and claim status; do not guess missing structured facts from prose.
+- Add a proposed-change preview using existing source and claim IDs, previous/current statement, scope, source date, status and reviewer disposition. Reconcile the existing `/sources?view=review` experience before adding a maintainer-only queue. Durable/authenticated integration is a separate reviewed slice; no auto-publish, cross-repo writes or additional storage until necessary.
+- Prove one offline accepted Research Hub package and correction/retraction flow using the existing evidence contract and KRU-211/KRU-54 work before proposing live collection. Do not repeat already completed template pilots or start parallel migration writers.
+
+Acceptance: a missing vendor request cannot directly create catalog records; a filtered match retains query/shortlist and offers broader search; an existing-company request pre-fills the stable vendor ID; duplicate/ambiguous/pending requests are resolved or explicitly held by maintainer; every promoted statement retains scope and source; existing search and correction behavior remain intact. Public GitHub links do not forward raw query or private notes. Test the actual external issue form and review state before release.
+
 ## Connection record
 
 Copy this table into the topic brief or review record when a connection needs explanation. It is editorial metadata, not a new database.
