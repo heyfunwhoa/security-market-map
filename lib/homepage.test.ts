@@ -75,6 +75,20 @@ describe("attack path flow", () => {
     expect(section).toContain("not an analyst classification");
   });
 
+  it("renders both lanes open in server markup, with a phone summary naming their domains", () => {
+    const section = home().slice(home().indexOf('id="market-domains"'), home().indexOf('id="prep-heading"'));
+    expect(section.match(/<details open=""/g)).toHaveLength(2);
+    expect(section.match(/<summary/g)).toHaveLength(2);
+    expect(section).toContain("5 domains: Application security");
+    expect(section).toContain("3 domains: Identity");
+  });
+
+  it("follows the three jobs in order, with the claims summary after What's new", () => {
+    const html = home();
+    const order = ["market-domains", "prep-heading", "whats-new-heading", "evidence-heading"].map((id) => html.indexOf(`id="${id}"`));
+    expect(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1]))).toBe(true);
+  });
+
   it("offers the three jobs, each pointing at existing pages", () => {
     const html = home();
     expect(html).toContain('id="jobs-heading"');
