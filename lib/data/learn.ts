@@ -443,6 +443,84 @@ export const distinctions: Distinction[] = [
 
 export const scenarios: Scenario[] = [
   {
+    id: "secrets-lifecycle",
+    title: "The lifecycle of an exposed secret",
+    summary:
+      "Every exposed credential moves through the same steps: find, verify, assign an owner and remediate. Replacing it with short-lived access is an optional step after that, and only for systems that support it. Each step lists the products with sourced claims for it, so the steps stay neutral and the differences come from evidence.",
+    steps: [
+      {
+        id: "find",
+        title: "Find the credential",
+        narrative:
+          "A scanner finds credential material where it should not be: code, history, tickets, chat, images or build logs. Coverage depends on which sources the tool connects to and which credential types it recognizes.",
+        categoryId: "secrets-detection",
+        capabilityId: "cap-secret-discovery",
+        handoff:
+          "A match is not proof of risk. Someone has to check whether the credential still works.",
+      },
+      {
+        id: "verify",
+        title: "Check whether it still works",
+        narrative:
+          "Validity checking asks the issuer whether the credential authenticates. A live credential is urgent. A dead one may only need cleanup.",
+        categoryId: "secrets-detection",
+        capabilityId: "cap-secret-verification",
+        handoff:
+          "A live credential needs an owner before anyone can safely change it.",
+      },
+      {
+        id: "owner",
+        title: "Assign an owner",
+        narrative:
+          "The credential belongs to an identity: a service account, CI job or app registration. Someone has to own it and know what depends on it, or revoking it can break production.",
+        categoryId: "nhi",
+        capabilityId: "cap-nhi-ownership",
+        handoff:
+          "The owner decides how to remediate: revoke now, or rotate so nothing breaks.",
+      },
+      {
+        id: "remediate",
+        title: "Remediate: guide, revoke or rotate",
+        narrative:
+          "Remediation closes the exposure: revoke or rotate the credential, remove it from code and history, check logs for use and fix why it leaked. Tools differ in method. Some guide a person through the fix, some revoke the credential, and some rotate it end to end.",
+        categoryId: "secrets-detection",
+        capabilityId: "cap-secret-remediation",
+        handoff:
+          "Remediation is required. Replacing the credential with short-lived access is optional and only works where the target supports it.",
+      },
+      {
+        id: "replace-federation",
+        title: "Optional: replace with native federation",
+        narrative:
+          "Where the platform supports it, the workload proves its identity and gets a short-lived token, such as a cloud role or workload identity, with no stored secret for that hop.",
+        categoryId: "wim",
+        capabilityId: "cap-workload-federation",
+        handoff:
+          "Federation only reaches targets that accept it. Many SaaS APIs and databases still need a credential.",
+      },
+      {
+        id: "replace-dynamic",
+        title: "Optional: replace with dynamic secrets",
+        narrative:
+          "A secrets manager creates a credential when the workload asks and revokes it when the lease ends. It still holds a long-lived administrative credential for the target to do that.",
+        categoryId: "secrets-management",
+        capabilityId: "cap-dynamic-secrets",
+        handoff:
+          "Ask what long-lived credential the manager holds upstream and who can read it.",
+      },
+      {
+        id: "replace-broker",
+        title: "Optional: replace through a credential broker",
+        narrative:
+          "Where a target only accepts a key or password, a broker issues or injects a scoped credential at call time so the workload never stores it. Coverage is a list of supported targets, not every system.",
+        categoryId: "wim",
+        capabilityId: "cap-wim-credential-brokering",
+        handoff:
+          "Check which targets are supported, where the broker runs and what credential it keeps upstream. Anything not covered goes back to remediation.",
+      },
+    ],
+  },
+  {
     id: "live-key",
     title: "A live key, then an agent",
     summary:

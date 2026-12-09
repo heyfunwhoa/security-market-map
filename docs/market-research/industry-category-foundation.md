@@ -97,6 +97,26 @@ Both answer "who is signing in?", but for different populations, owners and budg
 
 These concise definitions synthesize the existing catalog and are educational, not a mandatory standard. Exact scope varies by implementation. SACR provides additional terminology [F2]; its emerging frameworks remain attributed rather than universal categories.
 
+### The lifecycle of an exposed secret
+
+Secrets detection, secrets management, NHI governance and workload identity meet in one sequence. Use it to place a product by what it does at each step, before naming a vendor.
+
+| Step                            | Required? | Question                                               | Capability                                                                         |
+| ------------------------------- | --------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Find                            | Yes       | Where is credential material that should not be there? | `cap-secret-discovery`                                                             |
+| Verify                          | Yes       | Does it still work?                                    | `cap-secret-verification`                                                          |
+| Assign an owner                 | Yes       | Which identity is it, and who can change it safely?    | `cap-nhi-ownership`                                                                |
+| Remediate                       | Yes       | Is the exposure closed?                                | `cap-secret-remediation`                                                           |
+| Replace with short-lived access | Optional  | Can this workload stop holding a standing secret?      | `cap-workload-federation`, `cap-dynamic-secrets` or `cap-wim-credential-brokering` |
+
+**Terms.** Revoke makes a credential stop working. Rotate issues a new one, moves its users over, then revokes the old one. Remediate is the whole fix after a leak and includes revoking or rotating. Replace is optional, applies only where the target supports it, and something upstream may still hold a long-lived credential. Definitions are on the Learn page.
+
+**Remediation method.** Record how a product remediates as one of three values: guides (a person does the fix), revokes, or rotates end to end. A guide-only product is not missing a step; it covers it differently.
+
+**Replace options.** List them by type before vendor: native federation, dynamic secrets from a secrets manager, then a credential broker. For each, record supported targets, where it runs and which long-lived credential stays upstream.
+
+**Neutral words on shared pages.** Use the step names above. Keep a vendor's own terms, such as "secretless", on that vendor's profile and attribute them. Mark an empty cell "None documented", not "not supported".
+
 ## Deeper first slice: endpoint and security operations
 
 Use this workflow to learn the work before looking at vendors:

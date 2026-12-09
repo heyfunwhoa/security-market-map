@@ -65,6 +65,13 @@ export const capabilities: Capability[] = [
     categoryId: "secrets-detection",
   },
   {
+    id: "cap-secret-remediation",
+    slug: "secret-remediation",
+    name: "Secret remediation",
+    description: "Closing an exposed credential after it is found. Tools differ by method: some guide a person through the fix, some revoke the credential, and some rotate it end to end.",
+    categoryId: "secrets-detection",
+  },
+  {
     id: "cap-dynamic-secrets",
     slug: "dynamic-secrets",
     name: "Dynamic credential issuance",
