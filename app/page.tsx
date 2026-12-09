@@ -10,9 +10,10 @@ import {
   staleSources,
 } from "@/lib/coverage";
 import { TRUST_FAMILIES, type TrustFamily } from "@/lib/evidence-labels";
-import { formatDate, verificationLabel } from "@/lib/format";
-import { claimSubject, domainProductCounts, featuredUseCases, recentlyChecked, SAMPLE_CLAIM_ID, trustBreakdown } from "@/lib/home-sections";
-import { INCIDENT_KIND_LABELS, incidentFeed, latestIncidents } from "@/lib/incident-feed";
+import { formatDate } from "@/lib/format";
+import { claimSubject, domainProductCounts, featuredUseCases, SAMPLE_CLAIM_ID, trustBreakdown } from "@/lib/home-sections";
+import { WHATS_NEW_KIND_LABEL, whatsNew } from "@/lib/whats-new";
+import { INCIDENT_KIND_LABELS, incidentFeed } from "@/lib/incident-feed";
 import { DEAL_STATUS_LABELS, deals, openDeals } from "@/lib/deals";
 import { productDestination } from "@/lib/product-destination";
 import type { Metadata } from "next";
@@ -45,11 +46,10 @@ export default function HomePage() {
   const breakdown = trustBreakdown(catalog.claims);
   const totalClaims = breakdown.reduce((sum, item) => sum + item.count, 0);
   // Security claims only: pilot families (KRU-398) show their claims on their own domain pages.
-  const recent = recentlyChecked(securityClaims, 4);
   const unsourcedProducts = productsWithoutCapabilityEvidence(catalog.products, catalog.claims);
   const stale = staleSources(catalog.sources, catalog.asOf);
   const queue = reviewQueue(catalog.claims);
-  const newestIncidents = latestIncidents(3);
+  const feed = whatsNew({ incidents: incidentFeed, deals, claims: securityClaims });
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
@@ -160,75 +160,53 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="mt-14 grid gap-10 lg:grid-cols-2">
-        <section aria-labelledby="checked-heading">
-          <h2 id="checked-heading" className="text-3xl tracking-tight">Recently checked</h2>
-          <p className="mt-2 text-sm text-muted-foreground">The claims whose sources were checked most recently.</p>
-          <ul className="mt-3">
-            {recent.map((claim) => {
-              const subject = claimSubject(claim, catalog, productHref);
-              return (
-                <li key={claim.id} className="border-b border-border py-3 text-sm leading-6">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="text-muted-foreground">Checked {formatDate(claim.lastCheckedAt)}</span>
-                    <StatusPill status={claim.verificationStatus} />
-                    <span className="sr-only">{verificationLabel(claim.verificationStatus)}</span>
-                  </div>
+      <section className="mt-14" aria-labelledby="whats-new-heading">
+        <h2 id="whats-new-heading" tabIndex={-1} className="scroll-mt-24 text-3xl tracking-tight focus-visible:outline-2 focus-visible:outline-ring">What&apos;s new</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Incidents, deals and claims checked against their sources, newest first. Map as of {formatDate(catalog.asOf)}.
+        </p>
+        <ul className="mt-3">
+          {feed.map((item) => (
+            <li key={item.key} className="min-w-0 border-b border-border py-3 text-sm leading-6">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                <span className="font-semibold tracking-[0.12em] text-primary uppercase">{WHATS_NEW_KIND_LABEL[item.kind]}</span>
+                <span className="text-muted-foreground">{formatDate(item.date)}</span>
+                {item.incident ? <span className="text-muted-foreground">· {INCIDENT_KIND_LABELS[item.incident.incident.kind]}</span> : null}
+                {item.deal ? <span className="text-muted-foreground">· {DEAL_STATUS_LABELS[item.deal.status]}</span> : null}
+                {item.claim ? <StatusPill status={item.claim.verificationStatus} /> : null}
+              </p>
+              {item.incident ? (
+                <>
+                  <Link href={`/incidents/${item.incident.slug}`} className="mt-1 block font-semibold underline-offset-4 hover:underline">{item.incident.incident.title}</Link>
+                  <p className="text-xs text-muted-foreground">Source: {item.incident.sources.map((source) => source.publisher).join(", ")}</p>
+                </>
+              ) : null}
+              {item.deal ? (
+                <>
+                  <a href={`/deals#deal-${item.deal.id}`} className="mt-1 block font-semibold underline-offset-4 hover:underline">
+                    {item.deal.acquirer.name} <span aria-hidden="true">→</span><span className="sr-only">: acquisition of</span> {item.deal.target.name}
+                  </a>
+                  {item.deal.targetCategories[0] ? <p className="text-xs text-muted-foreground">{item.deal.targetCategories[0].name}</p> : null}
+                </>
+              ) : null}
+              {item.claim ? (() => {
+                const subject = claimSubject(item.claim, catalog, productHref);
+                return (
                   <p className="mt-1">
                     {subject.href ? <Link href={subject.href} className="font-semibold text-primary underline underline-offset-4">{subject.name}</Link> : <span className="font-semibold">{subject.name}</span>}
                     {" · "}
-                    <span className="line-clamp-2 inline">{claim.statement}</span>
+                    <span className="line-clamp-2 inline">{item.claim.statement}</span>
                   </p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section aria-labelledby="incidents-heading">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="incidents-heading" className="text-3xl tracking-tight">Latest incidents</h2>
-            <Link href="/incidents" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">
-              All {incidentFeed.length} reviewed incidents, with talk tracks
-            </Link>
-          </div>
-          <ul className="mt-3">
-            {newestIncidents.map((item) => (
-              <li key={item.slug} className="min-w-0 border-b border-border py-3 text-sm">
-                <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">
-                  {INCIDENT_KIND_LABELS[item.incident.kind]} · {formatDate(item.incident.disclosedOn)}
-                </p>
-                <Link href={`/incidents/${item.slug}`} className="mt-1 block font-semibold leading-6 underline-offset-4 hover:underline">
-                  {item.incident.title}
-                </Link>
-                <p className="mt-1 text-xs text-muted-foreground">Source: {item.sources.map((source) => source.publisher).join(", ")}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      <section className="mt-14" aria-labelledby="deals-heading">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="deals-heading" className="text-3xl tracking-tight">Deals in progress</h2>
-          <Link href="/deals" className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">
-            All {deals.length} deals and acquisitions
-          </Link>
-        </div>
-        <p className="mt-2 text-sm text-muted-foreground">Acquisitions with no announced close yet. Until a close is announced, treat the target as an independent vendor.</p>
-        <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
-          {openDeals.slice(0, 4).map((deal) => (
-            <li key={deal.id} className="min-w-0 border-b border-border py-3 text-sm">
-              <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">
-                {DEAL_STATUS_LABELS[deal.status]} · {formatDate(deal.announced?.date)}
-              </p>
-              <a href={`/deals#deal-${deal.id}`} className="mt-1 block font-semibold leading-6 underline-offset-4 hover:underline">
-                {deal.acquirer.name} <span aria-hidden="true">→</span><span className="sr-only">: acquisition of</span> {deal.target.name}
-              </a>
-              {deal.targetCategories[0] ? <p className="mt-1 text-xs text-muted-foreground">{deal.targetCategories[0].name}</p> : null}
+                );
+              })() : null}
             </li>
           ))}
         </ul>
+        <p className="mt-3 flex flex-wrap gap-x-6 text-sm">
+          <Link href="/incidents" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">All {incidentFeed.length} reviewed incidents</Link>
+          <Link href="/deals" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">All {deals.length} deals ({openDeals.length} not closed)</Link>
+          <Link href="/methodology#trust-labels" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">How claims are labelled</Link>
+        </p>
       </section>
     </main>
   );
