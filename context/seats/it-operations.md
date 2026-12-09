@@ -45,6 +45,7 @@ _None recorded._
 ## Buying triggers
 
 - A caller impersonating an employee gets, or nearly gets, a password or MFA reset from the help desk. — sourced ([Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a))
+- A VPN, firewall, or other edge device the company runs is being actively exploited. — sourced ([HIPAA Journal](https://www.hipaajournal.com/verizon-dbir-2025/))
 
 ## Not a fit when
 

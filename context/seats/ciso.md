@@ -69,6 +69,9 @@ Improve defensible security outcomes within budget and governance; set risk appe
 - The MDR provider misses an incident or can't cover cloud and identity. — hypothesis
 - A caller impersonating an employee gets, or nearly gets, a password or MFA reset from the help desk. — sourced ([Cybersecurity and Infrastructure Security Agency](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a))
 - The annual risk register or risk appetite review, or a cyber insurance renewal, puts cyber or AI risk in front of the board. — hypothesis
+- The SIEM contract renews, ingest costs jump, or the team plans a move to a new SIEM or data lake. — hypothesis
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted. — sourced ([SecurityBrief](https://securitybrief.co.uk/story/uk-firms-face-rising-ransomware-costs-but-recover-faster); [Dragos](https://dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review))
+- Senior analysts leave, or the SOC can't fill open roles. — sourced ([SANS Institute](https://www.elastic.co/pdf/sans-soc-survey-2025.pdf))
 
 ## Not a fit when
 

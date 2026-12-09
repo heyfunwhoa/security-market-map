@@ -46,7 +46,7 @@ Edge access, lateral movement controls, and network detection.
 
 ## Buying triggers
 
-_None recorded._
+- A VPN, firewall, or other edge device the company runs is being actively exploited. — sourced ([HIPAA Journal](https://www.hipaajournal.com/verizon-dbir-2025/))
 
 ## Not a fit when
 
