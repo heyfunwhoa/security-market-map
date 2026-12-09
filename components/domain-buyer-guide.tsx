@@ -1,4 +1,5 @@
 import { PageActions } from "@/components/page-actions";
+import { DomainProductTable } from "@/components/domain-product-table";
 import { PageJourney } from "@/components/page-journey";
 import Link from "next/link";
 import { appsecSsdlcPath } from "@/lib/data/appsec-ssdlc";
@@ -7,13 +8,12 @@ import { appsecExamplesPath } from "@/lib/data/appsec-examples";
 import { AppsecWorkflowPicker } from "./appsec-workflow-picker";
 import { BuyerExampleCard, GuidanceLinks } from "./practice-guidance";
 import { PageIntro } from "@/components/chrome";
-import { catalog, vendorById } from "@/lib/catalog";
+import { catalog } from "@/lib/catalog";
 import type { DomainBuyerGuide as Guide } from "@/lib/data/domain-buyer-guides";
 import { domainStatusLabel } from "@/lib/domain-evidence";
 import { formatDate } from "@/lib/format";
 import { initialLandscapeFilters, landscapeFilterUrl } from "@/lib/landscape-filters";
 import type { Category, Domain, Product } from "@/lib/schema";
-import { productDestination } from "@/lib/product-destination";
 
 const textLink = "text-primary underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const panel = "min-w-0 rounded-xl border border-border bg-card p-4";
@@ -52,12 +52,7 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
   const productsPanel = <section className={panel}>
     <h2 id="study-products" tabIndex={-1} className={`text-xl ${anchor}`}>{domain.id === "appsec" ? "Explore products" : "Products and evidence"}</h2>
     <p className="mt-1 text-sm text-muted-foreground">Map as of {formatDate(catalog.asOf)}</p>
-    <details className="mt-2">
-      <summary className={`min-h-11 cursor-pointer py-3 text-sm font-medium ${textLink}`}>{primaryProducts.length} primary product placements</summary>
-      {primaryProducts.length > 0 && <ul className="mb-3 max-h-72 overflow-y-auto border-l border-border pl-3">
-        {primaryProducts.map((product) => <li key={product.id}><Link className={`inline-flex min-h-11 items-center text-sm ${textLink}`} href={productDestination(product, vendorById(product.vendorId)!.slug)}>{product.name}</Link></li>)}
-      </ul>}
-    </details>
+    <DomainProductTable products={primaryProducts} categories={categories} className="mt-2" compact />
     <Link className={`flex min-h-11 items-center text-sm ${textLink}`} href={landscapeFilterUrl({ ...initialLandscapeFilters, domain: domain.id })}>
       Browse {matches.length} primary or adjacent product matches
     </Link>

@@ -529,13 +529,14 @@ const seeds: SourceSeed[] = [
   },
   {
     id: "src-sacr-gap-observeid-nhi",
-    title: "NHI - ObserveID",
-    url: "https://observeid.com/nhi/",
+    title:
+      "Non-Human Identity (NHI) Security: Types, Risks, and Best Practices - ObserveID",
+    url: "https://www.observeid.com/non-human-identity",
     publisher: "ObserveID",
     sourceType: "vendor_marketing",
-    publishedAt: null,
+    publishedAt: "2026-07-24",
     excerpt:
-      "Page description: discovers, classifies and governs every non-human identity, from service accounts and API keys to agentic AI workloads, delivering complete NHI lifecycle control.",
+      "Closing product section: continuous NHI discovery across cloud IAM, directories, SaaS and OAuth grants, Kubernetes, secrets stores and pipelines; each credential correlated to its identity and a named human owner; usage-based permission analysis; behavioral baselines for NHIs and AI agents.",
   },
   // Permiso
   {
@@ -910,10 +911,10 @@ const claimSeeds: ClaimSeed[] = [
     sourceId: "src-sacr-gap-observeid-nhi",
     capabilityId: "cap-nhi-inventory",
     statement:
-      "ObserveID's NHI page describes discovering, classifying and governing every non-human identity, from service accounts and API keys to agentic AI workloads, with complete NHI lifecycle control.",
-    confidence: "low",
+      "ObserveID's NHI guide says its platform runs continuous discovery across cloud IAM, directories, SaaS integrations and OAuth grants, Kubernetes, secrets stores and pipelines, and correlates each credential, key and token to the identity that uses it and to a named human owner.",
+    confidence: "medium",
     notes:
-      "Taken from the page's own description; the page body did not render for extraction. Owner and decommissioning detail not confirmed.",
+      "Rechecked 2026-12-09 against the full page body (the earlier claim used only the page's meta description). The same section describes usage-based permission analysis and behavioral baselines for NHIs and AI agents. The page is a guide with a product section, not a product data sheet.",
   },
   // Permiso
   {

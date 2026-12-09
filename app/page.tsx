@@ -1,3 +1,4 @@
+import { claimFirm } from "@/lib/claim-firm";
 import Link from "next/link";
 import { StatusPill } from "@/components/chrome";
 import { HeroSearch } from "@/components/hero-search";
@@ -60,7 +61,7 @@ export default function HomePage() {
   const unsourcedProducts = productsWithoutCapabilityEvidence(catalog.products, catalog.claims);
   const stale = staleSources(catalog.sources, catalog.asOf);
   const queue = reviewQueue(catalog.claims);
-  const feed = whatsNew({ incidents: incidentFeed, deals, claims: securityClaims });
+  const feed = whatsNew({ incidents: incidentFeed, deals, claims: securityClaims }, { productVendor: (id) => productById(id)?.vendorId });
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
@@ -95,7 +96,7 @@ export default function HomePage() {
           </figcaption>
           <p className="mt-2 text-base leading-7">{sample.statement}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-            <StatusPill status={sample.verificationStatus} />
+            <StatusPill status={sample.verificationStatus} by={claimFirm(sample)} />
             {sampleSubject.href ? <Link href={sampleSubject.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{sampleSubject.name}</Link> : <span>{sampleSubject.name}</span>}
             <a href={sample.sourceUrl} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source{sampleSource ? `: ${sampleSource.publisher}` : ""}</a>
             <span>Checked {formatDate(sample.lastCheckedAt)}</span>
@@ -178,7 +179,7 @@ export default function HomePage() {
       <section className="mt-14" aria-labelledby="whats-new-heading">
         <h2 id="whats-new-heading" tabIndex={-1} className="scroll-mt-24 text-3xl tracking-tight focus-visible:outline-2 focus-visible:outline-ring">What&apos;s new</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Incidents, deals and claims checked against their sources, newest first. Map as of {formatDate(catalog.asOf)}.
+          Incidents, deals and claims checked against their sources, newest first, one item per vendor. Map as of {formatDate(catalog.asOf)}.
         </p>
         <ul className="mt-3">
           {feed.map((item) => (
@@ -188,7 +189,7 @@ export default function HomePage() {
                 <span className="text-muted-foreground">{formatDate(item.date)}</span>
                 {item.incident ? <span className="text-muted-foreground">· {INCIDENT_KIND_LABELS[item.incident.incident.kind]}</span> : null}
                 {item.deal ? <span className="text-muted-foreground">· {DEAL_STATUS_LABELS[item.deal.status]}</span> : null}
-                {item.claim ? <StatusPill status={item.claim.verificationStatus} /> : null}
+                {item.claim ? <StatusPill status={item.claim.verificationStatus} by={claimFirm(item.claim)} /> : null}
               </p>
               {item.incident ? (
                 <>
@@ -201,7 +202,10 @@ export default function HomePage() {
                   <a href={`/deals#deal-${item.deal.id}`} className="mt-1 block font-semibold underline-offset-4 hover:underline">
                     {item.deal.acquirer.name} <span aria-hidden="true">→</span><span className="sr-only">: acquisition of</span> {item.deal.target.name}
                   </a>
-                  {item.deal.targetCategories[0] ? <p className="text-xs text-muted-foreground">{item.deal.targetCategories[0].name}</p> : null}
+                  <p className="text-xs text-muted-foreground">
+                    {item.deal.targetCategories[0] ? `${item.deal.targetCategories[0].name}. ` : ""}
+                    {item.deal.status === "pending" ? `Treat ${item.deal.target.name} as independent until a close is announced.` : null}
+                  </p>
                 </>
               ) : null}
               {item.claim ? (() => {

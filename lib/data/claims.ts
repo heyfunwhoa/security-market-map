@@ -1805,7 +1805,7 @@ export const claims: Claim[] = [
     effectiveFrom: null,
     effectiveTo: null,
     confidence: "medium",
-    verificationStatus: "needs_review",
+    verificationStatus: "analyst_published",
     lastCheckedAt: checked,
     conflictsWith: [],
     notes: "A Leadership Compass is not a Gartner Magic Quadrant. Do not infer a rank.",
@@ -1826,7 +1826,7 @@ export const claims: Claim[] = [
     effectiveFrom: null,
     effectiveTo: null,
     confidence: "low",
-    verificationStatus: "needs_review",
+    verificationStatus: "analyst_published",
     lastCheckedAt: "2026-11-22",
     conflictsWith: [],
     notes: "Stale. Recheck before mentioning KuppingerCole in a call. Still do not invent a rank.",
@@ -2618,7 +2618,7 @@ export const claims: Claim[] = [
   "effectiveFrom": null,
   "effectiveTo": null,
   "confidence": "medium",
-  "verificationStatus": "needs_review",
+  "verificationStatus": "analyst_published",
   "lastCheckedAt": "2026-11-22",
   "conflictsWith": [],
   "notes": "Public source inspected. No ranking, endorsement, feature parity or tested effectiveness is inferred. Full analyst reports are not reproduced; see the analyst discovery brief for access and rights limits."
@@ -2638,7 +2638,7 @@ export const claims: Claim[] = [
   "effectiveFrom": null,
   "effectiveTo": null,
   "confidence": "medium",
-  "verificationStatus": "needs_review",
+  "verificationStatus": "analyst_published",
   "lastCheckedAt": "2026-11-22",
   "conflictsWith": [],
   "notes": "Public source inspected. No ranking, endorsement, feature parity or tested effectiveness is inferred. Full analyst reports are not reproduced; see the analyst discovery brief for access and rights limits. Rechecked 22 Nov 2026: the page is now a UADP market-share forecast and no longer describes the three DSPM buying motions."
@@ -2679,7 +2679,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -2701,7 +2701,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -2723,7 +2723,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -2745,7 +2745,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -2767,7 +2767,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -2789,7 +2789,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -2811,7 +2811,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -2833,7 +2833,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -2855,7 +2855,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3270,7 +3270,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3292,7 +3292,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3314,7 +3314,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3336,7 +3336,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3358,7 +3358,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3380,7 +3380,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3402,7 +3402,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3424,7 +3424,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3446,7 +3446,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3468,7 +3468,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3490,7 +3490,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3512,7 +3512,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3534,7 +3534,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3556,7 +3556,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3578,7 +3578,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3600,7 +3600,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3622,7 +3622,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3644,7 +3644,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3666,7 +3666,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3688,7 +3688,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3710,7 +3710,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3732,7 +3732,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3754,7 +3754,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3776,7 +3776,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3798,7 +3798,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3820,7 +3820,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3842,7 +3842,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3864,7 +3864,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3886,7 +3886,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3908,7 +3908,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3930,7 +3930,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3952,7 +3952,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3974,7 +3974,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -3996,7 +3996,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4018,7 +4018,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4040,7 +4040,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4062,7 +4062,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4084,7 +4084,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4106,7 +4106,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4128,7 +4128,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4150,7 +4150,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4172,7 +4172,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4194,7 +4194,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4216,7 +4216,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4238,7 +4238,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4260,7 +4260,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4282,7 +4282,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4304,7 +4304,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4326,7 +4326,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4348,7 +4348,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "low",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4370,7 +4370,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4392,7 +4392,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4414,7 +4414,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4436,7 +4436,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4458,7 +4458,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:
@@ -4480,7 +4480,7 @@ export const claims: Claim[] = [
   effectiveFrom: null,
   effectiveTo: null,
   confidence: "medium",
-  verificationStatus: "needs_review",
+  verificationStatus: "analyst_published",
   lastCheckedAt: "2026-10-27",
   conflictsWith: [],
   notes:

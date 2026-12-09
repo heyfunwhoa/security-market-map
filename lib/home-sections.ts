@@ -37,7 +37,7 @@ export function domainProductCounts(catalog: Pick<Catalog, "domains" | "products
   );
 }
 
-const ORDER: TrustLabel[] = ["Verified", "Sourced", "Vendor said this", "Needs review", "Lead", "Conflicting", "Outdated", "Unknown"];
+const ORDER: TrustLabel[] = ["Verified", "Sourced", "Vendor said this", "Analyst said this", "Needs review", "Lead", "Conflicting", "Outdated", "Unknown"];
 
 /** Current (non-superseded) claims counted by trust label, in a fixed order, zeros dropped. */
 export function trustBreakdown(claims: Claim[]): { label: TrustLabel; count: number }[] {
