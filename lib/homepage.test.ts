@@ -66,11 +66,11 @@ describe("attack path flow", () => {
     expect(html).toContain('aria-live="polite"');
   });
 
-  it("lays every domain out once across the lifecycle stages, in order", () => {
+  it("lays every domain out once in two lanes that meet at response", () => {
     const html = home();
     const section = html.slice(html.indexOf('id="market-domains"'), html.indexOf('id="prep-heading"'));
     for (const domain of securityDomains) expect(section.match(new RegExp(`href="/domains/${domain.slug}"`, "g"))).toHaveLength(1);
-    const order = ["stage-code", "stage-build", "stage-run", "stage-respond", "stage-across"].map((id) => section.indexOf(`id="${id}"`));
+    const order = ["lane-software", "stage-code", "stage-build", "stage-run", "lane-business", "stage-access", "stage-data", "stage-workforce", "stage-respond", "stage-across"].map((id) => section.indexOf(`id="${id}"`));
     expect(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1]))).toBe(true);
     expect(section).toContain("not an analyst classification");
   });
