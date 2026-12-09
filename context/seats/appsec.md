@@ -29,6 +29,7 @@ Reduce application risk through testing, triage, developer enablement, and owner
 - Application security posture (`aspm`)
 - Secrets detection and remediation (`secrets-detection`)
 - NHI and workload identity (`nhi`)
+- Fraud and account takeover prevention (`fraud-ato`)
 - Application runtime protection (`app-runtime`)
 - Mobile app security (`mobile-app-security`)
 - Client-side web security (`client-side-web-security`)

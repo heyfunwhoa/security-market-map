@@ -181,7 +181,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
       {
         workflowId: "workflow-protect", title: "How do we protect the app once it’s live?",
         question: "Decide where a control belongs and watch what it does to real traffic.",
-        categoryIds: ["api-security", "waf-waap", "app-runtime", "client-side-web-security"],
+        categoryIds: ["api-security", "waf-waap", "app-runtime", "client-side-web-security", "fraud-ato", "ddos-protection"],
         examples: [
           {
             id: "api-traffic", title: "Protect an API without disrupting customers",
@@ -267,8 +267,8 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
     groups: [
       { workflowId: "workflow-authenticate", title: "Authenticate people and authorize requests", question: "Who is signing in, and which actions can they take in the application?", categoryIds: ["workforce-identity", "ciam", "identity-orchestration"] },
       { workflowId: "workflow-govern-access", title: "Govern access and privilege", question: "Which permissions are justified, who reviews them, and when should elevated access expire?", categoryIds: ["iga", "pam", "ciem"] },
-      { workflowId: "workflow-workload-credentials", title: "Manage workload identities and credentials", question: "Which services have credentials, where are they exposed, and can we retire or replace them?", categoryIds: ["nhi", "wim", "secrets-management", "secrets-detection"] },
-      { workflowId: "workflow-detect-threats", title: "Detect identity threats", question: "How would we recognize a compromised identity or an impersonated account recovery request?", categoryIds: ["itdr", "seid"] },
+      { workflowId: "workflow-workload-credentials", title: "Manage workload identities and credentials", question: "Which services have credentials, where are they exposed, and can we retire or replace them?", categoryIds: ["nhi", "wim", "secrets-management", "secrets-detection", "certificate-lifecycle"] },
+      { workflowId: "workflow-detect-threats", title: "Detect identity threats", question: "How would we recognize a compromised identity or an impersonated account recovery request?", categoryIds: ["itdr", "seid", "fraud-ato"] },
       { workflowId: "workflow-authorize-agents", title: "Authorize agents at runtime", question: "Whose authority does an agent use, and where can we enforce the decision?", categoryIds: ["agent-identity", "agentic-runtime"] },
     ],
     useCaseIds: ["uc-jml", "uc-jit", "uc-nhi"],

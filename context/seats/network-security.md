@@ -25,6 +25,8 @@ Edge access, lateral movement controls, and network detection.
 - Network detection and response (`ndr`)
 - Microsegmentation (`microsegmentation`)
 - Web application and API protection (`waf-waap`)
+- DNS security (`dns-security`)
+- DDoS protection (`ddos-protection`)
 
 ## Pains
 
