@@ -1,3 +1,4 @@
+import { apiAiControlProducts, apiAiControlSources, apiAiControlClaims } from "./data/api-ai-controls-2026-12";
 import { industryProductEvidence } from "./data/industry-product-evidence";
 import { industryDataControls } from "./data/industry-data-controls";
 import {
@@ -503,6 +504,7 @@ function parseCatalog(): Catalog {
       ...hushClaims,
       ...sacrIdentityGapClaims,
       ...sacrRemainingClaims,
+      ...apiAiControlClaims,
       ...obsIastShadowClaims,
       ...ciamAnalystClaims,
     ]);
@@ -587,6 +589,7 @@ function parseCatalog(): Catalog {
         ...hushProducts,
         ...sacrIdentityGapProducts,
         ...sacrRemainingProducts,
+        ...apiAiControlProducts,
         ...obsIastShadowProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
@@ -698,6 +701,7 @@ function parseCatalog(): Catalog {
         ...hushSources,
         ...sacrIdentityGapSources,
         ...sacrRemainingSources,
+        ...apiAiControlSources,
         ...obsIastShadowSources,
         ...ciamAnalystSources,
       ]),
