@@ -670,7 +670,7 @@ ENISA Multilayer Framework for Good Cybersecurity Practices for AI. ENISA; Europ
 - **Related:** `eu-ai-act`
 - **Sources:** [ENISA](https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai)
 
-## Practice frameworks (14)
+## Practice frameworks (20)
 
 ### CIS Controls — `cis-controls`
 
@@ -854,6 +854,84 @@ CSA MAESTRO Agentic AI Threat Modeling Framework. Cloud Security Alliance; Inter
 - **Related:** `owasp-aivss`, `owasp-genai-top-10`
 - **Sources:** [Cloud Security Alliance](https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro)
 
+### IETF WIMSE — `ietf-wimse`
+
+IETF Workload Identity in Multi System Environments (WIMSE). IETF WIMSE working group; International; Internet-Drafts (architecture -09, AIMS -01).
+
+- **Obligation:** Voluntary
+- **Applies to:** Protocol work for workload identity and security context across systems, including AI agents as delegated workloads.
+- **Who carries it:** Platform security (responsible); Identity security lead (responsible); Security architect (consulted)
+- **CSF 2.0 Categories:** PR.AA
+- **Product categories:** `wim`, `agent-identity`
+- **ICP segments:** —
+- **Related:** `spiffe`, `oauth-token-exchange`
+- **Sources:** [IETF](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-arch-09), [IETF](https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/)
+
+### RFC 8693 — `oauth-token-exchange`
+
+OAuth 2.0 Token Exchange (RFC 8693). IETF; International; RFC 8693 (Jan 2020).
+
+- **Obligation:** Voluntary
+- **Applies to:** Authorization servers and services exchanging tokens for delegation, impersonation or down-scoped access.
+- **Who carries it:** Identity security lead (responsible); Platform security (consulted)
+- **CSF 2.0 Categories:** PR.AA
+- **Product categories:** `wim`, `workforce-identity`
+- **ICP segments:** —
+- **Related:** `oauth-transaction-tokens`
+- **Sources:** [IETF](https://www.rfc-editor.org/rfc/rfc8693)
+
+### OAuth Txn-Tokens — `oauth-transaction-tokens`
+
+OAuth Transaction Tokens. IETF OAuth working group; International; Draft -11 (WG consensus, Jul 2026).
+
+- **Obligation:** Voluntary
+- **Applies to:** Services propagating user identity, workload identity and authorization context through internal call chains.
+- **Who carries it:** Platform security (responsible); Identity security lead (consulted)
+- **CSF 2.0 Categories:** PR.AA
+- **Product categories:** `wim`, `api-security`
+- **ICP segments:** —
+- **Related:** `oauth-token-exchange`, `ietf-wimse`
+- **Sources:** [IETF](https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/)
+
+### MCP authorization — `mcp-authorization`
+
+Model Context Protocol authorization specification. Model Context Protocol project; International; Spec revision 2026-07-28.
+
+- **Obligation:** Voluntary
+- **Applies to:** MCP clients, servers and authorization servers using HTTP transports.
+- **Who carries it:** AI security (responsible); Identity security lead (consulted); DevOps / platform engineering (consulted)
+- **CSF 2.0 Categories:** PR.AA
+- **Product categories:** `mcp-security`, `agent-identity`
+- **ICP segments:** —
+- **Related:** `owasp-mcp-top-10`, `oauth-token-exchange`
+- **Sources:** [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+
+### SPIFFE — `spiffe`
+
+SPIFFE (Secure Production Identity Framework for Everyone). SPIFFE project (CNCF); International; Stable specifications.
+
+- **Obligation:** Voluntary
+- **Applies to:** Platforms issuing and verifying short-lived workload identity documents (SVIDs).
+- **Who carries it:** Platform security (responsible); Identity security lead (consulted)
+- **CSF 2.0 Categories:** PR.AA
+- **Product categories:** `wim`, `nhi`
+- **ICP segments:** —
+- **Related:** `ietf-wimse`, `nist-800-207a`
+- **Sources:** [SPIFFE](https://spiffe.io/docs/latest/spiffe-about/overview/)
+
+### A2A — `a2a-protocol`
+
+Agent2Agent (A2A) Protocol. The Linux Foundation; International; 1.0.0.
+
+- **Obligation:** Voluntary
+- **Applies to:** Builders of agents that discover and call other agents across frameworks and vendors.
+- **Who carries it:** AI security (consulted); DevOps / platform engineering (responsible)
+- **CSF 2.0 Categories:** PR.AA, PR.PS
+- **Product categories:** `agentic-runtime`, `agent-identity`
+- **ICP segments:** —
+- **Related:** `mcp-authorization`
+- **Sources:** [The Linux Foundation](https://a2a-protocol.org/latest/specification/)
+
 ## CSF 2.0 Categories by framework count
 
 | CSF Category | Frameworks |
@@ -867,10 +945,10 @@ CSA MAESTRO Agentic AI Threat Modeling Framework. Cloud Security Alliance; Inter
 | ID.AM Asset Management | CIS Controls, NERC CIP, ISA/IEC 62443, OWASP NHI Top 10, FDA 524B, OWASP MCP Top 10 |
 | ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF, OWASP AITG, NIST AI 600-1, NIST AI 100-2, NIST Cyber AI Profile, OWASP AI Exchange, OWASP AIVSS, CSA MAESTRO, ISO 27090, ISO 23894, NAIC #668 |
 | ID.IM Improvement | ISO 27001, ISO 42001, OWASP AITG |
-| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF, OWASP ASVS, OWASP AISVS, OWASP MCP Top 10, NIST 800-63, NIST 800-207A, NIST IR 8587, ISO 24760, EUDIW certification, 21 CFR Part 11 |
+| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF, OWASP ASVS, OWASP AISVS, OWASP MCP Top 10, NIST 800-63, NIST 800-207A, NIST IR 8587, ISO 24760, EUDIW certification, 21 CFR Part 11, IETF WIMSE, RFC 8693, OAuth Txn-Tokens, MCP authorization, SPIFFE, A2A |
 | PR.AT Awareness and Training | NIST 800-171 |
 | PR.DS Data Security | ISO 27001, SOC 2, NIST 800-53, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, GDPR, SEC Reg S-P, CCPA cybersecurity audits, CSA CCM, HITRUST CSF, 21 CFR Part 11 |
-| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM, OWASP ASVS, OWASP AISVS, OWASP ACS, NIST SSDF AI, NIST Cyber AI Profile, OWASP AI Exchange, CSA AICM, ISO 27090, ENISA FAICP, 21 CFR Part 11 |
+| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM, OWASP ASVS, OWASP AISVS, OWASP ACS, NIST SSDF AI, NIST Cyber AI Profile, OWASP AI Exchange, CSA AICM, ISO 27090, ENISA FAICP, 21 CFR Part 11, A2A |
 | PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA, TSA security directives, NIST 800-207, NIST 800-207A |
 | DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF, OWASP ACS, NIST IR 8587, ISO 27090 |
 | DE.AE Adverse Event Analysis | — |
