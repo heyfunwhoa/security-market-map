@@ -858,7 +858,7 @@ export const personaSources: Source[] = [
     publishedAt: "2026-09-16",
     retrievedAt: "2026-12-03",
     volatility: "moderate",
-    excerpt: "Coverage of the IANS Research and Artico Search 2026 Security Budget Benchmark (500+ security executives): only 45% of CISOs saw budgets increase in 2026; 64% expect an increase in 2027.",
+    excerpt: "Coverage of the IANS Research and Artico Search 2026 Security Budget Benchmark: only 45% of CISOs saw budgets increase in 2026; 64% expect an increase in 2027. Earlier the same article says 45% of organizations reported no increase, so the 45% figure conflicts within the article.",
   },
   {
     id: "src-pain-dora-2025-platform",
