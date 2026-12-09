@@ -443,10 +443,78 @@ export const distinctions: Distinction[] = [
 
 export const scenarios: Scenario[] = [
   {
-    id: "secrets-lifecycle",
+    id: "credential-lifecycle",
+    title: "The lifecycle of a credential",
+    summary:
+      "Every machine credential moves through the same stages whether or not it ever leaks: create and distribute, inventory, assign an owner, rotate, expire, then revoke and retire. The stages follow the OWASP Secrets Management Cheat Sheet, with ownership and decommissioning from the OWASP Non-Human Identities Top 10. If a credential leaks at any stage, switch to the exposed-secret walkthrough.",
+    steps: [
+      {
+        id: "create",
+        title: "Create and distribute",
+        narrative:
+          "The credential is generated with enough randomness, scoped to the least privilege it needs and delivered over a safe channel, usually from a vault or the platform rather than a config file.",
+        categoryId: "pam",
+        capabilityId: "cap-credential-custody",
+        handoff:
+          "A credential nobody can find later cannot be rotated or retired. It needs to be in an inventory.",
+      },
+      {
+        id: "inventory",
+        title: "Inventory",
+        narrative:
+          "Each credential is tied to the identity that uses it and where it lives. Regular audits show which ones are still in use.",
+        categoryId: "nhi",
+        capabilityId: "cap-nhi-inventory",
+        handoff:
+          "An inventory entry with no owner is still a risk. Someone has to answer for it.",
+      },
+      {
+        id: "owner",
+        title: "Assign an owner",
+        narrative:
+          "Every non-human identity has a named owner and a reason to exist. When the owner leaves, ownership moves to someone else, and periodic recertification confirms it is still needed.",
+        categoryId: "nhi",
+        capabilityId: "cap-nhi-ownership",
+        handoff:
+          "The owner decides how often the credential rotates and when it should be retired.",
+      },
+      {
+        id: "rotate",
+        title: "Rotate",
+        narrative:
+          "The credential is replaced on a schedule or on demand: a new one is issued, its users move over and the old one is revoked. Automating this for machine credentials is what keeps it from being skipped.",
+        categoryId: "secrets-management",
+        capabilityId: "cap-secret-rotation",
+        handoff:
+          "The shorter a credential lives, the less rotation matters. Where the target supports it, let it expire.",
+      },
+      {
+        id: "expire",
+        title: "Expire",
+        narrative:
+          "Where supported, the credential carries a time limit or lease and stops working on its own. Short-lived access is the far end of this: issued on request and gone in minutes or hours.",
+        categoryId: "secrets-management",
+        capabilityId: "cap-dynamic-secrets",
+        handoff:
+          "A time limit in the vault does not always end access at the target. Check that the target enforces it too.",
+      },
+      {
+        id: "retire",
+        title: "Revoke and retire",
+        narrative:
+          "When the workload is decommissioned or the credential is no longer needed, it is revoked and the identity is retired, not just left unused.",
+        categoryId: "nhi",
+        capabilityId: "cap-nhi-lifecycle",
+        handoff:
+          "If the credential leaked at any point, the exposed-secret walkthrough covers find, verify, assign an owner and remediate.",
+      },
+    ],
+  },
+  {
+    id: "exposed-secret",
     title: "The lifecycle of an exposed secret",
     summary:
-      "Every exposed credential moves through the same steps: find, verify, assign an owner and remediate. Replacing it with short-lived access is an optional step after that, and only for systems that support it. Each step lists the products with sourced claims for it, so the steps stay neutral and the differences come from evidence.",
+      "This is the incident path, separate from the everyday credential lifecycle. Every exposed credential moves through the same steps: find, verify, assign an owner and remediate. Replacing it with short-lived access is an optional step after that, and only for systems that support it. Each step lists the products with sourced claims for it, so the steps stay neutral and the differences come from evidence.",
     steps: [
       {
         id: "find",

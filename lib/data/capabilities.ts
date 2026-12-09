@@ -72,6 +72,13 @@ export const capabilities: Capability[] = [
     categoryId: "secrets-detection",
   },
   {
+    id: "cap-secret-rotation",
+    slug: "secret-rotation",
+    name: "Secret rotation",
+    description: "A standing credential is replaced with a new one on a schedule or on demand, its users are moved over, and the old one is revoked.",
+    categoryId: "secrets-management",
+  },
+  {
     id: "cap-dynamic-secrets",
     slug: "dynamic-secrets",
     name: "Dynamic credential issuance",
