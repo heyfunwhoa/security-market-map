@@ -263,6 +263,152 @@ const seeds: SourceSeed[] = [
     excerpt:
       "CAISI's initiative has three pillars, the third being research on AI agent security and identity; it points to ITL's AI Agent Identity and Authorization concept paper.",
   },
+  // Batch 2 (2026-12-09): OWASP AI Exchange and AIVSS, CSA, ENISA, ISO/IEC
+  {
+    id: "src-owasp-aivss-v08",
+    title:
+      "OWASP AIVSS Scoring System for OWASP Agentic AI Core Security Risks v0.8",
+    url: "https://aivss.owasp.org/assets/publications/AIVSS%20Scoring%20System%20For%20OWASP%20Agentic%20AI%20Core%20Security%20Risks%20v0.8.pdf",
+    publisher: "OWASP",
+    author: "OWASP AIVSS project",
+    sourceType: "official_docs",
+    publishedAt: null,
+    volatility: "fast",
+    excerpt:
+      "Ten agentic AI core security risks, from Agentic AI Tool Misuse and Agent Access Control Violation to Agent Goal and Instruction Manipulation, plus a scoring method that amplifies a CVSS v4.0 base for agentic factors. A v1.0 release candidate is linked from the project site.",
+  },
+  {
+    id: "src-owasp-ai-exchange",
+    title: "OWASP AI Exchange: AI Security Overview",
+    url: "https://owaspai.org/docs/ai_security_overview/",
+    publisher: "OWASP",
+    author: "OWASP AI Exchange",
+    sourceType: "official_docs",
+    publishedAt: null,
+    volatility: "fast",
+    excerpt:
+      "OWASP Flagship project (March 2025) covering threats and controls for all AI, including agentic AI; contributed about 70 pages each to the EU AI Act standard prEN 18229-8 and to ISO/IEC 27090.",
+  },
+  {
+    id: "src-csa-aicm-v1-1",
+    title: "CSA AI Controls Matrix (AICM) v1.1",
+    url: "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
+    publisher: "Cloud Security Alliance",
+    sourceType: "standard",
+    publishedAt: "2026-06-22",
+    volatility: "moderate",
+    excerpt:
+      "247 control objectives across 18 domains, built on the Cloud Controls Matrix, with mappings to ISO 42001, ISO 27001, BSI AIC4, the EU AI Act, AIUC-1 and NIST AI RMF/AI 600-1, plus the AI-CAIQ questionnaire.",
+  },
+  {
+    id: "src-csa-maestro",
+    title: "CSA, Agentic AI Threat Modeling Framework: MAESTRO",
+    url: "https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro",
+    publisher: "Cloud Security Alliance",
+    author: "Ken Huang",
+    sourceType: "official_docs",
+    publishedAt: "2025-02-06",
+    volatility: "moderate",
+    excerpt:
+      "MAESTRO (Multi-Agent Environment, Security, Threat, Risk, and Outcome): a layer-by-layer threat modeling framework for agentic AI, positioned against STRIDE, PASTA, LINDDUN and others.",
+  },
+  {
+    id: "src-csa-agentic-iam",
+    title: "CSA, Agentic AI Identity and Access Management: A New Approach",
+    url: "https://cloudsecurityalliance.org/artifacts/agentic-ai-identity-and-access-management-a-new-approach",
+    publisher: "Cloud Security Alliance",
+    sourceType: "official_docs",
+    publishedAt: "2025-08-18",
+    volatility: "moderate",
+    excerpt:
+      "Proposes an agentic AI IAM framework using Decentralized Identifiers, Verifiable Credentials and zero trust, with just-in-time credentials, and describes shortcomings of OAuth 2.1, SAML and OIDC for multi-agent systems.",
+  },
+  {
+    id: "src-iso-27090-2026",
+    title:
+      "ISO/IEC 27090:2026, Cybersecurity — Artificial intelligence — Addressing security threats and compromises to AI systems",
+    url: "https://www.iso.org/standard/27090",
+    publisher: "ISO/IEC",
+    author: "ISO/IEC JTC 1/SC 27",
+    sourceType: "standard",
+    publishedAt: "2026-10-14",
+    volatility: "stable",
+    excerpt:
+      "Guidance on understanding, detecting and mitigating security threats specific to AI systems across their life cycle, such as data poisoning and model theft; complements ISO/IEC 27001 and 27002. Edition 1, 56 pages.",
+  },
+  {
+    id: "src-iso-24760-1-2025",
+    title:
+      "ISO/IEC 24760-1:2025, A framework for identity management — Part 1: Core concepts and terminology",
+    url: "https://www.iso.org/standard/24760-1",
+    publisher: "ISO/IEC",
+    author: "ISO/IEC JTC 1/SC 27",
+    sourceType: "standard",
+    publishedAt: "2025-09-16",
+    volatility: "stable",
+    excerpt:
+      "Core terminology and concepts for identity management, distinguishing identity from identifier; applies to any system that processes identity information, including IT components. Edition 3.",
+  },
+  {
+    id: "src-iso-42005-2025",
+    title: "ISO/IEC 42005:2025, AI system impact assessment",
+    url: "https://www.iso.org/standard/42005",
+    publisher: "ISO/IEC",
+    author: "ISO/IEC JTC 1/SC 42",
+    sourceType: "standard",
+    publishedAt: "2025-05-28",
+    volatility: "stable",
+    excerpt:
+      "Guidance for assessing how AI systems and their foreseeable applications may affect individuals, groups or society, throughout the AI system life cycle.",
+  },
+  {
+    id: "src-iso-23894-2023",
+    title: "ISO/IEC 23894:2023, AI — Guidance on risk management",
+    url: "https://www.iso.org/standard/77304.html",
+    publisher: "ISO/IEC",
+    author: "ISO/IEC JTC 1/SC 42",
+    sourceType: "standard",
+    publishedAt: "2023-02-06",
+    volatility: "stable",
+    excerpt:
+      "Guidance on managing risk specifically related to AI and integrating risk management into AI-related activities and functions.",
+  },
+  {
+    id: "src-enisa-faicp-2023",
+    title:
+      "ENISA, Multilayer Framework for Good Cybersecurity Practices for AI",
+    url: "https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai",
+    publisher: "ENISA",
+    sourceType: "official_docs",
+    publishedAt: "2023-06-07",
+    volatility: "stable",
+    excerpt:
+      "Three layers: cybersecurity foundations, AI-specific cybersecurity and sector-specific cybersecurity for AI.",
+  },
+  {
+    id: "src-enisa-agentic-ai-draft-2026",
+    title:
+      "ENISA, Report on the Current State of Agentic AI in Cyber Security Operations (draft for consultation)",
+    url: "https://www.enisa.europa.eu/sites/default/files/2026-11/Report%20on%20the%20Current%20State%20of%20Agentic%20Ai%20in%20Cyber%20Security%20Operations_DRAFT.pdf",
+    publisher: "ENISA",
+    sourceType: "official_docs",
+    publishedAt: null,
+    volatility: "fast",
+    excerpt:
+      "November 2026 draft, public consultation until 22 Dec 2026: a seven-step AI agent deployment roadmap and risk areas including improper authentication and broken access control, and identity proofing and enrolment weakness.",
+  },
+  {
+    id: "src-enisa-eudiw-scheme-draft",
+    title:
+      "ENISA, EUDIW Cybersecurity Certification: draft candidate scheme (v0.4.614)",
+    url: "https://certification.enisa.europa.eu/document/download/1ef8bf92-eaf4-42e1-8e9c-8ec5924db676_en?filename=Draft-Candidate-EUDIW-0.4.614-Clean.pdf",
+    publisher: "ENISA",
+    sourceType: "official_docs",
+    publishedAt: null,
+    volatility: "fast",
+    excerpt:
+      "Draft candidate European cybersecurity certification scheme for EU Digital Identity Wallets under the Cybersecurity Act, version for ECCG opinion and public review dated 31 Mar 2026.",
+  },
 ];
 
 export const agentIdentityStandardsSources: Source[] = seeds.map((s) => ({
@@ -477,6 +623,103 @@ const claimSeeds: ClaimSeed[] = [
     "medium",
     "NIST's AI Agent Standards Initiative, launched 17 Feb 2026, includes advancing research in AI agent security and identity as one of its three pillars.",
     "A program announcement. The related NCCoE AI agent identity concept paper is already cited in the catalog.",
+  ],
+  // Batch 2: OWASP AI Exchange and AIVSS, CSA, ENISA, ISO/IEC
+  [
+    "claim-owasp-aivss-core-risks",
+    "agentic-runtime",
+    "src-owasp-aivss-v08",
+    "medium",
+    "OWASP AIVSS v0.8 lists ten agentic AI core security risks, including Agent Access Control Violation and Agent Identity Impersonation, and scores them by amplifying a CVSS v4.0 base with agentic risk factors.",
+    "Version 0.8; a v1.0 release candidate is linked from aivss.owasp.org. OWASP's Agentic Top 10 maps ASI03 to AIVSS Core Risk 2.",
+  ],
+  [
+    "claim-owasp-ai-exchange-standards",
+    "model-security",
+    "src-owasp-ai-exchange",
+    "medium",
+    "The OWASP AI Exchange, an OWASP Flagship project covering threats and controls for all AI including agentic AI, says it contributed about 70 pages each to ISO/IEC 27090 and to the EU AI Act standard prEN 18229-8.",
+    "Self-described contribution figures. Its charter says its aim is to drive standards, not set one.",
+  ],
+  [
+    "claim-csa-aicm-v1-1",
+    "ai-governance",
+    "src-csa-aicm-v1-1",
+    "high",
+    "CSA's AI Controls Matrix v1.1 (Jun 2026) contains 247 control objectives across 18 domains and maps to ISO 42001, ISO 27001, BSI AIC4, the EU AI Act and NIST AI RMF/AI 600-1.",
+    "Builds on the Cloud Controls Matrix; ships with the AI-CAIQ self-assessment questionnaire.",
+  ],
+  [
+    "claim-csa-maestro",
+    "threat-modeling",
+    "src-csa-maestro",
+    "medium",
+    "CSA's MAESTRO is a threat modeling framework for agentic AI that takes a layer-by-layer approach, positioned as covering gaps in STRIDE, PASTA and LINDDUN for AI agents.",
+    "A CSA blog publication (Feb 2025), not a formal standard. OWASP AIVSS maps its risks to MAESTRO's seven layers.",
+  ],
+  [
+    "claim-csa-agentic-iam",
+    "agent-identity",
+    "src-csa-agentic-iam",
+    "medium",
+    "CSA's Agentic AI IAM paper (Aug 2025) argues that OAuth 2.1, OIDC and SAML fall short for multi-agent systems and proposes agent identities built on Decentralized Identifiers, Verifiable Credentials, zero trust and just-in-time credentials.",
+    "A research paper proposing an approach, not a standard.",
+  ],
+  [
+    "claim-iso-27090-2026",
+    "model-security",
+    "src-iso-27090-2026",
+    "high",
+    "ISO/IEC 27090, published 14 Oct 2026, gives guidance on understanding, detecting and mitigating security threats specific to AI systems across their life cycle, such as data poisoning and model theft.",
+    "Guidance, not a certifiable management system standard; ISO says it complements ISO/IEC 27001 and 27002.",
+  ],
+  [
+    "claim-iso-24760-1-2025",
+    "workforce-identity",
+    "src-iso-24760-1-2025",
+    "high",
+    "ISO/IEC 24760-1:2025 defines core identity management concepts, including the distinction between identity and identifier, for any system that processes identity information, including IT components.",
+    "Edition 3, Sep 2025; editorial revision consolidating earlier amendments.",
+  ],
+  [
+    "claim-iso-42005-2025",
+    "ai-governance",
+    "src-iso-42005-2025",
+    "high",
+    "ISO/IEC 42005:2025 gives guidance for assessing how AI systems and their foreseeable applications may affect individuals, groups or society throughout the AI system life cycle.",
+    "Complements ISO/IEC 42001 and ISO/IEC 23894.",
+  ],
+  [
+    "claim-iso-23894-2023",
+    "ai-governance",
+    "src-iso-23894-2023",
+    "high",
+    "ISO/IEC 23894:2023 gives guidance on managing risk specifically related to AI and integrating that risk management into AI-related activities.",
+    "Guidance standard, Edition 1.",
+  ],
+  [
+    "claim-enisa-faicp",
+    "ai-governance",
+    "src-enisa-faicp-2023",
+    "medium",
+    "ENISA's Multilayer Framework for Good Cybersecurity Practices for AI (Jun 2023) has three layers: cybersecurity foundations, AI-specific cybersecurity and sector-specific cybersecurity for AI.",
+    "Written for national competent authorities and AI stakeholders.",
+  ],
+  [
+    "claim-enisa-agentic-ai-draft",
+    "agentic-runtime",
+    "src-enisa-agentic-ai-draft-2026",
+    "medium",
+    "ENISA's draft report on agentic AI in cybersecurity operations (Nov 2026) sets out a seven-step AI agent deployment roadmap and lists risk areas including improper authentication and broken access control, and identity proofing and enrolment weakness.",
+    "Draft open for public consultation until 22 Dec 2026; supports Key Action 4 of the EU Action Plan on Cybersecurity and AI.",
+  ],
+  [
+    "claim-enisa-eudiw-scheme",
+    "ciam",
+    "src-enisa-eudiw-scheme-draft",
+    "medium",
+    "ENISA's draft candidate scheme (Mar 2026) would set up EU cybersecurity certification for European Digital Identity Wallets under the Cybersecurity Act, and says no EUDI Wallet had been deployed or certified in early 2026.",
+    "Draft for ECCG opinion and public review; not adopted.",
   ],
 ];
 

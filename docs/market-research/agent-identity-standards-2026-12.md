@@ -39,6 +39,28 @@ The framework registry had none of the AI-specific NIST documents beyond the AI 
 
 The Agentic Top 10 was already covered by the existing `owasp-genai-top-10` entry. Seat links are hypotheses.
 
+### Batch 2: OWASP AI Exchange and AIVSS, CSA, ENISA, ISO/IEC (12 claims, 10 registry entries)
+
+| Framework                                             | Status                                 | Category           |
+| ----------------------------------------------------- | -------------------------------------- | ------------------ |
+| OWASP AIVSS: ten agentic core risks and scoring       | v0.8 (1.0 release candidate)           | agentic runtime    |
+| OWASP AI Exchange                                     | Living, Flagship                       | model security     |
+| CSA AI Controls Matrix                                | v1.1, Jun 2026                         | AI governance      |
+| CSA MAESTRO agentic threat modeling                   | Feb 2025 blog publication              | threat modeling    |
+| CSA Agentic AI IAM paper (DIDs, VCs, JIT credentials) | Aug 2025 paper                         | agent identity     |
+| ISO/IEC 27090:2026 AI security threats                | Published 14 Oct 2026                  | model security     |
+| ISO/IEC 24760-1:2025 identity management concepts     | Edition 3, Sep 2025                    | workforce identity |
+| ISO/IEC 42005:2025 AI impact assessment               | May 2025                               | AI governance      |
+| ISO/IEC 23894:2023 AI risk management                 | Feb 2023                               | AI governance      |
+| ENISA Multilayer Framework for AI (FAICP)             | Jun 2023                               | AI governance      |
+| ENISA agentic AI in cyber operations report           | **Draft**, consultation to 22 Dec 2026 | agentic runtime    |
+| ENISA EUDI Wallet certification scheme                | **Draft candidate**, Mar 2026          | CIAM               |
+
+- **Registry entries added:** `owasp-ai-exchange`, `owasp-aivss`, `csa-aicm`, `csa-maestro`, `iso-27090`, `iso-24760`, `iso-23894`, `iso-42005`, `enisa-faicp`, `enisa-eudiw-certification`.
+- **Claims only, no registry entry:** the ENISA agentic report (a draft study) and the CSA IAM paper (a research paper).
+- **AI Exchange:** the claim cites only the "About" section of its overview page. The agentic section was not loaded.
+- **CSA, ISO and ENISA pages:** only product or landing pages were read. ISO standard texts are paid, and the CSA IAM paper's full text needs a login.
+
 ## Notes on status
 
 - **Final standards:** typed `standard`.
@@ -51,5 +73,3 @@ The Agentic Top 10 was already covered by the existing `owasp-genai-top-10` entr
 ## Not added
 
 - **COSIS overlays themselves:** no agent overlay draft has been published.
-- **CSA, ENISA and ISO/IEC material:** outside this request.
-- **The OWASP AI Exchange and AIVSS:** not read on this pass.
