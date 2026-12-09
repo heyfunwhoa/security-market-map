@@ -377,6 +377,18 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                 <StatusPill status={price.signalType} />
                 <p className="mt-2">{price.statement}</p>
                 <p className="mt-1 text-muted-foreground">{price.caveats}</p>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                  {sourceById(price.sourceId)?.url ? (
+                    <a
+                      className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+                      href={sourceById(price.sourceId)?.url}
+                      aria-label={`Open pricing source: ${price.statement}`}
+                    >
+                      {sourceById(price.sourceId)?.title ?? "Pricing source"}
+                    </a>
+                  ) : null}
+                  <span>Checked <time dateTime={price.asOf}>{price.asOf}</time></span>
+                </div>
               </li>
             ))}
           </ul>
