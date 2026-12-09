@@ -272,6 +272,13 @@ import {
   sacrRemainingEvents,
 } from "./data/sacr-remaining-batch-2026-12";
 import {
+  obsIastShadowVendors,
+  obsIastShadowProducts,
+  obsIastShadowSources,
+  obsIastShadowClaims,
+  obsIastShadowEvents,
+} from "./data/observability-iast-shadow-ai-batch-2026-12";
+import {
   mcpSecurityVendors,
   mcpSecurityProducts,
   mcpSecuritySources,
@@ -376,6 +383,7 @@ import {
   cloudCorpAnalystClaims,
 } from "./data/cloud-corp-analyst";
 import { standardsSources, standardsClaims } from "./data/standards";
+import { agentIdentityStandardsSources, agentIdentityStandardsClaims } from "./data/agent-identity-standards-2026-12";
 import {
   appsecAnalystSources,
   appsecAnalystClaims,
@@ -475,6 +483,7 @@ function parseCatalog(): Catalog {
       ...secopsDataAnalystClaims,
       ...cloudCorpAnalystClaims,
       ...standardsClaims,
+      ...agentIdentityStandardsClaims,
       ...secopsWorkflowEvidence.claims,
       ...aiAgentMarketClaims,
       ...observabilityClaims,
@@ -494,6 +503,7 @@ function parseCatalog(): Catalog {
       ...hushClaims,
       ...sacrIdentityGapClaims,
       ...sacrRemainingClaims,
+      ...obsIastShadowClaims,
       ...ciamAnalystClaims,
     ]);
   return {
@@ -531,6 +541,7 @@ function parseCatalog(): Catalog {
           ...hushVendors,
           ...sacrIdentityGapVendors,
           ...sacrRemainingVendors,
+          ...obsIastShadowVendors,
           ...ciamCandidateVendors,
           ...workforceCandidateVendors,
           ...ciamAnalystVendors,
@@ -576,6 +587,7 @@ function parseCatalog(): Catalog {
         ...hushProducts,
         ...sacrIdentityGapProducts,
         ...sacrRemainingProducts,
+        ...obsIastShadowProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
       ]),
@@ -666,6 +678,7 @@ function parseCatalog(): Catalog {
         ...secopsDataAnalystSources,
         ...cloudCorpAnalystSources,
         ...standardsSources,
+        ...agentIdentityStandardsSources,
         ...emailSecuritySources,
         ...secopsWorkflowEvidence.sources,
         ...secopsProfileSources,
@@ -685,6 +698,7 @@ function parseCatalog(): Catalog {
         ...hushSources,
         ...sacrIdentityGapSources,
         ...sacrRemainingSources,
+        ...obsIastShadowSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
@@ -718,6 +732,7 @@ function parseCatalog(): Catalog {
         ...hushEvents,
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
+        ...obsIastShadowEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),

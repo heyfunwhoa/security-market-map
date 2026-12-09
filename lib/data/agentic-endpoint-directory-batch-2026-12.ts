@@ -555,9 +555,11 @@ function claim(
     effectiveTo: null,
     confidence,
     verificationStatus:
-      source.sourceType === "news" || source.sourceType === "review" || source.sourceType === "analyst"
-        ? "needs_review"
-        : "vendor_published",
+      source.sourceType === "analyst"
+        ? "analyst_published"
+        : source.sourceType === "news" || source.sourceType === "review"
+          ? "needs_review"
+          : "vendor_published",
     lastCheckedAt: CHECKED,
     conflictsWith: [],
     notes,

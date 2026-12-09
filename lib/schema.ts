@@ -19,6 +19,7 @@ export const sourceTypeSchema = z.enum([
 export const verificationStatusSchema = z.enum([
   "verified",
   "vendor_published",
+  "analyst_published",
   "needs_review",
   "conflicting",
   "superseded",

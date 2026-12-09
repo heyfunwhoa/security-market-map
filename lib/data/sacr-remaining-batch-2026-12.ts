@@ -52,7 +52,7 @@ export const sacrRemainingVendors: Vendor[] = [
     adjacentCategoryIds: ["iga", "itdr"],
     identityScopes: ["human", "nhi", "agent"],
     openQuestions: [
-      "Is SGNL still sold as a named product, or only inside Falcon Next-Gen Identity Security?",
+      "sgnl.ai serves CrowdStrike's Falcon Next-Gen Identity Security page and no standalone SGNL product page was found (checked 2026-12-09). Which SaaS and hyperscaler targets the CrowdStrike version enforces on is still open.",
       "Which SaaS and hyperscaler targets does the CrowdStrike version enforce on today?",
     ],
     facts: [
@@ -242,7 +242,7 @@ export const sacrRemainingVendors: Vendor[] = [
     ],
     identityScopes: NOT_ID,
     openQuestions: [
-      "Is Pangea still sold under its own name, or only as CrowdStrike Falcon AIDR?",
+      "CrowdStrike now calls its flagship AIDR product Falcon Guardian; that page does not name Pangea, so which Pangea features carried over is not stated.",
     ],
     facts: [
       {
@@ -298,7 +298,7 @@ export const sacrRemainingVendors: Vendor[] = [
     adjacentCategoryIds: ["mcp-security"],
     identityScopes: NOT_ID,
     openQuestions: [
-      "How will TrojAI be packaged with A10's hardware AI firewall?",
+      "troj.ai still sells TrojAI under its own name as 'TrojAI by A10 Networks'. How it is packaged with A10's hardware AI firewall is not stated.",
     ],
     facts: [
       {
@@ -483,7 +483,7 @@ export const sacrRemainingVendors: Vendor[] = [
     adjacentCategoryIds: ["ctem", "ot-security", "asset-intelligence"],
     identityScopes: NOT_ID,
     openQuestions: [
-      "How will runZero be packaged inside the Dragos Platform, and does it stay sold separately?",
+      "runZero is still sold on its own (pricing page checked 2026-12-09). How it will appear inside the Dragos Platform is not stated.",
     ],
     facts: [
       {
@@ -710,7 +710,7 @@ export const sacrRemainingProducts: Product[] = [
     identityScopes: NOT_ID,
     availability: "limited",
     availabilityNote:
-      "pangea.cloud still describes the platform under CrowdStrike branding. Whether it is sold standalone is not confirmed.",
+      "pangea.cloud still describes the platform under CrowdStrike branding. CrowdStrike's current AIDR product is Falcon Guardian, whose page does not name Pangea.",
     officialUrl: "https://pangea.cloud/",
   }),
   product({
@@ -967,7 +967,7 @@ export const sacrRemainingProducts: Product[] = [
     identityScopes: NOT_ID,
     deployment: ["saas", "self_hosted"],
     availabilityNote:
-      "Dragos says runZero leaders will integrate it into the Dragos Platform while serving existing customers. Packaging not confirmed.",
+      "Still sold standalone: Community Edition free up to 100 assets; runZero Platform from $5,000 (pricing page, checked 2026-12-09). Dragos says it will integrate runZero into the Dragos Platform.",
     officialUrl: "https://www.runzero.com/",
   }),
 ];
@@ -1303,13 +1303,13 @@ const seeds: SourceSeed[] = [
   },
   {
     id: "src-rem-nagomi-home",
-    title: "AI Exposure Management Platform | Nagomi Security",
-    url: "https://nagomisecurity.com/",
+    title: "Agentic Exposure Operations Platform | Nagomi Security",
+    url: "https://nagomisecurity.com/platform",
     publisher: "Nagomi Security",
     sourceType: "vendor_marketing",
     publishedAt: null,
     excerpt:
-      "Agentic Exposure Operations: AI exposure eliminators that neutralize critical exposure paths.",
+      "Four steps: always-on discovery, contextual investigation, targeted neutralization (one-click fixes the user authorizes: hardening configs, deploying controls or patching) and validated closure checked from the sensor.",
   },
   {
     id: "src-rem-seemplicity-home",
@@ -1380,6 +1380,37 @@ const seeds: SourceSeed[] = [
     publishedAt: null,
     excerpt:
       "Agentless asset, exposure and attack-path visibility across IT, OT, IoT, cloud and mobile; runZero is now a Dragos company.",
+  },
+  {
+    id: "src-rem-a10-10q",
+    title:
+      "A10 Networks Form 10-Q, quarter ended 30 Sep 2026, Note 5 Acquisitions",
+    url: "https://www.sec.gov/Archives/edgar/data/1580808/000162828026071687/aten-20260930.htm",
+    publisher: "A10 Networks (SEC filing)",
+    sourceType: "official_docs",
+    publishedAt: "2026-11-06",
+    excerpt:
+      "On 15 Jun 2026 A10 completed the acquisition of TrojAI for $34.1 million in cash and $5.0 million in stock (the June-quarter 10-Q had stated $34.7 million in cash).",
+  },
+  {
+    id: "src-rem-cs-falcon-guardian",
+    title: "Falcon Guardian: AIDR & AI Agent Security | CrowdStrike",
+    url: "https://www.crowdstrike.com/en-us/platform/falcon-aidr-ai-detection-and-response/",
+    publisher: "CrowdStrike",
+    sourceType: "vendor_marketing",
+    publishedAt: null,
+    excerpt:
+      "FAQ: Falcon Guardian is CrowdStrike's flagship AIDR solution. The page covers agent discovery, governance, an AI gateway and an AI kill switch; it does not name Pangea.",
+  },
+  {
+    id: "src-rem-runzero-pricing",
+    title: "runZero Pricing",
+    url: "https://www.runzero.com/pricing/",
+    publisher: "runZero",
+    sourceType: "vendor_marketing",
+    publishedAt: null,
+    excerpt:
+      "Community Edition free for up to 100 assets; runZero Platform starts at $5,000.",
   },
   {
     id: "src-rem-dragos-runzero",
@@ -1726,9 +1757,9 @@ const claimSeeds: ClaimSeed[] = [
     "nagomi-platform",
     "src-rem-nagomi-home",
     null,
-    "low",
-    "Nagomi's homepage describes Agentic Exposure Operations, an always-on team of AI Exposure Eliminators that neutralize the critical exposure paths adversaries would exploit.",
-    "Marketing-level description; capabilities not detailed on the homepage.",
+    "medium",
+    "Nagomi's platform page describes agents that continuously discover and investigate exposure paths, propose fixes that the user authorizes in one click (hardening configs, deploying controls or patching), and verify from the sensor that each fix holds.",
+    "Rechecked 2026-12-09 on the platform page; the earlier claim used the thinner homepage. Customer quotes not adopted.",
   ],
   [
     "claim-rem-seemplicity",
@@ -1792,6 +1823,33 @@ const claimSeeds: ClaimSeed[] = [
     "medium",
     "runZero's homepage describes discovering every asset, exposure and attack path across IT, OT, IoT, cloud and mobile with no agents, authentication or appliances, and says runZero is now a Dragos company.",
     "Packaging inside the Dragos Platform not confirmed.",
+  ],
+  [
+    "claim-rem-trojai-price",
+    V("trojai"),
+    "src-rem-a10-10q",
+    null,
+    "high",
+    "A10 Networks' 10-Q for the quarter ended 30 Sep 2026 says it completed the acquisition of TrojAI on 15 Jun 2026 for $34.1 million in cash and $5.0 million in stock.",
+    "SEC filing. The June-quarter 10-Q stated $34.7 million in cash; the later filing is used.",
+  ],
+  [
+    "claim-rem-pangea-guardian",
+    V("pangea"),
+    "src-rem-cs-falcon-guardian",
+    null,
+    "medium",
+    "CrowdStrike's AIDR page calls Falcon Guardian its flagship AIDR solution, covering agent discovery, governance policy, an AI gateway and an AI kill switch.",
+    "The page does not name Pangea. The link to Pangea comes from CrowdStrike's acquisition release, which said Pangea would deliver AIDR.",
+  ],
+  [
+    "claim-rem-runzero-pricing",
+    "runzero-platform",
+    "src-rem-runzero-pricing",
+    null,
+    "high",
+    "runZero's pricing page offers a free Community Edition for up to 100 assets and a runZero Platform license starting at $5,000.",
+    "Shows runZero is still sold standalone after the Dragos acquisition.",
   ],
 ];
 

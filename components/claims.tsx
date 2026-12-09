@@ -1,3 +1,4 @@
+import { claimFirm } from "@/lib/claim-firm";
 import Link from "next/link";
 import { correctionUrl } from "@/lib/corrections";
 import { RecheckBadge } from "@/components/recheck-badge";
@@ -22,7 +23,7 @@ export function ClaimList({ claims, labels, linkable = false }: { claims: Claim[
       {claims.map((claim) => (
         <li key={claim.id} id={linkable ? claim.id : undefined} tabIndex={linkable ? -1 : undefined} className="min-w-0 scroll-mt-24 [overflow-wrap:anywhere] rounded-xl border border-border bg-card p-4 target:ring-2 target:ring-ring">
           <div className="flex flex-wrap items-center gap-2">
-            <SourceBadge claim={claim} />
+            <SourceBadge claim={claim} by={claimFirm(claim)} />
             {claimNeedsRecheck(claim, catalog.sources, catalog.asOf) ? <RecheckBadge asOf={catalog.asOf} /> : null}
             {labels?.[claim.id] ? (
               <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium">{labels[claim.id]}</span>

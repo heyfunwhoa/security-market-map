@@ -181,7 +181,7 @@ export const evidenceEdgeSchema = z.object({
   useCaseId: z.string().nullable(),
   relationshipType: z.enum(["direct_competitor", "bundled_alternative", "complement", "partial_overlap", "adjacent_budget"]).nullable(),
   polarity: z.enum(["asserts", "denies", "limits"]).nullable(),
-  claimVerificationStatus: z.enum(["verified", "vendor_published", "needs_review", "conflicting", "superseded"]).nullable(),
+  claimVerificationStatus: z.enum(["verified", "vendor_published", "analyst_published", "needs_review", "conflicting", "superseded"]).nullable(),
   // Derived from the catalog so new source types (news, legal_summary, academic) stay in sync.
   sourceType: sourceTypeSchema.nullable(),
   subjectKind: z.enum(["vendor", "product", "category", "capability"]).nullable(),

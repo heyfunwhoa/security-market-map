@@ -13,7 +13,7 @@ describe("site menu", () => {
   });
 
   it("keeps every previous destination and lists the category, standards and Saved pages once", () => {
-    expect([...NAV_HREFS].sort()).toEqual([...PAGES_BEFORE_REGROUP, "/categories", "/deals", "/saved", "/standards"].sort());
+    expect([...NAV_HREFS].sort()).toEqual([...PAGES_BEFORE_REGROUP, "/categories", "/deals", "/prep", "/saved", "/standards"].sort());
     expect(new Set(NAV_HREFS).size).toBe(NAV_HREFS.length);
   });
 

@@ -3,7 +3,7 @@ id: "third-party-risk"
 type: "category"
 name: "Third-party risk"
 layer: "core"
-vendors: 8
+vendors: 9
 ---
 
 # Third-party risk
@@ -37,6 +37,7 @@ Assessments of vendors and subprocessors. Related to customer trust when you are
 - Black Kite
 - Credo AI
 - Drata
+- Nudge Security
 
 ## What buyers do instead
 

@@ -504,6 +504,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-cnapp-control-plane-2026",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 3 Aug 2026 abstract says CNAPPs are no longer simply cloud protection solutions but are becoming the security control plane for AI-native enterprises.",
     subjectType: "category",
@@ -517,6 +518,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-cnapp-shared-resp-2025",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 10 Jun 2025 abstract says CNAPP platforms provide integrated tools intended to help organizations using cloud services identify and manage the risks for which they are responsible.",
     subjectType: "category",
@@ -530,6 +532,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-cdr-in-cnapp-2026",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 3 Aug 2026 abstract says leading CNAPP vendors are combining cloud detection and response with cloud security, AI-SPM, runtime protection and attack path analysis into unified platforms.",
     subjectType: "category",
@@ -543,6 +546,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-cnapp-cdr-20250507",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 7 May 2025 blog says CNAPP solutions provide cloud threat detection and response across infrastructure administration, guest OS configuration and storage, container runtime and orchestration, infrastructure-as-code, and application security layers.",
     subjectType: "category",
@@ -556,6 +560,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-agentic-data-20261102",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 2 Nov 2026 blog says agentic AI exposes and amplifies the data weaknesses that organizations already have.",
     subjectType: "category",
@@ -569,6 +574,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ai-posture-layers-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 29 May 2025 abstract says organizations must manage the security posture of AI across cloud infrastructure, data, the model and algorithm, wrapper applications and APIs, and identities.",
     subjectType: "category",
@@ -582,6 +588,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ai-gov-scope-20261110",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 10 Nov 2026 blog says that with agentic AI, organizations must govern not only what a system produces but also what it can do and access, when humans should intervene, and who is accountable.",
     subjectType: "category",
@@ -595,6 +602,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-ai-fabric-an82044",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 26 Oct 2026 abstract says no single product category covers identity, governance, runtime control, security and accountability for AI agents at once.",
     subjectType: "category",
@@ -608,6 +616,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-mcp-lb80918",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 11 May 2026 abstract says MCP has become the connective tissue of the agentic AI ecosystem and is being deployed at enterprise scale without a mature authentication baseline or reliable runtime enforcement.",
     subjectType: "category",
@@ -621,6 +630,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-mcp-threats-20250722",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 22 Jul 2025 blog says that because MCP governs how agents share and retrieve context, it becomes a prime target for context poisoning, impersonation and unauthorized inference.",
     subjectType: "category",
@@ -634,6 +644,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-k8s-runtime-20251203",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 3 Dec 2025 blog says Kubernetes security has ramped up in recent years, with developments at KubeCon including agentic security workflows based on eBPF and deep system telemetry for runtime protection.",
     subjectType: "category",
@@ -647,6 +658,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-sase-bc80175",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 2 Mar 2026 abstract says SASE converges SD-WAN with cloud-delivered SWG, CASB, FWaaS/NGFW, ZTNA and DLP under centralized policy at distributed points of presence, with identity as the perimeter.",
     subjectType: "category",
@@ -660,6 +672,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-sase-definition-20250218",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 18 Feb 2025 blog defines SASE as combined security and networking functions, such as SD-WAN, CASB, ZTNA and SWG, delivered and supported by a single vendor.",
     subjectType: "category",
@@ -673,6 +686,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-sse-absorbed-20250910",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 10 Sep 2025 blog says the standalone SSE market has largely disappeared, with most vendors offering SD-WAN and SSE natively or through partnerships.",
     subjectType: "category",
@@ -686,6 +700,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-uvm-role-20250729",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 29 Jul 2025 blog says UVM solutions serve as central repositories for vulnerability findings, orchestrating response and tracking remediation progress.",
     subjectType: "category",
@@ -699,6 +714,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-psp-rename-20260930",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 30 Sep 2026 blog says its first proactive security platforms evaluation under that title evolved from its earlier attack surface management and unified vulnerability management evaluations, and that prioritization is only an intermediate step because a prioritized vulnerability nobody fixes is still a vulnerability.",
     subjectType: "category",
@@ -712,6 +728,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-proactive-principles-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 7 Jan 2026 abstract says visibility, prioritization and remediation have always been the foundation of vulnerability management teams.",
     subjectType: "category",
@@ -725,6 +742,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ot-beyond-discovery-20260910",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 10 Sep 2026 blog says the strongest OT security solutions combine asset intelligence with risk posture management, exposure prioritization and OT-specific context, and that asset discovery is no longer a key differentiator among leading providers.",
     subjectType: "category",
@@ -738,6 +756,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-ai-ot-lb82016",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 19 Feb 2026 abstract says AI adds analytics capabilities to OT but does not alter the fundamental requirements of safety, determinism and operational continuity.",
     subjectType: "category",
@@ -751,6 +770,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-visibility-signals-20260120",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 20 Jan 2026 blog says visibility is shifting from a static list of assets to signals from endpoints, cloud platforms, identities, configurations, detections and open-source intelligence.",
     subjectType: "category",
@@ -764,6 +784,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-asset-prereq-20251113",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 13 Nov 2025 blog says asset discovery and hardening are prerequisites to exposure management and residual risk calculation.",
     subjectType: "category",
@@ -777,6 +798,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-asm-continuous-2026",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 21 Oct 2026 abstract says organizations need a continuously updated, prioritized view of their attack surface because AI adoption, cloud sprawl and third-party dependencies are expanding faster than periodic testing can cover.",
     subjectType: "category",
@@ -790,6 +812,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-asm-expanded-2025",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 3 Jun 2025 abstract says digital transformation has expanded the attack surface to include cloud services, mobile devices, IoT endpoints and APIs.",
     subjectType: "category",
@@ -803,6 +826,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-asm-not-standalone-20251113",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 13 Nov 2025 blog says external asset discovery is becoming commoditized and that ASM is still an important feature but dead as a standalone market, because it does not cover visibility, prioritization and remediation together.",
     subjectType: "category",
@@ -816,6 +840,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-microseg-zt-20260820",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 20 Aug 2026 blog says any Zero Trust strategy without microsegmentation is incomplete, and that regulators place growing emphasis on network segmentation, up to mandating it.",
     subjectType: "category",
@@ -829,6 +854,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-cloud-backup-bc81047",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 16 Feb 2026 abstract says recovery capabilities are as critical as prevention, and that cloud backup and DR must withstand ransomware through immutability, air gaps, strong IAM and monitoring.",
     subjectType: "category",
@@ -842,6 +868,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-resilience-2026",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 14 Jan 2026 outlook says the 2026 mindset has shifted from prevention only to prioritizing cyber resilience: maintaining functions and recovering rapidly after a breach.",
     subjectType: "category",
@@ -855,6 +882,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ssc-roles-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 8 Oct 2026 abstract says firms must treat the software supply chain as a lifecycle problem with clear, role-based responsibilities for producers, operators and choosers.",
     subjectType: "category",
@@ -868,6 +896,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-grc-ccm-20251202",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 2 Dec 2025 blog says continuous controls monitoring, risk quantification and practical AI use cases are shifting GRC platforms from static checklists to real-time insights.",
     subjectType: "category",
@@ -880,6 +909,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-grc-ccm-evidence-20260527",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 27 May 2026 blog says GRC platforms have long been a system of record for risk, compliance and audit results, and that many implement continuous controls monitoring purely to gather audit evidence.",
     subjectType: "category",
@@ -893,6 +923,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-grc-purpose-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 24 Nov 2025 abstract says GRC platforms can be used to centralize risk data and processes, track evolving regulatory obligations and cost-effectively reduce risk.",
     subjectType: "category",
@@ -906,6 +937,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-tprm-platforms-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 15 Sep 2025 abstract says TPRM platforms catalog third-party relationships, consolidate risk and compliance data, and automate TPRM processes from risk identification to corrective action.",
     subjectType: "category",
@@ -919,6 +951,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-tprm-gap-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 28 Mar 2025 abstract says TPRM has historically lacked the visibility, prioritization and executive support of other risk domains.",
     subjectType: "category",
@@ -932,6 +965,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ptaas-adoption-20250812",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 12 Aug 2025 blog lists, among market changes since the author joined in 2022, that adoption of continuous security testing such as breach and attack simulation and penetration testing as a service remained tepid and trended toward mature enterprises, with results siloed from vulnerability management.",
     subjectType: "category",
@@ -945,6 +979,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-validate-zt-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 7 Oct 2025 abstract describes systematically validating controls and improving posture through adversarial testing of a Zero Trust implementation, using MITRE ATT&CK.",
     subjectType: "category",
@@ -958,6 +993,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-zt-controlled-attacks-20251020",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 20 Oct 2025 blog says Zero Trust testing must move from audit checklists to controlled attacks.",
     subjectType: "category",
@@ -971,6 +1007,7 @@ export const cloudCorpAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-continuous-testing-20260120",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 20 Jan 2026 blog says continuous security testing validates whether exposures are truly reachable and exploitable.",
     subjectType: "category",

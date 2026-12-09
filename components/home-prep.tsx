@@ -3,9 +3,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { catalog } from "@/lib/catalog";
 import { seatById, seats } from "@/lib/persona-graph";
 import type { FeaturedUseCase } from "@/lib/home-sections";
+import { PREP_SEAT_IDS } from "@/lib/prep";
 
-/** Seats a seller meets most often, in the order the homepage shows them. All are existing /personas pages. */
-export const MEETING_SEAT_IDS = ["identity-security", "ciso", "appsec", "platform", "cloud-sec", "soc-lead", "data-security", "security-architect"] as const;
+/** Same seats as the /prep picker. */
+export const MEETING_SEAT_IDS = PREP_SEAT_IDS;
 
 const trigger = "h-11 px-4 text-sm data-[state=active]:font-semibold";
 
@@ -44,7 +45,7 @@ export function HomePrep({ featured }: { featured: FeaturedUseCase[] }) {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {meeting.map((seat) => (
               <li key={seat.id}>
-                <Link href={`/personas/${seat.id}`} className="flex h-full flex-col gap-1 rounded-xl border border-border bg-card p-4 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <Link href={`/prep/${seat.id}`} className="flex h-full flex-col gap-1 rounded-xl border border-border bg-card p-4 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                   <span className="font-semibold">{seat.name} <span aria-hidden="true" className="text-primary">→</span></span>
                   <span className="text-sm text-muted-foreground">{seat.profile.job}</span>
                 </Link>
@@ -52,7 +53,7 @@ export function HomePrep({ featured }: { featured: FeaturedUseCase[] }) {
             ))}
           </ul>
           <p className="mt-3 text-sm text-muted-foreground">
-            Each page has the seat&apos;s sourced pains, the titles they go by, what they own and questions to ask.{" "}
+            Each opens a one-page prep: questions on their mind, what hurts, what to ask and how they push back.{" "}
             <Link href="/personas" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">All {seats().length} buyer seats</Link>
           </p>
         </TabsContent>

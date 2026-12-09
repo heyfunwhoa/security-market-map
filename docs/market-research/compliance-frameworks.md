@@ -246,7 +246,7 @@ UK Product Security and Telecommunications Infrastructure Act 2022 (Part 1) and 
 - **Related:** `eu-cra`
 - **Sources:** [UK Government (GOV.UK)](https://www.gov.uk/guidance/regulations-consumer-connectable-product-security)
 
-## Government programs (5)
+## Government programs (6)
 
 ### NIST 800-53 — `nist-800-53`
 
@@ -312,6 +312,19 @@ TSA pipeline and rail cybersecurity security directives. Transportation Security
 - **ICP segments:** —
 - **Related:** `circia`, `nerc-cip`
 - **Sources:** [Transportation Security Administration](https://www.tsa.gov/sd-and-ea)
+
+### EUDIW certification — `enisa-eudiw-certification`
+
+ENISA EUDI Wallet cybersecurity certification scheme (draft candidate). ENISA; European Union; Draft candidate 0.4.614 (Mar 2026).
+
+- **Obligation:** Voluntary
+- **Applies to:** Providers of European Digital Identity Wallets and related services seeking certification under the Cybersecurity Act; draft, not adopted.
+- **Who carries it:** Identity security lead (responsible); GRC or trust lead (consulted); Product security lead (consulted)
+- **CSF 2.0 Categories:** PR.AA, GV.PO
+- **Product categories:** `ciam`
+- **ICP segments:** —
+- **Related:** `nist-800-63`
+- **Sources:** [ENISA](https://certification.enisa.europa.eu/document/download/1ef8bf92-eaf4-42e1-8e9c-8ec5924db676_en?filename=Draft-Candidate-EUDIW-0.4.614-Clean.pdf)
 
 ## Certifiable standards (5)
 
@@ -395,7 +408,7 @@ SOC 2 examination (AICPA Trust Services Criteria). AICPA; United States (used gl
 - **Related:** `iso-27001`
 - **Sources:** [AICPA & CIMA](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2)
 
-## Voluntary frameworks (5)
+## Voluntary frameworks (18)
 
 ### NIST CSF 2.0 — `nist-csf-2`
 
@@ -462,7 +475,176 @@ CSA Cloud Controls Matrix. Cloud Security Alliance; International; 4.1.
 - **Related:** `iso-27001`, `soc-2`
 - **Sources:** [Cloud Security Alliance](https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1)
 
-## Practice frameworks (6)
+### NIST 800-63 — `nist-800-63`
+
+NIST SP 800-63-4 Digital Identity Guidelines. NIST; United States (used globally); Revision 4 (Jul 2025).
+
+- **Obligation:** Voluntary
+- **Applies to:** Systems that proof, authenticate or federate users; required for US federal systems, used as a reference elsewhere.
+- **Who carries it:** Identity security lead (responsible); Security architect (consulted); CISO / VP of security (accountable)
+- **CSF 2.0 Categories:** PR.AA
+- **Product categories:** `workforce-identity`, `ciam`
+- **ICP segments:** —
+- **Related:** `nist-800-53`, `nist-800-207`
+- **Sources:** [NIST](https://csrc.nist.gov/pubs/sp/800/63/4/final), [NIST](https://csrc.nist.gov/pubs/sp/800/63/b/4/final), [NIST](https://www.nist.gov/publications/nist-sp-800-63c-4digital-identity-guidelines-federation-and-assertions)
+
+### NIST 800-207A — `nist-800-207a`
+
+NIST SP 800-207A Zero Trust Architecture Model for Cloud-Native Applications. NIST; United States (used globally); 2023.
+
+- **Obligation:** Voluntary
+- **Applies to:** Platform teams enforcing service-identity-based access across multi-cloud and hybrid environments.
+- **Who carries it:** Platform security (responsible); Security architect (responsible); Identity security lead (consulted)
+- **CSF 2.0 Categories:** PR.AA, PR.IR
+- **Product categories:** `wim`, `api-security`
+- **ICP segments:** —
+- **Related:** `nist-800-207`
+- **Sources:** [NIST](https://csrc.nist.gov/pubs/sp/800/207/a/final)
+
+### NIST IR 8587 — `nist-ir-8587`
+
+NIST IR 8587 Protecting Tokens and Assertions from Forgery, Theft, and Misuse. NIST, with CISA; United States; Final (Sep 2026).
+
+- **Obligation:** Voluntary
+- **Applies to:** Federal agencies and cloud service providers issuing or consuming identity tokens, access tokens and assertions, including workload access.
+- **Who carries it:** Identity security lead (responsible); Platform security (consulted); Cloud security (consulted)
+- **CSF 2.0 Categories:** PR.AA, DE.CM
+- **Product categories:** `wim`, `itdr`, `workforce-identity`
+- **ICP segments:** —
+- **Related:** `nist-800-63`, `nist-800-53`
+- **Sources:** [NIST](https://csrc.nist.gov/news/2026/protecting-tokens-and-assertions-nist-ir-8587)
+
+### NIST AI 600-1 — `nist-ai-600-1`
+
+NIST AI 600-1 Generative AI Profile. NIST; United States (used globally).
+
+- **Obligation:** Voluntary
+- **Applies to:** Organizations applying the AI RMF to generative AI.
+- **Who carries it:** AI platform owner (responsible); AI security (responsible); GRC or trust lead (consulted)
+- **CSF 2.0 Categories:** GV.RM, ID.RA
+- **Product categories:** `ai-governance`
+- **ICP segments:** —
+- **Related:** `nist-ai-rmf`
+- **Sources:** [NIST](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)
+
+### NIST AI 100-2 — `nist-ai-100-2`
+
+NIST AI 100-2 Adversarial Machine Learning Taxonomy. NIST; United States (used globally); E2025.
+
+- **Obligation:** Voluntary
+- **Applies to:** Teams naming and testing attacks on AI systems and their mitigations.
+- **Who carries it:** AI security (responsible); AppSec lead (consulted)
+- **CSF 2.0 Categories:** ID.RA
+- **Product categories:** `model-security`, `ai-red-teaming`
+- **ICP segments:** —
+- **Related:** `nist-ai-rmf`
+- **Sources:** [NIST](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)
+
+### NIST SSDF AI — `nist-ssdf-ai`
+
+NIST SP 800-218A Secure Software Development Practices for Generative AI. NIST; United States (used globally); 2024.
+
+- **Obligation:** Voluntary
+- **Applies to:** Producers of generative AI and dual-use foundation models extending the SSDF.
+- **Who carries it:** AI security (responsible); AppSec lead (consulted); Product security lead (consulted)
+- **CSF 2.0 Categories:** PR.PS, GV.SC
+- **Product categories:** `model-security`, `software-supply-chain`
+- **ICP segments:** —
+- **Related:** `nist-ssdf`, `nist-ai-rmf`
+- **Sources:** [NIST](https://csrc.nist.gov/pubs/sp/800/218/a/final)
+
+### NIST Cyber AI Profile — `nist-cyber-ai-profile`
+
+NIST IR 8596 Cybersecurity Framework Profile for AI (Cyber AI Profile). NIST; United States (used globally); Preliminary draft (Dec 2025).
+
+- **Obligation:** Voluntary
+- **Applies to:** Organizations managing cybersecurity risk of AI systems and using AI in cyber defense, using CSF 2.0 outcomes.
+- **Who carries it:** CISO / VP of security (accountable); AI security (responsible); GRC or trust lead (consulted)
+- **CSF 2.0 Categories:** GV.RM, ID.RA, PR.PS
+- **Product categories:** `ai-governance`
+- **ICP segments:** —
+- **Related:** `nist-csf-2`, `nist-ai-rmf`
+- **Sources:** [NIST](https://csrc.nist.gov/pubs/ir/8596/iprd)
+
+### CSA AICM — `csa-aicm`
+
+CSA AI Controls Matrix. Cloud Security Alliance; International; 1.1 (Jun 2026).
+
+- **Obligation:** Voluntary
+- **Applies to:** Model providers, AI platform and application providers, AI customers and cloud providers assessing AI controls; AI-CAIQ supports STAR for AI.
+- **Who carries it:** GRC or trust lead (responsible); AI security (responsible); Procurement / vendor management (consulted: AI-CAIQ in vendor reviews)
+- **CSF 2.0 Categories:** GV.RM, GV.SC, PR.PS
+- **Product categories:** `ai-governance`, `third-party-risk`
+- **ICP segments:** —
+- **Related:** `csa-ccm`, `iso-42001`, `nist-ai-rmf`, `eu-ai-act`
+- **Sources:** [Cloud Security Alliance](https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1)
+
+### ISO 27090 — `iso-27090`
+
+ISO/IEC 27090:2026 Addressing security threats and compromises to AI systems. ISO/IEC; International; 2026 (Edition 1).
+
+- **Obligation:** Voluntary
+- **Applies to:** Organizations of any size that develop or use AI systems and want guidance on AI-specific threats; guidance, not a certifiable standard.
+- **Who carries it:** AI security (responsible); CISO / VP of security (accountable); GRC or trust lead (consulted)
+- **CSF 2.0 Categories:** ID.RA, PR.PS, DE.CM
+- **Product categories:** `model-security`, `ai-application-security`
+- **ICP segments:** —
+- **Related:** `iso-27001`, `iso-42001`
+- **Sources:** [ISO/IEC](https://www.iso.org/standard/27090)
+
+### ISO 24760 — `iso-24760`
+
+ISO/IEC 24760 Framework for identity management. ISO/IEC; International; Part 1: 2025 (Edition 3).
+
+- **Obligation:** Voluntary
+- **Applies to:** Any system that processes identity information, for people or IT components.
+- **Who carries it:** Identity security lead (responsible); Security architect (consulted); Privacy / DPO (consulted)
+- **CSF 2.0 Categories:** PR.AA
+- **Product categories:** `workforce-identity`, `iga`, `nhi`
+- **ICP segments:** —
+- **Related:** `nist-800-63`, `iso-27001`
+- **Sources:** [ISO/IEC](https://www.iso.org/standard/24760-1)
+
+### ISO 23894 — `iso-23894`
+
+ISO/IEC 23894:2023 AI guidance on risk management. ISO/IEC; International; 2023.
+
+- **Obligation:** Voluntary
+- **Applies to:** Organizations that develop, produce, deploy or use AI and want to manage AI-specific risk.
+- **Who carries it:** Enterprise risk / Chief Risk Officer (responsible); AI platform owner (responsible); GRC or trust lead (consulted)
+- **CSF 2.0 Categories:** GV.RM, ID.RA
+- **Product categories:** `ai-governance`
+- **ICP segments:** —
+- **Related:** `iso-42001`, `nist-ai-rmf`
+- **Sources:** [ISO/IEC](https://www.iso.org/standard/77304.html)
+
+### ISO 42005 — `iso-42005`
+
+ISO/IEC 42005:2025 AI system impact assessment. ISO/IEC; International; 2025.
+
+- **Obligation:** Voluntary
+- **Applies to:** Organizations developing, providing or using AI that assess impacts on individuals, groups and society.
+- **Who carries it:** AI platform owner (responsible); Privacy / DPO (consulted); Legal / general counsel (consulted)
+- **CSF 2.0 Categories:** GV.RM, GV.OC
+- **Product categories:** `ai-governance`
+- **ICP segments:** —
+- **Related:** `iso-42001`, `iso-23894`
+- **Sources:** [ISO/IEC](https://www.iso.org/standard/42005)
+
+### ENISA FAICP — `enisa-faicp`
+
+ENISA Multilayer Framework for Good Cybersecurity Practices for AI. ENISA; European Union; 2023.
+
+- **Obligation:** Voluntary
+- **Applies to:** National competent authorities and AI stakeholders securing AI systems, operations and processes.
+- **Who carries it:** AI security (responsible); GRC or trust lead (consulted)
+- **CSF 2.0 Categories:** GV.RM, PR.PS
+- **Product categories:** `ai-governance`
+- **ICP segments:** —
+- **Related:** `eu-ai-act`
+- **Sources:** [ENISA](https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai)
+
+## Practice frameworks (14)
 
 ### CIS Controls — `cis-controls`
 
@@ -542,25 +724,129 @@ OWASP GenAI Security Project Top 10 lists (LLM Applications and Agentic Applicat
 - **Related:** `owasp-top-10`, `nist-ai-rmf`
 - **Sources:** [OWASP GenAI Security Project](https://genai.owasp.org/announcement/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/), [OWASP](https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/2026/final/LLM01_PromptInjection.md)
 
+### OWASP ASVS — `owasp-asvs`
+
+OWASP Application Security Verification Standard. OWASP Foundation; International; 5.0.0 (May 2025).
+
+- **Obligation:** Voluntary
+- **Applies to:** Teams specifying or verifying web application and API security, including authentication, authorization and OAuth/OIDC.
+- **Who carries it:** AppSec lead (responsible); Product security lead (responsible); Identity security lead (consulted); Software developer (consulted)
+- **CSF 2.0 Categories:** PR.AA, PR.PS
+- **Product categories:** `api-security`, `ciam`, `workforce-identity`
+- **ICP segments:** —
+- **Related:** `owasp-top-10`, `nist-800-63`
+- **Sources:** [OWASP](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x17-V8-Authorization.md), [OWASP](https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/en/0x19-V10-OAuth-and-OIDC.md)
+
+### OWASP AISVS — `owasp-aisvs`
+
+OWASP Artificial Intelligence Security Verification Standard. OWASP Foundation; International; 1.01.
+
+- **Obligation:** Voluntary
+- **Applies to:** Teams specifying or verifying security requirements for AI systems, including agent orchestration and MCP.
+- **Who carries it:** AI security (responsible); AppSec lead (consulted); Identity security lead (consulted)
+- **CSF 2.0 Categories:** PR.AA, PR.PS
+- **Product categories:** `agent-identity`, `agentic-runtime`, `mcp-security`
+- **ICP segments:** —
+- **Related:** `owasp-asvs`, `owasp-genai-top-10`
+- **Sources:** [OWASP](https://raw.githubusercontent.com/OWASP/AISVS/main/1.01/en/0x10-C09-Orchestration-and-Agentic-Action.md), [OWASP](https://raw.githubusercontent.com/OWASP/AISVS/main/1.01/en/0x10-C10-MCP-Security.md)
+
+### OWASP MCP Top 10 — `owasp-mcp-top-10`
+
+OWASP MCP Top 10. OWASP Foundation; International; Beta (IDs :2025).
+
+- **Obligation:** Voluntary
+- **Applies to:** Teams building, hosting or governing Model Context Protocol servers and the agents that call them.
+- **Who carries it:** AI security (responsible); Platform security (consulted); Identity security lead (consulted)
+- **CSF 2.0 Categories:** PR.AA, ID.AM
+- **Product categories:** `mcp-security`
+- **ICP segments:** —
+- **Related:** `owasp-genai-top-10`, `owasp-nhi-top-10`
+- **Sources:** [OWASP](https://owasp.org/projects/mcp-top-10)
+
+### OWASP AITG — `owasp-ai-testing-guide`
+
+OWASP AI Testing Guide. OWASP Foundation; International; 1 (Nov 2025).
+
+- **Obligation:** Voluntary
+- **Applies to:** Testers and AI teams assessing AI systems across the application, model, infrastructure and data layers.
+- **Who carries it:** AI security (responsible); AppSec lead (consulted)
+- **CSF 2.0 Categories:** ID.RA, ID.IM
+- **Product categories:** `ai-red-teaming`
+- **ICP segments:** —
+- **Related:** `owasp-genai-top-10`, `nist-ai-100-2`
+- **Sources:** [OWASP](https://owasp.org/projects/ai-testing-guide)
+
+### OWASP ACS — `owasp-acs`
+
+OWASP GenAI Security Project Agent Control Standard. OWASP GenAI Security Project; International; Spec 0.1.0, release 0.1.6.
+
+- **Obligation:** Voluntary
+- **Applies to:** Agent platform builders exposing runtime hooks so a separate guardian can allow, deny or modify agent actions.
+- **Who carries it:** AI security (responsible); DevOps / platform engineering (consulted)
+- **CSF 2.0 Categories:** PR.PS, DE.CM
+- **Product categories:** `agentic-runtime`, `agent-observability`
+- **ICP segments:** —
+- **Related:** `owasp-genai-top-10`
+- **Sources:** [OWASP](https://owaspacs.org/docs/acs/)
+
+### OWASP AI Exchange — `owasp-ai-exchange`
+
+OWASP AI Exchange. OWASP Foundation; International; Living document.
+
+- **Obligation:** Voluntary
+- **Applies to:** Anyone securing AI or data-centric systems, including agentic AI; feeds ISO/IEC 27090 and the EU AI Act standards.
+- **Who carries it:** AI security (responsible); AppSec lead (consulted); Privacy / DPO (consulted)
+- **CSF 2.0 Categories:** ID.RA, PR.PS
+- **Product categories:** `model-security`, `ai-application-security`, `agentic-runtime`
+- **ICP segments:** —
+- **Related:** `iso-27090`, `eu-ai-act`, `owasp-aisvs`
+- **Sources:** [OWASP](https://owaspai.org/docs/ai_security_overview/)
+
+### OWASP AIVSS — `owasp-aivss`
+
+OWASP AI Vulnerability Scoring System. OWASP Foundation; International; 0.8 (1.0 release candidate).
+
+- **Obligation:** Voluntary
+- **Applies to:** Teams scoring and prioritizing vulnerabilities in agentic AI systems.
+- **Who carries it:** AI security (responsible); AppSec lead (consulted); Enterprise risk / Chief Risk Officer (consulted)
+- **CSF 2.0 Categories:** ID.RA
+- **Product categories:** `agentic-runtime`, `agent-identity`, `ai-red-teaming`
+- **ICP segments:** —
+- **Related:** `owasp-genai-top-10`, `csa-maestro`, `nist-ai-rmf`
+- **Sources:** [OWASP](https://aivss.owasp.org/assets/publications/AIVSS%20Scoring%20System%20For%20OWASP%20Agentic%20AI%20Core%20Security%20Risks%20v0.8.pdf)
+
+### CSA MAESTRO — `csa-maestro`
+
+CSA MAESTRO Agentic AI Threat Modeling Framework. Cloud Security Alliance; International; 2025.
+
+- **Obligation:** Voluntary
+- **Applies to:** Security engineers and AI teams threat modeling agentic and multi-agent systems.
+- **Who carries it:** Security architect (responsible); AI security (responsible); AppSec lead (consulted)
+- **CSF 2.0 Categories:** ID.RA
+- **Product categories:** `threat-modeling`, `agentic-runtime`
+- **ICP segments:** —
+- **Related:** `owasp-aivss`, `owasp-genai-top-10`
+- **Sources:** [Cloud Security Alliance](https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro)
+
 ## CSF 2.0 Categories by framework count
 
 | CSF Category | Frameworks |
 |---|---|
-| GV.OC Organizational Context | — |
-| GV.RM Risk Management Strategy | ISO 27001, EU AI Act, NIST AI RMF, ISO 42001 |
+| GV.OC Organizational Context | ISO 42005 |
+| GV.RM Risk Management Strategy | ISO 27001, EU AI Act, NIST AI RMF, ISO 42001, NIST AI 600-1, NIST Cyber AI Profile, CSA AICM, ISO 23894, ISO 42005, ENISA FAICP |
 | GV.RR Roles, Responsibilities, and Authorities | ISO 27001, SEC cyber rules, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP |
-| GV.PO Policy | ISO 27001, SOC 2, NIST 800-53, GDPR, EU AI Act, ISO 42001, HITRUST CSF |
+| GV.PO Policy | ISO 27001, SOC 2, NIST 800-53, GDPR, EU AI Act, ISO 42001, HITRUST CSF, EUDIW certification |
 | GV.OV Oversight | SOC 2, FedRAMP, CMMC, SEC cyber rules, NYDFS Part 500, DORA, NIS2, NIST AI RMF, UK Cyber Security and Resilience Bill, CCPA cybersecurity audits |
-| GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline, EU CRA, FDA 524B, UNECE R155, UK Cyber Security and Resilience Bill, SEC Reg S-P, NIST SSDF, CSA CCM |
-| ID.AM Asset Management | CIS Controls, NERC CIP, ISA/IEC 62443, OWASP NHI Top 10, FDA 524B |
-| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF |
-| ID.IM Improvement | ISO 27001, ISO 42001 |
-| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF |
+| GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline, EU CRA, FDA 524B, UNECE R155, UK Cyber Security and Resilience Bill, SEC Reg S-P, NIST SSDF, CSA CCM, NIST SSDF AI, CSA AICM |
+| ID.AM Asset Management | CIS Controls, NERC CIP, ISA/IEC 62443, OWASP NHI Top 10, FDA 524B, OWASP MCP Top 10 |
+| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF, OWASP AITG, NIST AI 600-1, NIST AI 100-2, NIST Cyber AI Profile, OWASP AI Exchange, OWASP AIVSS, CSA MAESTRO, ISO 27090, ISO 23894 |
+| ID.IM Improvement | ISO 27001, ISO 42001, OWASP AITG |
+| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF, OWASP ASVS, OWASP AISVS, OWASP MCP Top 10, NIST 800-63, NIST 800-207A, NIST IR 8587, ISO 24760, EUDIW certification |
 | PR.AT Awareness and Training | NIST 800-171 |
 | PR.DS Data Security | ISO 27001, SOC 2, NIST 800-53, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, GDPR, SEC Reg S-P, CCPA cybersecurity audits, CSA CCM, HITRUST CSF |
-| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM |
-| PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA, TSA security directives, NIST 800-207 |
-| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF |
+| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM, OWASP ASVS, OWASP AISVS, OWASP ACS, NIST SSDF AI, NIST Cyber AI Profile, OWASP AI Exchange, CSA AICM, ISO 27090, ENISA FAICP |
+| PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA, TSA security directives, NIST 800-207, NIST 800-207A |
+| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF, OWASP ACS, NIST IR 8587, ISO 27090 |
 | DE.AE Adverse Event Analysis | — |
 | RS.MA Incident Management | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, HIPAA Security Rule, GLBA Safeguards Rule, CIRCIA, SEC Reg S-P |
 | RS.AN Incident Analysis | — |

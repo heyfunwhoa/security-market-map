@@ -6,9 +6,8 @@ describe("coverage line", () => {
     expect(coverageLabel(vendorCoverage("saviynt"), "vendor")).toBe("Not yet researched");
   });
   it("marks a category with no products and no claims as not yet researched", () => {
-    const coverage = categoryCoverage("agent-observability");
-    expect(coverage.products).toBe(0);
-    expect(coverageLabel(coverage, "category")).toBe("Not yet researched");
+    // Every catalog category has coverage as of 2026-12-09, so check the label with an empty count.
+    expect(coverageLabel({ products: 0, claims: 0 }, "category")).toBe("Not yet researched");
   });
   it("counts products and claims for a researched category and vendor", () => {
     const nhi = categoryCoverage("nhi");

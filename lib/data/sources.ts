@@ -1644,7 +1644,7 @@ export const sources: Source[] = [
   "title": "The Rise of UADP: Market Share, Growth, and the Consolidation of Security Platforms",
   "url": "https://softwareanalyst.io/reports/the-rise-of-uadp-market-share-growth",
   "canonicalUrl": "https://softwareanalyst.io/reports/the-rise-of-uadp-market-share-growth",
-  "publisher": "Software Analyst Cyber Research (SACR)",
+  "publisher": "Software Analyst Cyber Research",
   "sourceType": "analyst",
   "publishedAt": "2026-04-13",
   "retrievedAt": "2026-11-22",
