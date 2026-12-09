@@ -64,5 +64,6 @@ From 5 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 - Alert fatigue
 - Slow containment
+- Senior analysts leave, or the SOC can't fill open roles.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

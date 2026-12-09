@@ -57,3 +57,24 @@ Open [localhost:43123](http://127.0.0.1:43123). The app runs from the bundled ca
 | New sources and proposed integrations | [Market feed review](data/market-feeds/README.md) and [proposed shared architecture](docs/security-intelligence/architecture.md) |
 
 [More of Kristen Aing’s work in enterprise cybersecurity](https://www.kristenaing.com/work)
+
+### See which pages readers spend time on
+
+In Vercel Web Analytics, choose **Production**. Under **Events**, open
+`page_visible_30s` or `page_visible_60s` and select the `page` property.
+Each event counts once per page visit as the tab accumulates visible time.
+A reader who reaches 60 seconds also counts at 30 seconds.
+
+For a side-by-side report of the top 30 production pages on both sites, set
+`VERCEL_TOKEN` in your local environment to a token with analytics read access and run:
+
+```sh
+node scripts/page-engagement-report.mjs --team krusty1 security-market-map secret-scanning-atlas
+```
+
+The default window is the last seven days. Pass `--since` and `--until` as ISO
+dates to compare the same period across projects. Use a window after both
+sites enabled timing on December 9, 2026. The 30-second rate divides
+30-second events by page views for the same path and period. The 60-second
+rate uses the same denominator. Compare the rates alongside the view counts,
+especially on low-traffic pages. A visible tab can be idle.

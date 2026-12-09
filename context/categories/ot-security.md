@@ -54,5 +54,6 @@ Visibility and detection for operational technology and unmanaged devices. This 
 
 - A plant network with no inventory
 - An insurer question
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

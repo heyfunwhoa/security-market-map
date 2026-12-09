@@ -65,7 +65,7 @@ export function ProductEvidenceExplorer({
               <span className="text-xs text-muted-foreground">Publication date {claim.publishedAt ?? "Unknown"}</span>
             </div>
             <p className="mt-3 text-sm leading-6 [overflow-wrap:anywhere]">{claim.statement}</p>
-            <a
+            <a data-atlas-citation
               href={claim.sourceUrl}
               aria-label={`Open original source: ${claim.statement}`}
               className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

@@ -52,5 +52,7 @@ _None recorded._
 - Rule noise
 - Pipeline schema changes
 - Detection migration
+- The SIEM contract renews, ingest costs jump, or the team plans a move to a new SIEM or data lake.
+- The company funds or hires its first dedicated detection engineers.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

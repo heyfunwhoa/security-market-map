@@ -26,7 +26,7 @@ export function GitGuardianBuyerQuestions() {
                   return (
                     <li key={id}>
                       <p>{claim.statement}</p>
-                      <a className="inline-flex min-h-11 items-center text-primary underline underline-offset-4" href={claim.sourceUrl}>
+                      <a data-atlas-citation className="inline-flex min-h-11 items-center text-primary underline underline-offset-4" href={claim.sourceUrl}>
                         {sourceById(claim.sourceId)?.title ?? "GitGuardian documentation"} · checked {formatDate(claim.lastCheckedAt)}
                       </a>
                     </li>
@@ -55,7 +55,7 @@ export function GitGuardianPlatformProfile() {
         These are vendor-documented capabilities. Select an area to see the scan modes, limits and supporting guides.
       </p>
       <nav aria-label="GitGuardian coverage guides" className="my-2 flex flex-wrap gap-x-6 text-sm font-medium text-primary underline">
-        <a className="inline-flex min-h-11 items-center" href="https://detector-coverage-atlas.vercel.app/connectors/compare">Compare scanning sources with TruffleHog (reviewer access)</a>
+        <a className="inline-flex min-h-11 items-center" href="https://secrets.kristenaing.com/connectors/compare">Compare scanning sources with TruffleHog (reviewer access)</a>
         <Link className="inline-flex min-h-11 items-center" href={guideIndex}>Browse {gitguardianGuides.length} identity and credential inventory guides</Link>
       </nav>
       <div className="mt-4 divide-y rounded-xl border border-border bg-card px-4">
@@ -72,7 +72,7 @@ export function GitGuardianPlatformProfile() {
                       {claim ? <>
                         <p>{claim.statement}</p>
                         {claim.notes && <p className="mt-1 text-muted-foreground">{claim.notes}</p>}
-                        <a href={claim.sourceUrl} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+                        <a data-atlas-citation href={claim.sourceUrl} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
                           {label} guide · checked {formatDate(claim.lastCheckedAt)}
                         </a>
                       </> : "Coverage needs review."}
@@ -85,7 +85,7 @@ export function GitGuardianPlatformProfile() {
         ))}
       </div>
       <nav aria-label="More GitGuardian research" className="mt-2 flex flex-wrap gap-x-6 text-sm">
-        <a className="inline-flex min-h-11 items-center text-primary underline" href="https://detector-coverage-atlas.vercel.app/gitguardian">Compare detector coverage</a>
+        <a className="inline-flex min-h-11 items-center text-primary underline" href="https://secrets.kristenaing.com/gitguardian">Compare detector coverage</a>
         <Link className="inline-flex min-h-11 items-center text-primary underline" href="/products/gitguardian-developer-endpoint">Explore endpoint protection</Link>
         <a className="inline-flex min-h-11 items-center text-primary underline" href="#change-log">What changed</a>
         <a className="inline-flex min-h-11 items-center text-primary underline" href="#roadmap">What is planned</a>

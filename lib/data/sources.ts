@@ -2,6 +2,90 @@ import type { Source } from "../schema";
 
 export const sources: Source[] = [
   {
+    "id": "src-aws-continuum-penetration-testing-reinvent",
+    "title": "Continuous penetration testing and threat modeling now generally available",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/",
+    "canonicalUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/",
+    "publisher": "Amazon Web Services",
+    "sourceType": "vendor_marketing",
+    "publishedAt": "2026-12-01",
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "AWS says continuous penetration tests run at deployment in a CI/CD pipeline and emit remediation guidance. Its threat-modeling capability evaluates design documents or code using STRIDE."
+  },
+  {
+    "id": "src-aws-continuum-software-supply-chain-reinvent",
+    "title": "Introducing AWS Continuum for software supply chain (Preview)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/",
+    "canonicalUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/",
+    "publisher": "Amazon Web Services",
+    "sourceType": "vendor_marketing",
+    "publishedAt": "2026-12-01",
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "AWS says this capability evaluates open-source packages and MCP servers before installation, blocking those classified as malicious in supported developer or build environments."
+  },
+  {
+    "id": "src-aws-continuum-threats-reinvent",
+    "title": "Introducing AWS Continuum for threats (Gated Preview)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-threats-gated-preview/",
+    "canonicalUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-threats-gated-preview/",
+    "publisher": "Amazon Web Services",
+    "sourceType": "vendor_marketing",
+    "publishedAt": "2026-12-01",
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "AWS says the service correlates GuardDuty, CloudTrail, Config and customer context, produces an investigation report and can take authorized containment actions for supported AWS credentials and EC2 resources."
+  },
+  {
+    "id": "src-aws-continuum-agents-reinvent",
+    "title": "Introducing AWS Continuum for agents (Gated Preview)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/",
+    "canonicalUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/",
+    "publisher": "Amazon Web Services",
+    "sourceType": "vendor_marketing",
+    "publishedAt": "2026-12-01",
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "AWS says this capability discovers agents across AWS, Azure and GCP, including unregistered agents, and presents evidence about their identities, permissions, models and tools."
+  },
+  {
+    "id": "src-aws-iam-agent-workload-identity-reinvent",
+    "title": "AWS IAM now gives each AI agent and workload its own identity (preview)",
+    "url": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/",
+    "canonicalUrl": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/",
+    "publisher": "Amazon Web Services",
+    "sourceType": "vendor_marketing",
+    "publishedAt": "2026-12-04",
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "AWS describes runtime attestation through STS for supported workloads, identity-linked role sessions, short-lived JWT or X.509 credentials for non-AWS services, and attribution in CloudTrail."
+  },
+  {
+    "id": "src-aws-greenlight-reinvent",
+    "title": "AWS Greenlight (Preview)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+    "canonicalUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+    "publisher": "Amazon Web Services",
+    "sourceType": "vendor_marketing",
+    "publishedAt": "2026-12-01",
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "AWS says Greenlight helps translate procedures into approved deterministic policies and checks agent actions outside the agent before execution on supported enforcement surfaces."
+  },
+  {
+    "id": "src-aws-assurance-reinvent",
+    "title": "Announcing AWS Assurance for continuous monitoring and audit readiness",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+    "canonicalUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+    "publisher": "Amazon Web Services",
+    "sourceType": "vendor_marketing",
+    "publishedAt": "2026-12-01",
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "AWS says Assurance discovers AWS resources, collects evidence for technical controls and maps evidence to regulatory or custom frameworks. Teams supply evidence for non-technical controls."
+  },
+  {
     id: "src-gitguardian-orange-business", title: "How Orange Business used a GitLab pre-receive hook",
     publisher: "GitGuardian", author: "Soujanya Ain", sourceType: "customer_story", publishedAt: "2025-12-04",
     retrievedAt: "2026-12-03", volatility: "moderate",

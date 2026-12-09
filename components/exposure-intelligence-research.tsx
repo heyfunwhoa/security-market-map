@@ -112,8 +112,8 @@ export function ExposureIntelligenceResearch({ categoryId }: { categoryId: strin
             {research.overlap.map((pair) => (
               <li key={pair.company} className={entry}>
                 <h4 className="font-semibold">{pair.company}</h4>
-                <p>EASM · <a className={textLink} href={pair.sources[0]}>{pair.easm}</a></p>
-                <p>CTI · <a className={textLink} href={pair.sources[1]}>{pair.cti}</a></p>
+                <p>EASM · <a data-atlas-citation className={textLink} href={pair.sources[0]}>{pair.easm}</a></p>
+                <p>CTI · <a data-atlas-citation className={textLink} href={pair.sources[1]}>{pair.cti}</a></p>
                 <p>{pair.question}</p>
               </li>
             ))}

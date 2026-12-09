@@ -175,4 +175,43 @@ export const industryIdentitySources: Source[] = [
     excerpt:
       "The FBI CJIS Security Policy, versions 5.9.2 and later, requires multi-factor authentication to protect access to criminal justice information. NIST IR 8523 gives implementation considerations for state and local agencies.",
   },
+  {
+    id: "src-reg-fda-21cfr-part11",
+    title: "21 CFR Part 11, Electronic Records; Electronic Signatures (eCFR)",
+    url: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11",
+    canonicalUrl: "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11",
+    publisher: "U.S. Government Publishing Office (eCFR)",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-09",
+    volatility: "stable",
+    excerpt:
+      "11.10(d) requires limiting system access to authorized individuals; 11.10(e) requires secure, computer-generated, time-stamped audit trails; 11.300 requires unique identification code and password combinations that are periodically checked, recalled or revised.",
+  },
+  {
+    id: "src-reg-naic-668",
+    title: "NAIC Insurance Data Security Model Law (#668)",
+    url: "https://content.naic.org/sites/default/files/model-law-668.pdf",
+    canonicalUrl: "https://content.naic.org/sites/default/files/model-law-668.pdf",
+    publisher: "National Association of Insurance Commissioners",
+    sourceType: "standard",
+    publishedAt: "2017-10-24",
+    retrievedAt: "2026-12-09",
+    volatility: "stable",
+    excerpt:
+      "Model law for insurance licensees: Section 4C(1) requires designating one or more employees, an affiliate or an outside vendor responsible for the information security program; Section 3 defines multi-factor authentication. It takes effect only where a state adopts it.",
+  },
+  {
+    id: "src-reg-naic-668-brief",
+    title: "NAIC — legislative brief on the Insurance Data Security Model Law",
+    url: "https://content.naic.org/sites/default/files/committee_related_documents/cmte_legislative_liaison_brief_data_security_model_law.pdf",
+    canonicalUrl: "https://content.naic.org/sites/default/files/committee_related_documents/cmte_legislative_liaison_brief_data_security_model_law.pdf",
+    publisher: "National Association of Insurance Commissioners",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-09",
+    volatility: "moderate",
+    excerpt:
+      "The model applies to insurers, agents and other entities licensed by a state insurance department; it exempts licensees with fewer than 10 employees, HIPAA-compliant licensees and agents of a licensee from the information security program section.",
+  },
 ];

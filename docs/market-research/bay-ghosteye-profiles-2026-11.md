@@ -65,6 +65,10 @@ Full entries, cross-company patterns and sources: [investor overview](investors.
 
 Also reported: agentless install through existing MDM or EDR in under five minutes; enforcement on endpoints, cloud workspaces, browsers or through integrations; an entity graph linking agents, users, accounts, MCP servers and SaaS apps; token-use controls by user and team. Bay says Micron rolled it out to 150,000 endpoints in under five minutes.
 
+### Use cases and pricing
+
+Ten use cases, each with trigger, buyer, output and pilot check, plus AWS Marketplace list pricing and rough deal math: [Bay use cases and pricing deep dive](bay-use-cases-2026-12.md) (2026-12-08).
+
 ### Placement
 
 **Cybersecurity → AI security → AI agent security → [Agentic runtime enforcement](https://security-market-map.vercel.app/categories/agentic-runtime).** The final step is Bay’s primary catalog category (`agentic-runtime`). Bay describes evaluating a proposed action in the context of the agent’s session. Endpoint security, MCP and tool security, and AI governance are adjacent. Endpoint, browser and cloud workspace are deployment surfaces. [Bay platform](https://www.bay.io/platform) · [MCP and agent security](mcp-security-scanners-2026-11.md)
@@ -90,7 +94,7 @@ For incumbents, M&A, funding and an ICP hypothesis around Bay, see [AI agent sec
 
 ### Unknowns
 
-- No public docs, supported-agent list or pricing found. SACR's ECP report (22 Jul 2026) says Bay covers Windows, Mac, Linux, cloud endpoints and containers through an ephemeral collector over existing EDR/MDM, and that collector-only deployments run in detection mode. That is analyst-restated vendor information, not tested (see [deployment models](agentic-endpoint-deployment-models-2026-11.md)).
+- No public docs or supported-agent list found; docs.bay.io requires a Bay sign-in (checked 2026-12-08). List pricing is now public on [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-2sqtxuxrvfows); see the [deep dive](bay-use-cases-2026-12.md#pricing-what-it-costs-at-list). SACR's ECP report (22 Jul 2026) says Bay covers Windows, Mac, Linux, cloud endpoints and containers through an ephemeral collector over existing EDR/MDM, and that collector-only deployments run in detection mode. That is analyst-restated vendor information, not tested (see [deployment models](agentic-endpoint-deployment-models-2026-11.md)).
 - Speed and false-positive figures are vendor claims.
 - Founding month conflicts across sources. The funding split is settled by the Business Wire release.
 

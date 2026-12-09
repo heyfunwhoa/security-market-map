@@ -58,7 +58,12 @@ export const glossary: GlossaryTerm[] = [
     definition:
       "Issuing, attesting, and authorizing identities for running software so it can reach other services without a stored secret. It changes how a workload authenticates. NHI governance decides who owns it.",
     categoryId: "wim",
-    relatedTermIds: ["workload-identity", "federation", "workload-attestation", "nhi"],
+    relatedTermIds: [
+      "workload-identity",
+      "federation",
+      "workload-attestation",
+      "nhi",
+    ],
   },
   {
     id: "workload-attestation",
@@ -195,6 +200,38 @@ export const glossary: GlossaryTerm[] = [
       "A secrets manager that stores or mints credentials. It answers where the secret lives. It does not, by itself, decide the business entitlement or run an access review.",
     categoryId: "secrets-management",
     relatedTermIds: ["dynamic-secret", "secret"],
+  },
+  {
+    id: "revoke",
+    term: "Revoke",
+    definition:
+      "Invalidate a credential so it no longer authenticates. Revoking ends the exposure right away and does not create a replacement, so anything still using the credential breaks.",
+    categoryId: "secrets-detection",
+    relatedTermIds: ["secret", "rotate", "remediation"],
+  },
+  {
+    id: "rotate",
+    term: "Rotate",
+    definition:
+      "Replace a credential with a new one, move everything that used the old one over, then revoke the old one. It is revoking without the outage. Teams also rotate on a schedule when nothing has leaked.",
+    categoryId: "secrets-management",
+    relatedTermIds: ["secret", "revoke", "remediation"],
+  },
+  {
+    id: "remediation",
+    term: "Remediation (secrets)",
+    definition:
+      "The set of actions that close an exposure: revoke or rotate, remove the credential from code and history, check logs for use, fix why it leaked and close the ticket. A tool that supports remediation may do these steps or may only open a ticket and show instructions.",
+    categoryId: "secrets-detection",
+    relatedTermIds: ["revoke", "rotate", "short-lived-access"],
+  },
+  {
+    id: "short-lived-access",
+    term: "Short-lived access",
+    definition:
+      "A credential issued when a workload asks for it and expired automatically, so there is no standing secret to leak. It can come from native federation, dynamic secrets or a broker. It is an optional step after remediation, only for systems that support it, and something upstream may still hold a long-lived credential.",
+    categoryId: "wim",
+    relatedTermIds: ["dynamic-secret", "federation", "remediation"],
   },
   {
     id: "standing",
@@ -334,6 +371,29 @@ export const distinctions: Distinction[] = [
       {
         label: "NHI governance",
         body: "Inventory, owner, purpose, permissions, and decommissioning of the machine identity. One company can sell more than one layer. Read the claim for the layer you are in.",
+      },
+    ],
+  },
+  {
+    id: "revoke-rotate-remediate",
+    title: "Revoke, rotate, remediate, replace",
+    lede: "These get used as if they mean the same thing. They do not. In a call, ask which one the tool actually does.",
+    rows: [
+      {
+        label: "Revoke",
+        body: "Make the credential stop working. The exposure ends right away, and anything still using it breaks.",
+      },
+      {
+        label: "Rotate",
+        body: "Issue a new credential, move every user of the old one over, then revoke the old one. It is revoking without the outage. Teams also rotate on a schedule when nothing leaked.",
+      },
+      {
+        label: "Remediate",
+        body: "The whole fix after a leak: revoke or rotate, remove it from code and history, check logs for use, fix why it leaked and close the ticket. Some tools do these steps. Many only guide a person through them.",
+      },
+      {
+        label: "Replace (optional)",
+        body: "Stop holding a standing secret for that workload. It gets short-lived access when it asks, through native federation, dynamic secrets or a broker. This only works for systems that support it, and something upstream may still hold a long-lived credential.",
       },
     ],
   },

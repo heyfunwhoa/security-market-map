@@ -59,7 +59,7 @@ export function VendorRoadmap({ vendorId, vendorName }: { vendorId: string; vend
         changes={roadmapItemChanges(roadmap, diff)}
         label={`${vendorName} roadmap by target quarter`}
       />
-      <a href={source.url} className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+      <a data-atlas-citation href={source.url} className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
         {vendorName} roadmap · checked {formatDate(roadmap.checkedAt)}
       </a>
     </section>

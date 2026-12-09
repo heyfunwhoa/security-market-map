@@ -210,13 +210,16 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Discover",
       summary:
-        "A short-lived collector pushed through MDM or EDR inventories agents, MCP servers, extensions, packages, skills and local models, then exits.",
+        "A short-lived collector pushed through MDM or EDR inventories agents, MCP servers, extensions, packages, skills and local models, then exits. Bay also describes flagging risky agent settings, finding AI use in the browser and finding agents in cloud workspaces.",
       capabilityIds: ["cap-agent-asset-inventory"],
       claimIds: [
         "claim-bay-wave",
         "claim-ae-bay-agentless",
         "claim-ae-sacr-bay-deploy",
         "claim-bay-micron-rollout-2026-12",
+        "claim-bay-site-posture",
+        "claim-bay-site-browser",
+        "claim-bay-site-cloud",
       ],
       check:
         "Confirm OS coverage, the MDM or EDR used for rollout, scan cadence and how fast a newly installed agent appears.",
@@ -252,11 +255,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Record",
       summary:
-        "The action, session context, policy and verdict feed the inventory and entity graph for investigation.",
+        "Bay describes recording each session's prompts, responses, tool calls and skill use, separating human actions from agent actions, and sending events to the SIEM in OCSF format.",
       capabilityIds: ["cap-agent-action-audit"],
       claimIds: [],
       check:
-        "Confirm event fields, retention, export to the SIEM and who owns follow-up on an Ask or Deny.",
+        "Confirm event fields, retention, whether metadata-only mode drops prompts from the record, and who owns follow-up on an Ask or Deny.",
       boundary:
         "An audit trail of agent actions is not proof that every risky action was intercepted.",
     },

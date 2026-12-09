@@ -39,7 +39,7 @@ function CoverageEvidence({ claim }: { claim: Claim | undefined }) {
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
       <span>Coverage evidence</span>
       <StatusPill status={claim?.verificationStatus ?? "unknown"} />
-      {claim && <a href={claim.sourceUrl} className={linkStyle}>Read source<span className="sr-only">: {sourceById(claim.sourceId)?.title}</span></a>}
+      {claim && <a data-atlas-citation href={claim.sourceUrl} className={linkStyle}>Read source<span className="sr-only">: {sourceById(claim.sourceId)?.title}</span></a>}
     </div>
   );
 }
@@ -80,7 +80,7 @@ export function GitGuardianMonitoringComparison() {
               return (
                 <div key={mode}>
                   <dt className="font-semibold text-muted-foreground">{mode}</dt>
-                  <dd>{cell.text} <a href={claim.sourceUrl} className={linkStyle}>Source<span className="sr-only"> for {mode}: {question}</span></a></dd>
+                  <dd>{cell.text} <a data-atlas-citation href={claim.sourceUrl} className={linkStyle}>Source<span className="sr-only"> for {mode}: {question}</span></a></dd>
                 </div>
               );
             })}

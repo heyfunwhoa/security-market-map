@@ -1,3 +1,4 @@
+import { archivedCopyUrl } from "@/lib/source-archive";
 import { claimFirm } from "@/lib/claim-firm";
 import Link from "next/link";
 import { correctionUrl } from "@/lib/corrections";
@@ -65,7 +66,7 @@ function ClaimSource({ claim }: { claim: Claim }) {
   const source = sourceById(claim.sourceId);
   return (
     <div className="mt-3 text-sm">
-      <a
+      <a data-atlas-citation
         href={claim.sourceUrl}
         className="inline-block font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
@@ -97,6 +98,13 @@ function ClaimSource({ claim }: { claim: Claim }) {
               <dd className="inline">{formatDate(source.retrievedAt)}</dd>
             </div>
           </dl>
+          <a
+            href={archivedCopyUrl(claim.sourceUrl, source.retrievedAt)}
+            className="mt-2 inline-flex min-h-11 items-center text-xs text-primary underline underline-offset-4"
+          >
+            Archived copy (Internet Archive, nearest to {formatDate(source.retrievedAt)})
+            <span className="sr-only">. May differ slightly from the page we read.</span>
+          </a>
           {source.excerpt ? (
             <figure className="mt-2 border-l-2 border-border pl-2">
               <figcaption className="text-xs font-medium">Registry summary of this source (paraphrased; the claim above may cite a different passage)</figcaption>

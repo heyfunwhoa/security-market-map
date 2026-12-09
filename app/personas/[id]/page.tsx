@@ -360,7 +360,7 @@ export default async function PersonaPage({ params }: { params: Promise<{ id: st
               const source = sourceById.get(sid);
               return source ? (
                 <li key={sid}>
-                  <a href={source.url} className={linkClass} rel="noreferrer">
+                  <a data-atlas-citation href={source.url} className={linkClass} rel="noreferrer">
                     {source.title}
                   </a>
                   <span className="text-muted-foreground"> · {source.publisher}</span>
