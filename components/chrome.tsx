@@ -1,5 +1,6 @@
 "use client";
 
+import { SavedCount } from "@/components/saved-count";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
@@ -122,6 +123,7 @@ export function SiteHeader({ asOf, profileComparisons }: { asOf: string; profile
         </NavigationMenu>
         <div className="flex shrink-0 items-center gap-2">
           <div className="hidden xl:block"><ThemeChoice /></div>
+          <SavedCount className="hidden sm:inline-flex" />
           <SearchCommand />
           <Sheet>
             <SheetTrigger className={`${navLinkClass} gap-2 border border-border lg:hidden`}>

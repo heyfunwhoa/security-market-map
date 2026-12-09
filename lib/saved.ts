@@ -14,6 +14,8 @@ export type SavedItem = {
   href: string;
   name: string;
   savedAt: string;
+  /** The map's as-of date when the page was saved, so a shared link can say how fresh it was. */
+  asOf?: string;
 };
 
 export const SAVED_STORAGE_KEY = "stack-atlas:saved:v1";
@@ -37,7 +39,8 @@ function isSavedItem(value: unknown): value is SavedItem {
     item.href.startsWith("/") &&
     !item.href.startsWith("//") &&
     typeof item.name === "string" &&
-    typeof item.savedAt === "string"
+    typeof item.savedAt === "string" &&
+    (item.asOf === undefined || typeof item.asOf === "string")
   );
 }
 

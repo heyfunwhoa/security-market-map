@@ -24,27 +24,57 @@ export const WHATS_NEW_KIND_LABEL: Record<WhatsNewKind, string> = {
   claim: "Claim checked",
 };
 
+/** Vendors an item is about, for the one-item-per-vendor rule. Category claims and incidents have none. */
+export function itemVendorIds(item: WhatsNewItem, productVendor: (productId: string) => string | undefined): string[] {
+  if (item.claim?.subjectType === "vendor") return [item.claim.subjectId];
+  if (item.claim?.subjectType === "product") {
+    const vendorId = productVendor(item.claim.subjectId);
+    return vendorId ? [vendorId] : [];
+  }
+  if (item.deal) return [item.deal.acquirer.vendorId, item.deal.target.vendorId].filter((id): id is string => Boolean(id));
+  return [];
+}
+
 export function whatsNew(
   input: { incidents: readonly FeedIncident[]; deals: readonly Deal[]; claims: readonly Claim[] },
-  { perKind = 3, limit = 9 }: { perKind?: number; limit?: number } = {},
+  {
+    perKind = 3,
+    limit = 9,
+    productVendor = () => undefined,
+  }: { perKind?: number; limit?: number; productVendor?: (productId: string) => string | undefined } = {},
 ): WhatsNewItem[] {
-  const newest = <T,>(items: T[], date: (item: T) => string, id: (item: T) => string) =>
-    items.filter((item) => date(item)).sort((a, b) => date(b).localeCompare(date(a)) || id(a).localeCompare(id(b))).slice(0, perKind);
+  const byDate = <T,>(items: T[], date: (item: T) => string, id: (item: T) => string) =>
+    items.filter((item) => date(item)).sort((a, b) => date(b).localeCompare(date(a)) || id(a).localeCompare(id(b)));
 
-  const incidents = newest([...input.incidents], (item) => item.incident.disclosedOn, (item) => item.slug).map<WhatsNewItem>((incident) => ({
-    key: `incident-${incident.slug}`, kind: "incident", date: incident.incident.disclosedOn, incident,
-  }));
-  const deals = newest([...input.deals], (deal) => deal.sortDate, (deal) => deal.id).map<WhatsNewItem>((deal) => ({
-    key: `deal-${deal.id}`, kind: "deal", date: deal.sortDate, deal,
-  }));
-  const claims = newest(
-    input.claims.filter((claim) => claim.verificationStatus !== "superseded"),
-    (claim) => claim.lastCheckedAt,
-    (claim) => claim.id,
-  ).map<WhatsNewItem>((claim) => ({ key: `claim-${claim.id}`, kind: "claim", date: claim.lastCheckedAt, claim }));
+  const candidates: WhatsNewItem[] = [
+    ...byDate([...input.incidents], (item) => item.incident.disclosedOn, (item) => item.slug).map<WhatsNewItem>((incident) => ({
+      key: `incident-${incident.slug}`, kind: "incident", date: incident.incident.disclosedOn, incident,
+    })),
+    ...byDate([...input.deals], (deal) => deal.sortDate, (deal) => deal.id).map<WhatsNewItem>((deal) => ({
+      key: `deal-${deal.id}`, kind: "deal", date: deal.sortDate, deal,
+    })),
+    ...byDate(
+      input.claims.filter((claim) => claim.verificationStatus !== "superseded"),
+      (claim) => claim.lastCheckedAt,
+      (claim) => claim.id,
+    ).map<WhatsNewItem>((claim) => ({ key: `claim-${claim.id}`, kind: "claim", date: claim.lastCheckedAt, claim })),
+  ];
 
   const kindOrder: Record<WhatsNewKind, number> = { incident: 0, deal: 1, claim: 2 };
-  return [...incidents, ...deals, ...claims]
-    .sort((a, b) => b.date.slice(0, 10).localeCompare(a.date.slice(0, 10)) || kindOrder[a.kind] - kindOrder[b.kind] || a.key.localeCompare(b.key))
-    .slice(0, limit);
+  candidates.sort((a, b) => b.date.slice(0, 10).localeCompare(a.date.slice(0, 10)) || kindOrder[a.kind] - kindOrder[b.kind] || a.key.localeCompare(b.key));
+
+  // Walk newest first: keep at most perKind of each kind and one item per vendor.
+  const perKindCount: Record<WhatsNewKind, number> = { incident: 0, deal: 0, claim: 0 };
+  const seenVendors = new Set<string>();
+  const result: WhatsNewItem[] = [];
+  for (const item of candidates) {
+    if (result.length >= limit) break;
+    if (perKindCount[item.kind] >= perKind) continue;
+    const vendors = itemVendorIds(item, productVendor);
+    if (vendors.some((id) => seenVendors.has(id))) continue;
+    vendors.forEach((id) => seenVendors.add(id));
+    perKindCount[item.kind] += 1;
+    result.push(item);
+  }
+  return result;
 }
