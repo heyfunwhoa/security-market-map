@@ -16,15 +16,15 @@ SACR groupings are an attributed reference lens, not category definitions. Shari
 
 Seven of the 28 were acquired. Ownership and dates come from the acquirer's own release or SEC filing. Prices are recorded only where one of those sources states them.
 
-| Target        | Acquirer     | Announced              | Closed     | Price (source)                                            |
-| ------------- | ------------ | ---------------------- | ---------- | --------------------------------------------------------- |
-| SGNL          | CrowdStrike  | 2026-01-08             | 2026-02-20 | $627.9M cash, net (CrowdStrike 10-Q)                      |
-| Pangea        | CrowdStrike  | 2025-09-16             | 2025-09-26 | $212.1M cash, net (CrowdStrike 10-Q)                      |
-| CalypsoAI     | F5           | 2025-09-11             | 2025-09-29 | $180M (F5 release)                                        |
-| TrojAI        | A10 Networks | announced as completed | 2026-06-15 | Not adopted. A 10-Q states one but was not loaded in full |
-| Virtue AI     | Fortinet     | announced as completed | 2026-08-17 | Not disclosed                                             |
-| Guardrails AI | Harvey       | announced              | 2026-09-09 | Not disclosed                                             |
-| runZero       | Dragos       | announced as completed | 2026-09-21 | Not disclosed                                             |
+| Target        | Acquirer     | Announced              | Closed     | Price (source)                                                  |
+| ------------- | ------------ | ---------------------- | ---------- | --------------------------------------------------------------- |
+| SGNL          | CrowdStrike  | 2026-01-08             | 2026-02-20 | $627.9M cash, net (CrowdStrike 10-Q)                            |
+| Pangea        | CrowdStrike  | 2025-09-16             | 2025-09-26 | $212.1M cash, net (CrowdStrike 10-Q)                            |
+| CalypsoAI     | F5           | 2025-09-11             | 2025-09-29 | $180M (F5 release)                                              |
+| TrojAI        | A10 Networks | announced as completed | 2026-06-15 | $34.1M cash + $5.0M stock (A10 10-Q, quarter ended 30 Sep 2026) |
+| Virtue AI     | Fortinet     | announced as completed | 2026-08-17 | Not disclosed                                                   |
+| Guardrails AI | Harvey       | announced              | 2026-09-09 | Not disclosed                                                   |
+| runZero       | Dragos       | announced as completed | 2026-09-21 | Not disclosed                                                   |
 
 The vendors' own sites reflect this:
 
@@ -60,10 +60,24 @@ Each vendor's homepage (or named product page) was loaded on 2026-12-09, and eac
 - Homepage dashboards, which are illustrations.
 - Funding rounds seen only in search results.
 
+## Follow-up checks (2026-12-09)
+
+- **TrojAI price:** A10's 10-Q for the quarter ended 30 Sep 2026 gives $34.1M in cash and $5.0M in stock. The June-quarter 10-Q had $34.7M in cash; the later figure is used.
+- **Packaging after acquisition:**
+  - SGNL: sgnl.ai serves CrowdStrike Falcon Next-Gen Identity Security; no standalone page found.
+  - Pangea: CrowdStrike's flagship AIDR product is now Falcon Guardian. That page doesn't name Pangea.
+  - TrojAI: still sold as "TrojAI by A10 Networks".
+  - Virtue AI: virtueai.com serves Fortinet's FortiAIGate page.
+  - runZero: still sold standalone (Community free up to 100 assets; Platform from $5,000).
+- **Low-confidence claims rechecked:**
+  - ObserveID NHI: the guide page's product section now loads, so the claim was rewritten from the page body and raised to medium.
+  - Nagomi: the claim now cites the platform page and was raised to medium.
+- **Left low on purpose:** Unosecur's MCP Gateway (no product page found), P0 agent inventory, the Linx MCP gateway, Reco's SaaS lines and two Hush claims. Their pages still say little.
+
 ## Unknowns
 
-- **Packaging after an acquisition:** whether SGNL, Pangea, TrojAI, Virtue AI and runZero are still sold under their own names.
 - **Gateway enforcement:** which agent frameworks and MCP clients each gateway fronts (Pomerium, Obot, Turbo MCP, Lunar, aizome, WhiteMatter), and whether enforcement requires routing all traffic through it.
 - **mcp.run:** the operating company isn't named on the homepage.
 - **Guardrails AI:** whether the open-source framework and Hub stay maintained under Harvey.
 - **Picus:** whether its three products (BAS, APV, EXV) are licensed separately.
+- **Review status:** vendor records have no reviewed state, and vendor-sourced claims can't be Verified. A person's review is still the gate.
