@@ -11,7 +11,15 @@ Every Monday a GitHub Actions job (`.github/workflows/source-recheck.yml`) loads
 | Redirected | The URL now lands on a different page | Update the URL if the new page is the same document |
 | Could not check | 401/403/429/5xx or a timeout. Many analyst and vendor sites block automated visits | Check by hand when the source matters |
 
+| Internet Archive copies | How many sources have a Wayback Machine copy within a year of when we retrieved them, and which ones the job asked the archive to save this week | Nothing, unless the archive keeps refusing a source you rely on; then save a copy by hand or with Perma.cc |
+
 Lists put the most-cited sources first. A flag means a person should re-read the page; it never means a claim is wrong, and nothing changes status automatically.
+
+## Archived copies
+
+Every cited source shows an **Archived copy** link (in a claim's Source details and on the Sources page). It opens the Internet Archive's saved copy **nearest to the date we retrieved the source**. Nothing is stored in the catalog; the Wayback Machine resolves the date. The nearest copy can be before or after that date, so it may differ slightly from the page we read.
+
+Each week the job asks the archive to save up to 25 sources that have no copy within a year of their retrieval date, most-cited first. Anonymous saves are rate-limited, so the backlog clears over several weeks. Some sites refuse archiving; those are listed in the issue.
 
 ## What it cannot tell
 

@@ -1,3 +1,4 @@
+import { archivedCopyUrl } from "@/lib/source-archive";
 import Link from "next/link";
 import { ClaimList } from "@/components/claims";
 import { PageIntro, StatusPill } from "@/components/chrome";
@@ -86,7 +87,10 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
                     <p className="mt-1 text-xs text-muted-foreground">
                       {source.author ?? "Author not recorded"}
                       {source.publishedAt ? ` · published ${formatDate(source.publishedAt)}` : ""}
-                      {` · accessed ${formatDate(source.retrievedAt)}`}
+                      {` · accessed ${formatDate(source.retrievedAt)} · `}
+                      <a className="text-primary underline underline-offset-4" href={archivedCopyUrl(source.url, source.retrievedAt)}>
+                        archived copy<span className="sr-only"> of {source.title} (Internet Archive, nearest to the access date)</span>
+                      </a>
                     </p>
                     <p className="mt-1 text-muted-foreground [overflow-wrap:anywhere]">{source.excerpt}</p>
                     <p className="mt-2 text-xs text-muted-foreground sm:hidden">{sourceTypeLabel(source.sourceType)} · {source.volatility} volatility</p>

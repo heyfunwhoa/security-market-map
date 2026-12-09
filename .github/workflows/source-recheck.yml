@@ -1,8 +1,9 @@
 name: Weekly source recheck
 
 # Every Monday, load every catalog source and post what needs a person to one rolling issue
-# labelled "source-recheck" (docs/source-recheck.md). Read-only for the repository: it never
-# edits data or opens pull requests. Free on standard runners because the repository is public.
+# labelled "source-recheck", then ask the Internet Archive to save copies of sources that have none
+# (docs/source-recheck.md). Read-only for the repository: it never edits data or opens pull requests.
+# Free on standard runners because the repository is public.
 on:
   schedule:
     - cron: "23 13 * * 1"
@@ -19,7 +20,7 @@ concurrency:
 jobs:
   recheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -31,8 +32,14 @@ jobs:
         run: SOURCE_LIST_OUT="$RUNNER_TEMP/sources.json" npx vitest run lib/source-recheck.test.ts
       - name: Check every source
         run: node --experimental-strip-types scripts/recheck-sources.ts "$RUNNER_TEMP/sources.json" "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/full.md"
+      - name: Save missing Internet Archive copies
+        # Archive problems must not stop the weekly issue update.
+        continue-on-error: true
+        env:
+          ARCHIVE_LIMIT: "25"
+        run: node --experimental-strip-types scripts/archive-sources.ts "$RUNNER_TEMP/sources.json" "$RUNNER_TEMP/report.md"
       - name: Full report in the run summary
-        run: cat "$RUNNER_TEMP/full.md" >> "$GITHUB_STEP_SUMMARY"
+        run: cat "$RUNNER_TEMP/full.md" "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Update the source-recheck issue
         env:
           GH_TOKEN: ${{ github.token }}

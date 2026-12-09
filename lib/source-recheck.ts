@@ -16,6 +16,8 @@ export type SourceToCheck = {
   /** How many claims cite this source, so the report can list the most-used first. */
   claimCount: number;
   stale: boolean;
+  /** When we retrieved the source, for the archive's nearest-copy lookup. */
+  retrievedAt?: string;
 };
 
 export type CheckResult =

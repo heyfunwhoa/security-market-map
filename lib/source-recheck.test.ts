@@ -77,6 +77,7 @@ describe("weekly source recheck", () => {
         excerpt: [existing?.excerpt, item.excerpt].filter(Boolean).join(" "),
         claimCount,
         stale: (existing?.stale ?? false) || isSourceStale(item, catalog.asOf),
+        retrievedAt: [existing?.retrievedAt, item.retrievedAt].filter((date): date is string => Boolean(date)).sort()[0],
       });
     }
     const list = [...byUrl.values()];
