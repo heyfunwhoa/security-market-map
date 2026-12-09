@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PREP_SEAT_IDS, prepSeats, prepView } from "./prep";
+import { PREP_NUMBERS_SHOWN, PREP_SEAT_IDS, prepSeats, prepView } from "./prep";
 
 describe("prep for a call", () => {
   it("resolves every picker seat to a full prep view built from existing records", () => {
@@ -27,6 +27,18 @@ describe("prep for a call", () => {
     const firstIn = team.findIndex((link) => link.direction === "in");
     if (firstIn !== -1) expect(team.slice(firstIn).every((link) => link.direction === "in")).toBe(true);
     for (const link of team) expect(link.edge.evidence).toBeTruthy();
+  });
+
+  it("brings at most three numbers per seat, independent research first, each with its source", () => {
+    for (const id of PREP_SEAT_IDS) {
+      const numbers = prepView(id)!.numbers;
+      expect(numbers.length, id).toBeLessThanOrEqual(PREP_NUMBERS_SHOWN);
+      const firstVendor = numbers.findIndex(({ stat }) => stat.vendorRun);
+      if (firstVendor !== -1) expect(numbers.slice(firstVendor).every(({ stat }) => stat.vendorRun), id).toBe(true);
+      for (const { stat, source } of numbers) expect(source.id).toBe(stat.sourceId);
+    }
+    // Pins which picker seats have numbers, so a gap filled or a stat lost shows up. Platform has none yet.
+    expect(PREP_SEAT_IDS.filter((id) => prepView(id)!.numbers.length > 0)).toEqual(["identity-security", "ciso", "appsec", "cloud-sec", "soc-lead", "data-security", "grc-owner"]);
   });
 
   it("returns nothing for an unknown seat", () => {

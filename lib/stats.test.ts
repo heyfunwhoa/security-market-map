@@ -17,6 +17,15 @@ describe("key numbers", () => {
     }
   });
 
+  it("marks research a source describes as vendor-run, sponsored or commissioned", () => {
+    for (const stat of stats) {
+      const excerpt = sourceById(stat.sourceId)?.excerpt ?? "";
+      if (/vendor-run|vendor survey|vendor analysis|vendor report|sponsor|commissioned/i.test(excerpt)) {
+        expect(stat.vendorRun, `${stat.id}: source says vendor-run research`).toBe(true);
+      }
+    }
+  });
+
   it("only tags seats and categories that exist", () => {
     const categoryIds = new Set(catalog.categories.map((category) => category.id));
     for (const stat of stats) {
