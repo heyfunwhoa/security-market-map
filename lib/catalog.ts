@@ -383,6 +383,7 @@ import {
   cloudCorpAnalystClaims,
 } from "./data/cloud-corp-analyst";
 import { standardsSources, standardsClaims } from "./data/standards";
+import { agentIdentityStandardsSources, agentIdentityStandardsClaims } from "./data/agent-identity-standards-2026-12";
 import {
   appsecAnalystSources,
   appsecAnalystClaims,
@@ -482,6 +483,7 @@ function parseCatalog(): Catalog {
       ...secopsDataAnalystClaims,
       ...cloudCorpAnalystClaims,
       ...standardsClaims,
+      ...agentIdentityStandardsClaims,
       ...secopsWorkflowEvidence.claims,
       ...aiAgentMarketClaims,
       ...observabilityClaims,
@@ -676,6 +678,7 @@ function parseCatalog(): Catalog {
         ...secopsDataAnalystSources,
         ...cloudCorpAnalystSources,
         ...standardsSources,
+        ...agentIdentityStandardsSources,
         ...emailSecuritySources,
         ...secopsWorkflowEvidence.sources,
         ...secopsProfileSources,

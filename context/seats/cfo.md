@@ -48,6 +48,7 @@ _None recorded._
 ## Buying triggers
 
 - The annual risk register or risk appetite review, or a cyber insurance renewal, puts cyber or AI risk in front of the board. — hypothesis
+- The SIEM contract renews, ingest costs jump, or the team plans a move to a new SIEM or data lake. — hypothesis
 
 ## Not a fit when
 

@@ -59,5 +59,7 @@ A provider watches alerts and responds under a contract. The technology may be t
 - No overnight coverage
 - An EDR renewal that adds a service
 - The MDR provider misses an incident or can't cover cloud and identity.
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted.
+- Senior analysts leave, or the SOC can't fill open roles.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

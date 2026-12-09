@@ -57,5 +57,6 @@ _None recorded._
 
 - A patch SLA that does not say what else is in scope
 - A platform pitch that renames the scanner
+- A VPN, firewall, or other edge device the company runs is being actively exploited.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._
