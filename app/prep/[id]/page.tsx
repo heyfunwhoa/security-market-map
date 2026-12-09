@@ -46,7 +46,7 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
   if (!(PREP_SEAT_IDS as readonly string[]).includes(id)) notFound();
   const view = prepView(id);
   if (!view) notFound();
-  const { seat, profile, domain, questions, useCases, productCount, qualification, objections, team } = view;
+  const { seat, profile, domain, questions, useCases, productCount, qualification, objections, team, numbers } = view;
   const seatHref = (seatId: string) => ((PREP_SEAT_IDS as readonly string[]).includes(seatId) ? `/prep/${seatId}` : `/personas/${seatId}`);
   const TEAM_SHOWN = 6;
   const publisher = (sourceId: string) => sourceById(sourceId)?.publisher ?? sourceId;
@@ -116,6 +116,35 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
               ))}
             </ul>
           </section>
+
+          {numbers.length > 0 && (
+            <section className="mt-8" aria-labelledby="prep-numbers">
+              <h2 id="prep-numbers" className={h2}>Numbers to bring</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Each figure is checked against its source. Quote it with who produced it and the year.
+              </p>
+              <ul className="mt-3 space-y-2">
+                {numbers.map(({ stat, source, recheckDue }) => (
+                  <li key={stat.id} className={`${card} text-sm`}>
+                    <p>
+                      <span className="font-semibold">{stat.figure}</span>: {stat.measures}
+                      {stat.change ? `. ${stat.change}.` : "."}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {stat.by} · {stat.period}
+                      {stat.vendorRun ? " · Vendor research" : ""}
+                      {recheckDue ? " · Source due for a recheck" : ""}
+                      {" · "}
+                      <a href={source.url} className="text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                        {source.publisher === stat.by ? "Source" : `Source: ${source.publisher}`}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section className="mt-8" aria-labelledby="prep-team">
             <h2 id="prep-team" className={h2}>Who else is in the deal</h2>
