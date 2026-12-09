@@ -73,7 +73,7 @@ export function prepView(seatId: string) {
 export function prepNumbers(seatId: string) {
   const oldestYear = Number(catalog.asOf.slice(0, 4)) - PREP_STAT_MAX_AGE_YEARS;
   return stats
-    .filter((stat) => stat.seatIds.includes(seatId) && stat.year >= oldestYear)
+    .filter((stat) => stat.seatIds.includes(seatId) && stat.year >= oldestYear && stat.verification.status !== "disputed")
     .flatMap((stat) => {
       const source = sourceById(stat.sourceId);
       return source ? [{ stat, source, recheckDue: isSourceStale(source, catalog.asOf) }] : [];
