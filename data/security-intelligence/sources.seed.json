@@ -1228,5 +1228,15 @@
     "lastReviewedOn": "2026-12-06",
     "cadence": "event_driven",
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+  },
+  {
+    "id": "source:apify-preliminary-report-2026",
+    "publisher": "Apify",
+    "type": "company_incident_report",
+    "url": "https://trust.apify.com/resources?s=ief8itmfzyi5m4pst51sd&name=preliminary-report-security-incident-11-/-26",
+    "publishedOn": "2026-11-20",
+    "lastReviewedOn": "2026-12-09",
+    "cadence": "event_driven",
+    "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   }
 ]

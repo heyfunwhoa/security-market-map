@@ -876,14 +876,16 @@
       "kind": "breach",
       "disclosedOn": "2026-11-12",
       "occurredOn": null,
-      "summary": "Apify says that on 9 and 10 November 2026 an unauthorized party used a compromised credential to obtain several account credentials and access related Apify accounts. It detected the activity on 11 November, cut off access, rotated internal secrets and service credentials, revoked some OAuth connections including GitHub, and notified affected customers and authorities.",
+      "summary": "Apify says that on 9 and 10 November 2026 an unauthorized party used a compromised credential to obtain several account credentials and access related Apify accounts. Its preliminary report of 20 November says the attacker started with working Apify API tokens, including a staff member's higher-privileged token, used a previously unknown vulnerability in one of Apify's networking services to enter its internal network, and took sessions, including higher-privileged staff sessions, from an internal cache to read account records in bulk through internal admin tools. It read customer account records, sessions and API tokens, and some stored data for a small subset of accounts; for accounts whose full records were read, this included the salted bcrypt password hash, 2FA secret and recovery codes, and the last four card digits, expiry and cardholder name. GitHub connection tokens were also in the cache. Apify says the network path closed on 10 November when it tightened network rules while fixing an unrelated reported vulnerability; it detected the activity on 11 November, then ended all sessions, rotated affected tokens, proxy passwords and internal secrets, revoked GitHub connections and rotated OAuth credentials, and notified affected customers, the Czech cybersecurity and data protection authorities and the police.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas"
       ],
       "uncertaintyNotes": [
-        "Root cause and the origin of the first credential are not yet published; Apify promised a preliminary report by 20 November, not found as of 21 November.",
-        "Token rotation and 2FA-reset details come from a customer notice seen by BleepingComputer, not Apify's public page."
+        "How the attacker obtained the first working API tokens, including the staff token, is not published; Apify says a full report with the root cause will follow.",
+        "Apify's 20 November report is preliminary and says details may change; it does not name the networking-service vulnerability.",
+        "Apify does not say how many accounts were affected, and says it does not know who is behind the incident.",
+        "BleepingComputer first reported the token rotation and 2FA resets from a customer notice; Apify's preliminary report now confirms both."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -901,6 +903,14 @@
           "type": "news",
           "url": "https://bleepingcomputer.com/news/security/apify-rotates-api-tokens-prompts-2fa-resets-after-breach",
           "publishedOn": "2026-11-12",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:apify-preliminary-report-2026",
+          "publisher": "Apify",
+          "type": "company_incident_report",
+          "url": "https://trust.apify.com/resources?s=ief8itmfzyi5m4pst51sd&name=preliminary-report-security-incident-11-/-26",
+          "publishedOn": "2026-11-20",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
       ],
