@@ -311,46 +311,57 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Inventory",
       summary:
-        "Asset Intelligence keeps a continuous inventory of endpoints and the software on them.",
+        "A Collector scheduled through MDM scans each endpoint for installed software, AI tools, extensions, packages and MCP servers, and leaves nothing running between scans.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-glow-modules"],
+      claimIds: ["claim-ae-glow-inventory-2026-12", "claim-ae-glow-deploy-2026-12"],
       check:
-        "Confirm whether the inventory itemizes AI agents, MCP servers, skills and extensions, or only applications.",
+        "Install an MCP server and a skill on a test device and see how long it takes to appear at your chosen scan schedule.",
       boundary:
-        "A software inventory does not establish that individual AI components are listed.",
+        "A scheduled scan is periodic. Live discovery between scans needs the hooks, the browser extension or the optional Glow Agent.",
     },
     {
       title: "Decide",
       summary:
-        "Glow's context and reasoning engine decides whether software is allowed to stay on the endpoint or should be removed.",
-      capabilityIds: [],
-      claimIds: ["claim-ae-glow-reasoning"],
+        "Hooks in Claude Code, Cursor and Codex evaluate each agent action before it executes; rules are decided on the device and hold offline.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-ae-glow-hooks-2026-12"],
       check:
-        "Install an unapproved AI tool on a test device and time how long until Glow flags or removes it.",
+        "Run a destructive shell command and an MCP write call through a hooked agent and time the verdict.",
       boundary:
-        "This decides whether software may be installed or run. It is not a per-action decision inside a running agent.",
+        "Hooks cover agents that expose them. Glow publishes no latency figure, and coverage for agents without hooks is not described.",
     },
     {
       title: "Control",
       summary:
-        "Software Control applies policy and remediation to what runs, and Safe AI Adoption steers employees from shadow AI to managed tools.",
+        "Allow, block, steer the agent to an approved alternative or ask a person to approve. Separately, policy decides which AI tools, MCP servers, skills and software may install or run.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: ["claim-ae-glow-modules"],
+      claimIds: ["claim-ae-glow-hooks-2026-12", "claim-ae-glow-modules-2026-12", "claim-ae-glow-reasoning"],
       check:
-        "Ask whether any control acts on an individual agent action, or only on which tools are allowed.",
+        "Ask which controls need the optional Glow Agent and which work with only the Collector, hooks and browser extension.",
       boundary:
-        "No recorded source describes blocking an agent action before it runs.",
+        "Glow's AWS listing calls the product agentless; its platform FAQ says install and run control uses the optional Glow Agent.",
     },
     {
-      title: "Read usage",
+      title: "Record",
       summary:
-        "An Anthropic integration reads Claude Enterprise usage, analytics and compliance activity through an API key and reconstructs Claude Code managed settings.",
+        "Every prompt, response and tool call is recorded with secrets masked and tied to a named user, and alerts go to a SIEM or SOAR with the session attached. A separate Anthropic integration reads Claude Enterprise usage through an API key.",
       capabilityIds: ["cap-agent-action-audit"],
-      claimIds: ["claim-ae-glow-anthropic"],
+      claimIds: ["claim-ae-glow-audit-2026-12", "claim-ae-glow-anthropic"],
       check:
-        "Confirm which other AI vendors have similar integrations and how often data is pulled.",
+        "Confirm transcript retention, who can open transcripts, and the webhook payload your SIEM receives.",
       boundary:
-        "This is a read-only API integration, not an endpoint hook, and it describes no blocking.",
+        "Retention is not published. The Anthropic integration is read-only and describes no blocking.",
+    },
+    {
+      title: "Tune",
+      summary:
+        "Glowy turns a plain-English request into a scoped rule and backtests it on past sessions; every rule starts in audit mode.",
+      capabilityIds: ["cap-agent-policy-learning"],
+      claimIds: ["claim-ae-glow-rules-2026-12"],
+      check:
+        "Write one rule in plain English, review the backtest, then measure false positives before leaving audit mode.",
+      boundary:
+        "Vendor description only; no customer data on how long rules stay in audit mode.",
     },
   ],
   "bold-endpoint": [
