@@ -43,7 +43,7 @@ From 7 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - SentinelOne: Homepage retrieved 26 Oct 2026 describes endpoint and identity protection in one agent, and says the platform detects, contains, and responds. That detection sentence is not an endpoint-only cell and not an ITDR cell.
 - AuthMind: AuthMind markets identity observability: correlating access-path activity of human, non-human and AI agent identities across cloud, SaaS and on-premises.
 - SpyCloud: SpyCloud connects recovered breach and infostealer data to customer watchlists for investigation.
-- Permiso Security: Identity threat detection and response vendor, now part of Okta. The Permiso homepage describes a Universal Identity Graph linking human, non-human and AI identities to their credentials and runtime actions across cloud, SaaS and on-premises, sold as Discover (inventory), Protect (posture) and Defend (detection). Okta announced the acquisition on 30 Jul 2026 and closed it on 26 Aug 2026.
+- Permiso Security: Identity threat detection and response vendor, now part of Okta and branded "Permiso by Okta" on its product pages. The Universal Identity Graph links human, non-human and AI identities to their credentials and runtime actions. Named lines: Discover (free identity inventory), Protect (posture), Defend (ITDR), a Risk Score Engine, AI Security (agent discovery, runtime attribution and kill switches) and SandyClaw (sandbox for agent skills). Okta announced the acquisition on 30 Jul 2026 and closed it on 26 Aug 2026.
 
 ## Vendors (adjacent)
 
