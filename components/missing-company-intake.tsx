@@ -1,3 +1,5 @@
+import { vendorAdditionUrl } from "@/lib/corrections";
+
 /**
  * Public research intake only. No catalog writes, analytics, or search-query forwarding.
  * The reader explicitly opens a GitHub issue draft and submits public information there.
@@ -10,7 +12,7 @@ export function MissingCompanyIntake() {
         Suggest an addition with the company name and a public source. New entries are researched and reviewed before they appear in Stack Atlas.
       </p>
       <a
-        href="https://github.com/heyfunwhoa/security-market-map/issues/new?template=vendor-addition.yml"
+        href={vendorAdditionUrl()}
         referrerPolicy="no-referrer"
         className="mt-3 inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
