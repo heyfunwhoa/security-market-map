@@ -158,28 +158,6 @@ export default function HomePage() {
 
       <HomePrep featured={featured} />
 
-      <section className="mt-14 rounded-xl border border-border bg-card p-5" aria-labelledby="evidence-heading">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <h2 id="evidence-heading" className="text-lg font-semibold">{totalClaims} claims, each labelled</h2>
-          <div role="img" aria-label={breakdown.map((item) => `${item.count} ${item.label}`).join(", ")} className="flex h-2.5 min-w-48 flex-1 overflow-hidden rounded-full bg-muted">
-            {breakdown.map((item) => (
-              <span key={item.label} className={FAMILY_BAR[TRUST_FAMILIES[item.label]]} style={{ width: `${(item.count / totalClaims) * 100}%` }} />
-            ))}
-          </div>
-        </div>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          {breakdown.map((item) => `${item.count} ${item.label}`).join(" · ")}. As of {formatDate(catalog.asOf)}. Not a ranking, and Unknown stays Unknown.
-        </p>
-        <p className="mt-1 text-sm leading-6 text-muted-foreground">
-          {unsourcedProducts.length} products have no capability claim yet, {queue.length} claims are waiting for review, and {stale.length} sources are past their recrawl window.
-        </p>
-        <div className="mt-2 flex flex-wrap gap-x-5 text-sm">
-          <Link href="/methodology" className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">How to read this map</Link>
-          <Link href="/sources?view=review" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Open the source ledger</Link>
-          <Link href="/learn" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Glossary</Link>
-        </div>
-      </section>
-
       <section className="mt-14" aria-labelledby="whats-new-heading">
         <h2 id="whats-new-heading" tabIndex={-1} className="scroll-mt-24 text-3xl tracking-tight focus-visible:outline-2 focus-visible:outline-ring">What&apos;s new</h2>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -230,6 +208,28 @@ export default function HomePage() {
           <Link href="/deals" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">All {deals.length} deals ({openDeals.length} not closed)</Link>
           <Link href="/methodology#trust-labels" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">How claims are labelled</Link>
         </p>
+      </section>
+
+      <section className="mt-14 rounded-xl border border-border bg-card p-5" aria-labelledby="evidence-heading">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <h2 id="evidence-heading" className="text-lg font-semibold">{totalClaims} claims, each labelled</h2>
+          <div role="img" aria-label={breakdown.map((item) => `${item.count} ${item.label}`).join(", ")} className="flex h-2.5 min-w-48 flex-1 overflow-hidden rounded-full bg-muted">
+            {breakdown.map((item) => (
+              <span key={item.label} className={FAMILY_BAR[TRUST_FAMILIES[item.label]]} style={{ width: `${(item.count / totalClaims) * 100}%` }} />
+            ))}
+          </div>
+        </div>
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+          {breakdown.map((item) => `${item.count} ${item.label}`).join(" · ")}. As of {formatDate(catalog.asOf)}. Not a ranking, and Unknown stays Unknown.
+        </p>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+          {unsourcedProducts.length} products have no capability claim yet, {queue.length} claims are waiting for review, and {stale.length} sources are past their recrawl window.
+        </p>
+        <div className="mt-2 flex flex-wrap gap-x-5 text-sm">
+          <Link href="/methodology" className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">How to read this map</Link>
+          <Link href="/sources?view=review" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Open the source ledger</Link>
+          <Link href="/learn" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Glossary</Link>
+        </div>
       </section>
     </main>
   );
