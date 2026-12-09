@@ -7,6 +7,7 @@ export type TrustLabel =
   | "Verified"
   | "Sourced"
   | "Vendor said this"
+  | "Analyst said this"
   | "Needs review"
   | "Lead"
   | "Conflicting"
@@ -25,6 +26,7 @@ export const TRUST_LABELS: Record<string, TrustLabel> = {
   observed: "Sourced",
   vendor_published: "Vendor said this",
   vendor_reported: "Vendor said this",
+  analyst_published: "Analyst said this",
   needs_review: "Needs review",
   unverified: "Needs review",
   research_candidate: "Lead",
@@ -47,6 +49,7 @@ export const TRUST_FAMILIES: Record<TrustLabel, TrustFamily> = {
   Verified: "Checked",
   Sourced: "Has a source",
   "Vendor said this": "Has a source",
+  "Analyst said this": "Has a source",
   "Needs review": "Not settled",
   Lead: "Not settled",
   Conflicting: "Not settled",
@@ -58,6 +61,7 @@ export const TRUST_TONES: Record<TrustLabel, string> = {
   Verified: "border-emerald-700/25 bg-emerald-50 text-emerald-950 dark:border-emerald-400/30 dark:bg-emerald-950 dark:text-emerald-100",
   Sourced: "border-sky-700/50 bg-transparent text-sky-950 dark:border-sky-400/50 dark:text-sky-100",
   "Vendor said this": "border-sky-800/20 bg-sky-50 text-sky-950 dark:border-sky-400/30 dark:bg-sky-950 dark:text-sky-100",
+  "Analyst said this": "border-sky-800/40 bg-sky-100 text-sky-950 dark:border-sky-300/40 dark:bg-sky-900 dark:text-sky-50",
   "Needs review": "border-amber-800/25 bg-amber-50 text-amber-950 dark:border-amber-400/30 dark:bg-amber-950 dark:text-amber-100",
   Lead: "border-dashed border-amber-800/40 bg-transparent text-amber-950 dark:border-amber-400/40 dark:text-amber-100",
   // Red on purpose: disagreement between sources is the one "not settled" state that should stand out.
@@ -71,6 +75,7 @@ export const TRUST_MEANINGS: Record<TrustLabel, string> = {
   Verified: "Checked against an independent or primary public source.",
   Sourced: "Tied to a cited source, but not independently checked.",
   "Vendor said this": "The vendor published it. Dated, not independently tested.",
+  "Analyst said this": "A named analyst firm said it on a public page. One firm's view, dated and attributed, not independently checked. Paid report text and rankings are not copied.",
   "Needs review": "Has a source that a person still needs to check.",
   Lead: "An idea or tip with no source yet. Not treated as fact.",
   Conflicting: "Sources disagree. Both stay on the page.",

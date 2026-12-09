@@ -8,7 +8,7 @@ export function evidenceBasis(claim: Pick<Claim, "verificationStatus" | "sourceT
   if (claim.verificationStatus === "vendor_published") {
     return "Vendor published. Not independently tested.";
   }
-  if (claim.sourceType === "analyst") {
+  if (claim.verificationStatus === "analyst_published" || claim.sourceType === "analyst") {
     return "Taken from a public analyst page. Paid report text and rankings are not copied here.";
   }
   if (claim.verificationStatus === "conflicting") {
