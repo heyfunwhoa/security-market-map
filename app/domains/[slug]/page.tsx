@@ -14,7 +14,6 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AreaDiagram } from "@/components/area-diagram";
-import { FlowStrip } from "@/components/category-map";
 import { ClaimList } from "@/components/claims";
 import { CloudAppShortlist, DataSecurityShortlist } from "@/components/cloud-app-shortlist";
 import { domainStatusLabel } from "@/lib/domain-evidence";
@@ -65,27 +64,25 @@ function StandardDomainOverview({ domain, categories, products, claimCount, seen
             }))}
           />
         </div>
-        <div className="mt-6 grid gap-6">
+        <div className="mt-6 grid items-start gap-4 md:grid-cols-2">
           {categories.map((category) => (
-            <article key={category.id} className="rounded-xl border border-border bg-card p-4">
-              <h3 className="text-xl">
+            <article key={category.id} className="flex flex-col rounded-xl border border-border bg-card p-4">
+              <h3 className="text-lg leading-snug">
                 <Link href={`/categories/${category.slug}`} className="text-primary underline underline-offset-4">
                   {category.name}
                 </Link>
               </h3>
               <CoverageLine coverage={categoryCoverage(category.id)} kind="category" className="mt-1" />
-              <p className="mt-2 text-sm leading-6"><AnnotatedText text={category.definition} seen={seen} /></p>
-              <p className="mt-3 text-sm leading-6">
+              <p className="mt-2 text-sm leading-6">
                 <span className="font-semibold">Buyer question. </span>
                 {category.buyerQuestion}
               </p>
-              <details className="mt-4 rounded-lg border border-border p-3">
-                <summary className="min-h-11 cursor-pointer rounded-sm py-2 text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring">Show illustrative workflow</summary>
-                {category.flow ? (
-                  <FlowStrip flow={category.flow} />
-                ) : (
-                  <p className="mt-2 text-sm leading-6">{category.exampleWorkflow}</p>
-                )}
+              <details className="pt-3">
+                <summary className="min-h-11 cursor-pointer rounded-sm py-2 text-sm font-medium text-primary focus-visible:ring-2 focus-visible:ring-ring">What it is</summary>
+                <p className="mt-1 text-sm leading-6"><AnnotatedText text={category.definition} seen={seen} /></p>
+                <Link href={`/categories/${category.slug}#category-workflow`} className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">
+                  See how it works
+                </Link>
               </details>
             </article>
           ))}
