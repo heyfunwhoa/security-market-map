@@ -101,6 +101,17 @@ export const agenticEndpointVendors: Vendor[] = [
       "SACR places Glow in endpoint control and prevention zones 1 and 2; the Backslash post describing install-time blocking is competitor-authored.",
     ],
   }),
+  vendor({
+    id: "cato-networks",
+    slug: "cato-networks",
+    name: "Cato Networks",
+    website: "https://www.catonetworks.com/",
+    positioning: "SASE vendor. Network-edge budget. Acquired Aim Security on 3 Sep 2025 to add AI security (employee use of public AI apps, private AI apps and agents, and AI security posture) to the Cato SASE Cloud Platform. Added to the map for that deal; no product or capability claims are filled.",
+    primaryCategoryIds: ["network-edge"],
+    adjacentCategoryIds: ["ai-governance"],
+    identityScopes: ["not_an_identity_control"],
+    openQuestions: ["Which Aim capabilities ship inside the Cato SASE Cloud Platform today, and which still deploy separately?"],
+  }),
 ];
 
 type P = Omit<Product, "useCaseIds" | "identityScopes"> & { identityScopes?: Product["identityScopes"] };
@@ -186,6 +197,8 @@ export const agenticEndpointSources: Source[] = [
   { id: "src-ae-akamai-layerx-close", title: "Akamai — Completes acquisition of LayerX", url: "https://www.akamai.com/newsroom/press-release/akamai-completes-acquisition-of-secure-enterprise-browser-provider-layerx", canonicalUrl: "https://www.akamai.com/newsroom/press-release/akamai-completes-acquisition-of-secure-enterprise-browser-provider-layerx", publisher: "Akamai", sourceType: "press_release", publishedAt: "2026-07-02", retrievedAt: "2026-12-09", volatility: "stable", excerpt: "Akamai says it completed the LayerX acquisition on 2 Jul 2026. LayerX is now sold as Akamai Workforce Protector." },
   { id: "src-ae-veeam-securiti-agree", title: "Veeam — To acquire Securiti AI", url: "https://www.veeam.com/blog/veeam-to-acquire-securiti-ai.html", canonicalUrl: "https://www.veeam.com/blog/veeam-to-acquire-securiti-ai.html", publisher: "Veeam", sourceType: "vendor_marketing", publishedAt: "2025-10-21", retrievedAt: "2026-12-09", volatility: "stable", excerpt: "Veeam signs a definitive agreement to acquire Securiti AI (DSPM, privacy, governance and AI trust). An agreement, not the close." },
   { id: "src-ae-veeam-securiti-close", title: "Veeam — Completes acquisition of Securiti AI", url: "https://www.veeam.com/company/press-release/veeam-acquires-securiti-ai.html", canonicalUrl: "https://www.veeam.com/company/press-release/veeam-acquires-securiti-ai.html", publisher: "Veeam", sourceType: "press_release", publishedAt: "2025-12-11", retrievedAt: "2026-12-09", volatility: "stable", excerpt: "Veeam announces completion of its $1.725 billion acquisition of Securiti AI on 11 Dec 2025." },
+  { id: "src-ae-cato-aim", title: "Cato Networks — Acquires Aim Security to extend SASE leadership and secure enterprise AI transformation", url: "https://prnewswire.com/news-releases/cato-networks-acquires-aim-security-to-extend-sase-leadership-and-secure-enterprise-ai-transformation-302543642.html", canonicalUrl: "https://prnewswire.com/news-releases/cato-networks-acquires-aim-security-to-extend-sase-leadership-and-secure-enterprise-ai-transformation-302543642.html", publisher: "Cato Networks", sourceType: "press_release", publishedAt: "2025-09-03", retrievedAt: "2026-12-09", volatility: "stable", excerpt: "Cato says it acquired Aim Security, an AI security company covering employee use of public AI apps, private AI apps and agents, and AI security posture. No price stated; a press report puts it at $350 million, which this record does not adopt." },
+  { id: "src-ae-calcalist-genie", title: "Calcalist — Cyber unicorn Cyera acquires five-month-old startup Genie Security in $50 million deal", url: "https://www.calcalistech.com/ctechnews/article/hke7g7jjfl", canonicalUrl: "https://www.calcalistech.com/ctechnews/article/hke7g7jjfl", publisher: "Calcalist", sourceType: "news", publishedAt: "2026-05-20", retrievedAt: "2026-12-09", volatility: "stable", excerpt: "Calcalist reports, from its own sources, that Cyera acquired endpoint data protection startup Genie Security for an estimated $50 million and that Genie's team joins Cyera's DLP group. No Cyera statement is quoted; no Cyera release was found on 9 Dec 2026." },
 ];
 function claim(id: string, statement: string, subjectType: Claim["subjectType"], subjectId: string, source: Source, notes: string, confidence: Claim["confidence"] = "medium", capabilityId: string | null = null, polarity: Claim["polarity"] = "asserts"): Claim {
   return {
@@ -366,6 +379,8 @@ export const agenticEndpointEvents: CatalogEvent[] = [
   { id: "evt-ae-akamai-layerx-close", vendorId: "akamai", date: "2026-07-02", kind: "acquisition", title: "Akamai completes LayerX acquisition", summary: "Closed 2 Jul 2026; LayerX now sold as Akamai Workforce Protector.", sourceId: "src-ae-akamai-layerx-close" },
   { id: "evt-ae-veeam-securiti-agree", vendorId: "securiti", date: "2025-10-21", kind: "acquisition", title: "Veeam agrees to acquire Securiti AI", summary: "Definitive agreement to combine Veeam's data resilience with Securiti's DSPM, privacy and AI governance. Not the close.", sourceId: "src-ae-veeam-securiti-agree" },
   { id: "evt-ae-veeam-securiti-close", vendorId: "securiti", date: "2025-12-11", kind: "acquisition", title: "Veeam completes Securiti AI acquisition", summary: "Closed 11 Dec 2025 for $1.725 billion; now part of the Veeam DataAI Command Platform.", sourceId: "src-ae-veeam-securiti-close" },
+  { id: "evt-ae-cato-aim", vendorId: "cato-networks", date: "2025-09-03", kind: "acquisition", title: "Cato Networks acquires Aim Security", summary: "Cato's first acquisition, adding AI security to its SASE platform. Price not disclosed by Cato; close date not stated separately.", sourceId: "src-ae-cato-aim" },
+  { id: "evt-ae-cyera-genie", vendorId: "cyera", date: "2026-05-20", kind: "acquisition", title: "Cyera acquires Genie Security (press-reported)", summary: "Endpoint data protection, including leaks into generative AI tools, joining Cyera's DLP group. Reported by Calcalist at about $50M; Cyera has not published an announcement.", sourceId: "src-ae-calcalist-genie" },
 ];
 /**
  * Relationships for the agentic endpoint use case. None is a direct-competitor finding: each states the

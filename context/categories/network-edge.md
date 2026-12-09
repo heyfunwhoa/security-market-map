@@ -3,7 +3,7 @@ id: "network-edge"
 type: "category"
 name: "Network edge"
 layer: "core"
-vendors: 14
+vendors: 15
 ---
 
 # Network edge
@@ -32,6 +32,7 @@ Firewalls, secure web gateways, ZTNA, and SASE. Buyers collapse these into one d
 - Netskope: Security service edge vendor named beside Zscaler. Not an identity provider.
 - Fortinet: Network security vendor on firewall and SASE shortlists beside Palo Alto Networks. Modules unverified.
 - Check Point: Firewall and network security incumbent. A shortlist name, not a sourced feature comparison.
+- Cato Networks: SASE vendor. Network-edge budget. Acquired Aim Security on 3 Sep 2025 to add AI security (employee use of public AI apps, private AI apps and agents, and AI security posture) to the Cato SASE Cloud Platform. Added to the map for that deal; no product or capability claims are filled.
 - WatchGuard: Firewall, endpoint, MDR and NDR vendor sold largely through partners and MSPs.
 - Pomerium: Identity-aware proxy that evaluates identity, context and policy on every request to private apps and services, now extended to AI agents: per-user permissions in shared ('multiplayer') agent sessions, blocking unauthorized tool calls and logging access decisions.
 

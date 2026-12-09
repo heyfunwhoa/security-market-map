@@ -3,7 +3,7 @@ id: "ai-governance"
 type: "category"
 name: "AI governance"
 layer: "core"
-vendors: 38
+vendors: 39
 ---
 
 # AI governance
@@ -48,6 +48,7 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Origin
 - Ent
 - Glow
+- Cato Networks
 - Geordie AI
 - Eve Security
 - Zenity
