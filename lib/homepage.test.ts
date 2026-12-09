@@ -66,11 +66,13 @@ describe("attack path flow", () => {
     expect(html).toContain('aria-live="polite"');
   });
 
-  it("shows six domains on phones with a link to the rest, and every domain from tablet up", () => {
+  it("lays every domain out once in two lanes that meet at response", () => {
     const html = home();
-    // The home page tiles are the security domains; pilot families are listed on /domains (KRU-398).
-    expect(html.match(/class="hidden sm:block"/g)).toHaveLength(securityDomains.length - 6);
-    expect(html).toContain(`See all ${securityDomains.length} domains`);
+    const section = html.slice(html.indexOf('id="market-domains"'), html.indexOf('id="prep-heading"'));
+    for (const domain of securityDomains) expect(section.match(new RegExp(`href="/domains/${domain.slug}"`, "g"))).toHaveLength(1);
+    const order = ["lane-software", "stage-code", "stage-build", "stage-run", "lane-business", "stage-access", "stage-data", "stage-workforce", "stage-respond", "stage-across"].map((id) => section.indexOf(`id="${id}"`));
+    expect(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1]))).toBe(true);
+    expect(section).toContain("not an analyst classification");
   });
 
   it("offers the three jobs, each pointing at existing pages", () => {
