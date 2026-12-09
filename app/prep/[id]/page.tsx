@@ -124,7 +124,7 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
                 Each figure is checked against its source. Quote it with who produced it and the year.
               </p>
               <ul className="mt-3 space-y-2">
-                {numbers.map(({ stat, source }) => (
+                {numbers.map(({ stat, source, recheckDue }) => (
                   <li key={stat.id} className={`${card} text-sm`}>
                     <p>
                       <span className="font-semibold">{stat.figure}</span>: {stat.measures}
@@ -133,6 +133,7 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
                     <p className="mt-1 text-xs text-muted-foreground">
                       {stat.by} · {stat.period}
                       {stat.vendorRun ? " · Vendor research" : ""}
+                      {recheckDue ? " · Source due for a recheck" : ""}
                       {" · "}
                       <a href={source.url} className="text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">
                         {source.publisher === stat.by ? "Source" : `Source: ${source.publisher}`}

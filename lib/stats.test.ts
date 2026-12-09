@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { PREP_STAT_MAX_AGE_YEARS } from "./prep";
 import { catalog, sourceById } from "./catalog";
 import { stats } from "./data/stats";
 import { seatById } from "./persona-graph";
@@ -24,6 +25,18 @@ describe("key numbers", () => {
         expect(stat.vendorRun, `${stat.id}: source says vendor-run research`).toBe(true);
       }
     }
+  });
+
+  it("dates every stat to its source's publication year when the source has one", () => {
+    for (const stat of stats) {
+      const publishedAt = sourceById(stat.sourceId)?.publishedAt;
+      if (publishedAt) expect(stat.year, `${stat.id}: source published ${publishedAt}`).toBe(Number(publishedAt.slice(0, 4)));
+    }
+  });
+
+  it("has no stat a year past its prep window: refresh it from a newer report or delete it", () => {
+    const oldestKept = Number(catalog.asOf.slice(0, 4)) - PREP_STAT_MAX_AGE_YEARS - 1;
+    for (const stat of stats) expect(stat.year, `${stat.id} (${stat.year}) is out of date`).toBeGreaterThanOrEqual(oldestKept);
   });
 
   it("only tags seats and categories that exist", () => {

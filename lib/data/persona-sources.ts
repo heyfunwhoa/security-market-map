@@ -837,6 +837,18 @@ export const personaSources: Source[] = [
     excerpt: "Coverage of the IANS Research and Artico Search 2026 Security Budget Benchmark (500+ security executives): only 45% of CISOs saw budgets increase in 2026; 64% expect an increase in 2027.",
   },
   {
+    id: "src-pain-dora-2025-platform",
+    title: "DORA (Google Cloud) — 2025 State of AI-assisted Software Development",
+    url: "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf",
+    canonicalUrl: "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf",
+    publisher: "DORA, Google Cloud",
+    sourceType: "analyst",
+    publishedAt: "2025-09-23",
+    retrievedAt: "2026-12-09",
+    volatility: "moderate",
+    excerpt: "Annual DORA research run by Google Cloud, global survey conducted June 13 to July 21, 2025: 90% of organizations have adopted platform engineering, and the report treats a high-quality internal platform as the foundation for AI success.",
+  },
+  {
     id: "src-pain-iia-risk-in-focus-2026-27",
     title: "Internal Audit Foundation — Risk in Focus 2026/2027 global summary",
     url: "https://www.theiia.org/globalassets/site/foundation/research/2026-2027-global-report-en-riskinfocus.pdf",

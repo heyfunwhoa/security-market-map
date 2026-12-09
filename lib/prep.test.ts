@@ -37,8 +37,8 @@ describe("prep for a call", () => {
       if (firstVendor !== -1) expect(numbers.slice(firstVendor).every(({ stat }) => stat.vendorRun), id).toBe(true);
       for (const { stat, source } of numbers) expect(source.id).toBe(stat.sourceId);
     }
-    // Pins which picker seats have numbers, so a gap filled or a stat lost shows up. Platform has none yet.
-    expect(PREP_SEAT_IDS.filter((id) => prepView(id)!.numbers.length > 0)).toEqual(["identity-security", "ciso", "appsec", "cloud-sec", "soc-lead", "data-security", "grc-owner"]);
+    // Every picker seat has at least one current number; a stat lost or aged out shows up here.
+    expect(PREP_SEAT_IDS.filter((id) => prepView(id)!.numbers.length > 0)).toEqual([...PREP_SEAT_IDS]);
   });
 
   it("returns nothing for an unknown seat", () => {

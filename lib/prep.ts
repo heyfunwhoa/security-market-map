@@ -1,4 +1,5 @@
 import { catalog, securityDomains, sourceById } from "./catalog";
+import { isSourceStale } from "./coverage";
 import { stats } from "./data/stats";
 import { domainBuyerGuides } from "./data/domain-buyer-guides";
 import { questionsForDomain } from "./domain-study";
@@ -9,6 +10,8 @@ export const PREP_SEAT_IDS = ["identity-security", "ciso", "appsec", "platform",
 
 /** Most stats shown on one prep page, so it stays one page. */
 export const PREP_NUMBERS_SHOWN = 3;
+/** A stat stops showing on prep pages this many years after its report year (see docs/market-research/key-numbers.md). */
+export const PREP_STAT_MAX_AGE_YEARS = 2;
 
 export type PrepQuestion = { title: string; question: string; categories: { name: string; slug: string }[] };
 
@@ -64,15 +67,16 @@ export function prepView(seatId: string) {
 }
 
 /**
- * Key numbers for one seat: independent research first, vendor-run research after, each with the
+ * Key numbers for one seat, current ones only: independent research first, vendor-run research after, each with the
  * source it is checked against. Empty when no stat is tagged to the seat.
  */
 export function prepNumbers(seatId: string) {
+  const oldestYear = Number(catalog.asOf.slice(0, 4)) - PREP_STAT_MAX_AGE_YEARS;
   return stats
-    .filter((stat) => stat.seatIds.includes(seatId))
+    .filter((stat) => stat.seatIds.includes(seatId) && stat.year >= oldestYear)
     .flatMap((stat) => {
       const source = sourceById(stat.sourceId);
-      return source ? [{ stat, source }] : [];
+      return source ? [{ stat, source, recheckDue: isSourceStale(source, catalog.asOf) }] : [];
     })
     .sort((a, b) => Number(Boolean(a.stat.vendorRun)) - Number(Boolean(b.stat.vendorRun)))
     .slice(0, PREP_NUMBERS_SHOWN);
