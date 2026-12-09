@@ -39,6 +39,7 @@ const NAV_GROUPS = [
     { href: "/evidence-graph", label: "Evidence graph", description: "Inspect sourced identity, secrets, and non-human identity relationships." },
   ] },
   { title: "Prepare a conversation", links: [
+    { href: "/prep", label: "Prep for a call", description: "Pick who you're meeting: their questions, pains, what to ask and pushback." },
     { href: "/personas", label: "Buyer seats", description: "Who buys, uses, approves, and blocks, with pains and titles." },
     { href: "/territory", label: "Territory planning", description: "Organize account and territory research." },
     { href: "/budget", label: "Budget worksheet", description: "Work through price signals and budget assumptions." },
