@@ -215,7 +215,7 @@ export const vendors: Vendor[] = [
     positioning:
       "IBM Verify is a workforce identity stack. IBM closed the HashiCorp acquisition in February 2025. Keep Vault as a separate product and a separate evaluation from Verify.",
     primaryCategoryIds: ["workforce-identity"],
-    adjacentCategoryIds: ["iga", "secrets-management"],
+    adjacentCategoryIds: ["iga", "secrets-management", "pqc-readiness"],
     identityScopes: ["human"],
     verificationStatus: "research_candidate",
     openQuestions: ["Is the incumbent Verify, Vault, or both, and who owns each contract?"],

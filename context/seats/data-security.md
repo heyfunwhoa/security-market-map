@@ -27,6 +27,7 @@ Discover sensitive data, govern access, and control egress — without collapsin
 - Data access governance (`data-access-governance`)
 - Privacy governance (`privacy-governance`)
 - Encryption and tokenization (`data-encryption`)
+- Post-quantum cryptography readiness (`pqc-readiness`)
 - Database security (`database-security`)
 
 ## Pains
