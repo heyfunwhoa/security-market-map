@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchLandscape, filterLandscapeRows, initialLandscapeFilters, landscapeFilterReducer, readLandscapeFilters, landscapeFilterUrl, readCatalogReturn, withCatalogReturn, productDetailUrl, productSectionId } from "./landscape-filters";
+import { searchLandscape, landscapeEmptyAction, filterLandscapeRows, initialLandscapeFilters, landscapeFilterReducer, readLandscapeFilters, landscapeFilterUrl, readCatalogReturn, withCatalogReturn, productDetailUrl, productSectionId } from "./landscape-filters";
 import { catalog } from "./catalog";
 import { frameworkTopics } from "./data/persona-frameworks";
 import type { LandscapeRow } from "@/components/landscape-browser";
@@ -137,5 +137,25 @@ describe("company and product search", () => {
     expect(searchLandscape(rows, companies, "Company only", true)).toEqual({ companies: [], products: [] });
     expect(searchLandscape(rows, companies, "Alpha", false)).toEqual({ companies: [], products: [rows[1]] });
     expect(searchLandscape(rows, companies, " ", false)).toEqual({ companies: [], products: rows });
+  });
+});
+
+
+describe("missing catalog entry intake", () => {
+  const companies = [
+    { slug: "example", name: "Example", formerNames: ["Former name"] },
+    { slug: "company-only", name: "Company only", formerNames: [] },
+  ];
+  it("does not offer an addition for blank searches or visible matches", () => {
+    expect(landscapeEmptyAction(rows, companies, "   ", false)).toBe("none");
+    expect(landscapeEmptyAction(rows, companies, "Example", true)).toBe("none");
+  });
+  it("offers to broaden for a known product, former name, or company-only result hidden by filters", () => {
+    for (const q of ["Zulu", "Former name", "Company only"]) {
+      expect(landscapeEmptyAction(rows, companies, q, false)).toBe("broaden");
+    }
+  });
+  it("offers intake only for genuinely unmatched searches", () => {
+    expect(landscapeEmptyAction(rows, companies, "  Missing company  ", false)).toBe("suggest");
   });
 });
