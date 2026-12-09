@@ -173,7 +173,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
                     Published {formatDate(source.publishedOn)} · Reviewed {formatDate(source.lastReviewedOn)}
                   </p>
                   {source.rightsNote && <p className="mt-1 text-muted-foreground">Rights: {source.rightsNote}</p>}
-                  <a href={source.url} className={`mt-2 inline-block break-all ${linkClass}`} rel="noreferrer">
+                  <a data-atlas-citation href={source.url} className={`mt-2 inline-block break-all ${linkClass}`} rel="noreferrer">
                     Open source<span className="sr-only"> from {source.publisher} (external site)</span> ↗
                   </a>
                 </li>

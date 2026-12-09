@@ -16,6 +16,7 @@ describe("domain study path", () => {
       "corporate",
       "corporate",
       "cloud",
+      "platform",
       "secops",
       "data",
       "grc",

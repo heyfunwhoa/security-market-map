@@ -26,7 +26,7 @@ export function AwsSecurityHubGuide() {
             <ul aria-label="Original sources" className="list-disc space-y-1 pl-5">
               {item.sourceIds.map((id) => {
                 const source = sourceById(id)!;
-                return <li key={id}><a className={link} href={source.canonicalUrl}>{source.publisher} · {source.title}</a></li>;
+                return <li key={id}><a data-atlas-citation className={link} href={source.canonicalUrl}>{source.publisher} · {source.title}</a></li>;
               })}
             </ul>
             <Link className={link} href={item.guide}>{item.guideLabel}</Link>

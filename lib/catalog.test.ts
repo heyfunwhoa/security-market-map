@@ -73,10 +73,34 @@ describe("catalog integrity", () => {
   it("reserves verified for an independent public standard", () => {
     const verified = catalog.claims.filter((claim) => claim.verificationStatus === "verified");
     expect(verified.map((claim) => claim.id).sort()).toEqual([
+      "claim-cert-lifecycle-nccoe",
+      "claim-crq-open-fair",
+      "claim-fraud-ato-oat008",
+      "claim-mtd-nist-800-124",
+      "claim-nist-800-53-updates-2025",
+      "claim-nist-api-inventory-2026",
+      "claim-nist-api-spec-2026",
+      "claim-nist-fips203-mlkem-2024",
+      "claim-nist-model-weights-2024",
+      "claim-nist-phishing-resistant-aal2-2025",
+      "claim-nist-ssdf-threat-modeling-2024",
+      "claim-nist-syncable-authenticators-2025",
+      "claim-owasp-a02-misconfiguration-2025",
+      "claim-owasp-a03-components-2025",
+      "claim-owasp-a03-supply-chain-2025",
+      "claim-owasp-a06-insecure-design-2025",
+      "claim-owasp-a09-logging-2025",
+      "claim-owasp-aisvs-agent-identity",
       "claim-owasp-aisvs-bounded-actions",
+      "claim-owasp-aisvs-mcp",
+      "claim-owasp-appsec-program-2025",
+      "claim-owasp-asvs5-baseline",
       "claim-owasp-asvs5-secrets",
+      "claim-owasp-llm01-2026",
       "claim-owasp-llm02-2026",
       "claim-owasp-llm03-2026",
+      "claim-owasp-llm04-2026",
+      "claim-owasp-llm05-2026",
       "claim-owasp-nhi",
       "claim-owasp-nhi-top10",
     ]);
@@ -538,7 +562,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.observedAt).toBe("2026-10-26");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
@@ -612,7 +636,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.observedAt).toBe("2026-10-27");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
@@ -707,7 +731,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
       const source = catalog.sources.find((item) => item.id === claim?.sourceId);
@@ -778,7 +802,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
       const source = catalog.sources.find((item) => item.id === claim?.sourceId);
@@ -844,7 +868,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
       const source = catalog.sources.find((item) => item.id === claim?.sourceId);
@@ -885,7 +909,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
       const source = catalog.sources.find((item) => item.id === claim?.sourceId);

@@ -29,7 +29,7 @@ export function RelatedAccessScenarios() {
               return (
                 <div key={id} className="space-y-1 rounded-lg border border-border p-3">
                   <p>{source.excerpt}</p>
-                  <a className={link} href={source.canonicalUrl}>{source.publisher} · {source.title}</a>
+                  <a data-atlas-citation className={link} href={source.canonicalUrl}>{source.publisher} · {source.title}</a>
                   <p className="text-xs text-muted-foreground">Official documentation · Checked {formatDate(source.retrievedAt)}</p>
                 </div>
               );

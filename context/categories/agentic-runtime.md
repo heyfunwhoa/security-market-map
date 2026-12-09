@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 71
+vendors: 78
 ---
 
 # Agentic runtime enforcement
@@ -54,6 +54,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - CodeIntegrity: Founded May 2024 near Seattle by Steven Jung (CEO) and Abi Raghuram (CTO, ex-Truveta); now San Francisco. Deterministic runtime control layer that limits which systems and data an agent can reach. The Economist cited its sub-four-hour compromise of Notion's AI features. $5M seed led by Syn Ventures, $5.25M total; piloting with regulated companies.
 - Zenity: Zenity markets an AI agent security and governance platform: agent inventory, posture management, runtime boundaries and detection across SaaS, cloud and endpoint agents.
 - Straiker: Straiker markets agent security in three products: Discover AI (inventory and posture), Ascend AI (adversarial testing) and Defend AI (runtime protection).
+- Dash Security: Dash helps security teams see which AI agents and tools employees use, investigate what happened in a session and set rules for actions the agents can take.
 - Tenet Security: Company founded in Tel Aviv and now US-based that uses a lightweight runtime sensor watching operating system behavior, network and API calls and agent reasoning to predict and block dangerous agent actions before they run.
 - Tego AI: Israeli company founded July 2025 that calls its product a runtime layer for governing AI agents: it maps sanctioned and shadow agents, builds a purpose profile for each one, and limits each agent's access to the task at hand, blocking a step that drifts before it runs.
 - Autonomous Security: New York company founded in 2025 as MCPTotal and renamed Autonomous Security. Native endpoint agent for macOS, Windows and Linux (one-command or MDM install) inventories AI agents, skills, plugins and MCP servers and blocks dangerous commands before they run where the agent exposes hooks; also a browser extension, MCP gateway with sandboxed hosted MCP servers and a token vault, and AI SaaS compliance-API connectors.
@@ -65,6 +66,10 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Agen.co: Tel Aviv company with a US presence, founded 2019. Agen.co's gateway discovers, brokers and audits agents; AgenShield is an on-device agent that decides every agent tool call before it runs, under the same policy plane.
 - Unbound: San Francisco company. Unbound AASB governs AI coding agents through the agents' own hooks and managed settings, pushed with a short MDM configuration (Jamf, Intune, Kandji): every command, file write and MCP call is checked before it runs. A gateway mode is also offered; model requests go straight to the provider.
 - BotAris: Governs what AI agents may decide: evaluates agent actions against an authority model (allow, constrain, escalate, deny) and keeps a ledger of decisions.
+- Reco: SaaS security vendor now leading with AI agent security. Built on the Reco Graph, Reco Library (security integrations) and Reco Factory (integrations built in hours). Agent lines: Agent Runtime, Agent Governance and Agent Security. SaaS lines on the platform page: Application Discovery, Identity and Access Governance, Data Exposure Management and Identity Threat Detection and Response.
+- aizome: Identity-first governance platform for enterprise AI agents: discovers agents, MCP servers and skills through existing IdP, MDM, EDR and CASB tools; gives each agent a scoped identity inherited from its user; and authorizes every action at runtime through its LLM and MCP gateways, with intent checks and token and cost limits.
+- Virtue AI: AI runtime protection and automated validation for autonomous AI systems: agentic red teaming, agent governance and visibility, continuous validation and multimodal guardrails. Acquired by Fortinet on 17 Aug 2026; virtueai.com now serves Fortinet's FortiAIGate page.
+- WhiteMatter: Agent governance across the lifecycle (formerly QuilrAI): finds every agent, tests it before it runs, decides each action at the moment it acts through a paired Guardian Agent, and tracks cost and value. One policy is enforced at the browser, endpoint, LLM and MCP gateways, SaaS, cloud and CI/CD.
 
 ## Vendors (adjacent)
 
@@ -101,6 +106,8 @@ A check on a live agent action before it completes. Directory, governance, privi
 - 1stProtect.ai
 - Nestria AI
 - Hush Security
+- P0 Security
+- Permiso Security
 
 ## What buyers do instead
 

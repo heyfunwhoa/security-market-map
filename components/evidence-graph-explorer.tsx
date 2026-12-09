@@ -233,7 +233,7 @@ function EvidencePanel({
             <li key={source.id}>
               <span className="block">{source.summary}</span>
               <span className="text-muted-foreground">Retrieved {formatDate(source.retrievedAt)}. Published {formatDate(source.publishedAt)}.</span>
-              {source.externalUrl ? <a className="mt-1 block text-primary underline underline-offset-4" href={source.externalUrl} rel="noreferrer">Open source</a> : null}
+              {source.externalUrl ? <a data-atlas-citation className="mt-1 block text-primary underline underline-offset-4" href={source.externalUrl} rel="noreferrer">Open source</a> : null}
             </li>
           ))}
         </ul>

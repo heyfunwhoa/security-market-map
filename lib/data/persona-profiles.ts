@@ -79,7 +79,7 @@ export const personaProfiles: PersonaProfileInput[] = [
       {
         pain: "Personal liability and disclosure exposure after a material incident",
         evidence: "sourced",
-        sourceIds: ["src-pain-proofpoint-ciso-2025"],
+        sourceIds: ["src-pain-splunk-ciso-2026", "src-pain-proofpoint-ciso-2025"],
         relatedCategoryIds: ["grc-controls"],
       },
       {
@@ -171,6 +171,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "security-architect",
+    messageToTest: "One reviewed pattern teams can adopt, so new tools stop bypassing the standard.",
     primaryDomainId: null,
     cluster: "lead-govern",
     orgPlacement: "security",
@@ -323,6 +324,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "privacy",
+    messageToTest: "Answer access and deletion requests from a current map of where personal data lives.",
     primaryDomainId: "data",
     cluster: "lead-govern",
     orgPlacement: "legal-privacy",
@@ -376,6 +378,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "security-awareness",
+    messageToTest: "Measure the behavior that cuts real incidents, not training completion.",
     primaryDomainId: "corporate",
     cluster: "lead-govern",
     orgPlacement: "security",
@@ -684,6 +687,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "supply-chain-security",
+    messageToTest: "Stop malicious packages before install and show which dependency risks are reachable.",
     primaryDomainId: "appsec",
     cluster: "build",
     orgPlacement: "security",
@@ -742,6 +746,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "security-champion",
+    messageToTest: "Fewer, fixable findings that fit the sprint the team already planned.",
     primaryDomainId: "appsec",
     cluster: "build",
     orgPlacement: "engineering",
@@ -890,6 +895,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "iga-owner",
+    messageToTest: "Remove leaver access the day HR records the exit, and give reviewers enough context to stop rubber-stamping.",
     primaryDomainId: "identity",
     cluster: "protect",
     orgPlacement: "varies",
@@ -925,6 +931,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "pam-owner",
+    messageToTest: "Replace standing admin rights and long-lived keys with access that expires, without breaking app teams.",
     primaryDomainId: "identity",
     cluster: "protect",
     orgPlacement: "varies",
@@ -1045,6 +1052,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "data-security",
+    messageToTest: "Know where sensitive data lives across SaaS and cloud before deciding who can move it.",
     primaryDomainId: "data",
     cluster: "protect",
     orgPlacement: "security",
@@ -1096,6 +1104,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "network-security",
+    messageToTest: "Shrink and watch the internet-facing edge that attackers exploit first.",
     primaryDomainId: "corporate",
     cluster: "protect",
     orgPlacement: "varies",
@@ -1139,6 +1148,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "saas-security",
+    messageToTest: "See every SaaS integration and token, who granted it, and what it can reach.",
     primaryDomainId: "corporate",
     cluster: "protect",
     orgPlacement: "varies",
@@ -1187,6 +1197,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "ot-security",
+    messageToTest: "See every OT asset and threat without touching production or risking downtime.",
     primaryDomainId: "corporate",
     cluster: "protect",
     orgPlacement: "varies",
@@ -1194,6 +1205,12 @@ export const personaProfiles: PersonaProfileInput[] = [
     function: "security",
     job: "Secure plants, lines, and control systems where availability and safety come first.",
     pains: [
+      {
+        pain: "Ransomware keeps reaching industrial operations and disrupting production",
+        evidence: "sourced",
+        sourceIds: ["src-pain-dragos-ot-2026"],
+        relatedCategoryIds: ["ot-security", "cyber-recovery"],
+      },
       {
         pain: "Can't patch or scan without risking downtime",
         evidence: "hypothesis",
@@ -1317,6 +1334,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "soc-lead",
+    messageToTest: "Spend analyst hours on real threats, and show the business what the SOC returns.",
     primaryDomainId: "secops",
     cluster: "detect-respond",
     orgPlacement: "security",
@@ -1365,6 +1383,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "detection-engineer",
+    messageToTest: "Ship tested detections and tune out false positives before they reach the queue.",
     primaryDomainId: "secops",
     cluster: "detect-respond",
     orgPlacement: "security",
@@ -1372,6 +1391,12 @@ export const personaProfiles: PersonaProfileInput[] = [
     function: "security",
     job: "Write, test, and maintain detection content; close telemetry gaps; own tuning.",
     pains: [
+      {
+        pain: "Teams fund detection engineering before they can staff it",
+        evidence: "sourced",
+        sourceIds: ["src-pain-sans-detection-eng-2025"],
+        relatedCategoryIds: ["detection-engineering"],
+      },
       {
         pain: "False positives are the top detection challenge",
         evidence: "practitioner_published",
@@ -1406,6 +1431,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "soc-analyst",
+    messageToTest: "Alerts that arrive with enough context to close or escalate in one look.",
     primaryDomainId: "secops",
     cluster: "detect-respond",
     orgPlacement: "security",
@@ -1450,6 +1476,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "incident-response",
+    messageToTest: "Agree on containment authority and collect evidence before the incident, including third-party ones.",
     primaryDomainId: "secops",
     cluster: "detect-respond",
     orgPlacement: "security",
@@ -1491,6 +1518,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "threat-hunter",
+    messageToTest: "Telemetry you can hunt across, cloud included, without triage eating the week.",
     primaryDomainId: "secops",
     cluster: "detect-respond",
     orgPlacement: "security",
@@ -1525,6 +1553,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "threat-intel",
+    messageToTest: "Turn intelligence into detections and blocks the SOC actually uses.",
     primaryDomainId: "secops",
     cluster: "detect-respond",
     orgPlacement: "security",
@@ -1574,6 +1603,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "digital-forensics",
+    messageToTest: "Preserve evidence during fast containment so the investigation still holds up.",
     primaryDomainId: "secops",
     cluster: "detect-respond",
     orgPlacement: "varies",
@@ -1607,6 +1637,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "insider-risk",
+    messageToTest: "Cases with enough context for HR and legal, inside privacy limits.",
     primaryDomainId: "corporate",
     cluster: "detect-respond",
     orgPlacement: "varies",
@@ -1652,6 +1683,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "offensive-security",
+    messageToTest: "Validated findings land with an owner and get fixed, not just reported.",
     primaryDomainId: "offensive",
     cluster: "validate",
     orgPlacement: "security",
@@ -1697,6 +1729,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "exposure-management",
+    messageToTest: "Fix exploited, internet-facing exposures first, routed to the team that owns them.",
     primaryDomainId: "corporate",
     cluster: "validate",
     orgPlacement: "security",
@@ -1754,6 +1787,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "cyber-recovery",
+    messageToTest: "Prove you can restore clean systems after ransomware, before you have to.",
     primaryDomainId: "corporate",
     cluster: "recover",
     orgPlacement: "varies",
@@ -1821,7 +1855,7 @@ export const personaProfiles: PersonaProfileInput[] = [
         pain: "Hardcoded secrets keep leaking into code and stay in Git history",
         relatedCapabilityIds: ["cap-secret-discovery", "cap-secret-verification"],
         evidence: "sourced",
-        sourceIds: ["src-pain-ndss-secret-leakage"],
+        sourceIds: ["src-pain-gitguardian-sprawl-2026", "src-pain-ndss-secret-leakage"],
         relatedCategoryIds: ["secrets-detection"],
         relatedUseCaseIds: ["uc-detect"],
       },
@@ -1865,6 +1899,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "developer",
+    messageToTest: "Findings that are real, deduplicated and come with the fix, in the tools you already use.",
     primaryDomainId: "appsec",
     cluster: "engineering-ai",
     orgPlacement: "engineering",
@@ -1893,6 +1928,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "engineering-manager",
+    messageToTest: "Security fixes sized and scheduled like other work, with a paved path.",
     primaryDomainId: "appsec",
     cluster: "engineering-ai",
     orgPlacement: "engineering",
@@ -2048,6 +2084,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "ai-owner",
+    messageToTest: "Ship agents faster with access and data rules already approved.",
     primaryDomainId: "ai",
     cluster: "engineering-ai",
     orgPlacement: "engineering",
@@ -2093,6 +2130,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "ai-security",
+    messageToTest: "Inventory the credentials and tools each agent uses, and control what it can do.",
     primaryDomainId: "ai",
     cluster: "engineering-ai",
     orgPlacement: "security",
@@ -2145,6 +2183,7 @@ export const personaProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "mssp-ops",
+    messageToTest: "Lower cost per tenant and keep analysts on real cases.",
     primaryDomainId: "secops",
     cluster: "service-provider",
     orgPlacement: "external",

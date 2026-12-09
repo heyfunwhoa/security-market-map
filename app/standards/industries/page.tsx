@@ -22,7 +22,7 @@ function PublisherReferences({ entries }: { entries: { sourceId: string; scope: 
       const source = sourceById(sourceId)!;
       return <li key={sourceId}>
         <p>{scope}</p>
-        <a className={link} href={source.canonicalUrl}>{source.title}</a>
+        <a data-atlas-citation className={link} href={source.canonicalUrl}>{source.title}</a>
       </li>;
     })}
   </ul>;
@@ -49,7 +49,7 @@ function ProductPilot({ controlId }: { controlId: string }) {
       <p><strong>Vendor-published.</strong> {claim.statement}</p>
       {claim.notes && <p className="mt-2">{claim.notes}</p>}
       <p className="mt-2"><strong>Buyer-specific edition, scope and pilot result.</strong> Unknown until verified.</p>
-      <a className={link} href={source.canonicalUrl}>{source.title}</a>
+      <a data-atlas-citation className={link} href={source.canonicalUrl}>{source.title}</a>
       <p className="text-xs text-muted-foreground">Source checked {formatDate(claim.lastCheckedAt)}</p>
     </section>)}
     {category && <Link className={`${link} mt-1`} href={`/categories/${category.slug}#category-products`}>Explore {category.name.toLowerCase()} products</Link>}

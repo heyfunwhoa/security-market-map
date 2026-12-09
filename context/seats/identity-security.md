@@ -31,6 +31,8 @@ One coherent identity story across workforce, privilege, cloud entitlements, and
 - AI agent identity and runtime authorization (`agent-identity`)
 - Workload identity management (WIM) (`wim`)
 - Social Engineering Identity Defense (SEID) (`seid`)
+- Certificate lifecycle management (PKI) (`certificate-lifecycle`)
+- Fraud and account takeover prevention (`fraud-ato`)
 - Agentic runtime enforcement (`agentic-runtime`)
 - Customer identity (CIAM) (`ciam`)
 

@@ -17,19 +17,19 @@ export function MarketContext({ profile, checked }: { profile: MarketProfile; ch
         <div>
           <h3 className="font-semibold">Product ownership</h3>
           <p className="mt-2 text-sm leading-6">{owner.statement}</p>
-          <a className={sourceLink} href={owner.url}>{owner.title}</a>
+          <a data-atlas-citation className={sourceLink} href={owner.url}>{owner.title}</a>
         </div>
         <div>
           <h3 className="font-semibold">What drives the bill</h3>
           <p className="mt-2 text-sm leading-6">{pricing.statement}</p>
           <p className="mt-1 text-sm leading-6">{pricing.caveat}</p>
-          <a className={sourceLink} href={pricing.url}>{publisher} pricing</a>
+          <a data-atlas-citation className={sourceLink} href={pricing.url}>{publisher} pricing</a>
           <p className="text-xs text-muted-foreground">Checked {formatDate(checked)}</p>
         </div>
         <div>
           <h3 className="font-semibold">{customer.title}</h3>
           <p className="mt-2 text-sm leading-6">{customer.summary}</p>
-          <a className={sourceLink} href={customer.url}>Read the customer story from {publisher}</a>
+          <a data-atlas-citation className={sourceLink} href={customer.url}>Read the customer story from {publisher}</a>
         </div>
       </div>
     </section>

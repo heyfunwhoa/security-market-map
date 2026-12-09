@@ -29,7 +29,7 @@ export const mcpSecurityVendors: Vendor[] = [
     id: "runlayer",
     slug: "runlayer",
     name: "Runlayer",
-    formerNames: [],
+    formerNames: ["Anysource"],
     website: "https://www.runlayer.com/",
     positioning:
       "Runlayer markets an MCP security platform: a gateway that controls which apps agents reach, threat detection on MCP requests, observability and permissions tied to the identity provider.",

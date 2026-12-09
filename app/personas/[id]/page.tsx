@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { CopyTalkTrack } from "@/components/copy-talk-track";
+import { PageActions } from "@/components/page-actions";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -88,9 +88,7 @@ export default async function PersonaPage({ params }: { params: Promise<{ id: st
         current={seat.name}
       />
       <PageIntro kicker={`${FUNCTION_LABEL[profile.function]} · ${humanize(profile.cluster)}`} title={seat.name} lede={profile.job} />
-      <div className="mt-3">
-        <CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." />
-      </div>
+      <PageActions kind="persona" href={`/personas/${seat.id}`} name={seat.name} />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-8 text-sm leading-6">
@@ -362,7 +360,7 @@ export default async function PersonaPage({ params }: { params: Promise<{ id: st
               const source = sourceById.get(sid);
               return source ? (
                 <li key={sid}>
-                  <a href={source.url} className={linkClass} rel="noreferrer">
+                  <a data-atlas-citation href={source.url} className={linkClass} rel="noreferrer">
                     {source.title}
                   </a>
                   <span className="text-muted-foreground"> · {source.publisher}</span>
