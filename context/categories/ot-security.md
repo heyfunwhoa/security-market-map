@@ -49,6 +49,7 @@ Visibility and detection for operational technology and unmanaged devices. This 
 ## Objections
 
 - "We can't risk downtime on the plant floor." — hypothesis
+- "We can't take downtime to install anything." — hypothesis
 
 ## Triggers
 
