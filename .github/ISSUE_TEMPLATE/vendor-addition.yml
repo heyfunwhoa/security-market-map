@@ -1,5 +1,5 @@
-name: Suggest a company or product
-description: Propose a missing public company or product for Stack Atlas research.
+name: Suggest a company or product addition or enrichment
+description: Propose a missing company, new product or enrichment to an existing public profile.
 title: "Addition: "
 body:
   - type: markdown
@@ -14,6 +14,11 @@ body:
       description: Public company or vendor name, including parent or former name if known.
     validations:
       required: true
+  - type: input
+    id: record
+    attributes:
+      label: Existing catalog record (if known)
+      description: Canonical vendor or product ID. Enrich an existing record rather than duplicating it.
   - type: input
     id: product
     attributes:
