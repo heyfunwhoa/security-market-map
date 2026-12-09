@@ -79,7 +79,7 @@ export const personaProfiles: PersonaProfileInput[] = [
       {
         pain: "Personal liability and disclosure exposure after a material incident",
         evidence: "sourced",
-        sourceIds: ["src-pain-proofpoint-ciso-2025"],
+        sourceIds: ["src-pain-splunk-ciso-2026", "src-pain-proofpoint-ciso-2025"],
         relatedCategoryIds: ["grc-controls"],
       },
       {
@@ -1855,7 +1855,7 @@ export const personaProfiles: PersonaProfileInput[] = [
         pain: "Hardcoded secrets keep leaking into code and stay in Git history",
         relatedCapabilityIds: ["cap-secret-discovery", "cap-secret-verification"],
         evidence: "sourced",
-        sourceIds: ["src-pain-ndss-secret-leakage"],
+        sourceIds: ["src-pain-gitguardian-sprawl-2026", "src-pain-ndss-secret-leakage"],
         relatedCategoryIds: ["secrets-detection"],
         relatedUseCaseIds: ["uc-detect"],
       },
