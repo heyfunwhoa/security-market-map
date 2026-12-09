@@ -268,44 +268,44 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Discover",
       summary:
-        "A lightweight endpoint agent and browser extension watch what people and AI agents do on the device. No recorded source lists the agents, tools or assets it inventories.",
+        "A lightweight user-space agent and browser extension watch what people and AI agents do on the device. Ent names AI tools it sees, including Codex, Claude Code, Claude Cowork, GitHub Copilot and Cursor.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: [],
+      claimIds: ["claim-ent-deploy", "claim-ent-ai-tools"],
       check:
-        "Ask which AI clients, agents and MCP servers it recognizes, and whether it inventories them or only watches activity.",
+        "Ask whether it inventories MCP servers, skills and plugins or only the AI tools and their activity.",
       boundary:
-        "Watching activity is not the same as keeping an inventory of agents and tools.",
+        "No recorded source says Ent inventories MCP servers, skills or plugins.",
     },
     {
       title: "Read intent",
       summary:
         "Small AI models on the device interpret the intent behind user and agent behavior before a risky action is finalized.",
       capabilityIds: ["cap-agent-session-context"],
-      claimIds: ["claim-ae-ent-intent"],
+      claimIds: ["claim-ae-ent-intent", "claim-ent-models"],
       check:
         "Run the same harmless action twice with different context, such as an approved upload and an off-policy one, and compare the verdicts.",
       boundary:
-        "Intent reading is reported in launch news, not documented by Ent. Which signals the models use is not stated.",
+        "Ent describes its models (EntSense for behavior sequences, EntLM for content) and publishes its own benchmarks; none are independently tested.",
     },
     {
       title: "Intervene",
       summary:
         "Ent steps in before risky actions complete, across insider risk, DLP, AI governance and threat prevention.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: ["claim-ae-ent-intent", "claim-ae-ent-uses"],
+      claimIds: ["claim-ae-ent-intent", "claim-ae-ent-uses", "claim-ent-interventions"],
       check:
         "Trigger a risky test action from a person and from an AI agent, and confirm each is stopped before it completes.",
       boundary:
-        "Coverage spans people and agents, but no recorded source names which AI agents or tools it can stop mid-action.",
+        "Responses range from a warning to a block. No recorded source says which agent actions, such as MCP tool calls, it can stop mid-action.",
     },
     {
       title: "Record",
       summary:
         "Ent lists investigation among its uses. Deployment is SaaS or self-hosted in the customer's own cloud.",
       capabilityIds: ["cap-agent-action-audit"],
-      claimIds: ["claim-ae-ent-uses"],
+      claimIds: ["claim-ae-ent-uses", "claim-ent-microsoft"],
       check:
-        "Confirm what each event records, where it is stored in the self-hosted option and how it reaches the SIEM.",
+        "Confirm what each event records, where it is stored in the self-hosted option and how it reaches Sentinel or another SIEM.",
       boundary:
         "No recorded source describes the audit trail's contents or retention.",
     },
