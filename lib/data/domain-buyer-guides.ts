@@ -279,6 +279,24 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
     ],
     evaluation: { categoryId: "adjacent-security", question: "Which team owns this finding when identity, cloud, application and data controls overlap?" },
   },
+  secops: {
+    question: "What is happening in our environment right now, and can we contain it in time?",
+    overviewGuidance: [{ id: "incident-response" }],
+    groups: [
+      { workflowId: "workflow-collect-telemetry", title: "Collect and keep the telemetry", question: "Do we have the security data we need, in one place, at a cost we can keep paying?", categoryIds: ["security-data-pipelines", "siem", "asset-intelligence"] },
+      { workflowId: "workflow-see-attackers", title: "See an attacker wherever they are", question: "Would we notice an attacker on a laptop, the network, a cloud account or a real identity, and what would we miss?", categoryIds: ["endpoint-security", "endpoint-control", "xdr", "ndr", "cloud-detection", "acsp", "itdr", "deception"] },
+      { workflowId: "workflow-build-detections", title: "Build and test detections", question: "Do our detections fire on the right activity, and do our controls actually see the techniques we worry about?", categoryIds: ["detection-engineering", "breach-simulation", "threat-intelligence"] },
+      { workflowId: "workflow-investigate-respond", title: "Investigate, respond and recover", question: "Who investigates an alert, which steps are safe to automate, who may contain a host or account, and how do we run if production is gone?", categoryIds: ["soar", "ai-soc-investigation", "mdr", "malware-analysis", "dfir-collection", "cdr-file-sanitization", "err"] },
+      { workflowId: "workflow-watch-actors", title: "Watch people and agents acting out of bounds", question: "Which person or AI agent is doing something it should not, and can we see or stop it while it is happening?", categoryIds: ["insider-risk", "agentic-runtime", "agent-observability"] },
+    ],
+    useCaseIds: ["uc-itdr", "uc-alert-investigation", "uc-retrospective-threat-hunting", "uc-file-incident-scoping", "uc-agentic-endpoint"],
+    related: [
+      { domainId: "identity", reason: "Follow an identity alert back to the access that made it possible.", categoryIds: ["itdr"] },
+      { domainId: "cloud", reason: "Trace a cloud detection to the posture finding behind it.", categoryIds: ["cloud-detection"] },
+      { domainId: "corporate", reason: "See the endpoint and network controls that produce most SOC alerts.", categoryIds: ["endpoint-security", "ndr"] },
+      { domainId: "offensive", reason: "Test whether the SOC sees the techniques that matter.", categoryIds: ["breach-simulation"] },
+    ],
+  },
 };
 
 
