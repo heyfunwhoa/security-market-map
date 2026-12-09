@@ -4,8 +4,8 @@ type: "seat"
 name: "Procurement / vendor management"
 kind: "stakeholder"
 function: "finance-procurement"
-sourcedPains: 1
-pains: 2
+sourcedPains: 2
+pains: 3
 ---
 
 # Procurement / vendor management
@@ -26,6 +26,7 @@ _None recorded._
 
 ## Pains
 
+- Third parties are involved in a growing share of breaches, so vendor reviews carry more weight — sourced ([Verizon](https://www.verizongov.com/resources/reports/2025-dbir-executive-summary.pdf))
 - Vendor security reviews delay purchases — practitioner published ([Whistic](https://www.whistic.com/resources/blog/state-of-vendor-security-report-challenges-and-solutions))
 - Overlapping vendors and renewals — hypothesis
 

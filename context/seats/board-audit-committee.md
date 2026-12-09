@@ -40,6 +40,7 @@ _None recorded._
 
 - The company becomes subject to SEC cybersecurity disclosure rules or files its first annual disclosure. — sourced ([K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
 - The annual risk register or risk appetite review, or a cyber insurance renewal, puts cyber or AI risk in front of the board. — hypothesis
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted. — sourced ([SecurityBrief](https://securitybrief.co.uk/story/uk-firms-face-rising-ransomware-costs-but-recover-faster); [Dragos](https://dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review))
 
 ## Not a fit when
 

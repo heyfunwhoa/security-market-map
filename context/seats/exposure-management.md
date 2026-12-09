@@ -49,6 +49,7 @@ Find and prioritize exposures across internet-facing, cloud, and IT assets, then
 ## Buying triggers
 
 - An acquisition brings in new code, cloud accounts, and identities. — hypothesis
+- A VPN, firewall, or other edge device the company runs is being actively exploited. — sourced ([HIPAA Journal](https://www.hipaajournal.com/verizon-dbir-2025/))
 
 ## Not a fit when
 

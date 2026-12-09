@@ -44,5 +44,6 @@ _None recorded._
 ## Triggers
 
 - Existing tools lack shared context for a security decision
+- A VPN, firewall, or other edge device the company runs is being actively exploited.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._
