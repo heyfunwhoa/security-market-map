@@ -1,0 +1,39 @@
+name: Suggest a company or product
+description: Propose a missing public company or product for Stack Atlas research.
+title: "Addition: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the landscape and existing issues first. This is a research request, not automatic publication.
+        Submit public information only. Do not include interview, customer, employer, account or credential details.
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+      description: Public company or vendor name, including parent or former name if known.
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Product or offering (if known)
+  - type: input
+    id: source
+    attributes:
+      label: Official public source URL
+      description: Company website, product documentation or official repository.
+    validations:
+      required: true
+  - type: textarea
+    id: buyer_problem
+    attributes:
+      label: What buyer problem does it solve?
+      description: Suggested category, use case, or scope. Unknown is fine; classification is reviewed separately.
+  - type: checkboxes
+    id: public_only
+    attributes:
+      label: Public research
+      options:
+        - label: I am sharing public information only, and understand that this request does not publish a catalog entry.
+          required: true
