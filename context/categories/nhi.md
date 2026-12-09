@@ -3,7 +3,7 @@ id: "nhi"
 type: "category"
 name: "NHI and workload identity"
 layer: "core"
-vendors: 46
+vendors: 47
 ---
 
 # NHI and workload identity
@@ -49,6 +49,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Natoma: Named on a 2024 SACR NHI shortlist beside Astrix, Clutch, Entro, and Oasis. On 27 May 2026 Snowflake announced a definitive agreement to acquire Natoma, which it describes as an enterprise MCP platform for AI agents, to be integrated into the Snowflake AI Data Cloud. The standalone site did not serve a page on 26 Oct 2026. Neither the shortlist nor the acquisition is a capability cell.
 - SlashID: Named on SACR's NHI authorization list and on the cloud-identity row of the ecosystem graphic. Capabilities unknown.
 - TrustFour: SACR's 2024 NHI guide describes TrustFour as workload and machine zero trust, and the ecosystem graphic places it in microsegmentation. Neither claim is checked.
+- Hush Security: Identity platform for AI agents and non-human identities. The homepage leads with "IAM for AI agents" and groups the product into three layers: securing agents (discovery, an Agent Identity Provider and an access gateway), securing NHIs (runtime inventory, owners and lifecycle) and secretless access (verified workload identity and just-in-time credentials). The September 2025 launch led with replacing vault-managed static secrets; agent identity became the headline in 2026.
 
 ## Vendors (adjacent)
 

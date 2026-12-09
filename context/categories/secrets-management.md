@@ -3,7 +3,7 @@ id: "secrets-management"
 type: "category"
 name: "Secrets management"
 layer: "core"
-vendors: 27
+vendors: 28
 ---
 
 # Secrets management
@@ -65,6 +65,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - SPIFFE / SPIRE (CNCF)
 - Autonomous Security
 - Agentic Fabriq
+- Hush Security
 
 ## What buyers do instead
 
