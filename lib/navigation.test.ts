@@ -12,8 +12,8 @@ describe("site menu", () => {
     expect(NAV_GROUP_TITLES).toEqual(["Explore the market", "Learn", "Prepare a conversation", "News", "About this map"]);
   });
 
-  it("keeps every previous destination and lists the category and standards indexes once", () => {
-    expect([...NAV_HREFS].sort()).toEqual([...PAGES_BEFORE_REGROUP, "/categories", "/deals", "/standards"].sort());
+  it("keeps every previous destination and lists the category, standards and Saved pages once", () => {
+    expect([...NAV_HREFS].sort()).toEqual([...PAGES_BEFORE_REGROUP, "/categories", "/deals", "/saved", "/standards"].sort());
     expect(new Set(NAV_HREFS).size).toBe(NAV_HREFS.length);
   });
 
