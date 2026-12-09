@@ -48,7 +48,7 @@ Investigate, analyze, and respond to incidents; contain.
 
 ## Buying triggers
 
-_None recorded._
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted. — sourced ([SecurityBrief](https://securitybrief.co.uk/story/uk-firms-face-rising-ransomware-costs-but-recover-faster); [Dragos](https://dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review))
 
 ## Not a fit when
 

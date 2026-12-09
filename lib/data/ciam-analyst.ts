@@ -21,7 +21,7 @@ export const ciamAnalystVendors: Vendor[] = [
   vendor({
     id: "transmit-security", slug: "transmit-security", name: "Transmit Security", website: "https://transmitsecurity.com/",
     positioning: "Sells Mosaic, a platform that combines identity management, fraud prevention and identity verification across customer, business and workforce contexts. Teams design journeys with drag-and-drop tools and natural-language prompts.",
-    primaryCategoryIds: ["ciam"], adjacentCategoryIds: [],
+    primaryCategoryIds: ["ciam"], adjacentCategoryIds: ["fraud-ato"],
     openQuestions: [
       "Which Mosaic services (identity, fraud, verification, orchestration) are in scope, and are they licensed separately?",
       "Funding, ownership and headquarters were not checked in this batch.",

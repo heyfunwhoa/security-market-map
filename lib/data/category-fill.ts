@@ -1235,7 +1235,7 @@ export const categoryFillProducts: Product[] = [
     ],
     "availability": "generally_available",
     "availabilityNote": "Editions and deployment models not verified here.",
-    "officialUrl": "https://docs.tenzir.com/overview",
+    "officialUrl": "https://tenzir.com/docs/",
     "useCaseIds": []
   },
   {
@@ -1596,7 +1596,7 @@ export const categoryFillProducts: Product[] = [
     ],
     "availability": "generally_available",
     "availabilityNote": "Local scanning runs as a Docker container in CI/CD; packaging under Prisma AIRS should be confirmed.",
-    "officialUrl": "https://protectai.com/blog/guardian-local-scanning",
+    "officialUrl": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
     "useCaseIds": []
   }
 ,{
@@ -1819,7 +1819,7 @@ export const categoryFillSources: Source[] = [
     "title": "The Case for Ephemeral Ransomware Resilience",
     "url": "https://softwareanalyst.io/reports/ransomwares-new-kill-switch-ephemeral-ransomware-resilience",
     "canonicalUrl": "https://softwareanalyst.io/reports/ransomwares-new-kill-switch-ephemeral-ransomware-resilience",
-    "publisher": "SACR",
+    "publisher": "Software Analyst Cyber Research",
     "sourceType": "analyst",
     "publishedAt": "2026-07-09",
     "retrievedAt": "2026-11-25",
@@ -1831,7 +1831,7 @@ export const categoryFillSources: Source[] = [
     "title": "Introducing Social Engineering Identity Defense",
     "url": "https://softwareanalyst.io/reports/introducing-social-engineering-identity",
     "canonicalUrl": "https://softwareanalyst.io/reports/introducing-social-engineering-identity",
-    "publisher": "SACR",
+    "publisher": "Software Analyst Cyber Research",
     "sourceType": "analyst",
     "publishedAt": "2026-05-05",
     "retrievedAt": "2026-11-25",
@@ -1855,7 +1855,7 @@ export const categoryFillSources: Source[] = [
     "title": "From CAASM to Asset Intelligence",
     "url": "https://softwareanalyst.io/reports/from-caasm-to-asset-intelligence",
     "canonicalUrl": "https://softwareanalyst.io/reports/from-caasm-to-asset-intelligence",
-    "publisher": "SACR",
+    "publisher": "Software Analyst Cyber Research",
     "sourceType": "analyst",
     "publishedAt": "2026-10-19",
     "retrievedAt": "2026-11-25",
@@ -1891,7 +1891,7 @@ export const categoryFillSources: Source[] = [
     "title": "The CISO’s Guide to Cloud Security Intent Enforcement",
     "url": "https://softwareanalyst.io/reports/the-ciso-s-guide-to-cloud-security-intent-enforcement",
     "canonicalUrl": "https://softwareanalyst.io/reports/the-ciso-s-guide-to-cloud-security-intent-enforcement",
-    "publisher": "SACR",
+    "publisher": "Software Analyst Cyber Research",
     "sourceType": "analyst",
     "publishedAt": "2026-10-28",
     "retrievedAt": "2026-11-25",
@@ -2116,15 +2116,15 @@ export const categoryFillSources: Source[] = [
   },
   {
     "id": "src-fill-tenzir-platform",
-    "title": "Tenzir documentation — overview",
-    "url": "https://docs.tenzir.com/overview",
-    "canonicalUrl": "https://docs.tenzir.com/overview",
+    "title": "Tenzir documentation — home",
+    "url": "https://tenzir.com/docs/",
+    "canonicalUrl": "https://tenzir.com/docs/",
     "publisher": "Tenzir",
     "sourceType": "official_docs",
     "publishedAt": null,
     "retrievedAt": "2026-11-09",
     "volatility": "fast",
-    "excerpt": "Tenzir documents its product as a data pipeline engine for security teams to collect, parse, normalize, aggregate, store, query and route security telemetry."
+    "excerpt": "Tenzir documents its product as the data pipeline engine for security teams, with pipelines that collect, parse, shape, map to OCSF, enrich, detect, store, search and route telemetry."
   },
   {
     "id": "src-fill-databahn-platform",
@@ -2296,9 +2296,9 @@ export const categoryFillSources: Source[] = [
   },
   {
     "id": "src-fill-protect-ai-guardian",
-    "title": "Protect AI — Guardian Local Scanning",
-    "url": "https://protectai.com/blog/guardian-local-scanning",
-    "canonicalUrl": "https://protectai.com/blog/guardian-local-scanning",
+    "title": "Protect AI — Guardian Local Scanning (archived copy; original page removed)",
+    "url": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
+    "canonicalUrl": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
     "publisher": "Protect AI (Palo Alto Networks)",
     "sourceType": "vendor_marketing",
     "publishedAt": "2025-04-23",
@@ -2544,7 +2544,7 @@ export const categoryFillClaims: Claim[] = [
     "effectiveFrom": null,
     "effectiveTo": null,
     "confidence": "medium",
-    "verificationStatus": "needs_review",
+    "verificationStatus": "analyst_published",
     "lastCheckedAt": "2026-11-25",
     "conflictsWith": [],
     "notes": "Analyst framework and buyer evaluation criteria."
@@ -2564,7 +2564,7 @@ export const categoryFillClaims: Claim[] = [
     "effectiveFrom": null,
     "effectiveTo": null,
     "confidence": "medium",
-    "verificationStatus": "needs_review",
+    "verificationStatus": "analyst_published",
     "lastCheckedAt": "2026-11-25",
     "conflictsWith": [],
     "notes": "Analyst category definition."
@@ -2604,7 +2604,7 @@ export const categoryFillClaims: Claim[] = [
     "effectiveFrom": null,
     "effectiveTo": null,
     "confidence": "medium",
-    "verificationStatus": "needs_review",
+    "verificationStatus": "analyst_published",
     "lastCheckedAt": "2026-11-25",
     "conflictsWith": [],
     "notes": "Existing SACR source reused. Public summary; no vendor qualification inferred."
@@ -2624,7 +2624,7 @@ export const categoryFillClaims: Claim[] = [
     "effectiveFrom": null,
     "effectiveTo": null,
     "confidence": "medium",
-    "verificationStatus": "needs_review",
+    "verificationStatus": "analyst_published",
     "lastCheckedAt": "2026-11-25",
     "conflictsWith": [],
     "notes": "Report profiles Axonius as an example; no capability parity inferred."
@@ -2684,7 +2684,7 @@ export const categoryFillClaims: Claim[] = [
     "effectiveFrom": null,
     "effectiveTo": null,
     "confidence": "medium",
-    "verificationStatus": "needs_review",
+    "verificationStatus": "analyst_published",
     "lastCheckedAt": "2026-11-25",
     "conflictsWith": [],
     "notes": "Report updated November 13. SACR discloses sponsored research participation by Aryon, Native, Act and Wiz. Product packaging remains unsettled."
@@ -3051,13 +3051,13 @@ export const categoryFillClaims: Claim[] = [
   },
   {
     "id": "claim-fill-tenzir-platform",
-    "statement": "Tenzir documents its product as a data pipeline engine for security teams to collect, parse, normalize, aggregate, store, query and route security telemetry.",
+    "statement": "Tenzir documents its product as a data pipeline engine for security teams that collects, parses, maps to OCSF, enriches, stores, searches and routes security telemetry.",
     "subjectType": "product",
     "subjectId": "tenzir-platform",
     "capabilityId": null,
     "polarity": "asserts",
     "sourceId": "src-fill-tenzir-platform",
-    "sourceUrl": "https://docs.tenzir.com/overview",
+    "sourceUrl": "https://tenzir.com/docs/",
     "sourceType": "official_docs",
     "publishedAt": null,
     "observedAt": "2026-11-09",
@@ -3357,7 +3357,7 @@ export const categoryFillClaims: Claim[] = [
     "capabilityId": null,
     "polarity": "asserts",
     "sourceId": "src-fill-protect-ai-guardian",
-    "sourceUrl": "https://protectai.com/blog/guardian-local-scanning",
+    "sourceUrl": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
     "sourceType": "vendor_marketing",
     "publishedAt": "2025-04-23",
     "observedAt": "2026-11-09",
@@ -3384,7 +3384,7 @@ export const categoryFillClaims: Claim[] = [
     "effectiveFrom": null,
     "effectiveTo": null,
     "confidence": "medium",
-    "verificationStatus": "needs_review",
+    "verificationStatus": "analyst_published",
     "lastCheckedAt": "2026-11-09",
     "conflictsWith": [],
     "notes": "Category framing only. Vendor placements and scores are client-only and are not cells. No product is assigned."

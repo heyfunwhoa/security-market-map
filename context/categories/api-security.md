@@ -3,7 +3,7 @@ id: "api-security"
 type: "category"
 name: "API security"
 layer: "core"
-vendors: 18
+vendors: 19
 ---
 
 # API security
@@ -47,6 +47,7 @@ Inventory and abuse of APIs the product exposes. Overlaps DAST, gateways, and ru
 - StackHawk
 - Sweet Security
 - Akto
+- Kong
 
 ## What buyers do instead
 

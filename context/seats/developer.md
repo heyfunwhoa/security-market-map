@@ -26,7 +26,7 @@ Write and ship code; primary consumer of shift-left tooling.
 
 ## Pains
 
-- Hours lost each week to false positives and duplicate findings — sourced ([Digitalisation World](https://m.digitalisationworld.com/news/68715/growing-developer-focus-on-software-security))
+- Hours lost each week to false positives and duplicate findings — sourced ([JFrog (press release)](https://jfrog.com/press-room/idc-study-shows-growing-developer-focus-on-software-security-impacting-competitive-advantage/))
 - Security gates slow shipping — hypothesis
 
 ## Objections

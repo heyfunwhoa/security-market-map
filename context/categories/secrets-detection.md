@@ -3,7 +3,7 @@ id: "secrets-detection"
 type: "category"
 name: "Secrets detection and remediation"
 layer: "core"
-vendors: 66
+vendors: 67
 ---
 
 # Secrets detection and remediation
@@ -102,6 +102,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Sentra
 - Strac
 - Thinkst Applied Research
+- Hush Security
 
 ## What buyers do instead
 

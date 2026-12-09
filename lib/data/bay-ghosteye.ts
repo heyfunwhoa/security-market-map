@@ -227,9 +227,9 @@ export const bayGhosteyeSources: Source[] = [
   },
   {
     id: "src-ghosteye-yc-job",
-    title: "Y Combinator — GhostEye job listing (Founding Engineer, Applied AI)",
-    url: "https://www.ycombinator.com/companies/ghosteye/jobs/PWYdVgI-founding-engineer-applied-ai",
-    canonicalUrl: "https://www.ycombinator.com/companies/ghosteye/jobs/PWYdVgI-founding-engineer-applied-ai",
+    title: "Y Combinator — GhostEye job listing (Founding Engineer, Applied AI; archived copy, listing removed)",
+    url: "https://web.archive.org/web/20260210031357/https://www.ycombinator.com/companies/ghosteye/jobs/PWYdVgI-founding-engineer-applied-ai",
+    canonicalUrl: "https://web.archive.org/web/20260210031357/https://www.ycombinator.com/companies/ghosteye/jobs/PWYdVgI-founding-engineer-applied-ai",
     publisher: "Y Combinator",
     sourceType: "vendor_marketing",
     publishedAt: null,

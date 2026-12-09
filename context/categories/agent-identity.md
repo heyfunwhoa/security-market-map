@@ -3,7 +3,7 @@ id: "agent-identity"
 type: "category"
 name: "AI agent identity and runtime authorization"
 layer: "core"
-vendors: 27
+vendors: 42
 ---
 
 # AI agent identity and runtime authorization
@@ -33,6 +33,11 @@ Inventory of agents, human delegation, MCP or tool access, gateways, and a decis
 - Astrix Security: NHI and agent-security vendor. The homepage describes an inventory of AI agents, MCP servers, and non-human identities, and says Astrix is now part of Cisco. Cisco's 29 Jun 2026 update says the acquisition is complete. New standalone licenses ended 30 Jun 2026. Owner assignment and decommissioning are not on the homepage. Cisco's capability list is not a checked product cell. As of 4 Dec 2026, astrix.security redirects to Cisco Identity Intelligence; capability claims reflect the 26 Oct 2026 homepage.
 - NewCore: Tel Aviv and San Francisco identity platform built to authenticate, govern and control humans, machines and AI agents under one architecture, rather than extending a human-workforce directory.
 - Agentic Fabriq: Brokered access control for AI agents. For coding agents on developer machines, it ties each session to a named developer through OAuth, keeps provider credentials in a vault and injects them server-side, and logs every call.
+- Hush Security: Identity platform for AI agents and non-human identities. The homepage leads with "IAM for AI agents" and groups the product into three layers: securing agents (discovery, an Agent Identity Provider and an access gateway), securing NHIs (runtime inventory, owners and lifecycle) and secretless access (verified workload identity and just-in-time credentials). The September 2025 launch led with replacing vault-managed static secrets; agent identity became the headline in 2026.
+- P0 Security: Just-in-time privileged access vendor now leading with runtime access control for AI agents. The Runtime Access platform names Access Management, Privilege Governance, Policy Studio and Inventory modules and applies one authorization model to users, machines and agents: discover identities and access paths, authorize each action at runtime with JIT privilege, deny or review, and log the full action chain.
+- SGNL: Continuous Identity: a runtime access enforcement layer between identity providers and the SaaS and hyperscaler resources that people, NHIs and AI agents reach, granting, denying or revoking access as risk changes. Acquired by CrowdStrike (announced 8 Jan 2026, closed 20 Feb 2026); sgnl.ai now serves CrowdStrike Falcon Next-Gen Identity Security.
+- aizome: Identity-first governance platform for enterprise AI agents: discovers agents, MCP servers and skills through existing IdP, MDM, EDR and CASB tools; gives each agent a scoped identity inherited from its user; and authorizes every action at runtime through its LLM and MCP gateways, with intent checks and token and cost limits.
+- Ory: API-first, open-source-rooted identity and access management for customers, business customers and AI agents: Customer Identity (CIAM), B2B Identity, and AI Agent Identity, deployable as open source, a supported enterprise build (OEL) or the managed Ory Network.
 
 ## Vendors (adjacent)
 
@@ -56,6 +61,16 @@ Inventory of agents, human delegation, MCP or tool access, gateways, and a decis
 - Tego AI
 - Agen.co
 - BotAris
+- Linx Security
+- Permiso Security
+- Reco
+- Oak
+- Unosecur
+- Xage Security
+- Pomerium
+- Obot
+- Lunar.dev
+- WhiteMatter
 - Logto
 - Strivacity
 

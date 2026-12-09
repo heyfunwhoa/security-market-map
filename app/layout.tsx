@@ -9,7 +9,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { PrintPrep } from "@/components/print-prep";
-import { Analytics } from "@vercel/analytics/next";
+import { PageAnalytics } from "@/components/page-analytics";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -73,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter asOf={catalog.asOf} />
         </TooltipProvider>
         </ThemeProvider>
-        <Analytics />
+        <PageAnalytics />
         </body>
     </html>
   );

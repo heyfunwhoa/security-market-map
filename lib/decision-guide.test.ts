@@ -42,8 +42,9 @@ describe("partial overlap relationship type", () => {
     expect(relationshipLabel("partial_overlap")).toBe("Partial overlap");
     const overlaps = catalog.relationships.filter((r) => r.type === "partial_overlap").map((r) => r.id).sort();
     expect(overlaps).toEqual([
-      "rel-ae-aikido-koi", "rel-ae-bay-cortex", "rel-ae-bay-geordie", "rel-ae-bay-guardian",
-      "rel-ae-bay-neo", "rel-ae-bay-noma", "rel-ae-bay-sentinelone", "rel-ae-bay-zenity",
+      "rel-ae-aikido-koi", "rel-ae-bay-air", "rel-ae-bay-backslash", "rel-ae-bay-bloom", "rel-ae-bay-cortex",
+      "rel-ae-bay-geordie", "rel-ae-bay-glow", "rel-ae-bay-guardian", "rel-ae-bay-island", "rel-ae-bay-knostic",
+      "rel-ae-bay-neo", "rel-ae-bay-noma", "rel-ae-bay-pluto", "rel-ae-bay-sentinelone", "rel-ae-bay-straiker", "rel-ae-bay-zenity",
       "rel-ae-bloom-island", "rel-ae-ent-bold", "rel-ae-harmonic-bay", "rel-ae-neuraltrust-zenity",
     ]);
   });

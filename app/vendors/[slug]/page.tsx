@@ -1,4 +1,5 @@
 import { CoverageLine } from "@/components/coverage-line";
+import { PageActions } from "@/components/page-actions";
 import { vendorCoverage } from "@/lib/research-coverage";
 import { GitGuardianBuyerQuestions, GitGuardianPlatformProfile } from "@/components/gitguardian-platform-profile";
 import { VendorRoadmap } from "@/components/vendor-roadmap";
@@ -121,6 +122,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
       <ProfileBreadcrumbs catalogFallback={{ href: landscapeFilterUrl(initialLandscapeFilters, vendor.name), label: "Catalog results" }} trail={trail} current={vendor.name} />
       <PageIntro kicker="Company" title={vendor.name} lede={vendor.positioning} />
       <CoverageLine coverage={vendorCoverage(vendor.id)} kind="vendor" className="mt-2" />
+      <PageActions kind="vendor" href={`/vendors/${vendor.slug}`} name={vendor.name} />
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <StatusPill status={vendor.verificationStatus} />
         {vendor.formerNames.map((name) => (
@@ -232,7 +234,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
               <p className="mt-2 text-sm text-muted-foreground">
                 {availabilityLabel(product.availability)}. {product.availabilityNote}
               </p>
-              <a className="mt-2 inline-block text-sm text-primary underline-offset-4 hover:underline" href={product.officialUrl}>
+              <a className="mt-1 inline-flex min-h-11 items-center text-sm text-primary underline-offset-4 hover:underline" href={product.officialUrl}>
                 Product source
               </a>
               <ProfileLink href={productComparisonUrl(product)} className="ml-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">Compare {product.name}</ProfileLink>
@@ -288,7 +290,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                   <p className="mt-1 text-muted-foreground">{edge.rationale}</p>
                   {other && edge.type === "direct_competitor" && <ProfileLink href={shortlistUrl([product.id, other.id], edge.useCaseId)} className="mr-4 inline-flex min-h-11 items-center text-primary underline underline-offset-4">Compare {product.name} and {other.name}</ProfileLink>}
                   {source && (
-                    <a href={source.url} className="mt-1 inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+                    <a data-atlas-citation href={source.url} className="mt-1 inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
                       {source.publisher} · {source.title}
                     </a>
                   )}
@@ -322,7 +324,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                 <p className="text-xs text-muted-foreground">{formatDate(event.date)}</p>
                 <p className="font-semibold">{event.title}</p>
                 <p className="mt-1">{event.summary}</p>
-                <a className="text-primary underline underline-offset-4" href={sourceById(event.sourceId)?.url}>
+                <a data-atlas-citation className="text-primary underline underline-offset-4" href={sourceById(event.sourceId)?.url}>
                   Source
                 </a>
               </li>
@@ -359,7 +361,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
               <li key={story.id} className="rounded-xl border border-border p-4 text-sm leading-6">
                 <StatusPill status={story.proofType} />
                 <h3 className="mt-2 font-semibold">
-                  <a className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring" href={sourceById(story.sourceId)?.url}>
+                  <a data-atlas-citation className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring" href={sourceById(story.sourceId)?.url}>
                     {story.title}
                   </a>
                 </h3>

@@ -181,7 +181,7 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
       {
         workflowId: "workflow-protect", title: "How do we protect the app once it’s live?",
         question: "Decide where a control belongs and watch what it does to real traffic.",
-        categoryIds: ["api-security", "waf-waap", "app-runtime", "client-side-web-security"],
+        categoryIds: ["api-security", "waf-waap", "app-runtime", "client-side-web-security", "fraud-ato", "ddos-protection"],
         examples: [
           {
             id: "api-traffic", title: "Protect an API without disrupting customers",
@@ -267,8 +267,8 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
     groups: [
       { workflowId: "workflow-authenticate", title: "Authenticate people and authorize requests", question: "Who is signing in, and which actions can they take in the application?", categoryIds: ["workforce-identity", "ciam", "identity-orchestration"] },
       { workflowId: "workflow-govern-access", title: "Govern access and privilege", question: "Which permissions are justified, who reviews them, and when should elevated access expire?", categoryIds: ["iga", "pam", "ciem"] },
-      { workflowId: "workflow-workload-credentials", title: "Manage workload identities and credentials", question: "Which services have credentials, where are they exposed, and can we retire or replace them?", categoryIds: ["nhi", "wim", "secrets-management", "secrets-detection"] },
-      { workflowId: "workflow-detect-threats", title: "Detect identity threats", question: "How would we recognize a compromised identity or an impersonated account recovery request?", categoryIds: ["itdr", "seid"] },
+      { workflowId: "workflow-workload-credentials", title: "Manage workload identities and credentials", question: "Which services have credentials, where are they exposed, and can we retire or replace them?", categoryIds: ["nhi", "wim", "secrets-management", "secrets-detection", "certificate-lifecycle"] },
+      { workflowId: "workflow-detect-threats", title: "Detect identity threats", question: "How would we recognize a compromised identity or an impersonated account recovery request?", categoryIds: ["itdr", "seid", "fraud-ato"] },
       { workflowId: "workflow-authorize-agents", title: "Authorize agents at runtime", question: "Whose authority does an agent use, and where can we enforce the decision?", categoryIds: ["agent-identity", "agentic-runtime"] },
     ],
     useCaseIds: ["uc-jml", "uc-jit", "uc-nhi"],
@@ -278,6 +278,24 @@ export const domainBuyerGuides: Partial<Record<string, DomainBuyerGuide>> = {
       { domainId: "corporate", reason: "Explore access risks in the broader employee and SaaS estate.", categoryIds: ["sspm"] },
     ],
     evaluation: { categoryId: "adjacent-security", question: "Which team owns this finding when identity, cloud, application and data controls overlap?" },
+  },
+  secops: {
+    question: "What is happening in our environment right now, and can we contain it in time?",
+    overviewGuidance: [{ id: "incident-response" }],
+    groups: [
+      { workflowId: "workflow-collect-telemetry", title: "Collect and keep the telemetry", question: "Do we have the security data we need, in one place, at a cost we can keep paying?", categoryIds: ["security-data-pipelines", "siem", "asset-intelligence"] },
+      { workflowId: "workflow-see-attackers", title: "See an attacker wherever they are", question: "Would we notice an attacker on a laptop, the network, a cloud account or a real identity, and what would we miss?", categoryIds: ["endpoint-security", "endpoint-control", "xdr", "ndr", "cloud-detection", "acsp", "itdr", "deception"] },
+      { workflowId: "workflow-build-detections", title: "Build and test detections", question: "Do our detections fire on the right activity, and do our controls actually see the techniques we worry about?", categoryIds: ["detection-engineering", "breach-simulation", "threat-intelligence"] },
+      { workflowId: "workflow-investigate-respond", title: "Investigate, respond and recover", question: "Who investigates an alert, which steps are safe to automate, who may contain a host or account, and how do we run if production is gone?", categoryIds: ["soar", "ai-soc-investigation", "mdr", "malware-analysis", "dfir-collection", "cdr-file-sanitization", "err"] },
+      { workflowId: "workflow-watch-actors", title: "Watch people and agents acting out of bounds", question: "Which person or AI agent is doing something it should not, and can we see or stop it while it is happening?", categoryIds: ["insider-risk", "agentic-runtime", "agent-observability"] },
+    ],
+    useCaseIds: ["uc-itdr", "uc-alert-investigation", "uc-retrospective-threat-hunting", "uc-file-incident-scoping", "uc-agentic-endpoint"],
+    related: [
+      { domainId: "identity", reason: "Follow an identity alert back to the access that made it possible.", categoryIds: ["itdr"] },
+      { domainId: "cloud", reason: "Trace a cloud detection to the posture finding behind it.", categoryIds: ["cloud-detection"] },
+      { domainId: "corporate", reason: "See the endpoint and network controls that produce most SOC alerts.", categoryIds: ["endpoint-security", "ndr"] },
+      { domainId: "offensive", reason: "Test whether the SOC sees the techniques that matter.", categoryIds: ["breach-simulation"] },
+    ],
   },
 };
 

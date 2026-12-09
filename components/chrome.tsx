@@ -1,5 +1,6 @@
 "use client";
 
+import { SavedCount } from "@/components/saved-count";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
@@ -38,9 +39,11 @@ const NAV_GROUPS = [
     { href: "/evidence-graph", label: "Evidence graph", description: "Inspect sourced identity, secrets, and non-human identity relationships." },
   ] },
   { title: "Prepare a conversation", links: [
+    { href: "/prep", label: "Prep for a call", description: "Pick who you're meeting: their questions, pains, what to ask and pushback." },
     { href: "/personas", label: "Buyer seats", description: "Who buys, uses, approves, and blocks, with pains and titles." },
     { href: "/territory", label: "Territory planning", description: "Organize account and territory research." },
     { href: "/budget", label: "Budget worksheet", description: "Work through price signals and budget assumptions." },
+    { href: "/saved", label: "Saved", description: "Pages you saved in this browser for your next call." },
   ] },
   { title: "News", links: [
     { href: "/incidents", label: "Incidents", description: "Reviewed, sourced security incidents with talk tracks." },
@@ -121,6 +124,7 @@ export function SiteHeader({ asOf, profileComparisons }: { asOf: string; profile
         </NavigationMenu>
         <div className="flex shrink-0 items-center gap-2">
           <div className="hidden xl:block"><ThemeChoice /></div>
+          <SavedCount className="hidden sm:inline-flex" />
           <SearchCommand />
           <Sheet>
             <SheetTrigger className={`${navLinkClass} gap-2 border border-border lg:hidden`}>
@@ -184,7 +188,7 @@ export function SiteFooter({ asOf }: { asOf: string }) {
         </div>
         <p className="sm:basis-full">
           Also in the atlas family:{" "}
-          <a href="https://detector-coverage-atlas.vercel.app/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
+          <a href="https://secrets.kristenaing.com/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
           (secrets detectors compared).
         </p>
       </div>
@@ -229,8 +233,10 @@ export function pillLabel(status: string): string {
   return trustLabel(status) ?? ANSWER_LABELS[status]?.label ?? PILL_LABELS[status] ?? readableStatus(status);
 }
 
-export function StatusPill({ status, explain = true }: {
+export function StatusPill({ status, explain = true, by }: {
   status: string;
+  /** Short firm name for analyst claims, e.g. "Gartner": the pill then reads "Gartner said this". */
+  by?: string;
   /**
    * Trust pills open a popover with what the label means. Pass `false` when the pill sits inside a link or
    * another control, where a nested button would be invalid.
@@ -241,7 +247,7 @@ export function StatusPill({ status, explain = true }: {
   const trust = trustLabel(status);
   const answer = ANSWER_LABELS[status];
   const tone = trust ? TRUST_TONES[trust] : (answer?.tone ?? "border-stone-300 bg-transparent text-stone-700 dark:border-stone-600 dark:text-stone-200");
-  const label = pillLabel(status);
+  const label = trust === "Analyst said this" && by ? `${by} said this` : pillLabel(status);
 
   if (trust && explain) {
     return (
@@ -250,7 +256,7 @@ export function StatusPill({ status, explain = true }: {
           <button
             type="button"
             data-slot="trust-pill"
-            aria-label={`${label}. What this label means`}
+            aria-label={label === trust ? `${label}. What this label means` : `${label}. ${trust}. What this label means`}
             className={cn(
               "inline-flex cursor-help items-center rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
               tone,
@@ -261,7 +267,7 @@ export function StatusPill({ status, explain = true }: {
         </PopoverTrigger>
         <PopoverContent>
           <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{TRUST_FAMILIES[trust]}</p>
-          <p className="mt-1 font-semibold">{label}</p>
+          <p className="mt-1 font-semibold">{label === trust ? label : `${label} (${trust})`}</p>
           <p className="mt-1 leading-6 text-muted-foreground">{TRUST_MEANINGS[trust]}</p>
           <Link href="/methodology#trust-labels" className="mt-2 inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground">
             How trust labels work

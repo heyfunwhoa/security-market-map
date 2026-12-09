@@ -290,6 +290,7 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "ceo-founder",
+    messageToTest: "Enough security to pass customer reviews and limit breach cost, sized to the stage.",
     primaryDomainId: null,
     cluster: "business",
     orgPlacement: "executive",
@@ -341,6 +342,7 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "cio",
+    messageToTest: "Fewer security tools to run and pay for, so budget can go to AI priorities.",
     primaryDomainId: "corporate",
     cluster: "business",
     orgPlacement: "it",
@@ -392,6 +394,7 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "it-operations",
+    messageToTest: "Patch and access work that lands fast, without another agent or ticket queue.",
     primaryDomainId: "corporate",
     cluster: "business",
     orgPlacement: "it",
@@ -446,6 +449,7 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "cfo",
+    messageToTest: "Security spend tied to risk reduction you can explain, inside a flat budget.",
     primaryDomainId: null,
     cluster: "business",
     orgPlacement: "finance-procurement",
@@ -505,6 +509,12 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
     job: "Run sourcing, onboard vendors, and negotiate paper.",
     pains: [
       {
+        pain: "Third parties are involved in a growing share of breaches, so vendor reviews carry more weight",
+        evidence: "sourced",
+        sourceIds: ["src-pain-dbir-2025"],
+        relatedCategoryIds: ["third-party-risk"],
+      },
+      {
         pain: "Vendor security reviews delay purchases",
         evidence: "practitioner_published",
         sourceIds: ["src-pain-whistic-vendor-2025"],
@@ -549,6 +559,7 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "legal-counsel",
+    messageToTest: "Know fast whether an incident is material and what the contracts require.",
     primaryDomainId: null,
     cluster: "business",
     orgPlacement: "legal-privacy",
@@ -590,6 +601,7 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "board-audit-committee",
+    messageToTest: "Evidence of cyber posture the committee can rely on and disclose.",
     primaryDomainId: null,
     cluster: "business",
     orgPlacement: "executive",
@@ -644,6 +656,7 @@ export const stakeholderProfiles: PersonaProfileInput[] = [
   {
     ...base,
     personaId: "hr-people",
+    messageToTest: "Access changes that follow HR events automatically, starting with offboarding.",
     primaryDomainId: null,
     cluster: "business",
     orgPlacement: "people",

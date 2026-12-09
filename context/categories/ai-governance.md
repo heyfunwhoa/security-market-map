@@ -3,7 +3,7 @@ id: "ai-governance"
 type: "category"
 name: "AI governance"
 layer: "core"
-vendors: 33
+vendors: 39
 ---
 
 # AI governance
@@ -38,6 +38,7 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Aurascape: Visibility and control over employee and enterprise use of AI applications.
 - Aona AI: Workforce AI security: discovers employee AI use, enforces policy and protects sensitive prompts and files.
 - Nestria AI: Security and governance for agentic AI in regulated, data-sensitive and IP-sensitive industries.
+- WhiteMatter: Agent governance across the lifecycle (formerly QuilrAI): finds every agent, tests it before it runs, decides each action at the moment it acts through a paired Guardian Agent, and tracks cost and value. One policy is enforced at the browser, endpoint, LLM and MCP gateways, SaaS, cloud and CI/CD.
 
 ## Vendors (adjacent)
 
@@ -50,6 +51,7 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Geordie AI
 - Eve Security
 - Zenity
+- Dash Security
 - Ultra Security
 - Helmet Security
 - Tego AI
@@ -63,6 +65,10 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Mindgard
 - TestSavant
 - BotAris
+- Enkrypt AI
+- Arize AI
+- Fiddler AI
+- Nudge Security
 
 ## What buyers do instead
 

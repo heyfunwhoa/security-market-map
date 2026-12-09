@@ -51,5 +51,6 @@ Backup and recovery built for a ransomware event: immutable copies and a tested 
 - A backup renewal
 - The company becomes subject to SEC cybersecurity disclosure rules or files its first annual disclosure.
 - An EU financial entity works through DORA ICT risk-management requirements.
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

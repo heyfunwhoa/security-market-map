@@ -27,6 +27,7 @@ Protect the employee and corporate estate: endpoints, email, network edge, IT as
 - IT vulnerability management (`it-vulnerability-management`)
 - Network edge (`network-edge`)
 - Security awareness (`security-awareness`)
+- Mobile threat defense (`mobile-threat-defense`)
 - Endpoint control and prevention (`endpoint-control`)
 - Enterprise browser (`enterprise-browser`)
 - Shadow AI and AI usage discovery (`shadow-ai-discovery`)

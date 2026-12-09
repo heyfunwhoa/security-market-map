@@ -126,13 +126,17 @@ describe("deals and acquisitions", () => {
     expect(byId["ibm-hashicorp"]).toBeNull();
     expect(byId["crowdstrike-zscaler"]).toBeNull();
     expect(byId["panw-protect-ai"]).toBe(85);
-    expect(medianDaysToClose(deals)).toEqual({ days: 56, count: 6 });
+    expect(byId["okta-permiso"]).toBe(27);
+    expect(byId["crowdstrike-sgnl"]).toBe(43);
+    expect(byId["a10-trojai"]).toBeNull();
+    expect(byId["chkp-lakera"]).toBe(36);
+    expect(medianDaysToClose(deals)).toEqual({ days: 37, count: 11 });
     expect(medianDaysToClose([])).toBeNull();
   });
 
   it("shows a value only with the source that states it", () => {
     const valued = deals.filter((deal) => deal.value);
-    expect(valued.map((deal) => deal.id).sort()).toEqual(["crowdstrike-zscaler", "cyera-oasis", "f5-zenity", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
+    expect(valued.map((deal) => deal.id).sort()).toEqual(["a10-trojai", "chkp-lakera", "crowdstrike-pangea", "crowdstrike-sgnl", "crowdstrike-zscaler", "cyera-oasis", "f5-calypsoai", "f5-zenity", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
     for (const deal of valued) {
       expect(deal.value?.sourceUrl).toMatch(/^https:\/\//);
       const seed = DEAL_SEEDS.find((item) => item.id === deal.id)!;

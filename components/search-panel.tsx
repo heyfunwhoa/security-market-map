@@ -73,18 +73,20 @@ export function SearchCommand() {
   const groups = useMemo(() => groupSearchHits(ranked), [ranked]);
   const lastTracked = useRef("");
 
-  // Record what readers look for once they pause typing, including searches that find
-  // nothing. Query text and result count only. Custom events need a Vercel Pro plan;
-  // on other plans this call is ignored.
+  // Keep the query in memory only, to avoid duplicate events while typing.
   useEffect(() => {
-    const text = query.trim().toLowerCase();
-    if (!data || text.length < 2 || text === lastTracked.current) return;
+    const term = query.trim().toLowerCase();
+    if (!open || term.length < 2) {
+      lastTracked.current = "";
+      return;
+    }
+    if (!data || term === lastTracked.current) return;
     const timer = window.setTimeout(() => {
-      lastTracked.current = text;
-      track("search", { query: text.slice(0, 100), results: ranked.length });
+      lastTracked.current = term;
+      track("search", { results: ranked.length });
     }, 1200);
     return () => window.clearTimeout(timer);
-  }, [query, ranked, data]);
+  }, [open, query, ranked, data]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -117,7 +119,14 @@ export function SearchCommand() {
     };
   }, [open]);
 
-  function choose(href: string) {
+  function choose(hit: SearchHit) {
+    const term = query.trim().toLowerCase();
+    if (term.length >= 2 && term !== lastTracked.current) {
+      lastTracked.current = term;
+      track("search", { results: ranked.length });
+    }
+    track("search_result_selected", { kind: hit.kind });
+    const href = hit.href;
     navigating.current = true;
     setOpen(false);
     setQuery("");
@@ -201,7 +210,7 @@ export function SearchCommand() {
                 <CommandItem
                   key={`${hit.kind}-${hit.href}-${hit.title}`}
                   value={`${hit.kind} ${hit.href} ${hit.title}`}
-                  onSelect={() => choose(hit.href)}
+                  onSelect={() => choose(hit)}
                 >
                   <span className="min-w-0 font-medium">{hit.title}</span>
                   {["Vendors and products", "Categories and domains", "Buyer workflows and examples", "Standards and practices", "Claims and graph", "Other"].includes(group.label) && (

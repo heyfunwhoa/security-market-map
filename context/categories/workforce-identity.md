@@ -3,7 +3,7 @@ id: "workforce-identity"
 type: "category"
 name: "Workforce identity"
 layer: "core"
-vendors: 26
+vendors: 29
 ---
 
 # Workforce identity
@@ -59,6 +59,9 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Strata Identity
 - NewCore
 - Iru
+- ObserveID
+- Ory
+- Pomerium
 - Keycloak
 - SSOJet
 - Choreo Labs

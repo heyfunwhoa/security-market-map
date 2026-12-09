@@ -3,7 +3,7 @@ id: "microsegmentation"
 type: "category"
 name: "Microsegmentation"
 layer: "core"
-vendors: 3
+vendors: 4
 ---
 
 # Microsegmentation
@@ -33,6 +33,7 @@ Workload-to-workload policy, usually sold apart from the perimeter firewall. Thi
 ## Vendors (adjacent)
 
 - Akamai
+- Xage Security
 
 ## What buyers do instead
 

@@ -1,7 +1,7 @@
 import { ProductSectionNav } from "@/components/product-section-nav";
 import { CoverageLine } from "@/components/coverage-line";
 import { categoryCoverage } from "@/lib/research-coverage";
-import { CopyTalkTrack } from "@/components/copy-talk-track";
+import { PageActions } from "@/components/page-actions";
 import { CiamEvaluationGuide } from "@/components/ciam-evaluation-guide";
 import { EndpointEvaluationGuide } from "@/components/endpoint-evaluation-guide";
 import { SacrMarketGroups } from "@/components/sacr-market-groups";
@@ -103,9 +103,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       <Breadcrumbs parents={[{ href: "/", label: "Home" }]} domains={domains.map((domain) => ({ href: `/domains/${domain.slug}`, label: domain.name }))} current={category.name} />
       <PageIntro kicker={category.layer === "adjacent" ? "Adjacent" : "Category"} title={category.name} lede={category.definition} />
       <CoverageLine coverage={categoryCoverage(category.id)} kind="category" className="mt-2" />
-      <div className="mt-3">
-        <CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." />
-      </div>
+      <PageActions kind="category" href={`/categories/${category.slug}`} name={category.name} />
       <p id="category-buyer" tabIndex={-1} className="mt-4 max-w-3xl scroll-mt-24 text-sm leading-6 focus-visible:outline-2 focus-visible:outline-ring">
         <span className="font-semibold">Buyer question. </span>
         {category.buyerQuestion}
@@ -466,7 +464,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                       return source ? (
                         <span key={id}>
                           {" · "}
-                          <a href={source.url} className="text-primary underline underline-offset-4">
+                          <a data-atlas-citation href={source.url} className="text-primary underline underline-offset-4">
                             {source.publisher}
                           </a>
                           {` (retrieved ${formatDate(source.retrievedAt)})`}

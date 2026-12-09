@@ -60,7 +60,7 @@ export type Denial = { code: DenialCode; message: string };
 
 /** Claim facts the validator needs from the existing catalog. Built by catalogIndexFrom(). */
 export type CatalogClaimFacts = {
-  verificationStatus: "verified" | "vendor_published" | "needs_review" | "conflicting" | "superseded";
+  verificationStatus: "verified" | "vendor_published" | "analyst_published" | "needs_review" | "conflicting" | "superseded";
   subjectType: string;
   subjectId: string;
   capabilityId: string | null;
@@ -349,6 +349,8 @@ export function validateKnowledge(input: KnowledgeInput, context: KnowledgeConte
           continue;
         }
         if (claim.verificationStatus === "needs_review") denials.push(deny("evidence_not_reviewed", `Claim ${evidence.claimId} still needs review.`));
+        // An analyst label says who said it, not that anyone reviewed it: still not usable as reviewed evidence.
+        if (claim.verificationStatus === "analyst_published") denials.push(deny("evidence_not_reviewed", `Claim ${evidence.claimId} is one analyst firm's public view, not reviewed evidence.`));
         if (claim.verificationStatus === "conflicting") denials.push(deny("evidence_conflicting", `Claim ${evidence.claimId} has conflicting sources.`));
         if (claim.verificationStatus === "superseded") denials.push(deny("evidence_withdrawn", `Claim ${evidence.claimId} is superseded and cannot support a current mapping.`));
         if (mapping.relation === "implements_capability" && (claim.subjectId !== mapping.from.id || claim.capabilityId !== mapping.to.id)) {

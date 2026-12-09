@@ -51,6 +51,9 @@ Own queue outcomes, coverage, staffing, and approval of safe automation.
 
 - A breach or near-miss starts with stolen or abused credentials. — sourced ([Verizon](https://www.verizongov.com/resources/reports/2025-dbir-executive-summary.pdf))
 - The MDR provider misses an incident or can't cover cloud and identity. — hypothesis
+- The SIEM contract renews, ingest costs jump, or the team plans a move to a new SIEM or data lake. — hypothesis
+- The company funds or hires its first dedicated detection engineers. — sourced ([SANS Institute](https://sans.org/white-papers/2025-sans-detection-engineering-survey-evolving-practices-modern-security-operations))
+- Senior analysts leave, or the SOC can't fill open roles. — sourced ([SANS Institute](https://www.elastic.co/pdf/sans-soc-survey-2025.pdf))
 
 ## Not a fit when
 

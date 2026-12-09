@@ -45,9 +45,14 @@ export function HomeJobs() {
               </li>
             ))}
           </ul>
-          <Link href="/personas" className="mt-auto inline-flex min-h-11 items-center pt-3 text-sm font-medium text-primary underline underline-offset-4">
-            All {catalog.personas.length} buyer roles
-          </Link>
+          <p className="mt-auto flex flex-wrap gap-x-4 pt-3 text-sm font-medium">
+            <Link href="/personas" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+              All {catalog.personas.length} buyer roles
+            </Link>
+            <a href="#prep-heading" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
+              Or start from the buyer&apos;s problem <span aria-hidden="true">↓</span>
+            </a>
+          </p>
         </li>
 
         <li className="flex flex-col rounded-xl border border-border bg-card p-5">
@@ -88,8 +93,8 @@ export function HomeJobs() {
               </Link>
             </li>
             <li>
-              <a href="#checked-heading" className={row}>
-                <span>Recently checked claims</span>
+              <a href="#whats-new-heading" className={row}>
+                <span>What&apos;s new: incidents, deals, checked claims</span>
                 <span aria-hidden="true">↓</span>
               </a>
             </li>
