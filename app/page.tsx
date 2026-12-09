@@ -19,6 +19,7 @@ import { DEAL_STATUS_LABELS, deals, openDeals } from "@/lib/deals";
 import { productDestination } from "@/lib/product-destination";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
+import { HomeLane } from "@/components/home-lane";
 import { ACROSS_STAGES, LIFECYCLE_LANES, RESPOND_STAGE } from "@/lib/lifecycle";
 
 export const metadata: Metadata = { alternates: { canonical: SITE_URL } };
@@ -118,9 +119,13 @@ export default function HomePage() {
         <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,14rem)]">
           <div className="space-y-4">
             {LIFECYCLE_LANES.map((lane) => (
-              <div key={lane.id} className="rounded-xl border border-border p-3">
-                <h3 id={`lane-${lane.id}`} className="text-lg font-semibold">{lane.label}</h3>
-                <p className="text-sm text-muted-foreground">{lane.owner}</p>
+              <HomeLane
+                key={lane.id}
+                id={lane.id}
+                label={lane.label}
+                owner={lane.owner}
+                domainNames={lane.stages.flatMap((stage) => stage.domainIds).map((id) => securityDomains.find((item) => item.id === id)?.name).filter((name): name is string => Boolean(name))}
+              >
                 <ol className="mt-3 grid gap-3 md:grid-cols-3">
                   {lane.stages.map((stage, index) => (
                     <li key={stage.id} className="min-w-0">
@@ -132,7 +137,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ol>
-              </div>
+              </HomeLane>
             ))}
           </div>
           <div className="flex flex-col justify-center rounded-xl border border-border bg-muted/40 p-3">
