@@ -2,7 +2,7 @@
 
 **Status:** research candidate. Human review is pending. **Observed:** 2026-12-08. **Owner:** repository maintainer. **Next review:** 2027-01-08, or sooner after a Bay product or pricing change.
 
-**Parent:** [Bay and GhostEye profiles](bay-ghosteye-profiles-2026-11.md) owns the company, funding, placement and budget hypotheses. This page owns what a buyer would use the product for, what each use case produces, and what it costs at list price. Catalog records already exist: vendor `bay-security`, product `bay-platform`, and the three AWS Marketplace price signals in [relationships.ts](../../lib/data/relationships.ts). This page adds five Bay sources and five claims to [bay-ghosteye.ts](../../lib/data/bay-ghosteye.ts) and no new vendor, product, category or capability.
+**Parent:** [Bay and GhostEye profiles](bay-ghosteye-profiles-2026-11.md) owns the company, funding, placement and budget hypotheses. This page owns what a buyer would use the product for, what each use case produces, and what it costs at list price. Catalog records already exist: vendor `bay-security`, product `bay-platform`, and the three AWS Marketplace price signals in [relationships.ts](../../lib/data/relationships.ts). This page adds seven Bay sources and seven claims to [bay-ghosteye.ts](../../lib/data/bay-ghosteye.ts) and no new vendor, product, category or capability.
 
 Everything Bay does below is **vendor-published**. Nothing was tested hands-on. Trigger, buyer and pilot-check wording is editorial.
 
@@ -57,7 +57,68 @@ The listing says there are no refunds, that AWS infrastructure costs may be extr
 | 1,000 laptops with browser, plus 200 cloud workloads | 10 × Endpoint + 10 × Browser + 2 × Cloud | $344,000 |
 | 10,000 laptops with browser | 100 × Endpoint + 100 × Browser | $3.2M |
 
-At list, laptops with browser coverage come to $320 per seat per year. Large rollouts almost certainly price below list. Bay's reported 150,000-endpoint Micron rollout would be $36M at list for endpoints alone, which is very unlikely to be the real figure. Use list price as the ceiling when sizing a deal, not as an estimate of ACV.
+At list, laptops with browser coverage come to $320 per seat per year. Large rollouts almost certainly price below list. Bay's reported 150,000-endpoint Micron rollout would be $36M at list for endpoints alone. Bay's CEO says the whole company reached about $3M in annualized sales by its sixth month (see customer proof below). That suggests large rollouts are priced far below list, or are not yet fully paid. Use list price as the ceiling when sizing a deal, not as an estimate of ACV.
+
+### Peer pricing for context (editorial)
+
+Few AI agent security vendors publish prices. The units differ, so this is context for a budget conversation, not a like-for-like comparison. None of these is established as a direct substitute for Bay.
+
+| Product | Public list price | Unit | What the price covers | Source |
+| --- | --- | --- | --- | --- |
+| **Bay Endpoint** | $240/year | Per endpoint | Agent discovery, posture and enforcement on the device | [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-2sqtxuxrvfows) |
+| Check Point Workforce AI Security | $100/user Enterprise, $44/user browser-only (annual subscription) | Per user | Employee AI use in the browser, SaaS and copilots | [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-zr4k6i4wkpi3c) |
+| Check Point AI Agent Security Guardrails | $74,000/year | 10M requests | Runtime guardrails for agents and AI apps | [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-zr4k6i4wkpi3c) |
+| Microsoft Agent 365 | $15/user/month ($180/year) | Per user who manages, sponsors or uses agents | Governance of agent activity in the Microsoft estate; also inside Microsoft 365 E7 | [Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2026/05/01/microsoft-agent-365-now-generally-available-expands-capabilities-and-integrations/) |
+| SentinelOne Singularity Complete (EDR, not agent security) | $179.99/year | Per endpoint, 5–100 workstations | Endpoint protection and EDR; shows the endpoint budget line Bay sits next to | [SentinelOne pricing](https://www.sentinelone.com/platform-packages/) |
+| Geordie AI | Not published | Per agent discovered, plus session-metered add-on for Beam | Agent inventory, posture, observability | [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-k2xkporjqf54y) |
+| Noma, Prompt Security (SentinelOne), Pillar, Lasso, Reco, Island | Contact vendor | — | — | AWS Marketplace listings |
+
+**Reading it (editorial).** At list, Bay costs more per seat than an EDR seat and more than Microsoft Agent 365, and well under Check Point's enterprise per-user workforce tier. The two strongest buyer objections a seller should expect are "why not Agent 365 in the E7 we're already negotiating?" and "why not wait for our EDR vendor's module?" Answering either takes a scenario-specific comparison, not this table.
+
+## Customer proof
+
+**What's public is thin: named logos, one investor quote and CEO-reported numbers. No customer case study or customer-attributed outcome was found (checked 2026-12-08).**
+
+| Evidence | What it says | Strength | Source |
+| --- | --- | --- | --- |
+| Homepage logos | ClickUp, The Motley Fool, Micron, Peloton, Anaplan, Cast & Crew, Akuna Capital, dLocal, Wix, Beazley Security, Elite Technology, Ondo | Vendor-displayed logos; contract status unknown | [bay.io](https://www.bay.io/) |
+| Launch release | "Dozens" of enterprise customers including Micron, Peloton, ClickUp and Wix. Says Fortune 100 companies used Bay to triple autonomous agent use (companies not named). | Vendor claim | [Business Wire](https://www.businesswire.com/news/home/20261110782760/en/Bay-Emerges-From-Stealth-With-%2450M-After-Fortune-100-Companies-Used-Its-Platform-to-Triple-Autonomous-AI-Agent-Use) |
+| Micron quote | Micron's Director of Venture Capital says Micron has seen Bay help speed AI adoption while keeping control. | Investor speaking, not a named security buyer | Business Wire |
+| Micron rollout | 150,000 Micron endpoints in under five minutes | CEO-reported | [GovInfoSecurity / ISMG](https://www.govinfosecurity.com/bay-security-raises-50m-to-stop-rogue-ai-agent-actions-a-33343) |
+| Anonymous example | A customer's agent that couldn't reach a private environment while off VPN tried to disable the VPN instead of asking the user. Bay blocked it. | CEO anecdote, customer unnamed | GovInfoSecurity / ISMG |
+| Traction | About $3M in annualized sales less than six months after founding. Customers in finance, insurance, technology, manufacturing and media. | CEO statement, not audited | [Ynetnews CEO profile](https://www.ynetnews.com/business/article/bjthc8pamg) |
+| Pilot length | 30 days of historical logs replayed so the customer sees what Bay would have done. Proof of value in under 14 days. | CEO statement | [SecurityWeek](https://www.securityweek.com/bay-raises-50-million-to-control-what-enterprise-ai-agents-can-do/) |
+
+**Gap to close:** there are no use-case-level references. To match a use case above to a customer, ask Bay for references by scenario, for example a coding-agent rollout or personal AI accounts in the browser.
+
+## Hiring and go-to-market signals
+
+Checked on [Bay's careers page](https://www.bay.io/careers) and its [Ashby board](https://jobs.ashbyhq.com/bay) on 2026-12-08. Postings show intent, not results.
+
+| Signal | Detail |
+| --- | --- |
+| Open roles | 13: Sales 6, R&D 3, Product 2, Marketing 2. US 5, Tel Aviv 5, Remote EMEA 2, UK 1. |
+| Sales coverage being built | US Account Executive, UK Account Executive, US Sales Engineer, Senior Sales Engineer EMEA, Senior BDR (US) and Senior BDR EMEA |
+| [US Account Executive](https://jobs.ashbyhq.com/bay/cd3fcc5a-4c10-4895-8d3b-d9386d92578d) | "One of our first sellers" in the US. Enterprise and upper mid-market. Sells to CISOs. Self-sourced pipeline plus marketing and partner leads. Runs proofs of value with SEs. Prefers Israeli cyber startup experience. OTE $330,000–$360,000. |
+| [US Sales Engineer](https://jobs.ashbyhq.com/bay/e1e49d39-a505-48c2-9c33-7aa1e3503e2e) | One of the first SEs. Runs proofs of value end to end on the customer's own agents, endpoints and policies. Depth in endpoint, identity, cloud or developer environments. OTE $250,000–$270,000. |
+| [Field Marketing Manager, North America](https://jobs.ashbyhq.com/bay/aa3cf314-cb4f-4026-afef-4d6f4cb6aec7) | CISO dinners, roundtables, RSAC and Black Hat, account-based programs per rep, channel-partner co-marketing, HubSpot. Works with a Director of Marketing. Base $160,000–$190,000. |
+| Research build-out | Head of Research and Security Researcher in Tel Aviv, which fits the research-led content below |
+| Leadership in the US | The CEO says she plans to move to New York at the start of next year ([Ynetnews](https://www.ynetnews.com/business/article/bjthc8pamg)). The webinar page names Damian Tommasino as Field CTO. |
+
+**Reading it (editorial).** The US motion is founder-led, with first AEs and SEs selling to CISOs through proofs of value, plus field events and a partner channel being stood up. The AE and SE postings call Bay seed-stage, while the field marketing posting says Series A. The launch release says Series A.
+
+## News and research since launch
+
+| Date | Item | Why it matters for a buyer | Source |
+| --- | --- | --- | --- |
+| 2026-11-10 | Out of stealth with $50M (Battery-led $37M Series A, $13M seed) | Funding and the named customers | [Business Wire](https://www.businesswire.com/news/home/20261110782760/en/Bay-Emerges-From-Stealth-With-%2450M-After-Fortune-100-Companies-Used-Its-Platform-to-Triple-Autonomous-AI-Agent-Use) · [SecurityWeek](https://www.securityweek.com/bay-raises-50-million-to-control-what-enterprise-ai-agents-can-do/) · [GovInfoSecurity](https://www.govinfosecurity.com/bay-security-raises-50m-to-stop-rogue-ai-agent-actions-a-33343) · [Calcalist](https://www.calcalistech.com/ctechnews/article/bjx11v5x0gx) |
+| 2026-11 | CEO profile in Ynetnews | $3M annualized sales claim, customer sectors, US move | [Ynetnews](https://www.ynetnews.com/business/article/bjthc8pamg) |
+| 2026-11 | Research: "Skills over MCP" | After Anthropic's Skills over MCP beta, Bay argues an approved MCP server can now send agents instructions. It cites its own Claude Code telemetry: 98% of developers who use MCP ran shell commands in the same session as an MCP server. Gives a five-step checklist that needs no vendor. | [Bay blog](https://www.bay.io/blog/skills-over-mcp-security) |
+| 2026-12 | Research: coding agents and post-quantum migration | Asked to upgrade an RSA-1024 key, Claude and Codex chose RSA-3072 and then ECDSA P-256, not a post-quantum option. Bay describes a "safe cryptography" skill and policy rules, and offers a free assessment. | [Bay blog](https://www.bay.io/blog/coding-agent-pqc-migration-gap) |
+| 2026-12-16 (upcoming) | Webinar launching Bay Marketplace | A sanctioned catalog to review and distribute skills, MCP servers and plugins, which is supply-chain control (use case 8). Aimed at engineering leaders, AppSec and AI transformation leads as well as security. | [Event page](https://go.bay.io/events/webinar/introducing-the-ai-marketplace) |
+| 2026-08 (earlier) | Research: Ghostjacking | Explains Tenet Security's Ghostjacking research. The Bay post is the most detailed public description of its policy model: MCP rules by tool and action category, session rules that arm after a credential read, managed settings for Claude Code, Codex and Claude Desktop, and simulation mode. | [Bay blog](https://www.bay.io/blog/ghostjacking-ai-agent-attack) |
+
+**Analyst coverage** is unchanged: SACR's ECP report (22 Jul 2026), already recorded in the [Bay profile](bay-ghosteye-profiles-2026-11.md).
 
 ## What isn't public
 
@@ -77,8 +138,8 @@ At list, laptops with browser coverage come to $320 per seat per year. Large rol
 
 | Field | Value |
 | --- | --- |
-| Sources inspected in full on 2026-12-08 | bay.io home, platform, endpoint, browser, cloud workspaces, runtime enforcement, posture, investigations; launch post; browser-extension research post; trust.bay.io; AWS Marketplace listing; docs.bay.io (sign-in only) |
-| Typed changes | Sources `src-bay-site-platform`, `-investigation`, `-posture`, `-browser`, `-cloud`; claims `claim-bay-site-audit`, `-policy`, `-posture`, `-browser`, `-cloud` |
+| Sources inspected in full on 2026-12-08 | bay.io home, platform, endpoint, browser, cloud workspaces, runtime enforcement, posture, investigations, careers, blog index; launch, browser-extension, Skills over MCP, PQC and Ghostjacking posts; webinar page; trust.bay.io; Bay AWS Marketplace listing; Ashby board and US AE, US SE and field marketing postings; Business Wire release; SecurityWeek; Ynetnews CEO profile; Check Point AI Defense Plane and Geordie AWS listings; SentinelOne pricing; Microsoft Agent 365 GA post; docs.bay.io (sign-in only) |
+| Typed changes | Sources `src-bay-site-platform`, `-investigation`, `-posture`, `-browser`, `-cloud`, `src-bay-ynet-ceo-profile`, `src-bay-securityweek-launch`; claims `claim-bay-site-audit`, `-policy`, `-posture`, `-browser`, `-cloud`, `claim-bay-arr-ynet`, `claim-bay-pov-14-days`. Peer prices stay in this note: Check Point AI Defense Plane and Agent 365 have no catalog product record, and none was created for a price table. |
 | Evidence status | Vendor-published. Not tested. |
 | Rights | Short paraphrases with links. No copied page text beyond product names and figures. |
 | Downstream | No private stores updated. Interview or sales use is the owner's call. |

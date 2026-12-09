@@ -163,6 +163,32 @@ export const bayGhosteyeSources: Source[] = [
     excerpt,
   })),
   {
+    id: "src-bay-ynet-ceo-profile",
+    title: "Ynetnews — 'In two years, we'll lead': the 31-year-old Israeli CEO taking on AI agent security",
+    url: "https://www.ynetnews.com/business/article/bjthc8pamg",
+    canonicalUrl: "https://www.ynetnews.com/business/article/bjthc8pamg",
+    publisher: "Ynetnews",
+    sourceType: "news",
+    publishedAt: null,
+    retrievedAt: BAY_SITE_CHECKED,
+    volatility: "stable",
+    excerpt:
+      "CEO profile: Zacharia says Bay reached $3 million in annualized sales less than six months after founding; Bay serves dozens of organizations in finance, insurance, technology, manufacturing and media, including Wix, ClickUp, Micron and Peloton.",
+  },
+  {
+    id: "src-bay-securityweek-launch",
+    title: "SecurityWeek — Bay Raises $50 Million to Control What Enterprise AI Agents Can Do",
+    url: "https://www.securityweek.com/bay-raises-50-million-to-control-what-enterprise-ai-agents-can-do/",
+    canonicalUrl: "https://www.securityweek.com/bay-raises-50-million-to-control-what-enterprise-ai-agents-can-do/",
+    publisher: "SecurityWeek",
+    sourceType: "news",
+    publishedAt: "2026-11-11",
+    retrievedAt: BAY_SITE_CHECKED,
+    volatility: "stable",
+    excerpt:
+      "Launch coverage quoting the CEO: retrospective analysis of 30 days of historical logs lets customers see what Bay would have done and complete a proof of value in less than 14 days. Gives February 2026 as the founding month.",
+  },
+  {
     id: "src-ghosteye-yc",
     title: "Y Combinator — GhostEye company page",
     url: "https://www.ycombinator.com/companies/ghosteye",
@@ -427,6 +453,28 @@ export const bayGhosteyeClaims: Claim[] = [
     capabilityId,
     lastCheckedAt: BAY_SITE_CHECKED,
   })),
+  {
+    ...claim(
+      "claim-bay-arr-ynet",
+      "Bay's CEO told Ynetnews that Bay reached $3 million in annualized sales less than six months after it was founded.",
+      "vendor",
+      "bay-security",
+      s["src-bay-ynet-ceo-profile"],
+      "CEO statement in a news profile; not audited. Date of the measurement is not given.",
+    ),
+    lastCheckedAt: BAY_SITE_CHECKED,
+  },
+  {
+    ...claim(
+      "claim-bay-pov-14-days",
+      "Bay's CEO told SecurityWeek that analysing 30 days of historical logs lets customers see what Bay would have done and complete a proof of value in less than 14 days.",
+      "product",
+      "bay-platform",
+      s["src-bay-securityweek-launch"],
+      "CEO statement in launch coverage; pilot length not independently confirmed. SecurityWeek gives February 2026 as the founding month, which differs from other sources.",
+    ),
+    lastCheckedAt: BAY_SITE_CHECKED,
+  },
   // GhostEye — company
   claim(
     "claim-ghosteye-yc",
