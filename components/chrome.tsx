@@ -41,6 +41,7 @@ const NAV_GROUPS = [
     { href: "/personas", label: "Buyer seats", description: "Who buys, uses, approves, and blocks, with pains and titles." },
     { href: "/territory", label: "Territory planning", description: "Organize account and territory research." },
     { href: "/budget", label: "Budget worksheet", description: "Work through price signals and budget assumptions." },
+    { href: "/saved", label: "Saved", description: "Pages you saved in this browser for your next call." },
   ] },
   { title: "News", links: [
     { href: "/incidents", label: "Incidents", description: "Reviewed, sourced security incidents with talk tracks." },

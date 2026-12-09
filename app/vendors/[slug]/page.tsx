@@ -1,4 +1,5 @@
 import { CoverageLine } from "@/components/coverage-line";
+import { PageActions } from "@/components/page-actions";
 import { vendorCoverage } from "@/lib/research-coverage";
 import { GitGuardianBuyerQuestions, GitGuardianPlatformProfile } from "@/components/gitguardian-platform-profile";
 import { VendorRoadmap } from "@/components/vendor-roadmap";
@@ -121,6 +122,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
       <ProfileBreadcrumbs catalogFallback={{ href: landscapeFilterUrl(initialLandscapeFilters, vendor.name), label: "Catalog results" }} trail={trail} current={vendor.name} />
       <PageIntro kicker="Company" title={vendor.name} lede={vendor.positioning} />
       <CoverageLine coverage={vendorCoverage(vendor.id)} kind="vendor" className="mt-2" />
+      <PageActions kind="vendor" href={`/vendors/${vendor.slug}`} name={vendor.name} />
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <StatusPill status={vendor.verificationStatus} />
         {vendor.formerNames.map((name) => (

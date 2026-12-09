@@ -1,4 +1,4 @@
-import { CopyTalkTrack } from "@/components/copy-talk-track";
+import { PageActions } from "@/components/page-actions";
 import { CoverageLine } from "@/components/coverage-line";
 import { categoryCoverage } from "@/lib/research-coverage";
 import { industrySecurityDomains, industrySecurityPath } from "@/lib/data/industry-security";
@@ -48,7 +48,7 @@ function StandardDomainOverview({ domain, categories, products, claimCount, seen
         { href: "#study-question", title: "Understand the problem", description: "Read the buyer questions this domain answers." },
         { href: "#study-evidence", title: "Check the evidence", description: "Inspect attributed claims and what is still Unknown." },
       ]} back={{ href: "/domains", label: "Broaden to all domains" }} />
-      <div className="mt-3"><CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." /></div>
+      <PageActions kind="domain" href={`/domains/${domain.slug}`} name={domain.name} />
       <section className="mt-8" aria-labelledby="study-categories">
         <h2 id="study-categories" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">
           Categories

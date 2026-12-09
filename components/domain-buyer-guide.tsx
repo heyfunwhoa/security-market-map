@@ -1,4 +1,4 @@
-import { CopyTalkTrack } from "@/components/copy-talk-track";
+import { PageActions } from "@/components/page-actions";
 import { PageJourney } from "@/components/page-journey";
 import Link from "next/link";
 import { appsecSsdlcPath } from "@/lib/data/appsec-ssdlc";
@@ -137,7 +137,7 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
         <Link className={`${textLink} inline-flex min-h-11 items-center`} href={checkoutReleasePath}>Checkout release</Link>
         <Link className={`${textLink} inline-flex min-h-11 items-center`} href={appsecSsdlcPath}>Secure development crosswalk</Link>
       </p>
-      <div className="mt-1"><CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." /></div>
+      <PageActions kind="domain" href={`/domains/${domain.slug}`} name={domain.name} className="mt-1" />
       <section aria-labelledby="study-categories" className="mt-6 sm:mt-9">
         <div id="study-examples" tabIndex={-1} className={anchor}>
           <h2 id="study-categories" tabIndex={-1} className={`text-2xl sm:text-3xl ${anchor}`}>What are you trying to do?</h2>
@@ -165,7 +165,7 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
       { href: "#study-products", title: "See products and evidence", description: "Products placed in this domain and the claims behind them." },
       { href: "#study-evidence", title: "Check the evidence", description: "Inspect attributed claims and what is still Unknown." },
     ]} back={{ href: "/domains", label: "Broaden to all domains" }} />
-    <div className="mt-3"><CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." /></div>
+    <PageActions kind="domain" href={`/domains/${domain.slug}`} name={domain.name} />
     <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
       <div className="min-w-0 space-y-6">
         {guide.startingExample && <BuyerExampleCard example={guide.startingExample} heading="h2" />}
