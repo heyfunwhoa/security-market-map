@@ -49,8 +49,21 @@ a nav link only on the pages that have them.
 Vendor-specific panels (for example GitGuardian's) and the roadmap stay just under At a glance.
 `lib/vendor-profile-page.test.ts` checks this order.
 
+## Domain (`app/domains/[slug]`)
+
+Three layouts share one top and one length rule:
+
+1. Header: kind, name, charter or buyer question, typical owner and budget (standard layout also shows category, product and claim counts)
+2. "Choose where to start" (`PageJourney`): three steps that each link to a section on the page, plus a way back to all domains
+3. Copy link to this page
+4. Categories: the standard grid, Identity's groups by buyer question, or AppSec's tabbed "What are you trying to do?"
+5. Buyer questions (standard), or the products, use cases and standards panels (guided)
+6. Products: a folded list ("Show all N products"), never the full list open
+7. Words, then Evidence: the first two claims shown and the rest folded ("Browse the remaining N claims")
+8. Neighboring domains, then domain-specific extras (shortlists, the AI overlap table)
+
+`lib/domain-page-template.test.ts` checks the shared top on every domain and the folding on standard ones.
+
 ## Still to template
 
-Domain, product, buyer role, use case, incident and deal pages. The Identity domain page uses its own
-buyer-question layout and should be reconciled with the standard domain page when domains are
-templated.
+Product, buyer role, use case, incident and deal pages.

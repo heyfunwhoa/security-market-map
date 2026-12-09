@@ -1,3 +1,5 @@
+import { CopyTalkTrack } from "@/components/copy-talk-track";
+import { PageJourney } from "@/components/page-journey";
 import Link from "next/link";
 import { appsecSsdlcPath } from "@/lib/data/appsec-ssdlc";
 import { checkoutReleasePath } from "@/lib/data/appsec-checkout";
@@ -125,13 +127,17 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
         </div>
         <BuyerExampleCard example={guide.startingExample} heading="h2" />
       </div>
-      <nav aria-label="On this page" className="appsec-jumps">
-        {[["Workflows", "study-categories"], ["Products", "study-products"], ["Guidance", "study-guidance"], ["Evidence", "study-evidence"]].map(([label, id]) =>
-          <a key={id} href={`#${id}`}>{label}</a>)}
-        <Link href={appsecExamplesPath}>Example library</Link>
-        <Link href={checkoutReleasePath}>Checkout release</Link>
-        <Link href={appsecSsdlcPath}>Secure development crosswalk</Link>
-      </nav>
+      <PageJourney steps={[
+        { href: "#study-categories", title: "What are you trying to do?", description: "Pick a workflow and see worked examples and tool categories." },
+        { href: "#study-products", title: "See products and guidance", description: "Products, use cases and the standards behind them." },
+        { href: "#study-evidence", title: "Check the evidence", description: "Inspect attributed claims and what is still Unknown." },
+      ]} back={{ href: "/domains", label: "Broaden to all domains" }} />
+      <p className="mt-3 flex flex-wrap gap-x-5 text-sm">
+        <Link className={`${textLink} inline-flex min-h-11 items-center`} href={appsecExamplesPath}>Example library</Link>
+        <Link className={`${textLink} inline-flex min-h-11 items-center`} href={checkoutReleasePath}>Checkout release</Link>
+        <Link className={`${textLink} inline-flex min-h-11 items-center`} href={appsecSsdlcPath}>Secure development crosswalk</Link>
+      </p>
+      <div className="mt-1"><CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." /></div>
       <section aria-labelledby="study-categories" className="mt-6 sm:mt-9">
         <div id="study-examples" tabIndex={-1} className={anchor}>
           <h2 id="study-categories" tabIndex={-1} className={`text-2xl sm:text-3xl ${anchor}`}>What are you trying to do?</h2>
@@ -144,13 +150,6 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
       <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">{guidancePanel}{relatedPanel}</div>
     </>;
   }
-  const sections = [
-    ...(guide.startingExample ? [["Coverage", guide.startingExample.id]] : []),
-    ["Categories", "study-categories"],
-    ["Products", "study-products"], ["Use cases", "study-use-cases"], ["Standards", "study-guidance"],
-    ["Related markets", "study-related"], ["Evidence", "study-evidence"],
-  ];
-
   return <>
     <div id="study-question" tabIndex={-1} className={anchor}>
       <PageIntro title={domain.name} kicker={domainStatusLabel(domain.depth)} lede={guide.question} />
@@ -161,11 +160,12 @@ export function DomainBuyerGuide({ domain, guide, categories, primaryProducts, c
     </dl>
     <p id="study-charter" tabIndex={-1} className={`mt-2 max-w-3xl text-sm leading-6 text-muted-foreground ${anchor}`}>{domain.charter}</p>
 
-    <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-x-5 border-y border-border lg:hidden">
-      {sections.map(([label, id]) => (
-        <a key={id} href={`#${id}`} className={`inline-flex min-h-11 items-center text-sm ${textLink}`}>{label}</a>
-      ))}
-    </nav>
+    <PageJourney steps={[
+      { href: "#study-categories", title: "Explore by buyer question", description: "Pick the job the buyer is trying to do, then open its categories." },
+      { href: "#study-products", title: "See products and evidence", description: "Products placed in this domain and the claims behind them." },
+      { href: "#study-evidence", title: "Check the evidence", description: "Inspect attributed claims and what is still Unknown." },
+    ]} back={{ href: "/domains", label: "Broaden to all domains" }} />
+    <div className="mt-3"><CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." /></div>
     <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
       <div className="min-w-0 space-y-6">
         {guide.startingExample && <BuyerExampleCard example={guide.startingExample} heading="h2" />}

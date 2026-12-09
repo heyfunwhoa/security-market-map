@@ -1,3 +1,4 @@
+import { CopyTalkTrack } from "@/components/copy-talk-track";
 import { CoverageLine } from "@/components/coverage-line";
 import { categoryCoverage } from "@/lib/research-coverage";
 import { industrySecurityDomains, industrySecurityPath } from "@/lib/data/industry-security";
@@ -33,24 +34,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: domainBySlug(slug)?.name ?? "Domain" };
 }
 
-function StandardDomainOverview({ domain, categories, products, seen }: {
-  domain: Domain; categories: Category[]; products: Product[]; seen: Set<string>;
+function StandardDomainOverview({ domain, categories, products, claimCount, seen }: {
+  domain: Domain; categories: Category[]; products: Product[]; claimCount: number; seen: Set<string>;
 }) {
   const questions = questionsForDomain(domain.id);
   const subAreas = subAreasForDomain(domain.id);
   return (
     <>
-      <PageIntro
-        kicker={domainStatusLabel(domain.depth)}
-        title={domain.name}
-        lede="Choose a category to explore its products and sources, or jump to the use cases for this domain."
-      />
+      <PageIntro kicker={domainStatusLabel(domain.depth)} title={domain.name} lede={domain.charter} />
+      <DomainHeaderFacts domain={domain} categoryCount={categories.length} productCount={products.length} claimCount={claimCount} />
       {domain.id === "secops" && <p className="mt-4 text-sm"><a href="#secops-buyer-guide" className="text-primary underline underline-offset-4">Compare seven SecOps buying decisions</a></p>}
       <PageJourney steps={[
         { href: "#study-categories", title: "Explore categories", description: "Choose a category to narrow the map and find relevant tools." },
-        { href: "#study-question", title: "Understand the problem", description: "Start with the buyer question and domain charter." },
+        { href: "#study-question", title: "Understand the problem", description: "Read the buyer questions this domain answers." },
         { href: "#study-evidence", title: "Check the evidence", description: "Inspect attributed claims and what is still Unknown." },
       ]} back={{ href: "/domains", label: "Broaden to all domains" }} />
+      <div className="mt-3"><CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." /></div>
       <section className="mt-8" aria-labelledby="study-categories">
         <h2 id="study-categories" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">
           Categories
@@ -93,21 +92,11 @@ function StandardDomainOverview({ domain, categories, products, seen }: {
         </div>
       </section>
       <p className="mt-6 max-w-3xl text-sm leading-6 text-muted-foreground">
-        Question, charter, categories, and words are teaching notes. They are not sourced claims.
+        The charter, buyer questions, categories, and words are teaching notes. They are not sourced claims.
       </p>
-      <dl className="mt-8 grid gap-4 text-sm leading-6 md:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card p-4">
-          <dt className="font-semibold">Typical owner</dt>
-          <dd className="mt-1"><AnnotatedText text={domain.typicalOwner} seen={seen} /></dd>
-        </div>
-        <div className="rounded-xl border border-border bg-card p-4">
-          <dt className="font-semibold">Budget</dt>
-          <dd className="mt-1"><AnnotatedText text={domain.budget} seen={seen} /></dd>
-        </div>
-      </dl>
       <section className="mt-8" aria-labelledby="study-question">
         <h2 id="study-question" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">
-          Question
+          Buyer questions
         </h2>
         {questions.length > 0 ? (
           <ul className="mt-3 grid gap-3">
@@ -127,12 +116,6 @@ function StandardDomainOverview({ domain, categories, products, seen }: {
             ))}
           </ul>
         )}
-      </section>
-      <section className="mt-8" aria-labelledby="study-charter">
-        <h2 id="study-charter" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">
-          Charter
-        </h2>
-        <p className="mt-3 max-w-3xl text-sm leading-6"><AnnotatedText text={domain.charter} seen={seen} /></p>
       </section>
       {domain.id === "secops" && <SecOpsBuyerGuide />}
       {subAreas.length > 0 ? (
@@ -203,8 +186,8 @@ function StandardDomainOverview({ domain, categories, products, seen }: {
           <p className="mt-3 text-sm text-muted-foreground">Reviewed {REVIEWED}. Not an analyst or vendor classification.</p>
         </section>
       ) : null}
-      <section className="mt-8">
-        <h2 className="text-2xl">Primary products in this seed</h2>
+      <section className="mt-8" aria-labelledby="study-products">
+        <h2 id="study-products" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">Products</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           {products.length} products list a category in this domain as primary. That is placement on the
           map, not a capability verdict.
@@ -212,6 +195,10 @@ function StandardDomainOverview({ domain, categories, products, seen }: {
         {products.length === 0 ? (
           <p className="mt-3 text-sm">No product in the seed uses a category here as its primary placement.</p>
         ) : (
+          <details className="mt-3 rounded-xl border border-border bg-card p-3">
+            <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-ring">
+              Show all {products.length} products
+            </summary>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {products.map((product) => (
               <li key={product.id}>
@@ -225,8 +212,28 @@ function StandardDomainOverview({ domain, categories, products, seen }: {
               </li>
             ))}
           </ul>
+          </details>
         )}
       </section>
+    </>
+  );
+}
+
+/** Owner, budget and research counts, shown under the title on every domain page. */
+export function DomainHeaderFacts({ domain, categoryCount, productCount, claimCount }: {
+  domain: Domain; categoryCount: number; productCount: number; claimCount: number;
+}) {
+  return (
+    <>
+      <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-sm leading-6">
+        <div><dt className="inline font-semibold">Typical owner</dt>{" "}<dd className="inline">{domain.typicalOwner}</dd></div>
+        <div><dt className="inline font-semibold">Budget</dt>{" "}<dd className="inline">{domain.budget}</dd></div>
+      </dl>
+      <p className="mt-2 text-sm text-muted-foreground">
+        <span className="font-medium text-foreground">
+          {categoryCount} {categoryCount === 1 ? "category" : "categories"} · {productCount} {productCount === 1 ? "product" : "products"} · {claimCount} sourced {claimCount === 1 ? "claim" : "claims"}
+        </span>
+      </p>
     </>
   );
 }
@@ -287,7 +294,7 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
       {guide ? (
         <DomainBuyerGuide domain={domain} guide={guide} categories={categories} primaryProducts={products} claimCount={claims.length} />
       ) : (
-        <StandardDomainOverview domain={domain} categories={categories} products={products} seen={seen} />
+        <StandardDomainOverview domain={domain} categories={categories} products={products} claimCount={claims.length} seen={seen} />
       )}
       {domain.id === "appsec" ? (
         <details id="study-words" className="mt-6 scroll-mt-20 border-y border-border">
@@ -331,7 +338,7 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
           </div>
         )}
         <div className="mt-4">
-          {guide && claims.length > 2 ? (
+          {claims.length > 2 ? (
             <>
               <ClaimList claims={claims.slice(0, 2)} />
               <details className="mt-4 rounded-xl border border-border bg-card p-4">
