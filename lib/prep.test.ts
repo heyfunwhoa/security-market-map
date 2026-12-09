@@ -35,7 +35,10 @@ describe("prep for a call", () => {
       expect(numbers.length, id).toBeLessThanOrEqual(PREP_NUMBERS_SHOWN);
       const firstVendor = numbers.findIndex(({ stat }) => stat.vendorRun);
       if (firstVendor !== -1) expect(numbers.slice(firstVendor).every(({ stat }) => stat.vendorRun), id).toBe(true);
-      for (const { stat, source } of numbers) expect(source.id).toBe(stat.sourceId);
+      for (const { stat, source } of numbers) {
+        expect(source.id).toBe(stat.sourceId);
+        expect(stat.verification.status, `${id}: disputed stats never show`).not.toBe("disputed");
+      }
     }
     // Every picker seat has at least one current number; a stat lost or aged out shows up here.
     expect(PREP_SEAT_IDS.filter((id) => prepView(id)!.numbers.length > 0)).toEqual([...PREP_SEAT_IDS]);
