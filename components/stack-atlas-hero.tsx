@@ -51,7 +51,7 @@ export function StackAtlasHero({ className }: { className?: string }) {
         <path d="M672 186h40" stroke="var(--brand-copper)" strokeWidth="2" />
         <text x="722" y="191" fill="var(--brand-copper-text)">ENGINEERING</text>
         <path d="M672 276h40" stroke="var(--brand-verified)" strokeWidth="2" />
-        <text x="722" y="281" fill="var(--brand-verified)">WHERE THEY MEET</text>
+        <text x="722" y="281" fill="var(--brand-verified-text)">WHERE THEY MEET</text>
       </g>
       <g className="sa-hero-labels" fontSize="13" fontWeight="500" letterSpacing="1" textAnchor="middle">
         <path d="M220 376H740" stroke="var(--border)" strokeWidth="2" />
