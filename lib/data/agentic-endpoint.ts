@@ -15,6 +15,8 @@ const RECHECKED = "2026-12-01";
 const GLOW_CHECKED = "2026-12-09";
 // Knostic, Backslash, Harmonic and Bloom deep dives: pages read in full on this date.
 const DD_CHECKED = "2026-12-09";
+// Ent deep dive: pages read in full on this date.
+const ENT_CHECKED = "2026-12-09";
 
 type V = Omit<Vendor, "verificationStatus" | "formerNames" | "identityScopes"> & { identityScopes?: Vendor["identityScopes"]; formerNames?: Vendor["formerNames"] };
 const vendor = (v: V): Vendor => ({ formerNames: [], identityScopes: ["agent"], verificationStatus: "research_candidate", ...v });
@@ -202,6 +204,19 @@ export const agenticEndpointSources: Source[] = [
   { id: "src-ae-chkp-q4-2025", title: "Check Point — Reports fourth quarter and 2025 full year results", url: "https://www.checkpoint.com/press-releases/check-point-software-reports-fourth-quarter-and-2025-full-year-results/", canonicalUrl: "https://www.checkpoint.com/press-releases/check-point-software-reports-fourth-quarter-and-2025-full-year-results/", publisher: "Check Point Software", sourceType: "press_release", publishedAt: "2026-02-12", retrievedAt: "2026-12-09", volatility: "stable", excerpt: "Says Lakera was completed in Q4 2025 for approximately $190 million net cash consideration, and announces the acquisition of Cyata for discovery, governance and control of AI agents. No Cyata price or close date." },
   { id: "src-ae-crwd-dreadnode-agree", title: "CrowdStrike — To acquire Dreadnode to advance AI trust", url: "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-dreadnode-advance-ai-trust/", canonicalUrl: "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-dreadnode-advance-ai-trust/", publisher: "CrowdStrike", sourceType: "press_release", publishedAt: "2026-11-03", retrievedAt: "2026-12-09", volatility: "stable", excerpt: "Definitive agreement to acquire Dreadnode, which tests AI models, applications and agents for weaknesses before deployment. No price stated." },
   { id: "src-ae-crwd-q3-fy27", title: "CrowdStrike — Reports third quarter fiscal year 2027 financial results", url: "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial", canonicalUrl: "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial", publisher: "CrowdStrike", sourceType: "press_release", publishedAt: "2026-11-23", retrievedAt: "2026-12-09", volatility: "stable", excerpt: "Lists Fiddler as agreed and Dreadnode as acquired, with no Dreadnode close date; says Falcon Guardian crossed $100 million ARR in its first year." },
+  // Ent deep dive, 2026-12-09 (docs/market-research/ent-profile-2026-12.md). Pages read in full on this date.
+  ...(
+    [
+      ["src-ent-seed-pr", "Ent — Ent emerges from stealth to bring prevention back to cybersecurity", "https://ent.ai/press/ent-raises-100m-seed/", "Ent", "press_release", "2026-06-16", "$100M seed led by Decibel with Sequoia, Crosspoint, Craft, Shield Capital, Felicis and In-Q-Tel; hosted in the customer's cloud as a lightweight agent; GA on Windows, macOS, Linux and browser extensions; Global 2000 customers in hospitality, financial services and defense."],
+      ["src-ent-july-pr", "Ent — Ent extends intent-aware prevention across AI, data, and applications", "https://ent.ai/press/ent-extends-intent-aware-prevention/", "Ent", "press_release", "2026-07-30", "Adds AI visibility and control (Codex, Claude Code, Claude Cowork, GitHub Copilot, Cursor), endpoint data protection with an on-device small language model, and threat-aware application control; SaaS or self-hosted."],
+      ["src-ent-ms-marketplace", "Microsoft Marketplace — Ent", "https://marketplace.microsoft.com/en-gb/product/athenaformationinc1786135953462.ent_saas", "Ent (Microsoft Marketplace listing)", "vendor_marketing", null, "Lists insider risk, AI and application usage control, data protection and last-mile threat prevention; interventions from warning to block or SOC escalation; user-space agent on Windows, macOS and Linux without kernel hooks; pricing through sales."],
+      ["src-ent-pegasus-pr", "Ent — Ent joins Microsoft for Startups Pegasus Program", "https://ent.ai/press/ent-joins-microsoft-for-startups-pegasus-program/", "Ent", "press_release", "2026-11-17", "Integrations with Defender XDR, Sentinel, Purview, Entra ID, Intune and Security Copilot; available on Microsoft Marketplace and may count toward an Azure consumption commitment."],
+      ["src-ent-models-blog", "Ent — Why we train models for the endpoint", "https://ent.ai/blog/why-we-train-models-for-the-endpoint/", "Ent", "vendor_marketing", "2026-12-03", "Describes on-device models EntSense (behavior sequences) and EntLM (sensitive content), orchestrated by Fluid AI; vendor benchmarks of 95% of 1,000 sequences scored under 80 ms on an Apple M4 and 92% accuracy on 110,000+ documents."],
+    ] as const
+  ).map(([id, title, url, publisher, sourceType, publishedAt, excerpt]): Source => ({
+    ...src({ id, title, url, publisher, sourceType, publishedAt, volatility: "moderate", excerpt }),
+    retrievedAt: ENT_CHECKED,
+  })),
 ];
 function claim(id: string, statement: string, subjectType: Claim["subjectType"], subjectId: string, source: Source, notes: string, confidence: Claim["confidence"] = "medium", capabilityId: string | null = null, polarity: Claim["polarity"] = "asserts"): Claim {
   return {
@@ -315,6 +330,25 @@ export const agenticEndpointClaims: Claim[] = [
   claim("claim-ae-koi-cogentrix", "In a Palo Alto Networks customer story, Cogentrix reports more than 5,000 previously unmonitored assets by day five and pre-execution guardrails stopping unverified packages and browser add-ons, alongside its existing endpoint product.", "product", "palo-alto-koi", s["src-ae-panw-cogentrix"], "Vendor-published customer story; figures not independently verified."),
   claim("claim-ae-guardian-siem", "CrowdStrike says Falcon Guardian sends agent data into Falcon Next-Gen SIEM as first-party data with retention built in, and reconstructs an agent's execution chain during detection and response.", "product", "crowdstrike-falcon-guardian", s["src-ae-crwd-guardian"], "Company release; no audit-trail field list or retention period stated."),
   { ...claim("claim-ae-guardian-roadmap", "CrowdStrike describes the Falcon Guardian AI Gateway, which would cover enterprise AI traffic including MCP, and Falcon Complete for Guardian as future capabilities.", "product", "crowdstrike-falcon-guardian", s["src-ae-crwd-guardian"], "Company release uses future tense for both; no dates given."), verificationStatus: "superseded", notes: "Superseded by CrowdStrike's 3 Nov 2026 update: AI Gateway now included and Falcon Complete for Guardian generally available." },
+  // Ent deep dive, 2026-12-09
+  ...(
+    [
+      ["claim-ent-deploy", "Ent's Microsoft Marketplace listing describes a lightweight user-space agent for Windows, macOS and Linux without kernel hooks, hosted by Ent or self-hosted in the customer's cloud; Ent's launch release adds browser-extension deployments.", "src-ent-ms-marketplace", null, "Vendor listing. Ent is also hiring EDR engineers for macOS and Linux, so the agent's scope may grow."],
+      ["claim-ent-ai-tools", "Ent says it gives a live view of AI tools such as OpenAI Codex, Claude Code, Claude Cowork, GitHub Copilot and Cursor, who uses them and what data goes into them, and can steer users to sanctioned tools or block risky agent behavior.", "src-ent-july-pr", "cap-agent-asset-inventory", "Vendor release. Whether Ent inventories MCP servers, skills or plugins is not stated."],
+      ["claim-ent-interventions", "Ent's Marketplace listing says it responds to risk with a warning, justification prompt, redaction, guided action, policy action or SOC escalation.", "src-ent-ms-marketplace", "cap-agent-preexec-control", "Vendor listing."],
+      ["claim-ent-models", "Ent says its on-device models EntSense and EntLM read behavior sequences and classify sensitive content locally; it reports EntSense scoring 95% of 1,000 sequences in under 80 ms on an Apple M4 and EntLM classifying 92% of 110,000+ documents accurately.", "src-ent-models-blog", "cap-agent-session-context", "Vendor benchmarks; not independently tested."],
+      ["claim-ent-microsoft", "Ent says it integrates with Microsoft Defender XDR, Sentinel, Purview, Entra ID, Intune and Security Copilot and is sold through Microsoft Marketplace, where purchases may count toward an Azure consumption commitment.", "src-ent-pegasus-pr", null, "Vendor release. Integration depth not described."],
+    ] as const
+  ).map(([id, statement, sourceId, capabilityId, notes]): Claim => ({
+    ...claim(id, statement, "product", "ent-platform", s[sourceId], notes, "medium", capabilityId),
+    observedAt: ENT_CHECKED,
+    lastCheckedAt: ENT_CHECKED,
+  })),
+  {
+    ...claim("claim-ent-customers", "Ent says it is deployed with Global 2000 customers in hospitality, financial services and defense, backed by Decibel, Sequoia, Crosspoint, Craft, Shield Capital, Felicis and In-Q-Tel.", "vendor", "ent", s["src-ent-seed-pr"], "Vendor release. Customers are not named; the only named customer quote found is WestCap's CISO in the July release."),
+    observedAt: ENT_CHECKED,
+    lastCheckedAt: ENT_CHECKED,
+  },
 ];
 
 // Capability-linked claims for the agentic endpoint comparison (lib/data/agentic-endpoint-comparison.ts). One claim per product and capability, each from the
