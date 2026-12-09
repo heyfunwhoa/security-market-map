@@ -584,19 +584,22 @@ const base = {
 
 export const identityAnalystClaims: Claim[] = [
   {
-    ...base, id: "claim-kc-access-management-20250612", subjectType: "category", subjectId: "workforce-identity",
+    ...base, id: "claim-kc-access-management-20250612",
+    verificationStatus: "analyst_published", subjectType: "category", subjectId: "workforce-identity",
     statement: "KuppingerCole includes authentication, authorization, single sign-on and federation in access management for applications.", sourceId: "src-kc-access-management-20250612", sourceUrl: "https://www.kuppingercole.com/research/lc80867/access-management",
     publishedAt: "2025-06-12", observedAt: "2026-11-20", lastCheckedAt: "2026-11-20",
     notes: "Public analyst summary. Product coverage, rankings and licensing require separate evidence.",
   },
   {
-    ...base, id: "claim-gartner-iga-guidance-20251014", subjectType: "category", subjectId: "iga",
+    ...base, id: "claim-gartner-iga-guidance-20251014",
+    verificationStatus: "analyst_published", subjectType: "category", subjectId: "iga",
     statement: "Gartner describes IGA as the authoritative record for managing identities, administering access and making authorization decisions when access is assigned.", sourceId: "src-gartner-iga-guidance-20251014", sourceUrl: "https://www.gartner.com/en/documents/7068498",
     publishedAt: "2025-10-14", observedAt: "2026-11-20", lastCheckedAt: "2026-11-20",
     notes: "Public analyst summary. Product coverage, rankings and licensing require separate evidence.",
   },
   {
-    ...base, id: "claim-forrester-workforce-risk-response", subjectType: "category", subjectId: "workforce-identity",
+    ...base, id: "claim-forrester-workforce-risk-response",
+    verificationStatus: "analyst_published", subjectType: "category", subjectId: "workforce-identity",
     statement: "Forrester’s May 2026 commentary advises evaluating whether workforce identity platforms can turn risk signals into actions, alongside lifecycle controls, governance and phishing-resistant sign-in.",
     sourceId: "src-forrester-workforce-identity-20260521",
     sourceUrl: "https://www.forrester.com/blogs/announcing-the-forrester-wave-workforce-identity-platforms-q2-2026/",
@@ -606,6 +609,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-ispm-20251202",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 2 Dec 2025 identity-stack report says ISPM continuously assesses the security configuration of identity systems across cloud, SaaS and IAM platforms, surfacing misconfigurations, unused privileges, weak MFA enforcement and stale accounts, and that ISPM shows where risk exists while IGA decides what must be done.",
     subjectType: "category",
@@ -619,6 +623,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-ispm-iasm-20250211",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 11 Feb 2025 report describes Identity Attack Surface Management as a response to gaps in legacy identity vendors, aimed at full visibility into legacy identity stacks, posture controls and remediation.",
     subjectType: "category",
@@ -632,6 +637,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-wim-20240927",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 27 Sep 2024 NHI guide contrasts Aembit, which it says brokers workload access through real-time policy and secretless, short-lived credentials, with the other vendors discussed, which it says focus on NHI discovery, visibility, lifecycle management and remediation.",
     subjectType: "category",
@@ -645,6 +651,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-nhi-20240927",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 27 Sep 2024 NHI guide says non-human identities are distributed across cloud, SaaS, on-premises and service-to-service paths rather than centralized in IGA, and names visibility and inventory as the biggest enterprise challenge.",
     subjectType: "category",
@@ -657,6 +664,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-identity-orchestration-20261117",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 17 Nov 2026 report says an IAM coverage gap persists wherever an enterprise cannot reach an identity path, apply the intended control or verify the result, including local accounts, fallback authentication and application-specific permissions outside central IAM.",
     subjectType: "category",
@@ -670,6 +678,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-ispm-in-itdr",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's research plan for its 2027 ITDR evaluation says identity security posture and exposure management capabilities, such as configuration assessment and excessive-privilege identification, are important components of ITDR platforms but not, on their own, sufficient for inclusion.",
     subjectType: "category",
@@ -683,6 +692,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-itdr-lc81209",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 6 Nov 2025 abstract says effective ITDR solutions detect malicious activity involving identity systems, provide continuous discovery and visibility of identity assets, and support investigation, response and recovery.",
     subjectType: "category",
@@ -696,6 +706,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-pam-lc81007",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 18 May 2026 abstract says PAM solutions control, manage and monitor privileged access across endpoints, servers, applications and cloud and hybrid environments, covering non-human identities as well as human administrators.",
     subjectType: "category",
@@ -709,6 +720,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-ciam-lc80904",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 14 Jan 2026 abstract says CIAM vendors offer authentication, identity verification and fraud prevention capabilities, and that the market is evolving toward secure user experience and regulatory compliance.",
     subjectType: "category",
@@ -722,6 +734,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-pbam-lc80895",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 21 Jul 2025 abstract frames policy-based access management as integrated policy lifecycle management with dynamic access control models.",
     subjectType: "category",
@@ -735,6 +748,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-identity-fabric-plan",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's identity fabrics research plan says an identity fabric is not a single product but an architectural model for how IAM capabilities are composed, orchestrated and exposed across the IT environment.",
     subjectType: "category",
@@ -748,6 +762,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-secrets-plan",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's secrets management research plan defines an enterprise secret as any credential, key, certificate, token or configuration value that grants access, proves identity, protects data, signs code, establishes trust or enables privileged automation.",
     subjectType: "category",
@@ -761,6 +776,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-wim-an80990",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 23 Jul 2025 abstract says machine and workload identities secure communication between systems, and that moving from static machine credentials to context-aware, adaptive identities reshapes lifecycle, trust and governance requirements.",
     subjectType: "category",
@@ -774,6 +790,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-agent-an82034",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 10 Aug 2026 abstract says traditional IAM assumes deterministic lifecycles, human-speed interaction and a known identity population, and that AI agents violate those assumptions.",
     subjectType: "category",
@@ -787,6 +804,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ispm-itdr-core",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 21 May 2026 blog says identity security posture management and identity threat detection and response have become core capabilities of workforce identity security platforms.",
     subjectType: "category",
@@ -800,6 +818,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-pim-20250807",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 7 Aug 2025 blog says privileged identity management, once rooted in compliance and administrator access control, now spans human, machine and AI agent identities, and that audit compliance and incident investigation remain the most common use cases.",
     subjectType: "category",
@@ -813,6 +832,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ciam-q3-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 10 Aug 2026 abstract says CIAM solutions are used to improve customer experience, secure access, reduce fraud, and contain app development, maintenance and compliance labor costs.",
     subjectType: "category",
@@ -826,6 +846,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-nhi-20250826",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 26 Aug 2025 blog says the volume of machine identities, also called nonhuman identities, is increasing rapidly and outpacing human identities.",
     subjectType: "category",
@@ -839,6 +860,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-spiffe-20261001",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 1 Oct 2026 Oktane recap says SPIFFE has started to become the de facto standard for nonhuman identities.",
     subjectType: "category",
@@ -852,6 +874,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-agent-aegis",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 1 Dec 2025 abstract says AI agents, because of their autonomy and nondeterministic actions, are a new type of identity that is neither fully machine nor human.",
     subjectType: "category",
@@ -865,6 +888,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-secrets-detection-lc80889",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 30 Jul 2026 abstract says focused specialists still lead on secrets detection, SBOM generation and code signing, while platform vendors have acquired their way into software supply chain security and are narrowing that edge.",
     subjectType: "category",
@@ -878,6 +902,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-secrets-detection-bc80967",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 3 Aug 2026 abstract lists detecting and rotating secrets among the capabilities of modern software supply chain security platforms.",
     subjectType: "category",
@@ -891,6 +916,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-secrets-mgmt-lc80769",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 24 Apr 2023 abstract defines a secret as a software token, a key pair or a certificate that must be managed and, if divulged, released only to an authorized party.",
     subjectType: "category",
@@ -904,6 +930,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-secrets-in-nhim-bc80975",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 9 Dec 2025 abstract lists secrets management, with lifecycle management and policy-driven access controls, as a key feature of non-human identity management.",
     subjectType: "category",
@@ -917,6 +944,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-pki-20261027",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 27 Oct 2026 blog says organizations cannot treat PKI certificate trust as static infrastructure and should integrate certificate lifecycle management with asset discovery, policy, automation and cryptoagility planning.",
     subjectType: "category",
@@ -930,6 +958,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-static-secrets-20260316",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 16 Mar 2026 report says servers and scripts commonly use long-lived API keys or passwords stored in config files, which are easily stolen.",
     subjectType: "category",
@@ -943,6 +972,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-ciem-bc81076",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 4 Feb 2026 abstract says CIEM continuously discovers effective permissions, correlates access with usage and automates least-privilege governance, including just-in-time access and multi-cloud analysis.",
     subjectType: "category",
@@ -956,6 +986,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-ciem-20260611",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 11 Jun 2026 report says the most reliable path through a cloud environment was rarely a missing patch but permissions, and that CIEM rose to answer who or what can take action.",
     subjectType: "category",
@@ -969,6 +1000,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-iga-bc81004",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 19 May 2026 abstract says IGA platforms centralize identity and entitlement inventories, automate provisioning and deprovisioning, run request, approval and certification workflows, and add SoD enforcement and auditable reporting.",
     subjectType: "category",
@@ -982,6 +1014,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-iga-limits-20260121",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 21 Jan 2026 report says most IAM and IGA tools excel at provisioning, deprovisioning and auditing access within their defined perimeters, but often fail to discover, detect and govern paths outside them.",
     subjectType: "category",
@@ -995,6 +1028,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-iga-agents-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 25 Jun 2026 Identiverse recap says AI agents do not fit the existing mold of static, human time-horizon identity management and governance tooling and processes.",
     subjectType: "category",
@@ -1008,6 +1042,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-dag-20241219",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 19 Dec 2024 report defines data access governance as data sources plus entitlements, permissions and enforcement actions, founded on policies for who can access which datasets and under what circumstances.",
     subjectType: "category",
@@ -1021,6 +1056,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-dag-lc81060",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 4 Nov 2026 abstract evaluates vendors that combine data discovery and classification with protection, access governance, monitoring and compliance controls applied at the data layer.",
     subjectType: "category",
@@ -1034,6 +1070,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-dag-20261007",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 7 Oct 2026 blog says data governance decisions and policies must become actionable for effective data security controls.",
     subjectType: "category",
@@ -1047,6 +1084,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-least-agency-20261104",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 4 Nov 2026 blog defines least agency as continuous enforcement of the minimum decision-making authority and autonomy an AI agent needs, and says runtime security monitors what the agent does and can adjust or interrupt it.",
     subjectType: "category",
@@ -1060,6 +1098,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-agentic-runtime-20260831",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 31 Aug 2026 blog describes an agentic runtime that intercepts every tool call, inference and output and checks each against security, compliance, risk and cost policies before execution.",
     subjectType: "category",
@@ -1073,6 +1112,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-avop-lb82024",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 29 Jun 2026 abstract says the central question is no longer who may access a resource, but what an agent is permitted to do and how its decisions can be traced, justified and controlled.",
     subjectType: "category",
@@ -1086,6 +1126,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-jit-trust-20260206",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 6 Feb 2026 report says JIT Trust enhances access control by combining time-limited tokens with precise resource rules for AI users and agents.",
     subjectType: "category",
@@ -1099,6 +1140,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-sspm-bc81037",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 27 Jan 2025 abstract says SSPM solutions continuously monitor, analyze and improve the security posture of an organization's SaaS applications, using APIs to show risky configurations, user activity, data flows and compliance.",
     subjectType: "category",
@@ -1112,6 +1154,7 @@ export const identityAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-saas-ai-gov-lc81081",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 2 Sep 2026 abstract says SaaS applications and enterprise AI have converged into one risk surface, and enterprises increasingly need one SaaS-delivered control plane to secure and govern it.",
     subjectType: "category",
