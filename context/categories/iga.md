@@ -3,7 +3,7 @@ id: "iga"
 type: "category"
 name: "Identity governance (IGA)"
 layer: "core"
-vendors: 23
+vendors: 26
 ---
 
 # Identity governance (IGA)
@@ -40,6 +40,8 @@ Joiner-mover-leaver, access requests, certifications, role mining, separation of
 - Zluri: SaaS access and identity governance candidate. No capability is asserted here.
 - Oracle: Identity governance that shows up in Oracle estates. Do not assume it is the enterprise IGA standard outside that estate.
 - SAP: Identity access governance associated with SAP landscapes. Adjacent budget unless the customer is standardizing all IGA there.
+- Linx Security: AI-native identity governance and security platform. One context graph covers humans, NHIs and AI agents; the homepage lists modern IGA, identity security posture management, just-in-time access, lifecycle management, and non-human and agentic identity governance, and says it can run alongside an existing IGA product.
+- ObserveID: Converged identity security platform. The homepage describes identity visibility, governance, lifecycle management, privileged access and threat protection in one AI-native platform for human, machine and AI identities, with on-premises or cloud deployment and a white-glove services model.
 
 ## Vendors (adjacent)
 
@@ -52,6 +54,7 @@ Joiner-mover-leaver, access requests, certifications, role mining, separation of
 - AppOmni
 - Grip Security
 - Orchid Security
+- P0 Security
 - miniOrange
 - Monokee
 

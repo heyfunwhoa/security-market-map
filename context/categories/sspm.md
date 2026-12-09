@@ -3,7 +3,7 @@ id: "sspm"
 type: "category"
 name: "SaaS security posture"
 layer: "core"
-vendors: 8
+vendors: 9
 ---
 
 # SaaS security posture
@@ -31,6 +31,7 @@ Posture of sanctioned SaaS: configuration, third-party apps, and OAuth grants. S
 - Spin.AI: SaaS security vendor named beside AppOmni and Zscaler. Not an identity provider.
 - Obsidian Security: SaaS security vendor. Posture and threat detection are different claims. Neither is checked.
 - Adaptive Shield: SaaS security vendor named beside AppOmni. Ownership was not re-checked.
+- Reco: SaaS security vendor now leading with AI agent security. The homepage describes an identity-aware agent runtime that evaluates prompts, tool calls and actions inline using the Reco Graph, a live map of agents, apps and connections across the SaaS estate, and actions to scope permissions, revoke stale access and give each agent an owner and lifecycle.
 
 ## Vendors (adjacent)
 

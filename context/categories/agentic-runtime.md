@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 71
+vendors: 74
 ---
 
 # Agentic runtime enforcement
@@ -65,6 +65,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Agen.co: Tel Aviv company with a US presence, founded 2019. Agen.co's gateway discovers, brokers and audits agents; AgenShield is an on-device agent that decides every agent tool call before it runs, under the same policy plane.
 - Unbound: San Francisco company. Unbound AASB governs AI coding agents through the agents' own hooks and managed settings, pushed with a short MDM configuration (Jamf, Intune, Kandji): every command, file write and MCP call is checked before it runs. A gateway mode is also offered; model requests go straight to the provider.
 - BotAris: Governs what AI agents may decide: evaluates agent actions against an authority model (allow, constrain, escalate, deny) and keeps a ledger of decisions.
+- Reco: SaaS security vendor now leading with AI agent security. The homepage describes an identity-aware agent runtime that evaluates prompts, tool calls and actions inline using the Reco Graph, a live map of agents, apps and connections across the SaaS estate, and actions to scope permissions, revoke stale access and give each agent an owner and lifecycle.
 
 ## Vendors (adjacent)
 
@@ -101,6 +102,8 @@ A check on a live agent action before it completes. Directory, governance, privi
 - 1stProtect.ai
 - Nestria AI
 - Hush Security
+- P0 Security
+- Permiso Security
 
 ## What buyers do instead
 

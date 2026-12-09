@@ -3,7 +3,7 @@ id: "agent-identity"
 type: "category"
 name: "AI agent identity and runtime authorization"
 layer: "core"
-vendors: 28
+vendors: 32
 ---
 
 # AI agent identity and runtime authorization
@@ -34,6 +34,7 @@ Inventory of agents, human delegation, MCP or tool access, gateways, and a decis
 - NewCore: Tel Aviv and San Francisco identity platform built to authenticate, govern and control humans, machines and AI agents under one architecture, rather than extending a human-workforce directory.
 - Agentic Fabriq: Brokered access control for AI agents. For coding agents on developer machines, it ties each session to a named developer through OAuth, keeps provider credentials in a vault and injects them server-side, and logs every call.
 - Hush Security: Identity platform for AI agents and non-human identities. The homepage leads with "IAM for AI agents" and groups the product into three layers: securing agents (discovery, an Agent Identity Provider and an access gateway), securing NHIs (runtime inventory, owners and lifecycle) and secretless access (verified workload identity and just-in-time credentials). The September 2025 launch led with replacing vault-managed static secrets; agent identity became the headline in 2026.
+- P0 Security: Just-in-time privileged access vendor now leading with runtime access control for AI agents. The homepage describes discovering identities, agents and risky access paths, authorizing each agent action against the user or machine behind it, granting just-in-time privilege or requiring human approval, and tracing the full action chain for audit.
 
 ## Vendors (adjacent)
 
@@ -57,6 +58,9 @@ Inventory of agents, human delegation, MCP or tool access, gateways, and a decis
 - Tego AI
 - Agen.co
 - BotAris
+- Linx Security
+- Permiso Security
+- Reco
 - Logto
 - Strivacity
 
