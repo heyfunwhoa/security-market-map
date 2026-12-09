@@ -30,7 +30,7 @@ async function aggregate(projectId, resource, filter, limit) {
   });
   const response = await fetch(url, { headers: { Authorization: "Bearer " + token } });
   if (!response.ok) throw new Error(projectId + " " + resource + " returned HTTP " + response.status);
-  const { result } = await response.json();
+  const result = await response.json();
   if (!Array.isArray(result?.data)) throw new Error("Unrecognized analytics response for " + projectId);
   return result.data;
 }
