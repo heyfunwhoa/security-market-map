@@ -23,7 +23,7 @@ describe("homepage", () => {
     const html = home();
     // Security domains are tiled on the home page; pilot families are reached from /domains (KRU-398).
     for (const domain of securityDomains) expect(html).toContain(`href="/domains/${domain.slug}"`);
-    expect(html.indexOf('id="market-domains"')).toBeLessThan(html.indexOf('id="questions-heading"'));
+    expect(html.indexOf('id="market-domains"')).toBeLessThan(html.indexOf('id="prep-heading"'));
     expect(html).toContain(`All ${catalog.useCases.length} use cases`);
     expect(html).not.toContain("Market areas");
     expect(html).not.toContain("Nine buyer views");
