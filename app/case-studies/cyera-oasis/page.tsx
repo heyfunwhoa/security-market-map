@@ -77,7 +77,7 @@ export default function CyeraOasisPage() {
         <ul className="mt-3 space-y-3 text-sm leading-6">
           {sources.map((source) => (
             <li key={source.id}>
-              <a className="text-primary underline underline-offset-4" href={source.url}>
+              <a data-atlas-citation className="text-primary underline underline-offset-4" href={source.url}>
                 {source.title}
               </a>
               <p className="text-muted-foreground">

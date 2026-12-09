@@ -132,7 +132,7 @@ export function LandscapeBrowser({
         </p>
         <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {(selectedView ? [selectedView] : personaFrameworks.slice(0, 2)).map(({ sourceName, sourceUrl }) => sourceName && sourceUrl && (
-            <li key={sourceName}><a href={sourceUrl} className="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">{sourceName}</a></li>
+            <li key={sourceName}><a data-atlas-citation href={sourceUrl} className="text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">{sourceName}</a></li>
           ))}
         </ul>
       </section>

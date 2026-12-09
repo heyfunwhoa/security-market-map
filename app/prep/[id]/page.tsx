@@ -135,7 +135,7 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
                       {stat.vendorRun ? " · Vendor research" : ""}
                       {recheckDue ? " · Source due for a recheck" : ""}
                       {" · "}
-                      <a href={source.url} className="text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                      <a data-atlas-citation href={source.url} className="text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">
                         {source.publisher === stat.by ? "Source" : `Source: ${source.publisher}`}
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>

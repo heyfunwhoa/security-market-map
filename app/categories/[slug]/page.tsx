@@ -464,7 +464,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                       return source ? (
                         <span key={id}>
                           {" · "}
-                          <a href={source.url} className="text-primary underline underline-offset-4">
+                          <a data-atlas-citation href={source.url} className="text-primary underline underline-offset-4">
                             {source.publisher}
                           </a>
                           {` (retrieved ${formatDate(source.retrievedAt)})`}
