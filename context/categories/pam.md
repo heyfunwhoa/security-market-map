@@ -3,7 +3,7 @@ id: "pam"
 type: "category"
 name: "PAM and PIM"
 layer: "core"
-vendors: 19
+vendors: 22
 ---
 
 # PAM and PIM
@@ -35,6 +35,7 @@ Privileged elevation, just-in-time access, session controls, credential custody,
 - StrongDM: Infrastructure access product on privileged-access shortlists. No capability is asserted in this seed.
 - Britive: Cloud privileged access and just-in-time candidate. Not assumed to replace a workforce IGA suite.
 - Apono: Cloud access and agent-runtime vendor in SACR's March 2026 runtime note. Intent-based access is their framing. It is not checked.
+- P0 Security: Just-in-time privileged access vendor now leading with runtime access control for AI agents. The Runtime Access platform names Access Management, Privilege Governance, Policy Studio and Inventory modules and applies one authorization model to users, machines and agents: discover identities and access paths, authorize each action at runtime with JIT privilege, deny or review, and log the full action chain.
 
 ## Vendors (adjacent)
 
@@ -48,6 +49,8 @@ Privileged elevation, just-in-time access, session controls, credential custody,
 - SpecterOps
 - Venafi
 - ThreatLocker
+- Linx Security
+- ObserveID
 - miniOrange
 
 ## What buyers do instead

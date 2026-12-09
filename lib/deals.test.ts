@@ -126,7 +126,8 @@ describe("deals and acquisitions", () => {
     expect(byId["ibm-hashicorp"]).toBeNull();
     expect(byId["crowdstrike-zscaler"]).toBeNull();
     expect(byId["panw-protect-ai"]).toBe(85);
-    expect(medianDaysToClose(deals)).toEqual({ days: 56, count: 6 });
+    expect(byId["okta-permiso"]).toBe(27);
+    expect(medianDaysToClose(deals)).toEqual({ days: 56, count: 7 });
     expect(medianDaysToClose([])).toBeNull();
   });
 
