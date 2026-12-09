@@ -88,7 +88,7 @@ NERC Critical Infrastructure Protection standards. NERC (FERC-approved); North A
 - **Product categories:** `ot-security`, `pam`, `iga`
 - **ICP segments:** `energy-utilities`
 - **Related:** `isa-iec-62443`
-- **Sources:** [NERC](https://www.nerc.com/pa/Stand/Standards%20Efficiency%20Review%20DL/CIP_SER_Working_Recommendations_Justifications_08062021.pdf), [North American Electric Reliability Corporation](https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-005-7.pdf)
+- **Sources:** [NERC](https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-003-9.pdf), [North American Electric Reliability Corporation](https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-005-7.pdf)
 
 ### DORA — `dora`
 
