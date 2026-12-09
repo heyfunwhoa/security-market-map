@@ -2,6 +2,7 @@ import Link from "next/link";
 import { StatusPill } from "@/components/chrome";
 import { HeroSearch } from "@/components/hero-search";
 import { HomeJobs } from "@/components/home-jobs";
+import { HomePrep } from "@/components/home-prep";
 import { StackAtlasHero } from "@/components/stack-atlas-hero";
 import { catalog, productById, securityClaims, securityDomains, sourceById, vendorById } from "@/lib/catalog";
 import {
@@ -120,23 +121,7 @@ export default function HomePage() {
         ) : null}
       </section>
 
-      <section className="mt-14" aria-labelledby="questions-heading">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h2 id="questions-heading" className="text-3xl tracking-tight">Use cases</h2>
-          <Link href="/use-cases" className="inline-flex min-h-11 items-center text-sm text-primary underline">All {catalog.useCases.length} use cases</Link>
-        </div>
-        <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {featured.map(({ useCase, category }) => (
-            <li key={useCase.id}>
-              <Link href={`/use-cases/${useCase.slug}`} className="flex h-full flex-col gap-2 rounded-xl border border-border bg-card p-4 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                {category ? <span className="text-sm text-muted-foreground">{category}</span> : null}
-                <span className="font-heading text-xl leading-snug">{useCase.buyerQuestion}</span>
-                <span className="mt-auto text-sm text-primary">{useCase.name} →</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <HomePrep featured={featured} />
 
       <section className="mt-14 rounded-xl border border-border bg-card p-5" aria-labelledby="evidence-heading">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
