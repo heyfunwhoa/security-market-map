@@ -7,6 +7,9 @@ import type { CatalogEvent, Claim, Product, Source, Vendor } from "../schema";
 const CHECKED = "2026-11-23";
 // Monthly source recheck of the Bay sources (src-bay-*); claims citing them carry this lastCheckedAt.
 const BAY_RECHECKED = "2026-12-01";
+// Bay's own product pages, read in full on this date for the use-case deep dive
+// (docs/market-research/bay-use-cases-2026-12.md). Claims citing them override lastCheckedAt.
+const BAY_SITE_CHECKED = "2026-12-08";
 
 export const bayGhosteyeVendors: Vendor[] = [
   {
@@ -139,6 +142,26 @@ export const bayGhosteyeSources: Source[] = [
     excerpt:
       "Vendor listing says Lighthouse builds session-aware, per-team policy with no baselining period and Bay Enforcer weighs the full session to return Allow, Ask or Deny on the device in under 4 ms.",
   },
+  ...(
+    [
+      ["src-bay-site-platform", "Bay — Platform", "https://www.bay.io/platform", "Platform page with a narrated demo: a Claude Code install signed in with a personal Gmail account and connected to Salesforce, Atlassian and Sentry; Lighthouse builds policy from answers to 7 risk-appetite questions; policies scope by IdP group, device or runtime; 30 days of agent history replayed before enforcement; a metadata-only mode keeps prompts on the device."],
+      ["src-bay-site-investigation", "Bay — AI agent investigations", "https://www.bay.io/ai-agent-investigation", "Records every prompt, response, tool call and skill use; attributes each action to the person or the agent acting for them and records the agent's permission mode; sends events to the SIEM in OCSF format."],
+      ["src-bay-site-posture", "Bay — AI security posture management", "https://www.bay.io/ai-security-posture", "Flags bypass-permissions mode, disabled sandboxes and unrestricted tool access; connects toxic combinations such as an agent that can read secrets and reach the internet; finds credentials agents and MCP servers can read; keeps managed AI tool settings in line."],
+      ["src-bay-site-browser", "Bay — Browser", "https://www.bay.io/platform/browser", "Surfaces AI chatbots, extensions and embedded SaaS agents in the browser, tells corporate from personal AI accounts (including in personal Chrome profiles), keeps personal data, secrets and source code out of prompts, and ties each prompt to an identity."],
+      ["src-bay-site-cloud", "Bay — Cloud workspaces", "https://www.bay.io/platform/cloud-workspaces", "Finds agents in virtual machines, Kubernetes, Coder workspaces and hosted sessions such as Claude Code on the web and Cowork tasks; shows reachable credentials; steers long-running agents; most teams start in simulation mode."],
+    ] as const
+  ).map(([id, title, url, excerpt]): Source => ({
+    id,
+    title,
+    url,
+    canonicalUrl: url,
+    publisher: "Bay",
+    sourceType: "vendor_marketing",
+    publishedAt: null,
+    retrievedAt: BAY_SITE_CHECKED,
+    volatility: "fast",
+    excerpt,
+  })),
   {
     id: "src-ghosteye-yc",
     title: "Y Combinator — GhostEye company page",
@@ -360,6 +383,50 @@ export const bayGhosteyeClaims: Claim[] = [
     ),
     observedAt: BAY_RECHECKED,
   },
+  // Bay — use cases from its own product pages, read 2026-12-08
+  ...(
+    [
+      [
+        "claim-bay-site-audit",
+        "Bay says it records every prompt, response, tool call and skill use in an agent session, attributes each action to the person or to the agent acting for them along with the agent's permission mode, and sends events to the SIEM in OCSF format.",
+        "src-bay-site-investigation",
+        "cap-agent-action-audit",
+        "Vendor product page. Retention, event fields and which agents are covered are not stated.",
+      ],
+      [
+        "claim-bay-site-policy",
+        "Bay's platform page says Lighthouse builds a policy from an organization's own agent activity and answers to 7 risk-appetite questions, scopes policy by IdP group, device or runtime, and replays 30 days of agent history before enforcement.",
+        "src-bay-site-platform",
+        "cap-agent-policy-learning",
+        "Vendor product page. Replaying existing history may explain how the AWS listing's 'no baselining period' and launch coverage's '30 days of activity' both hold; ask Bay to confirm.",
+      ],
+      [
+        "claim-bay-site-posture",
+        "Bay says it flags bypass-permissions mode, disabled sandboxes, unrestricted tool access and credentials that agents or MCP servers can read, and connects settings that are risky only in combination, such as an agent that can read secrets and also reach the internet.",
+        "src-bay-site-posture",
+        null,
+        "Vendor product page. The AWS listing cites 200+ detection rules and the page metadata 160+ posture alerts; the counts are unexplained.",
+      ],
+      [
+        "claim-bay-site-browser",
+        "Bay says it surfaces AI chatbots, extensions and embedded SaaS agents in the browser, tells corporate from personal AI accounts, and applies allow, warn, steer or block decisions to prompts so personal data, secrets and source code stay out.",
+        "src-bay-site-browser",
+        null,
+        "Vendor product page. The page does not describe the browser mechanism, so this is not recorded as coverage for AI tools without hooks.",
+      ],
+      [
+        "claim-bay-site-cloud",
+        "Bay says it finds agents in virtual machines, Kubernetes, Coder workspaces and hosted sessions such as Claude Code on the web, shows which credentials each can reach, and steers long-running agents back within policy instead of stopping the task.",
+        "src-bay-site-cloud",
+        null,
+        "Vendor product page. How Bay is installed in each cloud environment is not described.",
+      ],
+    ] as const
+  ).map(([id, statement, sourceId, capabilityId, notes]): Claim => ({
+    ...claim(id, statement, "product", "bay-platform", s[sourceId], notes),
+    capabilityId,
+    lastCheckedAt: BAY_SITE_CHECKED,
+  })),
   // GhostEye — company
   claim(
     "claim-ghosteye-yc",
