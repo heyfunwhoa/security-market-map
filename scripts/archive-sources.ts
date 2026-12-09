@@ -18,17 +18,20 @@ if (!listPath || !reportPath) {
   console.error("Usage: archive-sources.ts <sources.json> <report.md>");
   process.exit(2);
 }
-const LIMIT = Number(process.env.ARCHIVE_LIMIT ?? 25);
+const LIMIT = Number(process.env.ARCHIVE_LIMIT ?? 20);
+/** Look up only the most-cited sources each run; the rest are covered in later weeks. */
+const LOOKUPS = Number(process.env.ARCHIVE_LOOKUPS ?? 300);
 const SAVE_GAP_MS = Number(process.env.ARCHIVE_GAP_MS ?? 15_000);
 const HEADERS = { "user-agent": "stack-atlas-source-recheck/1.0 (+https://stack.kristenaing.com/methodology)" };
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const sources: SourceToCheck[] = JSON.parse(readFileSync(listPath, "utf8"));
+const all: SourceToCheck[] = JSON.parse(readFileSync(listPath, "utf8"));
+const sources = [...all].sort((a, b) => b.claimCount - a.claimCount || a.id.localeCompare(b.id)).slice(0, LOOKUPS);
 const today = new Date().toISOString().slice(0, 10);
 
 async function lookup(source: SourceToCheck): Promise<Availability | null> {
   try {
-    const response = await fetch(availabilityApiUrl(source.url, source.retrievedAt ?? today), { headers: HEADERS, signal: AbortSignal.timeout(20_000) });
+    const response = await fetch(availabilityApiUrl(source.url, source.retrievedAt ?? today), { headers: HEADERS, signal: AbortSignal.timeout(10_000) });
     if (!response.ok) return null;
     return parseAvailability(await response.json());
   } catch {
@@ -36,11 +39,11 @@ async function lookup(source: SourceToCheck): Promise<Availability | null> {
   }
 }
 
-// 1. Availability, four at a time.
+// 1. Availability for the most-cited sources, six at a time.
 const results: { source: SourceToCheck; availability: Availability | null }[] = [];
 let cursor = 0;
 await Promise.all(
-  Array.from({ length: 4 }, async () => {
+  Array.from({ length: 6 }, async () => {
     while (cursor < sources.length) {
       const source = sources[cursor++];
       results.push({ source, availability: await lookup(source) });
@@ -59,7 +62,7 @@ const saved: SourceToCheck[] = [];
 const failed: { source: SourceToCheck; status: string }[] = [];
 for (const row of needing.slice(0, LIMIT)) {
   try {
-    const response = await fetch(savePageNowUrl(row.source.url), { headers: HEADERS, redirect: "follow", signal: AbortSignal.timeout(90_000) });
+    const response = await fetch(savePageNowUrl(row.source.url), { headers: HEADERS, redirect: "follow", signal: AbortSignal.timeout(45_000) });
     if (response.ok) saved.push(row.source);
     else failed.push({ source: row.source, status: String(response.status) });
   } catch (error) {
@@ -74,7 +77,7 @@ const line = (source: SourceToCheck) => `- \`${source.id}\` (${source.publisher}
 const section = [
   "",
   `### Internet Archive copies`,
-  `${covered} of ${results.length} sources have a saved copy within a year of when we retrieved them. ` +
+  `Looked up the ${results.length} most-cited of ${all.length} sources this week. ${covered} have a saved copy within a year of when we retrieved them. ` +
     `Requested ${needing.slice(0, LIMIT).length} new captures this week: ${saved.length} saved, ${failed.length} refused or timed out. ` +
     `${remaining} still need one${unknown.length ? `; ${unknown.length} could not be looked up` : ""}.`,
   saved.length ? `\nSaved this week:\n${saved.slice(0, 30).map(line).join("\n")}` : null,
