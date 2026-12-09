@@ -88,8 +88,8 @@ export function HomeJobs() {
               </Link>
             </li>
             <li>
-              <a href="#checked-heading" className={row}>
-                <span>Recently checked claims</span>
+              <a href="#whats-new-heading" className={row}>
+                <span>What&apos;s new: incidents, deals, checked claims</span>
                 <span aria-hidden="true">↓</span>
               </a>
             </li>

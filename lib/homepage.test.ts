@@ -33,8 +33,8 @@ describe("homepage", () => {
   it("keeps every section capped so the page does not grow with the catalog", () => {
     const html = home();
     expect(html.match(/href="\/use-cases\/[^"#]+"/g)!.length).toBeLessThanOrEqual(9);
-    expect(html).toContain('id="checked-heading"');
-    expect(html).toContain('id="incidents-heading"');
+    expect(html).toContain('id="whats-new-heading"');
+    expect(html.match(/<li class="min-w-0 border-b border-border py-3 text-sm leading-6">/g)!.length).toBeLessThanOrEqual(9);
   });
 
   it("links the methodology once instead of repeating disclaimers", () => {
