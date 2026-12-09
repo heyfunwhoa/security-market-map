@@ -234,7 +234,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
               <p className="mt-2 text-sm text-muted-foreground">
                 {availabilityLabel(product.availability)}. {product.availabilityNote}
               </p>
-              <a className="mt-2 inline-block text-sm text-primary underline-offset-4 hover:underline" href={product.officialUrl}>
+              <a className="mt-1 inline-flex min-h-11 items-center text-sm text-primary underline-offset-4 hover:underline" href={product.officialUrl}>
                 Product source
               </a>
               <ProfileLink href={productComparisonUrl(product)} className="ml-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">Compare {product.name}</ProfileLink>

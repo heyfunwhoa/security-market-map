@@ -108,6 +108,8 @@
   --brand-copper: oklch(0.586 0.135 54.1);
   --brand-copper-text: oklch(0.510 0.120 52.8);
   --brand-verified: oklch(0.532 0.094 161.7);
+  /* Text on light surfaces: darker than --brand-verified so small labels meet 4.5:1. */
+  --brand-verified-text: oklch(0.470 0.094 161.7);
   --brand-bronze: oklch(0.526 0.072 57.7);
   --brand-signal: oklch(0.806 0.136 84.9);
   --brand-harbor-soft: oklch(0.921 0.014 226.6);
@@ -153,6 +155,7 @@
   --brand-copper: oklch(0.746 0.118 59.9);
   --brand-copper-text: oklch(0.746 0.118 59.9);
   --brand-verified: oklch(0.753 0.106 161.7);
+  --brand-verified-text: oklch(0.753 0.106 161.7);
   --brand-bronze: oklch(0.804 0.051 66.0);
   --brand-signal: oklch(0.806 0.136 84.9);
   --brand-harbor-soft: oklch(0.315 0.035 230.0);
@@ -198,6 +201,7 @@
     --brand-copper: oklch(0.746 0.118 59.9);
     --brand-copper-text: oklch(0.746 0.118 59.9);
     --brand-verified: oklch(0.753 0.106 161.7);
+  --brand-verified-text: oklch(0.753 0.106 161.7);
     --brand-bronze: oklch(0.804 0.051 66.0);
     --brand-signal: oklch(0.806 0.136 84.9);
     --brand-harbor-soft: oklch(0.315 0.035 230.0);

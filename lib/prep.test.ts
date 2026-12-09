@@ -13,9 +13,9 @@ describe("prep for a call", () => {
       if (id === "ciso") expect(view!.domain).toBeUndefined();
       else expect(view!.domain, id).toBeDefined();
     }
-    // Domains with recorded buyer questions. Platform has none yet; the page says so instead of inventing them.
+    // Every seat tied to a domain now has at least one recorded buyer question.
     const withQuestions = PREP_SEAT_IDS.filter((id) => (prepView(id)?.questions.length ?? 0) > 0);
-    expect(withQuestions).toEqual(["identity-security", "appsec", "cloud-sec", "soc-lead", "data-security", "grc-owner"]);
+    expect(withQuestions).toEqual(PREP_SEAT_IDS.filter((id) => id !== "ciso"));
     {
     }
   });
