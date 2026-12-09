@@ -941,7 +941,7 @@ export const secretsSweepProducts: Product[] = [
     ],
     "availability": "unknown",
     "availabilityNote": "Feature existence is documented separately from current edition, release, support, and availability. Bundled engines; not a separately proven proprietary scanner. Full-page capability evidence unavailable on this pass; search-index evidence only, not a published capability check.",
-    "officialUrl": "https://www.jit.io/aspm-platform/secrets-detection",
+    "officialUrl": "https://web.archive.org/web/20260812210445/https://www.jit.io/aspm-platform/secrets-detection",
     "useCaseIds": [
       "uc-detect"
     ]
@@ -2293,9 +2293,9 @@ export const secretsSweepSources: Source[] = [
   },
   {
     "id": "src-secrets-sweep-jit-secrets",
-    "title": "Jit Secrets Detection — secrets detection scope",
-    "url": "https://www.jit.io/aspm-platform/secrets-detection",
-    "canonicalUrl": "https://www.jit.io/aspm-platform/secrets-detection",
+    "title": "Jit Secrets Detection — secrets detection scope (archived copy; jit.io did not resolve on 2026-12-09)",
+    "url": "https://web.archive.org/web/20260812210445/https://www.jit.io/aspm-platform/secrets-detection",
+    "canonicalUrl": "https://web.archive.org/web/20260812210445/https://www.jit.io/aspm-platform/secrets-detection",
     "publisher": "Jit",
     "sourceType": "vendor_marketing",
     "publishedAt": null,
@@ -3379,7 +3379,7 @@ export const secretsSweepClaims: Claim[] = [
     "capabilityId": "cap-secret-discovery",
     "polarity": "asserts",
     "sourceId": "src-secrets-sweep-jit-secrets",
-    "sourceUrl": "https://www.jit.io/aspm-platform/secrets-detection",
+    "sourceUrl": "https://web.archive.org/web/20260812210445/https://www.jit.io/aspm-platform/secrets-detection",
     "sourceType": "vendor_marketing",
     "publishedAt": null,
     "observedAt": "2026-10-13",
