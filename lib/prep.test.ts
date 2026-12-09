@@ -20,6 +20,15 @@ describe("prep for a call", () => {
     }
   });
 
+  it("lists the team around a seat, outgoing links first, each with its evidence label", () => {
+    const team = prepView("identity-security")!.team;
+    expect(team.length).toBeGreaterThan(0);
+    expect(team.some((link) => link.seatId === "ai-owner" && link.edge.type === "co-owns")).toBe(true);
+    const firstIn = team.findIndex((link) => link.direction === "in");
+    if (firstIn !== -1) expect(team.slice(firstIn).every((link) => link.direction === "in")).toBe(true);
+    for (const link of team) expect(link.edge.evidence).toBeTruthy();
+  });
+
   it("returns nothing for an unknown seat", () => {
     expect(prepView("not-a-seat")).toBeUndefined();
   });

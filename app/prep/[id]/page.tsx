@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageActions } from "@/components/page-actions";
 import { PrepPicker } from "@/components/prep-picker";
 import { catalog, securityDomains, sourceById } from "@/lib/catalog";
-import { EVIDENCE_LABEL } from "@/lib/persona-labels";
+import { EVIDENCE_LABEL, humanize } from "@/lib/persona-labels";
 import { formatDate } from "@/lib/format";
 import { PREP_SEAT_IDS, prepView } from "@/lib/prep";
 
@@ -21,6 +21,24 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 const h2 = "scroll-mt-24 text-xl font-semibold";
+
+/** Plain phrases for seat relationships, read as "<this seat> <phrase> <other seat>". */
+const RELATION: Record<string, string> = {
+  sponsors: "sponsors",
+  "sets-standards-for": "sets standards for",
+  "hands-off-to": "hands work off to",
+  "escalates-to": "escalates to",
+  feeds: "feeds",
+  "co-owns": "shares ownership with",
+  "depends-on": "depends on",
+  bridges: "bridges to",
+  collides: "often clashes with",
+  "operates-for": "operates for",
+  "reports-to": "reports to",
+  oversees: "oversees",
+  "approves-purchase": "approves purchases for",
+};
+const relation = (type: string) => RELATION[type] ?? type.replace(/-/g, " ");
 const card = "rounded-lg border border-border p-3";
 
 export default async function PrepSeatPage({ params }: { params: Promise<{ id: string }> }) {
@@ -28,7 +46,9 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
   if (!(PREP_SEAT_IDS as readonly string[]).includes(id)) notFound();
   const view = prepView(id);
   if (!view) notFound();
-  const { seat, profile, domain, questions, useCases, productCount, qualification, objections } = view;
+  const { seat, profile, domain, questions, useCases, productCount, qualification, objections, team } = view;
+  const seatHref = (seatId: string) => ((PREP_SEAT_IDS as readonly string[]).includes(seatId) ? `/prep/${seatId}` : `/personas/${seatId}`);
+  const TEAM_SHOWN = 6;
   const publisher = (sourceId: string) => sourceById(sourceId)?.publisher ?? sourceId;
 
   return (
@@ -95,6 +115,41 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section className="mt-8" aria-labelledby="prep-team">
+            <h2 id="prep-team" className={h2}>Who else is in the deal</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Seats this one usually works with. Most of these links are hypotheses to confirm in discovery, not sourced facts.
+            </p>
+            {team.length === 0 ? (
+              <p className="mt-3 text-sm">No connections are recorded for this seat yet.</p>
+            ) : (
+              <ul className="mt-3 grid gap-2 md:grid-cols-2">
+                {team.slice(0, TEAM_SHOWN).map((link) => (
+                  <li key={`${link.direction}-${link.seatId}-${link.edge.type}`} className={`${card} text-sm`}>
+                    <p>
+                      {link.direction === "out" ? (
+                        <>{humanize(relation(link.edge.type))}{" "}<Link href={seatHref(link.seatId)} className="font-medium text-primary underline underline-offset-4">{link.name}</Link></>
+                      ) : (
+                        <><Link href={seatHref(link.seatId)} className="font-medium text-primary underline underline-offset-4">{link.name}</Link>{" "}{relation(link.edge.type)} this seat</>
+                      )}
+                    </p>
+                    <p className="mt-1 text-muted-foreground">What moves between them: {link.edge.carries}</p>
+                    {link.edge.qualify ? <p className="mt-1">Ask: {link.edge.qualify}</p> : null}
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {EVIDENCE_LABEL[link.edge.evidence]}
+                      {link.edge.sourceIds.length > 0 ? ` · ${link.edge.sourceIds.map(publisher).join(", ")}` : ""}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {team.length > TEAM_SHOWN ? (
+              <Link href={`/personas/${id}`} className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">
+                All {team.length} connections on the full profile
+              </Link>
+            ) : null}
           </section>
 
           <section className="mt-8" aria-labelledby="prep-ask">

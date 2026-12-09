@@ -1,7 +1,7 @@
 import { catalog, securityDomains } from "./catalog";
 import { domainBuyerGuides } from "./data/domain-buyer-guides";
 import { questionsForDomain } from "./domain-study";
-import { seatById } from "./persona-graph";
+import { seatById, seatLinks } from "./persona-graph";
 
 /** Seats a seller meets most often, in picker order. Each is an existing /personas page. */
 export const PREP_SEAT_IDS = ["identity-security", "ciso", "appsec", "platform", "cloud-sec", "soc-lead", "data-security", "grc-owner"] as const;
@@ -46,6 +46,13 @@ export function prepView(seatId: string) {
     questions,
     useCases,
     productCount,
+    /** Seats connected to this one, outgoing first, then by evidence (sourced before hypothesis). */
+    team: seatLinks(seatId)
+      .flatMap((link) => {
+        const other = seatById(link.seatId);
+        return other ? [{ ...link, name: other.name }] : [];
+      })
+      .sort((a, b) => (a.direction === b.direction ? 0 : a.direction === "out" ? -1 : 1) || Number(a.edge.evidence === "hypothesis") - Number(b.edge.evidence === "hypothesis")),
     qualification: catalog.qualificationQuestions.filter((item) => item.appliesTo.kind === "seat" && item.appliesTo.id === seatId),
     objections: catalog.objections.filter((item) => item.seatIds.includes(seatId)).slice(0, 2),
   };
