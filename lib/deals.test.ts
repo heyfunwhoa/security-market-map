@@ -80,7 +80,7 @@ describe("deals and acquisitions", () => {
 
   it("finds a vendor's deals whether it is buying or being bought", () => {
     expect(dealsForVendor("crowdstrike").map((deal) => deal.id)).toEqual(expect.arrayContaining(["crowdstrike-zscaler", "crowdstrike-fiddler"]));
-    expect(dealsForVendor("zscaler").map((deal) => deal.id)).toEqual(["crowdstrike-zscaler"]);
+    expect(dealsForVendor("zscaler").map((deal) => deal.id)).toEqual(["crowdstrike-zscaler", "zscaler-splx"]);
     expect(dealsForVendor("no-such-vendor")).toEqual([]);
   });
 
@@ -94,7 +94,7 @@ describe("deals and acquisitions", () => {
     expect(hits).toHaveLength(deals.length);
     for (const hit of hits) expect(hit.href).toMatch(/^\/deals#deal-/);
     const found = searchHits("Zscaler", hits);
-    expect(found[0]?.title).toBe("CrowdStrike → Zscaler (announced, not closed)");
+    expect(found.map((hit) => hit.title)).toContain("CrowdStrike → Zscaler (announced, not closed)");
     expect(groupSearchHits(searchHits("acquisition", hits)).map((group) => group.label)).toContain("Deals and acquisitions");
   });
 
@@ -130,13 +130,16 @@ describe("deals and acquisitions", () => {
     expect(byId["crowdstrike-sgnl"]).toBe(43);
     expect(byId["a10-trojai"]).toBeNull();
     expect(byId["chkp-lakera"]).toBe(36);
-    expect(medianDaysToClose(deals)).toEqual({ days: 37, count: 11 });
+    expect(byId["akamai-layerx"]).toBe(49);
+    expect(byId["veeam-securiti"]).toBe(51);
+    expect(byId["zscaler-splx"]).toBeNull();
+    expect(medianDaysToClose(deals)).toEqual({ days: 40, count: 14 });
     expect(medianDaysToClose([])).toBeNull();
   });
 
   it("shows a value only with the source that states it", () => {
     const valued = deals.filter((deal) => deal.value);
-    expect(valued.map((deal) => deal.id).sort()).toEqual(["a10-trojai", "chkp-lakera", "crowdstrike-pangea", "crowdstrike-sgnl", "crowdstrike-zscaler", "cyera-oasis", "f5-calypsoai", "f5-zenity", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
+    expect(valued.map((deal) => deal.id).sort()).toEqual(["a10-trojai", "akamai-layerx", "chkp-lakera", "crowdstrike-pangea", "crowdstrike-sgnl", "crowdstrike-zscaler", "cyera-oasis", "f5-calypsoai", "f5-zenity", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark", "veeam-securiti", "zscaler-splx"]);
     for (const deal of valued) {
       expect(deal.value?.sourceUrl).toMatch(/^https:\/\//);
       const seed = DEAL_SEEDS.find((item) => item.id === deal.id)!;
