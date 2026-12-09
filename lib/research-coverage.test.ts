@@ -6,7 +6,7 @@ describe("coverage line", () => {
     expect(coverageLabel(vendorCoverage("saviynt"), "vendor")).toBe("Not yet researched");
   });
   it("marks a category with no products and no claims as not yet researched", () => {
-    const coverage = categoryCoverage("ai-gateway");
+    const coverage = categoryCoverage("agent-observability");
     expect(coverage.products).toBe(0);
     expect(coverageLabel(coverage, "category")).toBe("Not yet researched");
   });

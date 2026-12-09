@@ -3,7 +3,7 @@ id: "nhi"
 type: "category"
 name: "NHI and workload identity"
 layer: "core"
-vendors: 52
+vendors: 55
 ---
 
 # NHI and workload identity
@@ -51,6 +51,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - TrustFour: SACR's 2024 NHI guide describes TrustFour as workload and machine zero trust, and the ecosystem graphic places it in microsegmentation. Neither claim is checked.
 - Hush Security: Identity platform for AI agents and non-human identities. The homepage leads with "IAM for AI agents" and groups the product into three layers: securing agents (discovery, an Agent Identity Provider and an access gateway), securing NHIs (runtime inventory, owners and lifecycle) and secretless access (verified workload identity and just-in-time credentials). The September 2025 launch led with replacing vault-managed static secrets; agent identity became the headline in 2026.
 - Linx Security: AI-native identity governance and security platform built on one Identity Graph for humans, NHIs and AI agents. Its solution pages name five lines: Modern IGA, Identity Security Posture Management, Just-in-Time Access, Identity Lifecycle Management, and Agentic Identity Governance (agent inventory, Shadow AI Detection, Autopilot drift monitoring and the Linx MCP Gateway). It says it can run alongside an existing IGA product.
+- Unosecur: Unified Identity Fabric for humans, NHIs and AI agents across multi-cloud, SaaS, IdPs and on-premises: inventory and access-path graph, activity monitoring with MITRE ATT&CK-aligned insights, least-privilege enforcement with access reviews and compliance mapping, and an MCP Gateway for MCP-connected agents.
 
 ## Vendors (adjacent)
 
@@ -89,6 +90,8 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - ObserveID
 - Permiso Security
 - Reco
+- Oak
+- Ory
 
 ## What buyers do instead
 

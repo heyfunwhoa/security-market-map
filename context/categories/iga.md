@@ -3,7 +3,7 @@ id: "iga"
 type: "category"
 name: "Identity governance (IGA)"
 layer: "core"
-vendors: 26
+vendors: 29
 ---
 
 # Identity governance (IGA)
@@ -42,6 +42,7 @@ Joiner-mover-leaver, access requests, certifications, role mining, separation of
 - SAP: Identity access governance associated with SAP landscapes. Adjacent budget unless the customer is standardizing all IGA there.
 - Linx Security: AI-native identity governance and security platform built on one Identity Graph for humans, NHIs and AI agents. Its solution pages name five lines: Modern IGA, Identity Security Posture Management, Just-in-Time Access, Identity Lifecycle Management, and Agentic Identity Governance (agent inventory, Shadow AI Detection, Autopilot drift monitoring and the Linx MCP Gateway). It says it can run alongside an existing IGA product.
 - ObserveID: Converged identity security platform. The platform page names IAM, IGA, PAM and Identity Visibility and Intelligence (IVIP) modules on one cloud-native, microservices architecture with 250+ prebuilt connectors, plus a separate NHI Governance page, an AI identity assistant (OBI), Enterprise and Standard Mid-Market editions and an all-in-one pricing model.
+- Oak: AI-native identity platform ('identity operating system') that governs human, machine and AI agent identities from one live graph: an Identity Intelligence Layer for inventory, context and remediation, risk-driven access certifications, and agent governance that ties every agent to an accountable human. Offers Oak White Gloves identity services.
 
 ## Vendors (adjacent)
 
@@ -55,6 +56,8 @@ Joiner-mover-leaver, access requests, certifications, role mining, separation of
 - Grip Security
 - Orchid Security
 - P0 Security
+- SGNL
+- Unosecur
 - miniOrange
 - Monokee
 

@@ -3,7 +3,7 @@ id: "waf-waap"
 type: "category"
 name: "Web application and API protection"
 layer: "core"
-vendors: 8
+vendors: 9
 ---
 
 # Web application and API protection
@@ -37,6 +37,7 @@ Inline controls in front of a web application and its APIs, including blocking a
 - Noname Security
 - Traceable
 - ClearVector
+- ZioSec
 
 ## What buyers do instead
 

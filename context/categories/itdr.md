@@ -3,7 +3,7 @@ id: "itdr"
 type: "category"
 name: "Identity threat detection and posture (ITDR, ISPM)"
 layer: "core"
-vendors: 27
+vendors: 30
 ---
 
 # Identity threat detection and posture (ITDR, ISPM)
@@ -44,6 +44,7 @@ From 7 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - AuthMind: AuthMind markets identity observability: correlating access-path activity of human, non-human and AI agent identities across cloud, SaaS and on-premises.
 - SpyCloud: SpyCloud connects recovered breach and infostealer data to customer watchlists for investigation.
 - Permiso Security: Identity threat detection and response vendor, now part of Okta and branded "Permiso by Okta" on its product pages. The Universal Identity Graph links human, non-human and AI identities to their credentials and runtime actions. Named lines: Discover (free identity inventory), Protect (posture), Defend (ITDR), a Risk Score Engine, AI Security (agent discovery, runtime attribution and kill switches) and SandyClaw (sandbox for agent skills). Okta announced the acquisition on 30 Jul 2026 and closed it on 26 Aug 2026.
+- Unosecur: Unified Identity Fabric for humans, NHIs and AI agents across multi-cloud, SaaS, IdPs and on-premises: inventory and access-path graph, activity monitoring with MITRE ATT&CK-aligned insights, least-privilege enforcement with access reviews and compliance mapping, and an MCP Gateway for MCP-connected agents.
 
 ## Vendors (adjacent)
 
@@ -66,6 +67,8 @@ From 7 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Linx Security
 - ObserveID
 - Reco
+- SGNL
+- Oak
 
 ## What buyers do instead
 

@@ -3,7 +3,7 @@ id: "shadow-ai-discovery"
 type: "category"
 name: "Shadow AI and AI usage discovery"
 layer: "core"
-vendors: 5
+vendors: 9
 ---
 
 # Shadow AI and AI usage discovery
@@ -36,6 +36,10 @@ _None recorded._
 - Aurascape
 - Aona AI
 - Reco
+- aizome
+- Obot
+- Pangea
+- WhiteMatter
 
 ## What buyers do instead
 
