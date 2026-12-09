@@ -19,7 +19,7 @@ Lists put the most-cited sources first. A flag means a person should re-read the
 
 Every cited source shows an **Archived copy** link (in a claim's Source details and on the Sources page). It opens the Internet Archive's saved copy **nearest to the date we retrieved the source**. Nothing is stored in the catalog; the Wayback Machine resolves the date. The nearest copy can be before or after that date, so it may differ slightly from the page we read.
 
-Each week the job asks the archive to save up to 25 sources that have no copy within a year of their retrieval date, most-cited first. Anonymous saves are rate-limited, so the backlog clears over several weeks. Some sites refuse archiving; those are listed in the issue.
+Each week, after the issue is updated, the job looks up the 300 most-cited sources and asks the archive to save up to 20 that have no copy within a year of their retrieval date, then adds the results to the issue as a comment. This step has its own 30-minute limit, so it can never stop the weekly list. Anonymous saves are rate-limited, so the backlog clears over several weeks. Some sites refuse archiving; those are listed in the issue.
 
 ## What it cannot tell
 
