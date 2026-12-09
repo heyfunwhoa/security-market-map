@@ -25,6 +25,7 @@ Improve defensible security outcomes within budget and governance; set risk appe
 - Endpoint security (`endpoint-security`)
 - Identity governance (IGA) (`iga`)
 - Cloud-native application protection (`cnapp`)
+- Cyber risk quantification (`cyber-risk-quantification`)
 
 ## Pains
 

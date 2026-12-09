@@ -26,6 +26,7 @@ Own evidence and outside questions — audits, third parties, customer trust que
 - Customer trust (`customer-trust`)
 - Third-party risk (`third-party-risk`)
 - Privacy governance (`privacy-governance`)
+- Cyber risk quantification (`cyber-risk-quantification`)
 - Security ratings (`security-ratings`)
 
 ## Pains

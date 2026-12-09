@@ -25,6 +25,7 @@ Design reusable secure patterns (identity, crypto, API, platform) and sign off o
 - Secrets management (`secrets-management`)
 - Application security posture (`aspm`)
 - Cloud-native application protection (`cnapp`)
+- Post-quantum cryptography readiness (`pqc-readiness`)
 - Identity orchestration and authorization (`identity-orchestration`)
 
 ## Pains

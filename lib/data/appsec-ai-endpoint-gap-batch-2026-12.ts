@@ -125,7 +125,7 @@ export const gapBatchVendors: Vendor[] = [
     positioning: "Mobile security vendor: mobile threat defense for devices and an app protection suite for testing, shielding and runtime protection of iOS and Android apps.",
     facts: [{"label": "Headquarters", "value": "Dallas, Texas, United States", "sourceId": "src-gb-zimperium-1"}, {"label": "Ownership", "value": "Liberty Strategic Capital (about $525M, announced Mar 2022; SoftBank Corp. remains a minority investor)", "sourceId": "src-vf-zimperium-liberty"}],
     primaryCategoryIds: ["mobile-app-security"],
-    adjacentCategoryIds: ["endpoint-security", "app-runtime"],
+    adjacentCategoryIds: ["endpoint-security", "app-runtime", "mobile-threat-defense"],
     openQuestions: ["Founding year not confirmed.", "Key company facts checked against the vendor's own pages on 2026-12-07; see vendor-verification-2026-12.ts."],
   }),
   vendor({
