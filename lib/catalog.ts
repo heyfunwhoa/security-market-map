@@ -272,6 +272,13 @@ import {
   sacrRemainingEvents,
 } from "./data/sacr-remaining-batch-2026-12";
 import {
+  obsIastShadowVendors,
+  obsIastShadowProducts,
+  obsIastShadowSources,
+  obsIastShadowClaims,
+  obsIastShadowEvents,
+} from "./data/observability-iast-shadow-ai-batch-2026-12";
+import {
   mcpSecurityVendors,
   mcpSecurityProducts,
   mcpSecuritySources,
@@ -494,6 +501,7 @@ function parseCatalog(): Catalog {
       ...hushClaims,
       ...sacrIdentityGapClaims,
       ...sacrRemainingClaims,
+      ...obsIastShadowClaims,
       ...ciamAnalystClaims,
     ]);
   return {
@@ -531,6 +539,7 @@ function parseCatalog(): Catalog {
           ...hushVendors,
           ...sacrIdentityGapVendors,
           ...sacrRemainingVendors,
+          ...obsIastShadowVendors,
           ...ciamCandidateVendors,
           ...workforceCandidateVendors,
           ...ciamAnalystVendors,
@@ -576,6 +585,7 @@ function parseCatalog(): Catalog {
         ...hushProducts,
         ...sacrIdentityGapProducts,
         ...sacrRemainingProducts,
+        ...obsIastShadowProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
       ]),
@@ -685,6 +695,7 @@ function parseCatalog(): Catalog {
         ...hushSources,
         ...sacrIdentityGapSources,
         ...sacrRemainingSources,
+        ...obsIastShadowSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
@@ -718,6 +729,7 @@ function parseCatalog(): Catalog {
         ...hushEvents,
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
+        ...obsIastShadowEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),
