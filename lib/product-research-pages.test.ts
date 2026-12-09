@@ -76,6 +76,34 @@ describe("product research pages", () => {
     expect(catalog.events.find((event) => event.id === "event-ciam-stytch-acquisition")?.date).toBe("2025-11-14");
   });
 
+  it("renders dated primary pricing evidence for the eight NHI and secrets vendor profiles", async () => {
+    const cases = [
+      ["hush-security", "hush-security-platform", ["src-price-hush-free", "src-price-hush-aws"]],
+      ["aembit", "aembit", ["src-price-aembit"]],
+      ["entro", "entro", ["src-price-entro-aws"]],
+      ["oasis", "oasis", ["src-price-oasis-aws"]],
+      ["token-security", "token-security", ["src-price-token-aws"]],
+      ["clutch", "clutch", ["src-price-clutch-aws"]],
+      ["infisical", "infisical", ["src-price-infisical"]],
+      ["akeyless", "akeyless", ["src-price-akeyless"]],
+    ] as const;
+    for (const [slug, productId, sourceIds] of cases) {
+      const html = renderToStaticMarkup(await VendorPage({ params: Promise.resolve({ slug }) }));
+      expect(html).toContain("Pricing signals");
+      expect(html).toContain('datetime="2026-12-09"');
+      for (const id of sourceIds) {
+        const source = catalog.sources.find((row) => row.id === id);
+        expect(source).toBeDefined();
+        const prices = catalog.pricing.filter((row) => row.productId === productId && row.sourceId === id);
+        expect(prices.length).toBeGreaterThan(0);
+        expect(prices.every((row) => row.asOf === "2026-12-09" && row.caveats.length > 0)).toBe(true);
+        expect(html).toContain(`href="${source?.url}"`);
+      }
+      expect(html).toContain('aria-label="Open pricing source:');
+    }
+    expect(catalogProblems(catalog)).toEqual([]);
+  }, 20000);
+
   it("keeps canonical vendor and product ids unique", () => {
     expect(catalogProblems(catalog)).toEqual([]);
     for (const kind of ["vendors", "products", "sources", "claims"] as const) {
