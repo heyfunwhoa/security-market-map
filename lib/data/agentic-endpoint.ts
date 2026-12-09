@@ -268,7 +268,7 @@ export const agenticEndpointCapabilityClaims: Claim[] = [
   bayCap("claim-ae-cap-bay-inventory", "Bay's AWS Marketplace listing says discovery finds every agent, MCP server, extension, package and skill on a device, with who runs it and what it can reach.", "cap-agent-asset-inventory", "Vendor listing; \"every\" is the vendor's word and is not tested."),
   {
     ...bayCap("claim-ae-cap-bay-detect-only", "SACR notes that a Bay deployment with only the collector runs in detection mode; prevention needs the on-device enforcement component.", "cap-agent-preexec-control", "Analyst caveat from SACR's 22 Jul 2026 ECP report. Ask which mode a pilot runs in.", "limits"),
-    sourceId: "src-sacr-ecp", sourceUrl: "https://softwareanalyst.substack.com/p/the-ciso-guide-to-endpoint-control", sourceType: "analyst", publishedAt: "2026-07-22", verificationStatus: "needs_review", lastCheckedAt: CHECKED,
+    sourceId: "src-sacr-ecp", sourceUrl: "https://softwareanalyst.substack.com/p/the-ciso-guide-to-endpoint-control", sourceType: "analyst", publishedAt: "2026-07-22", verificationStatus: "analyst_published", lastCheckedAt: CHECKED,
   },
   bayCap("claim-ae-cap-bay-session", "Bay's AWS Marketplace listing says Bay Enforcer weighs the full session, not one action at a time, before returning a verdict.", "cap-agent-session-context", "Vendor listing."),
   {
@@ -314,7 +314,7 @@ function sacr(id: string, statement: string, subjectType: Claim["subjectType"], 
     id, statement, subjectType, subjectId, capabilityId: null, polarity,
     sourceId: SACR_ECP.id, sourceUrl: SACR_ECP.url, sourceType: "analyst", publishedAt: SACR_ECP.publishedAt,
     observedAt: CHECKED, effectiveFrom: null, effectiveTo: null, confidence: "medium",
-    verificationStatus: "needs_review", lastCheckedAt: CHECKED, conflictsWith: [], notes,
+    verificationStatus: "analyst_published", lastCheckedAt: CHECKED, conflictsWith: [], notes,
   };
 }
 

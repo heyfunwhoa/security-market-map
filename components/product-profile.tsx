@@ -1,3 +1,4 @@
+import { claimFirm } from "@/lib/claim-firm";
 import { ProfileLink } from "@/components/catalog-profile-navigation";
 import { ProductCategoryLinks } from "@/components/product-category-links";
 import { AnchorHeading } from "@/components/anchor-heading";
@@ -20,7 +21,7 @@ function ProofItem({ claim }: { claim: Claim }) {
   const label = source?.title ?? source?.publisher ?? "Recorded source";
   return (
     <li className="flex min-w-0 items-start gap-x-2 border-t border-border pt-2 first:border-t-0 first:pt-0">
-      <span className="flex min-h-11 shrink-0 items-center"><SourceBadge claim={claim} /></span>
+      <span className="flex min-h-11 shrink-0 items-center"><SourceBadge claim={claim} by={claimFirm(claim)} /></span>
       <details className="group min-w-0 flex-1">
         <summary className="flex min-h-11 cursor-pointer items-center">
           <span className="min-w-0 flex-1 truncate text-sm group-open:whitespace-normal">
