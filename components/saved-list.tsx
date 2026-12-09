@@ -2,9 +2,10 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { X } from "lucide-react";
+import { Copy, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { groupSaved, readSaved, readSavedOnServer, removeSaved, subscribeSaved, writeSaved } from "@/lib/saved";
+import { SITE_URL } from "@/lib/site";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
 
@@ -41,8 +42,29 @@ export function SavedList() {
               <li key={item.href} className="flex items-center gap-3 px-4 py-2">
                 <div className="min-w-0 flex-1">
                   <Link href={item.href} className="font-medium underline-offset-4 hover:underline">{item.name}</Link>
-                  <p className="text-xs text-muted-foreground">Saved {dateFormat.format(new Date(item.savedAt))}</p>
+                  <p className="text-xs text-muted-foreground">
+                    Saved {dateFormat.format(new Date(item.savedAt))}
+                    {item.asOf ? ` · map data as of ${dateFormat.format(new Date(`${item.asOf}T12:00:00Z`))}` : ""}
+                  </p>
                 </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-label={`Copy link to ${item.name}`}
+                  className="min-h-11"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(`${SITE_URL}${item.href}`);
+                      setMessage(`Link to ${item.name} copied. It opens the live page, which may have newer data.`);
+                    } catch {
+                      setMessage("Copy failed. Open the page and copy its address instead.");
+                    }
+                  }}
+                >
+                  <Copy aria-hidden="true" />
+                  <span className="hidden sm:inline">Copy link</span>
+                </Button>
                 <Button
                   type="button"
                   variant="ghost"
