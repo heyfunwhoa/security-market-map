@@ -19,11 +19,9 @@ import { DEAL_STATUS_LABELS, deals, openDeals } from "@/lib/deals";
 import { productDestination } from "@/lib/product-destination";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
+import { ACROSS_STAGES, LIFECYCLE_STAGES } from "@/lib/lifecycle";
 
 export const metadata: Metadata = { alternates: { canonical: SITE_URL } };
-
-/** Domain tiles shown on phones before "See all"; tablet and desktop show every domain. */
-const PHONE_DOMAIN_TILES = 6;
 
 const FAMILY_BAR: Record<TrustFamily, string> = {
   Checked: "bg-emerald-700 dark:bg-emerald-400",
@@ -44,6 +42,18 @@ export default function HomePage() {
   const sampleSubject = sample && claimSubject(sample, catalog, productHref);
   const featured = featuredUseCases(catalog);
   const productCounts = domainProductCounts(catalog);
+  const domainTile = (id: string) => {
+    const domain = securityDomains.find((item) => item.id === id);
+    if (!domain) return null;
+    return (
+      <li key={domain.id}>
+        <Link href={`/domains/${domain.slug}`} className="flex min-h-11 flex-col rounded-lg border border-border bg-card px-3 py-2 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <span className="font-medium leading-snug">{domain.name}</span>
+          <span className="text-xs text-muted-foreground">{domain.categoryIds.length} categories · {productCounts[domain.id]} products</span>
+        </Link>
+      </li>
+    );
+  };
   const breakdown = trustBreakdown(catalog.claims);
   const totalClaims = breakdown.reduce((sum, item) => sum + item.count, 0);
   // Security claims only: pilot families (KRU-398) show their claims on their own domain pages.
@@ -96,29 +106,34 @@ export default function HomePage() {
 
       <section className="mt-14" aria-labelledby="market-domains">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h2 id="market-domains" tabIndex={-1} className="scroll-mt-24 text-3xl tracking-tight">Security domains</h2>
+          <h2 id="market-domains" tabIndex={-1} className="scroll-mt-24 text-3xl tracking-tight">The map: {securityDomains.length} domains, from code to response</h2>
           <div className="flex flex-wrap gap-x-4 text-sm text-primary">
             <Link href="/domains" className="inline-flex min-h-11 items-center underline">Open the full domain map</Link>
             <Link href="/categories" className="inline-flex min-h-11 items-center underline">Categories A–Z</Link>
           </div>
         </div>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {securityDomains.map((domain, index) => (
-            // Phones show the first few domains and a link to the rest, to shorten the scroll
-            // before use cases. Hidden tiles stay out of the tab order with display: none.
-            <li key={domain.id} className={index >= PHONE_DOMAIN_TILES ? "hidden sm:block" : undefined}>
-              <Link href={`/domains/${domain.slug}`} className="flex h-full min-h-11 flex-col gap-1 rounded-xl border border-border bg-card px-4 py-3 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-                <span className="font-medium">{domain.name}</span>
-                <span className="text-sm text-muted-foreground">{domain.categoryIds.length} categories · {productCounts[domain.id]} products</span>
-              </Link>
+        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+          Where each domain mostly does its work. This grouping is the map&apos;s own reading aid, not an analyst classification; many categories touch more than one stage.
+        </p>
+        <ol className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {LIFECYCLE_STAGES.map((stage, index) => (
+            <li key={stage.id} className="min-w-0 rounded-xl border border-border p-3">
+              <h3 id={`stage-${stage.id}`} className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">
+                {index + 1} · {stage.label}
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">{stage.question}</p>
+              <ul className="mt-2 space-y-2">
+                {stage.domainIds.map((id) => domainTile(id))}
+              </ul>
             </li>
           ))}
-        </ul>
-        {securityDomains.length > PHONE_DOMAIN_TILES ? (
-          <Link href="/domains" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4 sm:hidden">
-            See all {securityDomains.length} domains
-          </Link>
-        ) : null}
+        </ol>
+        <div className="mt-4 rounded-xl border border-dashed border-border p-3">
+          <h3 id="stage-across" className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">{ACROSS_STAGES.label}</h3>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+            {ACROSS_STAGES.domainIds.map((id) => domainTile(id))}
+          </ul>
+        </div>
       </section>
 
       <HomePrep featured={featured} />
