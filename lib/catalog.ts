@@ -251,6 +251,13 @@ import {
   descopeAihClaims,
 } from "./data/descope-agentic-identity-hub";
 import {
+  hushVendors,
+  hushProducts,
+  hushSources,
+  hushClaims,
+  hushEvents,
+} from "./data/hush-security-profile";
+import {
   mcpSecurityVendors,
   mcpSecurityProducts,
   mcpSecuritySources,
@@ -470,6 +477,7 @@ function parseCatalog(): Catalog {
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,
       ...descopeAihClaims,
+      ...hushClaims,
       ...ciamAnalystClaims,
     ]);
   return {
@@ -504,6 +512,7 @@ function parseCatalog(): Catalog {
           ...agentGapVendors,
           ...endpointDirVendors,
           ...gapBatchVendors,
+          ...hushVendors,
           ...ciamCandidateVendors,
           ...workforceCandidateVendors,
           ...ciamAnalystVendors,
@@ -546,6 +555,7 @@ function parseCatalog(): Catalog {
         ...ciamCandidateProducts,
         ...workforceCandidateProducts,
         ...descopeAihProducts,
+        ...hushProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
       ]),
@@ -652,6 +662,7 @@ function parseCatalog(): Catalog {
         ...ciamCandidateSources,
         ...workforceCandidateSources,
         ...descopeAihSources,
+        ...hushSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
@@ -682,6 +693,7 @@ function parseCatalog(): Catalog {
         ...aiAgentMarketEvents,
         ...aiAgentPeerEvents,
         ...ciamAnalystEvents,
+        ...hushEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),

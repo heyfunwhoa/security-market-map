@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 70
+vendors: 71
 ---
 
 # Agentic runtime enforcement
@@ -100,6 +100,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Repello AI
 - 1stProtect.ai
 - Nestria AI
+- Hush Security
 
 ## What buyers do instead
 

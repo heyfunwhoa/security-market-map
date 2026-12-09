@@ -3,7 +3,7 @@ id: "wim"
 type: "category"
 name: "Workload identity management (WIM)"
 layer: "core"
-vendors: 10
+vendors: 11
 ---
 
 # Workload identity management (WIM)
@@ -45,6 +45,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Amazon Web Services
 - Google
 - Corsha
+- Hush Security
 
 ## What buyers do instead
 
