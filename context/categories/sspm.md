@@ -3,7 +3,7 @@ id: "sspm"
 type: "category"
 name: "SaaS security posture"
 layer: "core"
-vendors: 9
+vendors: 10
 ---
 
 # SaaS security posture
@@ -38,6 +38,7 @@ Posture of sanctioned SaaS: configuration, third-party apps, and OAuth grants. S
 - Zluri
 - Zscaler
 - Strac
+- Nudge Security
 
 ## What buyers do instead
 

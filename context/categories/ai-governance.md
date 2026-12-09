@@ -3,7 +3,7 @@ id: "ai-governance"
 type: "category"
 name: "AI governance"
 layer: "core"
-vendors: 35
+vendors: 38
 ---
 
 # AI governance
@@ -65,6 +65,9 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - TestSavant
 - BotAris
 - Enkrypt AI
+- Arize AI
+- Fiddler AI
+- Nudge Security
 
 ## What buyers do instead
 

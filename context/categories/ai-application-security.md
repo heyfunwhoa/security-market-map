@@ -3,7 +3,7 @@ id: "ai-application-security"
 type: "category"
 name: "AI application security"
 layer: "core"
-vendors: 27
+vendors: 29
 ---
 
 # AI application security
@@ -56,6 +56,8 @@ Controls aimed at models and AI features, including prompt injection and model a
 - TestSavant
 - Giskard
 - Virtue AI
+- Weights & Biases
+- Fiddler AI
 
 ## What buyers do instead
 
