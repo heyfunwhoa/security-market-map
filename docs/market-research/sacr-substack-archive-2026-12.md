@@ -105,12 +105,12 @@ None of these needs a new category now. Each maps onto existing IDs; the right m
 
 - **Added from UADP profiles** (research candidates, first-party sources in the same data file): `sun-security`, `mint-security`, `jumpcloud`, `cato-networks`. Sun Security's site gives no founding date or headquarters, so those come only from SACR and are left as open questions.
 - **Added from reports** (research candidates, sources in the same data file): `artemis-security`, `cimento-ai`, `stream-security` (formerly Lightlytics), `vega`, `scanner`, `sola-security`, `anomali`, `exabeam` (merged with LogRhythm, 2024). Artemis's own domain is not confirmed, so its website field points to the launch release.
-- **Not added because they were acquired:** Observo AI is SentinelOne's (completed 22 Sep 2025, per SentinelOne's 10-Q), and LayerX is now Akamai Workforce Protector (Akamai product page). Both parents are already in the catalog; sources `src-sentinelone-10q-observo` and `src-akamai-workforce-protector` record the ownership.
+- **Acquired, added with their parent:** `observo-ai` (SentinelOne; announced 8 Sep 2025, closed 22 Sep 2025, per SentinelOne's release and 10-Q) and `layerx` (Akamai; announced 14 May 2026, closed 2 Jul 2026, per Akamai's release). Each has an ownership fact and acquisition events, and its current product sits under the parent: `akamai-workforce-protector` (Akamai) and `sentinelone-observo-pipeline` (SentinelOne; current name not confirmed).
 - **Already tracked another way:** CyberArk appears through Palo Alto Networks acquisition claims (`lib/data/claims.ts`).
 
 ## Items to verify before citing
 
-- **CrowdStrike and Zscaler deal.** SACR reports a proposed $43.9B acquisition. Confirm terms and status in a CrowdStrike or Zscaler release.
+- **CrowdStrike and Zscaler deal.** Confirmed: already in the catalog as deal `crowdstrike-zscaler` (about $43.9B, all stock), sourced to CrowdStrike's investor release of 23 Nov 2026.
 - **Agent sandbox-escape incident (OpenAI and Hugging Face, July 2026).** SACR's UADP and Black Hat reports describe it. It is already in the incident feed as `incident:openai-models-hugging-face-intrusion-2026`, sourced to both companies' disclosures. Cite the feed entry, not SACR.
 - **Company figures quoted by SACR:** 1Password ARR and cash flow, Netskope financials, Glow funding, Sysdig AI Defense GA date, Google–Wiz deal metrics.
 - **Model capability claims** (Claude Mythos, GPT cyber models). Attribute to SACR, or check the model provider's own release.

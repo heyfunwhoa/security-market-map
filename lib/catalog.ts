@@ -362,7 +362,7 @@ import {
   endpointDirClaims,
   endpointDirProductClaims,
 } from "./data/agentic-endpoint-directory-batch-2026-12";
-import { sacrSubstackSources, sacrCandidateVendors, sacrCandidateVendorSources, sacrReportVendors, sacrReportVendorSources } from "./data/sacr-substack-2026-12";
+import { sacrSubstackSources, sacrCandidateVendors, sacrCandidateVendorSources, sacrReportVendors, sacrReportVendorSources, sacrAcquiredVendors, sacrAcquiredProducts, sacrAcquiredEvents, sacrAcquiredSources } from "./data/sacr-substack-2026-12";
 import {
   aiSocMdrVendors,
   aiSocMdrProducts,
@@ -560,6 +560,7 @@ function parseCatalog(): Catalog {
           ...agentStartupVendors,
           ...sacrCandidateVendors,
           ...sacrReportVendors,
+          ...sacrAcquiredVendors,
           ...formalVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
@@ -617,6 +618,7 @@ function parseCatalog(): Catalog {
         ...hushProducts,
         ...sacrIdentityGapProducts,
         ...sacrRemainingProducts,
+        ...sacrAcquiredProducts,
         ...apiAiControlProducts,
         ...obsIastShadowProducts,
         ...ciamAnalystProducts,
@@ -714,6 +716,7 @@ function parseCatalog(): Catalog {
         ...sacrSubstackSources,
         ...sacrCandidateVendorSources,
         ...sacrReportVendorSources,
+        ...sacrAcquiredSources,
         ...secopsWorkflowEvidence.sources,
         ...secopsProfileSources,
         ...aiAgentMarketSources,
@@ -771,6 +774,7 @@ function parseCatalog(): Catalog {
         ...hushEvents,
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
+        ...sacrAcquiredEvents,
         ...obsIastShadowEvents,
         ...dealPromotionEvents,
       ]),

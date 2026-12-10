@@ -1,4 +1,4 @@
-import type { Source, Vendor } from "../schema";
+import type { CatalogEvent, Product, Source, Vendor } from "../schema";
 
 // SACR (Software Analyst Cyber Research) Substack archive, read 2026-12-10.
 // Reports published 2025-01 to 2026-12 that were not yet cited in the catalog, plus the 33
@@ -889,7 +889,7 @@ export const sacrCandidateVendorSources: Source[] = [
 ];
 
 // Vendors featured in SACR's reports (not the UADP profiles), checked against first-party pages or launch coverage on 2026-12-10.
-// Observo AI (now SentinelOne) and LayerX (now Akamai Workforce Protector) are not added: both are owned by vendors already in the catalog.
+// Observo AI (now SentinelOne) and LayerX (now Akamai) are recorded as acquired vendors below, with their products under the parent.
 const NIC = ["not_an_identity_control"] as Vendor["identityScopes"];
 
 export const sacrReportVendors: Vendor[] = [
@@ -996,4 +996,66 @@ export const sacrReportVendorSources: Source[] = [
     excerpt: "SEC filing: SentinelOne completed its acquisition of Observo, Inc., an AI-ready data pipeline provider, on 22 September 2025 for about $130.2 million in cash plus Class A common stock." },
   { id: "src-akamai-workforce-protector", title: "Akamai, Workforce Protector (formerly LayerX)", url: "https://www.akamai.com/products/akamai-workforce-protector", canonicalUrl: "https://www.akamai.com/products/akamai-workforce-protector", publisher: "Akamai", sourceType: "vendor_marketing", publishedAt: null, retrievedAt: "2026-12-10", volatility: "moderate",
     excerpt: "Product page: Akamai acquired LayerX; Akamai Workforce Protector, formerly LayerX, is a browser extension that adds security and AI usage control to any browser without switching browsers." },
+];
+
+// Acquired vendors from SACR's reports. Ownership comes from the acquirer's own release or SEC filing.
+// The product now sold by the parent sits under the parent vendor, so the parent's profile lists it.
+export const sacrAcquiredVendors: Vendor[] = [
+  vendor({
+    id: "observo-ai", slug: "observo-ai", name: "Observo AI", website: "https://www.observo.ai/",
+    positioning: "AI-native telemetry pipeline that classifies, masks, enriches and routes security data in real time before it reaches a SIEM or data lake. Acquired by SentinelOne (announced 8 Sep 2025, closed 22 Sep 2025) to feed its AI SIEM and data offerings.",
+    primaryCategoryIds: ["security-data-pipelines"], adjacentCategoryIds: ["siem", "log-management"], identityScopes: NIC,
+    openQuestions: [
+      "Whether Observo is still sold under its own name or only inside SentinelOne's AI SIEM and data offerings is not confirmed.",
+      "Whether existing Observo customers routing to non-SentinelOne SIEMs keep that option is not checked.",
+    ],
+    facts: [{ label: "Ownership", value: "SentinelOne; announced 8 Sep 2025, closed 22 Sep 2025", sourceId: "src-sentinelone-10q-observo" }],
+  }),
+  vendor({
+    id: "layerx", slug: "layerx", name: "LayerX", website: "https://layerxsecurity.com/",
+    positioning: "Browser security delivered as an extension on the browsers employees already use, covering extension risk, web and SaaS data leakage and GenAI usage control. Acquired by Akamai (announced 14 May 2026, closed 2 Jul 2026) and now sold as Akamai Workforce Protector.",
+    primaryCategoryIds: ["enterprise-browser"], adjacentCategoryIds: ["dlp", "shadow-ai-discovery"], identityScopes: NIC,
+    openQuestions: ["How the extension now combines with Akamai's Zero Trust platform (ZTNA, segmentation, DNS security) and its licensing are not checked."],
+    facts: [{ label: "Ownership", value: "Akamai; announced 14 May 2026, closed 2 Jul 2026", sourceId: "src-akamai-layerx-close" }],
+  }),
+];
+
+const acqProduct = (p: Omit<Product, "useCaseIds">): Product => ({ useCaseIds: [], ...p });
+
+export const sacrAcquiredProducts: Product[] = [
+  acqProduct({
+    id: "akamai-workforce-protector", slug: "akamai-workforce-protector", vendorId: "akamai",
+    name: "Akamai Workforce Protector (formerly LayerX)",
+    positioning: "Browser extension that adds security and real-time AI usage control to any browser without a browser swap, built on Akamai's LayerX acquisition.",
+    primaryCategoryIds: ["enterprise-browser"], adjacentCategoryIds: ["dlp", "shadow-ai-discovery"],
+    deployment: ["saas"], identityScopes: NIC, availability: "generally_available",
+    availabilityNote: "Sold by Akamai since the LayerX acquisition closed on 2 Jul 2026; layerxsecurity.com now points to Akamai.",
+    officialUrl: "https://www.akamai.com/products/akamai-workforce-protector",
+  }),
+  acqProduct({
+    id: "sentinelone-observo-pipeline", slug: "sentinelone-observo-pipeline", vendorId: "sentinelone",
+    name: "Observo AI telemetry pipeline (SentinelOne)",
+    positioning: "Real-time classification, masking, enrichment and routing of telemetry ahead of SIEMs and data lakes, acquired with Observo AI to support SentinelOne's AI SIEM and data business.",
+    primaryCategoryIds: ["security-data-pipelines"], adjacentCategoryIds: ["siem"],
+    deployment: ["saas"], identityScopes: NIC, availability: "unknown",
+    availabilityNote: "Current product name and packaging inside SentinelOne not confirmed; check SentinelOne's product pages.",
+    officialUrl: "https://www.sentinelone.com/press/sentinelone-to-acquire-observo-ai-to-revolutionize-siem-and-security-operations/",
+  }),
+];
+
+const acq = (id: string, vendorId: string, date: string, title: string, summary: string, sourceId: string): CatalogEvent =>
+  ({ id, vendorId, date, kind: "acquisition", title, summary, sourceId });
+
+export const sacrAcquiredEvents: CatalogEvent[] = [
+  acq("evt-sentinelone-observo-agree", "observo-ai", "2025-09-08", "SentinelOne agrees to acquire Observo AI", "SentinelOne announces its intent to acquire Observo AI for its AI SIEM and data offerings.", "src-sentinelone-observo-announce"),
+  acq("evt-sentinelone-observo-close", "observo-ai", "2025-09-22", "SentinelOne completes Observo AI acquisition", "Per SentinelOne's 10-Q: about $130.2M in cash plus Class A common stock.", "src-sentinelone-10q-observo"),
+  acq("evt-akamai-layerx-agree", "layerx", "2026-05-14", "Akamai agrees to acquire LayerX", "Agreement for about US$205 million, per Akamai's completion release.", "src-akamai-layerx-close"),
+  acq("evt-akamai-layerx-close", "layerx", "2026-07-02", "Akamai completes LayerX acquisition", "LayerX becomes part of Akamai's Zero Trust portfolio as Akamai Workforce Protector.", "src-akamai-layerx-close"),
+];
+
+export const sacrAcquiredSources: Source[] = [
+  { id: "src-sentinelone-observo-announce", title: "SentinelOne, SentinelOne to acquire Observo AI to revolutionize SIEM and security operations", url: "https://www.sentinelone.com/press/sentinelone-to-acquire-observo-ai-to-revolutionize-siem-and-security-operations/", canonicalUrl: "https://www.sentinelone.com/press/sentinelone-to-acquire-observo-ai-to-revolutionize-siem-and-security-operations/", publisher: "SentinelOne", sourceType: "press_release", publishedAt: "2025-09-08", retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Press release: SentinelOne announces its intent to acquire Observo AI, a data streaming platform for AI-native telemetry pipelines that classifies, masks, correlates and summarizes data in real time so only relevant telemetry flows downstream." },
+  { id: "src-akamai-layerx-close", title: "Akamai, Akamai completes acquisition of secure enterprise browser provider LayerX", url: "https://www.akamai.com/newsroom/press-release/akamai-completes-acquisition-of-secure-enterprise-browser-provider-layerx", canonicalUrl: "https://www.akamai.com/newsroom/press-release/akamai-completes-acquisition-of-secure-enterprise-browser-provider-layerx", publisher: "Akamai", sourceType: "press_release", publishedAt: "2026-07-02", retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Press release (Cambridge, Mass.): Akamai completed its acquisition of LayerX, a browser security and AI usage control provider, after announcing the agreement on 14 May for about US$205 million; it builds on Akamai's Zero Trust platform." },
 ];

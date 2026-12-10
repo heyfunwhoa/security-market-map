@@ -3,7 +3,7 @@ id: "log-management"
 type: "category"
 name: "Log management and analytics"
 layer: "core"
-vendors: 2
+vendors: 3
 ---
 
 # Log management and analytics
@@ -31,7 +31,7 @@ Collect, process, store, search and archive log events from hosts, containers, c
 
 ## Vendors (adjacent)
 
-_None recorded._
+- Observo AI
 
 ## What buyers do instead
 
