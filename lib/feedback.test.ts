@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFeedbackIssue, feedbackInputSchema, githubFallbackUrl, isLikelySpam, scrubText } from "./feedback";
+import { buildFeedbackIssue, feedbackInputSchema, feedbackMailto, githubFallbackUrl, isLikelySpam, scrubText } from "./feedback";
 
 const base = { kind: "correction" as const, message: "The acquisition closed in June, not May.", page: "/vendors/jit" };
 
@@ -53,5 +53,24 @@ describe("filed issue", () => {
     const url = githubFallbackUrl({ ...base, claimId: "claim-x" });
     expect(url).toContain("template=correction.yml");
     expect(url).toContain("claim=claim-x");
+  });
+});
+
+describe("email option", () => {
+  it("opens a mail to hello@ with this page, record, claim and statement filled in", () => {
+    const url = feedbackMailto({ ...base, record: "vendor:jit", claimId: "claim-vf-torq-jit", quote: "Torq acquired Jit in May 2026.", pageTitle: "Jit | stack atlas" });
+    expect(url.startsWith("mailto:hello@kristenaing.com?")).toBe(true);
+    const params = new URLSearchParams(url.split("?")[1]);
+    expect(params.get("subject")).toBe("stack atlas: correction on Jit | stack atlas");
+    const body = params.get("body") ?? "";
+    expect(body).toContain("/vendors/jit");
+    expect(body).toContain("Record: vendor:jit");
+    expect(body).toContain("Claim ID: claim-vf-torq-jit");
+    expect(body).toContain('Statement: "Torq acquired Jit in May 2026."');
+  });
+
+  it("falls back to the page path when there's no title", () => {
+    const params = new URLSearchParams(feedbackMailto({ ...base, kind: "feedback" }).split("?")[1]);
+    expect(params.get("subject")).toBe("stack atlas: feedback on /vendors/jit");
   });
 });
