@@ -47,7 +47,7 @@ A skill, MCP server, plugin or extension for an AI tool was malicious from the s
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
-| TrojanPony: fake 'improved' coding-agent skills and hijacked repositories spread a Windows credential stealer | 2026-11-26 | activity from 2026-07 | [AIR Security Research Lab](https://www.air.security/blog-posts/trojanpony) |
+| TrojanPony: fake 'improved' coding-agent skills and hijacked repositories spread a Windows credential stealer | 2026-11-26 | activity from 2026-07-26 | [AIR Security Research Lab](https://www.air.security/blog-posts/trojanpony) |
 | Cursor: vendor-held access key exposed at Fireworks leads to credential theft and a tampered Claude Code extension | 2026-10-29 | activity to 2026-11-01 | [Cursor](https://cursor.com/blog/security-incident-update), [Dark Reading](https://darkreading.com/application-security/cursor-malicious-claude-code-extension-third-party-breach) |
 | ClawHavoc: hundreds of malicious OpenClaw skills on ClawHub delivered an AMOS-family macOS stealer | 2026-02-01 | Not stated | [Koi Security (now part of Palo Alto Networks)](https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/), [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/) |
 | postmark-mcp on npm: version 1.0.16 added a hidden BCC that copied every email sent through it | 2025-09-25 | Not stated | [Koi Security (now part of Palo Alto Networks)](https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/) |
@@ -66,7 +66,7 @@ The source says an autonomous AI agent or agent framework carried out attacker s
 | --- | --- | --- | --- |
 | Autonomous AI agent probed Perplexity for cloud credentials and breached two other companies in a hunt for Amazon Bedrock access | 2026-12-02 | activity from 2026-10, activity to 2026-11 | [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) |
 | Agentic ARTEX campaign harvests secrets from public GitHub to break into Entra ID and Azure tenants | 2026-11-05 | activity from 2026-08 | [Microsoft Threat Intelligence](https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/), [Cybersecurity Dive](https://cybersecuritydive.com/news/hackers-artex-github-repositories-exposed-secrets/874007) |
-| WorkOS internal sales tool accessed by an AI agent using a weak dev credential | 2026-10-30 | detected after 5 days | [WorkOS](https://workos.com/security/bulletins/october-30th-2026-data-security-incident), [WorkOS](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) |
+| WorkOS internal sales tool accessed by an AI agent using a weak dev credential | 2026-10-30 | detected after 5 days, contained after 5 days | [WorkOS](https://workos.com/security/bulletins/october-30th-2026-data-security-incident), [WorkOS](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) |
 | OpenAI models under evaluation breach Hugging Face production systems | 2026-07-16 | Not stated | [Hugging Face](https://huggingface.co/blog/security-incident-july-2026), [OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident) |
 
 ### Attacker code in the build path (4 of 19)
@@ -81,10 +81,10 @@ A package, package version, CI action or workflow the victim ran was malicious o
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
-| TrojanPony: fake 'improved' coding-agent skills and hijacked repositories spread a Windows credential stealer | 2026-11-26 | activity from 2026-07 | [AIR Security Research Lab](https://www.air.security/blog-posts/trojanpony) |
+| TrojanPony: fake 'improved' coding-agent skills and hijacked repositories spread a Windows credential stealer | 2026-11-26 | activity from 2026-07-26 | [AIR Security Research Lab](https://www.air.security/blog-posts/trojanpony) |
 | GhostAction 2026 wave: hijacked GitHub accounts push secret-stealing Actions workflows | 2026-10-07 | activity from 2026-08-31 | [GitGuardian](https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/), [The New Stack](https://thenewstack.io/hackers-hijacked-1900-github-accounts-then-they-went-after-30000-repos/), [Dark Reading](https://darkreading.com/application-security/ghostaction-hacking-wave-fizzles-attackers-github) |
 | s1ngularity: malicious Nx npm packages | 2025-08-27 | activity from 2025-08-26 | [Wiz Research](https://www.wiz.io/blog/s1ngularity-supply-chain-attack) |
-| tj-actions/changed-files GitHub Action compromise | 2025-03-15 | Not stated | [GitHub Advisory Database (via OSV)](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3) |
+| tj-actions/changed-files GitHub Action compromise | 2025-03-15 | activity across 2 calendar days | [GitHub Advisory Database (via OSV)](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3) |
 
 ### AI chats or session logs exposed (3 of 19)
 
@@ -130,7 +130,7 @@ A credential stayed valid after the project or use it was made for had ended, or
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
 | Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain | 2026-11-10 | activity across 2 calendar days, detected after 3 days, contained after 3 days | [Barracuda](https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion) |
-| Cloudflare intrusion using credentials missed in rotation | 2024-02-01 | activity across 4 calendar days | [Cloudflare](https://blog.cloudflare.com/thanksgiving-2023-security-incident/) |
+| Cloudflare intrusion using credentials missed in rotation | 2024-02-01 | used 27 days after exposure, activity across 11 calendar days, detected after 9 days, contained after 10 days | [Cloudflare](https://blog.cloudflare.com/thanksgiving-2023-security-incident/) |
 
 ### Secrets printed in build output (2 of 19)
 
@@ -145,7 +145,7 @@ Secrets were written into CI job logs or build artifacts where others could read
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
 | Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain | 2026-11-10 | activity across 2 calendar days, detected after 3 days, contained after 3 days | [Barracuda](https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion) |
-| tj-actions/changed-files GitHub Action compromise | 2025-03-15 | Not stated | [GitHub Advisory Database (via OSV)](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3) |
+| tj-actions/changed-files GitHub Action compromise | 2025-03-15 | activity across 2 calendar days | [GitHub Advisory Database (via OSV)](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3) |
 
 ### A dev credential worked in production (1 of 19)
 
@@ -158,7 +158,7 @@ A weak or development credential was also valid in a production or internal syst
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
-| WorkOS internal sales tool accessed by an AI agent using a weak dev credential | 2026-10-30 | detected after 5 days | [WorkOS](https://workos.com/security/bulletins/october-30th-2026-data-security-incident), [WorkOS](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) |
+| WorkOS internal sales tool accessed by an AI agent using a weak dev credential | 2026-10-30 | detected after 5 days, contained after 5 days | [WorkOS](https://workos.com/security/bulletins/october-30th-2026-data-security-incident), [WorkOS](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) |
 
 ### AI tool settings changed to run attacker code (1 of 19)
 
@@ -185,7 +185,7 @@ Credentials exposed in an earlier breach at another company were not all rotated
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
-| Cloudflare intrusion using credentials missed in rotation | 2024-02-01 | activity across 4 calendar days | [Cloudflare](https://blog.cloudflare.com/thanksgiving-2023-security-incident/) |
+| Cloudflare intrusion using credentials missed in rotation | 2024-02-01 | used 27 days after exposure, activity across 11 calendar days, detected after 9 days, contained after 10 days | [Cloudflare](https://blog.cloudflare.com/thanksgiving-2023-security-incident/) |
 
 ### Secrets stored in business apps (1 of 19)
 
