@@ -447,12 +447,12 @@ export const vendors: Vendor[] = [
     formerNames: [],
     website: "https://www.akeyless.io/",
     positioning:
-      "Secrets management and machine-credential vendor. Shortlist it against Vault for issuance. Do not assume NHI governance parity.",
-    primaryCategoryIds: ["secrets-management"],
-    adjacentCategoryIds: ["nhi"],
-    identityScopes: ["nhi"],
+      "Secrets management and machine access platform. On 2 Dec 2026 Akeyless announced Identity & Secrets Intelligence (ISI) for discovering identities, secrets and certificates and prioritizing risk through policies and a security graph. Separate issuance, discovery and agent runtime products when evaluating the platform.",
+    primaryCategoryIds: ["secrets-management", "nhi"],
+    adjacentCategoryIds: ["secrets-detection", "agent-identity", "agentic-runtime"],
+    identityScopes: ["nhi", "agent"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Is the evaluation vault replacement, or machine-identity governance?"],
+    openQuestions: ["Which ISI, secrets management and runtime controls are licensed and deployed? How are code credentials validated and how is access actually enforced?"],
   }),
   vendor({
     id: "amazon-web-services",
@@ -1530,6 +1530,21 @@ export const products: Product[] = [
     useCaseIds: ["uc-vault", "uc-nhi"],
   }),
   product({
+    id: "akeyless-isi",
+    slug: "akeyless-isi",
+    vendorId: "akeyless",
+    name: "Akeyless Identity & Secrets Intelligence",
+    positioning: "Discovery of identities, secrets and certificates, built-in risk policies, relationship graph and remediation guidance across connected environments. Distinct from credential issuance and the existing GitHub scanner.",
+    primaryCategoryIds: ["nhi"],
+    adjacentCategoryIds: ["secrets-detection", "secrets-management", "ciem"],
+    deployment: ["unknown"],
+    identityScopes: ["nhi"],
+    availability: "generally_available",
+    availabilityNote: "Vendor announced GA on 2 Dec 2026; documentation requires ISI entitlement and appropriate administrative permission. Edition, region and full connector coverage not verified.",
+    officialUrl: "https://docs.akeyless.io/docs/identity-and-secrets-intelligence",
+    useCaseIds: ["uc-nhi"],
+  }),
+  product({
     id: "aws-security-hub",
     slug: "aws-security-hub",
     vendorId: "amazon-web-services",
@@ -1867,6 +1882,15 @@ export const products: Product[] = [
 ];
 
 export const events: CatalogEvent[] = [
+  {
+    id: "evt-akeyless-isi-ga-20261202",
+    vendorId: "akeyless",
+    date: "2026-12-02",
+    kind: "launch",
+    title: "Akeyless announces Identity & Secrets Intelligence GA",
+    summary: "Vendor describes connected-source identity, secret and certificate discovery, policy-based risk assessment, graph context and remediation guidance. GA is vendor-reported; edition and enforcement coverage not independently verified.",
+    sourceId: "src-akeyless-isi-ga-20261202",
+  },
   {
     id: "evt-gitguardian-saas-20261125", vendorId: "gitguardian", date: "2026-11-25", kind: "availability_note",
     title: "GitGuardian extends NHI Governance to every SaaS plan",
