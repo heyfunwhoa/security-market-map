@@ -10,7 +10,7 @@ One record per framework, linked to seats, segments, product categories and NIST
 - Wording comes from primary sources. Current status and deadlines live in the Account Workshop seller reference, which changes faster.
 - ISO and PCI texts are copyrighted; this registry paraphrases and cites.
 
-## Laws and regulations (20)
+## Laws and regulations (22)
 
 ### CMMC — `cmmc`
 
@@ -272,6 +272,32 @@ NAIC Insurance Data Security Model Law (#668). National Association of Insurance
 - **Related:** `nydfs-500`, `glba-safeguards`
 - **Sources:** [National Association of Insurance Commissioners](https://content.naic.org/sites/default/files/model-law-668.pdf), [National Association of Insurance Commissioners](https://content.naic.org/sites/default/files/committee_related_documents/cmte_legislative_liaison_brief_data_security_model_law.pdf)
 
+### FCC CPNI rules — `fcc-cpni`
+
+FCC CPNI rules (47 CFR 64, Subpart U). Federal Communications Commission; United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Telecommunications carriers and interconnected VoIP providers.
+- **Who carries it:** Identity security lead (responsible: Customer authentication before disclosure (64.2010)); Help desk / support lead (responsible: Care and store verification); Legal / general counsel (accountable)
+- **CSF 2.0 Categories:** PR.AA, PR.DS, DE.CM
+- **Product categories:** `ciam`, `workforce-identity`
+- **ICP segments:** `telecom-cpni`
+- **Related:** —
+- **Sources:** [U.S. Government Publishing Office (eCFR)](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-U/section-64.2010)
+
+### AWIA 1433 — `awia-1433`
+
+America's Water Infrastructure Act Section 1433 (42 U.S.C. 300i-2). U.S. Congress (administered by EPA); United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Community water systems; the risk and resilience assessment applies above 3,300 people served.
+- **Who carries it:** COO / operations leader (accountable: Utility operations leadership); OT / ICS security (responsible); IT operations / systems administrator (responsible)
+- **CSF 2.0 Categories:** ID.RA, RS.MA, RC.RP
+- **Product categories:** `ot-security`, `cyber-recovery`
+- **ICP segments:** `water-awia-1433`
+- **Related:** —
+- **Sources:** [Office of the Law Revision Counsel, U.S. House of Representatives](https://uscode.house.gov/us/usc/t42/s300i-2/)
+
 ## Government programs (6)
 
 ### NIST 800-53 — `nist-800-53`
@@ -335,7 +361,7 @@ TSA pipeline and rail cybersecurity security directives. Transportation Security
 - **Who carries it:** OT / ICS security (responsible); CISO / VP of security (accountable); Network security (responsible: IT/OT segmentation)
 - **CSF 2.0 Categories:** PR.IR, PR.AA, DE.CM, RS.CO
 - **Product categories:** `ot-security`, `microsegmentation`, `dfir-collection`
-- **ICP segments:** —
+- **ICP segments:** `transportation-tsa`
 - **Related:** `circia`, `nerc-cip`
 - **Sources:** [Transportation Security Administration](https://www.tsa.gov/sd-and-ea)
 
@@ -943,18 +969,18 @@ Agent2Agent (A2A) Protocol. The Linux Foundation; International; 1.0.0.
 | GV.OV Oversight | SOC 2, FedRAMP, CMMC, SEC cyber rules, NYDFS Part 500, DORA, NIS2, NIST AI RMF, UK Cyber Security and Resilience Bill, CCPA cybersecurity audits |
 | GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline, EU CRA, FDA 524B, UNECE R155, UK Cyber Security and Resilience Bill, SEC Reg S-P, NIST SSDF, CSA CCM, NIST SSDF AI, CSA AICM, NAIC #668 |
 | ID.AM Asset Management | CIS Controls, NERC CIP, ISA/IEC 62443, OWASP NHI Top 10, FDA 524B, OWASP MCP Top 10 |
-| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF, OWASP AITG, NIST AI 600-1, NIST AI 100-2, NIST Cyber AI Profile, OWASP AI Exchange, OWASP AIVSS, CSA MAESTRO, ISO 27090, ISO 23894, NAIC #668 |
+| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF, OWASP AITG, NIST AI 600-1, NIST AI 100-2, NIST Cyber AI Profile, OWASP AI Exchange, OWASP AIVSS, CSA MAESTRO, ISO 27090, ISO 23894, NAIC #668, AWIA 1433 |
 | ID.IM Improvement | ISO 27001, ISO 42001, OWASP AITG |
-| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF, OWASP ASVS, OWASP AISVS, OWASP MCP Top 10, NIST 800-63, NIST 800-207A, NIST IR 8587, ISO 24760, EUDIW certification, 21 CFR Part 11, IETF WIMSE, RFC 8693, OAuth Txn-Tokens, MCP authorization, SPIFFE, A2A |
+| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF, OWASP ASVS, OWASP AISVS, OWASP MCP Top 10, NIST 800-63, NIST 800-207A, NIST IR 8587, ISO 24760, EUDIW certification, 21 CFR Part 11, FCC CPNI rules, IETF WIMSE, RFC 8693, OAuth Txn-Tokens, MCP authorization, SPIFFE, A2A |
 | PR.AT Awareness and Training | NIST 800-171 |
-| PR.DS Data Security | ISO 27001, SOC 2, NIST 800-53, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, GDPR, SEC Reg S-P, CCPA cybersecurity audits, CSA CCM, HITRUST CSF, 21 CFR Part 11 |
+| PR.DS Data Security | ISO 27001, SOC 2, NIST 800-53, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, GDPR, SEC Reg S-P, CCPA cybersecurity audits, CSA CCM, HITRUST CSF, 21 CFR Part 11, FCC CPNI rules |
 | PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM, OWASP ASVS, OWASP AISVS, OWASP ACS, NIST SSDF AI, NIST Cyber AI Profile, OWASP AI Exchange, CSA AICM, ISO 27090, ENISA FAICP, 21 CFR Part 11, A2A |
 | PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA, TSA security directives, NIST 800-207, NIST 800-207A |
-| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF, OWASP ACS, NIST IR 8587, ISO 27090 |
+| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF, OWASP ACS, NIST IR 8587, ISO 27090, FCC CPNI rules |
 | DE.AE Adverse Event Analysis | — |
-| RS.MA Incident Management | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, HIPAA Security Rule, GLBA Safeguards Rule, CIRCIA, SEC Reg S-P |
+| RS.MA Incident Management | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, HIPAA Security Rule, GLBA Safeguards Rule, CIRCIA, SEC Reg S-P, AWIA 1433 |
 | RS.AN Incident Analysis | — |
 | RS.CO Incident Response Reporting and Communication | SEC cyber rules, NYDFS Part 500, DORA, NIS2, GDPR, EU CRA, CIRCIA, UK Cyber Security and Resilience Bill, SEC Reg S-P, TSA security directives, NAIC #668 |
 | RS.MI Incident Mitigation | — |
-| RC.RP Incident Recovery Plan Execution | DORA |
+| RC.RP Incident Recovery Plan Execution | DORA, AWIA 1433 |
 | RC.CO Incident Recovery Communication | — |
