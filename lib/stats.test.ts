@@ -39,6 +39,15 @@ describe("key numbers", () => {
     for (const stat of stats) expect(stat.year, `${stat.id} (${stat.year}) is out of date`).toBeGreaterThanOrEqual(oldestKept);
   });
 
+  it("records a check date for every checked stat, and none for unchecked ones", () => {
+    for (const stat of stats) {
+      const { status, checkedAt, note } = stat.verification;
+      if (status === "unverified") expect(checkedAt, stat.id).toBeNull();
+      else expect(checkedAt, stat.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (status === "disputed" || status === "partially_verified") expect(note, `${stat.id}: say why`).toBeTruthy();
+    }
+  });
+
   it("only tags seats and categories that exist", () => {
     const categoryIds = new Set(catalog.categories.map((category) => category.id));
     for (const stat of stats) {

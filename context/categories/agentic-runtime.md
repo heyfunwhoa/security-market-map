@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 77
+vendors: 78
 ---
 
 # Agentic runtime enforcement
@@ -54,6 +54,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - CodeIntegrity: Founded May 2024 near Seattle by Steven Jung (CEO) and Abi Raghuram (CTO, ex-Truveta); now San Francisco. Deterministic runtime control layer that limits which systems and data an agent can reach. The Economist cited its sub-four-hour compromise of Notion's AI features. $5M seed led by Syn Ventures, $5.25M total; piloting with regulated companies.
 - Zenity: Zenity markets an AI agent security and governance platform: agent inventory, posture management, runtime boundaries and detection across SaaS, cloud and endpoint agents.
 - Straiker: Straiker markets agent security in three products: Discover AI (inventory and posture), Ascend AI (adversarial testing) and Defend AI (runtime protection).
+- Dash Security: Dash helps security teams see which AI agents and tools employees use, investigate what happened in a session and set rules for actions the agents can take.
 - Tenet Security: Company founded in Tel Aviv and now US-based that uses a lightweight runtime sensor watching operating system behavior, network and API calls and agent reasoning to predict and block dangerous agent actions before they run.
 - Tego AI: Israeli company founded July 2025 that calls its product a runtime layer for governing AI agents: it maps sanctioned and shadow agents, builds a purpose profile for each one, and limits each agent's access to the task at hand, blocking a step that drifts before it runs.
 - Autonomous Security: New York company founded in 2025 as MCPTotal and renamed Autonomous Security. Native endpoint agent for macOS, Windows and Linux (one-command or MDM install) inventories AI agents, skills, plugins and MCP servers and blocks dangerous commands before they run where the agent exposes hooks; also a browser extension, MCP gateway with sandboxed hosted MCP servers and a token vault, and AI SaaS compliance-API connectors.

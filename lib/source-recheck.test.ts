@@ -18,6 +18,8 @@ describe("weekly source recheck", () => {
   it("pulls the cited figures out of an excerpt", () => {
     expect(extractFigures(source().excerpt)).toEqual(expect.arrayContaining(["78%", "543,699", "29 million", "$4.9 million"]));
     expect(extractFigures("Describes certificate management as a program.")).toEqual([]);
+    expect(extractFigures("Free plan at $0, Pro at $249 a month, $1,200 a year.")).toEqual(expect.arrayContaining(["$0", "$249", "$1,200"]));
+    expect(extractFigures("Free plan at $0, Pro at $249 a month.")).not.toContain("$0,");
   });
 
   it("reads visible text and finds figures with or without spaces", () => {
@@ -32,6 +34,7 @@ describe("weekly source recheck", () => {
     expect(classifyStatus(410)).toBe("broken");
     expect(classifyStatus(403)).toBe("unchecked");
     expect(classifyStatus(429)).toBe("unchecked");
+    expect(classifyStatus(405)).toBe("unchecked");
     expect(classifyStatus(502)).toBe("unchecked");
   });
 

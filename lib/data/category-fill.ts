@@ -744,7 +744,7 @@ export const categoryFillVendors: Vendor[] = [
     "name": "Torq",
     "formerNames": [],
     "website": "https://torq.io/",
-    "positioning": "Torq describes an AI SOC platform built on its Hyperautomation workflow engine, with AI agents for triage, investigation and response.",
+    "positioning": "Torq describes an AI SOC platform built on its Hyperautomation workflow engine, with AI agents for triage, investigation and response. Acquired Jit in May 2026 and is building Jit's context graph into the platform.",
     "primaryCategoryIds": [
       "soar"
     ],
@@ -756,7 +756,8 @@ export const categoryFillVendors: Vendor[] = [
     ],
     "verificationStatus": "research_candidate",
     "openQuestions": [
-      "Torq markets itself as replacing legacy SOAR; confirm whether the buyer budgets it as SOAR or AI SOC."
+      "Torq markets itself as replacing legacy SOAR; confirm whether the buyer budgets it as SOAR or AI SOC.",
+      "Does the Jit acquisition bring any AppSec scanning into Torq, or only the context graph? Torq's post covers only the graph."
     ]
   },
   {
@@ -1235,7 +1236,7 @@ export const categoryFillProducts: Product[] = [
     ],
     "availability": "generally_available",
     "availabilityNote": "Editions and deployment models not verified here.",
-    "officialUrl": "https://docs.tenzir.com/overview",
+    "officialUrl": "https://tenzir.com/docs/",
     "useCaseIds": []
   },
   {
@@ -1596,7 +1597,7 @@ export const categoryFillProducts: Product[] = [
     ],
     "availability": "generally_available",
     "availabilityNote": "Local scanning runs as a Docker container in CI/CD; packaging under Prisma AIRS should be confirmed.",
-    "officialUrl": "https://protectai.com/blog/guardian-local-scanning",
+    "officialUrl": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
     "useCaseIds": []
   }
 ,{
@@ -2116,15 +2117,15 @@ export const categoryFillSources: Source[] = [
   },
   {
     "id": "src-fill-tenzir-platform",
-    "title": "Tenzir documentation — overview",
-    "url": "https://docs.tenzir.com/overview",
-    "canonicalUrl": "https://docs.tenzir.com/overview",
+    "title": "Tenzir documentation — home",
+    "url": "https://tenzir.com/docs/",
+    "canonicalUrl": "https://tenzir.com/docs/",
     "publisher": "Tenzir",
     "sourceType": "official_docs",
     "publishedAt": null,
     "retrievedAt": "2026-11-09",
     "volatility": "fast",
-    "excerpt": "Tenzir documents its product as a data pipeline engine for security teams to collect, parse, normalize, aggregate, store, query and route security telemetry."
+    "excerpt": "Tenzir documents its product as the data pipeline engine for security teams, with pipelines that collect, parse, shape, map to OCSF, enrich, detect, store, search and route telemetry."
   },
   {
     "id": "src-fill-databahn-platform",
@@ -2296,9 +2297,9 @@ export const categoryFillSources: Source[] = [
   },
   {
     "id": "src-fill-protect-ai-guardian",
-    "title": "Protect AI — Guardian Local Scanning",
-    "url": "https://protectai.com/blog/guardian-local-scanning",
-    "canonicalUrl": "https://protectai.com/blog/guardian-local-scanning",
+    "title": "Protect AI — Guardian Local Scanning (archived copy; original page removed)",
+    "url": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
+    "canonicalUrl": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
     "publisher": "Protect AI (Palo Alto Networks)",
     "sourceType": "vendor_marketing",
     "publishedAt": "2025-04-23",
@@ -3051,13 +3052,13 @@ export const categoryFillClaims: Claim[] = [
   },
   {
     "id": "claim-fill-tenzir-platform",
-    "statement": "Tenzir documents its product as a data pipeline engine for security teams to collect, parse, normalize, aggregate, store, query and route security telemetry.",
+    "statement": "Tenzir documents its product as a data pipeline engine for security teams that collects, parses, maps to OCSF, enriches, stores, searches and routes security telemetry.",
     "subjectType": "product",
     "subjectId": "tenzir-platform",
     "capabilityId": null,
     "polarity": "asserts",
     "sourceId": "src-fill-tenzir-platform",
-    "sourceUrl": "https://docs.tenzir.com/overview",
+    "sourceUrl": "https://tenzir.com/docs/",
     "sourceType": "official_docs",
     "publishedAt": null,
     "observedAt": "2026-11-09",
@@ -3357,7 +3358,7 @@ export const categoryFillClaims: Claim[] = [
     "capabilityId": null,
     "polarity": "asserts",
     "sourceId": "src-fill-protect-ai-guardian",
-    "sourceUrl": "https://protectai.com/blog/guardian-local-scanning",
+    "sourceUrl": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
     "sourceType": "vendor_marketing",
     "publishedAt": "2025-04-23",
     "observedAt": "2026-11-09",

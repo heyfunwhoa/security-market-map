@@ -36,7 +36,8 @@ export type Row = {
   textChecked: boolean;
 };
 
-const BLOCKED = new Set([401, 403, 429, 503]);
+// 405 Method Not Allowed is what several bot-protected sites send to an automated request; it rarely means the page is gone.
+const BLOCKED = new Set([401, 403, 405, 429, 503]);
 const BROKEN = new Set([404, 410]);
 
 export function classifyStatus(status: number): "ok" | "broken" | "unchecked" {
@@ -50,7 +51,7 @@ export function classifyStatus(status: number): "ok" | "broken" | "unchecked" {
 export function extractFigures(excerpt: string): string[] {
   const patterns = [
     /\d+(?:\.\d+)?\s?%/g,
-    /\$\s?\d[\d,]*(?:\.\d+)?\s?(?:million|billion|trillion|[MBK])?\b/gi,
+    /\$\s?\d{1,3}(?:,\d{3})+(?:\.\d+)?\s?(?:million|billion|trillion|[MBK])?\b|\$\s?\d+(?:\.\d+)?\s?(?:million|billion|trillion|[MBK])?\b/gi,
     /\b\d{1,3}(?:,\d{3})+\b/g,
     /\b\d+(?:\.\d+)?\s?(?:million|billion|trillion)\b/gi,
   ];

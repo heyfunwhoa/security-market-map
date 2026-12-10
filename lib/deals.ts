@@ -54,8 +54,13 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "dragos-runzero", acquirer: "Dragos", acquirerVendorId: "dragos", target: "runZero", targetVendorId: "runzero", closedEventId: "evt-dragos-runzero-close" },
   { id: "okta-permiso", acquirer: "Okta", acquirerVendorId: "okta", target: "Permiso", targetVendorId: "permiso", announcedEventId: "evt-okta-permiso-intent", closedEventId: "evt-okta-permiso-close" },
   { id: "sailpoint-entro", acquirer: "SailPoint", acquirerVendorId: "sailpoint", target: "Entro", targetVendorId: "entro", announcedEventId: "evt-entro-intent", closedEventId: "evt-entro-close" },
+  // Torq announced Jit as already acquired, so the one event is the close. Price undisclosed.
+  { id: "torq-jit", acquirer: "Torq", acquirerVendorId: "torq", target: "Jit", targetVendorId: "jit", closedEventId: "evt-vf-torq-jit" },
   { id: "silverfort-fabrix", acquirer: "Silverfort", acquirerVendorId: "silverfort", target: "Fabrix Security", announcedEventId: "evt-vf-silverfort-fabrix", closeNotStated: true },
   { id: "panw-koi", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Koi", announcedEventId: "evt-ae-koi-intent", closedEventId: "evt-ae-koi-close" },
+  { id: "chkp-lakera", acquirer: "Check Point", target: "Lakera", targetVendorId: "lakera", announcedEventId: "evt-ae-chkp-lakera-agree", closedEventId: "evt-ae-chkp-lakera-close", value: { amount: "About $190M", detail: "Net cash consideration, per Check Point's Q4 2025 results", sourceId: "src-ae-chkp-q4-2025" } },
+  { id: "chkp-cyata", acquirer: "Check Point", target: "Cyata", targetVendorId: "cyata", announcedEventId: "evt-ae-chkp-cyata", closeNotStated: true },
+  { id: "crowdstrike-dreadnode", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Dreadnode", announcedEventId: "evt-ae-crwd-dreadnode", closeNotStated: true },
   { id: "s1-prompt-security", acquirer: "SentinelOne", acquirerVendorId: "sentinelone", target: "Prompt Security", targetProductId: "sentinelone-prompt-security", announcedEventId: "evt-s1-prompt-agree", closeNotStated: true },
   { id: "panw-protect-ai", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Protect AI", targetProductId: "protect-ai-guardian", announcedEventId: "evt-panw-protect-ai-agree", closedEventId: "evt-panw-protect-ai-close" },
   { id: "menlo-votiro", acquirer: "Menlo Security", acquirerVendorId: "menlo-security", target: "Votiro", targetProductId: "votiro-cdr", announcedEventId: "evt-menlo-votiro", closeNotStated: true },
