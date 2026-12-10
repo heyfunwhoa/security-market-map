@@ -3426,4 +3426,88 @@ export const sources: Source[] = [
     excerpt:
       "Bitsight's own blog links to a Bitsight financial quantification product for enterprise cyber risk and describes translating technical risk into business risk measures.",
   },
+  {
+    "id": "src-akeyless-isi-ga-20261202",
+    "title": "Akeyless announces general availability of Identity & Secrets Intelligence",
+    "url": "https://www.akeyless.io/press-release/akeyless-announces-general-availability-of-identity-secrets-intelligence-to-unify-identity-risk-discovery-and-remediation/",
+    "canonicalUrl": "https://www.akeyless.io/press-release/akeyless-announces-general-availability-of-identity-secrets-intelligence-to-unify-identity-risk-discovery-and-remediation/",
+    "publisher": "Akeyless",
+    "sourceType": "press_release",
+    "publishedAt": "2026-12-02",
+    "retrievedAt": "2026-12-08",
+    "volatility": "fast",
+    "excerpt": "Announces general availability of ISI, covering identity and credential discovery, graph-based risk assessment and remediation assistance."
+  },
+  {
+    "id": "src-akeyless-isi-docs",
+    "title": "Akeyless docs: Identity & Secrets Intelligence",
+    "url": "https://docs.akeyless.io/docs/identity-and-secrets-intelligence",
+    "canonicalUrl": "https://docs.akeyless.io/docs/identity-and-secrets-intelligence",
+    "publisher": "Akeyless",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-08",
+    "volatility": "fast",
+    "excerpt": "Connected environment discovery, security policies, inventory and graph-based investigation; feature entitlement and administrative permission required."
+  },
+  {
+    "id": "src-akeyless-isi-secret-policies",
+    "title": "Akeyless docs: Secret Policies",
+    "url": "https://docs.akeyless.io/docs/secret-policies",
+    "canonicalUrl": "https://docs.akeyless.io/docs/secret-policies",
+    "publisher": "Akeyless",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-08",
+    "volatility": "fast",
+    "excerpt": "Code-secret policies distinguish working, revoked or rotated, and unvalidated findings for GitHub and GitLab."
+  },
+  {
+    "id": "src-aembit-blended-identity",
+    "title": "Aembit docs: Understanding Blended Identities",
+    "url": "https://docs.aembit.io/user-guide/access-policies/blended-identity/",
+    "canonicalUrl": "https://docs.aembit.io/user-guide/access-policies/blended-identity/",
+    "publisher": "Aembit",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-08",
+    "volatility": "fast",
+    "excerpt": "MCP authorization evaluates user and workload identity together; the gateway uses client-to-gateway and gateway-to-server policies."
+  },
+  {
+    "id": "src-keycard-enforcement-paths",
+    "title": "Keycard docs: What is Keycard",
+    "url": "https://docs.keycard.ai/guides/why-keycard/",
+    "canonicalUrl": "https://docs.keycard.ai/guides/why-keycard/",
+    "publisher": "Keycard",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-08",
+    "volatility": "fast",
+    "excerpt": "Describes policy and credential decisions with CLI, MCP Gateway or server SDK enforcement; gateway checks each tool call."
+  },
+  {
+    "id": "src-defakto-mint-mcp",
+    "title": "Defakto Mint docs: Call an MCP Server from a Workload",
+    "url": "https://d.defakto.security/mint/oauth/scenarios/oauth-call-mcp-server/",
+    "canonicalUrl": "https://d.defakto.security/mint/oauth/scenarios/oauth-call-mcp-server/",
+    "publisher": "Defakto",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-08",
+    "volatility": "fast",
+    "excerpt": "A workload exchanges a JWT-SVID for a short-lived OAuth access token for a compatible MCP server."
+  },
+  {
+    "id": "src-rfc8693-token-exchange",
+    "title": "RFC 8693: OAuth 2.0 Token Exchange",
+    "url": "https://www.rfc-editor.org/rfc/rfc8693.html",
+    "canonicalUrl": "https://www.rfc-editor.org/rfc/rfc8693.html",
+    "publisher": "IETF",
+    "sourceType": "standard",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-08",
+    "volatility": "stable",
+    "excerpt": "Defines token exchange through a security token service, including delegation and impersonation semantics. Published January 2020."
+  },
 ];

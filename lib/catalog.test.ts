@@ -28,6 +28,32 @@ describe("catalog integrity", () => {
     expect(catalogProblems(catalog)).toEqual([]);
   });
 
+  it("keeps standing-access research scoped to the right products, sources and categories", () => {
+    const isi = catalog.products.find((product) => product.id === "akeyless-isi");
+    expect(isi?.vendorId).toBe("akeyless");
+    expect(isi?.primaryCategoryIds).toContain("nhi");
+    expect(catalog.products.filter((product) => product.id === "akeyless-github-scanner")).toHaveLength(1);
+    expect(catalog.events.find((event) => event.id === "evt-akeyless-isi-ga-20261202")?.sourceId).toBe("src-akeyless-isi-ga-20261202");
+    for (const [product, capability] of [
+      ["akeyless-isi", "cap-nhi-inventory"],
+      ["aembit", "cap-agent-decision"],
+      ["keycard", "cap-agent-decision"],
+      ["defakto-platform", "cap-workload-federation"],
+    ]) {
+      expect(evidenceCell(catalog.claims, product, capability, catalog.asOf).status).toBe("evidenced");
+    }
+    expect(evidenceCell(catalog.claims, "akeyless-isi", "cap-secret-verification", catalog.asOf).status).toBe("unknown");
+    expect(evidenceCell(catalog.claims, "akeyless-github-scanner", "cap-secret-verification", catalog.asOf).status).toBe("unknown");
+    expect(evidenceCell(catalog.claims, "akeyless-isi", "cap-dynamic-secrets", catalog.asOf).status).toBe("unknown");
+    const termIds = new Set(catalog.glossary.map((term) => term.id));
+    for (const id of ["secretless-authentication", "provider-verification", "runtime-credential-observability", "zsp", "spiffe", "svid", "aidp", "obo", "token-exchange", "pdp", "pep"]) {
+      const term = catalog.glossary.find((item) => item.id === id);
+      expect(term).toBeDefined();
+      expect(term?.relatedTermIds.every((related) => termIds.has(related))).toBe(true);
+      if (term?.sourceId) expect(catalog.sources.some((source) => source.id === term.sourceId)).toBe(true);
+    }
+  });
+
   it("keeps the workstation shortlist attached to its product providers and scoped evidence", () => {
     const expected = {
       "limacharlie-binlib": "limacharlie",

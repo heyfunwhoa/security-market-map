@@ -58,6 +58,7 @@ export const EXTRA_ALIASES: AliasGroups = [
   ["bola", "customer can see another customer's invoice", "cross-tenant invoice access"],
   ["sast vs dast", "sast vs. dast", "sast and dast", "static vs dynamic testing"],
   ["pam", "privileged access management", "privileged access"],
+  ["wim", "wiam", "workload iam", "workload identity management", "workload identity and access management"],
   ["iga", "identity governance", "identity governance and administration"],
   ["cspm", "cloud security posture management"],
   ["cnapp", "cloud-native application protection platform"],

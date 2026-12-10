@@ -8,7 +8,7 @@ vendors: 67
 
 # Secrets detection and remediation
 
-Finding credentials in code, tickets, images, chat, and other places they should not be, then verifying whether they still work and getting them rotated. Detection does not issue the replacement credential.
+Finding credentials in code, tickets, images, chat and other locations, checking validity when supported, preventing exposure and routing rotation or revocation. A credential can be valid without observed runtime use. Detection is distinct from issuing the replacement credential.
 
 **Buyer question:** Where are live secrets exposed, and who has to revoke them?
 
