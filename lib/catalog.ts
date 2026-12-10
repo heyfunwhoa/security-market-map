@@ -355,6 +355,12 @@ import {
   endpointDirProductClaims,
 } from "./data/agentic-endpoint-directory-batch-2026-12";
 import {
+  aiSocMdrVendors,
+  aiSocMdrProducts,
+  aiSocMdrSources,
+  aiSocMdrClaims,
+} from "./data/ai-soc-mdr-intake-batch-2026-12";
+import {
   gapBatchVendors,
   gapBatchProducts,
   gapBatchSources,
@@ -497,6 +503,7 @@ function parseCatalog(): Catalog {
       ...agentGapProductClaims,
       ...endpointDirClaims,
       ...endpointDirProductClaims,
+      ...aiSocMdrClaims,
       ...gapBatchClaims,
       ...verificationClaims,
       ...productSplitClaims,
@@ -542,6 +549,7 @@ function parseCatalog(): Catalog {
           ...agentStartupVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
+          ...aiSocMdrVendors,
           ...gapBatchVendors,
           ...hushVendors,
           ...sacrIdentityGapVendors,
@@ -585,6 +593,7 @@ function parseCatalog(): Catalog {
         ...agentStartupProducts,
         ...agentGapProducts,
         ...endpointDirProducts,
+        ...aiSocMdrProducts,
         ...gapBatchProducts,
         ...productSplitProducts,
         ...ciamCandidateProducts,
@@ -696,6 +705,7 @@ function parseCatalog(): Catalog {
         ...agentStartupSources,
         ...agentGapSources,
         ...endpointDirSources,
+        ...aiSocMdrSources,
         ...gapBatchSources,
         ...verificationSources,
         ...productSplitSources,

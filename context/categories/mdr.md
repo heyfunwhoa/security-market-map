@@ -3,7 +3,7 @@ id: "mdr"
 type: "category"
 name: "Managed detection and response"
 layer: "core"
-vendors: 13
+vendors: 14
 ---
 
 # Managed detection and response
@@ -33,6 +33,7 @@ A provider watches alerts and responds under a contract. The technology may be t
 - Red Canary: Managed detection vendor on MDR shortlists. Capabilities unverified.
 - Secureworks: Managed detection and security-services incumbent. Confirm whether the conversation is MDR or consulting.
 - Daylight: AI-run managed detection and response: AI agents tailored to each customer handle routine monitoring, triage and investigation, with security engineers overseeing decisions. Extends MDR coverage to AI systems such as agents, MCP servers and LLM activity rather than selling a separate agent-control product.
+- TENEX.AI: TENEX.AI sells managed detection and response run by AI agents with named human analysts, delivered inside the customer's own Google Cloud SecOps or Microsoft Sentinel. It also sells SIEM engineering and a co-managed tier where the customer keeps the case queue.
 - Huntress: Managed EDR, identity threat detection, SIEM and awareness training for SMBs and the MSPs that serve them.
 
 ## Vendors (adjacent)
