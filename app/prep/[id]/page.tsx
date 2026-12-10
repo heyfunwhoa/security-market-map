@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageActions } from "@/components/page-actions";
 import { PrepPicker } from "@/components/prep-picker";
+import { SomethingOff } from "@/components/something-off";
 import { catalog, securityDomains, sourceById } from "@/lib/catalog";
 import { EVIDENCE_LABEL, humanize } from "@/lib/persona-labels";
 import { formatDate } from "@/lib/format";
@@ -239,6 +240,9 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
                 {domain.name}: {domain.categoryIds.length} categories, {productCount} products
               </Link>
             ) : null}
+            <span className="text-muted-foreground">
+              <SomethingOff label="Something off on this seat?" record={`seat:${id}`} />
+            </span>
           </p>
         </article>
       </div>
