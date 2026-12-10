@@ -170,8 +170,8 @@ export function EvidenceGraphExplorer({
                   <button type="button" onClick={() => other && setSelectedId(other.id)} className="block min-h-11 w-full rounded-xl border border-border bg-card p-3 text-left hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{predicateLabels[edge.predicate]}{edge.relationshipType ? ` · ${relationshipLabel(edge.relationshipType)}` : ""}</span>
-                      <StatusPill status={edge.evidenceBasis} />
-                      {edge.assertsProductCapability ? <StatusPill status="independently_verified" /> : null}
+                      <StatusPill status={edge.evidenceBasis} explain={false} />
+                      {edge.assertsProductCapability ? <StatusPill status="independently_verified" explain={false} /> : null}
                     </span>
                     <span className="mt-1 block text-sm">Other record: {other?.label ?? "Missing record"}</span>
                     <span className="mt-1 block text-sm text-muted-foreground">{edge.assertsProductCapability ? "Independently verified product capability." : "Does not assert a product capability."}</span>
@@ -233,7 +233,7 @@ function EvidencePanel({
             <li key={source.id}>
               <span className="block">{source.summary}</span>
               <span className="text-muted-foreground">Retrieved {formatDate(source.retrievedAt)}. Published {formatDate(source.publishedAt)}.</span>
-              {source.externalUrl ? <a className="mt-1 block text-primary underline underline-offset-4" href={source.externalUrl} rel="noreferrer">Open source</a> : null}
+              {source.externalUrl ? <a data-atlas-citation className="mt-1 block text-primary underline underline-offset-4" href={source.externalUrl} rel="noreferrer">Open source</a> : null}
             </li>
           ))}
         </ul>

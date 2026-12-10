@@ -4,8 +4,8 @@ type: "seat"
 name: "OT / ICS security"
 kind: "persona"
 function: "security"
-sourcedPains: 1
-pains: 2
+sourcedPains: 2
+pains: 3
 ---
 
 # OT / ICS security
@@ -30,6 +30,7 @@ Secure plants, lines, and control systems where availability and safety come fir
 
 ## Pains
 
+- Ransomware keeps reaching industrial operations and disrupting production — sourced ([Dragos](https://dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review))
 - Can't patch or scan without risking downtime — hypothesis
 - No complete asset inventory for plants and control systems — practitioner published ([ISA Global Cybersecurity Alliance](https://gca.isa.org/blog/isa-iec-62443-cited-in-cisa-ot-cybersecurity-guidance))
 
@@ -45,7 +46,7 @@ Secure plants, lines, and control systems where availability and safety come fir
 
 ## Buying triggers
 
-_None recorded._
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted. — sourced ([SecurityBrief](https://securitybrief.co.uk/story/uk-firms-face-rising-ransomware-costs-but-recover-faster); [Dragos](https://dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review))
 
 ## Not a fit when
 

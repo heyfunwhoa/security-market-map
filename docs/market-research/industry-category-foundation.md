@@ -4,6 +4,8 @@
 
 ## Expanded research and explanation system
 
+- [Reducing standing access](standing-access-reduction-foundation.md): vendor-neutral terminology, eight existing category boundaries, technical evaluation and source-linked alternatives.
+
 - [Current-state audit](category-audit-2026-11-06.md): all 77 categories, evidence counts, source gaps and implementation priorities.
 - [Adjacent category guide](adjacent-category-guide.md): 12 worked explanations spanning identity, AppSec, cloud, data, network, exposure, governance, supply chain, AI, recovery, OT and validation.
 - [Category explanation system](../product/category-explanation-system.md): a consistent orientation, workflow and evaluation structure with scoped source references.

@@ -190,7 +190,7 @@ describe("product research pages", () => {
     expect(html).toContain("detection mode");
     expect(html).toContain("Company, customers and news");
     expect(html).toContain("Bay launches from stealth");
-    expect(html).toContain("No sourced pricing recorded.");
+    expect(html).toContain("prices Bay Endpoint at $24,000 for 100 endpoints");
     expect(html).toContain("What the vendor says");
     expect(html).toContain("What analysts say");
     expect(html).toContain("Press and third parties");
@@ -198,8 +198,34 @@ describe("product research pages", () => {
     expect(anchorIds(html).every((id) => html.includes(`id="${id}"`))).toBe(true);
     expect(unknownControlBoundaries("bay-platform", catalog.asOf)).toEqual([
       "Coverage for AI tools without hooks",
-      "Agent action audit trail",
     ]);
+  });
+
+  it("links the seven workflow comparisons from Bay to profiles with matching product evidence", async () => {
+    const bay = await pageHtml("bay-platform");
+    const sources = {
+      "geordie-platform": "src-peer-geordie-beam",
+      "neo-platform": "src-peer-neo-node",
+      "noma-platform": "src-peer-noma-runtime",
+      "zenity-platform": "src-peer-zenity-copilot",
+      "crowdstrike-falcon-guardian": "src-peer-guardian-platform",
+      "palo-alto-koi": "src-peer-cortex-packaging",
+      "sentinelone-prompt-security": "src-peer-prompt-agentcore",
+    };
+    for (const [slug, sourceId] of Object.entries(sources)) {
+      const product = catalog.products.find((item) => item.slug === slug)!;
+      const source = catalog.sources.find((item) => item.id === sourceId)!;
+      const html = await pageHtml(slug);
+      expect(bay).toContain(`href="/products/${slug}"`);
+      expect(product.useCaseIds).toContain("uc-agentic-endpoint");
+      expect(html).toContain(`href="/vendors/${product.vendorId}"`);
+      expect(html).toContain(`href="${source.url}"`);
+      expect(html).toContain('href="/categories/agentic-runtime"');
+      expect(anchorIds(html).every((id) => html.includes(`id="${id}"`))).toBe(true);
+    }
+    const prompt = await pageHtml("sentinelone-prompt-security");
+    expect(prompt).toContain('href="/vendors/sentinelone#product-sentinelone-singularity-adr"');
+    expect(catalog.products.find((item) => item.id === "sentinelone-singularity-adr")?.availability).toBe("limited");
   });
 
   it("renders Island, Koi and Falcon Guardian as source-based agentic endpoint profiles", async () => {

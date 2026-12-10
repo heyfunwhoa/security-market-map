@@ -128,6 +128,14 @@ export const useCaseSeats: UseCaseSeatsInput[] = [
  * catalog `buyerOwner` text; applied to persona `categoryIds` so they show in the buyer filter.
  */
 export const orphanCategoryOwners: Record<string, string[]> = {
+  // Dec 2026 category additions.
+  "certificate-lifecycle": ["platform-security", "identity-security"],
+  "fraud-ato": ["identity-security", "appsec"],
+  "mobile-threat-defense": ["it-security"],
+  "dns-security": ["network-security"],
+  "ddos-protection": ["network-security"],
+  "cyber-risk-quantification": ["grc-owner", "ciso"],
+  "pqc-readiness": ["security-architect", "data-security"],
   // KRU-398 pilot: first categories outside the cybersecurity family.
   ...observabilityCategoryOwners,
   "agentic-runtime": ["identity-security", "ai-owner"],
@@ -136,6 +144,7 @@ export const orphanCategoryOwners: Record<string, string[]> = {
   "database-security": ["data-security"],
   "endpoint-control": ["it-security"],
   "app-runtime": ["appsec"],
+  "mobile-app-security": ["appsec"],
   "client-side-web-security": ["appsec"],
   "enterprise-browser": ["it-security", "saas-security"],
   "detection-engineering": ["detection-engineer"],

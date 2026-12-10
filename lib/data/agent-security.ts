@@ -8,6 +8,29 @@ const CHECKED = "2026-11-23";
 
 export const agentSecurityVendors: Vendor[] = [
   {
+    "id": "sondera",
+    "slug": "sondera",
+    "name": "Sondera",
+    "formerNames": [],
+    "website": "https://www.sondera.ai/",
+    "positioning": "Policy enforcement for AI agents using a Cedar-based harness and coding-agent hooks. Documented decisions occur around agent execution rather than relying on model instructions alone.",
+    "primaryCategoryIds": [
+      "agentic-runtime"
+    ],
+    "adjacentCategoryIds": [
+      "ai-coding-assistant-security"
+    ],
+    "identityScopes": [
+      "agent"
+    ],
+    "verificationStatus": "research_candidate",
+    "openQuestions": [
+      "Which commercial platform editions, prices and enterprise deployment options are available?",
+      "Which action paths remain outside the configured framework or hook adapter, and how are policy failures handled for each?",
+      "Funding, headcount, named customer outcomes and independent effectiveness testing are not established in the reviewed technical sources."
+    ]
+  },
+  {
     id: "zenity",
     slug: "zenity",
     name: "Zenity",
@@ -61,6 +84,54 @@ export const agentSecurityVendors: Vendor[] = [
 ];
 
 export const agentSecurityProducts: Product[] = [
+  {
+    "id": "sondera-harness",
+    "slug": "sondera-harness",
+    "vendorId": "sondera",
+    "name": "Sondera Harness",
+    "positioning": "Cedar policy evaluation at agent lifecycle, model and tool boundaries, with local and remote harness options described in the documentation.",
+    "primaryCategoryIds": [
+      "agentic-runtime"
+    ],
+    "adjacentCategoryIds": [],
+    "deployment": [
+      "open_source",
+      "self_hosted"
+    ],
+    "identityScopes": [
+      "agent"
+    ],
+    "availability": "unknown",
+    "availabilityNote": "Public installation documentation exists for the open-source Python harness. Commercial platform availability and entitlements are not established.",
+    "officialUrl": "https://docs.sondera.ai/",
+    "useCaseIds": []
+  },
+  {
+    "id": "sondera-coding-agent-hooks",
+    "slug": "sondera-coding-agent-hooks",
+    "vendorId": "sondera",
+    "name": "Sondera Coding Agent Hooks",
+    "positioning": "Open-source coding-agent reference monitor using hook adapters, Cedar policies and signature checks. Enforcement behavior varies by adapter and event.",
+    "primaryCategoryIds": [
+      "ai-coding-assistant-security"
+    ],
+    "adjacentCategoryIds": [
+      "agentic-runtime"
+    ],
+    "deployment": [
+      "open_source",
+      "self_hosted"
+    ],
+    "identityScopes": [
+      "agent"
+    ],
+    "availability": "unknown",
+    "availabilityNote": "Public source and installation instructions are documented; exact supported release and commercial support terms remain to be evaluated.",
+    "officialUrl": "https://github.com/sondera-ai/sondera-coding-agent-hooks",
+    "useCaseIds": [
+      "uc-agentic-endpoint"
+    ]
+  },
   {
     id: "zenity-platform",
     slug: "zenity-platform",
@@ -117,18 +188,66 @@ export const agentSecurityProducts: Product[] = [
     positioning:
       "Discovers sanctioned and shadow GenAI use through a lightweight agent and browser extensions, captures prompts and responses, and applies policy to redact data or block risky prompts.",
     primaryCategoryIds: ["ai-data-security"],
-    adjacentCategoryIds: ["ai-application-security"],
+    adjacentCategoryIds: ["ai-application-security", "agentic-runtime"],
     deployment: ["saas"],
-    identityScopes: ["human"],
+    identityScopes: ["human", "agent"],
     availability: "generally_available",
     availabilityNote:
-      "Acquisition signed 5 Aug 2025; an SEC-filing summary says it closed in early Sep 2025. Current packaging inside Singularity was not checked.",
-    officialUrl: "https://www.sentinelone.com/blog/a-new-chapter-for-ai-and-cybersecurity-sentinelone-acquires-prompt-security/",
-    useCaseIds: [],
+      "Acquisition signed 5 Aug 2025; an SEC-filing summary says it closed in early Sep 2025. Prompt Security is also a guardrail provider for selected Amazon Bedrock AgentCore actions. Confirm entitlements separately from Singularity ADR.",
+    officialUrl: "https://www.sentinelone.com/platform/securing-ai-prompt/",
+    useCaseIds: ["uc-agentic-endpoint"],
   },
 ];
 
 export const agentSecuritySources: Source[] = [
+  {
+    "id": "src-sondera-harness-docs",
+    "title": "Sondera Harness documentation",
+    "url": "https://docs.sondera.ai/",
+    "canonicalUrl": "https://docs.sondera.ai/",
+    "publisher": "Sondera",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "The documentation describes local CedarPolicyHarness and remote SonderaRemoteHarness options, native framework middleware and policy decisions. Local harness does not persist trajectories."
+  },
+  {
+    "id": "src-sondera-policy-docs",
+    "title": "Sondera Harness: Policies",
+    "url": "https://docs.sondera.ai/concepts/policies/",
+    "canonicalUrl": "https://docs.sondera.ai/concepts/policies/",
+    "publisher": "Sondera",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "Policies use Cedar principal/action/resource and contextual conditions. Denials take precedence over permits; an escalation annotation can request approval."
+  },
+  {
+    "id": "src-sondera-stage-docs",
+    "title": "Sondera Harness: Stages",
+    "url": "https://docs.sondera.ai/concepts/stages/",
+    "canonicalUrl": "https://docs.sondera.ai/concepts/stages/",
+    "publisher": "Sondera",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "The documentation describes six interception stages around agent sessions, model calls and tool calls."
+  },
+  {
+    "id": "src-sondera-coding-hooks",
+    "title": "Sondera Coding Agent Hooks repository",
+    "url": "https://github.com/sondera-ai/sondera-coding-agent-hooks",
+    "canonicalUrl": "https://github.com/sondera-ai/sondera-coding-agent-hooks",
+    "publisher": "Sondera",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "README documents hook adapters, signature checks, Cedar evaluation, fail-closed enforcement hooks and an adapter-specific enforcement matrix. Optional LLM classifiers are probabilistic."
+  },
   {
     id: "src-agent-zenity-platform",
     title: "Zenity — AI Agent Security & Governance Platform",
@@ -241,6 +360,106 @@ function claim(
 const s = Object.fromEntries(agentSecuritySources.map((x) => [x.id, x])) as Record<string, Source>;
 
 export const agentSecurityClaims: Claim[] = [
+  {
+    "id": "claim-sondera-harness-local-remote",
+    "statement": "Sondera documents local policy evaluation and a remote platform harness; its local CedarPolicyHarness does not persist trajectory data.",
+    "subjectType": "product",
+    "subjectId": "sondera-harness",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-sondera-harness-docs",
+    "sourceUrl": "https://docs.sondera.ai/",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Documented configuration and limitation; neither edition was installed or evaluated."
+  },
+  {
+    "id": "claim-sondera-harness-policy",
+    "statement": "The harness evaluates Cedar policies and documents allow, deny and escalate decisions, with forbid rules taking precedence and default denial when no rules match.",
+    "subjectType": "product",
+    "subjectId": "sondera-harness",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-sondera-policy-docs",
+    "sourceUrl": "https://docs.sondera.ai/concepts/policies/",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Vendor documentation; coverage depends on the interception path and configured policies."
+  },
+  {
+    "id": "claim-sondera-harness-stages",
+    "statement": "The harness documentation identifies six stages surrounding agent runs, model requests and responses, and tool requests and results.",
+    "subjectType": "product",
+    "subjectId": "sondera-harness",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-sondera-stage-docs",
+    "sourceUrl": "https://docs.sondera.ai/concepts/stages/",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Framework-specific callbacks and coverage vary; not proof of universal interception."
+  },
+  {
+    "id": "claim-sondera-hooks-decision",
+    "statement": "The coding-agent hooks repository describes adapters forwarding events to a service for Cedar policy and signature evaluation, with enforcement hooks failing closed if the harness is unreachable.",
+    "subjectType": "product",
+    "subjectId": "sondera-coding-agent-hooks",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-sondera-coding-hooks",
+    "sourceUrl": "https://github.com/sondera-ai/sondera-coding-agent-hooks",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Publisher-reported architecture; runtime failure behavior has not been reproduced."
+  },
+  {
+    "id": "claim-sondera-hooks-coverage",
+    "statement": "The coding hooks README lists Claude Code, Cursor, Copilot and Gemini CLI among supported adapters and distinguishes blocking, steering, asking, redaction and observation by event type.",
+    "subjectType": "product",
+    "subjectId": "sondera-coding-agent-hooks",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-sondera-coding-hooks",
+    "sourceUrl": "https://github.com/sondera-ai/sondera-coding-agent-hooks",
+    "sourceType": "official_docs",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Do not infer equal coverage across adapters. Optional LLM classifiers are probabilistic."
+  },
   claim(
     "claim-agent-zenity-platform",
     "Zenity lists agent inventory, AI security posture management, runtime boundaries and AI detection and response across SaaS, cloud and endpoint agents.",

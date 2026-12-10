@@ -1,0 +1,220 @@
+[
+  {
+    "id": "relation:notion-fireworks-ai-chats-2026:follows_from:fireworks-ai-eval-secrets-2026",
+    "subjectId": "incident:notion-fireworks-ai-chats-2026",
+    "predicate": "follows_from",
+    "objectId": "incident:fireworks-ai-eval-secrets-2026",
+    "rationale": "Notion says its vendor Fireworks AI told it that attackers accessed a dataset of Notion AI chat transcripts.",
+    "doesNotImply": "That Notion's own systems were breached, or which of Fireworks' two reported incidents reached the data; Notion's advisory doesn't say.",
+    "basedOnSourceIds": [
+      "source:notion-fireworks-advisory-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:cursor-fireworks-vendor-key-2026:follows_from:fireworks-ai-eval-secrets-2026",
+    "subjectId": "incident:cursor-fireworks-vendor-key-2026",
+    "predicate": "follows_from",
+    "objectId": "incident:fireworks-ai-eval-secrets-2026",
+    "rationale": "Cursor says the attacker obtained an access key Cursor had issued to Fireworks, which Fireworks exposed.",
+    "doesNotImply": "Which of Fireworks' two reported incidents exposed the key; Cursor doesn't say.",
+    "basedOnSourceIds": [
+      "source:cursor-incident-update-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:mistral-sdk-tanstack-2026:follows_from:tanstack-mini-shai-hulud-2026",
+    "subjectId": "incident:mistral-sdk-tanstack-2026",
+    "predicate": "follows_from",
+    "objectId": "incident:tanstack-mini-shai-hulud-2026",
+    "rationale": "Mistral's advisory says the worm that published its malicious SDK versions spread through the TanStack compromise.",
+    "doesNotImply": "That TanStack caused the compromise of Mistral's developer device, or that one operator chose both targets.",
+    "basedOnSourceIds": [
+      "source:mistral-advisory-mai-2026-002"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:cisa-shai-hulud-2025:uses_malware:shai-hulud-family",
+    "subjectId": "incident:cisa-shai-hulud-2025",
+    "predicate": "uses_malware",
+    "objectId": "malware:shai-hulud-family",
+    "nameAsReported": "Shai-Hulud",
+    "rationale": "CISA's alert covers the self-replicating npm worm known as Shai-Hulud.",
+    "doesNotImply": "That the same people ran these incidents. Sources describe a public toolkit that others reuse.",
+    "basedOnSourceIds": [
+      "source:cisa-shai-hulud-alert"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:shai-hulud-second-coming-2025:uses_malware:shai-hulud-family",
+    "subjectId": "incident:shai-hulud-second-coming-2025",
+    "predicate": "uses_malware",
+    "objectId": "malware:shai-hulud-family",
+    "nameAsReported": "Shai-Hulud 2.0",
+    "rationale": "Aikido reports this wave as Shai-Hulud 2.0, which the attackers called 'The Second Coming'.",
+    "doesNotImply": "That the same people ran these incidents. Sources describe a public toolkit that others reuse.",
+    "basedOnSourceIds": [
+      "source:aikido-shai-hulud-2-2025"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:keyv-shai-hulud-npm-2026:uses_malware:shai-hulud-family",
+    "subjectId": "incident:keyv-shai-hulud-npm-2026",
+    "predicate": "uses_malware",
+    "objectId": "malware:shai-hulud-family",
+    "nameAsReported": "Shai-Hulud",
+    "rationale": "Singapore's CSA names the malware in the keyv attack as Shai-Hulud.",
+    "doesNotImply": "That the same people ran these incidents. Sources describe a public toolkit that others reuse.",
+    "basedOnSourceIds": [
+      "source:csa-sg-ad-2026-009"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:npm-bindinggyp-miasma-wave-2026:uses_malware:shai-hulud-family",
+    "subjectId": "incident:npm-bindinggyp-miasma-wave-2026",
+    "predicate": "uses_malware",
+    "objectId": "malware:shai-hulud-family",
+    "nameAsReported": "Shai-Hulud Miasma",
+    "rationale": "Sonatype reports this as a Shai-Hulud Miasma wave.",
+    "doesNotImply": "That the same people ran these incidents. Sources describe a public toolkit that others reuse.",
+    "basedOnSourceIds": [
+      "source:sonatype-miasma-bindinggyp-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:strutil-core-rubygems-worm-2026:uses_malware:shai-hulud-family",
+    "subjectId": "incident:strutil-core-rubygems-worm-2026",
+    "predicate": "uses_malware",
+    "objectId": "malware:shai-hulud-family",
+    "nameAsReported": "Miasma",
+    "rationale": "Socket ties the worm to the Miasma family, which it says descends from the public Shai-Hulud toolkit.",
+    "doesNotImply": "That the same people ran these incidents. Sources describe a public toolkit that others reuse.",
+    "basedOnSourceIds": [
+      "source:socket-strutil-core-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:openapi-react-query-codegen-npm-mini-shai-hulud-2026:uses_malware:shai-hulud-family",
+    "subjectId": "incident:openapi-react-query-codegen-npm-mini-shai-hulud-2026",
+    "predicate": "uses_malware",
+    "objectId": "malware:shai-hulud-family",
+    "nameAsReported": "Mini Shai-Hulud",
+    "rationale": "Socket describes this as a Mini Shai-Hulud compromise.",
+    "doesNotImply": "That the same people ran these incidents. Sources describe a public toolkit that others reuse.",
+    "basedOnSourceIds": [
+      "source:socket-openapi-react-query-codegen-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:mistral-sdk-tanstack-2026:uses_malware:shai-hulud-family",
+    "subjectId": "incident:mistral-sdk-tanstack-2026",
+    "predicate": "uses_malware",
+    "objectId": "malware:shai-hulud-family",
+    "nameAsReported": "Mini Shai-Hulud",
+    "rationale": "Mistral's advisory names the worm as Mini Shai-Hulud.",
+    "doesNotImply": "That the same people ran these incidents. Sources describe a public toolkit that others reuse.",
+    "basedOnSourceIds": [
+      "source:mistral-advisory-mai-2026-002"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:redhat-cloud-services-npm-miasma-2026:uses_malware:shai-hulud-family",
+    "subjectId": "incident:redhat-cloud-services-npm-miasma-2026",
+    "predicate": "uses_malware",
+    "objectId": "malware:shai-hulud-family",
+    "nameAsReported": "Miasma (Mini Shai-Hulud)",
+    "rationale": "Red Hat says the attack used the open-source malware kit Miasma, also called Mini Shai-Hulud.",
+    "doesNotImply": "That the same people ran these incidents. Sources describe a public toolkit that others reuse.",
+    "basedOnSourceIds": [
+      "source:redhat-rhsb-2026-006"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:cl-sta-1238-cairn-ai-intrusions-2026:uses_tool:cairn",
+    "subjectId": "incident:cl-sta-1238-cairn-ai-intrusions-2026",
+    "predicate": "uses_tool",
+    "objectId": "tool:cairn",
+    "nameAsReported": "Cairn (customized fork)",
+    "rationale": "Unit 42 says the actor used a customized fork of the open-source Cairn AI penetration-testing framework.",
+    "doesNotImply": "A shared operator. Cairn is open source, and neither source links the two campaigns.",
+    "basedOnSourceIds": [
+      "source:unit42-cairn-ai-intrusions-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "relation:perplexity-autonomous-ai-credential-hunt-2026:uses_tool:cairn",
+    "subjectId": "incident:perplexity-autonomous-ai-credential-hunt-2026",
+    "predicate": "uses_tool",
+    "objectId": "tool:cairn",
+    "nameAsReported": "Cairn",
+    "rationale": "Perplexity says the attacker's exposed server showed the campaign ran on the open-source Cairn agent harness.",
+    "doesNotImply": "A shared operator. Cairn is open source, and neither source links the two campaigns.",
+    "basedOnSourceIds": [
+      "source:perplexity-autonomous-ai-attacker-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  }
+]

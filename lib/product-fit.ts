@@ -1,10 +1,11 @@
 /**
  * "Where it fits" context for product research pages that use the regrouped layout.
- * Every line here restates a claim already recorded in the catalog; links go to vendor or product pages.
+ * Product descriptions restate catalog claims. Budget hypotheses are editorial and labeled separately.
  * Peer groupings describe deployment approach only. Sharing an approach does not make vendors direct competitors.
  */
 export type ProductFit = {
   deployment: string;
+  budgetHypothesis?: string;
   /** null when no analyst coverage is recorded; the page says so instead of leaving a gap. */
   analyst: { text: string; href: string; label: string } | null;
   peers: { approach: string; items: { name: string; href: string }[] }[];
@@ -12,6 +13,7 @@ export type ProductFit = {
 
 export const productFit: Record<string, ProductFit> = {
   "bay-platform": {
+    budgetHypothesis: "Start with Security Engineering’s AI security budget under the CISO. If controls are a condition for expanding an approved AI rollout, the CIO or CTO’s AI adoption program may fund Bay, with Security Engineering setting policy. Confirm which project pays and who signs. Public customer references leave both open.",
     deployment: "Agentless rollout: a short-lived collector delivered through the MDM or EDR already on the device, plus a decision on each agent action through the AI tool's own hook. No persistent agent, proxy or kernel driver, per Bay.",
     analyst: {
       text: "SACR places Bay in endpoint control and prevention zones 1–4 (posture, in-session enforcement, runtime visibility, intent) and calls it the strongest zone 1 option for credential exposure in agentic toolchains. SACR also notes a collector-only deployment runs in detection mode.",
@@ -19,6 +21,10 @@ export const productFit: Record<string, ProductFit> = {
       label: "SACR, CISO Guide to Endpoint Control and Prevention (22 Jul 2026)",
     },
     peers: [
+      { approach: "Policy across local and hosted agent workflows", items: [
+        { name: "Geordie AI and Beam", href: "/products/geordie-platform" },
+        { name: "Noma Security", href: "/products/noma-platform" },
+      ] },
       { approach: "Same rollout: agentless through existing MDM or EDR", items: [
         { name: "Island Agentic Endpoint Posture", href: "/products/island-agentic-endpoint-posture" },
         { name: "Backslash Security", href: "/products/backslash-agentic-endpoint" },
@@ -30,11 +36,11 @@ export const productFit: Record<string, ProductFit> = {
       ] },
       { approach: "Sensor-first: a full endpoint agent", items: [
         { name: "CrowdStrike Falcon Guardian", href: "/products/crowdstrike-falcon-guardian" },
-        { name: "Neo Security", href: "/vendors/neo-security" },
+        { name: "Neo Security", href: "/products/neo-platform" },
       ] },
-      { approach: "Bundled into an existing EDR or AI platform", items: [
-        { name: "Palo Alto Networks (Koi)", href: "/products/palo-alto-koi" },
-        { name: "SentinelOne (Prompt Security)", href: "/vendors/sentinelone" },
+      { approach: "Available through an incumbent security vendor", items: [
+        { name: "Cortex AES (formerly Koi)", href: "/products/palo-alto-koi" },
+        { name: "SentinelOne (Prompt Security)", href: "/products/sentinelone-prompt-security" },
       ] },
     ],
   },
@@ -148,6 +154,41 @@ export const productFit: Record<string, ProductFit> = {
         { name: "Palo Alto Networks (Koi)", href: "/products/palo-alto-koi" },
       ] },
     ],
+  },
+  "geordie-platform": {
+    deployment: "Geordie describes discovery across code, endpoint, browser and cloud, and Beam interventions through supported agent configuration and context.",
+    analyst: null,
+    peers: [{
+      approach: "Compare the same agent workflow",
+      items: [{ name: "Bay platform", href: "/products/bay-platform" }],
+    }],
+  },
+  "neo-platform": {
+    deployment: "Neo Node acts on the device. Neo also describes personal and corporate SaaS account policies and integrations for hosted agents.",
+    analyst: null,
+    peers: [{
+      approach: "Compare the same agent workflow",
+      items: [{ name: "Bay platform", href: "/products/bay-platform" }],
+    }],
+  },
+  "noma-platform": {
+    deployment: "Noma discovers endpoint agents through existing EDR or MDM and uses supported hooks, gateways and APIs to apply policy across agent environments.",
+    analyst: null,
+    peers: [{
+      approach: "Compare the same agent workflow",
+      items: [{ name: "Bay platform", href: "/products/bay-platform" }],
+    }],
+  },
+  "sentinelone-prompt-security": {
+    deployment: "Workforce prompt controls and the AgentCore guardrail use different enforcement points. In AgentCore, SentinelOne supplies a detection result and AWS decides the action.",
+    analyst: null,
+    peers: [{
+      approach: "Compare the same agent workflow",
+      items: [{ name: "Bay platform", href: "/products/bay-platform" }],
+    }, {
+      approach: "Related SentinelOne offering with separate availability",
+      items: [{ name: "Singularity ADR", href: "/vendors/sentinelone#product-sentinelone-singularity-adr" }],
+    }],
   },
   "zenity-platform": {
     deployment: "No endpoint sensor, per Zenity: native agent hooks and OpenTelemetry for visibility and blocking, plus the Zenity MCP gateway for tool calls. The endpoint is one surface of a platform that also covers SaaS and cloud agents.",

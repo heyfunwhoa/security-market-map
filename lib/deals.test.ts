@@ -18,13 +18,14 @@ describe("deals and acquisitions", () => {
     const listed = new Set(DEAL_SEEDS.flatMap((seed) => [seed.announcedEventId, seed.closedEventId]));
     // The CrowdStrike copy of the Zscaler agreement and Astrix's undated "part of Cisco" note duplicate listed events.
     // Older ownership notes on CIAM profiles (Auth0 2021, ForgeRock into Ping 2023, OneWelcome 2022) explain who owns a
-    // product today; they aren't tracked as deals on the 2025+ timeline.
+    // product today; they aren't tracked as deals on the 2025+ timeline. Zimperium's 2022 sale to Liberty is the same kind of note.
     const duplicates = new Set([
       "evt-crowdstrike-zscaler-agree",
       "evt-astrix",
       "event-ciam-auth0-acquisition",
       "event-ciam-pingone-acquisition",
       "evt-thales-onewelcome",
+      "evt-vf-zimperium-liberty",
     ]);
     const missing = catalog.events.filter((event) => event.kind === "acquisition" && !listed.has(event.id) && !duplicates.has(event.id));
     expect(missing.map((event) => event.id)).toEqual([]);
@@ -35,7 +36,7 @@ describe("deals and acquisitions", () => {
       expect(deal.status === "closed").toBe(Boolean(deal.closed));
     }
     expect(openDeals.map((deal) => deal.id)).toEqual(
-      expect.arrayContaining(["crowdstrike-zscaler", "workday-c1", "panw-applied-compute", "crowdstrike-fiddler", "ibm-authmind"]),
+      expect.arrayContaining(["f5-zenity", "crowdstrike-zscaler", "workday-c1", "panw-applied-compute", "crowdstrike-fiddler", "ibm-authmind"]),
     );
     expect(closedDeals.every((deal) => deal.closed?.date)).toBe(true);
   });
@@ -102,7 +103,7 @@ describe("deals and acquisitions", () => {
   });
 
   it("lays every deal on a calendar-year timeline in date order", () => {
-    const layout = timelineLayout(deals, "2026-11-29");
+    const layout = timelineLayout(deals, catalog.asOf);
     expect(layout.years.map((year) => year.year)).toEqual([2025, 2026]);
     expect(deals.find((deal) => deal.id === "menlo-votiro")?.targetCategories.length).toBeGreaterThan(0);
     expect(layout.years.reduce((sum, year) => sum + year.widthPct, 0)).toBeCloseTo(100);
@@ -125,13 +126,17 @@ describe("deals and acquisitions", () => {
     expect(byId["ibm-hashicorp"]).toBeNull();
     expect(byId["crowdstrike-zscaler"]).toBeNull();
     expect(byId["panw-protect-ai"]).toBe(85);
-    expect(medianDaysToClose(deals)).toEqual({ days: 56, count: 6 });
+    expect(byId["okta-permiso"]).toBe(27);
+    expect(byId["crowdstrike-sgnl"]).toBe(43);
+    expect(byId["a10-trojai"]).toBeNull();
+    expect(byId["chkp-lakera"]).toBe(36);
+    expect(medianDaysToClose(deals)).toEqual({ days: 37, count: 11 });
     expect(medianDaysToClose([])).toBeNull();
   });
 
   it("shows a value only with the source that states it", () => {
     const valued = deals.filter((deal) => deal.value);
-    expect(valued.map((deal) => deal.id).sort()).toEqual(["crowdstrike-zscaler", "cyera-oasis", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
+    expect(valued.map((deal) => deal.id).sort()).toEqual(["a10-trojai", "chkp-lakera", "crowdstrike-pangea", "crowdstrike-sgnl", "crowdstrike-zscaler", "cyera-oasis", "f5-calypsoai", "f5-zenity", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
     for (const deal of valued) {
       expect(deal.value?.sourceUrl).toMatch(/^https:\/\//);
       const seed = DEAL_SEEDS.find((item) => item.id === deal.id)!;

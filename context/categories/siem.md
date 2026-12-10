@@ -3,7 +3,7 @@ id: "siem"
 type: "category"
 name: "SIEM"
 layer: "core"
-vendors: 18
+vendors: 20
 ---
 
 # SIEM
@@ -60,6 +60,8 @@ From 5 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Tenzir
 - DataBahn
 - Anvilogic
+- Daylight
+- Huntress
 
 ## What buyers do instead
 
@@ -78,5 +80,8 @@ From 5 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Ingest bill
 - Migration off a legacy SIEM
 - The MDR provider misses an incident or can't cover cloud and identity.
+- The SIEM contract renews, ingest costs jump, or the team plans a move to a new SIEM or data lake.
+- The company funds or hires its first dedicated detection engineers.
+- Senior analysts leave, or the SOC can't fill open roles.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

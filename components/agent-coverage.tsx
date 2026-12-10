@@ -41,7 +41,7 @@ export function AgentCoverage() {
                   </td>
                 ))}
                 <td className="p-3">
-                  <a href={row.claim.sourceUrl} aria-label={`Source for ${row.product.name}: ${row.claim.statement}`} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source</a>
+                  <a data-atlas-citation href={row.claim.sourceUrl} aria-label={`Source for ${row.product.name}: ${row.claim.statement}`} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source</a>
                 </td>
               </tr>
             ))}

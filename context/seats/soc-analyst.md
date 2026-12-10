@@ -44,7 +44,7 @@ Tier-1 triage: decide whether an alert is justified and when to escalate.
 
 ## Buying triggers
 
-_None recorded._
+- Senior analysts leave, or the SOC can't fill open roles. — sourced ([SANS Institute](https://www.elastic.co/pdf/sans-soc-survey-2025.pdf))
 
 ## Not a fit when
 

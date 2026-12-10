@@ -3,7 +3,7 @@ id: "api-security"
 type: "category"
 name: "API security"
 layer: "core"
-vendors: 16
+vendors: 19
 ---
 
 # API security
@@ -32,6 +32,7 @@ Inventory and abuse of APIs the product exposes. Overlaps DAST, gateways, and ru
 - Cequence: API and application-runtime vendor. Bot and API protection are different modules until the quote says otherwise.
 - ClearVector: Named on the application-runtime row beside API and WAF vendors. No enforcement claim is checked.
 - Wallarm: Wallarm offers API security tools, including discovery of API hosts visible from outside an organization.
+- Data Theorem: Application security vendor covering mobile apps, APIs, web apps, code and cloud, with mobile runtime protection.
 
 ## Vendors (adjacent)
 
@@ -45,6 +46,8 @@ Inventory and abuse of APIs the product exposes. Overlaps DAST, gateways, and ru
 - Corsha
 - StackHawk
 - Sweet Security
+- Akto
+- Kong
 
 ## What buyers do instead
 

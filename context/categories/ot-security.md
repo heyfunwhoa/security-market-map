@@ -3,7 +3,7 @@ id: "ot-security"
 type: "category"
 name: "OT and IoT security"
 layer: "core"
-vendors: 6
+vendors: 11
 ---
 
 # OT and IoT security
@@ -30,11 +30,16 @@ Visibility and detection for operational technology and unmanaged devices. This 
 - Dragos: Industrial cybersecurity vendor on OT shortlists. Capabilities unverified.
 - Nozomi Networks: OT and IoT visibility vendor named beside Claroty and Dragos. No asset coverage is asserted.
 - Armis: Asset intelligence vendor for unmanaged and operational devices. Often compared with both OT security and asset management. This seed places it on the OT and IoT shortlist.
+- Exein: Embedded and IoT device security: firmware analysis and on-device runtime threat detection.
+- Sternum: Runtime code and memory protection plus observability for connected IoT devices.
 
 ## Vendors (adjacent)
 
 - OPSWAT
 - Acalvio
+- RunSafe Security
+- Xage Security
+- runZero
 
 ## What buyers do instead
 
@@ -49,5 +54,6 @@ Visibility and detection for operational technology and unmanaged devices. This 
 
 - A plant network with no inventory
 - An insurer question
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

@@ -5,7 +5,7 @@ name: "Engineering manager"
 kind: "persona"
 function: "engineering"
 sourcedPains: 1
-pains: 2
+pains: 3
 ---
 
 # Engineering manager
@@ -27,7 +27,8 @@ Schedule remediation beside features; reject controls without a paved path.
 ## Pains
 
 - Security work competes with the roadmap — hypothesis
-- Findings arrive without fix guidance — sourced ([Latio Tech](https://www.legitsecurity.com/hubfs/2026-Latio-Application-Security-Report.pdf))
+- Findings arrive without fix guidance — hypothesis
+- Security tools that aren't developer-friendly slow delivery — sourced ([Invicti (quoting Latio Tech)](https://www.invicti.com/blog/web-security/latio-2026-application-security-market-report-the-move-to-outcome-driven-platforms))
 
 ## Objections
 

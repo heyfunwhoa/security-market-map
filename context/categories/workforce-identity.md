@@ -3,7 +3,7 @@ id: "workforce-identity"
 type: "category"
 name: "Workforce identity"
 layer: "core"
-vendors: 25
+vendors: 29
 ---
 
 # Workforce identity
@@ -58,6 +58,10 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Persona
 - Strata Identity
 - NewCore
+- Iru
+- ObserveID
+- Ory
+- Pomerium
 - Keycloak
 - SSOJet
 - Choreo Labs
@@ -70,11 +74,13 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 ## Objections
 
 - "HR data isn't clean enough to drive access." — hypothesis
+- "Stronger caller checks will slow every ticket." — hypothesis
 
 ## Triggers
 
 - IdP consolidation
 - MFA or phishing-resistant rollout
 - HR-to-directory provisioning gaps
+- A caller impersonating an employee gets, or nearly gets, a password or MFA reset from the help desk.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

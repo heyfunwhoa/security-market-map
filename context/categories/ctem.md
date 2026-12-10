@@ -3,7 +3,7 @@ id: "ctem"
 type: "category"
 name: "Continuous threat exposure management"
 layer: "adjacent"
-vendors: 5
+vendors: 13
 ---
 
 # Continuous threat exposure management
@@ -35,6 +35,14 @@ _None recorded._
 - Brinqa
 - Nucleus Security
 - Horizon3.ai
+- Zafran
+- Nagomi Security
+- Seemplicity
+- Cymulate
+- Picus Security
+- SafeBreach
+- SAFE Security
+- runZero
 
 ## What buyers do instead
 
@@ -49,5 +57,6 @@ _None recorded._
 
 - A patch SLA that does not say what else is in scope
 - A platform pitch that renames the scanner
+- A VPN, firewall, or other edge device the company runs is being actively exploited.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

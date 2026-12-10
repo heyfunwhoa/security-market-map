@@ -3,7 +3,7 @@ id: "email-security"
 type: "category"
 name: "Email security"
 layer: "core"
-vendors: 17
+vendors: 19
 ---
 
 # Email security
@@ -48,6 +48,8 @@ Inbound and outbound mail controls: phishing, impersonation, and data leaving by
 - Adaptive Security
 - Jericho Security
 - Hoxhunt
+- Trellix
+- GLIMPS
 
 ## What buyers do instead
 
@@ -56,7 +58,8 @@ Inbound and outbound mail controls: phishing, impersonation, and data leaving by
 
 ## Objections
 
-_None recorded._
+- "Our callback process already stops payment fraud." — hypothesis
+- "This will slow our campaigns." — hypothesis
 
 ## Triggers
 

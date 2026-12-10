@@ -3,7 +3,7 @@ id: "software-supply-chain"
 type: "category"
 name: "Software supply chain"
 layer: "core"
-vendors: 22
+vendors: 28
 ---
 
 # Software supply chain
@@ -29,7 +29,7 @@ The path from a dependency, image, or build to what runs in production. SCA, SBO
 - Chainguard: Software supply-chain vendor associated with hardened images. Not an SCA scanner by assumption.
 - Endor Labs: Dependency and reachability vendor on SCA shortlists. No reachability claim is checked.
 - Scribe Security: Supply-chain and attestation candidate. An SBOM is not proof the build was protected.
-- Jit: Named on the supply-chain and product-security shortlist. Not a corporate VM scanner.
+- Jit: Developer-first AppSec bundle (SAST, SCA, IaC, secrets, containers, SBOM) that later moved toward an AI context graph. Acquired by Torq in May 2026, which is folding the context graph into its AI SOC platform. Not a corporate VM scanner.
 - Arnica: Pipeline and secrets-adjacent vendor on supply-chain shortlists. Scanner behavior is unverified.
 - Xygeni: Software supply-chain vendor. No SBOM or malware claim is checked.
 - OX Security: Supply-chain and ASPM candidate. Unverified.
@@ -38,6 +38,9 @@ The path from a dependency, image, or build to what runs in production. SCA, SBO
 - Legit Security: Software supply-chain and ASPM vendor. Capabilities unverified.
 - Socket: Dependency supply-chain vendor. A malicious-package signal is not a CVE scanner unless that is what they show.
 - Sonatype: Sonatype helps software teams review the open source components requested by their developers and build systems.
+- Cloudsmith: Cloud artifact management platform for packages, container images and ML models in 30+ formats, with vulnerability and malware scanning and OPA-based policy.
+- Karambit.AI: Binary static analysis that checks compiled software for safety, security and functionality behaviors without source code, producing a Software Bill of Behaviors.
+- BoostSecurity: DevSecOps automation for CI/CD pipeline and software supply chain security, with ASPM.
 
 ## Vendors (adjacent)
 
@@ -51,6 +54,9 @@ The path from a dependency, image, or build to what runs in production. SCA, SBO
 - Bloom Security
 - Glow
 - Manifold
+- Labrador Labs
+- RunSafe Security
+- Exein
 
 ## What buyers do instead
 

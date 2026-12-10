@@ -3,7 +3,7 @@ id: "cloud-detection"
 type: "category"
 name: "Cloud detection and response"
 layer: "core"
-vendors: 8
+vendors: 9
 ---
 
 # Cloud detection and response
@@ -49,6 +49,7 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Sysdig
 - Upwind
 - Acalvio
+- Oligo Security
 
 ## What buyers do instead
 

@@ -16,12 +16,15 @@
     "storybook:build": "storybook build",
     "context:md": "UPDATE_CONTEXT_MD=1 vitest run lib/context-md.test.ts",
     "context:mcp": "node scripts/context-mcp-server.mjs",
+    "followups:due": "node scripts/follow-ups-due.mjs",
     "export:stix": "node --experimental-strip-types scripts/export-stix.ts",
     "export:feed": "UPDATE_INCIDENT_FEED_EXPORT=1 vitest run lib/incident-feed-export.test.ts",
     "feeds:review": "node scripts/review-market-feed.mjs",
     "feeds:watch": "node --experimental-strip-types scripts/watch-market-feeds.ts",
     "roadmap:diff": "node --experimental-strip-types scripts/roadmap-diff.mjs",
-    "export:customer-references": "UPDATE_CUSTOMER_REFERENCE_EXPORT=1 vitest run lib/customer-reference-export.test.ts"
+    "export:customer-references": "UPDATE_CUSTOMER_REFERENCE_EXPORT=1 vitest run lib/customer-reference-export.test.ts",
+    "docs:org-map": "UPDATE_ORG_MAP=1 vitest run lib/org-map.test.ts",
+    "docs:frameworks": "UPDATE_FRAMEWORKS_DOC=1 vitest run lib/compliance-frameworks.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -32,6 +35,7 @@
     "inngest": "^4.26.2",
     "lucide-react": "^1.72.0",
     "next": "16.4.6",
+    "next-themes": "^0.4.6",
     "radix-ui": "^1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -3,7 +3,7 @@ id: "shadow-ai-discovery"
 type: "category"
 name: "Shadow AI and AI usage discovery"
 layer: "core"
-vendors: 2
+vendors: 11
 ---
 
 # Shadow AI and AI usage discovery
@@ -27,12 +27,20 @@ Finding the AI tools, accounts, browser extensions and agents employees use, san
 
 ## Vendors (primary)
 
-_None recorded._
+- Nudge Security: Workforce security for AI, SaaS and identity: a historical inventory of the AI and SaaS apps, accounts, identities and connections employees use, plus AI governance guardrails, SaaS posture management, third-party risk and SaaS spend.
 
 ## Vendors (adjacent)
 
 - Glow
 - Ciphero
+- Formal
+- Aurascape
+- Aona AI
+- Reco
+- aizome
+- Obot
+- Pangea
+- WhiteMatter
 
 ## What buyers do instead
 

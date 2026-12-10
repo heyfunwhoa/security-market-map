@@ -29,7 +29,7 @@ export const mcpSecurityVendors: Vendor[] = [
     id: "runlayer",
     slug: "runlayer",
     name: "Runlayer",
-    formerNames: [],
+    formerNames: ["Anysource"],
     website: "https://www.runlayer.com/",
     positioning:
       "Runlayer markets an MCP security platform: a gateway that controls which apps agents reach, threat detection on MCP requests, observability and permissions tied to the identity provider.",
@@ -223,14 +223,18 @@ export const mcpSecurityClaims: Claim[] = [
     panguardGithub,
     "Publisher-reported, not independently tested. The rule count changes often (747 to 785 across vendor pages), so no count is recorded here.",
   ),
-  claim(
-    "claim-mcp-panguard-layer",
-    "Panguard AI positions PanGuard as an AI-agent layer that complements EDR, dependency scanners and prompt firewalls rather than replacing them.",
-    "vendor",
-    "panguard-ai",
-    panguardCompare,
-    "Vendor positioning. No direct-competitor claim.",
-  ),
+  {
+    ...claim(
+      "claim-mcp-panguard-layer",
+      "Panguard AI positions PanGuard as an AI-agent layer that complements EDR, dependency scanners and prompt firewalls rather than replacing them.",
+      "vendor",
+      "panguard-ai",
+      panguardCompare,
+      "Vendor positioning. No direct-competitor claim.",
+    ),
+    verificationStatus: "superseded",
+    notes: "Superseded 2026-12-09: panguard.ai returns 402 (Deployment Paused) and no archived copy was found, so the positioning can no longer be checked. The GitHub-sourced PanGuard claim stands.",
+  },
   claim(
     "claim-mcp-cisco-scanner",
     "Cisco MCP Scanner is an open-source tool that scans MCP servers for vulnerabilities before integration and can run without AI Defense.",

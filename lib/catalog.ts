@@ -1,3 +1,4 @@
+import { apiAiControlProducts, apiAiControlSources, apiAiControlClaims } from "./data/api-ai-controls-2026-12";
 import { industryProductEvidence } from "./data/industry-product-evidence";
 import { industryDataControls } from "./data/industry-data-controls";
 import {
@@ -179,6 +180,7 @@ import { events, products, vendors } from "./data/market";
 import { personas } from "./data/personas";
 import { personaProfiles } from "./data/persona-profiles";
 import { personaSources } from "./data/persona-sources";
+import { complianceFrameworkSources } from "./data/compliance-frameworks";
 import { stakeholderProfiles, stakeholders } from "./data/stakeholders";
 import { segmentOverlays } from "./data/company-segments";
 import { fieldNotes } from "./data/field-notes";
@@ -245,6 +247,39 @@ import {
   workforceCandidateClaims,
 } from "./data/workforce-identity-candidates-2026-12";
 import {
+  descopeAihProducts,
+  descopeAihSources,
+  descopeAihClaims,
+} from "./data/descope-agentic-identity-hub";
+import {
+  hushVendors,
+  hushProducts,
+  hushSources,
+  hushClaims,
+  hushEvents,
+} from "./data/hush-security-profile";
+import {
+  sacrIdentityGapVendors,
+  sacrIdentityGapProducts,
+  sacrIdentityGapSources,
+  sacrIdentityGapClaims,
+  sacrIdentityGapEvents,
+} from "./data/sacr-identity-gap-batch-2026-12";
+import {
+  sacrRemainingVendors,
+  sacrRemainingProducts,
+  sacrRemainingSources,
+  sacrRemainingClaims,
+  sacrRemainingEvents,
+} from "./data/sacr-remaining-batch-2026-12";
+import {
+  obsIastShadowVendors,
+  obsIastShadowProducts,
+  obsIastShadowSources,
+  obsIastShadowClaims,
+  obsIastShadowEvents,
+} from "./data/observability-iast-shadow-ai-batch-2026-12";
+import {
   mcpSecurityVendors,
   mcpSecurityProducts,
   mcpSecuritySources,
@@ -297,6 +332,7 @@ import {
   aiAgentPeerClaims,
   aiAgentPeerEvents,
 } from "./data/ai-agent-security-peers";
+import { dashVendor, dashProduct, dashClaims, dashSources, dashCustomerStory } from "./data/dash-security";
 import {
   agentStartupVendors,
   agentStartupSources,
@@ -304,6 +340,36 @@ import {
   agentStartupProducts,
   agentStartupProductClaims,
 } from "./data/ai-agent-security-startups-2026-12";
+import {
+  formalVendors,
+  formalProducts,
+  formalSources,
+  formalClaims,
+  formalProductClaims,
+} from "./data/formal-2026-12";
+import {
+  agentGapVendors,
+  agentGapProducts,
+  agentGapSources,
+  agentGapClaims,
+  agentGapProductClaims,
+} from "./data/ai-agent-security-gap-profiles-2026-12";
+import {
+  endpointDirVendors,
+  endpointDirProducts,
+  endpointDirSources,
+  endpointDirClaims,
+  endpointDirProductClaims,
+} from "./data/agentic-endpoint-directory-batch-2026-12";
+import {
+  gapBatchVendors,
+  gapBatchProducts,
+  gapBatchSources,
+  gapBatchClaims,
+} from "./data/appsec-ai-endpoint-gap-batch-2026-12";
+import { verificationSources, verificationClaims, verificationEvents } from "./data/vendor-verification-2026-12";
+import { productSplitSources, productSplitProducts, productSplitClaims } from "./data/product-split-2026-12";
+import { pricingStorySources, pricingStoryCustomerStories, pricingStorySignals } from "./data/pricing-stories-2026-12";
 import {
   runtimeHumanVendors,
   runtimeHumanProducts,
@@ -326,6 +392,7 @@ import {
   cloudCorpAnalystClaims,
 } from "./data/cloud-corp-analyst";
 import { standardsSources, standardsClaims } from "./data/standards";
+import { agentIdentityStandardsSources, agentIdentityStandardsClaims } from "./data/agent-identity-standards-2026-12";
 import {
   appsecAnalystSources,
   appsecAnalystClaims,
@@ -425,14 +492,31 @@ function parseCatalog(): Catalog {
       ...secopsDataAnalystClaims,
       ...cloudCorpAnalystClaims,
       ...standardsClaims,
+      ...agentIdentityStandardsClaims,
       ...secopsWorkflowEvidence.claims,
       ...aiAgentMarketClaims,
       ...observabilityClaims,
       ...aiAgentPeerClaims,
+      ...dashClaims,
       ...agentStartupClaims,
+      ...formalClaims,
       ...agentStartupProductClaims,
+      ...formalProductClaims,
+      ...agentGapClaims,
+      ...agentGapProductClaims,
+      ...endpointDirClaims,
+      ...endpointDirProductClaims,
+      ...gapBatchClaims,
+      ...verificationClaims,
+      ...productSplitClaims,
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,
+      ...descopeAihClaims,
+      ...hushClaims,
+      ...sacrIdentityGapClaims,
+      ...sacrRemainingClaims,
+      ...apiAiControlClaims,
+      ...obsIastShadowClaims,
       ...ciamAnalystClaims,
     ]);
   return {
@@ -463,7 +547,16 @@ function parseCatalog(): Catalog {
           ...workstationVendors,
           ...emailSecurityVendors,
           ...aiAgentMarketVendors,
+          dashVendor,
           ...agentStartupVendors,
+          ...formalVendors,
+          ...agentGapVendors,
+          ...endpointDirVendors,
+          ...gapBatchVendors,
+          ...hushVendors,
+          ...sacrIdentityGapVendors,
+          ...sacrRemainingVendors,
+          ...obsIastShadowVendors,
           ...ciamCandidateVendors,
           ...workforceCandidateVendors,
           ...ciamAnalystVendors,
@@ -498,9 +591,21 @@ function parseCatalog(): Catalog {
         ...emailSecurityProducts,
         ...observabilityProducts,
         ...aiAgentPeerProducts,
+        dashProduct,
         ...agentStartupProducts,
+        ...formalProducts,
+        ...agentGapProducts,
+        ...endpointDirProducts,
+        ...gapBatchProducts,
+        ...productSplitProducts,
         ...ciamCandidateProducts,
         ...workforceCandidateProducts,
+        ...descopeAihProducts,
+        ...hushProducts,
+        ...sacrIdentityGapProducts,
+        ...sacrRemainingProducts,
+        ...apiAiControlProducts,
+        ...obsIastShadowProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
       ]),
@@ -563,6 +668,7 @@ function parseCatalog(): Catalog {
         ...expandedSources,
         ...developerEndpointSources,
         ...personaSources,
+        ...complianceFrameworkSources,
         ...categoryFillSources,
         ...gapBatch2Sources,
         ...bayGhosteyeSources,
@@ -590,15 +696,30 @@ function parseCatalog(): Catalog {
         ...secopsDataAnalystSources,
         ...cloudCorpAnalystSources,
         ...standardsSources,
+        ...agentIdentityStandardsSources,
         ...emailSecuritySources,
         ...secopsWorkflowEvidence.sources,
         ...secopsProfileSources,
         ...aiAgentMarketSources,
         ...observabilitySources,
         ...aiAgentPeerSources,
+        ...dashSources,
         ...agentStartupSources,
+        ...formalSources,
+        ...agentGapSources,
+        ...endpointDirSources,
+        ...gapBatchSources,
+        ...verificationSources,
+        ...productSplitSources,
+        ...pricingStorySources,
         ...ciamCandidateSources,
         ...workforceCandidateSources,
+        ...descopeAihSources,
+        ...hushSources,
+        ...sacrIdentityGapSources,
+        ...sacrRemainingSources,
+        ...apiAiControlSources,
+        ...obsIastShadowSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
@@ -612,22 +733,27 @@ function parseCatalog(): Catalog {
       ]),
     stories: z
       .array(customerStorySchema)
-      .parse([...customerStories, ...ciamStories, ...secopsStories]),
+      .parse([...customerStories, ...ciamStories, ...secopsStories, ...pricingStoryCustomerStories, dashCustomerStory]),
     pricing: z
       .array(pricingSignalSchema)
-      .parse([...pricingSignals, ...ciamPricing, ...secopsPricing]),
+      .parse([...pricingSignals, ...ciamPricing, ...secopsPricing, ...pricingStorySignals]),
     events: z
       .array(eventSchema)
       .parse([
         ...events,
         ...bayGhosteyeEvents,
         ...agenticEndpointEvents,
+        ...verificationEvents,
         ...runtimeHumanEvents,
         ...ciamEvents,
         ...workstationEvents,
         ...aiAgentMarketEvents,
         ...aiAgentPeerEvents,
         ...ciamAnalystEvents,
+        ...hushEvents,
+        ...sacrIdentityGapEvents,
+        ...sacrRemainingEvents,
+        ...obsIastShadowEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),
@@ -815,6 +941,11 @@ export function catalogProblems(catalog: Catalog): string[] {
   for (const source of catalog.sources) {
     if (source.canonicalUrl !== source.url) {
       problems.push(`Source ${source.id} canonical URL differs from URL`);
+    }
+  }
+  for (const vendor of catalog.vendors) {
+    for (const fact of vendor.facts ?? []) {
+      if (!sourceIds.has(fact.sourceId)) problems.push(`Vendor ${vendor.id} fact "${fact.label}" source missing`);
     }
   }
   for (const claim of catalog.claims) {

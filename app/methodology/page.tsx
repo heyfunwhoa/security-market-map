@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const SOURCE_TYPES: { status: string; meaning: string }[] = [
   { status: "verified", meaning: "Checked against an independent public source, such as a standard. Not a test of a product." },
   { status: "vendor_published", meaning: "What the vendor published. Not an independent test." },
-  { status: "analyst", meaning: "Taken from a public analyst page. Paid report text and rankings are not copied here." },
+  { status: "analyst_published", meaning: "What a named analyst firm said on a public page, such as Gartner, Forrester, KuppingerCole or SACR. One firm's view: attributed and dated, not independently checked. Paid report text and rankings are not copied here." },
   { status: "conflicting", meaning: "Two sources disagree. Both stay on the page." },
   { status: "needs_review", meaning: "Saved for a person to check. Not treated as fact." },
 ];
@@ -25,6 +25,7 @@ const LABEL_STATUS: Record<TrustLabel, string> = {
   Verified: "verified",
   Sourced: "evidenced",
   "Vendor said this": "vendor_published",
+  "Analyst said this": "analyst_published",
   "Needs review": "needs_review",
   Lead: "research_candidate",
   Conflicting: "conflicting",

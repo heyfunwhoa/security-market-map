@@ -29,11 +29,12 @@ const LABEL_DOT: Partial<Record<TrustLabel, string>> = {
   Verified: "verified",
   Sourced: "vendor_published",
   "Vendor said this": "vendor_published",
+  "Analyst said this": "vendor_published",
   "Needs review": "unverified",
   Lead: "unverified",
   Conflicting: "conflicting",
 };
-const LABEL_ORDER: TrustLabel[] = ["Verified", "Sourced", "Vendor said this", "Needs review", "Lead", "Conflicting"];
+const LABEL_ORDER: TrustLabel[] = ["Verified", "Sourced", "Vendor said this", "Analyst said this", "Needs review", "Lead", "Conflicting"];
 
 export type CategoryEvidence = {
   owner: string;

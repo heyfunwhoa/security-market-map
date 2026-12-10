@@ -23,6 +23,7 @@ export const companyResearchGaps: Partial<Record<string, Gap[]>> = {
     {
       topic: "Pricing and support",
       question: "Which enterprise connections, provisioning features and support commitments are included in the proposed plan?",
+      sourceId: "src-descope-pricing",
     },
   ],
   workos: [
@@ -86,7 +87,7 @@ export function CompanyResearchGaps({ gaps, questions, claims }: {
                     {sourceById(claim.sourceId)?.title ?? "Related evidence"}
                   </a>
                 ))}
-                {source && <a className={linkClass} href={source.url}>{source.title}</a>}
+                {source && <a data-atlas-citation className={linkClass} href={source.url}>{source.title}</a>}
               </div>}
             </li>
           );
