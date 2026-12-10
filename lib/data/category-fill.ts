@@ -744,7 +744,7 @@ export const categoryFillVendors: Vendor[] = [
     "name": "Torq",
     "formerNames": [],
     "website": "https://torq.io/",
-    "positioning": "Torq describes an AI SOC platform built on its Hyperautomation workflow engine, with AI agents for triage, investigation and response.",
+    "positioning": "Torq describes an AI SOC platform built on its Hyperautomation workflow engine, with AI agents for triage, investigation and response. Acquired Jit in May 2026 and is building Jit's context graph into the platform.",
     "primaryCategoryIds": [
       "soar"
     ],
@@ -756,7 +756,8 @@ export const categoryFillVendors: Vendor[] = [
     ],
     "verificationStatus": "research_candidate",
     "openQuestions": [
-      "Torq markets itself as replacing legacy SOAR; confirm whether the buyer budgets it as SOAR or AI SOC."
+      "Torq markets itself as replacing legacy SOAR; confirm whether the buyer budgets it as SOAR or AI SOC.",
+      "Does the Jit acquisition bring any AppSec scanning into Torq, or only the context graph? Torq's post covers only the graph."
     ]
   },
   {

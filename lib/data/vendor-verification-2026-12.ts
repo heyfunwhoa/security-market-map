@@ -130,6 +130,7 @@ const P = "product";
 
 export const verificationClaims: Claim[] = [
   claim("claim-vf-torq-jit", V, "jit", null, "Torq acquired Jit in May 2026 for an undisclosed price and is folding Jit's AI Context Graph into its AI SOC Platform.", s["src-vf-torq-jit-siliconangle"], "high", "News coverage of the announcement; Torq's own post (src-vf-torq-jit-blog) confirms. Neither says whether Jit's AppSec product continues."),
+  claim("claim-vf-torq-context-graph", P, "torq-platform", null, "Torq says Jit's Security Context Graph becomes a foundation of the Torq AI SOC Platform, feeding its triage, investigation and response agents, without a separate product line.", s["src-vf-torq-jit-blog"], "medium", "Acquirer's blog post; describes direction, not shipped features."),
   claim("claim-vf-torq-jit-cto", V, "jit", null, "Torq says Jit co-founder and CTO David Melamed joined Torq as Head of Emerging Technologies through the acquisition.", s["src-vf-torq-jit-blog"], "high", "Acquirer's blog post."),
   claim("claim-vf-airlock-preexec", P, "airlock-agentic-ai-usage-control", PRE, "Airlock Digital says Agentic Control evaluates an AI agent's proposed commands before execution.", s["src-vf-airlock-agentic"], "high", "Vendor product page."),
   claim("claim-vf-airlock-ga", P, "airlock-agentic-ai-usage-control", null, "Airlock Digital says Agentic Control is available to customers with v7.1 for Codex and Claude.", s["src-vf-airlock-launch"], "high", "Vendor release."),
