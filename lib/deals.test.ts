@@ -130,13 +130,17 @@ describe("deals and acquisitions", () => {
     expect(byId["crowdstrike-sgnl"]).toBe(43);
     expect(byId["a10-trojai"]).toBeNull();
     expect(byId["chkp-lakera"]).toBe(36);
-    expect(medianDaysToClose(deals)).toEqual({ days: 37, count: 11 });
+    expect(byId["servicenow-armis"]).toBe(118);
+    expect(byId["mitsubishi-nozomi"]).toBe(141);
+    expect(byId["accenture-dragos"]).toBe(95);
+    expect(byId["commvault-satori"]).toBe(35);
+    expect(medianDaysToClose(deals)).toEqual({ days: 43, count: 15 });
     expect(medianDaysToClose([])).toBeNull();
   });
 
   it("shows a value only with the source that states it", () => {
     const valued = deals.filter((deal) => deal.value);
-    expect(valued.map((deal) => deal.id).sort()).toEqual(["a10-trojai", "chkp-lakera", "crowdstrike-pangea", "crowdstrike-sgnl", "crowdstrike-zscaler", "cyera-oasis", "f5-calypsoai", "f5-zenity", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
+    expect(valued.map((deal) => deal.id).sort()).toEqual(["a10-trojai", "accenture-dragos", "chkp-lakera", "commvault-satori", "crowdstrike-pangea", "crowdstrike-sgnl", "crowdstrike-zscaler", "cyera-oasis", "f5-calypsoai", "f5-zenity", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark", "servicenow-armis"]);
     for (const deal of valued) {
       expect(deal.value?.sourceUrl).toMatch(/^https:\/\//);
       const seed = DEAL_SEEDS.find((item) => item.id === deal.id)!;

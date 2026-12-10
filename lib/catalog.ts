@@ -286,6 +286,12 @@ import {
   mcpSecurityClaims,
 } from "./data/mcp-security-scanners";
 import {
+  otRecoverySources,
+  otRecoveryProducts,
+  otRecoveryClaims,
+  otRecoveryEvents,
+} from "./data/ot-recovery-enrichment-2026-12";
+import {
   agentSecurityVendors,
   agentSecurityProducts,
   agentSecuritySources,
@@ -476,6 +482,7 @@ function parseCatalog(): Catalog {
       ...runtimeHumanClaims,
       ...mcpSecurityClaims,
       ...agentSecurityClaims,
+      ...otRecoveryClaims,
       ...appsecGapClaims,
       ...clientSideEvidence.claims,
       ...industryProductEvidence.claims,
@@ -575,6 +582,7 @@ function parseCatalog(): Catalog {
         ...expandedProducts,
         ...developerEndpointProducts,
         ...categoryFillProducts,
+        ...otRecoveryProducts,
         ...gapBatch2Products,
         ...bayGhosteyeProducts,
         ...agenticEndpointProducts,
@@ -676,6 +684,7 @@ function parseCatalog(): Catalog {
         ...runtimeHumanSources,
         ...mcpSecuritySources,
         ...agentSecuritySources,
+        ...otRecoverySources,
         ...appsecGapSources,
         ...clientSideEvidence.sources,
         ...industryProductEvidence.sources,
@@ -754,6 +763,7 @@ function parseCatalog(): Catalog {
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
         ...obsIastShadowEvents,
+        ...otRecoveryEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),
