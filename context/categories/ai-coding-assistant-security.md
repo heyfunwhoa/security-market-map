@@ -3,7 +3,7 @@ id: "ai-coding-assistant-security"
 type: "category"
 name: "AI coding assistant security"
 layer: "core"
-vendors: 9
+vendors: 15
 ---
 
 # AI coding assistant security
@@ -32,6 +32,12 @@ Controls for coding agents such as Cursor, Claude Code, Copilot and Codex: what 
 
 ## Vendors (adjacent)
 
+- Snyk
+- Cycode
+- Chainguard
+- Arnica
+- Legit Security
+- Socket
 - Backslash Security
 - Knostic
 - Sondera

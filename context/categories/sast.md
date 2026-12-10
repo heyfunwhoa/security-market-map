@@ -3,7 +3,7 @@ id: "sast"
 type: "category"
 name: "Static analysis (SAST)"
 layer: "core"
-vendors: 30
+vendors: 31
 ---
 
 # Static analysis (SAST)
@@ -36,7 +36,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-- Snyk: AppSec vendor associated with dependencies, code, and containers. No scanner capability is checked in this seed.
+- Snyk: Developer-first AppSec incumbent for code, dependencies, containers and IaC, now positioned as an AI Trust Platform. Added AI agent security research and MCP scanning through its Jun 2025 acquisition of Invariant Labs. Growth has slowed (2025 revenue $309.2M, up 11%, per UK filings) and leadership is in transition: an interim CEO since 2026, with founder Guy Podjarny back as chairman.
 - Semgrep: Homepage retrieved 26 Oct 2026 describes static analysis, marketed as SAST, in CLI, CI, IDEs, and pull requests. SCA and secrets scanning are named on that page and are not separate cells.
 - Checkmarx: Homepage retrieved 26 Oct 2026 says SAST runs in the IDE and CI, and that secrets detection blocks credentials before they enter Git. SCA is named as flagging risky dependencies and is not a vulnerable-dependency cell.
 - Veracode: AppSec testing vendor. Often met in established programs. No capability cell is filled.
@@ -54,6 +54,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - ArmorCode
 - Endor Labs
 - Jit
+- Arnica
 - Apiiro
 - Black Duck
 - OpenText

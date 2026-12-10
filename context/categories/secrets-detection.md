@@ -37,7 +37,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - GitGuardian: GitGuardian helps security and engineering teams find exposed credentials across code, collaboration tools, registries and developer machines. It also monitors public leaks, inventories non-human identities and routes findings to the people who can remediate them.
 - GitHub: GitHub, part of Microsoft, offers secret scanning and push protection. Its enterprise public monitoring can link credentials found elsewhere on public GitHub to the company through membership or a verified email domain.
 - Gitleaks: Open-source secret scanner. Detection only in this map. Validity verification is not asserted.
-- Cycode: Application security platform often shortlisted for secrets detection and ASPM. Scanner behavior is unverified in this seed.
+- Cycode: AppSec platform combining application security testing, software supply-chain security and ASPM, now branded an Agentic Development Security Platform. ADLC Security adds workstation protection, AI visibility, AI governance and guardrails for coding agents; Maestro coordinates security agents to fix findings. Also known for secrets detection.
 - GitLab: Publisher or maintainer of GitLab Secret Detection. Research candidate; see product-level evidence and scope.
 - MongoDB: Publisher or maintainer of Kingfisher. Research candidate; see product-level evidence and scope.
 - Betterleaks: Open-source project maintained by the makers of Gitleaks (README: "maintained by the folks who made Gitleaks, including the original author"). Aikido Security sponsors development and uses the engine in its own platform; it is not the publisher. Reviewed 2026-11-18.
