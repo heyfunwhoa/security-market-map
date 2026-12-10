@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 78
+vendors: 79
 ---
 
 # Agentic runtime enforcement
@@ -52,6 +52,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Arcjet: San Francisco developer security company founded 2023 by David Mytton (previously Server Density and Console.dev). SDKs run bot detection, rate limits, prompt-injection checks and data redaction in code; Guards (May 2026) and agent runtime security (Sep 2026) extend that into agent tool handlers and workflows. $3.6M seed led by a16z (Sep 2024) and $8.3M Series A led by Plural (Oct 2025), about $12M total.
 - Eve Security: Austin company founded 2025 by Nadav Cornberg (CEO), Sharon Eilon (CRO) and Amit Eliav (CTO). Runtime layer that turns security policy into deterministic enforcement for agents on Databricks, Copilot Studio, AgentCore, Bedrock and Glean. $3M seed (LiveOak, Tau, Sep 2025) extended by $4.5M led by Run Ventures (Sep 2026) to $7.5M.
 - CodeIntegrity: Founded May 2024 near Seattle by Steven Jung (CEO) and Abi Raghuram (CTO, ex-Truveta); now San Francisco. Deterministic runtime control layer that limits which systems and data an agent can reach. The Economist cited its sub-four-hour compromise of Notion's AI features. $5M seed led by Syn Ventures, $5.25M total; piloting with regulated companies.
+- Sondera: Policy enforcement for AI agents using a Cedar-based harness and coding-agent hooks. Documented decisions occur around agent execution rather than relying on model instructions alone.
 - Zenity: Zenity markets an AI agent security and governance platform: agent inventory, posture management, runtime boundaries and detection across SaaS, cloud and endpoint agents.
 - Straiker: Straiker markets agent security in three products: Discover AI (inventory and posture), Ascend AI (adversarial testing) and Defend AI (runtime protection).
 - Dash Security: Dash helps security teams see which AI agents and tools employees use, investigate what happened in a session and set rules for actions the agents can take.
