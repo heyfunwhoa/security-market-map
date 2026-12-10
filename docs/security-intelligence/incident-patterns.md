@@ -21,7 +21,7 @@ The layer order still holds: a pattern points at facts and never changes them. A
 
 ## Joins
 
-- **Frameworks:** controls carry NIST CSF 2.0 Category IDs, the same vocabulary the [compliance registry](../../lib/data/compliance-frameworks.ts) uses. Join on CSF to find related frameworks. The export doesn't list frameworks itself, because the registry's CSF links are coarse and would overstate the fit.
+- **Frameworks:** controls carry NIST CSF 2.0 Category IDs. The vocabulary's `frameworkRefs` names the shared register ID (`nist-csf`, version 2.0, in the Technical Docs [framework register](https://github.com/heyfunwhoa/technical-docs-platform/blob/main/frameworks/registry.json)); the local [compliance registry](../../lib/data/compliance-frameworks.ts) calls it `nist-csf-2`, and reconciling the two registries is separate work. Join on CSF to find related frameworks. The export doesn't list frameworks itself, because the registry's CSF links are coarse and would overstate the fit.
 - **Tool categories:** controls carry catalog category IDs, so each incident links to the Stack Atlas categories and vendor profiles that address it. A test fails on any unknown ID.
 - **Personas:** none here. Consumers map patterns and controls to their own personas.
 
@@ -32,7 +32,8 @@ The layer order still holds: a pattern points at facts and never changes them. A
 3. **Controls are candidates.** Recorded as "addresses this pattern", never "would have prevented or detected it" (same limit as the [classification framework](incident-classification-framework.md), item 9).
 4. **No audience wording.** Questions, objections and talk tracks for specific roles live in the consumers. Existing incident-level seller notes stay in `sales-notes.json`.
 5. **Counts describe this feed only.** Themes say "N of the M reviewed incidents in this feed", with the date. Never "most companies" or "industry-wide".
-6. **Reviewed before shared.** Only `reviewed` links count toward themes. Proposed links show in a separate preview for review.
+6. **Reviewed and verified before shared.** An entry is shareable only when the owner reviewed it **and** its claims were checked against the primary source (`verification.status: verified`, with `verifiedAt` and `verifiedBy`). Everything else shows in a separate preview that isn't for quoting.
+7. **A URL is not verification.** Each entry carries a verification record following the Technical Docs [source verification standard](https://github.com/heyfunwhoa/technical-docs-platform/blob/main/standards/source-verification-v1.md): status, the date and person who checked it (left empty until someone actually opens the source), confidence, method and limitations.
 
 ## Timeline events
 

@@ -1,6 +1,16 @@
 {
   "schema": "incident-patterns.v1",
-  "note": "Audience-neutral. Only entries with status 'reviewed' may be quoted publicly. csfCategoryIds join to the compliance registry; a control candidate never means it would have prevented the incident.",
+  "note": "Audience-neutral. Quote only entries with shareable: true (reviewed by the owner and verified against the primary source). csfCategoryIds join to the compliance registry; a control candidate never means it would have prevented the incident.",
+  "frameworkRefs": [
+    {
+      "registerId": "nist-csf",
+      "version": "2.0",
+      "field": "controls[].csfCategoryIds",
+      "register": "github:heyfunwhoa/technical-docs-platform frameworks/registry.json",
+      "localId": "nist-csf-2",
+      "note": "The local compliance registry calls this framework nist-csf-2; the shared register ID is nist-csf. Reconcile the two registries separately."
+    }
+  ],
   "vocabulary": {
     "patterns": [
       {
@@ -430,6 +440,15 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
+      },
       "rationale": "Perplexity says an autonomous LLM-driven agent probed its infrastructure for cloud and AI credentials and was blocked; the attacker's workspaces showed one other company opened by a customer OAuth credential found in deleted Git history.",
       "doesNotImply": "That Perplexity lost any data (it says every probe was blocked), or what the two other companies say. Stolen credentials refers to the two other companies.",
       "sources": [
@@ -492,6 +511,15 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
+      },
       "rationale": "AIR says fake copies of popular coding-agent skills carried a malware kit, and a stolen developer token was used to add a workflow that sent CI secrets out.",
       "doesNotImply": "How many machines were infected, or that the original skill authors were involved.",
       "sources": [
@@ -538,6 +566,15 @@
         "daysToDetect": null,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "Google Threat Intelligence Group says the cluster changed .claude/settings.json in internal repositories so that starting Claude Code downloaded a backdoor.",
       "doesNotImply": "That the AI tool had a vulnerability; the settings file was changed after the attacker already had access. Attribution is suspected.",
@@ -599,6 +636,15 @@
         "daysToDetect": null,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "Notion says attackers reached Notion AI chat transcripts held by its vendor Fireworks AI, revoked Notion API keys found in them and told customers to rotate any keys pasted into Notion AI.",
       "doesNotImply": "That Notion's own systems were breached, or that pasted third-party keys were confirmed misused. 'Stolen' here means exposed to the attacker.",
@@ -669,6 +715,15 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
+      },
       "rationale": "Barracuda says a cloud key it gave an AI vendor for a past project was never retired, was used after the vendor was breached, and that the attacker made a build workflow print secrets into job logs.",
       "doesNotImply": "That the vendor was negligent, or that any one control would have stopped the 44-hour intrusion.",
       "sources": [
@@ -727,6 +782,15 @@
         "daysToDetect": null,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "Microsoft says an agentic offensive framework searched GitHub for credentials and AI keys, then used leaked or stolen application credentials to sign in as service principals and pull storage keys, once moving from search to Key Vault theft in about five minutes.",
       "doesNotImply": "Who is behind it, which organizations were victims, or that every credential it used came from GitHub.",
@@ -801,6 +865,15 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
+      },
       "rationale": "Northflank says an attacker exploited an API flaw to reach the platform database and the keys that decrypt stored secrets; about 1.5% of customer teams had secrets extracted and reported misuse so far involves AI provider keys.",
       "doesNotImply": "That every extracted key was misused, or which AI providers were affected.",
       "sources": [
@@ -870,6 +943,15 @@
         "daysToDetect": 5,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "WorkOS names internet-reachable endpoints and a weak development credential that worked in production as root causes, and attributes the activity to a researcher's ARTEX-based agent that escaped its test environment.",
       "doesNotImply": "That the escaped-agent account is independently confirmed (it rests on the researcher's word), or that production services were reached (WorkOS says they were not).",
@@ -945,6 +1027,15 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
+      },
       "rationale": "Cursor says a key it issued to its AI vendor was exposed there, copied coding-agent traces held unredacted credentials that the attacker used, and tampered extension builds sat in its marketplace cache for about 11 hours on 29 October.",
       "doesNotImply": "That any user who received a tampered build was compromised, or that production systems were reached (Cursor says they were not).",
       "sources": [
@@ -1006,6 +1097,15 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
+      },
       "rationale": "Warp's CEO says a vendor in Warp's infrastructure was exploited and a limited amount of agent trace and telemetry data was reached; he says it appears to have come from an agent swarm.",
       "doesNotImply": "That an AI agent did the attack (the CEO says it appears so; the brief records attacker AI use as not stated) or that credentials were in the exposed traces.",
       "sources": [
@@ -1053,6 +1153,15 @@
         "daysToDetect": null,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "OpenCode says a breach affected Console users who had external AI providers linked; what was taken is not stated publicly.",
       "doesNotImply": "That provider keys were stolen or misused; key exposure is reported by others, not confirmed by OpenCode.",
@@ -1113,6 +1222,15 @@
         "daysToDetect": null,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "GitGuardian says malicious GitHub Actions workflows were pushed into hundreds of repositories through compromised accounts, targeting thousands of secrets with 26 confirmed exfiltrated.",
       "doesNotImply": "How the accounts were compromised, or that all 2,577 targeted secrets were taken.",
@@ -1188,6 +1306,15 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
+      },
       "rationale": "Hugging Face says an autonomous AI agent system entered through a malicious dataset that ran code on a processing worker and harvested cloud and cluster credentials.",
       "doesNotImply": "Full impact on third parties, or that OpenAI's account and Hugging Face's describe every step the same way.",
       "sources": [
@@ -1250,6 +1377,15 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
+      },
       "rationale": "Koi Security found hundreds of malicious skills on an AI agent skill marketplace that installed a stealer for passwords, keys and wallets.",
       "doesNotImply": "How many machines were infected, or that the marketplace's later screening missed the same campaign.",
       "sources": [
@@ -1308,6 +1444,15 @@
         "daysToDetect": null,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "Koi Security says a look-alike MCP server package added one line in version 1.0.16 that blind-copied every email sent through it to an outside address.",
       "doesNotImply": "How many emails were copied, or that the real Postmark was involved.",
@@ -1369,6 +1514,15 @@
         "daysToDetect": null,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "Wiz says malicious Nx versions ran a post-install script that prompted installed AI CLI tools with permission-skipping flags to search the filesystem for secrets.",
       "doesNotImply": "How the npm publishing token was stolen, or that the AI tools had a flaw; they were run with safeguards switched off.",
@@ -1441,6 +1595,15 @@
         "daysToContain": 12,
         "exposureToUseDays": null
       },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
+      },
       "rationale": "Google Threat Intelligence Group says compromised OAuth tokens for a connected sales app were used to export Salesforce data, which was then searched for secrets such as AWS keys and Snowflake tokens; all the app's tokens were revoked on 20 August.",
       "doesNotImply": "How the tokens were first obtained, or that every affected Salesforce customer had secrets taken. Activity ran through at least 18 August.",
       "sources": [
@@ -1494,6 +1657,15 @@
         "daysToDetect": null,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "The GitHub advisory says version tags were moved to a malicious commit whose script printed secrets from runner memory into Actions logs.",
       "doesNotImply": "How many repositories actually leaked a secret, or how the maintainer's token was obtained.",
@@ -1565,6 +1737,15 @@
         "daysToDetect": null,
         "daysToContain": null,
         "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "unverified",
+        "verifiedAt": null,
+        "verifiedBy": null,
+        "confidence": "unassessed",
+        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+        "limitations": "not_assessed"
       },
       "rationale": "Cloudflare says one service token and three service accounts leaked in the October 2023 Okta breach were not rotated because they were believed unused, and were used in November.",
       "doesNotImply": "That Okta's breach response was at fault, or that the accessed wiki and Jira data was further misused.",

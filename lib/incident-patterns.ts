@@ -22,6 +22,18 @@ export type TimelineEvent = {
   sourceId: string;
 };
 
+/** Claim-level verification, per Technical Docs standards/source-verification-v1. */
+export type Verification = {
+  status:
+    "unverified" | "partially_verified" | "verified" | "disputed" | "stale";
+  /** Set only after someone opened the primary source and checked these claims. */
+  verifiedAt: string | null;
+  verifiedBy: string | null;
+  confidence: "high" | "moderate" | "low" | "unassessed";
+  method: string;
+  limitations: string;
+};
+
 export type IncidentPatternEntry = {
   id: string;
   incidentId: string;
@@ -32,6 +44,7 @@ export type IncidentPatternEntry = {
   rationale: string;
   doesNotImply: string;
   basedOnSourceIds: string[];
+  verification: Verification;
   status: "proposed" | "reviewed" | "rejected";
   proposedBy: string;
   proposedOn: string;
@@ -56,8 +69,18 @@ export type ControlDefinition = {
   categoryIds: string[];
 };
 
+export type FrameworkRef = {
+  registerId: string;
+  version: string;
+  field: string;
+  register: string;
+  localId?: string;
+  note?: string;
+};
+
 export type Vocabulary = {
   status: string;
+  frameworkRefs: FrameworkRef[];
   patterns: PatternDefinition[];
   controls: ControlDefinition[];
   impacts: { id: string; label: string }[];
@@ -76,6 +99,28 @@ export const vocabulary = vocabularySeed as Vocabulary;
 export const allPatternEntries = patternsSeed as IncidentPatternEntry[];
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const VERIFICATION_STATUSES: readonly Verification["status"][] = [
+  "unverified",
+  "partially_verified",
+  "verified",
+  "disputed",
+  "stale",
+];
+const CONFIDENCE: readonly Verification["confidence"][] = [
+  "high",
+  "moderate",
+  "low",
+  "unassessed",
+];
+
+/** Shareable publicly: reviewed by the owner and its claims checked against the primary source. */
+export function isShareable(
+  entry: Pick<IncidentPatternEntry, "status" | "verification">,
+): boolean {
+  return (
+    entry.status === "reviewed" && entry.verification?.status === "verified"
+  );
+}
 const MONTH_OR_DAY = /^\d{4}-\d{2}(-\d{2})?$/;
 
 /** Problems with an entry; an empty list means it is well-formed. */
@@ -108,6 +153,21 @@ export function entryProblems(
       problems.push(`timeline source ${t.sourceId} is not the incident's own`);
     if (t.on > incident.disclosedOn)
       problems.push(`${t.event} ${t.on} is after disclosure`);
+  }
+  const v = entry.verification;
+  if (!v) problems.push("no verification record");
+  else {
+    if (!VERIFICATION_STATUSES.includes(v.status))
+      problems.push(`bad verification status ${v.status}`);
+    if (!CONFIDENCE.includes(v.confidence))
+      problems.push(`bad confidence ${v.confidence}`);
+    const checked =
+      v.status === "verified" || v.status === "partially_verified";
+    if (checked && (!v.verifiedAt || !DAY.test(v.verifiedAt) || !v.verifiedBy))
+      problems.push("verified without date and verifier");
+    if (!checked && (v.verifiedAt || v.verifiedBy))
+      problems.push("verification date set without a verified status");
+    if (!v.method.trim()) problems.push("empty verification method");
   }
   if (!entry.rationale.trim()) problems.push("empty rationale");
   if (!entry.doesNotImply.trim()) problems.push("empty doesNotImply");
@@ -283,45 +343,48 @@ export function renderThemesDoc(
   sources: ReadonlyMap<string, SeedSource> = sourceMap,
   vocab: Vocabulary = vocabulary,
 ): string {
-  const reviewed = buildThemes(entries, "reviewed", incidents, sources, vocab);
-  const proposed = buildThemes(entries, "proposed", incidents, sources, vocab);
-  const reviewedCount = new Set(
-    entries.filter((e) => e.status === "reviewed").map((e) => e.incidentId),
-  ).size;
-  const proposedCount = new Set(
-    entries.filter((e) => e.status === "proposed").map((e) => e.incidentId),
-  ).size;
-  const ready = reviewed.filter((t) => t.incidents.length >= THEME_MINIMUM);
+  const live = entries.filter((e) => e.status !== "rejected");
+  const shareable = live.filter(isShareable);
+  const notYet = live
+    .filter((e) => !isShareable(e))
+    .map((e) => ({ ...e, status: "proposed" as const }));
+  const ready = buildThemes(
+    shareable,
+    "reviewed",
+    incidents,
+    sources,
+    vocab,
+  ).filter((t) => t.incidents.length >= THEME_MINIMUM);
+  const preview = buildThemes(notYet, "proposed", incidents, sources, vocab);
+  const shareableCount = new Set(shareable.map((e) => e.incidentId)).size;
+  const notYetCount = new Set(notYet.map((e) => e.incidentId)).size;
+  const reviewedUnverified = live.filter(
+    (e) => e.status === "reviewed" && !isShareable(e),
+  ).length;
   const out = [
     "# Incident pattern themes",
     "",
     "Generated from `incident-patterns.json` and `incident-pattern-vocabulary.json` by `npm run docs:pattern-themes`. Don't edit by hand. Rules are in [incident-patterns.md](incident-patterns.md).",
     "",
-    `Counts describe this feed only. ${reviewedCount} incidents have reviewed patterns today; quote a theme as "N of those incidents, as of <date>", never "most companies".`,
+    `Counts describe this feed only. ${shareableCount} incidents are reviewed and source-verified today; quote a theme as "N of those incidents, as of <date>", never "most companies".`,
     "",
     `## Ready to share (${ready.length})`,
     "",
-    `Patterns with at least ${THEME_MINIMUM} reviewed incidents.`,
+    `Patterns with at least ${THEME_MINIMUM} incidents that are both reviewed and verified against their primary sources.`,
     "",
   ];
   if (ready.length === 0)
-    out.push("None yet. Review the proposed links below.", "");
-  for (const t of ready) out.push(...renderTheme(t, reviewedCount, vocab));
+    out.push("None yet. Review and verify the entries below.", "");
+  for (const t of ready) out.push(...renderTheme(t, shareableCount, vocab));
   out.push(
-    `## Proposed, not for sharing (${proposedCount} incidents)`,
+    `## Not for sharing yet (${notYetCount} incidents)`,
     "",
-    "A preview of what review would produce. Don't quote these counts until the links are reviewed.",
+    `Proposed, or reviewed but not yet verified against the primary source (${reviewedUnverified} reviewed and unverified). Don't quote these counts.`,
     "",
   );
-  for (const t of proposed) out.push(...renderTheme(t, proposedCount, vocab));
+  for (const t of preview) out.push(...renderTheme(t, notYetCount, vocab));
   return `${out.join("\n").trimEnd()}\n`;
 }
-
-export type FrameworkRef = {
-  id: string;
-  shortName: string;
-  csfCategoryIds: string[];
-};
 
 /**
  * Audience-neutral export for other repositories to slice by their own personas.
@@ -338,7 +401,8 @@ export function buildPatternExport(
   const union = (lists: string[][]) => [...new Set(lists.flat())].sort();
   return {
     schema: "incident-patterns.v1",
-    note: "Audience-neutral. Only entries with status 'reviewed' may be quoted publicly. csfCategoryIds join to the compliance registry; a control candidate never means it would have prevented the incident.",
+    note: "Audience-neutral. Quote only entries with shareable: true (reviewed by the owner and verified against the primary source). csfCategoryIds join to the compliance registry; a control candidate never means it would have prevented the incident.",
+    frameworkRefs: vocab.frameworkRefs,
     vocabulary: {
       patterns: vocab.patterns.map(({ id, label, definition, controlIds }) => ({
         id,
@@ -369,6 +433,8 @@ export function buildPatternExport(
           statedImpacts: e.statedImpacts,
           timeline: e.timeline,
           derivedTiming: derivedTiming(e),
+          shareable: isShareable(e),
+          verification: e.verification,
           rationale: e.rationale,
           doesNotImply: e.doesNotImply,
           sources: e.basedOnSourceIds

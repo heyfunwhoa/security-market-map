@@ -3,6 +3,16 @@
   "proposedBy": "agent-draft",
   "proposedOn": "2026-12-10",
   "note": "Vendor-neutral, audience-neutral failure patterns, control candidates and impact types. Audience views (questions, owners, objections) belong to consumers. Reviewed by the owner before any theme is shared.",
+  "frameworkRefs": [
+    {
+      "registerId": "nist-csf",
+      "version": "2.0",
+      "field": "controls[].csfCategoryIds",
+      "register": "github:heyfunwhoa/technical-docs-platform frameworks/registry.json",
+      "localId": "nist-csf-2",
+      "note": "The local compliance registry calls this framework nist-csf-2; the shared register ID is nist-csf. Reconcile the two registries separately."
+    }
+  ],
   "patterns": [
     {
       "id": "third_party_held_access",

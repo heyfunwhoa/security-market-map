@@ -31,7 +31,15 @@
     "basedOnSourceIds": ["source:barracuda-intrusion-2026"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:cloudflare-unrotated-okta-tokens-2023",
@@ -65,7 +73,15 @@
     "basedOnSourceIds": ["source:cloudflare-thanksgiving-2023"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:cursor-fireworks-vendor-key-2026",
@@ -95,7 +111,15 @@
     ],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:notion-fireworks-ai-chats-2026",
@@ -123,7 +147,15 @@
     "basedOnSourceIds": ["source:notion-fireworks-advisory-2026"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:warp-vendor-agent-logs-2026",
@@ -140,7 +172,15 @@
     "basedOnSourceIds": ["source:warp-ceo-x-statement-2026"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:workos-artex-sales-tool-2026",
@@ -171,7 +211,15 @@
     ],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:northflank-env-vars-2026",
@@ -202,7 +250,15 @@
     ],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:opencode-console-provider-keys-2026",
@@ -216,7 +272,15 @@
     "basedOnSourceIds": ["source:opencode-x-breach-statement-2026"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:artex-github-secrets-entra-2026",
@@ -243,7 +307,15 @@
     ],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:perplexity-autonomous-ai-credential-hunt-2026",
@@ -272,7 +344,15 @@
     "basedOnSourceIds": ["source:perplexity-autonomous-ai-attacker-2026"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:openai-models-hugging-face-intrusion-2026",
@@ -293,7 +373,15 @@
     ],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:midnight-neptune-claude-code-settings-2026",
@@ -307,7 +395,15 @@
     "basedOnSourceIds": ["source:gtig-ai-threat-tracker-nov-2026"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:clawhavoc-clawhub-skills-2026",
@@ -324,7 +420,15 @@
     ],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:trojanpony-fake-agent-skills-2026",
@@ -348,7 +452,15 @@
     "basedOnSourceIds": ["source:air-trojanpony-2026"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:nx-s1ngularity-2025",
@@ -372,7 +484,15 @@
     "basedOnSourceIds": ["source:wiz-s1ngularity-2025"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:tj-actions-changed-files-2025",
@@ -390,7 +510,15 @@
     "basedOnSourceIds": ["source:ghsa-mrrh-fwg8-r2c3"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:ghostaction-wave-oct-2026",
@@ -418,7 +546,15 @@
     ],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:salesloft-drift-oauth-tokens-2025",
@@ -452,7 +588,15 @@
     "basedOnSourceIds": ["source:gtig-salesloft-drift-2025"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   },
   {
     "id": "patterns:postmark-mcp-malicious-npm-2025",
@@ -466,6 +610,14 @@
     "basedOnSourceIds": ["source:koi-postmark-mcp-backdoor-2025"],
     "status": "proposed",
     "proposedBy": "agent-draft",
-    "proposedOn": "2026-12-10"
+    "proposedOn": "2026-12-10",
+    "verification": {
+      "status": "unverified",
+      "verifiedAt": null,
+      "verifiedBy": null,
+      "confidence": "unassessed",
+      "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
+      "limitations": "not_assessed"
+    }
   }
 ]

@@ -2,17 +2,17 @@
 
 Generated from `incident-patterns.json` and `incident-pattern-vocabulary.json` by `npm run docs:pattern-themes`. Don't edit by hand. Rules are in [incident-patterns.md](incident-patterns.md).
 
-Counts describe this feed only. 0 incidents have reviewed patterns today; quote a theme as "N of those incidents, as of <date>", never "most companies".
+Counts describe this feed only. 0 incidents are reviewed and source-verified today; quote a theme as "N of those incidents, as of <date>", never "most companies".
 
 ## Ready to share (0)
 
-Patterns with at least 3 reviewed incidents.
+Patterns with at least 3 incidents that are both reviewed and verified against their primary sources.
 
-None yet. Review the proposed links below.
+None yet. Review and verify the entries below.
 
-## Proposed, not for sharing (19 incidents)
+## Not for sharing yet (19 incidents)
 
-A preview of what review would produce. Don't quote these counts until the links are reviewed.
+Proposed, or reviewed but not yet verified against the primary source (0 reviewed and unverified). Don't quote these counts.
 
 ### A vendor held the access (7 of 19)
 

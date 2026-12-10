@@ -10,6 +10,7 @@ import {
   derivedTiming,
   entryProblems,
   incidentMap,
+  isShareable,
   renderThemesDoc,
   sourceMap,
   vocabulary,
@@ -116,6 +117,71 @@ describe("incident pattern entries", () => {
         "unknown pattern nope",
         "source source:other is not one of the incident's own",
       ]),
+    );
+  });
+});
+
+describe("verification gate", () => {
+  const base = allPatternEntries[0];
+  const verified = {
+    ...base,
+    status: "reviewed" as const,
+    reviewedBy: "Owner",
+    reviewedOn: "2026-12-10",
+    verification: {
+      ...base.verification,
+      status: "verified" as const,
+      verifiedAt: "2026-12-10",
+      verifiedBy: "Owner",
+    },
+  };
+
+  it("shares only reviewed and verified entries", () => {
+    expect(isShareable(verified)).toBe(true);
+    expect(isShareable({ ...verified, status: "proposed" })).toBe(false);
+    expect(
+      isShareable({
+        ...verified,
+        verification: { ...verified.verification, status: "unverified" },
+      }),
+    ).toBe(false);
+  });
+
+  it("requires a date and verifier for verified claims, and none otherwise", () => {
+    expect(entryProblems(verified, incidentMap)).toEqual([]);
+    expect(
+      entryProblems(
+        {
+          ...verified,
+          verification: { ...verified.verification, verifiedAt: null },
+        },
+        incidentMap,
+      ),
+    ).toContain("verified without date and verifier");
+    expect(
+      entryProblems(
+        {
+          ...base,
+          verification: { ...base.verification, verifiedAt: "2026-12-10" },
+        },
+        incidentMap,
+      ),
+    ).toContain("verification date set without a verified status");
+  });
+
+  it("keeps unverified entries out of shareable themes", () => {
+    expect(
+      renderThemesDoc([{ ...verified, verification: base.verification }]),
+    ).toContain("## Ready to share (0)");
+  });
+
+  it("points CSF links at the shared framework register", () => {
+    expect(vocabulary.frameworkRefs).toContainEqual(
+      expect.objectContaining({
+        registerId: "nist-csf",
+        version: "2.0",
+        field: "controls[].csfCategoryIds",
+      }),
     );
   });
 });
