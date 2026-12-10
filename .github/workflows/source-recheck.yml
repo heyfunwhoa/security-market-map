@@ -42,6 +42,14 @@ jobs:
         run: |
           set -euo pipefail
           printf '\n\nFull list: %s\n' "$RUN_URL" >> "$RUNNER_TEMP/report.md"
+          # Reader reports from the site's "Something off?" form, so Monday review is one place.
+          gh label create from-site --repo "$REPO" --color fbca04 --description "Filed by a reader through the site form" --force
+          reports=$(gh issue list --repo "$REPO" --label from-site --state open --limit 50 --json number,title --jq '.[] | "- [ ] #\(.number) \(.title)"')
+          if [ -n "$reports" ]; then
+            printf '\n\n## Reader reports to review\n\n%s\n' "$reports" >> "$RUNNER_TEMP/report.md"
+          else
+            printf '\n\n## Reader reports to review\n\nNone open.\n' >> "$RUNNER_TEMP/report.md"
+          fi
           gh label create source-recheck --repo "$REPO" --color c5def5 --description "Weekly source recheck results" --force
           number=$(gh issue list --repo "$REPO" --label source-recheck --state open --json number --jq '.[0].number // empty')
           if [ -z "$number" ]; then
