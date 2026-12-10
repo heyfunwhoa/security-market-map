@@ -20,6 +20,11 @@ const pr = (id: string, publisher: string, title: string, url: string, published
   src({ id, publisher, title: `${publisher} — ${title}`, url, sourceType: "press_release", publishedAt, excerpt });
 
 export const verificationSources: Source[] = [
+  // 2026-12-09: Torq's acquisition of Jit (flagged by Kristen; confirmed against Torq's post and news coverage).
+  { ...vm("src-vf-torq-jit-blog", "Torq", "Torq acquires Jit: the grounding layer the AI SOC has been missing", "https://torq.io/blog/torq-acquires-jit/",
+    "Torq CTO post says Torq has acquired Jit, an agentic security platform built on a Security Context Graph, and that the context graph becomes a foundation of the Torq AI SOC Platform without a separate product line. Jit co-founder and CTO David Melamed joins Torq as Head of Emerging Technologies. Says nothing about Jit's AppSec scanning product."), publishedAt: "2026-05-18", volatility: "stable", retrievedAt: "2026-12-09" },
+  { ...src({ id: "src-vf-torq-jit-siliconangle", publisher: "SiliconANGLE", title: "SiliconANGLE — Torq acquires AI security startup Jit to add context graphs to its SOC platform", url: "https://siliconangle.com/2026/05/19/torq-acquires-ai-security-startup-jit-add-context-graphs-soc-platform/", sourceType: "news", publishedAt: "2026-05-19",
+    excerpt: "Torq announced it acquired Jit.io for an undisclosed price. Founded in 2021, Jit bundled SAST, SCA, IaC, secrets, container scanning and SBOM generation for developers, then reoriented around an AI Context Graph that Torq plans to fold into its AI SOC Platform. Cites PitchBook for $46.7M raised." }), retrievedAt: "2026-12-09" },
   vm("src-vf-airlock-agentic", "Airlock Digital", "Agentic AI usage control", "https://www.airlockdigital.com/agentic-ai-usage-control",
     "Agentic Control uses the Airlock Enforcement Agent to evaluate an AI agent's proposed commands before execution and steer the agent with the policy decision."),
   pr("src-vf-airlock-launch", "Airlock Digital", "Airlock Digital launches Agentic Control", "https://www.airlockdigital.com/press-release-airlock-digital-launches-agentic-control", null,
@@ -124,6 +129,8 @@ const V = "vendor";
 const P = "product";
 
 export const verificationClaims: Claim[] = [
+  claim("claim-vf-torq-jit", V, "jit", null, "Torq acquired Jit in May 2026 for an undisclosed price and is folding Jit's AI Context Graph into its AI SOC Platform.", s["src-vf-torq-jit-siliconangle"], "high", "News coverage of the announcement; Torq's own post (src-vf-torq-jit-blog) confirms. Neither says whether Jit's AppSec product continues."),
+  claim("claim-vf-torq-jit-cto", V, "jit", null, "Torq says Jit co-founder and CTO David Melamed joined Torq as Head of Emerging Technologies through the acquisition.", s["src-vf-torq-jit-blog"], "high", "Acquirer's blog post."),
   claim("claim-vf-airlock-preexec", P, "airlock-agentic-ai-usage-control", PRE, "Airlock Digital says Agentic Control evaluates an AI agent's proposed commands before execution.", s["src-vf-airlock-agentic"], "high", "Vendor product page."),
   claim("claim-vf-airlock-ga", P, "airlock-agentic-ai-usage-control", null, "Airlock Digital says Agentic Control is available to customers with v7.1 for Codex and Claude.", s["src-vf-airlock-launch"], "high", "Vendor release."),
   claim("claim-vf-a16y-company", V, "autonomous-security", null, "Autonomous Security says it is based in New York and began as MCPTotal in early 2025.", s["src-vf-a16y-about"], "high", "Vendor about page."),
@@ -159,6 +166,7 @@ export const verificationClaims: Claim[] = [
 ];
 
 export const verificationEvents: CatalogEvent[] = [
+  { id: "evt-vf-torq-jit", vendorId: "jit", date: "2026-05-19", kind: "acquisition", title: "Torq acquires Jit", summary: "Announced as completed; price undisclosed. Torq is folding Jit's AI Context Graph into its AI SOC Platform. What happens to Jit's AppSec bundle is not stated.", sourceId: "src-vf-torq-jit-siliconangle" },
   { id: "evt-vf-zimperium-liberty", vendorId: "zimperium", date: "2022-03-29", kind: "acquisition", title: "Liberty Strategic Capital acquires Zimperium", summary: "Controlling interest acquired for about $525M; SoftBank Corp. stays a minority investor.", sourceId: "src-vf-zimperium-liberty" },
   { id: "evt-vf-silverfort-fabrix", vendorId: "silverfort", date: "2026-04-28", kind: "acquisition", title: "Silverfort acquires Fabrix Security", summary: "Fabrix's AI decisioning engine to be combined with Silverfort runtime access protection; most joint capabilities expected in the second half of 2026.", sourceId: "src-vf-silverfort-fabrix" },
   { id: "evt-vf-a16y-rename", vendorId: "autonomous-security", date: null, kind: "rename", title: "MCPTotal renames to Autonomous Security", summary: "The company that began as MCPTotal in early 2025 now operates as Autonomous Security.", sourceId: "src-vf-a16y-rename" },
