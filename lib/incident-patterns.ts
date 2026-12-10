@@ -171,6 +171,16 @@ export function entryProblems(
   if (!entry.doesNotImply.trim()) problems.push("empty doesNotImply");
   if (entry.status === "reviewed" && (!entry.reviewedBy || !entry.reviewedOn))
     problems.push("reviewed without reviewer");
+  // An agent's check alone never makes an entry shareable: the owner confirms the sources on approval.
+  if (
+    entry.status === "reviewed" &&
+    entry.reviewedBy &&
+    v?.status === "verified" &&
+    !v.verifiedBy?.includes(entry.reviewedBy)
+  )
+    problems.push(
+      "reviewed as verified without the reviewer confirming the sources",
+    );
   return problems;
 }
 

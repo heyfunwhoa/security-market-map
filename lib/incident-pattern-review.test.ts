@@ -26,23 +26,56 @@ describe("pattern review", () => {
   });
 
   it("approval records who and when, and leaves the input alone", () => {
-    const out = applyDecision(first, "approve", " Kristen ", "2026-12-10");
+    const out = applyDecision(
+      first,
+      "approve",
+      " Kristen ",
+      "2026-12-10",
+      true,
+    );
     expect(out).toMatchObject({
       status: "reviewed",
       reviewedBy: "Kristen",
       reviewedOn: "2026-12-10",
     });
+    expect(out.verification.verifiedBy).toMatch(
+      /^Kristen \(owner\) confirmed the sources; first checked by Claude \(agent\)/,
+    );
+    expect(out.verification.verifiedBy).not.toMatch(/owner review pending/);
     expect(first.status).toBe("proposed");
+    expect(first.verification.verifiedBy).toMatch(/^Claude/);
     expect(entryProblems(out, incidentMap, vocab)).toEqual([]);
     expect(isShareable(out)).toBe(out.verification.status === "verified");
+  });
+
+  it("won't approve a checked entry until the reviewer confirms the sources", () => {
+    expect(() => applyDecision(first, "approve", "K", "2026-12-10")).toThrow(
+      /confirm the sources/,
+    );
+  });
+
+  it("flags an approval that only the agent checked", () => {
+    const agentOnly = {
+      ...first,
+      status: "reviewed" as const,
+      reviewedBy: "Kristen",
+      reviewedOn: "2026-12-10",
+    };
+    expect(entryProblems(agentOnly, incidentMap, vocab)).toContain(
+      "reviewed as verified without the reviewer confirming the sources",
+    );
   });
 
   it("rejection is recorded, and needs a reviewer and a real date", () => {
     expect(applyDecision(first, "reject", "K", "2026-12-10").status).toBe(
       "rejected",
     );
-    expect(() => applyDecision(first, "approve", "  ", "2026-12-10")).toThrow();
-    expect(() => applyDecision(first, "approve", "K", "Dec 10")).toThrow();
+    expect(() =>
+      applyDecision(first, "approve", "  ", "2026-12-10", true),
+    ).toThrow();
+    expect(() =>
+      applyDecision(first, "approve", "K", "Dec 10", true),
+    ).toThrow();
   });
 
   it("shows every axis, the check, and each source URL", () => {

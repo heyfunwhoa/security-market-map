@@ -58,7 +58,7 @@ Derived numbers (attacker window, time to detect, time to contain) are computed 
 
 ## Reviewing entries
 
-Run `npm run patterns:review` (default 5 at a time; `-- --limit 10` for more). Each entry shows its patterns on all three axes, controls, timeline, rationale, what it doesn't imply, how it was checked, and the source links. Answer `a` to approve, `r` to reject, `n` to note a fix (saved to `pattern-review-notes.md`, entry stays proposed), `s` to skip or `q` to stop. Decisions save as you go, and the themes doc and export regenerate at the end. Commit the result on a branch and open a PR. Open each source link before approving.
+Run `npm run patterns:review` (default 5 at a time; `-- --limit 10` for more). Each entry shows its patterns on all three axes, controls, timeline, rationale, what it doesn't imply, how it was checked, and the source links. Answer `a` to approve (it then asks whether you opened the sources and confirmed the claims; only a yes approves, and records you as a verifier ahead of the agent's check), `r` to reject, `n` to note a fix (saved to `pattern-review-notes.md`, entry stays proposed), `s` to skip or `q` to stop. Decisions save as you go, and the themes doc and export regenerate at the end. Commit the result on a branch and open a PR. An agent's check alone never makes an entry shareable.
 
 ## Using it
 

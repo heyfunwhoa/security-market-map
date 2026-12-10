@@ -93,19 +93,36 @@ for (const [n, entry] of queue.entries()) {
       sources,
     }),
   );
-  const answer = (
-    await ask("\n[a]pprove  [r]eject  [n]ote  [s]kip  [q]uit > ")
-  )
+  const answer = (await ask("\n[a]pprove  [r]eject  [n]ote  [s]kip  [q]uit > "))
     .trim()
     .toLowerCase();
   if (answer === "q") break;
   if (answer === "a" || answer === "r") {
+    const checked = ["verified", "partially_verified"].includes(
+      entry.verification.status,
+    );
+    let confirmed = false;
+    if (answer === "a" && checked) {
+      const yes = (
+        await ask(
+          "Did you open the sources and confirm the claims above? [y/n] > ",
+        )
+      )
+        .trim()
+        .toLowerCase();
+      if (yes !== "y") {
+        console.log("Not approved. Open the sources first; left as proposed.");
+        continue;
+      }
+      confirmed = true;
+    }
     const i = entries.findIndex((e) => e.id === entry.id);
     entries[i] = applyDecision(
       entry,
       answer === "a" ? "approve" : "reject",
       reviewer,
       today,
+      confirmed,
     );
     save();
     changed++;

@@ -20,21 +20,43 @@ export function pendingEntries(
   return entries.filter((e) => e.status === "proposed");
 }
 
-/** Marks an entry reviewed or rejected. Returns a new object; the input is unchanged. */
+/**
+ * Marks an entry reviewed or rejected. Returns a new object; the input is unchanged.
+ * Approving a checked entry requires the reviewer to confirm they read the sources; the
+ * reviewer is then recorded as a verifier, ahead of any earlier (agent) check.
+ */
 export function applyDecision(
   entry: IncidentPatternEntry,
   decision: ReviewDecision,
   reviewer: string,
   today: string,
+  confirmedSources = false,
 ): IncidentPatternEntry {
-  if (!reviewer.trim()) throw new Error("reviewer is required");
+  const who = reviewer.trim();
+  if (!who) throw new Error("reviewer is required");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today))
     throw new Error("today must be YYYY-MM-DD");
+  const v = entry.verification;
+  const checked = v.status === "verified" || v.status === "partially_verified";
+  if (decision === "approve" && checked && !confirmedSources)
+    throw new Error("confirm the sources before approving a checked entry");
+  const earlier = v.verifiedBy
+    ?.replace(/;\s*owner review pending\.?$/i, "")
+    .trim();
   return {
     ...entry,
     status: decision === "approve" ? "reviewed" : "rejected",
-    reviewedBy: reviewer.trim(),
+    reviewedBy: who,
     reviewedOn: today,
+    ...(decision === "approve" && checked
+      ? {
+          verification: {
+            ...v,
+            verifiedAt: today,
+            verifiedBy: `${who} (owner) confirmed the sources${earlier ? `; first checked by ${earlier}` : ""}`,
+          },
+        }
+      : {}),
   };
 }
 
