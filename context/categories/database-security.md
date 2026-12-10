@@ -3,7 +3,7 @@ id: "database-security"
 type: "category"
 name: "Database security"
 layer: "core"
-vendors: 4
+vendors: 5
 ---
 
 # Database security
@@ -33,6 +33,7 @@ Activity monitoring and controls on the database itself. It watches queries. It 
 
 - Imperva
 - Privacera
+- Formal
 
 ## What buyers do instead
 

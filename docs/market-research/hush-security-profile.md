@@ -4,6 +4,8 @@
 
 ## Buyer decision and market placement
 
+Related category research: [reducing standing access](standing-access-reduction-foundation.md). [Akeyless's December 2 ISI launch](akeyless-profile.md) is an adjacent competitive development combining secrets lifecycle, identity discovery and risk prioritization. Compare actual runtime evidence and enforcement paths rather than assuming identical coverage.
+
 Can we tell which workloads and agents use sensitive access today, then remove standing access for a specific workflow without disrupting it? Start with [NHI and workload identity](https://security-market-map.vercel.app/categories/nhi). Workload identity management (`wim`) and agent identity (`agent-identity`) explain how credentials are issued or access is delegated. Secrets management (`secrets-management`) and detection and remediation (`secrets-detection`) cover adjacent steps in the same workflow. See the [secrets management decision guide](secrets-management-comparison.md) for the broader evaluation.
 
 Security or IAM can sponsor the inventory and policy program. Platform and SRE need to own deployment and rollback. Application owners need to confirm that workloads still work after changes. Typical evaluation triggers include a vault migration, a credential with no accountable owner, or an AI rollout that delegates access to enterprise data. These are editorial buyer hypotheses.

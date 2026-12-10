@@ -37,6 +37,7 @@ Secure plants, lines, and control systems where availability and safety come fir
 ## Objections
 
 - "We can't risk downtime on the plant floor." Usually about: Safety and production come before security. Reframe to test: Start with passive visibility that doesn't touch devices, and plan changes inside maintenance windows. — hypothesis
+- "We can't take downtime to install anything." Usually about: Production risk outweighs security risk in operations' eyes. Reframe to test: Compare the planned change window with the cost of the last unplanned outage. — hypothesis
 
 ## Qualification questions
 

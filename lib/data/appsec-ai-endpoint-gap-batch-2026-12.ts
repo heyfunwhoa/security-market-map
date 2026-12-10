@@ -1843,8 +1843,8 @@ export const gapBatchSources: Source[] = [
   }),
   src({
     id: "src-gb-mobb-1",
-    title: "Mobb — about us",
-    url: "https://mobb.ai/about-us",
+    title: "Mobb — about us (archived copy; original page removed)",
+    url: "https://web.archive.org/web/20260813145219/https://www.mobb.ai/about-us",
     publisher: "mobb.ai",
     sourceType: "vendor_marketing",
     publishedAt: null,

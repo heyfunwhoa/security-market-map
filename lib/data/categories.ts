@@ -194,7 +194,7 @@ const identitySeed: Omit<Category, "domainIds">[] = [
     group: "credentials",
     layer: "core",
     definition:
-      "Finding credentials in code, tickets, images, chat, and other places they should not be, then verifying whether they still work and getting them rotated. Detection does not issue the replacement credential.",
+      "Finding credentials in code, tickets, images, chat and other locations, checking validity when supported, preventing exposure and routing rotation or revocation. A credential can be valid without observed runtime use. Detection is distinct from issuing the replacement credential.",
     buyerQuestion: "Where are live secrets exposed, and who has to revoke them?",
     buyerOwner: "AppSec or DevSecOps. This is often the seller's home territory.",
     triggers: ["Secret in a public commit", "Scanner pilot", "Incident from a leaked key"],
@@ -219,7 +219,7 @@ const identitySeed: Omit<Category, "domainIds">[] = [
     group: "credentials",
     layer: "core",
     definition:
-      "Vaulting, dynamic issuance, rotation, PKI, and key management. The secret is the credential. The workload or person using it is a separate identity.",
+      "Vaulting, credential delivery, dynamic issuance, leases, rotation, revocation, PKI and key management. A stored secret, a short-lived credential and an underlying persistent permission are different controls. The workload or person using a credential is a separate identity.",
     buyerQuestion: "Where should this credential live, and can we issue it for a short time instead of storing it?",
     buyerOwner: "Platform, SRE, or a secrets-management owner.",
     triggers: ["Hardcoded database passwords", "Certificate expiry", "Vault consolidation"],
@@ -244,7 +244,7 @@ const identitySeed: Omit<Category, "domainIds">[] = [
     group: "machines",
     layer: "core",
     definition:
-      "Service accounts, service principals, CI jobs, apps, containers, APIs, and bots. The work is discovery, ownership, purpose, lifecycle, permissions, and decommissioning. A key is not the identity.",
+      "Service accounts, service principals, CI jobs, apps, containers, APIs, and bots. The work is discovery, ownership, purpose, lifecycle, permissions, runtime credential usage and decommissioning. Identity lineage relates principals, grants, consumers and resources; observed usage differs from confirmed credential validity. A key is not the identity.",
     buyerQuestion: "Which machine identities exist, who owns them, and which ones should already be gone?",
     buyerOwner: "IAM, cloud security, or a new NHI owner. AppSec often finds the symptom first.",
     triggers: ["Service-account sprawl", "Leaked key with no owner", "Audit of non-human access", "OWASP NHI concerns"],
@@ -269,7 +269,7 @@ const identitySeed: Omit<Category, "domainIds">[] = [
     group: "machines",
     layer: "core",
     definition:
-      "How a running workload proves what it is and gets a short-lived credential for the next hop, without a stored secret: attestation, issued workload identities such as SPIFFE IDs, federation between clouds and CI, and policy on which workload may reach which resource. NHI programs inventory and govern identities that already exist. WIM changes how workloads authenticate. A vault stores or issues secrets. WIM tries to remove the stored secret.",
+      "How a running workload proves what it is and gets a short-lived credential for the next hop, without a stored secret: attestation, issued workload identities such as SPIFFE IDs, federation between clouds and CI, and policy on which workload may reach which resource. NHI programs inventory and govern identities that already exist. WIM changes how workloads authenticate and obtain authorized access, also called workload IAM (WIAM) in market language. Federation, credential brokering and dynamic issuance can reduce persistent secrets at particular hops; a broker may retain an upstream credential.",
     buyerQuestion: "Can this service, job, or container prove what it is at runtime and get access without a long-lived key?",
     buyerOwner: "Platform engineering or SRE, with cloud security or IAM setting policy.",
     triggers: [
@@ -303,7 +303,7 @@ const identitySeed: Omit<Category, "domainIds">[] = [
     group: "machines",
     layer: "core",
     definition:
-      "Inventory of agents, human delegation, MCP or tool access, gateways, and a decision on each action. An agent that can call tools is not just another service account with a static key.",
+      "Inventory and registration of agents, autonomous identity, delegated authorization (on behalf of a user), agent-to-agent delegation, resource token issuance, MCP gateways and request-time policy. Agent identity providers (AIdP) are an emerging vendor framing. Identity issuance and enforcement of a tool action are separate controls.",
     buyerQuestion: "Which agent is this, who authorized it, and what may it do on this call?",
     buyerOwner: "Identity plus the AI platform owner. Security often gets pulled in after a pilot.",
     triggers: ["MCP servers in the enterprise", "Agent pilots with standing tokens", "Board question on AI access"],
@@ -328,7 +328,7 @@ const identitySeed: Omit<Category, "domainIds">[] = [
     group: "adjacent",
     layer: "adjacent",
     definition:
-      "Policy engines and relationship-based authorization that sit beside the directory and the IGA suite. They decide an action. They are not, by themselves, a certification campaign.",
+      "Policy engines and relationship-based authorization that sit beside directories and IGA suites. A policy decision point evaluates attributes, relationships and scope; a policy enforcement point applies the decision to an action. A decision alone is neither enforcement nor an access certification.",
     buyerQuestion: "Where does the allow or deny happen at the moment of the call?",
     buyerOwner: "Platform or application security architect.",
     triggers: ["Fine-grained authorization project", "Multiple policy languages", "Agent runtime needs a decision point"],

@@ -61,6 +61,26 @@ The Agentic Top 10 was already covered by the existing `owasp-genai-top-10` entr
 - **AI Exchange:** the claim cites only the "About" section of its overview page. The agentic section was not loaded.
 - **CSA, ISO and ENISA pages:** only product or landing pages were read. ISO standard texts are paid, and the CSA IAM paper's full text needs a login.
 
+### Batch 3: agent and workload identity protocols (8 claims, 6 registry entries)
+
+These are the specifications agent-identity products are built on. They are protocols rather than compliance frameworks, and are listed so the catalog can name them.
+
+| Spec                                                  | Status                                           | Category          |
+| ----------------------------------------------------- | ------------------------------------------------ | ----------------- |
+| IETF WIMSE architecture, section 3.4.11 on AI agents  | Internet-Draft -09, Nov 2026                     | agent identity    |
+| IETF WIMSE AI Identity Management System (AIMS)       | WG draft -01, Nov 2026                           | agent identity    |
+| RFC 8693 OAuth 2.0 Token Exchange                     | RFC, Jan 2020                                    | workload identity |
+| OAuth Transaction Tokens                              | Draft -11; WG consensus; IESG milestone Dec 2026 | workload identity |
+| MCP authorization spec                                | Spec revision 2026-07-28                         | MCP security      |
+| SPIFFE                                                | Stable specs                                     | workload identity |
+| A2A protocol                                          | 1.0.0 (Linux Foundation)                         | agentic runtime   |
+| OpenID Foundation, Identity Management for Agentic AI | Whitepaper, Oct 2025                             | agent identity    |
+
+- **Registry entries:** `ietf-wimse`, `oauth-token-exchange`, `oauth-transaction-tokens`, `mcp-authorization`, `spiffe`, `a2a-protocol`.
+- **No registry entry:** the OpenID paper, which is a whitepaper rather than a specification.
+- **A2A:** only the introduction and version were read.
+- **SPIFFE issuers:** the claim records the issuers SPIFFE lists. Being on or off that list is not a capability finding about any vendor.
+
 ## Notes on status
 
 - **Final standards:** typed `standard`.

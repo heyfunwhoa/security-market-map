@@ -1,3 +1,4 @@
+import { apiAiControlProducts, apiAiControlSources, apiAiControlClaims } from "./data/api-ai-controls-2026-12";
 import { industryProductEvidence } from "./data/industry-product-evidence";
 import { industryDataControls } from "./data/industry-data-controls";
 import {
@@ -340,6 +341,13 @@ import {
   agentStartupProductClaims,
 } from "./data/ai-agent-security-startups-2026-12";
 import {
+  formalVendors,
+  formalProducts,
+  formalSources,
+  formalClaims,
+  formalProductClaims,
+} from "./data/formal-2026-12";
+import {
   agentGapVendors,
   agentGapProducts,
   agentGapSources,
@@ -491,7 +499,9 @@ function parseCatalog(): Catalog {
       ...aiAgentPeerClaims,
       ...dashClaims,
       ...agentStartupClaims,
+      ...formalClaims,
       ...agentStartupProductClaims,
+      ...formalProductClaims,
       ...agentGapClaims,
       ...agentGapProductClaims,
       ...endpointDirClaims,
@@ -505,6 +515,7 @@ function parseCatalog(): Catalog {
       ...hushClaims,
       ...sacrIdentityGapClaims,
       ...sacrRemainingClaims,
+      ...apiAiControlClaims,
       ...obsIastShadowClaims,
       ...ciamAnalystClaims,
     ]);
@@ -538,6 +549,7 @@ function parseCatalog(): Catalog {
           ...aiAgentMarketVendors,
           dashVendor,
           ...agentStartupVendors,
+          ...formalVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
           ...gapBatchVendors,
@@ -581,6 +593,7 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerProducts,
         dashProduct,
         ...agentStartupProducts,
+        ...formalProducts,
         ...agentGapProducts,
         ...endpointDirProducts,
         ...gapBatchProducts,
@@ -591,6 +604,7 @@ function parseCatalog(): Catalog {
         ...hushProducts,
         ...sacrIdentityGapProducts,
         ...sacrRemainingProducts,
+        ...apiAiControlProducts,
         ...obsIastShadowProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
@@ -691,6 +705,7 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerSources,
         ...dashSources,
         ...agentStartupSources,
+        ...formalSources,
         ...agentGapSources,
         ...endpointDirSources,
         ...gapBatchSources,
@@ -703,6 +718,7 @@ function parseCatalog(): Catalog {
         ...hushSources,
         ...sacrIdentityGapSources,
         ...sacrRemainingSources,
+        ...apiAiControlSources,
         ...obsIastShadowSources,
         ...ciamAnalystSources,
       ]),

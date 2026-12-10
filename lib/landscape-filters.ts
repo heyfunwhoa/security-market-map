@@ -20,6 +20,15 @@ export function searchLandscape(
   return { products, companies: matches };
 }
 
+/** Distinguish a missing catalog entry from a result hidden by the current filters. */
+export function landscapeEmptyAction(
+  allRows: LandscapeRow[], companies: CompanySearchEntry[], query: string, hasVisibleMatch: boolean,
+): "none" | "broaden" | "suggest" {
+  if (!query.trim() || hasVisibleMatch) return "none";
+  const global = searchLandscape(allRows, companies, query, false);
+  return global.products.length || global.companies.length ? "broaden" : "suggest";
+}
+
 export const initialLandscapeFilters = {
   domain: "all", category: "all", useCase: "all", persona: "all", framework: "all",
   deployment: "all", scope: "all", relation: "all", focusedProduct: "all",

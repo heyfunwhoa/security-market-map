@@ -367,7 +367,7 @@ export const ispmWimProducts: Product[] = [
     "slug": "defakto-platform",
     "vendorId": "defakto",
     "name": "Defakto non-human IAM platform",
-    "positioning": "SPIFFE-based short-lived identities for workloads, CI/CD jobs, machines and AI agents, replacing stored secrets.",
+    "positioning": "SPIFFE-based short-lived workload identities. Defakto Mint documents exchanging a JWT-SVID for short-lived OAuth access to a compatible MCP server, without a stored client secret for that hop.",
     "primaryCategoryIds": [
       "wim"
     ],
