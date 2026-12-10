@@ -3,7 +3,7 @@ id: "itdr"
 type: "category"
 name: "Identity threat detection and posture (ITDR, ISPM)"
 layer: "core"
-vendors: 30
+vendors: 31
 ---
 
 # Identity threat detection and posture (ITDR, ISPM)
@@ -57,6 +57,7 @@ From 7 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Vectra AI
 - DTEX Systems
 - Obsidian Security
+- ClearVector
 - Thinkst Applied Research
 - Acalvio
 - Orchid Security

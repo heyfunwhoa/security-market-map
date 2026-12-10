@@ -67,6 +67,7 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "panw-cyberark", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "CyberArk", announcedEventId: "evt-panw-agree", closedEventId: "evt-panw-close", value: { amount: "Per-share terms only", detail: "$45.00 cash plus 2.2005 Palo Alto Networks shares per CyberArk share; no total stated", sourceId: "src-panw-agree" } },
   { id: "twilio-stytch", acquirer: "Twilio", target: "Stytch", targetVendorId: "stytch", closedEventId: "event-ciam-stytch-acquisition" },
   { id: "ibm-hashicorp", acquirer: "IBM", acquirerVendorId: "ibm", target: "HashiCorp", targetVendorId: "hashicorp", closedEventId: "evt-ibm-hashicorp", value: { amount: "$6.4B", detail: "Enterprise value; $35 per share in cash", sourceId: "src-ibm-hashicorp" } },
+  { id: "harness-traceable", acquirer: "Harness", target: "Traceable", targetVendorId: "traceable", announcedEventId: "evt-harness-traceable-announce", closedEventId: "evt-harness-traceable-close" },
 ];
 
 export type DealParty = { name: string; href?: string; vendorId?: string };

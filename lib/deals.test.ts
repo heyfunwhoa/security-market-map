@@ -130,7 +130,8 @@ describe("deals and acquisitions", () => {
     expect(byId["crowdstrike-sgnl"]).toBe(43);
     expect(byId["a10-trojai"]).toBeNull();
     expect(byId["chkp-lakera"]).toBe(36);
-    expect(medianDaysToClose(deals)).toEqual({ days: 37, count: 11 });
+    expect(byId["harness-traceable"]).toBe(22);
+    expect(medianDaysToClose(deals)).toEqual({ days: 37, count: 12 });
     expect(medianDaysToClose([])).toBeNull();
   });
 
