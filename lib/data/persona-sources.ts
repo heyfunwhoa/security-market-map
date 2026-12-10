@@ -645,16 +645,16 @@ export const personaSources: Source[] = [
     excerpt: "Vendor-commissioned CSA survey: 46% struggle to monitor non-human identities such as OAuth tokens and API keys, 56% are concerned about over-privileged API access, and 46% still run manual SaaS audits."
   },
   {
-    id: "src-pain-ponemon-insider-2025",
-    title: "Ponemon Institute and DTEX — 2025 Cost of Insider Risks Global Report",
-    url: "https://ponemon.dtexsystems.com",
-    canonicalUrl: "https://ponemon.dtexsystems.com",
+    id: "src-pain-ponemon-insider-2026",
+    title: "Ponemon Institute and DTEX — 2026 Cost of Insider Risks Global Report",
+    url: "https://ponemon.dtex.ai/",
+    canonicalUrl: "https://ponemon.dtex.ai/",
     publisher: "Ponemon Institute",
     sourceType: "analyst",
     publishedAt: null,
-    retrievedAt: "2026-11-09",
+    retrievedAt: "2026-12-09",
     volatility: "moderate",
-    excerpt: "Vendor-sponsored Ponemon study: the average annual cost of insider incidents reached $17.4M in 2025; average time to contain an insider incident was 81 days, down from 86."
+    excerpt: "Vendor-sponsored study, conducted by Ponemon Institute for DTEX: the total average annual cost of insider security incidents is US$19.5M; incidents take 67 days to contain, down from 86 in 2023; negligent insiders cost $10.3M, up 17% year over year."
   },
   {
     id: "src-pain-sonatype-sscr-2026",
