@@ -7,12 +7,13 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { StatusPill } from "@/components/chrome";
 import { deploymentLabel, relationshipLabel, scopeLabel } from "@/lib/format";
-import { filterLandscapeRows, initialLandscapeFilters, landscapeFilterReducer, readLandscapeFilters, landscapeFilterUrl, withCatalogReturn, searchLandscape, type CompanySearchEntry } from "@/lib/landscape-filters";
+import { filterLandscapeRows, initialLandscapeFilters, landscapeFilterReducer, readLandscapeFilters, landscapeFilterUrl, withCatalogReturn, searchLandscape, landscapeEmptyAction, type CompanySearchEntry } from "@/lib/landscape-filters";
 import { readShortlist, toggleShortlist } from "@/lib/landscape-shortlist";
 import { frameworkTopics, personaFrameworks } from "@/lib/data/persona-frameworks";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LandscapeResults } from "@/components/landscape-results";
+import { MissingCompanyIntake } from "@/components/missing-company-intake";
 import { ProductInspector } from "@/components/product-inspector";
 
 export type LandscapeRow = {
@@ -99,6 +100,7 @@ export function LandscapeBrowser({
   const selectedRows = focusedProduct === "all" ? scopedProducts : scopedProducts.filter((row) => row.productId === focusedProduct);
   const { products: visible, companies: companyMatches } = searchLandscape(selectedRows, companies, query, activeCount > 0);
   const focused = visible.find((row) => row.productId === focusedProduct);
+  const emptyAction = landscapeEmptyAction(rows, companies, query, visible.length > 0 || companyMatches.length > 0);
   const advancedCount = [deployment, scope, relation].filter((value) => value !== "all").length;
   const labelFor = (options: Option[], id: string) => options.find((item) => item.id === id)?.label ?? id;
   const activeFilters = [
@@ -227,7 +229,9 @@ export function LandscapeBrowser({
       </p>
       {visible.length === 0 && <div className="mt-2 text-sm">
         <p>{companyMatches.length ? "Open the company profile above for its recorded research." : "No products match this search and its filters."}</p>
+        {emptyAction === "broaden" && <button type="button" onClick={() => navigate(initialLandscapeFilters, query)} className="mr-4 min-h-11 text-primary underline">Search all categories</button>}
         <button type="button" onClick={reset} className="min-h-11 text-primary underline">Clear search and filters</button>
+        {emptyAction === "suggest" && <MissingCompanyIntake />}
       </div>}
       <LandscapeResults selected={selected} updateShortlist={updateShortlist} catalogUrl={catalogUrl} rows={visible} allRows={rows} edges={edges} categories={categories} useCases={useCases} useCase={useCase} relation={relation}>
       {visible.length === 0 ? (

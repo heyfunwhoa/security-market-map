@@ -17,7 +17,7 @@ import { isProductResearchSlug } from "@/lib/product-research";
 import { ProfileBreadcrumbs, ProfileLink } from "@/components/catalog-profile-navigation";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { correctionUrl } from "@/lib/corrections";
+import { correctionUrl, vendorAdditionUrl } from "@/lib/corrections";
 import { capabilitiesWithoutClaims, relationshipGroups, vendorTrail } from "@/lib/vendor-wayfinding";
 import { vendorTimeline } from "@/lib/vendor-timeline";
 import { VendorPrintBrief } from "@/components/vendor-print-brief";
@@ -136,6 +136,14 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           data-print="hide"
         >
           Suggest a correction
+        </a>
+        <a
+          className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          href={vendorAdditionUrl({ id: vendor.id, name: vendor.name })}
+          referrerPolicy="no-referrer"
+          data-print="hide"
+        >
+          Suggest profile research (public GitHub issue)
         </a>
       </div>
       <ProductSectionNav sections={pageSections} />
