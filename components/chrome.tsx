@@ -187,6 +187,7 @@ export function SiteFooter({ asOf }: { asOf: string }) {
               {FOOTER_LINKS.map((link) => (
                 <Link key={link.href} href={link.href} className={linkClass}>{link.label}</Link>
               ))}
+              <Link href="/privacy" className={linkClass}>Privacy</Link>
               <SomethingOff label="Give feedback" defaultKind="feedback" />
             </nav>
             <p className="flex flex-wrap items-center gap-x-2">
