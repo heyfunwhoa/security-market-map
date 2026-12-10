@@ -5,6 +5,7 @@ import { AnchorHeading } from "@/components/anchor-heading";
 import { SourceBadge } from "@/components/source-badge";
 import { StatusPill } from "@/components/chrome";
 import { ProductEvidenceExplorer } from "@/components/product-evidence-explorer";
+import { MarketplaceAvailability } from "@/components/marketplace-availability";
 import { catalog, claimsForSubject } from "@/lib/catalog";
 import { claimNeedsRecheck } from "@/lib/coverage";
 import { resolveProfileSteps } from "@/lib/product-profile";
@@ -328,6 +329,7 @@ export function ProductProfile({
             No sourced pricing recorded.
           </p>
         )}
+        <MarketplaceAvailability productId={product.id} />
       </section>
 
       <section aria-labelledby="investigate" className="mt-9">
