@@ -861,6 +861,18 @@ export const personaSources: Source[] = [
     excerpt: "Coverage of the IANS Research and Artico Search 2026 Security Budget Benchmark: only 45% of CISOs saw budgets increase in 2026; 64% expect an increase in 2027. Earlier the same article says 45% of organizations reported no increase, so the 45% figure conflicts within the article.",
   },
   {
+    id: "src-pain-ians-budget-2026-cso",
+    title: "CSO Online — Security spending is growing, except for the typical CISO (IANS 2026 benchmark)",
+    url: "https://www.csoonline.com/article/4223455/security-spending-is-growing-except-for-the-typical-ciso.html",
+    canonicalUrl: "https://www.csoonline.com/article/4223455/security-spending-is-growing-except-for-the-typical-ciso.html",
+    publisher: "CSO Online",
+    sourceType: "news",
+    publishedAt: "2026-09-17",
+    retrievedAt: "2026-12-09",
+    volatility: "moderate",
+    excerpt: "Coverage of the IANS Research and Artico Search 2026 Security Budget Benchmark: budgets grew 5% on average in 2026, up from 4%; 64% of CISOs asked for an increase and only 45% received one, so 55% saw budgets flat or cut.",
+  },
+  {
     id: "src-pain-dora-2025-platform",
     title: "DORA (Google Cloud) — 2025 State of AI-assisted Software Development",
     url: "https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf",
