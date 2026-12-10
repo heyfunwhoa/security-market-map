@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageActions } from "@/components/page-actions";
 import { PrepPicker } from "@/components/prep-picker";
 import { SomethingOff } from "@/components/something-off";
+import { UsefulLine } from "@/components/useful-line";
 import { catalog, securityDomains, sourceById } from "@/lib/catalog";
 import { EVIDENCE_LABEL, humanize } from "@/lib/persona-labels";
 import { formatDate } from "@/lib/format";
@@ -244,6 +245,7 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
               <SomethingOff label="Something off on this seat?" record={`seat:${id}`} />
             </span>
           </p>
+          <UsefulLine record={`seat:${id}`} />
         </article>
       </div>
     </main>
