@@ -286,6 +286,11 @@ import {
   mcpSecurityClaims,
 } from "./data/mcp-security-scanners";
 import {
+  identityEnrichmentSources,
+  identityEnrichmentClaims,
+  identityEnrichmentEvents,
+} from "./data/identity-profile-enrichment-2026-12";
+import {
   agentSecurityVendors,
   agentSecurityProducts,
   agentSecuritySources,
@@ -476,6 +481,7 @@ function parseCatalog(): Catalog {
       ...runtimeHumanClaims,
       ...mcpSecurityClaims,
       ...agentSecurityClaims,
+      ...identityEnrichmentClaims,
       ...appsecGapClaims,
       ...clientSideEvidence.claims,
       ...industryProductEvidence.claims,
@@ -676,6 +682,7 @@ function parseCatalog(): Catalog {
         ...runtimeHumanSources,
         ...mcpSecuritySources,
         ...agentSecuritySources,
+        ...identityEnrichmentSources,
         ...appsecGapSources,
         ...clientSideEvidence.sources,
         ...industryProductEvidence.sources,
@@ -754,6 +761,7 @@ function parseCatalog(): Catalog {
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
         ...obsIastShadowEvents,
+        ...identityEnrichmentEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),
