@@ -53,7 +53,16 @@ Both companies started in AppSec posture and pipeline security, and in 2026 both
 
 Snyk Evo ADS at 1 credit per machine per day works out to about $365 per machine a year at list. That's the clearest public price point for coding-agent control among these vendors.
 
-**Snyk Evo ADS (new product record).** Generally available since 29 Jun 2026. It assesses MCP servers, skills and tools before agents use them, blocks destructive agent actions before they run, and scans AI-generated code. Snyk says Evo is 60% of its new deal volume. The release doesn't describe the enforcement mechanism or list supported agents.
+**Snyk Evo product line.** Evo launched in experimental preview on 22 Oct 2025 as an agentic security orchestration system. Four products now have records:
+
+| Product | Status | What it does | List price |
+| --- | --- | --- | --- |
+| `snyk-evo-ai-spm` | GA 23 Mar 2026 | Live AI-BOM from code, AI risk scoring, plain-English policy enforced in CI | 0.66 credits per contributor per day |
+| `snyk-evo-ads` | GA 29 Jun 2026 | On developer machines: daily MCP and skill risk scoring, pre-action policy hooks in Claude Code, Codex, Cursor and Copilot, code scanning at creation (Snyk Studio). MDM installer for macOS, Windows and Linux; 5,000 hook calls per machine a day; 7-day retention | 1 credit per machine per day |
+| `snyk-evo-cos` | GA 4 Aug 2026 | AI pentesting with validated exploit proof; red teaming of running AI agents | 4,000 credits per assessment |
+| `snyk-evo-agentic-appsec` | Preview, 15 Oct 2026 | Code scanning, dependency firewall, repo security review and remediation agents; fixes checked by COS | Not published |
+
+**Snyk Evo ADS (detail).** Generally available since 29 Jun 2026. It assesses MCP servers, skills and tools before agents use them, blocks destructive agent actions before they run, and scans AI-generated code. Snyk says Evo is 60% of its new deal volume. The release doesn't describe the enforcement mechanism or list supported agents.
 
 ## Overlap and complements (editorial)
 
@@ -70,7 +79,7 @@ Three of these (Cycode ADLC Security, Legit VibeGuard 2.0 and, to a lesser degre
 
 ## Review record
 
-- Changed IDs: vendors `snyk`, `socket`, `cycode`, `arnica`, `legit-security`, `chainguard` (positioning, open questions, facts, adjacent categories); 10 products; 30 sources `src-scp-*`; 39 claims `claim-scp-*`; 12 events `evt-scp-*`; 2 deals in `lib/deals.ts`.
+- Changed IDs: vendors `snyk`, `socket`, `cycode`, `arnica`, `legit-security`, `chainguard` (positioning, open questions, facts, adjacent categories); 13 products; 37 sources `src-scp-*`; 49 claims `claim-scp-*`; 16 events `evt-scp-*`; 2 deals in `lib/deals.ts`.
 - Source types: vendor posts and releases, news (Calcalist, SecurityWeek, TechCrunch, Ynetnews). Every cited URL was loaded on 2026-12-09.
 - Rights: short paraphrases with links.
 - No private interview, employer or customer information.
