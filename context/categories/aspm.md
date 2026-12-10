@@ -39,7 +39,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-- Cycode: AppSec platform combining application security testing, software supply-chain security and ASPM, now branded an Agentic Development Security Platform. ADLC Security adds workstation protection, AI visibility, AI governance and guardrails for coding agents; Maestro coordinates security agents to fix findings. Also known for secrets detection.
+- Cycode: AppSec platform combining application security testing, software supply-chain security and ASPM, now branded an Agentic Development Security Platform. ADLC Security (GA May 2026) discovers shadow AI, coding assistants and MCP servers, governs them with an AI bill of materials, and blocks secrets leaking into prompts; it now reaches developer workstations (package-install blocking, early access) and citizen developers (private preview). Maestro coordinates security agents to fix findings. Also known for secrets detection.
 - ArmorCode: Appears on both application-testing and cloud-vulnerability graphics as a correlation layer. Not assumed to be the scanner.
 - Jit: Developer-first AppSec bundle (SAST, SCA, IaC, secrets, containers, SBOM) that later moved toward an AI context graph. Acquired by Torq in May 2026, which is folding the context graph into its AI SOC platform. Not a corporate VM scanner.
 - Apiiro: Application-security posture vendor. Correlation is not the same as scanning.

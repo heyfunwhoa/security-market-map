@@ -3343,15 +3343,15 @@ export const ecosystemVendors: Vendor[] = [
     formerNames: [],
     website: "https://cycode.com/",
     positioning:
-      "AppSec platform combining application security testing, software supply-chain security and ASPM, now branded an Agentic Development Security Platform. ADLC Security adds workstation protection, AI visibility, AI governance and guardrails for coding agents; Maestro coordinates security agents to fix findings. Also known for secrets detection.",
+      "AppSec platform combining application security testing, software supply-chain security and ASPM, now branded an Agentic Development Security Platform. ADLC Security (GA May 2026) discovers shadow AI, coding assistants and MCP servers, governs them with an AI bill of materials, and blocks secrets leaking into prompts; it now reaches developer workstations (package-install blocking, early access) and citizen developers (private preview). Maestro coordinates security agents to fix findings. Also known for secrets detection.",
     primaryCategoryIds: ["secrets-detection", "aspm"],
     adjacentCategoryIds: ["sast", "sca", "cloud-vulnerability", "software-supply-chain", "ai-coding-assistant-security", "ai-governance"],
     identityScopes: ["nhi"],
     verificationStatus: "research_candidate",
     openQuestions: [
       "Is the evaluation secrets detection, ASPM, or both?",
-      "How is workstation protection deployed, and which coding agents does it cover?",
-      "Are ADLC Security controls generally available or in preview?",
+      "Which package managers and operating systems does Workstation Protection support, and when does it leave early access?",
+      "Which coding agents and MCP clients do AI Guardrails reach, and how (IDE extension, CLI hook, or endpoint agent)?",
     ],
     facts: [
       { label: "Headquarters", value: "New York, NY; R&D in Tel Aviv (vendor-stated)", sourceId: "src-scp-cycode-llms-info" },
@@ -4567,6 +4567,7 @@ export const ecosystemVendors: Vendor[] = [
       "How is the VibeGuard endpoint component deployed, and which agents does it cover beyond Claude Code, Cursor and Copilot?",
     ],
     facts: [
+      { label: "Headquarters", value: "Tel Aviv, Israel (news report, 2023); recent releases carry a Boston dateline", sourceId: "src-scp-legit-series-b" },
       { label: "Founded", value: "2020 (news report)", sourceId: "src-scp-legit-ynet" },
       { label: "Funding", value: "$80M total; investors include CRV, Bessemer, Cyberstarts and TCV (news report)", sourceId: "src-scp-legit-ynet" },
     ],
