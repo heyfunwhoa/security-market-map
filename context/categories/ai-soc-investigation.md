@@ -3,7 +3,7 @@ id: "ai-soc-investigation"
 type: "category"
 name: "AI SOC investigation"
 layer: "core"
-vendors: 9
+vendors: 10
 ---
 
 # AI SOC investigation
@@ -31,6 +31,7 @@ AI agents that investigate alerts end to end: pull context from the tools alread
 - Prophet Security: Prophet Security markets an AI SOC platform that automates alert triage, investigations, response, threat hunting and detection engineering.
 - Dropzone AI: Dropzone AI markets AI agents that investigate alerts, hunt attackers and respond to emerging threats on top of existing security tools.
 - Intezer: Intezer markets a SaaS AI SOC for connected-alert investigation, combining endpoint artifact forensics with contextual investigation and policy-governed response.
+- Legion Security: Agentic Security Workforce: AI agents for SOC investigation and other security processes that Legion says learn how the organization actually works (its Lore layer). DragonClaw orchestrates agents with explicit-permission guardrails.
 
 ## Vendors (adjacent)
 

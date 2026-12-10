@@ -286,6 +286,13 @@ import {
   mcpSecurityClaims,
 } from "./data/mcp-security-scanners";
 import {
+  legionVendors,
+  legionProducts,
+  legionSources,
+  legionClaims,
+  legionEvents,
+} from "./data/legion-security-2026-12";
+import {
   agentSecurityVendors,
   agentSecurityProducts,
   agentSecuritySources,
@@ -476,6 +483,7 @@ function parseCatalog(): Catalog {
       ...runtimeHumanClaims,
       ...mcpSecurityClaims,
       ...agentSecurityClaims,
+      ...legionClaims,
       ...appsecGapClaims,
       ...clientSideEvidence.claims,
       ...industryProductEvidence.claims,
@@ -533,6 +541,7 @@ function parseCatalog(): Catalog {
           ...secretsSweepVendors,
           ...expandedVendors,
           ...categoryFillVendors,
+          ...legionVendors,
           ...gapBatch2Vendors,
           ...bayGhosteyeVendors,
           ...agenticEndpointVendors,
@@ -575,6 +584,7 @@ function parseCatalog(): Catalog {
         ...expandedProducts,
         ...developerEndpointProducts,
         ...categoryFillProducts,
+        ...legionProducts,
         ...gapBatch2Products,
         ...bayGhosteyeProducts,
         ...agenticEndpointProducts,
@@ -676,6 +686,7 @@ function parseCatalog(): Catalog {
         ...runtimeHumanSources,
         ...mcpSecuritySources,
         ...agentSecuritySources,
+        ...legionSources,
         ...appsecGapSources,
         ...clientSideEvidence.sources,
         ...industryProductEvidence.sources,
@@ -754,6 +765,7 @@ function parseCatalog(): Catalog {
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
         ...obsIastShadowEvents,
+        ...legionEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),
