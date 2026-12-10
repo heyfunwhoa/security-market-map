@@ -400,6 +400,7 @@ export function buildPatternExport(
   const controlsById = new Map(vocab.controls.map((c) => [c.id, c]));
   const union = (lists: string[][]) => [...new Set(lists.flat())].sort();
   return {
+    schemaVersion: "1",
     schema: "incident-patterns.v1",
     note: "Audience-neutral. Quote only entries with shareable: true (reviewed by the owner and verified against the primary source). csfCategoryIds join to the compliance registry; a control candidate never means it would have prevented the incident.",
     frameworkRefs: vocab.frameworkRefs,
