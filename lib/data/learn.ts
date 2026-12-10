@@ -638,6 +638,25 @@ export const distinctions: Distinction[] = [
       },
     ],
   },
+  {
+    id: "agent-posture-vs-enforcement",
+    title: "Posture and enforcement for AI agents",
+    lede: "Two clocks run at once. Posture work finds what is exposed and moves through scan, finding, ticket and fix over hours or days. An agent's action completes in seconds, so only a control in the action's path can stop it. SACR frames this as control moving to the endpoint and browser; treat that as one analyst's lens. Ask which clock the buyer is trying to fix.",
+    rows: [
+      {
+        label: "Posture",
+        body: "What is exposed, and to whom? Inventory, cloud and data posture, and findings ranked for a fix. It feeds the controls with context. It does not stop an action already in progress.",
+      },
+      {
+        label: "Enforcement",
+        body: "What is this action allowed to do right now? A decision at the tool call, MCP server, browser, API or upload, then allow, redact or block. It needs posture data to know what matters.",
+      },
+      {
+        label: "What to ask a vendor",
+        body: "How many unsafe actions did the control stop, and which flows were redacted, in a pilot like ours? Alerts raised are not the same evidence. Which of those controls ship today, and which are roadmap or demo only?",
+      },
+    ],
+  },
 ];
 
 export const scenarios: Scenario[] = [
