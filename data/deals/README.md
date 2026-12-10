@@ -52,6 +52,6 @@ Integration is set only after a close, and each change needs its own dated, sour
 
 ## Not built yet
 
-- Scheduled intake. The plan is a weekly job that pulls M&A from Benzinga's calendar and SEC 8-K filings (Items 1.01 and 2.01) into a candidates PR, like [`data/market-feeds`](../market-feeds/README.md). It needs a Firecrawl API key stored as a repository secret.
+- Scheduled intake is in [`data/intake`](../intake/README.md): it collects leads weekly, and a reviewer writes the candidates here.
 - A notification when a reviewed deal reaches `closed`.
 - An `ended` state and deal-type labels on the deals page.
