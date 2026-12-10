@@ -3,7 +3,7 @@ id: "ai-governance"
 type: "category"
 name: "AI governance"
 layer: "core"
-vendors: 39
+vendors: 42
 ---
 
 # AI governance
@@ -35,6 +35,8 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Ciphero: New York company from the Fakespot founders that monitors and validates AI interactions by people and autonomous agents across the enterprise to prevent data loss and attacks, including unsanctioned AI use.
 - Ovalix: AI security and governance company covering public GenAI tools, homegrown AI apps, coding agents and autonomous agents. Its autonomous-AI product says it maps agent decisions, enforces guardrails and blocks invalid or malicious actions.
 - Akto: API and AI security vendor. Its Atlas product discovers the AI tools employees use and enforces policy in browsers, desktop AI apps, IDEs and CLIs, including blocking unapproved MCP servers and sensitive data in prompts.
+- Saf3AI: SAF3AI presents a broad enterprise AI security and governance platform spanning discovery, AI-BOM, context graphs, runtime protection, guardrails, detection and response, red teaming, observability, FinOps and compliance. It says the platform maps agents, models, tools, MCP servers, data stores and identities, then applies policy and response controls.
+- Airia: Airia positions itself as an enterprise AI control plane combining discovery, security, governance, and orchestration across models, agents, tools, and MCP servers. It provides runtime controls that can allow, block, require approval, redact context, or log decisions.
 - Aurascape: Visibility and control over employee and enterprise use of AI applications.
 - Aona AI: Workforce AI security: discovers employee AI use, enforces policy and protects sensitive prompts and files.
 - Nestria AI: Security and governance for agentic AI in regulated, data-sensitive and IP-sensitive industries.
@@ -59,6 +61,7 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - PointGuard AI
 - Anomity
 - Unbound
+- Barndoor AI
 - Alice
 - Opsin
 - Repello AI

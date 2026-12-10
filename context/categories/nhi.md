@@ -3,7 +3,7 @@ id: "nhi"
 type: "category"
 name: "NHI and workload identity"
 layer: "core"
-vendors: 55
+vendors: 56
 ---
 
 # NHI and workload identity
@@ -86,6 +86,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Riptides
 - AuthMind
 - NewCore
+- BlueFlag Security
 - P0 Security
 - ObserveID
 - Permiso Security

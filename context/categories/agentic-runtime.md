@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 81
+vendors: 93
 ---
 
 # Agentic runtime enforcement
@@ -66,6 +66,11 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Certiv: Seattle company that came out of stealth in March 2026 with a $4.2M pre-seed. Certiv Scout, a lightweight endpoint agent deployed through MDM or directly, discovers agents and watches whole sessions; the Policy Engine stops risky actions before they execute based on intent.
 - Agen.co: Tel Aviv company with a US presence, founded 2019. Agen.co's gateway discovers, brokers and audits agents; AgenShield is an on-device agent that decides every agent tool call before it runs, under the same policy plane.
 - Unbound: San Francisco company. Unbound AASB governs AI coding agents through the agents' own hooks and managed settings, pushed with a short MDM configuration (Jamf, Intune, Kandji): every command, file write and MCP call is checked before it runs. A gateway mode is also offered; model requests go straight to the provider.
+- Evoke Security: Evoke positions itself as an Agent Detection & Response (AIDR) platform for the agentic workforce. It inventories agents, MCPs, skills and tools, monitors prompts and actions, and enforces controls across local, production and SaaS environments.
+- Metano: Metano presents a unified runtime security and governance layer for agents across endpoints, cloud, coding environments and SaaS. Its platform discovers agents and their components, analyzes behavior with the Hive context graph, and applies centralized guardrails.
+- Vijil: Vijil describes a trust infrastructure spanning agent development through operations. Dome provides runtime protection inside an agent process or through a trusted gateway, checking inputs, model calls, tool calls and outputs against policy.
+- Marquor: Marquor provides independent authorization and signed proof for AI-agent actions. Its SDK reads agent metadata, evaluates each action against configured limits, and can allow, hold, or stop actions before they run.
+- Highflame: Highflame positions its platform as security infrastructure for enterprise AI agents, combining agent discovery, verifiable identity, inline authorization, runtime controls, and signed audit evidence. Its site says actions can be allowed, redacted, held, or blocked based on policy and live signals.
 - BotAris: Governs what AI agents may decide: evaluates agent actions against an authority model (allow, constrain, escalate, deny) and keeps a ledger of decisions.
 - Reco: SaaS security vendor now leading with AI agent security. Built on the Reco Graph, Reco Library (security integrations) and Reco Factory (integrations built in hours). Agent lines: Agent Runtime, Agent Governance and Agent Security. SaaS lines on the platform page: Application Discovery, Identity and Access Governance, Data Exposure Management and Identity Threat Detection and Response.
 - aizome: Identity-first governance platform for enterprise AI agents: discovers agents, MCP servers and skills through existing IdP, MDM, EDR and CASB tools; gives each agent a scoped identity inherited from its user; and authorizes every action at runtime through its LLM and MCP gateways, with intent checks and token and cost limits.
@@ -102,6 +107,13 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Daylight
 - Agentic Fabriq
 - Akto
+- BlueFlag Security
+- Radware
+- Saf3AI
+- Barndoor AI
+- Arcade.dev
+- Airia
+- Rig Security
 - Corridor
 - Opsin
 - DeepKeep

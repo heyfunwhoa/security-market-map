@@ -3,7 +3,7 @@ id: "mcp-security"
 type: "category"
 name: "MCP and tool security"
 layer: "core"
-vendors: 38
+vendors: 50
 ---
 
 # MCP and tool security
@@ -63,6 +63,18 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - Agen.co
 - Akto
 - Unbound
+- Evoke Security
+- Metano
+- Radware
+- Saf3AI
+- Permit.io
+- NetFoundry
+- TrueFoundry
+- Solo.io
+- Barndoor AI
+- Arcade.dev
+- Airia
+- Highflame
 - aizome
 - Kong
 - TrojAI

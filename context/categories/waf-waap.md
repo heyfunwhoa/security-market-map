@@ -3,7 +3,7 @@ id: "waf-waap"
 type: "category"
 name: "Web application and API protection"
 layer: "core"
-vendors: 9
+vendors: 10
 ---
 
 # Web application and API protection
@@ -31,6 +31,7 @@ Inline controls in front of a web application and its APIs, including blocking a
 - F5: Application delivery and WAF incumbent. Not an AppSec scanner.
 - Imperva: Web application and API protection vendor. Data security products exist. Do not merge them into one row.
 - Cequence: API and application-runtime vendor. Bot and API protection are different modules until the quote says otherwise.
+- Radware: Radware positions Agentic AI Protection as a unified system for discovering agents and tools, mapping relationships, applying guardrails, monitoring behavior and governing risk. It explicitly covers attacks such as indirect prompt injection, jailbreaks, supply-chain attacks and unsafe tool activity.
 
 ## Vendors (adjacent)
 

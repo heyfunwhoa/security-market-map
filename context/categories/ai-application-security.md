@@ -3,7 +3,7 @@ id: "ai-application-security"
 type: "category"
 name: "AI application security"
 layer: "core"
-vendors: 29
+vendors: 30
 ---
 
 # AI application security
@@ -47,6 +47,7 @@ Controls aimed at models and AI features, including prompt injection and model a
 - Backslash Security
 - CodeIntegrity
 - Straiker
+- Vijil
 - Depthfirst
 - AIM Intelligence
 - Gray Swan

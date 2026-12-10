@@ -3,7 +3,7 @@ id: "ddos-protection"
 type: "category"
 name: "DDoS protection"
 layer: "core"
-vendors: 1
+vendors: 2
 ---
 
 # DDoS protection
@@ -31,6 +31,7 @@ _None recorded._
 ## Vendors (adjacent)
 
 - Cloudflare
+- Radware
 
 ## What buyers do instead
 

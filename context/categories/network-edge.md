@@ -3,7 +3,7 @@ id: "network-edge"
 type: "category"
 name: "Network edge"
 layer: "core"
-vendors: 14
+vendors: 16
 ---
 
 # Network edge
@@ -32,6 +32,7 @@ Firewalls, secure web gateways, ZTNA, and SASE. Buyers collapse these into one d
 - Netskope: Security service edge vendor named beside Zscaler. Not an identity provider.
 - Fortinet: Network security vendor on firewall and SASE shortlists beside Palo Alto Networks. Modules unverified.
 - Check Point: Firewall and network security incumbent. A shortlist name, not a sourced feature comparison.
+- NetFoundry: NetFoundry positions the MCP Gateway inside a Zero Trust AI Enclave: agents, MCP servers, and models receive cryptographic identities, while policy authorizes access before a routable path exists. The gateway keeps MCP servers private and provides aggregation, namespacing, tool filtering, and isolated client sessions.
 - WatchGuard: Firewall, endpoint, MDR and NDR vendor sold largely through partners and MSPs.
 - Pomerium: Identity-aware proxy that evaluates identity, context and policy on every request to private apps and services, now extended to AI agents: per-user permissions in shared ('multiplayer') agent sessions, blocking unauthorized tool calls and logging access decisions.
 
@@ -42,6 +43,7 @@ Firewalls, secure web gateways, ZTNA, and SASE. Buyers collapse these into one d
 - Illumio
 - Island
 - Forcepoint
+- Solo.io
 - DefensX
 - Sophos
 - Garrison Technology

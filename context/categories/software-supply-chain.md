@@ -3,7 +3,7 @@ id: "software-supply-chain"
 type: "category"
 name: "Software supply chain"
 layer: "core"
-vendors: 28
+vendors: 29
 ---
 
 # Software supply chain
@@ -54,6 +54,7 @@ The path from a dependency, image, or build to what runs in production. SCA, SBO
 - Bloom Security
 - Glow
 - Manifold
+- BlueFlag Security
 - Labrador Labs
 - RunSafe Security
 - Exein
