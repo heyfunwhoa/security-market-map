@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 79
+vendors: 80
 ---
 
 # Agentic runtime enforcement
@@ -94,6 +94,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Onyx Security
 - Ultra Security
 - Trent AI
+- Formal
 - Ovalix
 - Raven
 - Airlock Digital

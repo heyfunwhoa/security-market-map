@@ -341,6 +341,13 @@ import {
   agentStartupProductClaims,
 } from "./data/ai-agent-security-startups-2026-12";
 import {
+  formalVendors,
+  formalProducts,
+  formalSources,
+  formalClaims,
+  formalProductClaims,
+} from "./data/formal-2026-12";
+import {
   agentGapVendors,
   agentGapProducts,
   agentGapSources,
@@ -498,7 +505,9 @@ function parseCatalog(): Catalog {
       ...aiAgentPeerClaims,
       ...dashClaims,
       ...agentStartupClaims,
+      ...formalClaims,
       ...agentStartupProductClaims,
+      ...formalProductClaims,
       ...agentGapClaims,
       ...agentGapProductClaims,
       ...endpointDirClaims,
@@ -547,6 +556,7 @@ function parseCatalog(): Catalog {
           ...aiAgentMarketVendors,
           dashVendor,
           ...agentStartupVendors,
+          ...formalVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
           ...aiSocMdrVendors,
@@ -591,6 +601,7 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerProducts,
         dashProduct,
         ...agentStartupProducts,
+        ...formalProducts,
         ...agentGapProducts,
         ...endpointDirProducts,
         ...aiSocMdrProducts,
@@ -703,6 +714,7 @@ function parseCatalog(): Catalog {
         ...aiAgentPeerSources,
         ...dashSources,
         ...agentStartupSources,
+        ...formalSources,
         ...agentGapSources,
         ...endpointDirSources,
         ...aiSocMdrSources,
