@@ -1,4 +1,4 @@
-import type { Source } from "../schema";
+import type { Source, Vendor } from "../schema";
 
 // SACR (Software Analyst Cyber Research) Substack archive, read 2026-12-10.
 // Reports published 2025-01 to 2026-12 that were not yet cited in the catalog, plus the 33
@@ -789,4 +789,101 @@ export const sacrSubstackSources: Source[] = [
     volatility: "fast",
     excerpt: "SACR UADP profile of Sysdig: Sysdig AI Defense (generally available November 2026 per SACR) extends Falco-based runtime security to coding agents, correlating agent tool calls with OS-level process, file and network activity to separate attempted from completed actions.",
   },
+];
+
+// Vendors SACR profiled for UADP that were not in the catalog, checked against first-party pages on 2026-12-10.
+// Research candidates only. SACR's profile is analyst context; positioning below follows the vendor's own page.
+const vendor = (v: Omit<Vendor, "verificationStatus" | "formerNames"> & { formerNames?: string[] }): Vendor => ({
+  formerNames: [],
+  verificationStatus: "research_candidate",
+  ...v,
+});
+
+export const sacrCandidateVendors: Vendor[] = [
+  vendor({
+    id: "sun-security",
+    slug: "sun-security",
+    name: "Sun Security",
+    website: "https://sun.security/",
+    positioning:
+      "AI agent security platform covering workstations, browsers, cloud and SaaS. Its site says it learns each agent's purpose from its instructions, tools and usage, then checks every tool call, connection and resource request against that purpose before it runs.",
+    primaryCategoryIds: ["agentic-runtime"],
+    adjacentCategoryIds: ["shadow-ai-discovery", "endpoint-control", "mcp-security"],
+    identityScopes: ["agent"],
+    openQuestions: [
+      "Founding year (2026) and founders come from SACR's profile; the vendor site does not state them.",
+      "SACR asks buyers for evidence that a sensitive action was stopped before it took effect on each endpoint type.",
+      "Gartner recognition and a five-minute deployment are vendor claims, not checked.",
+    ],
+  }),
+  vendor({
+    id: "mint-security",
+    slug: "mint-security",
+    name: "Mint Security",
+    website: "https://mint.security/",
+    positioning:
+      "Tel Aviv AI agent security company (founded 2025) that discovers, monitors and controls agents across endpoints, SaaS and cloud. Coverage names coding and assistant agents, MCP servers and skills. Launched from stealth with $35M in seed and Series A funding.",
+    primaryCategoryIds: ["agentic-runtime"],
+    adjacentCategoryIds: ["shadow-ai-discovery", "agent-observability"],
+    identityScopes: ["agent"],
+    openQuestions: [
+      "Funding and founding details come from launch coverage (SecurityWeek, Calcalist), not a first-party filing.",
+      "SACR describes per-session flow graphs scored by its own small language models; not checked against product documentation.",
+      "Mint's research figure on agents bypassing blocked policies is vendor research.",
+    ],
+    facts: [
+      { label: "Headquarters", value: "Tel Aviv, Israel", sourceId: "src-mint-security-securityweek-launch" },
+      { label: "Founded", value: "2025", sourceId: "src-mint-security-securityweek-launch" },
+      { label: "Funding", value: "$35M across seed and Series A (launch coverage)", sourceId: "src-mint-security-securityweek-launch" },
+    ],
+  }),
+  vendor({
+    id: "jumpcloud",
+    slug: "jumpcloud",
+    name: "JumpCloud",
+    website: "https://jumpcloud.com/",
+    positioning:
+      "Cloud identity, access and device management vendor. Agentic IAM (launched April 2026, extended September 2026) discovers agents, registers them as identities with a required human owner, and governs their access alongside employees and devices.",
+    primaryCategoryIds: ["agent-identity"],
+    adjacentCategoryIds: ["workforce-identity", "shadow-ai-discovery", "pam"],
+    identityScopes: ["human", "agent"],
+    openQuestions: [
+      "Which agent platforms and runtimes Agentic IAM can discover or enforce on is not checked.",
+      "The AI gateway and device-health enforcement described in coverage are not checked against product documentation.",
+    ],
+    facts: [{ label: "Headquarters", value: "Louisville, Colorado, United States", sourceId: "src-jumpcloud-agentic-iam-launch" }],
+  }),
+  vendor({
+    id: "cato-networks",
+    slug: "cato-networks",
+    name: "Cato Networks",
+    website: "https://www.catonetworks.com/",
+    positioning:
+      "SASE vendor. Cato AI Security, sold standalone or with SASE, covers employee AI use, AI applications and agents: discovering local, custom and managed agents with their tools and MCP servers, and applying runtime controls before unsafe actions run.",
+    primaryCategoryIds: ["network-edge"],
+    adjacentCategoryIds: ["ai-gateway", "agentic-runtime", "shadow-ai-discovery", "dlp"],
+    identityScopes: ["human", "agent"],
+    openQuestions: [
+      "Coverage says Cato AI Security launched in March 2026 on technology from its Aim Security acquisition; not checked against a Cato release.",
+      "Which license carries AgentSense and which agents it covers is unconfirmed.",
+      "Agents running inside SaaS platforms are a visibility gap analysts note for network-based approaches.",
+    ],
+  }),
+];
+
+export const sacrCandidateVendorSources: Source[] = [
+  { id: "src-sun-security-site", title: "Sun Security, homepage", url: "https://sun.security/", canonicalUrl: "https://sun.security/", publisher: "Sun Security", sourceType: "vendor_marketing", publishedAt: null, retrievedAt: "2026-12-10", volatility: "fast",
+    excerpt: "Vendor homepage: an AI-native agent security platform for workstations, cloud and SaaS, with posture that learns what each agent is for and runtime checks of each tool call, connection and resource access against that purpose before it runs." },
+  { id: "src-sun-security-aws-marketplace", title: "AWS Marketplace, Sun Platform listing", url: "https://aws.amazon.com/marketplace/pp/prodview-mtqjopqebunm6", canonicalUrl: "https://aws.amazon.com/marketplace/pp/prodview-mtqjopqebunm6", publisher: "Amazon Web Services", sourceType: "vendor_marketing", publishedAt: null, retrievedAt: "2026-12-10", volatility: "fast",
+    excerpt: "Vendor listing: discovers AI agents including unmanaged ones, maps permissions, tool use and data access, and analyses agent behaviour. Lists a 12-month enterprise plan at $250,000." },
+  { id: "src-mint-security-about", title: "Mint Security, About", url: "https://mint.security/about", canonicalUrl: "https://mint.security/about", publisher: "Mint Security", sourceType: "vendor_marketing", publishedAt: null, retrievedAt: "2026-12-10", volatility: "moderate",
+    excerpt: "Company page naming Or Sagy (CEO) and Tomer Shanny (CTO) as co-founders, with a team of security researchers, engineers and AI specialists focused on securing AI agents." },
+  { id: "src-mint-security-securityweek-launch", title: "SecurityWeek, Mint Security emerges from stealth with $35 million in funding", url: "https://securityweek.com/mint-security-emerges-from-stealth-with-35-million-in-funding", canonicalUrl: "https://securityweek.com/mint-security-emerges-from-stealth-with-35-million-in-funding", publisher: "SecurityWeek", sourceType: "news", publishedAt: null, retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Launch coverage: Tel Aviv-based Mint, founded in 2025, raised $35 million and offers a unified platform to secure AI agents across enterprise environments." },
+  { id: "src-jumpcloud-agentic-iam-launch", title: "JumpCloud, Launches Agentic IAM to Govern the AI Lifecycle", url: "https://jumpcloud.com/press/jumpcloud-launches-agentic-iam-to-govern-the-ai-lifecycle", canonicalUrl: "https://jumpcloud.com/press/jumpcloud-launches-agentic-iam-to-govern-the-ai-lifecycle", publisher: "JumpCloud", sourceType: "press_release", publishedAt: "2026-04-27", retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Press release: JumpCloud launches Agentic IAM as an extension of its identity and device management platform, discovering, onboarding and registering non-human and agent identities as corporate identities." },
+  { id: "src-jumpcloud-agentic-iam-extension", title: "JumpCloud, Extends IAM to Protect the New Agentic Workforce", url: "https://jumpcloud.com/press/jumpcloud-extends-iam-to-protect-the-new-agentic-workforce", canonicalUrl: "https://jumpcloud.com/press/jumpcloud-extends-iam-to-protect-the-new-agentic-workforce", publisher: "JumpCloud", sourceType: "press_release", publishedAt: "2026-09-10", retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Press release: Agentic IAM now manages AI agents alongside employees and devices; agents registered in JumpCloud cannot run without an assigned owner." },
+  { id: "src-cato-agentic-ai-security", title: "Cato Networks, AI Security for Agents", url: "https://www.catonetworks.com/platform/agentic-ai-security/", canonicalUrl: "https://www.catonetworks.com/platform/agentic-ai-security/", publisher: "Cato Networks", sourceType: "vendor_marketing", publishedAt: null, retrievedAt: "2026-12-10", volatility: "fast",
+    excerpt: "Product page: discovers local, custom and managed agents with their tools, MCP servers, data access and execution paths, and applies runtime controls to stop unauthorised or unsafe actions before execution." },
 ];

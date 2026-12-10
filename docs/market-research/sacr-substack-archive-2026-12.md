@@ -1,6 +1,6 @@
 # SACR Substack archive: sources and category mapping (Dec 2026)
 
-**Status.** Candidate research, read 2026-12-10. This adds 60 SACR source records (27 reports and 33 vendor profiles) in [`lib/data/sacr-substack-2026-12.ts`](../../lib/data/sacr-substack-2026-12.ts) and maps them to existing category and vendor IDs here. It publishes **no typed claims, new categories or new vendors**. Those wait for editorial review. The Stack Atlas maintainer owns review.
+**Status.** Candidate research, read 2026-12-10. This adds 60 SACR source records (27 reports and 33 vendor profiles) in [`lib/data/sacr-substack-2026-12.ts`](../../lib/data/sacr-substack-2026-12.ts) and maps them to existing category and vendor IDs here. It also adds the four UADP-profiled vendors that were missing (Sun Security, Mint Security, JumpCloud, Cato Networks) as research-candidate vendor records backed by their own pages. It publishes **no typed claims or new categories**; those wait for editorial review. The Stack Atlas maintainer owns review.
 
 **How to read it.** SACR is one analyst firm. Its category names (UADP, ARMCF, agentic ISPM, MSAM, ARISE) are attributed lenses, not the map's taxonomy ([vendor-agnostic foundation rule](../../AGENTS.md)). A SACR vendor profile is analyst characterisation that draws partly on vendor briefings. It is not capability evidence until checked against first-party sources. Sharing a SACR category does not make vendors direct competitors.
 
@@ -59,7 +59,7 @@ These accompany SACR's [UADP report](https://softwareanalyst.substack.com/p/agen
 | Abnormal AI | `abnormal` | `shadow-ai-discovery`, `ai-governance`, `email-security` | `src-sacr-uadp-abnormal-ai` | |
 | Okta | `okta` | `agent-identity`, `workforce-identity`, `mcp-security` | `src-sacr-uadp-okta` | |
 | Reco | `reco` | `sspm`, `shadow-ai-discovery`, `agent-identity` | `src-sacr-uadp-reco-labs-inc` | |
-| Sun Security | **not in catalog** | `agentic-runtime`, `endpoint-control`, `enterprise-browser` | `src-sacr-uadp-sun-security` | |
+| Sun Security | `sun-security` (added) | `agentic-runtime`, `endpoint-control`, `enterprise-browser` | `src-sacr-uadp-sun-security` | |
 | Wiz | `wiz` | `cnapp`, `ai-application-security`, `agentic-runtime` | `src-sacr-uadp-wiz` | |
 | Zenity | `zenity` | `agentic-runtime`, `ai-governance`, `shadow-ai-discovery` | `src-sacr-uadp-zenity` | |
 | Geordie AI | `geordie-ai` | `agent-observability`, `agentic-runtime` | `src-sacr-uadp-geordie-ai` | |
@@ -75,13 +75,13 @@ These accompany SACR's [UADP report](https://softwareanalyst.substack.com/p/agen
 | Palo Alto Networks | `palo-alto-networks` | `ai-application-security`, `ai-red-teaming`, `ai-gateway`, `endpoint-control` | `src-sacr-uadp-palo-alto-networks` | |
 | Onyx Security | `onyx-security` | `agentic-runtime`, `ai-red-teaming`, `shadow-ai-discovery` | `src-sacr-uadp-onyx-security` | |
 | Neo Security | `neo-security` | `endpoint-control`, `agentic-runtime` | `src-sacr-uadp-neo-security` | |
-| Mint Security | **not in catalog** | `agentic-runtime`, `agent-observability` | `src-sacr-uadp-mint-security` | |
-| JumpCloud | **not in catalog** | `agent-identity`, `workforce-identity` | `src-sacr-uadp-jumpcloud` | |
+| Mint Security | `mint-security` (added) | `agentic-runtime`, `agent-observability` | `src-sacr-uadp-mint-security` | |
+| JumpCloud | `jumpcloud` (added) | `agent-identity`, `workforce-identity` | `src-sacr-uadp-jumpcloud` | |
 | Island | `island` | `enterprise-browser`, `agentic-runtime`, `dlp` | `src-sacr-uadp-island` | |
 | Glow | `glow` | `endpoint-control`, `software-supply-chain`, `sspm` | `src-sacr-uadp-glow` | |
 | Formal | `formal` | `pam`, `database-security`, `agentic-runtime` | `src-sacr-uadp-formal` | |
 | Britive | `britive` | `pam`, `ciem`, `agent-identity` | `src-sacr-uadp-britive` | |
-| Cato Networks | **not in catalog** | `network-edge`, `ai-gateway`, `dlp` | `src-sacr-uadp-cato-networks` | |
+| Cato Networks | `cato-networks` (added) | `network-edge`, `ai-gateway`, `dlp` | `src-sacr-uadp-cato-networks` | |
 | Sysdig | `sysdig` | `cwpp`, `cloud-detection`, `agentic-runtime` | `src-sacr-uadp-sysdig` | |
 
 ## SACR terms and where they land
@@ -103,10 +103,8 @@ None of these needs a new category now. Each maps onto existing IDs; the right m
 
 ## Candidate vendors not in the catalog
 
-Not added. Each needs first-party sources before a vendor record.
-
-- **From UADP profiles:** Sun Security (2026), Mint Security (2025), JumpCloud (Agentic IAM), Cato Networks (Cato AI Security).
-- **From reports:** Artemis (SecOps case study), Cimento (HRM case study), Stream Security (cloud twin case study), Anomali, Exabeam and Vega (SIEM assessment), Observo AI (acquired by SentinelOne, per SACR), Scanner (SIEM sponsor), Sola (ISPM benchmark), LayerX (browser security).
+- **Added from UADP profiles** (research candidates, first-party sources in the same data file): `sun-security`, `mint-security`, `jumpcloud`, `cato-networks`. Sun Security's site gives no founding date or headquarters, so those come only from SACR and are left as open questions.
+- **Not added, from reports** (each needs first-party sources before a vendor record): Artemis (SecOps case study), Cimento (HRM case study), Stream Security (cloud twin case study), Anomali, Exabeam and Vega (SIEM assessment), Observo AI (acquired by SentinelOne, per SACR), Scanner (SIEM sponsor), Sola (ISPM benchmark), LayerX (browser security).
 - **Already tracked another way:** CyberArk appears through Palo Alto Networks acquisition claims (`lib/data/claims.ts`).
 
 ## Items to verify before citing
