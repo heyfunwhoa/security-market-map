@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
 import { cisaSectors, industries, naicsSectors } from "./data/industries";
 import { industrySecurity } from "./data/industry-security";
-import { frameworksForIndustry, industryForNaics, naicsSectorFor, renderIndustries, seatsForIndustry } from "./industries";
+import { complianceFrameworks } from "./data/compliance-frameworks";
+import { frameworksForIndustry, industriesForFramework, industryForNaics, naicsSectorFor, renderIndustries, seatsForIndustry } from "./industries";
 
 const DOC = join(__dirname, "..", "docs", "market-research", "industries.md");
 
@@ -57,13 +58,29 @@ describe("industry reference layer", () => {
     expect(frameworksForIndustry("insurance").map((fw) => fw.id)).toContain("naic-668");
     const seats = seatsForIndustry("insurance");
     expect(seats[0]).toEqual({ seatId: "ciso", mandated: true });
-    expect(frameworksForIndustry("telecom")).toEqual([]);
+    expect(frameworksForIndustry("telecom").filter((fw) => fw.when === null).map((fw) => fw.id)).toEqual(["fcc-cpni"]);
+    expect(frameworksForIndustry("legal-professional-services").every((fw) => fw.when !== null)).toBe(true);
   });
 
   it("shows every industry on the industries page with framework links", () => {
     const html = renderToStaticMarkup(IndustriesPage());
     for (const industry of industries) expect(html, industry.id).toContain(`id="industry-${industry.id}"`);
     expect(html).toContain('href="/standards/frameworks/naic-668"');
+  });
+
+  it("links only to real frameworks, with a condition, and gives every industry at least one", () => {
+    const ids = new Set(complianceFrameworks.map((fw) => fw.id));
+    for (const industry of industries) {
+      for (const link of industry.frameworkLinks ?? []) {
+        expect(ids.has(link.frameworkId), `${industry.id} ${link.frameworkId}`).toBe(true);
+        expect(link.when.length, `${industry.id} ${link.frameworkId}`).toBeGreaterThan(5);
+      }
+      expect(frameworksForIndustry(industry.id).length, industry.id).toBeGreaterThan(0);
+    }
+    const saas = frameworksForIndustry("software-saas");
+    expect(saas.find((fw) => fw.id === "soc-2")?.when).toBeTruthy();
+    expect(industriesForFramework("circia").length).toBeGreaterThan(3);
+    expect(frameworksForIndustry("insurance").find((fw) => fw.id === "naic-668")?.when).toBeNull();
   });
 
   it("keeps the industries doc in sync", () => {
