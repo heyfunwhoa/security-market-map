@@ -51,6 +51,8 @@ Controls aimed at what a device is doing above the file and the process: develop
 - Anomity
 - Certiv
 - Agen.co
+- Evoke Security
+- Metano
 - Remedio
 - 1stProtect.ai
 
