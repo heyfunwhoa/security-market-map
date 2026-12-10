@@ -861,26 +861,41 @@
       "timeline": [
         {
           "event": "attacker_activity_start",
+          "on": "2026-10-29",
+          "sourceId": "source:northflank-incident-report-2026"
+        },
+        {
+          "event": "attacker_activity_end",
+          "on": "2026-10-30",
+          "sourceId": "source:northflank-incident-report-2026"
+        },
+        {
+          "event": "detected",
+          "on": "2026-10-30",
+          "sourceId": "source:northflank-incident-report-2026"
+        },
+        {
+          "event": "contained",
           "on": "2026-10-30",
           "sourceId": "source:northflank-incident-report-2026"
         }
       ],
       "derivedTiming": {
-        "attackerWindowDays": null,
-        "daysToDetect": null,
-        "daysToContain": null,
+        "attackerWindowDays": 1,
+        "daysToDetect": 1,
+        "daysToContain": 1,
         "exposureToUseDays": null
       },
       "shareable": false,
       "verification": {
-        "status": "unverified",
-        "verifiedAt": null,
-        "verifiedBy": null,
-        "confidence": "unassessed",
-        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "Primary source fetch awaiting permission on 2026-12-10."
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Northflank's incident report (dated 17 November 2026) and BleepingComputer's 31 October article; checked the flaw, database and decryption-key access, 1.5% scope, AI-key misuse, rotation instruction and timeline.",
+        "limitations": "Probing began 29 October; the secret theft ran 02:41 to 03:11 UTC on 30 October, about 8.5 hours before the alert reached the team at 11:43. 'Contained' is the 13:05 fix of the attacker's route; platform credential rotation followed."
       },
-      "rationale": "Northflank says an attacker exploited an API flaw to reach the platform database and the keys that decrypt stored secrets; about 1.5% of customer teams had secrets extracted and reported misuse so far involves AI provider keys.",
+      "rationale": "Northflank says an attacker exploited a previously unknown flaw in an API component that had access to the platform database and the keys used to decrypt stored secrets; about 1.5% of customer teams had secret values extracted, and customer reports of misuse so far relate to AI provider keys. The flaw was fixed 82 minutes after the first alert reached the team, and all users were told to treat every secret as exposed.",
       "doesNotImply": "That every extracted key was misused, or which AI providers were affected.",
       "sources": [
         {
@@ -1102,7 +1117,13 @@
       "statedImpacts": [
         "customer_data_accessed"
       ],
-      "timeline": [],
+      "timeline": [
+        {
+          "event": "detected",
+          "on": "2026-10-23",
+          "sourceId": "source:warp-ceo-x-statement-2026"
+        }
+      ],
       "derivedTiming": {
         "attackerWindowDays": null,
         "daysToDetect": null,
@@ -1111,12 +1132,12 @@
       },
       "shareable": false,
       "verification": {
-        "status": "unverified",
-        "verifiedAt": null,
-        "verifiedBy": null,
-        "confidence": "unassessed",
-        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "Primary source is a post on X, which the fetch tool can't read reliably; needs a manual check."
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
+        "confidence": "moderate",
+        "method": "Read the Warp CEO's post on X (26 October 2026) and checked the vendor exploitation, detection, data reached and attribution wording.",
+        "limitations": "Single source, a CEO post rather than a full report. 'Detected' is the Friday before the 26 October post (23 October), described as within hours of the operation. Up to roughly 1% of users may have been affected. The agent-swarm attribution is the CEO's 'appears to'; CrowdStrike's investigation was ongoing."
       },
       "rationale": "Warp's CEO says a vendor in Warp's infrastructure was exploited and a limited amount of agent trace and telemetry data was reached; he says it appears to have come from an agent swarm.",
       "doesNotImply": "That an AI agent did the attack (the CEO says it appears so; the brief records attacker AI use as not stated) or that credentials were in the exposed traces.",
@@ -1168,14 +1189,14 @@
       },
       "shareable": false,
       "verification": {
-        "status": "unverified",
-        "verifiedAt": null,
-        "verifiedBy": null,
-        "confidence": "unassessed",
-        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "Primary source is a post on X, which the fetch tool can't read reliably; needs a manual check."
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
+        "confidence": "moderate",
+        "method": "Read OpenCode's post on X (17 October 2026) and checked scope, affected users and the remediation partners.",
+        "limitations": "Single short post; the incident was described as ongoing. It doesn't say keys were stolen or misused. 'Last night' places activity around 16 to 17 October, which isn't recorded as a timeline date."
       },
-      "rationale": "OpenCode says a breach affected Console users who had external AI providers linked; what was taken is not stated publicly.",
+      "rationale": "OpenCode says a breach linked to a large-scale distillation attack affected 1.4% of OpenCode Console users, a subset who had external AI providers linked, and that it was working with Anthropic, OpenAI and Google to remediate; what was taken isn't stated.",
       "doesNotImply": "That provider keys were stolen or misused; key exposure is reported by others, not confirmed by OpenCode.",
       "sources": [
         {
@@ -1609,12 +1630,12 @@
       },
       "shareable": false,
       "verification": {
-        "status": "unverified",
-        "verifiedAt": null,
-        "verifiedBy": null,
-        "confidence": "unassessed",
-        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "The Google Threat Intelligence post failed to load on 2026-12-10 (empty page shell); recheck or use a second primary source."
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Google Threat Intelligence Group's post (26 August 2025, with its 28 August update) and checked the dates, token abuse, data export, secret searching and token revocation.",
+        "limitations": "Activity ran from as early as 8 August through at least 18 August 2025. The post says the actor targeted credentials such as AWS keys and Snowflake tokens in the exported data; how many were used isn't stated. The 28 August update widens scope to all Drift integrations, including Drift Email tokens used on 9 August."
       },
       "rationale": "Google Threat Intelligence Group says compromised OAuth tokens for a connected sales app were used to export Salesforce data, which was then searched for secrets such as AWS keys and Snowflake tokens; all the app's tokens were revoked on 20 August.",
       "doesNotImply": "How the tokens were first obtained, or that every affected Salesforce customer had secrets taken. Activity ran through at least 18 August.",

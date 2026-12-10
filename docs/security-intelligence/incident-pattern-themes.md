@@ -29,9 +29,9 @@ A credential, token or data set the victim gave to a vendor or connected app was
 | --- | --- | --- | --- |
 | Notion AI chat transcripts with pasted credentials exposed through vendor Fireworks AI | 2026-11-11 | detected 2026-11-02 | [Notion](https://notion.com/en-gb/security/advisories/security-incident-involving-a-third-party-ai-vendor) |
 | Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain | 2026-11-10 | activity across 2 calendar days | [Barracuda](https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion) |
-| Northflank API flaw exposes decrypted customer secrets; AI provider keys abused | 2026-10-31 | activity from 2026-10-30 | [Northflank](https://northflank.com/blog/incident-report-october-30-security-incident), [BleepingComputer](https://bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys) |
+| Northflank API flaw exposes decrypted customer secrets; AI provider keys abused | 2026-10-31 | activity across 2 calendar days, detected after 1 day, contained after 1 day | [Northflank](https://northflank.com/blog/incident-report-october-30-security-incident), [BleepingComputer](https://bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys) |
 | Cursor: vendor-held access key exposed at Fireworks leads to credential theft and a tampered Claude Code extension | 2026-10-29 | activity to 2026-11-01 | [Cursor](https://cursor.com/blog/security-incident-update), [Dark Reading](https://darkreading.com/application-security/cursor-malicious-claude-code-extension-third-party-breach) |
-| Warp: exploited infrastructure vendor exposes agent trace and telemetry data for up to about 1% of users | 2026-10-26 | Not stated | [Warp (CEO Zach Lloyd)](https://x.com/zachlloydtweets/status/2114800787716972873) |
+| Warp: exploited infrastructure vendor exposes agent trace and telemetry data for up to about 1% of users | 2026-10-26 | detected 2026-10-23 | [Warp (CEO Zach Lloyd)](https://x.com/zachlloydtweets/status/2114800787716972873) |
 | OpenCode Console breach affects 1.4% of users who linked outside AI providers | 2026-10-17 | Not stated | [OpenCode](https://x.com/opencode/status/2111519637049319818) |
 | Salesloft Drift OAuth tokens used to steal Salesforce data | 2025-08-26 | activity across 11 calendar days, contained after 12 days | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift) |
 
@@ -100,7 +100,7 @@ AI chat transcripts, agent traces or session logs were exposed, sometimes with c
 | --- | --- | --- | --- |
 | Notion AI chat transcripts with pasted credentials exposed through vendor Fireworks AI | 2026-11-11 | detected 2026-11-02 | [Notion](https://notion.com/en-gb/security/advisories/security-incident-involving-a-third-party-ai-vendor) |
 | Cursor: vendor-held access key exposed at Fireworks leads to credential theft and a tampered Claude Code extension | 2026-10-29 | activity to 2026-11-01 | [Cursor](https://cursor.com/blog/security-incident-update), [Dark Reading](https://darkreading.com/application-security/cursor-malicious-claude-code-extension-third-party-breach) |
-| Warp: exploited infrastructure vendor exposes agent trace and telemetry data for up to about 1% of users | 2026-10-26 | Not stated | [Warp (CEO Zach Lloyd)](https://x.com/zachlloydtweets/status/2114800787716972873) |
+| Warp: exploited infrastructure vendor exposes agent trace and telemetry data for up to about 1% of users | 2026-10-26 | detected 2026-10-23 | [Warp (CEO Zach Lloyd)](https://x.com/zachlloydtweets/status/2114800787716972873) |
 
 ### A key leaked in code was found and used (2 of 19)
 
@@ -212,7 +212,7 @@ Keys for AI model providers were stolen and the source states they were misused.
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
-| Northflank API flaw exposes decrypted customer secrets; AI provider keys abused | 2026-10-31 | activity from 2026-10-30 | [Northflank](https://northflank.com/blog/incident-report-october-30-security-incident), [BleepingComputer](https://bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys) |
+| Northflank API flaw exposes decrypted customer secrets; AI provider keys abused | 2026-10-31 | activity across 2 calendar days, detected after 1 day, contained after 1 day | [Northflank](https://northflank.com/blog/incident-report-october-30-security-incident), [BleepingComputer](https://bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys) |
 
 ### The victim's own AI tool was used against them (1 of 19)
 
