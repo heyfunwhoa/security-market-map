@@ -92,6 +92,9 @@ export const industries: IndustryReference[] = [
     naicsCodes: ["521", "522", "523", "525"],
     cisaSectorIds: ["financial-services"],
     frameworkLinks: [
+      { frameworkId: "swift-cscf", when: "Connected to the Swift network" },
+      { frameworkId: "osfi-b13", when: "Federally regulated in Canada" },
+      { frameworkId: "sox-404", when: "SEC registrants" },
       { frameworkId: "glba-safeguards", when: "Non-bank lenders and other non-bank financial institutions" },
       { frameworkId: "sec-reg-sp", when: "Broker-dealers, investment advisers, investment companies and transfer agents" },
       { frameworkId: "pci-dss", when: "Issues, processes or stores payment card data" },
@@ -99,8 +102,8 @@ export const industries: IndustryReference[] = [
     ],
     segmentIds: ["financial-services-ny", "financial-services-eu"],
     practiceId: "financial-services",
-    note: "Rule-heavy and examined: state, federal and EU regulators set named roles, MFA and reporting clocks.",
-    sourceIds: REF,
+    note: "Rule-heavy and examined: state, federal and EU regulators set named roles, MFA and reporting clocks. The FFIEC retired its Cybersecurity Assessment Tool on August 31, 2025; regulators point banks to NIST CSF 2.0, CISA's Cybersecurity Performance Goals, the CRI Profile and CIS Controls instead.",
+    sourceIds: [...REF, "src-ref-ffiec-cat-sunset"],
   },
   {
     id: "insurance",
@@ -108,6 +111,8 @@ export const industries: IndustryReference[] = [
     naicsCodes: ["524"],
     cisaSectorIds: ["financial-services"],
     frameworkLinks: [
+      { frameworkId: "osfi-b13", when: "Federally regulated in Canada" },
+      { frameworkId: "sox-404", when: "SEC registrants" },
       { frameworkId: "nydfs-500", when: "Licensed by NYDFS" },
       { frameworkId: "dora", when: "EU insurers and reinsurers" },
       { frameworkId: "sec-cyber-disclosure", when: "SEC registrants" },
@@ -224,6 +229,8 @@ export const industries: IndustryReference[] = [
     naicsCodes: ["5132", "518", "5415"],
     cisaSectorIds: ["information-technology"],
     frameworkLinks: [
+      { frameworkId: "tx-ramp", when: "Sells cloud services to Texas state agencies" },
+      { frameworkId: "sox-404", when: "SEC registrants" },
       { frameworkId: "soc-2", when: "Customers ask for assurance over controls" },
       { frameworkId: "iso-27001", when: "Customers ask for a certified security program" },
       { frameworkId: "fedramp", when: "Sells cloud services to U.S. federal agencies" },
@@ -273,6 +280,7 @@ export const industries: IndustryReference[] = [
     naicsCodes: ["6113"],
     cisaSectorIds: ["government-facilities"],
     frameworkLinks: [
+      { frameworkId: "tx-ramp", when: "Texas public universities buying cloud services" },
       { frameworkId: "pci-dss", when: "Takes card payments for tuition or services" },
       { frameworkId: "hipaa-security", when: "Runs a health system or clinics handling patient data" },
       { frameworkId: "gdpr", when: "Processes personal data of people in the EU" },
@@ -287,6 +295,7 @@ export const industries: IndustryReference[] = [
     naicsCodes: ["92"],
     cisaSectorIds: ["government-facilities", "emergency-services"],
     frameworkLinks: [
+      { frameworkId: "tx-ramp", when: "Texas state agencies buying cloud services" },
       { frameworkId: "pci-dss", when: "Takes card payments for fees and services" },
       { frameworkId: "nist-800-53", when: "Systems built to federal baselines or run for federal programs" },
     ],

@@ -10,7 +10,7 @@ One record per framework, linked to seats, segments, product categories and NIST
 - Wording comes from primary sources. Current status and deadlines live in the Account Workshop seller reference, which changes faster.
 - ISO and PCI texts are copyrighted; this registry paraphrases and cites.
 
-## Laws and regulations (22)
+## Laws and regulations (24)
 
 ### CMMC — `cmmc`
 
@@ -272,6 +272,32 @@ NAIC Insurance Data Security Model Law (#668). National Association of Insurance
 - **Related:** `nydfs-500`, `glba-safeguards`
 - **Sources:** [National Association of Insurance Commissioners](https://content.naic.org/sites/default/files/model-law-668.pdf), [National Association of Insurance Commissioners](https://content.naic.org/sites/default/files/committee_related_documents/cmte_legislative_liaison_brief_data_security_model_law.pdf)
 
+### SOX 404 — `sox-404`
+
+Sarbanes-Oxley Act Section 404 (internal control over financial reporting). U.S. Congress (rules by the SEC; audit standards by the PCAOB); United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** SEC registrants filing annual reports. Security work shows up as IT general controls over financial systems: access, change management and operations.
+- **Who carries it:** CFO / finance (accountable: Management's internal control report); Internal audit / Chief Audit Executive (responsible: Control testing); IT operations / systems administrator (evidence: IT general controls: access and change); External auditor / assessor (evidence: Auditor attestation for larger filers)
+- **CSF 2.0 Categories:** GV.OV, PR.AA, PR.PS
+- **Product categories:** `grc-controls`, `iga`
+- **ICP segments:** `us-public-company`
+- **Related:** `sec-cyber-disclosure`
+- **Sources:** [Office of the Law Revision Counsel, U.S. House of Representatives](https://uscode.house.gov/us/usc/t15/s7262/)
+
+### OSFI B-13 — `osfi-b13`
+
+OSFI Guideline B-13: Technology and Cyber Risk Management. Office of the Superintendent of Financial Institutions (Canada); Canada.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Federally regulated financial institutions in Canada, including foreign bank and insurance branches; effective January 1, 2024.
+- **Who carries it:** CISO / VP of security (accountable); CIO / VP of IT (responsible: Technology risk); Enterprise risk / Chief Risk Officer (consulted); Board / audit or risk committee (consulted)
+- **CSF 2.0 Categories:** GV.RM, GV.SC, PR.IR, RS.MA
+- **Product categories:** `grc-controls`, `cyber-recovery`
+- **ICP segments:** —
+- **Related:** `dora`, `nydfs-500`
+- **Sources:** [Office of the Superintendent of Financial Institutions (Canada)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management)
+
 ### FCC CPNI rules — `fcc-cpni`
 
 FCC CPNI rules (47 CFR 64, Subpart U). Federal Communications Commission; United States.
@@ -298,7 +324,7 @@ America's Water Infrastructure Act Section 1433 (42 U.S.C. 300i-2). U.S. Congres
 - **Related:** —
 - **Sources:** [Office of the Law Revision Counsel, U.S. House of Representatives](https://uscode.house.gov/us/usc/t42/s300i-2/)
 
-## Government programs (6)
+## Government programs (7)
 
 ### NIST 800-53 — `nist-800-53`
 
@@ -378,6 +404,19 @@ ENISA EUDI Wallet cybersecurity certification scheme (draft candidate). ENISA; E
 - **Related:** `nist-800-63`
 - **Sources:** [ENISA](https://certification.enisa.europa.eu/document/download/1ef8bf92-eaf4-42e1-8e9c-8ec5924db676_en?filename=Draft-Candidate-EUDIW-0.4.614-Clean.pdf)
 
+### TX-RAMP — `tx-ramp`
+
+Texas Risk and Authorization Management Program (TX-RAMP). Texas Department of Information Resources; Texas, United States.
+
+- **Obligation:** Mandatory if in scope
+- **Applies to:** Cloud services (IaaS, PaaS, SaaS) that process data for Texas state agencies; FedRAMP and ISO 27001 reports can shorten the path.
+- **Who carries it:** CISO / VP of security (accountable: Vendor side: the certification package); Procurement / vendor management (consulted: Agency side: contract requires certification); GRC or trust lead (responsible)
+- **CSF 2.0 Categories:** GV.SC, ID.RA, DE.CM
+- **Product categories:** `grc-controls`
+- **ICP segments:** —
+- **Related:** `fedramp`, `iso-27001`
+- **Sources:** [Texas Department of Information Resources](https://dir.texas.gov/information-security/texas-risk-and-authorization-management-program-tx-ramp)
+
 ## Certifiable standards (5)
 
 ### ISO 27001 — `iso-27001`
@@ -445,7 +484,7 @@ HITRUST CSF. HITRUST Alliance; United States (healthcare-heavy).
 - **Related:** `hipaa-security`, `iso-27001`
 - **Sources:** [HITRUST Alliance](https://hitrustalliance.net/hitrust-framework)
 
-## Attestations (1)
+## Attestations (2)
 
 ### SOC 2 — `soc-2`
 
@@ -459,6 +498,19 @@ SOC 2 examination (AICPA Trust Services Criteria). AICPA; United States (used gl
 - **ICP segments:** —
 - **Related:** `iso-27001`
 - **Sources:** [AICPA & CIMA](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2)
+
+### Swift CSCF — `swift-cscf`
+
+Swift Customer Security Controls Framework (CSCF). Swift; Global.
+
+- **Obligation:** Contractual or customer-driven
+- **Applies to:** Banks and other institutions connected to the Swift network; every user attests annually against the mandatory controls.
+- **Who carries it:** CISO / VP of security (accountable: Annual attestation); Network security (responsible: Segmenting the Swift environment); PAM owner (responsible: Operator credentials); External auditor / assessor (evidence: Independent assessment behind the attestation)
+- **CSF 2.0 Categories:** PR.AA, PR.IR, DE.CM
+- **Product categories:** `pam`, `microsegmentation`
+- **ICP segments:** —
+- **Related:** `pci-dss`
+- **Sources:** [Swift](https://www.swift.com/myswift/customer-security-programme/understand-controls)
 
 ## Voluntary frameworks (18)
 
@@ -963,22 +1015,22 @@ Agent2Agent (A2A) Protocol. The Linux Foundation; International; 1.0.0.
 | CSF Category | Frameworks |
 |---|---|
 | GV.OC Organizational Context | ISO 42005 |
-| GV.RM Risk Management Strategy | ISO 27001, EU AI Act, NIST AI RMF, ISO 42001, NIST AI 600-1, NIST Cyber AI Profile, CSA AICM, ISO 23894, ISO 42005, ENISA FAICP |
+| GV.RM Risk Management Strategy | ISO 27001, EU AI Act, NIST AI RMF, ISO 42001, NIST AI 600-1, NIST Cyber AI Profile, CSA AICM, ISO 23894, ISO 42005, ENISA FAICP, OSFI B-13 |
 | GV.RR Roles, Responsibilities, and Authorities | ISO 27001, SEC cyber rules, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NAIC #668 |
 | GV.PO Policy | ISO 27001, SOC 2, NIST 800-53, GDPR, EU AI Act, ISO 42001, HITRUST CSF, EUDIW certification |
-| GV.OV Oversight | SOC 2, FedRAMP, CMMC, SEC cyber rules, NYDFS Part 500, DORA, NIS2, NIST AI RMF, UK Cyber Security and Resilience Bill, CCPA cybersecurity audits |
-| GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline, EU CRA, FDA 524B, UNECE R155, UK Cyber Security and Resilience Bill, SEC Reg S-P, NIST SSDF, CSA CCM, NIST SSDF AI, CSA AICM, NAIC #668 |
+| GV.OV Oversight | SOC 2, FedRAMP, CMMC, SEC cyber rules, NYDFS Part 500, DORA, NIS2, NIST AI RMF, UK Cyber Security and Resilience Bill, CCPA cybersecurity audits, SOX 404 |
+| GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline, EU CRA, FDA 524B, UNECE R155, UK Cyber Security and Resilience Bill, SEC Reg S-P, NIST SSDF, CSA CCM, NIST SSDF AI, CSA AICM, NAIC #668, TX-RAMP, OSFI B-13 |
 | ID.AM Asset Management | CIS Controls, NERC CIP, ISA/IEC 62443, OWASP NHI Top 10, FDA 524B, OWASP MCP Top 10 |
-| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF, OWASP AITG, NIST AI 600-1, NIST AI 100-2, NIST Cyber AI Profile, OWASP AI Exchange, OWASP AIVSS, CSA MAESTRO, ISO 27090, ISO 23894, NAIC #668, AWIA 1433 |
+| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF, OWASP AITG, NIST AI 600-1, NIST AI 100-2, NIST Cyber AI Profile, OWASP AI Exchange, OWASP AIVSS, CSA MAESTRO, ISO 27090, ISO 23894, NAIC #668, TX-RAMP, AWIA 1433 |
 | ID.IM Improvement | ISO 27001, ISO 42001, OWASP AITG |
-| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF, OWASP ASVS, OWASP AISVS, OWASP MCP Top 10, NIST 800-63, NIST 800-207A, NIST IR 8587, ISO 24760, EUDIW certification, 21 CFR Part 11, FCC CPNI rules, IETF WIMSE, RFC 8693, OAuth Txn-Tokens, MCP authorization, SPIFFE, A2A |
+| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF, OWASP ASVS, OWASP AISVS, OWASP MCP Top 10, NIST 800-63, NIST 800-207A, NIST IR 8587, ISO 24760, EUDIW certification, 21 CFR Part 11, SOX 404, Swift CSCF, FCC CPNI rules, IETF WIMSE, RFC 8693, OAuth Txn-Tokens, MCP authorization, SPIFFE, A2A |
 | PR.AT Awareness and Training | NIST 800-171 |
 | PR.DS Data Security | ISO 27001, SOC 2, NIST 800-53, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, GDPR, SEC Reg S-P, CCPA cybersecurity audits, CSA CCM, HITRUST CSF, 21 CFR Part 11, FCC CPNI rules |
-| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM, OWASP ASVS, OWASP AISVS, OWASP ACS, NIST SSDF AI, NIST Cyber AI Profile, OWASP AI Exchange, CSA AICM, ISO 27090, ENISA FAICP, 21 CFR Part 11, A2A |
-| PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA, TSA security directives, NIST 800-207, NIST 800-207A |
-| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF, OWASP ACS, NIST IR 8587, ISO 27090, FCC CPNI rules |
+| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM, OWASP ASVS, OWASP AISVS, OWASP ACS, NIST SSDF AI, NIST Cyber AI Profile, OWASP AI Exchange, CSA AICM, ISO 27090, ENISA FAICP, 21 CFR Part 11, SOX 404, A2A |
+| PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA, TSA security directives, NIST 800-207, NIST 800-207A, Swift CSCF, OSFI B-13 |
+| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF, OWASP ACS, NIST IR 8587, ISO 27090, TX-RAMP, Swift CSCF, FCC CPNI rules |
 | DE.AE Adverse Event Analysis | — |
-| RS.MA Incident Management | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, HIPAA Security Rule, GLBA Safeguards Rule, CIRCIA, SEC Reg S-P, AWIA 1433 |
+| RS.MA Incident Management | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, HIPAA Security Rule, GLBA Safeguards Rule, CIRCIA, SEC Reg S-P, OSFI B-13, AWIA 1433 |
 | RS.AN Incident Analysis | — |
 | RS.CO Incident Response Reporting and Communication | SEC cyber rules, NYDFS Part 500, DORA, NIS2, GDPR, EU CRA, CIRCIA, UK Cyber Security and Resilience Bill, SEC Reg S-P, TSA security directives, NAIC #668 |
 | RS.MI Incident Mitigation | — |

@@ -30,10 +30,15 @@ Not every company in an industry is in scope. These links name the condition; it
 
 | Industry | Framework | Applies when |
 |---|---|---|
+| Banking, lending and capital markets | Swift CSCF | Connected to the Swift network |
+| Banking, lending and capital markets | OSFI B-13 | Federally regulated in Canada |
+| Banking, lending and capital markets | SOX 404 | SEC registrants |
 | Banking, lending and capital markets | GLBA Safeguards Rule | Non-bank lenders and other non-bank financial institutions |
 | Banking, lending and capital markets | SEC Reg S-P | Broker-dealers, investment advisers, investment companies and transfer agents |
 | Banking, lending and capital markets | PCI DSS | Issues, processes or stores payment card data |
 | Banking, lending and capital markets | SEC cyber rules | SEC registrants |
+| Insurance | OSFI B-13 | Federally regulated in Canada |
+| Insurance | SOX 404 | SEC registrants |
 | Insurance | NYDFS Part 500 | Licensed by NYDFS |
 | Insurance | DORA | EU insurers and reinsurers |
 | Insurance | SEC cyber rules | SEC registrants |
@@ -56,6 +61,8 @@ Not every company in an industry is in scope. These links name the condition; it
 | Retail and e-commerce | CCPA cybersecurity audits | Processing of Californians' data meets the risk thresholds |
 | Retail and e-commerce | GDPR | Sells to people in the EU |
 | Retail and e-commerce | UK PSTI | Sells consumer connectable products in the UK |
+| Software and SaaS | TX-RAMP | Sells cloud services to Texas state agencies |
+| Software and SaaS | SOX 404 | SEC registrants |
 | Software and SaaS | SOC 2 | Customers ask for assurance over controls |
 | Software and SaaS | ISO 27001 | Customers ask for a certified security program |
 | Software and SaaS | FedRAMP | Sells cloud services to U.S. federal agencies |
@@ -71,9 +78,11 @@ Not every company in an industry is in scope. These links name the condition; it
 | Telecommunications | SEC cyber rules | SEC registrants |
 | Transportation and logistics | CIRCIA | Covered entities, once CISA's final rule takes effect |
 | Transportation and logistics | NIS2 | EU transport operators |
+| Higher education | TX-RAMP | Texas public universities buying cloud services |
 | Higher education | PCI DSS | Takes card payments for tuition or services |
 | Higher education | HIPAA Security Rule | Runs a health system or clinics handling patient data |
 | Higher education | GDPR | Processes personal data of people in the EU |
+| State and local government | TX-RAMP | Texas state agencies buying cloud services |
 | State and local government | PCI DSS | Takes card payments for fees and services |
 | State and local government | NIST 800-53 | Systems built to federal baselines or run for federal programs |
 | Legal and professional services | SOC 2 | Clients ask for assurance over controls |
@@ -83,7 +92,7 @@ Not every company in an industry is in scope. These links name the condition; it
 
 ## Notes
 
-- **Banking, lending and capital markets.** Rule-heavy and examined: state, federal and EU regulators set named roles, MFA and reporting clocks.
+- **Banking, lending and capital markets.** Rule-heavy and examined: state, federal and EU regulators set named roles, MFA and reporting clocks. The FFIEC retired its Cybersecurity Assessment Tool on August 31, 2025; regulators point banks to NIST CSF 2.0, CISA's Cybersecurity Performance Goals, the CRI Profile and CIS Controls instead.
 - **Insurance.** Regulated state by state; New York insurers fall under NYDFS Part 500 instead of the NAIC model law.
 - **Healthcare providers.** HIPAA names a security official; clinical uptime and medical devices shape what can change.
 - **Pharma, biotech and medical devices.** FDA rules on electronic records and device cybersecurity; Quality signs off on changes to validated systems.

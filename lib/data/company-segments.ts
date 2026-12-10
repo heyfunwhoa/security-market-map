@@ -496,7 +496,7 @@ export const segmentOverlays: SegmentOverlayInput[] = [
     ],
     elevatedPersonaIds: ["ciso", "legal-counsel", "board-audit-committee", "incident-response"],
     addedTriggers: ["Material incident (8-K Item 1.05 within four business days of materiality)", "Annual 10-K cyber disclosure"],
-    frameworks: ["SEC cybersecurity disclosure rules"],
+    frameworks: ["SEC cybersecurity disclosure rules", "SOX 404"],
     evidence: "sourced",
     sourceIds: ["src-seg-sec-cyber-rule"],
   },
