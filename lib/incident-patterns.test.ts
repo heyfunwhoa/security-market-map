@@ -1,7 +1,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { csfCategories } from "@/lib/data/compliance-frameworks";
+import { catalog } from "@/lib/catalog";
 import {
   allPatternEntries,
+  buildPatternExport,
   buildThemes,
   daysBetween,
   derivedTiming,
@@ -13,6 +16,7 @@ import {
 } from "@/lib/incident-patterns";
 
 const DOC = "docs/security-intelligence/incident-pattern-themes.md";
+const EXPORT = "data/security-intelligence/exports/incident-patterns.v1.json";
 
 describe("incident pattern vocabulary", () => {
   it("has unique ids", () => {
@@ -26,21 +30,36 @@ describe("incident pattern vocabulary", () => {
     }
   });
 
-  it("gives every pattern all three questions and known controls", () => {
+  it("defines every pattern with known controls", () => {
     const controls = new Set(vocabulary.controls.map((c) => c.id));
     for (const p of vocabulary.patterns) {
-      for (const text of [
-        p.definition,
-        p.operatorQuestion,
-        p.businessQuestion,
-        p.discoveryQuestion,
-      ]) {
-        expect(text.trim(), p.id).not.toBe("");
-      }
+      expect(p.definition.trim(), p.id).not.toBe("");
       expect(p.controlIds.length, p.id).toBeGreaterThan(0);
       for (const id of p.controlIds)
         expect(controls.has(id), `${p.id} → ${id}`).toBe(true);
     }
+  });
+
+  it("maps controls to real CSF Categories and catalog categories", () => {
+    const csf = new Set(csfCategories.map((c) => c.id));
+    const categories = new Set(catalog.categories.map((c) => c.id));
+    for (const c of vocabulary.controls) {
+      expect(c.csfCategoryIds.length, c.id).toBeGreaterThan(0);
+      expect(c.categoryIds.length, c.id).toBeGreaterThan(0);
+      for (const id of c.csfCategoryIds)
+        expect(csf.has(id), `${c.id} → ${id}`).toBe(true);
+      for (const id of c.categoryIds)
+        expect(categories.has(id), `${c.id} → ${id}`).toBe(true);
+    }
+  });
+
+  it("stays audience-neutral", () => {
+    const keys = [...vocabulary.patterns, ...vocabulary.controls]
+      .flatMap((x) => Object.keys(x))
+      .join(" ")
+      .toLowerCase();
+    for (const word of ["question", "objection", "seat", "persona", "seller"])
+      expect(keys, word).not.toContain(word);
   });
 
   it("stays vendor-neutral", () => {
@@ -146,5 +165,11 @@ describe("pattern themes", () => {
     const rendered = renderThemesDoc();
     if (process.env.UPDATE_PATTERN_THEMES) writeFileSync(DOC, rendered);
     expect(readFileSync(DOC, "utf8")).toBe(rendered);
+  });
+
+  it("matches the generated export", () => {
+    const rendered = `${JSON.stringify(buildPatternExport(), null, 2)}\n`;
+    if (process.env.UPDATE_PATTERN_THEMES) writeFileSync(EXPORT, rendered);
+    expect(readFileSync(EXPORT, "utf8")).toBe(rendered);
   });
 });

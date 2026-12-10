@@ -43,16 +43,23 @@ export type PatternDefinition = {
   id: string;
   label: string;
   definition: string;
-  operatorQuestion: string;
-  businessQuestion: string;
-  discoveryQuestion: string;
   controlIds: string[];
+};
+
+export type ControlDefinition = {
+  id: string;
+  label: string;
+  definition: string;
+  /** NIST CSF 2.0 Categories (editorial, coarse), shared with the compliance registry. */
+  csfCategoryIds: string[];
+  /** Catalog category IDs for the tool categories that address this control. */
+  categoryIds: string[];
 };
 
 export type Vocabulary = {
   status: string;
   patterns: PatternDefinition[];
-  controls: { id: string; label: string; definition: string }[];
+  controls: ControlDefinition[];
   impacts: { id: string; label: string }[];
 };
 
@@ -241,10 +248,10 @@ export const sourceMap: ReadonlyMap<string, SeedSource> = new Map(
   (sourcesSeed as SeedSource[]).map((s) => [s.id, s]),
 );
 
-function controlLabels(ids: readonly string[], vocab: Vocabulary): string {
-  return ids
-    .map((id) => vocab.controls.find((c) => c.id === id)?.label ?? id)
-    .join("; ");
+function controlLine(id: string, vocab: Vocabulary): string {
+  const control = vocab.controls.find((c) => c.id === id);
+  if (!control) return id;
+  return `${control.label} (CSF ${control.csfCategoryIds.join(", ")}; categories ${control.categoryIds.join(", ")})`;
 }
 
 function renderTheme(theme: Theme, total: number, vocab: Vocabulary): string[] {
@@ -254,11 +261,9 @@ function renderTheme(theme: Theme, total: number, vocab: Vocabulary): string[] {
     "",
     pattern.definition,
     "",
-    `- **Operator:** ${pattern.operatorQuestion}`,
-    `- **Business:** ${pattern.businessQuestion}`,
-    `- **Seller:** ${pattern.discoveryQuestion}`,
-    `- **Controls:** ${controlLabels(pattern.controlIds, vocab)}`,
     `- **Disclosed:** ${theme.firstDisclosed} to ${theme.lastDisclosed}`,
+    "- **Controls:**",
+    ...pattern.controlIds.map((id) => `  - ${controlLine(id, vocab)}`),
     "",
     "| Incident | Disclosed | Stated timing | Sources |",
     "| --- | --- | --- | --- |",
@@ -310,4 +315,71 @@ export function renderThemesDoc(
   );
   for (const t of proposed) out.push(...renderTheme(t, proposedCount, vocab));
   return `${out.join("\n").trimEnd()}\n`;
+}
+
+export type FrameworkRef = {
+  id: string;
+  shortName: string;
+  csfCategoryIds: string[];
+};
+
+/**
+ * Audience-neutral export for other repositories to slice by their own personas.
+ * CSF Categories are the join key to the compliance registry; frameworks are not listed
+ * here because the registry's CSF links are coarse and would overstate the fit.
+ */
+export function buildPatternExport(
+  entries: readonly IncidentPatternEntry[] = allPatternEntries,
+  incidents: ReadonlyMap<string, SeedIncident> = incidentMap,
+  sources: ReadonlyMap<string, SeedSource> = sourceMap,
+  vocab: Vocabulary = vocabulary,
+) {
+  const controlsById = new Map(vocab.controls.map((c) => [c.id, c]));
+  const union = (lists: string[][]) => [...new Set(lists.flat())].sort();
+  return {
+    schema: "incident-patterns.v1",
+    note: "Audience-neutral. Only entries with status 'reviewed' may be quoted publicly. csfCategoryIds join to the compliance registry; a control candidate never means it would have prevented the incident.",
+    vocabulary: {
+      patterns: vocab.patterns.map(({ id, label, definition, controlIds }) => ({
+        id,
+        label,
+        definition,
+        controlIds,
+      })),
+      controls: vocab.controls,
+      impacts: vocab.impacts,
+    },
+    incidents: entries
+      .filter((e) => e.status !== "rejected")
+      .map((e) => {
+        const incident = incidents.get(e.incidentId)!;
+        const controls = e.controlIds
+          .map((id) => controlsById.get(id)!)
+          .filter(Boolean);
+        const csf = union(controls.map((c) => c.csfCategoryIds));
+        return {
+          incidentId: e.incidentId,
+          title: incident.title,
+          disclosedOn: incident.disclosedOn,
+          status: e.status,
+          patternIds: e.patternIds,
+          controlIds: e.controlIds,
+          csfCategoryIds: csf,
+          categoryIds: union(controls.map((c) => c.categoryIds)),
+          statedImpacts: e.statedImpacts,
+          timeline: e.timeline,
+          derivedTiming: derivedTiming(e),
+          rationale: e.rationale,
+          doesNotImply: e.doesNotImply,
+          sources: e.basedOnSourceIds
+            .map((id) => sources.get(id))
+            .filter((s): s is SeedSource => !!s),
+        };
+      })
+      .sort(
+        (a, b) =>
+          b.disclosedOn.localeCompare(a.disclosedOn) ||
+          a.incidentId.localeCompare(b.incidentId),
+      ),
+  };
 }

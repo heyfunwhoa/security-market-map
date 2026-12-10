@@ -30,4 +30,4 @@ The page shows the layers top to bottom in this order, so a reader always sees w
 
 ## Patterns (proposed)
 
-A pattern layer adds stated timelines and impacts (facts), vendor-neutral failure patterns (placement) and control candidates (perspectives), written once per pattern for operators, business leaders and sellers. See [incident-patterns.md](incident-patterns.md) and the generated [themes](incident-pattern-themes.md).
+A pattern layer adds stated timelines and impacts (facts), plus vendor- and audience-neutral failure patterns and control candidates mapped to NIST CSF 2.0 and catalog categories (placement). Other repositories slice its export by their own personas. See [incident-patterns.md](incident-patterns.md) and the generated [themes](incident-pattern-themes.md).

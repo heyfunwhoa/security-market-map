@@ -18,11 +18,12 @@ A preview of what review would produce. Don't quote these counts until the links
 
 A credential, token or data set the victim gave to a vendor or connected app was taken from that third party and used.
 
-- **Operator:** Which keys, tokens and data sets have we handed to vendors, and could we revoke each one today?
-- **Business:** If one of our vendors is breached tomorrow, how much of our access goes with it?
-- **Seller:** When a vendor tells you they were breached, how do you find every credential you gave them?
-- **Controls:** Inventory credentials with an owner; Rotate after a third-party breach; Least-privilege scopes; Monitor credential use
 - **Disclosed:** 2025-08-26 to 2026-11-11
+- **Controls:**
+  - Inventory credentials with an owner (CSF ID.AM, PR.AA; categories nhi, secrets-management, security-asset-management)
+  - Rotate after a third-party breach (CSF GV.SC, RS.MI; categories secrets-management, nhi, third-party-risk)
+  - Least-privilege scopes (CSF PR.AA; categories ciem, nhi, sspm, agent-identity)
+  - Monitor credential use (CSF DE.CM, DE.AE; categories itdr, nhi, cloud-detection)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -38,11 +39,11 @@ A credential, token or data set the victim gave to a vendor or connected app was
 
 A skill, MCP server, plugin or extension for an AI tool was malicious from the start or became malicious in a later version.
 
-- **Operator:** Which skills, MCP servers and extensions do our AI tools load, and who approved them?
-- **Business:** Do we review AI tool add-ons the way we review other software we install?
-- **Seller:** How do your teams pick the skills, MCP servers and plugins their AI tools use?
-- **Controls:** Review AI tool add-ons; Managed AI tool settings; Keep secrets out of AI tools' reach
 - **Disclosed:** 2025-09-25 to 2026-11-26
+- **Controls:**
+  - Review AI tool add-ons (CSF GV.SC, ID.AM; categories mcp-security, ai-coding-assistant-security, shadow-ai-discovery)
+  - Managed AI tool settings (CSF PR.PS; categories ai-coding-assistant-security, agentic-runtime, endpoint-control)
+  - Keep secrets out of AI tools' reach (CSF PR.DS, PR.AA; categories agentic-runtime, agent-identity, secrets-management)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -55,11 +56,11 @@ A skill, MCP server, plugin or extension for an AI tool was malicious from the s
 
 The source says an autonomous AI agent or agent framework carried out attacker steps.
 
-- **Operator:** If finding and using a leaked key now takes minutes, how fast do we revoke one?
-- **Business:** Are our response times built for attackers working at machine speed?
-- **Seller:** From the moment a key leaks, how long until you know it's being used?
-- **Controls:** Scan, verify and revoke leaked secrets; Short-lived credentials; Monitor credential use
 - **Disclosed:** 2026-07-16 to 2026-12-02
+- **Controls:**
+  - Scan, verify and revoke leaked secrets (CSF DE.CM, RS.MI; categories secrets-detection)
+  - Short-lived credentials (CSF PR.AA; categories wim, nhi, secrets-management)
+  - Monitor credential use (CSF DE.CM, DE.AE; categories itdr, nhi, cloud-detection)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -72,11 +73,11 @@ The source says an autonomous AI agent or agent framework carried out attacker s
 
 A package, package version, CI action or workflow the victim ran was malicious or had been tampered with.
 
-- **Operator:** Are our dependencies and CI actions pinned, and what can an install script or workflow reach?
-- **Business:** How much of our build runs code we didn't write and haven't checked?
-- **Seller:** How do you decide which packages and CI actions get to run in your builds?
-- **Controls:** Pin and review dependencies and CI actions; Least-privilege scopes; Short-lived credentials
 - **Disclosed:** 2025-03-15 to 2026-11-26
+- **Controls:**
+  - Pin and review dependencies and CI actions (CSF GV.SC, PR.PS; categories sca, software-supply-chain)
+  - Least-privilege scopes (CSF PR.AA; categories ciem, nhi, sspm, agent-identity)
+  - Short-lived credentials (CSF PR.AA; categories wim, nhi, secrets-management)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -89,11 +90,11 @@ A package, package version, CI action or workflow the victim ran was malicious o
 
 AI chat transcripts, agent traces or session logs were exposed, sometimes with credentials pasted or captured inside them.
 
-- **Operator:** Where are our AI chats and agent traces stored, for how long, and are secrets removed?
-- **Business:** Do we treat AI chat history as the sensitive data it often is?
-- **Seller:** Where do your AI tools keep chat and session history, and does anything scan it?
-- **Controls:** Remove secrets from AI chats and traces; Scan, verify and revoke leaked secrets; Rotate after a third-party breach
 - **Disclosed:** 2026-10-26 to 2026-11-11
+- **Controls:**
+  - Remove secrets from AI chats and traces (CSF PR.DS; categories ai-data-security, secrets-detection, dlp)
+  - Scan, verify and revoke leaked secrets (CSF DE.CM, RS.MI; categories secrets-detection)
+  - Rotate after a third-party breach (CSF GV.SC, RS.MI; categories secrets-management, nhi, third-party-risk)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -105,11 +106,11 @@ AI chat transcripts, agent traces or session logs were exposed, sometimes with c
 
 A credential in public code, a repository or Git history was found and used by an attacker.
 
-- **Operator:** Do we scan Git history, not just the latest commit, and revoke what we find?
-- **Business:** If a key we leaked years ago still works, whose job is it to know?
-- **Seller:** When a secret turns up in code, how do you check whether it still works?
-- **Controls:** Scan, verify and revoke leaked secrets; Short-lived credentials; Monitor credential use
 - **Disclosed:** 2026-11-05 to 2026-12-02
+- **Controls:**
+  - Scan, verify and revoke leaked secrets (CSF DE.CM, RS.MI; categories secrets-detection)
+  - Short-lived credentials (CSF PR.AA; categories wim, nhi, secrets-management)
+  - Monitor credential use (CSF DE.CM, DE.AE; categories itdr, nhi, cloud-detection)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -120,11 +121,11 @@ A credential in public code, a repository or Git history was found and used by a
 
 A credential stayed valid after the project or use it was made for had ended, or after it was believed to be unused.
 
-- **Operator:** Do we know which credentials have no current owner or use, and do they still work?
-- **Business:** How many working keys do we have that nobody is responsible for?
-- **Seller:** How do you find keys that still work but no longer have a job?
-- **Controls:** Inventory credentials with an owner; Retire unused credentials; Short-lived credentials
 - **Disclosed:** 2024-02-01 to 2026-11-10
+- **Controls:**
+  - Inventory credentials with an owner (CSF ID.AM, PR.AA; categories nhi, secrets-management, security-asset-management)
+  - Retire unused credentials (CSF PR.AA; categories nhi, iga, secrets-management)
+  - Short-lived credentials (CSF PR.AA; categories wim, nhi, secrets-management)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -135,11 +136,11 @@ A credential stayed valid after the project or use it was made for had ended, or
 
 Secrets were written into CI job logs or build artifacts where others could read them.
 
-- **Operator:** Would we notice if a build step printed a secret into a log anyone can read?
-- **Business:** Are our build logs treated as sensitive data, or as public?
-- **Seller:** Who can read your CI logs today, and are they scanned for secrets?
-- **Controls:** Keep secrets out of logs; Scan, verify and revoke leaked secrets; Short-lived credentials
 - **Disclosed:** 2025-03-15 to 2026-11-10
+- **Controls:**
+  - Keep secrets out of logs (CSF PR.DS; categories secrets-detection, software-supply-chain)
+  - Scan, verify and revoke leaked secrets (CSF DE.CM, RS.MI; categories secrets-detection)
+  - Short-lived credentials (CSF PR.AA; categories wim, nhi, secrets-management)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -150,11 +151,10 @@ Secrets were written into CI job logs or build artifacts where others could read
 
 A weak or development credential was also valid in a production or internal system.
 
-- **Operator:** Can any test or development credential sign in to production?
-- **Business:** Is the line between test and production enforced, or assumed?
-- **Seller:** How do you make sure test credentials can't reach production?
-- **Controls:** Separate dev and prod credentials; Least-privilege scopes
 - **Disclosed:** 2026-10-30 to 2026-10-30
+- **Controls:**
+  - Separate dev and prod credentials (CSF PR.AA, PR.IR; categories secrets-management, ciem)
+  - Least-privilege scopes (CSF PR.AA; categories ciem, nhi, sspm, agent-identity)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -164,11 +164,10 @@ A weak or development credential was also valid in a production or internal syst
 
 An attacker changed an AI tool's configuration, for example a settings file in a repository, so the tool ran or installed attacker code.
 
-- **Operator:** Would a change to an AI tool's settings file in a repo get the same review as a code change?
-- **Business:** Who controls how our AI tools are configured: each developer, each repo, or us?
-- **Seller:** Where do your AI coding tools take their settings from, and who can change them?
-- **Controls:** Managed AI tool settings; Review AI tool add-ons
 - **Disclosed:** 2026-11-16 to 2026-11-16
+- **Controls:**
+  - Managed AI tool settings (CSF PR.PS; categories ai-coding-assistant-security, agentic-runtime, endpoint-control)
+  - Review AI tool add-ons (CSF GV.SC, ID.AM; categories mcp-security, ai-coding-assistant-security, shadow-ai-discovery)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -178,11 +177,11 @@ An attacker changed an AI tool's configuration, for example a settings file in a
 
 Credentials exposed in an earlier breach at another company were not all rotated, and were used later.
 
-- **Operator:** After a provider breach, how do we prove every exposed credential was rotated?
-- **Business:** Is 'we rotated after the breach' something we can show, or something we believe?
-- **Seller:** After the last provider breach you responded to, how did you confirm nothing was missed?
-- **Controls:** Rotate after a third-party breach; Inventory credentials with an owner; Monitor credential use
 - **Disclosed:** 2024-02-01 to 2024-02-01
+- **Controls:**
+  - Rotate after a third-party breach (CSF GV.SC, RS.MI; categories secrets-management, nhi, third-party-risk)
+  - Inventory credentials with an owner (CSF ID.AM, PR.AA; categories nhi, secrets-management, security-asset-management)
+  - Monitor credential use (CSF DE.CM, DE.AE; categories itdr, nhi, cloud-detection)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -192,11 +191,10 @@ Credentials exposed in an earlier breach at another company were not all rotated
 
 Credentials were stored in business systems such as a CRM, support tool or chat, and taken along with the data.
 
-- **Operator:** Do we scan CRM, ticketing and chat systems for secrets, or only code?
-- **Business:** Is our customer data also a store of our keys?
-- **Seller:** Have you ever looked for keys in your CRM, tickets or chat?
-- **Controls:** Scan, verify and revoke leaked secrets; Least-privilege scopes
 - **Disclosed:** 2025-08-26 to 2025-08-26
+- **Controls:**
+  - Scan, verify and revoke leaked secrets (CSF DE.CM, RS.MI; categories secrets-detection)
+  - Least-privilege scopes (CSF PR.AA; categories ciem, nhi, sspm, agent-identity)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -206,11 +204,11 @@ Credentials were stored in business systems such as a CRM, support tool or chat,
 
 Keys for AI model providers were stolen and the source states they were misused.
 
-- **Operator:** Do we know every AI provider key in use, its spend limit and who owns it?
-- **Business:** Would we find out about a stolen AI key from our bill or from our monitoring?
-- **Seller:** How do you track the AI provider keys your teams create?
-- **Controls:** Inventory credentials with an owner; Monitor credential use; Rotate after a third-party breach
 - **Disclosed:** 2026-10-31 to 2026-10-31
+- **Controls:**
+  - Inventory credentials with an owner (CSF ID.AM, PR.AA; categories nhi, secrets-management, security-asset-management)
+  - Monitor credential use (CSF DE.CM, DE.AE; categories itdr, nhi, cloud-detection)
+  - Rotate after a third-party breach (CSF GV.SC, RS.MI; categories secrets-management, nhi, third-party-risk)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -220,11 +218,11 @@ Keys for AI model providers were stolen and the source states they were misused.
 
 Malicious code told an AI tool already installed on the victim's machine to find or send data.
 
-- **Operator:** What can our installed AI tools read and send if something else on the machine gives them instructions?
-- **Business:** Do the AI tools on our laptops make any compromise worse?
-- **Seller:** What can the AI tools on a developer laptop reach if something else on the machine tells them what to do?
-- **Controls:** Managed AI tool settings; Keep secrets out of AI tools' reach; Pin and review dependencies and CI actions
 - **Disclosed:** 2025-08-27 to 2025-08-27
+- **Controls:**
+  - Managed AI tool settings (CSF PR.PS; categories ai-coding-assistant-security, agentic-runtime, endpoint-control)
+  - Keep secrets out of AI tools' reach (CSF PR.DS, PR.AA; categories agentic-runtime, agent-identity, secrets-management)
+  - Pin and review dependencies and CI actions (CSF GV.SC, PR.PS; categories sca, software-supply-chain)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
@@ -234,11 +232,11 @@ Malicious code told an AI tool already installed on the victim's machine to find
 
 A file or data set from outside, such as a dataset or model, ran code on a system that processed it.
 
-- **Operator:** Do systems that process outside files run isolated, without standing credentials?
-- **Business:** Does accepting data from users or partners mean running their code?
-- **Seller:** What credentials sit on the machines that process files from outside?
-- **Controls:** Isolate untrusted workloads; Short-lived credentials; Least-privilege scopes
 - **Disclosed:** 2026-07-16 to 2026-07-16
+- **Controls:**
+  - Isolate untrusted workloads (CSF PR.IR, PR.PS; categories container-security, model-security)
+  - Short-lived credentials (CSF PR.AA; categories wim, nhi, secrets-management)
+  - Least-privilege scopes (CSF PR.AA; categories ciem, nhi, sspm, agent-identity)
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
