@@ -33,7 +33,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-- Snyk: Developer-first AppSec incumbent for code, dependencies, containers and IaC, now positioned as an AI Trust Platform. Added AI agent security research and MCP scanning through its Jun 2025 acquisition of Invariant Labs. Growth has slowed (2025 revenue $309.2M, up 11%, per UK filings) and leadership is in transition: an interim CEO since 2026, with founder Guy Podjarny back as chairman.
+- Snyk: Developer-first AppSec incumbent for code, dependencies, containers and IaC, now positioned as an AI Trust Platform. Added AI agent security research and MCP scanning through its Jun 2025 acquisition of Invariant Labs, and in Jun 2026 launched Evo Agentic Development Security for coding agents, which Snyk says drives most new deals. Growth has slowed (2025 revenue $309.2M, up 11%, per UK filings) and leadership is in transition: an interim CEO since 2026, with founder Guy Podjarny back as chairman.
 - Checkmarx: Homepage retrieved 26 Oct 2026 says SAST runs in the IDE and CI, and that secrets detection blocks credentials before they enter Git. SCA is named as flagging risky dependencies and is not a vulnerable-dependency cell.
 - Veracode: AppSec testing vendor. Often met in established programs. No capability cell is filled.
 - Mend: Named on SCA and SAST shortlists. Former name WhiteSource. No dependency claim is checked.

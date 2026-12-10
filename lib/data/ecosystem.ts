@@ -2938,7 +2938,7 @@ export const ecosystemVendors: Vendor[] = [
     formerNames: [],
     website: "https://snyk.io/",
     positioning:
-      "Developer-first AppSec incumbent for code, dependencies, containers and IaC, now positioned as an AI Trust Platform. Added AI agent security research and MCP scanning through its Jun 2025 acquisition of Invariant Labs. Growth has slowed (2025 revenue $309.2M, up 11%, per UK filings) and leadership is in transition: an interim CEO since 2026, with founder Guy Podjarny back as chairman.",
+      "Developer-first AppSec incumbent for code, dependencies, containers and IaC, now positioned as an AI Trust Platform. Added AI agent security research and MCP scanning through its Jun 2025 acquisition of Invariant Labs, and in Jun 2026 launched Evo Agentic Development Security for coding agents, which Snyk says drives most new deals. Growth has slowed (2025 revenue $309.2M, up 11%, per UK filings) and leadership is in transition: an interim CEO since 2026, with founder Guy Podjarny back as chairman.",
     primaryCategoryIds: ["sca", "sast"],
     adjacentCategoryIds: ["container-security", "aspm", "iac-security", "ai-coding-assistant-security", "mcp-security"],
     identityScopes: ["not_an_identity_control"],

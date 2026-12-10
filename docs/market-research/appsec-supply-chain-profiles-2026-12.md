@@ -41,6 +41,20 @@ Both companies started in AppSec posture and pipeline security, and in 2026 both
 
 **Editorial read:** Cycode's workstation control is about what gets installed. Legit's is about what the agent does. Neither source says either one covers agents outside coding tools, the browser, or personal AI accounts.
 
+## Published pricing (list, checked 2026-12-09)
+
+| Vendor | Free entry | Paid list price | Unit |
+| --- | --- | --- | --- |
+| Snyk | Free plan with test limits | Team from $25 a month (up to 10 devs); Enterprise credits at $1 each: Code or Open Source 1 credit per active contributor per day, Evo ADS 1 credit per active machine per day | Contributor-day or machine-day |
+| Socket | 1 dev seat, Firewall wrapper mode free | Team $25, Business $50 per dev seat a month; Enterprise custom (extension scanning, more Firewall ecosystems) | Dev seat |
+| Arnica | Free forever | Business $30, Enterprise $60 per identity a month | Identity active in the last 90 days |
+| Chainguard | Starter: 5 users, 5 images | Team $500 a month; Enterprise custom | Organization |
+| Cycode, Legit | Not published | Demo only | — |
+
+Snyk Evo ADS at 1 credit per machine per day works out to about $365 per machine a year at list. That's the clearest public price point for coding-agent control among these vendors.
+
+**Snyk Evo ADS (new product record).** Generally available since 29 Jun 2026. It assesses MCP servers, skills and tools before agents use them, blocks destructive agent actions before they run, and scans AI-generated code. Snyk says Evo is 60% of its new deal volume. The release doesn't describe the enforcement mechanism or list supported agents.
+
 ## Overlap and complements (editorial)
 
 Three of these (Cycode ADLC Security, Legit VibeGuard 2.0 and, to a lesser degree, Arnica's agentic rules) now sit close to endpoint-level coding-agent control. Their stated enforcement points differ: Legit runs on the endpoint, Arnica governs through source control and agent rules, and Cycode's enforcement point isn't stated. Socket and Chainguard work on what gets installed or pulled in rather than on agent actions. None is established here as a direct substitute for another, or for endpoint-wide agent runtime products.
@@ -56,7 +70,7 @@ Three of these (Cycode ADLC Security, Legit VibeGuard 2.0 and, to a lesser degre
 
 ## Review record
 
-- Changed IDs: vendors `snyk`, `socket`, `cycode`, `arnica`, `legit-security`, `chainguard` (positioning, open questions, facts, adjacent categories); 9 products; 22 sources `src-scp-*`; 30 claims `claim-scp-*`; 11 events `evt-scp-*`; 2 deals in `lib/deals.ts`.
+- Changed IDs: vendors `snyk`, `socket`, `cycode`, `arnica`, `legit-security`, `chainguard` (positioning, open questions, facts, adjacent categories); 10 products; 30 sources `src-scp-*`; 39 claims `claim-scp-*`; 12 events `evt-scp-*`; 2 deals in `lib/deals.ts`.
 - Source types: vendor posts and releases, news (Calcalist, SecurityWeek, TechCrunch, Ynetnews). Every cited URL was loaded on 2026-12-09.
 - Rights: short paraphrases with links.
 - No private interview, employer or customer information.

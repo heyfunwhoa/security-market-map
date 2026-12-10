@@ -373,6 +373,7 @@ import {
   supplyChainProfileSources,
   supplyChainProfileClaims,
   supplyChainProfileEvents,
+  supplyChainProfileProductClaims,
 } from "./data/appsec-supply-chain-profiles-2026-12";
 import { productSplitSources, productSplitProducts, productSplitClaims } from "./data/product-split-2026-12";
 import { pricingStorySources, pricingStoryCustomerStories, pricingStorySignals } from "./data/pricing-stories-2026-12";
@@ -515,6 +516,7 @@ function parseCatalog(): Catalog {
       ...gapBatchClaims,
       ...verificationClaims,
       ...supplyChainProfileClaims,
+      ...supplyChainProfileProductClaims,
       ...productSplitClaims,
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,
