@@ -29,7 +29,7 @@ The path from a dependency, image, or build to what runs in production. SCA, SBO
 - Chainguard: Software supply-chain vendor associated with hardened images. Not an SCA scanner by assumption.
 - Endor Labs: Dependency and reachability vendor on SCA shortlists. No reachability claim is checked.
 - Scribe Security: Supply-chain and attestation candidate. An SBOM is not proof the build was protected.
-- Jit: Named on the supply-chain and product-security shortlist. Not a corporate VM scanner.
+- Jit: Developer-first AppSec bundle (SAST, SCA, IaC, secrets, containers, SBOM) that later moved toward an AI context graph. Acquired by Torq in May 2026, which is folding the context graph into its AI SOC platform. Not a corporate VM scanner.
 - Arnica: Pipeline and secrets-adjacent vendor on supply-chain shortlists. Scanner behavior is unverified.
 - Xygeni: Software supply-chain vendor. No SBOM or malware claim is checked.
 - OX Security: Supply-chain and ASPM candidate. Unverified.

@@ -87,7 +87,7 @@ export function CompanyResearchGaps({ gaps, questions, claims }: {
                     {sourceById(claim.sourceId)?.title ?? "Related evidence"}
                   </a>
                 ))}
-                {source && <a className={linkClass} href={source.url}>{source.title}</a>}
+                {source && <a data-atlas-citation className={linkClass} href={source.url}>{source.title}</a>}
               </div>}
             </li>
           );

@@ -2,12 +2,14 @@ import type { CatalogEvent, Claim, Product, Source, Vendor } from "../schema";
 
 // Hush Security as a catalog record: one vendor, one platform product, sources, claims and dated events.
 // Promotes the candidate research in docs/market-research/hush-security-profile.md (checked 2026-12-03)
-// and adds a 2026-12-08 refresh of the homepage and four releases the profile did not yet cite.
+// and adds a 2026-12-08 refresh of the homepage and four releases the profile did not yet cite,
+// plus a 2026-12-09 read of the docs on deployments, discovery integrations and access connectors.
 // Vendor-published claims only; nothing here is independently tested. Customer results stay vendor-reported.
 // No relationships are added: shared NHI and agent-identity labels do not make another vendor a direct competitor.
 
 const REFRESHED = "2026-12-08";
 const PROFILE_CHECK = "2026-12-03";
+const CONNECTIONS_CHECK = "2026-12-09";
 const DOC = "See docs/market-research/hush-security-profile.md.";
 
 export const hushVendors: Vendor[] = [
@@ -31,7 +33,7 @@ export const hushVendors: Vendor[] = [
     openQuestions: [
       "Agent identity is the current headline. Is it also the paid entry point, or do deals still start from NHI discovery or secretless access?",
       "Which agent platforms and gateways can enforce an approval or deny on a tool call today, beyond Hush's own gateway?",
-      "Which connectors issue short-lived credentials, and what long-lived credential, if any, stays upstream for each?",
+      "Hush documents 26 access connectors. For each, what long-lived credential stays upstream, how long do issued credentials last and how fast does revocation take effect?",
       "The Series A release names Akamai as a strategic investor but no lead. Who led the round?",
     ],
     facts: [
@@ -211,6 +213,97 @@ const seeds: SourceSeed[] = [
     retrievedAt: PROFILE_CHECK,
     excerpt:
       "Connector issues a short-lived Gemini API key on demand and expires it; Hush authenticates upstream with workload federation or a service account key.",
+  },
+  {
+    id: "src-hush-docs-connections",
+    title: "Connections overview — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/connections/data-sources-overview",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Two mechanisms: deployments installed in customer infrastructure (eBPF Runtime Sensor; Access Controller issuing JIT credentials in Kubernetes) and agentless integrations that connect by API to cloud providers, code repositories, secret managers, registries and SaaS to scan for NHIs. The docs navigation lists 26 integrations.",
+  },
+  {
+    id: "src-hush-docs-runtime-discovery",
+    title: "Runtime Discovery deployment — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/connections/deployments/runtime-discovery-deployment",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Runtime Sensor uses eBPF to detect credentials in live traffic. Deploys as a Kubernetes DaemonSet via Helm (hostNetwork, hostPID, privileged), ECS/Fargate via Terraform, a Lambda layer (Python 3.10-3.13 or JavaScript) or a systemd service on Linux (kernel 5.10+). First insights up to 60 minutes; Lambda up to 24 hours.",
+  },
+  {
+    id: "src-hush-docs-access-deploy",
+    title: "Access Management deployment — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/connections/deployments/access-management-deployment",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Access Controller delivers short-lived credentials at runtime. Kubernetes only. Issued credentials are stored in a backend chosen at install (Kubernetes Secret, AWS Secrets Manager, AWS SSM Parameter Store or GCP Secret Manager); changing it requires redeploying.",
+  },
+  {
+    id: "src-hush-docs-gateway-deploy",
+    title: "Agentic Gateway deployment — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/connections/deployments/agentic-gateway-deployment",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Gateway runs Hosted by Hush in a chosen region or On-Prem on Kubernetes 1.29+ with the customer's hostname and TLS. Each deployment gets its own MCP endpoint; hosting model is fixed at creation; Hush-hosted catalog apps are hosted-only; an identity provider is required.",
+  },
+  {
+    id: "src-hush-docs-access-bridge",
+    title:
+      "On-Premise Connectivity with the Access Bridge — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/connections/deployments/on-premise-connectivity",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Outbound WebSocket tunnel over TCP 443 lets Hush scan self-hosted instances with no inbound access, no eBPF and no elevated privileges. Runs on Kubernetes or a Linux VM. Used by the GitLab, Sonatype Nexus, JFrog Artifactory, Infisical, Akeyless and Active Directory integrations.",
+  },
+  {
+    id: "src-hush-docs-mdm",
+    title: "Deploy Hush Agent Endpoint Discovery via MDM — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/connections/deployments/endpoint-discovery-mdm-runtime-deployment",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Stateless script run at least weekly by the MDM reports device ID, serial number and OS metadata, then exits. Documented for Jamf Pro, Iru (formerly Kandji), Microsoft Intune and Workspace ONE; one deployment per OS.",
+  },
+  {
+    id: "src-hush-docs-github",
+    title: "GitHub Integration — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/connections/integrations/github-integration",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Read-only GitHub App detects secrets in source code, configuration, workflow files and commit history, reads Actions secret metadata without values, and scans on push, pull_request and workflow_run webhooks.",
+  },
+  {
+    id: "src-hush-docs-access-overview",
+    title: "Access overview — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/access/access-overview",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Universal Access Management replaces long-lived credentials with policy-based JIT access for workloads; human access is not enforced today. Access entities are static credential providers, dynamic credential providers, privileges and policies. The docs navigation lists 26 connectors.",
+  },
+  {
+    id: "src-hush-docs-postgres",
+    title: "PostgreSQL Connector — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/access/connectors/postgresql-connector",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Hush uses a privileged database user to create and remove database users on demand, scoped by a privilege and matched to the workload by attestation criteria; credentials are delivered as an environment variable or volume mount.",
   },
   {
     id: "src-hush-swimlane",
@@ -507,6 +600,115 @@ const claimSeeds: ClaimSeed[] = [
     checkedAt: PROFILE_CHECK,
     notes:
       "Customer story. Triage-time improvements are vendor-reported and not adopted.",
+  },
+  // Connections: deployments, discovery integrations, access connectors
+  {
+    id: "claim-hush-connections-model",
+    subjectType: "product",
+    sourceId: "src-hush-docs-connections",
+    capabilityId: null,
+    statement:
+      "Hush's documentation splits connections into deployments installed in the customer's infrastructure (a runtime sensor and an access controller) and agentless API integrations used to discover NHIs. It lists 26 integrations: AWS (plus a CloudFormation StackSet option), Azure, GCP, GitHub, GitHub Enterprise, GitLab (cloud, on-premises and merge request scanning), Bitbucket, Azure DevOps, JFrog Artifactory, Sonatype Nexus, HashiCorp Vault, Akeyless, 1Password, Infisical, Azure Key Vault runtime, Active Directory, Anthropic, Confluence, Jira, Linear, ServiceNow, Slack and Microsoft Teams.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "List read from the docs navigation; individual integration pages were not opened except GitHub. What each integration reads (secret values, metadata, identities or ticketing only) is per integration. Auth0, named as a discovery source in the September 2026 release notes, has no integration page in the current navigation.",
+  },
+  {
+    id: "claim-hush-github-secret-scanning",
+    subjectType: "product",
+    sourceId: "src-hush-docs-github",
+    capabilityId: null,
+    statement:
+      "Hush's GitHub integration documentation describes a read-only GitHub App that detects secrets in source code, configuration files, workflow files and commit history, reads GitHub Actions secret metadata without values, and scans on push and pull request webhooks.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "Shows that discovery integrations can include content secret scanning, not only identity inventory. Detector coverage and accuracy are Unknown.",
+  },
+  {
+    id: "claim-hush-runtime-sensor",
+    subjectType: "product",
+    sourceId: "src-hush-docs-runtime-discovery",
+    capabilityId: "cap-nhi-inventory",
+    statement:
+      "Hush's Runtime Discovery documentation describes an eBPF sensor that detects credentials in live network traffic, deployed as a privileged Kubernetes DaemonSet via Helm, on ECS or Fargate via Terraform, as a Lambda layer for Python 3.10-3.13 or JavaScript, or as a systemd service on Linux with kernel 5.10 or later.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "Kubernetes requires hostNetwork, hostPID and privileged. First insights can take up to 60 minutes, or up to 24 hours on Lambda.",
+  },
+  {
+    id: "claim-hush-access-controller",
+    subjectType: "product",
+    sourceId: "src-hush-docs-access-deploy",
+    capabilityId: "cap-wim-credential-brokering",
+    statement:
+      "Hush's Access Management deployment documentation says the Access Controller, which delivers short-lived credentials to workloads at runtime, runs on Kubernetes only and stores issued credentials in a backend chosen at install: Kubernetes Secret, AWS Secrets Manager, AWS SSM Parameter Store or GCP Secret Manager.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "The backend cannot be changed without redeploying. Short-lived credentials still sit in a secret store for their lifetime.",
+  },
+  {
+    id: "claim-hush-gateway-hosting",
+    subjectType: "product",
+    sourceId: "src-hush-docs-gateway-deploy",
+    capabilityId: null,
+    statement:
+      "Hush's Agentic Gateway deployment documentation offers two hosting models, Hosted by Hush in a chosen region or On-Prem on Kubernetes 1.29 or later, with a unique MCP endpoint per deployment and an identity provider required.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "Hosting model and hosted region are fixed at creation. Hush-hosted catalog applications work only on the hosted model.",
+  },
+  {
+    id: "claim-hush-access-bridge",
+    subjectType: "product",
+    sourceId: "src-hush-docs-access-bridge",
+    capabilityId: null,
+    statement:
+      "Hush's Access Bridge documentation describes an outbound tunnel over TCP 443, run on Kubernetes or a Linux VM, that lets Hush scan self-hosted GitLab, Sonatype Nexus, JFrog Artifactory, Infisical, Akeyless and Active Directory without inbound access.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "No eBPF or elevated privileges. HTTPS targets must present a publicly trusted certificate; internal CAs fall back to HTTP inside the network.",
+  },
+  {
+    id: "claim-hush-mdm-discovery",
+    subjectType: "product",
+    sourceId: "src-hush-docs-mdm",
+    capabilityId: null,
+    statement:
+      "Hush's MDM endpoint discovery documentation describes a stateless script, run at least weekly through Jamf Pro, Iru, Microsoft Intune or Workspace ONE, that reports device ID, serial number and OS metadata to Hush.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "The page describes device identity signals; it does not say the script reads credentials on the device. Listed as beta in the September 2026 release notes.",
+  },
+  {
+    id: "claim-hush-access-connectors",
+    subjectType: "product",
+    sourceId: "src-hush-docs-access-overview",
+    capabilityId: null,
+    statement:
+      "Hush's access documentation lists 26 connectors for just-in-time workload credentials: AWS Access Key, AWS Federation, Azure Application, Azure Federation, GCP Service Account, GCP Federation, Bedrock, OpenAI, Gemini, Grok, PostgreSQL, MySQL, MariaDB, MongoDB, MongoDB Atlas, Redis, Elasticsearch, Snowflake, RabbitMQ, GitHub, GitLab, Salesforce, Datadog, Twilio, SendGrid and Apigee.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "List read from the docs navigation; only the Gemini and PostgreSQL pages were read. The access model also includes static credential providers, so not every path is secretless. Human access is not enforced today.",
+  },
+  {
+    id: "claim-hush-postgres-connector",
+    subjectType: "product",
+    sourceId: "src-hush-docs-postgres",
+    capabilityId: null,
+    statement:
+      "Hush's PostgreSQL connector documentation describes Hush using a privileged database user to create and remove database users on demand, scoped by a privilege and matched to the workload by attestation criteria, with credentials delivered as an environment variable or volume mount.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "A long-lived privileged credential stays with Hush upstream. Credential lifetime and revocation timing are not stated on the page.",
   },
   {
     id: "claim-hush-trust",

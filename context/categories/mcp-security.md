@@ -3,7 +3,7 @@ id: "mcp-security"
 type: "category"
 name: "MCP and tool security"
 layer: "core"
-vendors: 36
+vendors: 38
 ---
 
 # MCP and tool security
@@ -51,6 +51,8 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - Zenity
 - Pillar Security
 - Straiker
+- Dash Security
+- Formal
 - Ovalix
 - Autonomous Security
 - Canyon Road

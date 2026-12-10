@@ -3,7 +3,7 @@ id: "ai-governance"
 type: "category"
 name: "AI governance"
 layer: "core"
-vendors: 38
+vendors: 39
 ---
 
 # AI governance
@@ -51,6 +51,7 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Geordie AI
 - Eve Security
 - Zenity
+- Dash Security
 - Ultra Security
 - Helmet Security
 - Tego AI

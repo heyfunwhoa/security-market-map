@@ -1,3 +1,4 @@
+import { apiAiControlProducts, apiAiControlSources, apiAiControlClaims } from "./data/api-ai-controls-2026-12";
 import { industryProductEvidence } from "./data/industry-product-evidence";
 import { industryDataControls } from "./data/industry-data-controls";
 import {
@@ -331,6 +332,7 @@ import {
   aiAgentPeerClaims,
   aiAgentPeerEvents,
 } from "./data/ai-agent-security-peers";
+import { dashVendor, dashProduct, dashClaims, dashSources, dashCustomerStory } from "./data/dash-security";
 import {
   agentStartupVendors,
   agentStartupSources,
@@ -338,6 +340,13 @@ import {
   agentStartupProducts,
   agentStartupProductClaims,
 } from "./data/ai-agent-security-startups-2026-12";
+import {
+  formalVendors,
+  formalProducts,
+  formalSources,
+  formalClaims,
+  formalProductClaims,
+} from "./data/formal-2026-12";
 import {
   agentGapVendors,
   agentGapProducts,
@@ -488,8 +497,11 @@ function parseCatalog(): Catalog {
       ...aiAgentMarketClaims,
       ...observabilityClaims,
       ...aiAgentPeerClaims,
+      ...dashClaims,
       ...agentStartupClaims,
+      ...formalClaims,
       ...agentStartupProductClaims,
+      ...formalProductClaims,
       ...agentGapClaims,
       ...agentGapProductClaims,
       ...endpointDirClaims,
@@ -503,6 +515,7 @@ function parseCatalog(): Catalog {
       ...hushClaims,
       ...sacrIdentityGapClaims,
       ...sacrRemainingClaims,
+      ...apiAiControlClaims,
       ...obsIastShadowClaims,
       ...ciamAnalystClaims,
     ]);
@@ -534,7 +547,9 @@ function parseCatalog(): Catalog {
           ...workstationVendors,
           ...emailSecurityVendors,
           ...aiAgentMarketVendors,
+          dashVendor,
           ...agentStartupVendors,
+          ...formalVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
           ...gapBatchVendors,
@@ -576,7 +591,9 @@ function parseCatalog(): Catalog {
         ...emailSecurityProducts,
         ...observabilityProducts,
         ...aiAgentPeerProducts,
+        dashProduct,
         ...agentStartupProducts,
+        ...formalProducts,
         ...agentGapProducts,
         ...endpointDirProducts,
         ...gapBatchProducts,
@@ -587,6 +604,7 @@ function parseCatalog(): Catalog {
         ...hushProducts,
         ...sacrIdentityGapProducts,
         ...sacrRemainingProducts,
+        ...apiAiControlProducts,
         ...obsIastShadowProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
@@ -685,7 +703,9 @@ function parseCatalog(): Catalog {
         ...aiAgentMarketSources,
         ...observabilitySources,
         ...aiAgentPeerSources,
+        ...dashSources,
         ...agentStartupSources,
+        ...formalSources,
         ...agentGapSources,
         ...endpointDirSources,
         ...gapBatchSources,
@@ -698,6 +718,7 @@ function parseCatalog(): Catalog {
         ...hushSources,
         ...sacrIdentityGapSources,
         ...sacrRemainingSources,
+        ...apiAiControlSources,
         ...obsIastShadowSources,
         ...ciamAnalystSources,
       ]),
@@ -712,7 +733,7 @@ function parseCatalog(): Catalog {
       ]),
     stories: z
       .array(customerStorySchema)
-      .parse([...customerStories, ...ciamStories, ...secopsStories, ...pricingStoryCustomerStories]),
+      .parse([...customerStories, ...ciamStories, ...secopsStories, ...pricingStoryCustomerStories, dashCustomerStory]),
     pricing: z
       .array(pricingSignalSchema)
       .parse([...pricingSignals, ...ciamPricing, ...secopsPricing, ...pricingStorySignals]),

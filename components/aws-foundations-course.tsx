@@ -83,7 +83,7 @@ export function AwsFoundationsCourse() {
           <p><strong>How it works.</strong> {lesson.mechanics}</p>
           <p><strong>Cedar Ridge example.</strong> {lesson.example}</p>
           <p><strong>Important limitation.</strong> {lesson.caveat}</p>
-          <a href={lesson.source.url} target="_blank" rel="noreferrer" className={linkClass}>Official AWS reference: {lesson.source.label}</a>
+          <a data-atlas-citation href={lesson.source.url} target="_blank" rel="noreferrer" className={linkClass}>Official AWS reference: {lesson.source.label}</a>
         </div>
       </article>
 

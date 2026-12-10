@@ -66,7 +66,7 @@ function ClaimSource({ claim }: { claim: Claim }) {
   const source = sourceById(claim.sourceId);
   return (
     <div className="mt-3 text-sm">
-      <a
+      <a data-atlas-citation
         href={claim.sourceUrl}
         className="inline-block font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >

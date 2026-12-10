@@ -32,7 +32,7 @@ function ProofItem({ claim }: { claim: Claim }) {
           {label} · {claim.publishedAt ?? "No publish date"} · checked{" "}
           {claim.lastCheckedAt}
         </p>
-        <a
+        <a data-atlas-citation
           href={claim.sourceUrl}
           aria-label={`Open original source: ${claim.statement}`}
           className={`${LINK} text-sm`}
@@ -252,7 +252,7 @@ export function ProductProfile({
                 </span>{" "}
                 ·{" "}
                 {sourceUrl(event.sourceId) ? (
-                  <a href={sourceUrl(event.sourceId)} className={LINK}>
+                  <a data-atlas-citation href={sourceUrl(event.sourceId)} className={LINK}>
                     {event.title}
                   </a>
                 ) : (
@@ -298,7 +298,7 @@ export function ProductProfile({
               <li key={story.id}>
                 <StatusPill status={story.proofType} />{" "}
                 {sourceUrl(story.sourceId) ? (
-                  <a href={sourceUrl(story.sourceId)} className={LINK}>
+                  <a data-atlas-citation href={sourceUrl(story.sourceId)} className={LINK}>
                     {story.title}
                   </a>
                 ) : (

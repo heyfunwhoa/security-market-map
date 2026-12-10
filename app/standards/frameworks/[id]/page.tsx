@@ -157,7 +157,7 @@ export default async function FrameworkPage({ params }: { params: Promise<{ id: 
             const source = sourceById(sourceId);
             return source ? (
               <li key={sourceId}>
-                <a href={source.url} className={linkClass} rel="noreferrer">
+                <a data-atlas-citation href={source.url} className={linkClass} rel="noreferrer">
                   {source.title}
                 </a>
                 <span className="text-muted-foreground"> · {source.publisher}</span>

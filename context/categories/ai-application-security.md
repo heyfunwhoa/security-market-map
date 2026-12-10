@@ -26,7 +26,7 @@ Controls aimed at models and AI features, including prompt injection and model a
 
 ## Vendors (primary)
 
-- Lakera: AI application security specialist. Corporate ownership was not re-checked. No model-protection claim is filled.
+- Lakera: AI application security specialist. Check Point completed its acquisition of Lakera on 22 Oct 2025 (see the Check Point–Lakera deal). No model-protection claim is filled.
 - HiddenLayer: AI security vendor named for model detection and protection. Its Model Scanner product is sourced separately under model security.
 - Robust Intelligence: AI security vendor on the same shortlist. Ownership was not re-checked. Do not treat it as agent identity.
 - Noma Security: Named in SACR's runtime note for agent visibility beyond an MCP gateway. AI application security and runtime enforcement are not separated by a sourced claim here.

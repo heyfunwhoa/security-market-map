@@ -188,7 +188,7 @@ export function SiteFooter({ asOf }: { asOf: string }) {
         </div>
         <p className="sm:basis-full">
           Also in the atlas family:{" "}
-          <a href="https://detector-coverage-atlas.vercel.app/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
+          <a href="https://secrets.kristenaing.com/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
           (secrets detectors compared).
         </p>
       </div>

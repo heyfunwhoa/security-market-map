@@ -12,3 +12,14 @@ export function correctionUrl({ path, title, record, claimId }: { path: string; 
   if (claimId) params.set("claim", claimId);
   return `${REPO_ISSUES}?${params.toString()}`;
 }
+
+/** Only pass a canonical public catalog record, never raw search text or private notes. */
+export function vendorAdditionUrl(vendor?: { id: string; name: string }): string {
+  const params = new URLSearchParams({ template: "vendor-addition.yml" });
+  if (vendor) {
+    params.set("title", `Enrichment: ${vendor.name}`);
+    params.set("company", vendor.name);
+    params.set("record", `vendor:${vendor.id}`);
+  }
+  return `${REPO_ISSUES}?${params.toString()}`;
+}

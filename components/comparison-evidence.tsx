@@ -60,7 +60,7 @@ export function ComparisonEvidence({
                     Observed: {claim.observedAt} · Last checked:{" "}
                     {claim.lastCheckedAt}
                   </p>
-                  <a
+                  <a data-atlas-citation
                     href={claim.sourceUrl}
                     className="inline-flex min-h-11 items-center text-primary underline focus-visible:outline-2 focus-visible:outline-ring"
                   >
@@ -134,7 +134,7 @@ export function ComparisonEvidence({
                       {verificationLabel(claim.verificationStatus)} ·{" "}
                       {sourceTypeLabel(claim.sourceType)} · {claim.polarity}
                     </p>
-                    <a
+                    <a data-atlas-citation
                       className="inline-block min-h-11 py-2 text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                       href={claim.sourceUrl}
                     >

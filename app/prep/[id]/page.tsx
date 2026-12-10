@@ -121,7 +121,7 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
             <section className="mt-8" aria-labelledby="prep-numbers">
               <h2 id="prep-numbers" className={h2}>Numbers to bring</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Each figure is checked against its source. Quote it with who produced it and the year.
+                From the linked source. Open it before quoting, and quote it with who produced it and the year.
               </p>
               <ul className="mt-3 space-y-2">
                 {numbers.map(({ stat, source, recheckDue }) => (
@@ -133,9 +133,10 @@ export default async function PrepSeatPage({ params }: { params: Promise<{ id: s
                     <p className="mt-1 text-xs text-muted-foreground">
                       {stat.by} · {stat.period}
                       {stat.vendorRun ? " · Vendor research" : ""}
+                      {stat.verification.status === "unverified" ? " · Not yet checked against the source" : ""}
                       {recheckDue ? " · Source due for a recheck" : ""}
                       {" · "}
-                      <a href={source.url} className="text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                      <a data-atlas-citation href={source.url} className="text-primary underline underline-offset-4" target="_blank" rel="noopener noreferrer">
                         {source.publisher === stat.by ? "Source" : `Source: ${source.publisher}`}
                         <span className="sr-only"> (opens in a new tab)</span>
                       </a>

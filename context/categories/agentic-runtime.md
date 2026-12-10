@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 77
+vendors: 81
 ---
 
 # Agentic runtime enforcement
@@ -32,11 +32,11 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Entro Security: SailPoint said on 29 Jun 2026 that it completed the Entro acquisition and that Entro's solutions are available to SailPoint customers as standalone offerings while native integration continues. entro.security presents SailPoint Entro: discovery, a human owner, lifecycle language, a Slack DLP description, and NHIDR. The product page does not restate the close date. Customer quotations and credential counts are not adopted.
 - Astrix Security: NHI and agent-security vendor. The homepage describes an inventory of AI agents, MCP servers, and non-human identities, and says Astrix is now part of Cisco. Cisco's 29 Jun 2026 update says the acquisition is complete. New standalone licenses ended 30 Jun 2026. Owner assignment and decommissioning are not on the homepage. Cisco's capability list is not a checked product cell. As of 4 Dec 2026, astrix.security redirects to Cisco Identity Intelligence; capability claims reflect the 26 Oct 2026 homepage.
 - Oasis Security: NHI security vendor. The about page describes discovery, owners, and lifecycle. Cyera's 3 Sep 2026 release says the acquisition is complete and that Oasis will operate as Cyera Identity. A combined enforcement workflow is not verified.
-- Aembit: Aembit's non-human identity page describes policy-based, secretless, just-in-time access between workloads and resources. Its Credential Providers docs, checked 7 Dec 2026, name AWS, Azure and GCP workload identity federation and describe injecting a credential into the request after attestation. Inventory and decommissioning are not on those pages.
+- Aembit: Aembit's non-human identity page describes policy-based, secretless, just-in-time access between workloads and resources. Its Credential Providers docs, checked 7 Dec 2026, name AWS, Azure and GCP workload identity federation and describe injecting a credential into the request after attestation. The blended identity docs also describe evaluating user and agent attributes together and downstream gateway policies. Inventory and decommissioning are not established by these sources.
 - Corsha: Named in SACR's 2024 NHI guide beside Aembit for machine authentication. Its v1.26.0 docs, checked 7 Dec 2026, describe one-time MFA credentials for API calls and halting, rotating or terminating a machine from the Console.
 - Apono: Cloud access and agent-runtime vendor in SACR's March 2026 runtime note. Intent-based access is their framing. It is not checked.
 - Cyata: Agent-security vendor. Check Point's 12 Feb 2026 blog says it is acquiring Cyata, which it describes as discovering, understanding and governing autonomous AI agents. As of 7 Dec 2026, cyata.ai redirects to Check Point's AI security page. A close date and a Cyata-branded product were not found on a primary page.
-- Keycard: Named in SACR's runtime-identity note for issuing agent credentials at tool-call time. Its docs, checked 7 Dec 2026, describe policy evaluated at credential issuance and short-lived credentials scoped to one user, resource and request.
+- Keycard: Agent identity and access platform. Its docs describe policy evaluated at credential issuance and separate enforcement through a coding CLI, MCP Gateway or server SDK. Only the documented gateway path checks each individual tool call by default.
 - Noma Security: Named in SACR's runtime note for agent visibility beyond an MCP gateway. AI application security and runtime enforcement are not separated by a sourced claim here.
 - Bay: Bay AI Inc., Tel Aviv. Checks each action an AI agent tries to take before it runs, on laptops, cloud workloads and SaaS, under one policy set. Founded early 2026 by Unit 8200 veterans; launched 10 Nov 2026 with about $50M raised.
 - Backslash Security: Tel Aviv company founded 2022 that began in AI coding security and now calls itself an agentic AI endpoint security company: agentless discovery through MDM, an optional endpoint sensor for inline enforcement, and the Agentic Fabric Graph map of agents, MCP servers, models, skills and hooks.
@@ -52,8 +52,10 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Arcjet: San Francisco developer security company founded 2023 by David Mytton (previously Server Density and Console.dev). SDKs run bot detection, rate limits, prompt-injection checks and data redaction in code; Guards (May 2026) and agent runtime security (Sep 2026) extend that into agent tool handlers and workflows. $3.6M seed led by a16z (Sep 2024) and $8.3M Series A led by Plural (Oct 2025), about $12M total.
 - Eve Security: Austin company founded 2025 by Nadav Cornberg (CEO), Sharon Eilon (CRO) and Amit Eliav (CTO). Runtime layer that turns security policy into deterministic enforcement for agents on Databricks, Copilot Studio, AgentCore, Bedrock and Glean. $3M seed (LiveOak, Tau, Sep 2025) extended by $4.5M led by Run Ventures (Sep 2026) to $7.5M.
 - CodeIntegrity: Founded May 2024 near Seattle by Steven Jung (CEO) and Abi Raghuram (CTO, ex-Truveta); now San Francisco. Deterministic runtime control layer that limits which systems and data an agent can reach. The Economist cited its sub-four-hour compromise of Notion's AI features. $5M seed led by Syn Ventures, $5.25M total; piloting with regulated companies.
+- Sondera: Policy enforcement for AI agents using a Cedar-based harness and coding-agent hooks. Documented decisions occur around agent execution rather than relying on model instructions alone.
 - Zenity: Zenity markets an AI agent security and governance platform: agent inventory, posture management, runtime boundaries and detection across SaaS, cloud and endpoint agents.
 - Straiker: Straiker markets agent security in three products: Discover AI (inventory and posture), Ascend AI (adversarial testing) and Defend AI (runtime protection).
+- Dash Security: Dash helps security teams see which AI agents and tools employees use, investigate what happened in a session and set rules for actions the agents can take.
 - Tenet Security: Company founded in Tel Aviv and now US-based that uses a lightweight runtime sensor watching operating system behavior, network and API calls and agent reasoning to predict and block dangerous agent actions before they run.
 - Tego AI: Israeli company founded July 2025 that calls its product a runtime layer for governing AI agents: it maps sanctioned and shadow agents, builds a purpose profile for each one, and limits each agent's access to the task at hand, blocking a step that drifts before it runs.
 - Autonomous Security: New York company founded in 2025 as MCPTotal and renamed Autonomous Security. Native endpoint agent for macOS, Windows and Linux (one-command or MDM install) inventories AI agents, skills, plugins and MCP servers and blocks dangerous commands before they run where the agent exposes hooks; also a browser extension, MCP gateway with sandboxed hosted MCP servers and a token vault, and AI SaaS compliance-API connectors.
@@ -73,6 +75,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 ## Vendors (adjacent)
 
 - Descope
+- Akeyless
 - Cyera
 - Natoma
 - SlashID
@@ -92,6 +95,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Onyx Security
 - Ultra Security
 - Trent AI
+- Formal
 - Ovalix
 - Raven
 - Airlock Digital

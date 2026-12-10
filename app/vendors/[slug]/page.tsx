@@ -17,7 +17,7 @@ import { isProductResearchSlug } from "@/lib/product-research";
 import { ProfileBreadcrumbs, ProfileLink } from "@/components/catalog-profile-navigation";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { correctionUrl } from "@/lib/corrections";
+import { correctionUrl, vendorAdditionUrl } from "@/lib/corrections";
 import { capabilitiesWithoutClaims, relationshipGroups, vendorTrail } from "@/lib/vendor-wayfinding";
 import { vendorTimeline } from "@/lib/vendor-timeline";
 import { VendorPrintBrief } from "@/components/vendor-print-brief";
@@ -136,6 +136,14 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           data-print="hide"
         >
           Suggest a correction
+        </a>
+        <a
+          className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          href={vendorAdditionUrl({ id: vendor.id, name: vendor.name })}
+          referrerPolicy="no-referrer"
+          data-print="hide"
+        >
+          Suggest profile research (public GitHub issue)
         </a>
       </div>
       <ProductSectionNav sections={pageSections} />
@@ -290,7 +298,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                   <p className="mt-1 text-muted-foreground">{edge.rationale}</p>
                   {other && edge.type === "direct_competitor" && <ProfileLink href={shortlistUrl([product.id, other.id], edge.useCaseId)} className="mr-4 inline-flex min-h-11 items-center text-primary underline underline-offset-4">Compare {product.name} and {other.name}</ProfileLink>}
                   {source && (
-                    <a href={source.url} className="mt-1 inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+                    <a data-atlas-citation href={source.url} className="mt-1 inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
                       {source.publisher} · {source.title}
                     </a>
                   )}
@@ -324,7 +332,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                 <p className="text-xs text-muted-foreground">{formatDate(event.date)}</p>
                 <p className="font-semibold">{event.title}</p>
                 <p className="mt-1">{event.summary}</p>
-                <a className="text-primary underline underline-offset-4" href={sourceById(event.sourceId)?.url}>
+                <a data-atlas-citation className="text-primary underline underline-offset-4" href={sourceById(event.sourceId)?.url}>
                   Source
                 </a>
               </li>
@@ -361,7 +369,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
               <li key={story.id} className="rounded-xl border border-border p-4 text-sm leading-6">
                 <StatusPill status={story.proofType} />
                 <h3 className="mt-2 font-semibold">
-                  <a className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring" href={sourceById(story.sourceId)?.url}>
+                  <a data-atlas-citation className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring" href={sourceById(story.sourceId)?.url}>
                     {story.title}
                   </a>
                 </h3>

@@ -146,7 +146,7 @@ export const categoryFillVendors: Vendor[] = [
     "name": "Intezer",
     "formerNames": [],
     "website": "https://intezer.com/",
-    "positioning": "Intezer markets an enterprise AI SOC that investigates alerts at forensic depth, with roots in malware code analysis.",
+    "positioning": "Intezer markets a SaaS AI SOC for connected-alert investigation, combining endpoint artifact forensics with contextual investigation and policy-governed response.",
     "primaryCategoryIds": [
       "ai-soc-investigation"
     ],
@@ -159,8 +159,11 @@ export const categoryFillVendors: Vendor[] = [
     ],
     "verificationStatus": "research_candidate",
     "openQuestions": [
-      "Investigation quality, autonomy limits and supported integrations are vendor-reported and untested here.",
-      "Which pricing model, deployment and integrations fit the buyer's environment?"
+      "Which alert sources, operating systems and connector permissions support collection, contextual investigation and write-back?",
+      "How does the system handle missing or offline artifacts, uncertain verdicts, analyst overrides and failed downstream actions?",
+      "Confirm SaaS region, tenant isolation, retention, OrgBrain correction, audit and model governance.",
+      "Confirm native Workflows availability, package entitlements, endpoint definition, add-ons, fair use and support terms.",
+      "Current ownership, later funding, headcount, pricing rates and independently measured investigation performance remain unknown."
     ]
   },
   {
@@ -744,7 +747,7 @@ export const categoryFillVendors: Vendor[] = [
     "name": "Torq",
     "formerNames": [],
     "website": "https://torq.io/",
-    "positioning": "Torq describes an AI SOC platform built on its Hyperautomation workflow engine, with AI agents for triage, investigation and response.",
+    "positioning": "Torq describes an AI SOC platform built on its Hyperautomation workflow engine, with AI agents for triage, investigation and response. Acquired Jit in May 2026 and is building Jit's context graph into the platform.",
     "primaryCategoryIds": [
       "soar"
     ],
@@ -756,7 +759,8 @@ export const categoryFillVendors: Vendor[] = [
     ],
     "verificationStatus": "research_candidate",
     "openQuestions": [
-      "Torq markets itself as replacing legacy SOAR; confirm whether the buyer budgets it as SOAR or AI SOC."
+      "Torq markets itself as replacing legacy SOAR; confirm whether the buyer budgets it as SOAR or AI SOC.",
+      "Does the Jit acquisition bring any AppSec scanning into Torq, or only the context graph? Torq's post covers only the graph."
     ]
   },
   {
@@ -953,7 +957,7 @@ export const categoryFillProducts: Product[] = [
     "slug": "intezer-ai-soc",
     "vendorId": "intezer",
     "name": "Intezer AI SOC",
-    "positioning": "Intezer markets an enterprise AI SOC that investigates alerts at forensic depth, with roots in malware code analysis.",
+    "positioning": "Intezer markets a SaaS AI SOC for connected-alert investigation, combining endpoint artifact forensics with contextual investigation and policy-governed response.",
     "primaryCategoryIds": [
       "ai-soc-investigation"
     ],
@@ -962,15 +966,17 @@ export const categoryFillProducts: Product[] = [
       "soar"
     ],
     "deployment": [
-      "unknown"
+      "saas"
     ],
     "identityScopes": [
       "not_an_identity_control"
     ],
     "availability": "generally_available",
-    "availabilityNote": "Editions and deployment not verified here.",
-    "officialUrl": "https://intezer.com/",
-    "useCaseIds": []
+    "availabilityNote": "AI SOC is marketed commercially; Starter and Complete are endpoint-priced. Confirm feature entitlement, including native Workflows, case management and managed SIEM.",
+    "officialUrl": "https://intezer.com/product/ai-soc",
+    "useCaseIds": [
+      "uc-alert-investigation"
+    ]
   },
   {
     "id": "reversinglabs-spectra-analyze",
@@ -1235,7 +1241,7 @@ export const categoryFillProducts: Product[] = [
     ],
     "availability": "generally_available",
     "availabilityNote": "Editions and deployment models not verified here.",
-    "officialUrl": "https://docs.tenzir.com/overview",
+    "officialUrl": "https://tenzir.com/docs/",
     "useCaseIds": []
   },
   {
@@ -1596,7 +1602,7 @@ export const categoryFillProducts: Product[] = [
     ],
     "availability": "generally_available",
     "availabilityNote": "Local scanning runs as a Docker container in CI/CD; packaging under Prisma AIRS should be confirmed.",
-    "officialUrl": "https://protectai.com/blog/guardian-local-scanning",
+    "officialUrl": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
     "useCaseIds": []
   }
 ,{
@@ -1791,6 +1797,66 @@ export const categoryFillProducts: Product[] = [
 
 export const categoryFillSources: Source[] = [
   {
+    "id": "src-fill-intezer-platform",
+    "title": "Intezer — AI SOC platform",
+    "url": "https://intezer.com/product/ai-soc",
+    "canonicalUrl": "https://intezer.com/product/ai-soc",
+    "publisher": "Intezer",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "Describes investigation across connected alert sources, OrgBrain, policy-scoped containment, detection tuning and hunting; FAQ distinguishes endpoint forensics from other alert techniques."
+  },
+  {
+    "id": "src-fill-intezer-pricing",
+    "title": "Intezer — AI SOC pricing",
+    "url": "https://intezer.com/product/pricing",
+    "canonicalUrl": "https://intezer.com/product/pricing",
+    "publisher": "Intezer",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "Starter and Complete are priced by endpoint; one eligible source versus multiple sources, with custom response in Complete. FAQ describes SaaS and API-key onboarding."
+  },
+  {
+    "id": "src-fill-intezer-integrations",
+    "title": "Intezer — integrations",
+    "url": "https://intezer.com/product/integrations",
+    "canonicalUrl": "https://intezer.com/product/integrations",
+    "publisher": "Intezer",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "Lists security integration categories and identifies named endpoint products as direct-ingest integrations."
+  },
+  {
+    "id": "src-fill-intezer-endpoint-triage",
+    "title": "Intezer — endpoint alert triage",
+    "url": "https://intezer.com/use-cases/endpoint-triage",
+    "canonicalUrl": "https://intezer.com/use-cases/endpoint-triage",
+    "publisher": "Intezer",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "retrievedAt": "2026-12-09",
+    "volatility": "fast",
+    "excerpt": "Describes collecting process, memory and file artifacts and applying memory analysis and malware lineage techniques during endpoint investigations."
+  },
+  {
+    "id": "src-fill-intezer-workflows-launch",
+    "title": "Intezer — Introducing Workflows",
+    "url": "https://intezer.com/blog/introducing-workflows",
+    "canonicalUrl": "https://intezer.com/blog/introducing-workflows",
+    "publisher": "Intezer",
+    "sourceType": "vendor_marketing",
+    "publishedAt": "2026-08-19",
+    "retrievedAt": "2026-12-09",
+    "volatility": "stable",
+    "excerpt": "Announces native custom response workflows; early access for selected customers with general availability planned later in the quarter. Actions and step logs are described."
+  },
+  {
     "id": "src-smm-rubrik-err-overlap",
     "title": "Identity Recovery",
     "url": "https://docs.rubrik.com/en-us/saas/identity_recovery/identity_recovery.html",
@@ -1948,15 +2014,15 @@ export const categoryFillSources: Source[] = [
   },
   {
     "id": "src-fill-intezer-ai-soc",
-    "title": "Intezer \u2014 homepage",
+    "title": "Intezer — homepage",
     "url": "https://intezer.com/",
     "canonicalUrl": "https://intezer.com/",
     "publisher": "Intezer",
     "sourceType": "vendor_marketing",
     "publishedAt": null,
-    "retrievedAt": "2026-11-11",
+    "retrievedAt": "2026-12-09",
     "volatility": "fast",
-    "excerpt": "Intezer says its AI SOC investigates all alerts at forensic depth, escalates fewer than 2% to a human and returns verdicts in under a minute."
+    "excerpt": "The homepage distinguishes endpoint artifact forensics from threat intelligence and AI classifiers used for other alerts, within AI-guided investigation."
   },
   {
     "id": "src-fill-reversinglabs-spectra-analyze",
@@ -2116,15 +2182,15 @@ export const categoryFillSources: Source[] = [
   },
   {
     "id": "src-fill-tenzir-platform",
-    "title": "Tenzir documentation — overview",
-    "url": "https://docs.tenzir.com/overview",
-    "canonicalUrl": "https://docs.tenzir.com/overview",
+    "title": "Tenzir documentation — home",
+    "url": "https://tenzir.com/docs/",
+    "canonicalUrl": "https://tenzir.com/docs/",
     "publisher": "Tenzir",
     "sourceType": "official_docs",
     "publishedAt": null,
     "retrievedAt": "2026-11-09",
     "volatility": "fast",
-    "excerpt": "Tenzir documents its product as a data pipeline engine for security teams to collect, parse, normalize, aggregate, store, query and route security telemetry."
+    "excerpt": "Tenzir documents its product as the data pipeline engine for security teams, with pipelines that collect, parse, shape, map to OCSF, enrich, detect, store, search and route telemetry."
   },
   {
     "id": "src-fill-databahn-platform",
@@ -2296,9 +2362,9 @@ export const categoryFillSources: Source[] = [
   },
   {
     "id": "src-fill-protect-ai-guardian",
-    "title": "Protect AI — Guardian Local Scanning",
-    "url": "https://protectai.com/blog/guardian-local-scanning",
-    "canonicalUrl": "https://protectai.com/blog/guardian-local-scanning",
+    "title": "Protect AI — Guardian Local Scanning (archived copy; original page removed)",
+    "url": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
+    "canonicalUrl": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
     "publisher": "Protect AI (Palo Alto Networks)",
     "sourceType": "vendor_marketing",
     "publishedAt": "2025-04-23",
@@ -2489,6 +2555,166 @@ export const categoryFillSources: Source[] = [
 ];
 
 export const categoryFillClaims: Claim[] = [
+  {
+    "id": "claim-fill-intezer-endpoint-forensics",
+    "statement": "Intezer describes endpoint investigations that collect process, file and memory evidence and apply code-similarity and forensic techniques.",
+    "subjectType": "product",
+    "subjectId": "intezer-ai-soc",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-fill-intezer-endpoint-triage",
+    "sourceUrl": "https://intezer.com/use-cases/endpoint-triage",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Publisher-reported, not independently tested. Actual artifact availability and collection permissions unknown. See docs/market-research/intezer-profile.md."
+  },
+  {
+    "id": "claim-fill-intezer-org-context",
+    "statement": "Intezer says OrgBrain incorporates previous investigations, analyst notes and activity from connected tools into later investigations.",
+    "subjectType": "product",
+    "subjectId": "intezer-ai-soc",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-fill-intezer-platform",
+    "sourceUrl": "https://intezer.com/product/ai-soc",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Publisher-reported, not independently tested. Retention, correction and model governance untested. See docs/market-research/intezer-profile.md."
+  },
+  {
+    "id": "claim-fill-intezer-connected-ingest",
+    "statement": "Intezer documents direct ingest for named endpoint tools and lists contextual integrations across other security systems.",
+    "subjectType": "product",
+    "subjectId": "intezer-ai-soc",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-fill-intezer-integrations",
+    "sourceUrl": "https://intezer.com/product/integrations",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Publisher-reported, not independently tested. Not an exhaustive feature or permission matrix. See docs/market-research/intezer-profile.md."
+  },
+  {
+    "id": "claim-fill-intezer-governed-response",
+    "statement": "Intezer says it can close false positives and perform configured response actions in existing tools within customer-defined policy.",
+    "subjectType": "product",
+    "subjectId": "intezer-ai-soc",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-fill-intezer-platform",
+    "sourceUrl": "https://intezer.com/product/ai-soc",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Publisher-reported, not independently tested. Confirm action availability, privileges and approval semantics. See docs/market-research/intezer-profile.md."
+  },
+  {
+    "id": "claim-fill-intezer-workflows-launch",
+    "statement": "Intezer announced native deterministic response Workflows on August 19, 2026, initially in early access with general availability planned later that quarter.",
+    "subjectType": "product",
+    "subjectId": "intezer-ai-soc",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-fill-intezer-workflows-launch",
+    "sourceUrl": "https://intezer.com/blog/introducing-workflows",
+    "sourceType": "vendor_marketing",
+    "publishedAt": "2026-08-19",
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Publisher-reported, not independently tested. No dated GA confirmation; no separate product or entitlement inferred. See docs/market-research/intezer-profile.md."
+  },
+  {
+    "id": "claim-fill-intezer-hunt-tuning",
+    "statement": "Intezer markets hunting and detection rule tuning as part of its AI SOC platform.",
+    "subjectType": "product",
+    "subjectId": "intezer-ai-soc",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-fill-intezer-platform",
+    "sourceUrl": "https://intezer.com/product/ai-soc",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Publisher-reported, not independently tested. No universal rule coverage or automatic deployment claim. See docs/market-research/intezer-profile.md."
+  },
+  {
+    "id": "claim-fill-intezer-saas",
+    "statement": "Intezer describes AI SOC as SaaS with API-key based alert-source onboarding.",
+    "subjectType": "product",
+    "subjectId": "intezer-ai-soc",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-fill-intezer-pricing",
+    "sourceUrl": "https://intezer.com/product/pricing",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Publisher-reported, not independently tested. Region, private connectivity and alternate deployment models unknown. See docs/market-research/intezer-profile.md."
+  },
+  {
+    "id": "claim-fill-intezer-packaging",
+    "statement": "Intezer lists per-endpoint pricing for Starter (one eligible alert source) and Complete (multiple sources), with custom response in Complete.",
+    "subjectType": "product",
+    "subjectId": "intezer-ai-soc",
+    "capabilityId": null,
+    "polarity": "asserts",
+    "sourceId": "src-fill-intezer-pricing",
+    "sourceUrl": "https://intezer.com/product/pricing",
+    "sourceType": "vendor_marketing",
+    "publishedAt": null,
+    "observedAt": "2026-12-09",
+    "effectiveFrom": null,
+    "effectiveTo": null,
+    "confidence": "medium",
+    "verificationStatus": "vendor_published",
+    "lastCheckedAt": "2026-12-09",
+    "conflictsWith": [],
+    "notes": "Publisher-reported, not independently tested. No numeric rate or universal feature availability. See docs/market-research/intezer-profile.md."
+  },
   {
     "id": "claim-smm-rubrik-err-overlap",
     "statement": "Rubrik documents restoring identity services from isolated immutable backups, including recovery to clean-room environments.",
@@ -2771,7 +2997,7 @@ export const categoryFillClaims: Claim[] = [
   },
   {
     "id": "claim-fill-intezer-ai-soc",
-    "statement": "Intezer says its AI SOC investigates all alerts at forensic depth, escalates fewer than 2% to a human and returns verdicts in under a minute.",
+    "statement": "Intezer markets investigation of alerts from connected sources across severities, distinguishing endpoint forensic analysis from intelligence, classification and contextual queries used for other alerts.",
     "subjectType": "product",
     "subjectId": "intezer-ai-soc",
     "capabilityId": null,
@@ -2780,14 +3006,14 @@ export const categoryFillClaims: Claim[] = [
     "sourceUrl": "https://intezer.com/",
     "sourceType": "vendor_marketing",
     "publishedAt": null,
-    "observedAt": "2026-11-11",
+    "observedAt": "2026-12-09",
     "effectiveFrom": null,
     "effectiveTo": null,
     "confidence": "medium",
     "verificationStatus": "vendor_published",
-    "lastCheckedAt": "2026-11-11",
+    "lastCheckedAt": "2026-12-09",
     "conflictsWith": [],
-    "notes": "Publisher-reported, not independently tested; no direct-competitor or parity claim. See docs/market-research/file-analysis-ai-investigation-landscape-2026-11.md."
+    "notes": "Vendor-published; not independently tested. Homepage and AI SOC product FAQ distinguish alert types. Supersedes broad forensic and sub-minute wording observed 2026-11-11; prior wording is retained in Git history, and promotional speed/accuracy figures are not evaluated. See docs/market-research/intezer-profile.md."
   },
   {
     "id": "claim-fill-reversinglabs-spectra-analyze",
@@ -3051,13 +3277,13 @@ export const categoryFillClaims: Claim[] = [
   },
   {
     "id": "claim-fill-tenzir-platform",
-    "statement": "Tenzir documents its product as a data pipeline engine for security teams to collect, parse, normalize, aggregate, store, query and route security telemetry.",
+    "statement": "Tenzir documents its product as a data pipeline engine for security teams that collects, parses, maps to OCSF, enriches, stores, searches and routes security telemetry.",
     "subjectType": "product",
     "subjectId": "tenzir-platform",
     "capabilityId": null,
     "polarity": "asserts",
     "sourceId": "src-fill-tenzir-platform",
-    "sourceUrl": "https://docs.tenzir.com/overview",
+    "sourceUrl": "https://tenzir.com/docs/",
     "sourceType": "official_docs",
     "publishedAt": null,
     "observedAt": "2026-11-09",
@@ -3357,7 +3583,7 @@ export const categoryFillClaims: Claim[] = [
     "capabilityId": null,
     "polarity": "asserts",
     "sourceId": "src-fill-protect-ai-guardian",
-    "sourceUrl": "https://protectai.com/blog/guardian-local-scanning",
+    "sourceUrl": "https://web.archive.org/web/20250907114739/https://protectai.com/blog/guardian-local-scanning",
     "sourceType": "vendor_marketing",
     "publishedAt": "2025-04-23",
     "observedAt": "2026-11-09",

@@ -20,7 +20,7 @@ concurrency:
 jobs:
   recheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -32,14 +32,8 @@ jobs:
         run: SOURCE_LIST_OUT="$RUNNER_TEMP/sources.json" npx vitest run lib/source-recheck.test.ts
       - name: Check every source
         run: node --experimental-strip-types scripts/recheck-sources.ts "$RUNNER_TEMP/sources.json" "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/full.md"
-      - name: Save missing Internet Archive copies
-        # Archive problems must not stop the weekly issue update.
-        continue-on-error: true
-        env:
-          ARCHIVE_LIMIT: "25"
-        run: node --experimental-strip-types scripts/archive-sources.ts "$RUNNER_TEMP/sources.json" "$RUNNER_TEMP/report.md"
       - name: Full report in the run summary
-        run: cat "$RUNNER_TEMP/full.md" "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+        run: cat "$RUNNER_TEMP/full.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Update the source-recheck issue
         env:
           GH_TOKEN: ${{ github.token }}
@@ -56,3 +50,24 @@ jobs:
             gh issue edit "$number" --repo "$REPO" --body-file "$RUNNER_TEMP/report.md"
             gh issue comment "$number" --repo "$REPO" --body "$(head -n 3 "$RUNNER_TEMP/report.md" | tail -n 1)"
           fi
+      # Archiving runs after the issue is updated, so a slow Internet Archive can never block the list.
+      - name: Save missing Internet Archive copies
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          ARCHIVE_LOOKUPS: "300"
+          ARCHIVE_LIMIT: "20"
+        run: |
+          echo "" > "$RUNNER_TEMP/archive.md"
+          node --experimental-strip-types scripts/archive-sources.ts "$RUNNER_TEMP/sources.json" "$RUNNER_TEMP/archive.md"
+      - name: Add archive progress to the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [ -s "$RUNNER_TEMP/archive.md" ] && grep -q "Internet Archive" "$RUNNER_TEMP/archive.md" || { echo "No archive results this run."; exit 0; }
+          number=$(gh issue list --repo "$REPO" --label source-recheck --state open --json number --jq '.[0].number // empty')
+          [ -n "$number" ] && gh issue comment "$number" --repo "$REPO" --body-file "$RUNNER_TEMP/archive.md"
+          cat "$RUNNER_TEMP/archive.md" >> "$GITHUB_STEP_SUMMARY"
