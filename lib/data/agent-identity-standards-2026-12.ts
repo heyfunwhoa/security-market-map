@@ -505,6 +505,108 @@ const seeds: SourceSeed[] = [
     excerpt:
       "OAuth 2.1 works for agents within single trust domains and synchronous operations but may fall short for cross-domain, highly autonomous or asynchronous cases; user impersonation by agents should be replaced by explicit delegated authority.",
   },
+  // Batch 4 (2026-12-10): AIUC-1, MITRE ATLAS, and government AI guidance (CISA/NSA and Five Eyes, UK, ETSI, EU)
+  {
+    id: "src-aiuc1-governance",
+    title: "AIUC-1 Governance",
+    url: "https://standard.aiuc-1.com/standard-governance",
+    publisher: "Artificial Intelligence Underwriting Company (AIUC)",
+    sourceType: "official_docs",
+    publishedAt: null,
+    volatility: "fast",
+    excerpt:
+      "AIUC-1 is created by AIUC, a public benefit corporation, with a consortium of 300+ security and risk leaders; updated quarterly (15 Jan, Apr, Jul, Oct). Certification needs an accredited auditor's control audit plus technical evaluations with no critical (P0) or major (P1) findings; evaluations are currently run only by AIUC.",
+  },
+  {
+    id: "src-mitre-atlas",
+    title: "MITRE ATLAS (Adversarial Threat Landscape for AI Systems)",
+    url: "https://atlas.mitre.org/",
+    publisher: "MITRE",
+    sourceType: "official_docs",
+    publishedAt: null,
+    volatility: "fast",
+    excerpt:
+      "Living knowledge base of adversary tactics and techniques involving AI: 16 tactics, 235 techniques (including sub-techniques), 44 mitigations, 85 case studies. Credential Access includes AI Agent Tool Credential Harvesting and Credentials from AI Agent Configuration.",
+  },
+  {
+    id: "src-nsa-agentic-ai-csi-2026",
+    title:
+      "NSA joins ASD's ACSC and others to release guidance on agentic AI systems (Careful Adoption of Agentic AI Services)",
+    url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/nsa-joins-the-asds-acsc-and-others-to-release-guidance-on-agentic-artificial-in/",
+    publisher: "NSA",
+    sourceType: "official_docs",
+    publishedAt: "2026-04-30",
+    volatility: "moderate",
+    excerpt:
+      "Joint Cybersecurity Information Sheet with ASD's ACSC, CISA, Canada's Cyber Centre, NCSC-NZ and NCSC-UK. Risk spaces: privilege, design and configuration, behavior, structural and accountability; over-privileged agents can amplify the impact of a single compromise.",
+  },
+  {
+    id: "src-cisa-agentic-si-2026",
+    title: "CISA: Careful Adoption of Agentic SI Services",
+    url: "https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services",
+    publisher: "CISA",
+    sourceType: "official_docs",
+    publishedAt: "2026-05-01",
+    volatility: "moderate",
+    excerpt:
+      "CISA's resource page for the same joint guide, now titled with 'super intelligence (SI)' in place of AI.",
+  },
+  {
+    id: "src-cisa-ai-data-security-2025",
+    title:
+      "CISA, NSA, FBI and partners: AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems",
+    url: "https://www.cisa.gov/resources-tools/resources/ai-data-security-best-practices-securing-data-used-train-operate-ai-systems",
+    publisher: "CISA",
+    sourceType: "official_docs",
+    publishedAt: "2025-05-22",
+    volatility: "stable",
+    excerpt:
+      "Joint guidance on data security and integrity risks across the AI lifecycle, from development and testing to deployment and operation.",
+  },
+  {
+    id: "src-cisa-deploying-ai-2024",
+    title: "Joint Guidance on Deploying AI Systems Securely",
+    url: "https://www.cisa.gov/news-events/alerts/2024/04/15/joint-guidance-deploying-ai-systems-securely",
+    publisher: "CISA",
+    sourceType: "official_docs",
+    publishedAt: "2024-04-15",
+    volatility: "stable",
+    excerpt:
+      "NSA AISC Cybersecurity Information Sheet with CISA, FBI and Five Eyes partners on deploying and operating externally developed AI systems.",
+  },
+  {
+    id: "src-uk-ai-cyber-code-2025",
+    title: "UK AI Cyber Security Code of Practice",
+    url: "https://www.gov.uk/government/publications/ai-cyber-security-code-of-practice",
+    publisher: "UK Department for Science, Innovation and Technology",
+    sourceType: "official_docs",
+    publishedAt: "2025-01-31",
+    volatility: "stable",
+    excerpt:
+      "Voluntary code of baseline cyber security principles for AI systems, with an implementation guide; submitted to ETSI as the basis for TS 104 223 and TR 104 128.",
+  },
+  {
+    id: "src-etsi-en-304-223",
+    title: "ETSI releases world-leading standard for securing AI (EN 304 223)",
+    url: "https://www.etsi.org/newsroom/press-releases/2627-etsi-releases-world-leading-standard-for-securing-ai/",
+    publisher: "ETSI",
+    sourceType: "official_docs",
+    publishedAt: "2026-01-14",
+    volatility: "stable",
+    excerpt:
+      "ETSI EN 304 223 sets baseline security requirements for AI models and systems: 13 principles across secure design, development, deployment, maintenance and end of life, building on TS 104 223.",
+  },
+  {
+    id: "src-eu-gpai-code-2025",
+    title: "The General-Purpose AI Code of Practice",
+    url: "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+    publisher: "European Commission",
+    sourceType: "official_docs",
+    publishedAt: "2025-07-10",
+    volatility: "moderate",
+    excerpt:
+      "Voluntary code, confirmed by the Commission and AI Board as adequate for showing AI Act compliance for general-purpose AI providers. Three chapters: Transparency, Copyright, and Safety and Security (the last only for providers of models with systemic risk).",
+  },
 ];
 
 export const agentIdentityStandardsSources: Source[] = seeds.map((s) => ({
@@ -881,6 +983,79 @@ const claimSeeds: ClaimSeed[] = [
     "medium",
     "The OpenID Foundation's Oct 2025 whitepaper says OAuth 2.1 works for agents inside a single trust domain but may fall short for cross-domain, autonomous or asynchronous cases, and that agents impersonating users should be replaced by explicit delegated authority.",
     "Community group whitepaper, not a specification.",
+  ],
+  // Batch 4: AIUC-1, MITRE ATLAS, government AI guidance
+  [
+    "claim-aiuc1-certification",
+    "ai-governance",
+    "src-aiuc1-governance",
+    "medium",
+    "AIUC-1 is an AI agent security, safety and reliability standard updated each quarter, and certification requires an accredited auditor's control audit plus technical evaluations of the agent with no critical (P0) or major (P1) findings.",
+    "Created by AIUC, a public benefit corporation that also issues the certificate and currently runs all technical evaluations (an independent-evaluator pilot began Q3 2026). CSA's AICM and OWASP AIVSS both publish AIUC-1 mappings.",
+  ],
+  [
+    "claim-mitre-atlas-overview",
+    "ai-red-teaming",
+    "src-mitre-atlas",
+    "high",
+    "MITRE ATLAS is a living knowledge base of adversary tactics and techniques against AI, with 16 tactics and 235 techniques including sub-techniques, built from real-world attacks and AI red-team demonstrations.",
+    "Counts as shown on atlas.mitre.org on 2026-12-10; ATLAS releases monthly content updates. A threat knowledge base, not a compliance framework (like ATT&CK, it has no registry entry).",
+  ],
+  [
+    "claim-mitre-atlas-agent-credentials",
+    "agent-identity",
+    "src-mitre-atlas",
+    "medium",
+    "MITRE ATLAS lists credential access techniques aimed at agents, including AI Agent Tool Credential Harvesting and Credentials from AI Agent Configuration.",
+    "Technique names from the ATLAS matrix; technique pages not read individually.",
+  ],
+  [
+    "claim-five-eyes-agentic-ai-2026",
+    "agent-identity",
+    "src-nsa-agentic-ai-csi-2026",
+    "high",
+    "Joint guidance from NSA, ASD's ACSC, CISA and Five Eyes partners (Apr 2026) names privilege risk first among agentic AI risk spaces, saying over-privileged agents can amplify the impact of a single compromise, and recommends deploying agentic AI incrementally with strong governance and human oversight.",
+    "Cybersecurity Information Sheet 'Careful Adoption of Agentic AI Services'. CISA's page now titles it 'Agentic SI Services' (src-cisa-agentic-si-2026).",
+  ],
+  [
+    "claim-cisa-ai-data-security-2025",
+    "ai-data-security",
+    "src-cisa-ai-data-security-2025",
+    "medium",
+    "CISA, NSA, FBI and international partners' AI Data Security guidance (May 2025) covers data security and integrity risks across all phases of the AI lifecycle.",
+    "Joint guidance; announcement page read.",
+  ],
+  [
+    "claim-cisa-deploying-ai-2024",
+    "ai-application-security",
+    "src-cisa-deploying-ai-2024",
+    "medium",
+    "The NSA AI Security Center's joint guidance Deploying AI Systems Securely (Apr 2024), with CISA, FBI and Five Eyes partners, gives best practices for deploying and operating externally developed AI systems.",
+    "Joint Cybersecurity Information Sheet; announcement page read.",
+  ],
+  [
+    "claim-uk-ai-cyber-code",
+    "ai-governance",
+    "src-uk-ai-cyber-code-2025",
+    "high",
+    "The UK's voluntary AI Cyber Security Code of Practice (Jan 2025) sets baseline cyber security principles for AI systems and was submitted to ETSI as the basis for a global standard.",
+    "UK DSIT with NCSC. ETSI published it as TS 104 223 and then EN 304 223.",
+  ],
+  [
+    "claim-etsi-en-304-223",
+    "ai-governance",
+    "src-etsi-en-304-223",
+    "high",
+    "ETSI EN 304 223, announced 14 Jan 2026, sets baseline security requirements for AI models and systems as 13 principles across secure design, development, deployment, maintenance and end of life.",
+    "A European Standard (EN), upgraded from TS 104 223 through ETSI's EN approval procedure. Voluntary unless referenced by regulation.",
+  ],
+  [
+    "claim-eu-gpai-code",
+    "ai-governance",
+    "src-eu-gpai-code-2025",
+    "high",
+    "The EU General-Purpose AI Code of Practice (Jul 2025) is a voluntary tool the Commission and AI Board confirmed as adequate for showing AI Act compliance, with Transparency, Copyright, and Safety and Security chapters.",
+    "The Safety and Security chapter applies only to providers of models with systemic risk. Listed signatories include Amazon, Anthropic, Google, IBM, Microsoft, Mistral and OpenAI; xAI signed only that chapter.",
   ],
 ];
 
