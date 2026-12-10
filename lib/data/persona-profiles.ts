@@ -1646,9 +1646,9 @@ export const personaProfiles: PersonaProfileInput[] = [
     job: "Run a people-risk program and its cases, often with HR and legal.",
     pains: [
       {
-        pain: "Insider incidents are costly and take months to contain",
+        pain: "Insider incidents are costly and take over two months to contain",
         evidence: "sourced",
-        sourceIds: ["src-pain-ponemon-insider-2025"],
+        sourceIds: ["src-pain-ponemon-insider-2026"],
         relatedCategoryIds: ["insider-risk", "dlp"],
       },
       { pain: "Privacy and HR limits on monitoring", evidence: "hypothesis", relatedCategoryIds: ["insider-risk"] },
