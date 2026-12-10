@@ -276,6 +276,7 @@
     "id": "patterns:northflank-env-vars-2026",
     "incidentId": "incident:northflank-env-vars-2026",
     "patternIds": [
+      "third_party_held_access",
       "exploited_vulnerability",
       "secret_hunting",
       "credentials_secrets",

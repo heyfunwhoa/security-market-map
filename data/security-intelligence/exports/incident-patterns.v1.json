@@ -1032,6 +1032,7 @@
       "disclosedOn": "2026-10-31",
       "status": "proposed",
       "patternIds": [
+        "third_party_held_access",
         "exploited_vulnerability",
         "secret_hunting",
         "credentials_secrets",
