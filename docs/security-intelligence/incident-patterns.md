@@ -56,6 +56,10 @@ An entry can have patterns on any axis and leaves an axis empty when the source 
 
 Derived numbers (attacker window, time to detect, time to contain) are computed only when both ends are stated with day precision.
 
+## Reviewing entries
+
+Run `npm run patterns:review` (default 5 at a time; `-- --limit 10` for more). Each entry shows its patterns on all three axes, controls, timeline, rationale, what it doesn't imply, how it was checked, and the source links. Answer `a` to approve, `r` to reject, `n` to note a fix (saved to `pattern-review-notes.md`, entry stays proposed), `s` to skip or `q` to stop. Decisions save as you go, and the themes doc and export regenerate at the end. Commit the result on a branch and open a PR. Open each source link before approving.
+
 ## Using it
 
 Run `npm run docs:pattern-themes` to regenerate the themes doc and the export. Consumers read `data/security-intelligence/exports/incident-patterns.v1.json`, use only `reviewed` entries for anything public, and add their own audience wording in their own repository. Writing into a consumer's store is proposed work that its owner reviews; nothing here writes to other repositories.

@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import entries from "@/data/security-intelligence/incident-patterns.json";
+import vocabulary from "@/data/security-intelligence/incident-pattern-vocabulary.json";
+import sources from "@/data/security-intelligence/sources.seed.json";
+import {
+  applyDecision,
+  pendingEntries,
+  reviewCard,
+} from "./incident-pattern-review";
+import {
+  entryProblems,
+  incidentMap,
+  isShareable,
+  type IncidentPatternEntry,
+  type Vocabulary,
+} from "./incident-patterns";
+
+const all = entries as IncidentPatternEntry[];
+const vocab = vocabulary as unknown as Vocabulary;
+const first = all[0];
+
+describe("pattern review", () => {
+  it("queues only proposed entries", () => {
+    const mixed = [first, { ...first, id: "x", status: "reviewed" as const }];
+    expect(pendingEntries(mixed).map((e) => e.id)).toEqual([first.id]);
+  });
+
+  it("approval records who and when, and leaves the input alone", () => {
+    const out = applyDecision(first, "approve", " Kristen ", "2026-12-10");
+    expect(out).toMatchObject({
+      status: "reviewed",
+      reviewedBy: "Kristen",
+      reviewedOn: "2026-12-10",
+    });
+    expect(first.status).toBe("proposed");
+    expect(entryProblems(out, incidentMap, vocab)).toEqual([]);
+    expect(isShareable(out)).toBe(out.verification.status === "verified");
+  });
+
+  it("rejection is recorded, and needs a reviewer and a real date", () => {
+    expect(applyDecision(first, "reject", "K", "2026-12-10").status).toBe(
+      "rejected",
+    );
+    expect(() => applyDecision(first, "approve", "  ", "2026-12-10")).toThrow();
+    expect(() => applyDecision(first, "approve", "K", "Dec 10")).toThrow();
+  });
+
+  it("shows every axis, the check, and each source URL", () => {
+    const card = reviewCard(first, {
+      patterns: vocab.patterns,
+      controls: vocab.controls,
+      sources,
+    });
+    for (const text of [
+      "How it got in:",
+      "How it worked:",
+      "Taken:",
+      "Does not imply:",
+      "Checked:",
+    ])
+      expect(card).toContain(text);
+    for (const id of first.basedOnSourceIds) {
+      const url = sources.find((s) => s.id === id)?.url;
+      expect(url, id).toBeTruthy();
+      expect(card).toContain(url!);
+    }
+  });
+});
