@@ -378,6 +378,7 @@ import {
   appsecProfileSources,
   appsecProfileClaims,
   appsecProfileEvents,
+  appsecProfileProductClaims,
 } from "./data/appsec-vendor-profiles-2026-12";
 import { productSplitSources, productSplitProducts, productSplitClaims } from "./data/product-split-2026-12";
 import { pricingStorySources, pricingStoryCustomerStories, pricingStorySignals } from "./data/pricing-stories-2026-12";
@@ -521,6 +522,7 @@ function parseCatalog(): Catalog {
       ...verificationClaims,
       ...codingAgentGuardrailClaims,
       ...appsecProfileClaims,
+      ...appsecProfileProductClaims,
       ...productSplitClaims,
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,

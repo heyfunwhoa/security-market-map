@@ -24,6 +24,18 @@ New product records: `semgrep-code`, `semgrep-community-edition`, `endor-labs-pl
 
 Events: Semgrep's Community Edition rename (13 Dec 2024), the Opengrep launch (Aikido post, 24 Jan 2025), Endor's acquisition of Autonomous Plane (11 Feb 2026), Semgrep Multimodal (19 Mar 2026), Aikido's Noon launch (20 Oct 2026) and Aikido's acquisition of Root (date not stated). Both acquisitions are added to the deals list.
 
+## Published pricing (list, checked 2026-12-09)
+
+| Vendor | Free entry | Paid list price | Unit |
+| --- | --- | --- | --- |
+| Semgrep | Code and Supply Chain for up to 10 contributors and 10 private repos | Teams: Code $30, Supply Chain $30, Secrets $15 per contributor a month; Guardian $10 per seat; Enterprise custom | Contributor = commit to a scanned private repo in the past 90 days |
+| Endor Labs | AURI Developer tier: local scans, no account, no UI or policies | Not published; Code, Open Source, Coding Agent Governance, Package Firewall, Patches and SBOM Hub sold by quote | Contributor with a commit in the last 90 days |
+| Aikido | Developer: 2 users, 10 repos | Basic $300 a month incl. 10 users; Pro $600 a month; Enterprise custom (FedRAMP Moderate); pentests typically $4,000 each | Flat monthly fee by user tier |
+
+The Aikido Advanced tier's price wasn't clear on the page and isn't recorded. Private offers can differ from list.
+
+New in this pass: product `semgrep-supply-chain` (reachability, malicious dependency detection, upgrade guidance); pricing claims for Semgrep Code, Secrets and Supply Chain, the Endor platform and AURI free tier, the Aikido platform and Device Protection; Aikido Safe Chain details from its README (local proxy, package managers, 48-hour minimum package age).
+
 ## The Opengrep link (editorial)
 
 In Dec 2024 Semgrep kept its engine under LGPL 2.1 but moved the rules it maintains to a license that bars competing products and SaaS. In Jan 2025 Aikido, Endor Labs and other AppSec vendors forked the engine as Opengrep. Both sides are recorded as they describe it. This matters to a buyer in one case: a vendor in the evaluation that embeds a Semgrep or Opengrep engine. Ask which engine and which rules it uses.
@@ -39,7 +51,7 @@ In Dec 2024 Semgrep kept its engine under LGPL 2.1 but moved the rules it mainta
 
 ## Review record
 
-- Changed IDs: vendors `semgrep`, `endor-labs`, `aikido` (positioning, open questions, facts, adjacent categories; `formerNames: ["r2c"]` for Semgrep); 5 products; 15 sources `src-avp-*`; 19 claims `claim-avp-*`; 6 events `evt-avp-*`; 2 deals in `lib/deals.ts`.
+- Changed IDs: vendors `semgrep`, `endor-labs`, `aikido` (positioning, open questions, facts, adjacent categories; `formerNames: ["r2c"]` for Semgrep); 6 products; 20 sources `src-avp-*`; 29 claims `claim-avp-*`; 6 events `evt-avp-*`; 2 deals in `lib/deals.ts`.
 - Source types: vendor posts and releases, news (SecurityWeek, TechCrunch) and one analyst note. Every cited URL was loaded on 2026-12-09.
 - Rights: short paraphrases with links.
 - No private interview, employer or customer information.

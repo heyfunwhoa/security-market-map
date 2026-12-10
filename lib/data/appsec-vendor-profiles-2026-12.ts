@@ -46,6 +46,10 @@ export const appsecProfileSources: Source[] = [
     "San Francisco release: Semgrep Multimodal combines AI reasoning with rule-based analysis for detection, triage and remediation, built on Semgrep Workflows. Available to try now; Custom Workflows in private beta. Names Isaac Evans as CEO and co-founder and Snowflake, Figma, Lyft and Dropbox as customers."),
   src("src-avp-semgrep-techcrunch-series-c", "TechCrunch", "Semgrep (formerly r2c) lands $53M investment to grow code security platform", "https://techcrunch.com/2023/04/18/semgrep-formerly-r2c-lands-53m-investment-to-grow-code-security-platform/", "news", "2023-04-18",
     "Describes Semgrep as formerly r2c, a San Francisco startup; $53M Series C led by Lightspeed Venture Partners with Felicis, Redpoint and Sequoia."),
+  src("src-avp-semgrep-pricing", "Semgrep", "Pricing", "https://semgrep.dev/pricing", "vendor_marketing", null,
+    "Free: Code and Supply Chain for up to 10 contributors and 10 private repos. Teams: $30 per contributor a month for Code, $30 for Supply Chain, $15 for Secrets, up to 500 repos. Enterprise: custom, unlimited repos, on-prem SCM, optional dedicated infrastructure. A contributor has a commit to a scanned private repo in the past 90 days. Guardian is on all tiers, free for 30 days."),
+  src("src-avp-semgrep-supply-chain", "Semgrep", "Semgrep Supply Chain", "https://semgrep.dev/products/semgrep-supply-chain", "vendor_marketing", null,
+    "SCA with codebase-aware reachability that Semgrep says cuts false positives by up to 98%; GA-level support with critical and high findings in 12 languages (not named); malicious dependency detection; Autofix PRs, line-level breaking change detection and LLM-assisted upgrade guidance. SBOM and license compliance aren't mentioned on the page."),
   // Endor Labs
   src("src-avp-endor-series-b-blog", "Endor Labs", "Why we raised a $93M Series B (in this market)", "https://www.endorlabs.com/learn/why-we-raised-a-93m-series-b-in-this-market", "vendor_marketing", null,
     "Varun Badhwar's post: $93M Series B led by DFJ Growth with Salesforce Ventures, preempted and oversubscribed. Says ARR grew 30x in 18 months with 166% net revenue retention. Funds go to engineering, global go-to-market and AI-native workflows."),
@@ -55,6 +59,8 @@ export const appsecProfileSources: Source[] = [
     "Palo Alto release: Endor Labs acquires Autonomous Plane, founded by DockerSlim creator Kyle Quest, who joins Endor. Full-stack reachability for container images is available to customers immediately. Boilerplate: helps teams find, prioritize and fix vulnerabilities across source code, open-source dependencies and container images."),
   src("src-avp-endor-auri-blog", "Endor Labs", "Introducing AURI: security intelligence for AI coding agents and developers", "https://endorlabs.com/learn/introducing-auri-security-intelligence-for-ai-coding-agents-and-developers", "vendor_marketing", null,
     "AURI is the security intelligence layer for AI coding agents, built on a code context graph. The Skills plugin, MCP server and CLI are free for everyone. Names Cursor, Claude Code, Codex and OpenHands. Says AURI can block malware and tracks malware campaigns across npm, PyPI and Maven. Full platform for enterprise teams by demo."),
+  src("src-avp-endor-pricing", "Endor Labs", "Pricing", "https://www.endorlabs.com/pricing", "vendor_marketing", null,
+    "Free Developer tier: AURI scans for vulnerabilities and secrets locally in an AI code editor, no account, UI, policies or history. Core and Pro are unpriced. Sold by quote: Code (AI SAST, secrets), Open Source (SCA with reachability, malware, containers), AI Coding Agent Governance, Package Firewall, Patches, SBOM Hub. Seats are contributors with a commit in the last 90 days."),
   // Aikido
   src("src-avp-aikido-series-c", "Aikido Security", "We just raised our $370M Series C", "https://aikido.dev/blog/funding-series-c", "vendor_marketing", "2026-12-03",
     "$370M Series C at a $4B valuation, led by PSG, ten months after the Series B; names ADIA, Ontario Teachers', Macquarie Capital Venture Capital, Headline and existing backers. Over 400 people, growing to 700+ next year. Acquired Root and unnamed AI pentesting firms; launched Noon. Offices in Ghent (registered address), Chicago and London."),
@@ -66,6 +72,10 @@ export const appsecProfileSources: Source[] = [
     "Noon covers email security, AI governance, device protection, and training with simulations. AI governance discovers models, MCPs and AI tools in use, keeps sensitive data out of prompts and enforces safe-use policies by team. Built with the Cyberly and Outkept teams; Cyberly acquired in September."),
   src("src-avp-aikido-opengrep", "Aikido Security", "Launching Opengrep: why we forked Semgrep", "https://aikido.dev/blog/launching-opengrep-why-we-forked-semgrep", "vendor_marketing", "2025-01-24",
     "Aikido says it initiated Opengrep, a fork of Semgrep Community Edition, with ten competitors after Semgrep's December 2024 rules license change. Names leaders from Arnica, Amplify, Endor Labs, Jit, Kodem, Legit, Mobb and Orca Security."),
+  src("src-avp-aikido-pricing", "Aikido Security", "Pricing", "https://www.aikido.dev/pricing", "vendor_marketing", null,
+    "Developer: free for 2 users and 10 repos, with SAST, SCA, secrets, IaC, DAST and IDE plugins. Basic: $300 a month incl. 10 users, adds Device Protection, PR checks and compliance sync. Pro: $600 a month, adds on-prem and VM scanning, malware detection, runtime sensors. Enterprise: custom, FedRAMP Moderate. Larger Device Protection rollouts and Noon are quoted. Pentests typically $4,000 each."),
+  src("src-avp-aikido-safe-chain-readme", "Aikido Security", "Safe Chain (GitHub README)", "https://github.com/AikidoSec/safe-chain", "official_docs", null,
+    "Runs a local proxy that checks npm and PyPI downloads, including deep dependencies, against Aikido Intel and blocks malicious ones. Wraps npm, yarn, pnpm, bun, pip, uv, poetry, pipx and pdm through shell aliases, or shims in CI. Default minimum package age is 48 hours. Free with no tokens required."),
 ];
 
 export const appsecProfileProducts: Product[] = [
@@ -83,6 +93,22 @@ export const appsecProfileProducts: Product[] = [
     availability: "generally_available",
     availabilityNote: "Multimodal is available to try per the 19 Mar 2026 release; Custom Workflows are in private beta. Detection-rate figures are vendor benchmarks.",
     officialUrl: "https://semgrep.dev/products/semgrep-code",
+    useCaseIds: [],
+  },
+  {
+    id: "semgrep-supply-chain",
+    slug: "semgrep-supply-chain",
+    vendorId: "semgrep",
+    name: "Semgrep Supply Chain",
+    positioning:
+      "SCA for open-source dependencies that uses codebase-aware reachability to show which vulnerable packages are actually used, flags malicious dependencies, and opens autofix PRs with line-level breaking-change detection and LLM-assisted upgrade guidance.",
+    primaryCategoryIds: ["sca"],
+    adjacentCategoryIds: ["software-supply-chain"],
+    deployment: ["saas"],
+    identityScopes: ["not_an_identity_control"],
+    availability: "generally_available",
+    availabilityNote: "GA-level support in 12 languages per the vendor, which doesn't name them. SBOM and license compliance aren't mentioned on the product page. Free for up to 10 contributors; $30 per contributor a month on Teams.",
+    officialUrl: "https://semgrep.dev/products/semgrep-supply-chain",
     useCaseIds: [],
   },
   {
@@ -245,6 +271,39 @@ export const appsecProfileClaims: Claim[] = [
   claim("claim-avp-endor-opengrep", V, "endor-labs",
     "Aikido's Opengrep launch post names Endor Labs CEO Varun Badhwar among the coalition behind the fork.",
     s["src-avp-aikido-opengrep"], "medium", "Sourced to Aikido's post; Endor's own announcement wasn't checked."),
+];
+
+export const appsecProfileProductClaims: Claim[] = [
+  claim("claim-avp-semgrep-pricing", P, "semgrep-code",
+    "Semgrep lists Code free for up to 10 contributors and 10 private repos, then $30 per contributor a month on Teams, with custom Enterprise pricing.",
+    s["src-avp-semgrep-pricing"], "high", "List price on 2026-12-09. A contributor is anyone with a commit to a scanned private repo in the past 90 days."),
+  claim("claim-avp-semgrep-secrets-pricing", P, "semgrep-secrets",
+    "Semgrep lists Secrets at $15 per contributor a month on Teams, with validation, entropy and semantic analysis and a pre-commit hook; it isn't in the free tier.",
+    s["src-avp-semgrep-pricing"], "high", "List price on 2026-12-09; historical scanning is marked beta."),
+  claim("claim-avp-semgrep-sc-reachability", P, "semgrep-supply-chain",
+    "Semgrep says Supply Chain's codebase-aware reachability cuts false positives by up to 98%, with GA-level support in 12 languages.",
+    s["src-avp-semgrep-supply-chain"], "medium", "Vendor figure; languages not named."),
+  claim("claim-avp-semgrep-sc-upgrades", P, "semgrep-supply-chain",
+    "Semgrep says Supply Chain opens autofix PRs for dependency upgrades, flags line-level breaking changes and gives LLM-assisted upgrade guidance, and detects malicious dependencies.",
+    s["src-avp-semgrep-supply-chain"], "medium", "Vendor product page."),
+  claim("claim-avp-semgrep-sc-pricing", P, "semgrep-supply-chain",
+    "Semgrep lists Supply Chain free for up to 10 contributors and $30 per contributor a month on Teams.",
+    s["src-avp-semgrep-pricing"], "high", "List price on 2026-12-09."),
+  claim("claim-avp-endor-pricing-model", P, "endor-labs-platform",
+    "Endor Labs prices by contributor seat (a developer with a commit in the last 90 days) and sells Code, Open Source, Coding Agent Governance, Package Firewall, Patches and SBOM Hub separately, with no public prices.",
+    s["src-avp-endor-pricing"], "high", "Core and Pro tiers are unpriced on the page; volume discounts apply."),
+  claim("claim-avp-endor-free-tier-limits", P, "endor-coding-agent-governance",
+    "Endor Labs' free Developer tier runs AURI scans locally with no account, but has no UI, policies or scan history.",
+    s["src-avp-endor-pricing"], "high", "Narrows claim-avp-endor-auri-free: governance and policy need a paid tier."),
+  claim("claim-avp-aikido-pricing", P, "aikido-platform",
+    "Aikido lists a free Developer plan for 2 users and 10 repos, Basic at $300 a month including 10 users, Pro at $600 a month, and custom Enterprise pricing with FedRAMP Moderate.",
+    s["src-avp-aikido-pricing"], "high", "List prices on 2026-12-09. The Advanced tier's price wasn't clear on the page and isn't recorded."),
+  { ...claim("claim-avp-aikido-device-pricing", P, "aikido-device-protection",
+    "Aikido includes Device Protection from the Basic plan and quotes it separately for larger rollouts; the free plan only blocks npm and PyPI malware.",
+    s["src-avp-aikido-pricing"], "medium", "Pricing page; no Device Protection price is listed."), capabilityId: "cap-dev-package-install-policy" },
+  claim("claim-avp-aikido-safe-chain", P, "aikido-safe-chain",
+    "Aikido's Safe Chain runs a local proxy that checks npm and PyPI downloads against Aikido Intel and blocks malicious packages, with a default 48-hour minimum package age.",
+    s["src-avp-aikido-safe-chain-readme"], "high", "README; covers npm, yarn, pnpm, bun, pip, uv, poetry, pipx and pdm. Free, no tokens."),
 ];
 
 export const appsecProfileEvents: CatalogEvent[] = [
