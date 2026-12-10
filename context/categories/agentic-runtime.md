@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 93
+vendors: 117
 ---
 
 # Agentic runtime enforcement
@@ -71,6 +71,20 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Vijil: Vijil describes a trust infrastructure spanning agent development through operations. Dome provides runtime protection inside an agent process or through a trusted gateway, checking inputs, model calls, tool calls and outputs against policy.
 - Marquor: Marquor provides independent authorization and signed proof for AI-agent actions. Its SDK reads agent metadata, evaluates each action against configured limits, and can allow, hold, or stop actions before they run.
 - Highflame: Highflame positions its platform as security infrastructure for enterprise AI agents, combining agent discovery, verifiable identity, inline authorization, runtime controls, and signed audit evidence. Its site says actions can be allowed, redacted, held, or blocked based on policy and live signals.
+- Ferentin: Ferentin provides a workforce AI-security control plane that authenticates and authorizes requests, governs LLM and MCP-server/tool access, and records every interaction before execution.
+- Waxell: Waxell is a commercial control plane that evaluates model, tool and network actions before they run and can allow, hold for human approval, redact or block them, including through its MCP Gateway and endpoint product.
+- Prismor: Prismor is a commercial agent/tool policy control plane that intercepts tool calls, evaluates signed per-user/team/org policies at runtime, and allows, blocks or logs actions across coding agents and MCP servers.
+- HikmaAI: HikmaAI says its gateway sits between AI systems and the things they touch, inspecting and enforcing calls in real time, while HikmaEdge extends protection to AI and coding agents on employee workstations.
+- Cortexa Labs: Paladin is Cortexa’s self-hosted deterministic control plane inline between agents and model APIs, tools, and MCP servers, deciding allow, deny, redact, or escalate before a call executes.
+- WhiteFin: WhiteFin describes an authority layer that intercepts agent actions, RAG queries and tool calls, validates function calls against schemas at runtime, blocks destructive actions, and provides tamper-evident audit evidence.
+- RuntimeAI: RuntimeAI offers an enterprise control plane with inline policy enforcement for agent and MCP interactions, behavioral baselines, DLP, compliance evidence, and sub-100ms per-agent or fleet kill switches.
+- Denovo Security: Denovo says its deterministic gate intercepts agent requests, inspects prompts, tool arguments, retrieved context and destinations, and returns allow, redact, limit, hold-for-approval or block before execution while recording evidence.
+- Track Security: Track discovers AI agents and enforces allow, human-review, or block decisions on each action, with tamper-evident records and hosted or self-hosted deployment across coding agents, SaaS agents, LLM gateways, and MCP tools.
+- Wingback Security: Wingback discovers agents, models, and MCP servers and checks every call inline, enforcing identity, policy, content, and allowlist controls to block unauthorized tool calls, data leaks, and agent drift while retaining audit evidence.
+- Agent Sentinel: Agent Sentinel authorizes every MCP and tool call before execution, injects credentials only after approval, applies cost and policy limits, and records each decision in a signed tamper-evident ledger.
+- Delphi Security: Delphi says every model call, tool call and agent message is judged before execution, with policy, data protection and evidence across agentic workflows and MCP.
+- Harden: Harden sits between agents and reachable systems and allows, redacts or blocks every command, data transfer or tool call before execution, with centralized enterprise policy and audit options.
+- Shrike Security: Shrike declares an agent scope and enforces allow, warn, human approval or block server-side on every action, including MCP tool calls and commands, with decision records.
 - BotAris: Governs what AI agents may decide: evaluates agent actions against an authority model (allow, constrain, escalate, deny) and keeps a ledger of decisions.
 - Reco: SaaS security vendor now leading with AI agent security. Built on the Reco Graph, Reco Library (security integrations) and Reco Factory (integrations built in hours). Agent lines: Agent Runtime, Agent Governance and Agent Security. SaaS lines on the platform page: Application Discovery, Identity and Access Governance, Data Exposure Management and Identity Threat Detection and Response.
 - aizome: Identity-first governance platform for enterprise AI agents: discovers agents, MCP servers and skills through existing IdP, MDM, EDR and CASB tools; gives each agent a scoped identity inherited from its user; and authorizes every action at runtime through its LLM and MCP gateways, with intent checks and token and cost limits.
@@ -114,6 +128,16 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Arcade.dev
 - Airia
 - Rig Security
+- Qubra
+- HARBA
+- DeepintShield
+- KAiZAI
+- Identra
+- Impart
+- BlueRock
+- Gopher Security
+- AgentBouncer
+- Whiteswan
 - Corridor
 - Opsin
 - DeepKeep

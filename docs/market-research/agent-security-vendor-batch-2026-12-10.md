@@ -2,7 +2,7 @@
 
 **Status:** research candidate. Human review is pending. **Observed:** 2026-12-10. **Next review:** 2027-01-10.
 
-Records: [agent-security-vendor-batch-2026-12-10.ts](../../lib/data/agent-security-vendor-batch-2026-12-10.ts). Adds 16 vendors and 18 products. Two of the products sit under vendors the catalog already had: Nightfall MCP Gateway and Legit VibeGuard 2.0. The batch also adds 60 sources and 60 claims. No new categories, capabilities or navigation.
+Records: [agent-security-vendor-batch-2026-12-10.ts](../../lib/data/agent-security-vendor-batch-2026-12-10.ts). Adds 40 vendors and 42 products in two passes, one of 16 vendors and one of 24 (see the Exa section below). Two of the products sit under vendors the catalog already had: Nightfall MCP Gateway and Legit VibeGuard 2.0. The batch also adds 60 sources and 60 claims. No new categories, capabilities or navigation.
 
 ## Zoom level and placement
 
@@ -47,6 +47,44 @@ Records: [agent-security-vendor-batch-2026-12-10.ts](../../lib/data/agent-securi
 - Funding figures are as reported and may be out of date. Nightfall, Permit.io, Solo.io, TrueFoundry and NetFoundry show older company-level rounds.
 - Radware's "endpoint agent" deployment and Saf3AI's prompt-injection blocking come from marketing pages only.
 - Not added: TrueFoundry's LLM gateway, Docker MCP Gateway, and open-source-only projects. They need their own scoping.
+
+
+## Exa discovery sweep (same day)
+
+An Exa research run looked for companies in the same scope. The 180 vendors the catalog already holds in AI security categories were excluded from the search. It returned 26. **24 were added** as vendor and product records: 24 vendors, 24 products, 49 sources and 26 claims. Two were left out:
+- **Reevus** has a contact-only page.
+- **RAD Security**'s homepage describes an AI SOC product, not control of agents.
+
+| Vendor | Product | Primary category | HQ (vendor-stated) | Funding (as reported) |
+|---|---|---|---|---|
+| Agent Sentinel | Agent Sentinel Runtime Authority / hosted MCP gateway | Agentic runtime | Singapore, Singapore | Not stated |
+| Cortexa Labs | Paladin | Agentic runtime | Charlotte, North Carolina, United States | Angel investment from Fusen; amount and announcement date not publicly disclosed in the sources reviewed (official site says backed by Fusen). |
+| Delphi Security | Delphi Core / xAIDR | Agentic runtime | Toronto, Ontario, Canada | Not stated |
+| Denovo Security | Denovo AI Safety / Agent Action Control | Agentic runtime | Alexandria, Virginia, United States | Not stated |
+| Ferentin | Ferentin AI Security / Service Edge | Agentic runtime | San Francisco, California, United States | Not stated |
+| Harden | Harden Runtime Security / AI Firewall | Agentic runtime | Palo Alto, California, United States | Not stated |
+| HikmaAI | HikmaAI Intelligent Gateway and HikmaEdge | Agentic runtime | Pula, Sardegna, Italy | €700,000+ angel investment reported by its co-founder in June 2026, following a €500,000 pre-seed SAFE announcement in September 2025. |
+| Prismor | Prismor AI Agent Security Control Plane | Agentic runtime | San Francisco, California, United States | Undisclosed venture funding reported; Founders, Inc. is listed as its backer. |
+| RuntimeAI | RuntimeAI Control Plane | Agentic runtime | San Francisco, California, United States | Pre-seed round, amount and investors undisclosed (reported date 2025-07-01). |
+| Shrike Security | Shrike Runtime Guard / Action Governance | Agentic runtime | Dallas, Texas, United States | Not stated |
+| Track Security | Track | Agentic runtime | Tel Aviv, Israel | Not stated |
+| Waxell | Waxell Observe, Enforce, Runtime, MCP Gateway and Endpoints | Agentic runtime | Philadelphia, Pennsylvania, United States | Not stated |
+| WhiteFin | WhiteFin Authority Layer / ToolGuard | Agentic runtime | Rishon LeZion, Central District, Israel | Not stated |
+| Wingback Security | Wingback AI Detection & Response | Agentic runtime | Sunnyvale, California, United States | Not stated |
+| HARBA | HARBA AI-SPM / Endpoint AI Proxy | Endpoint control | Not stated | Not stated |
+| Identra | IDENTRA AI | Endpoint control | San Francisco, California, United States | Suraksha Catalyst identifies the company as a portfolio investment; amount and round undisclosed. |
+| AgentBouncer | AgentBouncer MCP Protection SDK / Gateway | MCP security | Not publicly disclosed | Not stated |
+| BlueRock | BlueRock Agentic Security Platform | MCP security | San Mateo, California, United States | $25 million Series A backed by Mayfield and Wing Venture Capital, reported by September 2026. |
+| DeepintShield | DeepintShield AI Gateway, Runtime Guardrails, Agentic Security and MCP Gateway | MCP security | Bengaluru, Karnataka, India | Not stated |
+| Gopher Security | Gopher Secure AI Control Plane | MCP security | Fremont, California, United States | Not stated |
+| Impart | Impart Runtime Protection / MCP Protection / Agent Protection | MCP security | San Francisco, California, United States | $12 million Series A, announced June 5, 2025; led by Madrona. |
+| KAiZAI | KAiZAI Enterprise MCP | MCP security | United States | Not stated |
+| Qubra | Qubra MCP Security Gateway / Autonomous Guardrail | MCP security | Chappaqua, New York, United States | Not stated |
+| Whiteswan | Whiteswan Agentic Gateway / Inline Authorization Engine | MCP security | Belmont, California, United States | $1.4 million pre-seed, July 2023, reported by Mandos; PitchBook instead reports a $1.5 million seed round in July 2023. |
+
+**Reading it (editorial):** most of these are small and early, and few have independent coverage. BlueRock ($25M Series A) and Impart ($12M Series A) are the most established. Most are gateways or control planes in the network path. Only Identra, HARBA, HikmaAI (HikmaEdge) and Waxell describe software on employee devices, which is closest to Bay's approach.
+
+**Evidence:** descriptions come from each vendor's own site, summarized by the research agent. I spot-checked BlueRock and Waxell by hand. Treat every capability as a vendor claim and every funding figure as unconfirmed.
 
 ## Zoom back out
 
