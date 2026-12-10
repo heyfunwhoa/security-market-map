@@ -29,10 +29,20 @@
         "event": "attacker_activity_end",
         "on": "2026-11-02",
         "sourceId": "source:barracuda-intrusion-2026"
+      },
+      {
+        "event": "detected",
+        "on": "2026-11-04",
+        "sourceId": "source:barracuda-intrusion-2026"
+      },
+      {
+        "event": "contained",
+        "on": "2026-11-04",
+        "sourceId": "source:barracuda-intrusion-2026"
       }
     ],
-    "rationale": "Barracuda says a cloud key it gave a third-party vendor for a past project was never retired, was found by the attacker after the vendor's development environment was compromised in October, and was used to move through about 10 cloud accounts. The attacker pushed branches that triggered a build workflow which printed secrets into the job log, encoded to get past masking.",
-    "doesNotImply": "That the vendor is an AI company (Barracuda's post says third-party vendor), that the vendor was negligent, or that any one control would have stopped the intrusion.",
+    "rationale": "Barracuda says a cloud key it gave a vendor working in AI for a past project was never retired, was found by the attacker after the vendor's development environment was compromised in October, and was used to move through about 10 cloud accounts. The attacker pushed branches that triggered a build workflow which printed secrets into the job log, encoded to get past masking.",
+    "doesNotImply": "That the vendor was negligent, or which vendor it was. Barracuda's own view that short-lived, scoped credentials would have stopped the intrusion is recorded as its assessment, not ours.",
     "basedOnSourceIds": ["source:barracuda-intrusion-2026"],
     "status": "proposed",
     "proposedBy": "agent-draft",
@@ -42,8 +52,8 @@
       "verifiedAt": "2026-12-10",
       "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
       "confidence": "high",
-      "method": "Read Barracuda's post (stored copy retrieved 2026-12-10) and checked the key, vendor compromise, dates, account count, build-log step and customer instruction.",
-      "limitations": "The post calls it a 44-hour intrusion; its own timestamps (1 Nov 04:33 UTC to 2 Nov 23:31 UTC) span about 43 hours. The post doesn't say the vendor is an AI company, although the feed's title and summary do."
+      "method": "Read Barracuda's full post (11 November 2026) and checked the key, the AI vendor, the October compromise, dates, account count, build-log step, detection, backdoor removal and customer instruction.",
+      "limitations": "The post calls it 44 hours; its timestamps (1 Nov 04:33 to 2 Nov 23:31 UTC) span about 43. 'Contained' is the backdoor container's removal on the evening of 4 November, Pacific time; credential rotation followed. An earlier note here said the post doesn't call the vendor an AI company; it does ('a company working in AI'), and that note is withdrawn."
     }
   },
   {
@@ -128,7 +138,7 @@
       "verifiedAt": "2026-12-10",
       "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
       "confidence": "high",
-      "method": "Read Cursor's incident update (stored copy retrieved 2026-12-10) and checked the vendor key, trace bucket, unredacted credentials, SaaS and repository access, the 11-hour cache window and the 5,000-user ceiling.",
+      "method": "Read Cursor's incident update (full text, 2026-12-10) and checked the vendor key, trace bucket, unredacted credentials, SaaS and repository access, the 11-hour cache window and the 5,000-user ceiling.",
       "limitations": "Start and detection dates aren't stated. Last observed attacker activity was 1 November and was blocked. Less than 0.01% of customers had API credentials exposed."
     }
   },
@@ -164,7 +174,7 @@
       "verifiedAt": "2026-12-10",
       "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
       "confidence": "high",
-      "method": "Read Notion's advisory (stored copy retrieved 2026-12-10) and checked notification dates, scope, key revocation, issuer reporting, disconnection and customer guidance.",
+      "method": "Read Notion's advisory (full text, 2026-12-10) and checked notification dates, scope, key revocation, issuer reporting, disconnection and customer guidance.",
       "limitations": "'Detected' here is the date the vendor first notified Notion; Fireworks first described the data as synthetic test data. The rotation advice is conditional, not for all customers; the feed's summary words it as a general instruction."
     }
   },
@@ -288,7 +298,7 @@
       "verifiedAt": "2026-12-10",
       "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
       "confidence": "high",
-      "method": "Read Northflank's incident report (dated 17 November 2026) and BleepingComputer's 31 October article; checked the flaw, database and decryption-key access, 1.5% scope, AI-key misuse, rotation instruction and timeline.",
+      "method": "Read Northflank's incident report (published 16 November 2026) and BleepingComputer's 31 October article; checked the flaw, database and decryption-key access, 1.5% scope, AI-key misuse, rotation instruction and timeline.",
       "limitations": "Probing began 29 October; the secret theft ran 02:41 to 03:11 UTC on 30 October, about 8.5 hours before the alert reached the team at 11:43. 'Contained' is the 13:05 fix of the attacker's route; platform credential rotation followed."
     }
   },

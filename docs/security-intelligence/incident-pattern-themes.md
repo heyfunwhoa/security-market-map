@@ -28,7 +28,7 @@ A credential, token or data set the victim gave to a vendor or connected app was
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
 | Notion AI chat transcripts with pasted credentials exposed through vendor Fireworks AI | 2026-11-11 | detected 2026-11-02 | [Notion](https://notion.com/en-gb/security/advisories/security-incident-involving-a-third-party-ai-vendor) |
-| Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain | 2026-11-10 | activity across 2 calendar days | [Barracuda](https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion) |
+| Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain | 2026-11-10 | activity across 2 calendar days, detected after 3 days, contained after 3 days | [Barracuda](https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion) |
 | Northflank API flaw exposes decrypted customer secrets; AI provider keys abused | 2026-10-31 | activity across 2 calendar days, detected after 1 day, contained after 1 day | [Northflank](https://northflank.com/blog/incident-report-october-30-security-incident), [BleepingComputer](https://bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys) |
 | Cursor: vendor-held access key exposed at Fireworks leads to credential theft and a tampered Claude Code extension | 2026-10-29 | activity to 2026-11-01 | [Cursor](https://cursor.com/blog/security-incident-update), [Dark Reading](https://darkreading.com/application-security/cursor-malicious-claude-code-extension-third-party-breach) |
 | Warp: exploited infrastructure vendor exposes agent trace and telemetry data for up to about 1% of users | 2026-10-26 | detected 2026-10-23 | [Warp (CEO Zach Lloyd)](https://x.com/zachlloydtweets/status/2114800787716972873) |
@@ -129,7 +129,7 @@ A credential stayed valid after the project or use it was made for had ended, or
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
-| Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain | 2026-11-10 | activity across 2 calendar days | [Barracuda](https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion) |
+| Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain | 2026-11-10 | activity across 2 calendar days, detected after 3 days, contained after 3 days | [Barracuda](https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion) |
 | Cloudflare intrusion using credentials missed in rotation | 2024-02-01 | activity across 4 calendar days | [Cloudflare](https://blog.cloudflare.com/thanksgiving-2023-security-incident/) |
 
 ### Secrets printed in build output (2 of 19)
@@ -144,7 +144,7 @@ Secrets were written into CI job logs or build artifacts where others could read
 
 | Incident | Disclosed | Stated timing | Sources |
 | --- | --- | --- | --- |
-| Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain | 2026-11-10 | activity across 2 calendar days | [Barracuda](https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion) |
+| Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain | 2026-11-10 | activity across 2 calendar days, detected after 3 days, contained after 3 days | [Barracuda](https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion) |
 | tj-actions/changed-files GitHub Action compromise | 2025-03-15 | Not stated | [GitHub Advisory Database (via OSV)](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3) |
 
 ### A dev credential worked in production (1 of 19)
