@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchLandscape, landscapeEmptyAction, filterLandscapeRows, initialLandscapeFilters, landscapeFilterReducer, readLandscapeFilters, landscapeFilterUrl, readCatalogReturn, withCatalogReturn, productDetailUrl, productSectionId } from "./landscape-filters";
+import { searchLandscape, landscapeEmptyAction, queryHostname, websiteDomain, companySearchEntries, filterLandscapeRows, initialLandscapeFilters, landscapeFilterReducer, readLandscapeFilters, landscapeFilterUrl, readCatalogReturn, withCatalogReturn, productDetailUrl, productSectionId } from "./landscape-filters";
 import { catalog } from "./catalog";
 import { frameworkTopics } from "./data/persona-frameworks";
 import type { LandscapeRow } from "@/components/landscape-browser";
@@ -157,5 +157,66 @@ describe("missing catalog entry intake", () => {
   });
   it("offers intake only for genuinely unmatched searches", () => {
     expect(landscapeEmptyAction(rows, companies, "  Missing company  ", false)).toBe("suggest");
+  });
+});
+
+describe("search by company website domain", () => {
+  const companies = [
+    { slug: "example", name: "Example", formerNames: [], domains: ["example.com"] },
+    { slug: "other", name: "Other", formerNames: [], domains: ["other.io"] },
+    { slug: "no-domain", name: "No domain", formerNames: [] },
+  ];
+
+  it("reads a hostname only from searches that look like web addresses", () => {
+    expect(queryHostname("example.com")).toBe("example.com");
+    expect(queryHostname("  WWW.Example.com  ")).toBe("example.com");
+    expect(queryHostname("https://www.example.com/pricing?x=1")).toBe("example.com");
+    expect(queryHostname("docs.example.com/guide")).toBe("docs.example.com");
+    for (const q of ["Example", "example com", "", "   ", "v2.0 release", ".com", "example."]) {
+      expect(queryHostname(q), q).toBeNull();
+    }
+  });
+
+  it("normalizes recorded websites and rejects non-URLs", () => {
+    expect(websiteDomain("https://www.Example.com/")).toBe("example.com");
+    expect(websiteDomain("https://docs.example.com/x")).toBe("docs.example.com");
+    expect(websiteDomain("not a url")).toBeNull();
+  });
+
+  it("matches the exact domain or a subdomain, never a lookalike", () => {
+    for (const q of ["example.com", "https://www.example.com/about", "docs.example.com"]) {
+      expect(searchLandscape(rows, companies, q, false).companies.map((c) => c.slug), q).toEqual(["example"]);
+    }
+    for (const q of ["notexample.com", "example.co", "example.com.evil.test"]) {
+      expect(searchLandscape(rows, companies, q, false).companies, q).toEqual([]);
+    }
+  });
+
+  it("returns the company's products and respects the active filter scope", () => {
+    expect(searchLandscape(rows, companies, "example.com", false).products.map((r) => r.productId)).toEqual(["Zulu", "Alpha"]);
+    expect(searchLandscape([], companies, "example.com", true)).toEqual({ companies: [], products: [] });
+  });
+
+  it("routes a domain search to broaden or intake like any other search", () => {
+    expect(landscapeEmptyAction(rows, companies, "example.com", false)).toBe("broaden");
+    expect(landscapeEmptyAction(rows, companies, "unlisted-company.test", false)).toBe("suggest");
+  });
+
+  it("ignores a domain that more than one vendor records", () => {
+    const entries = companySearchEntries([
+      { slug: "a", name: "A", formerNames: [], website: "https://github.com/a/tool" },
+      { slug: "b", name: "B", formerNames: [], website: "https://github.com/b/tool" },
+      { slug: "c", name: "C", formerNames: [], website: "https://www.c.dev/" },
+    ]);
+    expect(entries.map((e) => [e.slug, e.domains])).toEqual([["a", []], ["b", []], ["c", ["c.dev"]]]);
+    expect(searchLandscape([], entries, "github.com/a/tool", false).companies).toEqual([]);
+  });
+
+  it("finds both intake pilot companies by their recorded website in the real catalog", () => {
+    const real = companySearchEntries(catalog.vendors);
+    expect(searchLandscape([], real, "sondera.ai", false).companies.map((c) => c.slug)).toEqual(["sondera"]);
+    expect(searchLandscape([], real, "https://intezer.com/product/ai-soc", false).companies.map((c) => c.slug)).toEqual(["intezer"]);
+    // github.com is recorded by several open-source projects, so it identifies nobody.
+    expect(searchLandscape([], real, "github.com/gitleaks/gitleaks", false).companies).toEqual([]);
   });
 });
