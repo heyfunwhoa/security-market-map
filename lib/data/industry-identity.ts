@@ -274,4 +274,16 @@ export const industryIdentitySources: Source[] = [
     volatility: "stable",
     excerpt: "Each community water system serving a population of greater than 3,300 persons shall conduct an assessment of the risks to, and resilience of, its system.",
   },
+  {
+    id: "src-ref-ffiec-cat-sunset",
+    title: "Federal Reserve SR 24-7: FFIEC Cybersecurity Assessment Tool Sunset Statement",
+    url: "https://www.federalreserve.gov/supervisionreg/srletters/sr2407.htm",
+    canonicalUrl: "https://www.federalreserve.gov/supervisionreg/srletters/sr2407.htm",
+    publisher: "Board of Governors of the Federal Reserve System",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-10",
+    volatility: "stable",
+    excerpt: "The CAT will no longer be updated and was removed from the FFIEC website on August 31, 2025; resources named instead include NIST CSF 2.0, CISA's Cybersecurity Performance Goals, the Cyber Risk Institute's Cyber Profile and the CIS Critical Security Controls.",
+  },
 ];

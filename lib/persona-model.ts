@@ -14,7 +14,7 @@ import { seatCrosswalk } from "./data/role-crosswalk";
  * ICP scoring) to consume without importing the whole catalog. Served at /api/persona-model.
  * Bump PERSONA_MODEL_VERSION when a field is renamed or removed.
  */
-export const PERSONA_MODEL_VERSION = "1.4.0";
+export const PERSONA_MODEL_VERSION = "1.5.0";
 
 const LEVELS: SeniorityLevel[] = ["ic", "senior-ic", "manager", "director", "vp", "c-level"];
 
@@ -70,6 +70,8 @@ export function personaModel(source: Catalog = catalog) {
       naicsCodes: industry.naicsCodes,
       cisaSectorIds: industry.cisaSectorIds,
       segmentIds: industry.segmentIds,
+      // 1.5.0: frameworks that apply across the industry when a condition holds.
+      frameworkLinks: industry.frameworkLinks ?? [],
     })),
     naicsSectors,
     cisaSectors,
