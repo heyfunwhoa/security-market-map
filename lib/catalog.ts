@@ -362,7 +362,7 @@ import {
   endpointDirClaims,
   endpointDirProductClaims,
 } from "./data/agentic-endpoint-directory-batch-2026-12";
-import { sacrSubstackSources, sacrCandidateVendors, sacrCandidateVendorSources, sacrReportVendors, sacrReportVendorSources, sacrAcquiredVendors, sacrAcquiredProducts, sacrAcquiredEvents, sacrAcquiredSources } from "./data/sacr-substack-2026-12";
+import { sacrSubstackSources, sacrCandidateVendors, sacrCandidateVendorSources, sacrReportVendors, sacrReportVendorSources, sacrAcquiredVendors, sacrAcquiredProducts, sacrAcquiredEvents, sacrAcquiredSources, sacrFigureCheckEvents, sacrFigureCheckSources } from "./data/sacr-substack-2026-12";
 import {
   aiSocMdrVendors,
   aiSocMdrProducts,
@@ -717,6 +717,7 @@ function parseCatalog(): Catalog {
         ...sacrCandidateVendorSources,
         ...sacrReportVendorSources,
         ...sacrAcquiredSources,
+        ...sacrFigureCheckSources,
         ...secopsWorkflowEvidence.sources,
         ...secopsProfileSources,
         ...aiAgentMarketSources,
@@ -775,6 +776,7 @@ function parseCatalog(): Catalog {
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
         ...sacrAcquiredEvents,
+        ...sacrFigureCheckEvents,
         ...obsIastShadowEvents,
         ...dealPromotionEvents,
       ]),

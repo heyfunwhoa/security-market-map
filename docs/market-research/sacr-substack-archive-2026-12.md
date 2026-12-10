@@ -112,7 +112,12 @@ None of these needs a new category now. Each maps onto existing IDs; the right m
 
 - **CrowdStrike and Zscaler deal.** Confirmed: already in the catalog as deal `crowdstrike-zscaler` (about $43.9B, all stock), sourced to CrowdStrike's investor release of 23 Nov 2026.
 - **Agent sandbox-escape incident (OpenAI and Hugging Face, July 2026).** SACR's UADP and Black Hat reports describe it. It is already in the incident feed as `incident:openai-models-hugging-face-intrusion-2026`, sourced to both companies' disclosures. Cite the feed entry, not SACR.
-- **Company figures quoted by SACR:** 1Password ARR and cash flow, Netskope financials, Glow funding, Sysdig AI Defense GA date, Google–Wiz deal metrics.
+- **Company figures quoted by SACR, checked 2026-12-10 against first-party releases:**
+  - 1Password: SACR's $400M ARR matches 1Password's Nov 2025 release (`src-1password-400m-arr`); it has since passed $500M (`src-1password-500m-arr`, 22 Oct 2026).
+  - Netskope: latest ARR is $960M as of 31 Oct 2026 (`src-netskope-q3-fy27`; Q2 $899M in `src-netskope-q2-fy27`).
+  - Glow: $180M at a $1.2B valuation confirmed by Glow's release (`src-glow-launch-release`, now a funding fact on `glow`); round structure differs across coverage.
+  - Sysdig AI Defense: generally available, announced 4-5 Nov 2026 (`src-sysdig-ai-defense-launch`, launch event on `sysdig`).
+  - Google–Wiz deal metrics: not rechecked in this pass.
 - **Model capability claims** (Claude Mythos, GPT cyber models). Attribute to SACR, or check the model provider's own release.
 - **Hush Security profile.** The published text contains an editorial leftover ("Suggested closing line"). The capability description is unaffected, but quote it carefully.
 
