@@ -56,6 +56,7 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "zscaler-red-canary", acquirer: "Zscaler", acquirerVendorId: "zscaler", target: "Red Canary", targetVendorId: "red-canary", closedEventId: "evt-zscaler-red-canary-close" },
   { id: "sophos-secureworks", acquirer: "Sophos", acquirerVendorId: "sophos", target: "Secureworks", targetVendorId: "secureworks", closedEventId: "evt-sophos-secureworks-close", value: { amount: "About $859M", detail: "All cash, $8.50 per share, per the completion release filed with the SEC", sourceId: "src-secureworks-sophos-8k" } },
   { id: "vectra-netography", acquirer: "Vectra AI", acquirerVendorId: "vectra", target: "Netography", targetProductId: "vectra", closedEventId: "evt-vectra-netography" },
+  { id: "delinea-strongdm", acquirer: "Delinea", acquirerVendorId: "delinea", target: "StrongDM", targetVendorId: "strongdm", announcedEventId: "evt-delinea-strongdm-agree", closedEventId: "evt-delinea-acquires-strongdm", expectedClose: "Q1 2026" },
   { id: "okta-permiso", acquirer: "Okta", acquirerVendorId: "okta", target: "Permiso", targetVendorId: "permiso", announcedEventId: "evt-okta-permiso-intent", closedEventId: "evt-okta-permiso-close" },
   { id: "sailpoint-entro", acquirer: "SailPoint", acquirerVendorId: "sailpoint", target: "Entro", targetVendorId: "entro", announcedEventId: "evt-entro-intent", closedEventId: "evt-entro-close" },
   // Torq announced Jit as already acquired, so the one event is the close. Price undisclosed.

@@ -291,6 +291,11 @@ import {
   iamMdrNdrEvents,
 } from "./data/iga-mdr-ndr-enrichment-2026-12";
 import {
+  identityEnrichmentSources,
+  identityEnrichmentClaims,
+  identityEnrichmentEvents,
+} from "./data/identity-profile-enrichment-2026-12";
+import {
   agentSecurityVendors,
   agentSecurityProducts,
   agentSecuritySources,
@@ -482,6 +487,7 @@ function parseCatalog(): Catalog {
       ...mcpSecurityClaims,
       ...agentSecurityClaims,
       ...iamMdrNdrClaims,
+      ...identityEnrichmentClaims,
       ...appsecGapClaims,
       ...clientSideEvidence.claims,
       ...industryProductEvidence.claims,
@@ -683,6 +689,7 @@ function parseCatalog(): Catalog {
         ...mcpSecuritySources,
         ...agentSecuritySources,
         ...iamMdrNdrSources,
+        ...identityEnrichmentSources,
         ...appsecGapSources,
         ...clientSideEvidence.sources,
         ...industryProductEvidence.sources,
@@ -762,6 +769,7 @@ function parseCatalog(): Catalog {
         ...sacrRemainingEvents,
         ...obsIastShadowEvents,
         ...iamMdrNdrEvents,
+        ...identityEnrichmentEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),

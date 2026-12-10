@@ -32,8 +32,8 @@ Privileged elevation, just-in-time access, session controls, credential custody,
 - BeyondTrust: Privileged access vendor. Session and vault capabilities are commonly why buyers shortlist them. This seed does not check those capabilities without a cited page.
 - Delinea: PAM vendor known for Secret Server and privileged access. Confirm whether the deal is vaulting, session control, or both.
 - Teleport: Infrastructure access platform. Buyers associate it with certificate-based access to infrastructure. Capability cells are unknown here.
-- StrongDM: Infrastructure access product on privileged-access shortlists. No capability is asserted in this seed.
-- Britive: Cloud privileged access and just-in-time candidate. Not assumed to replace a workforce IGA suite.
+- StrongDM: Universal access management with just-in-time runtime authorization, per Delinea. Part of Delinea since 5 Mar 2026; www.strongdm.com redirected to delinea.com/strongdm on 9 Dec 2026.
+- Britive: Runtime privileged access: Britive says access is created for a task and removed when it ends, for human, agentic AI and non-human identities across clouds, Kubernetes, SaaS, databases and servers. Not assumed to replace a workforce IGA suite.
 - Apono: Cloud access and agent-runtime vendor in SACR's March 2026 runtime note. Intent-based access is their framing. It is not checked.
 - Formal: Network-layer least-privilege access for people and AI agents. A reverse proxy in the customer VPC brokers access to databases, SSH, Kubernetes and internal APIs; a forward proxy on laptops, VMs and pods inspects outbound agent traffic. Policies are written in Rego and managed as code.
 - P0 Security: Just-in-time privileged access vendor now leading with runtime access control for AI agents. The Runtime Access platform names Access Management, Privilege Governance, Policy Studio and Inventory modules and applies one authorization model to users, machines and agents: discover identities and access paths, authorize each action at runtime with JIT privilege, deny or review, and log the full action chain.
