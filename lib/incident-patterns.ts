@@ -1,0 +1,313 @@
+import patternsSeed from "@/data/security-intelligence/incident-patterns.json";
+import vocabularySeed from "@/data/security-intelligence/incident-pattern-vocabulary.json";
+import incidentsSeed from "@/data/security-intelligence/incidents.seed.json";
+import sourcesSeed from "@/data/security-intelligence/sources.seed.json";
+
+/**
+ * Pattern layer for incidents: stated timeline and impact (facts), failure patterns
+ * (placement) and control candidates (interpretation). See
+ * docs/security-intelligence/incident-patterns.md. Only reviewed entries count toward
+ * themes; proposed entries appear in a separate preview for the owner's review.
+ */
+
+export type TimelineEvent = {
+  event:
+    | "exposure"
+    | "attacker_activity_start"
+    | "attacker_activity_end"
+    | "detected"
+    | "contained";
+  /** YYYY-MM-DD, or YYYY-MM when the source gives only the month. */
+  on: string;
+  sourceId: string;
+};
+
+export type IncidentPatternEntry = {
+  id: string;
+  incidentId: string;
+  patternIds: string[];
+  controlIds: string[];
+  statedImpacts: string[];
+  timeline: TimelineEvent[];
+  rationale: string;
+  doesNotImply: string;
+  basedOnSourceIds: string[];
+  status: "proposed" | "reviewed" | "rejected";
+  proposedBy: string;
+  proposedOn: string;
+  reviewedBy?: string;
+  reviewedOn?: string;
+};
+
+export type PatternDefinition = {
+  id: string;
+  label: string;
+  definition: string;
+  operatorQuestion: string;
+  businessQuestion: string;
+  discoveryQuestion: string;
+  controlIds: string[];
+};
+
+export type Vocabulary = {
+  status: string;
+  patterns: PatternDefinition[];
+  controls: { id: string; label: string; definition: string }[];
+  impacts: { id: string; label: string }[];
+};
+
+type SeedIncident = {
+  id: string;
+  title: string;
+  disclosedOn: string;
+  sourceIds: string[];
+  reviewStatus: string;
+};
+type SeedSource = { id: string; publisher: string; url: string };
+
+export const vocabulary = vocabularySeed as Vocabulary;
+export const allPatternEntries = patternsSeed as IncidentPatternEntry[];
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const MONTH_OR_DAY = /^\d{4}-\d{2}(-\d{2})?$/;
+
+/** Problems with an entry; an empty list means it is well-formed. */
+export function entryProblems(
+  entry: IncidentPatternEntry,
+  incidents: ReadonlyMap<string, SeedIncident>,
+  vocab: Vocabulary = vocabulary,
+): string[] {
+  const problems: string[] = [];
+  const incident = incidents.get(entry.incidentId);
+  if (!incident) return [`unknown incident ${entry.incidentId}`];
+  const patterns = new Set(vocab.patterns.map((p) => p.id));
+  const controls = new Set(vocab.controls.map((c) => c.id));
+  const impacts = new Set(vocab.impacts.map((i) => i.id));
+  if (entry.patternIds.length === 0) problems.push("no patterns");
+  for (const id of entry.patternIds)
+    if (!patterns.has(id)) problems.push(`unknown pattern ${id}`);
+  for (const id of entry.controlIds)
+    if (!controls.has(id)) problems.push(`unknown control ${id}`);
+  for (const id of entry.statedImpacts)
+    if (!impacts.has(id)) problems.push(`unknown impact ${id}`);
+  if (entry.basedOnSourceIds.length === 0) problems.push("no sources");
+  for (const id of entry.basedOnSourceIds) {
+    if (!incident.sourceIds.includes(id))
+      problems.push(`source ${id} is not one of the incident's own`);
+  }
+  for (const t of entry.timeline) {
+    if (!MONTH_OR_DAY.test(t.on)) problems.push(`bad date ${t.on}`);
+    if (!incident.sourceIds.includes(t.sourceId))
+      problems.push(`timeline source ${t.sourceId} is not the incident's own`);
+    if (t.on > incident.disclosedOn)
+      problems.push(`${t.event} ${t.on} is after disclosure`);
+  }
+  if (!entry.rationale.trim()) problems.push("empty rationale");
+  if (!entry.doesNotImply.trim()) problems.push("empty doesNotImply");
+  if (entry.status === "reviewed" && (!entry.reviewedBy || !entry.reviewedOn))
+    problems.push("reviewed without reviewer");
+  return problems;
+}
+
+/** Whole days between two day-precision dates, or null when either is missing or month-only. */
+export function daysBetween(
+  from: string | undefined,
+  to: string | undefined,
+): number | null {
+  if (!from || !to || !DAY.test(from) || !DAY.test(to)) return null;
+  return Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+}
+
+export type DerivedTiming = {
+  /** Days from first to last stated attacker activity. */
+  attackerWindowDays: number | null;
+  /** Days from first stated attacker activity to detection. */
+  daysToDetect: number | null;
+  /** Days from first stated attacker activity to containment. */
+  daysToContain: number | null;
+  /** Days from exposure to first attacker use. */
+  exposureToUseDays: number | null;
+};
+
+export function derivedTiming(
+  entry: Pick<IncidentPatternEntry, "timeline">,
+): DerivedTiming {
+  const at = (event: TimelineEvent["event"]) =>
+    entry.timeline.find((t) => t.event === event)?.on;
+  const start = at("attacker_activity_start");
+  return {
+    attackerWindowDays: daysBetween(start, at("attacker_activity_end")),
+    daysToDetect: daysBetween(start, at("detected")),
+    daysToContain: daysBetween(start, at("contained")),
+    exposureToUseDays: daysBetween(at("exposure"), start),
+  };
+}
+
+export type ThemeIncident = {
+  incidentId: string;
+  title: string;
+  disclosedOn: string;
+  timing: string;
+  sources: SeedSource[];
+};
+export type Theme = {
+  pattern: PatternDefinition;
+  incidents: ThemeIncident[];
+  firstDisclosed: string | null;
+  lastDisclosed: string | null;
+};
+
+const EVENT_LABELS: Record<TimelineEvent["event"], string> = {
+  exposure: "exposed",
+  attacker_activity_start: "activity from",
+  attacker_activity_end: "activity to",
+  detected: "detected",
+  contained: "contained",
+};
+
+/** Plain timing summary: derived day counts when both ends are stated, otherwise the stated dates. */
+export function timingText(
+  entry: Pick<IncidentPatternEntry, "timeline">,
+): string {
+  const t = derivedTiming(entry);
+  const plural = (n: number) => `${n} day${n === 1 ? "" : "s"}`;
+  const parts = [
+    t.exposureToUseDays !== null
+      ? `used ${plural(t.exposureToUseDays)} after exposure`
+      : null,
+    t.attackerWindowDays !== null
+      ? `activity across ${t.attackerWindowDays + 1} calendar days`
+      : null,
+    t.daysToDetect !== null ? `detected after ${plural(t.daysToDetect)}` : null,
+    t.daysToContain !== null
+      ? `contained after ${plural(t.daysToContain)}`
+      : null,
+  ].filter((x): x is string => x !== null);
+  if (parts.length > 0) return parts.join(", ");
+  if (entry.timeline.length > 0)
+    return entry.timeline
+      .map((e) => `${EVENT_LABELS[e.event]} ${e.on}`)
+      .join(", ");
+  return "Not stated";
+}
+
+/** One theme per pattern, from entries with the given status, most incidents first. */
+export function buildThemes(
+  entries: readonly IncidentPatternEntry[],
+  status: IncidentPatternEntry["status"],
+  incidents: ReadonlyMap<string, SeedIncident>,
+  sources: ReadonlyMap<string, SeedSource>,
+  vocab: Vocabulary = vocabulary,
+): Theme[] {
+  return vocab.patterns
+    .map((pattern) => {
+      const matched = entries
+        .filter((e) => e.status === status && e.patternIds.includes(pattern.id))
+        .map((e) => {
+          const incident = incidents.get(e.incidentId)!;
+          return {
+            incidentId: e.incidentId,
+            title: incident.title,
+            disclosedOn: incident.disclosedOn,
+            timing: timingText(e),
+            sources: e.basedOnSourceIds
+              .map((id) => sources.get(id))
+              .filter((s): s is SeedSource => !!s),
+          };
+        })
+        .sort((a, b) => b.disclosedOn.localeCompare(a.disclosedOn));
+      return {
+        pattern,
+        incidents: matched,
+        firstDisclosed: matched.at(-1)?.disclosedOn ?? null,
+        lastDisclosed: matched[0]?.disclosedOn ?? null,
+      };
+    })
+    .filter((t) => t.incidents.length > 0)
+    .sort(
+      (a, b) =>
+        b.incidents.length - a.incidents.length ||
+        a.pattern.label.localeCompare(b.pattern.label),
+    );
+}
+
+/** Minimum reviewed incidents before a pattern counts as a theme worth sharing. */
+export const THEME_MINIMUM = 3;
+
+export const incidentMap: ReadonlyMap<string, SeedIncident> = new Map(
+  (incidentsSeed as SeedIncident[]).map((i) => [i.id, i]),
+);
+export const sourceMap: ReadonlyMap<string, SeedSource> = new Map(
+  (sourcesSeed as SeedSource[]).map((s) => [s.id, s]),
+);
+
+function controlLabels(ids: readonly string[], vocab: Vocabulary): string {
+  return ids
+    .map((id) => vocab.controls.find((c) => c.id === id)?.label ?? id)
+    .join("; ");
+}
+
+function renderTheme(theme: Theme, total: number, vocab: Vocabulary): string[] {
+  const { pattern, incidents } = theme;
+  const lines = [
+    `### ${pattern.label} (${incidents.length} of ${total})`,
+    "",
+    pattern.definition,
+    "",
+    `- **Operator:** ${pattern.operatorQuestion}`,
+    `- **Business:** ${pattern.businessQuestion}`,
+    `- **Seller:** ${pattern.discoveryQuestion}`,
+    `- **Controls:** ${controlLabels(pattern.controlIds, vocab)}`,
+    `- **Disclosed:** ${theme.firstDisclosed} to ${theme.lastDisclosed}`,
+    "",
+    "| Incident | Disclosed | Stated timing | Sources |",
+    "| --- | --- | --- | --- |",
+  ];
+  for (const i of incidents) {
+    const links = i.sources.map((s) => `[${s.publisher}](${s.url})`).join(", ");
+    lines.push(`| ${i.title} | ${i.disclosedOn} | ${i.timing} | ${links} |`);
+  }
+  lines.push("");
+  return lines;
+}
+
+/** The generated evidence pack in docs/security-intelligence/incident-pattern-themes.md. */
+export function renderThemesDoc(
+  entries: readonly IncidentPatternEntry[] = allPatternEntries,
+  incidents: ReadonlyMap<string, SeedIncident> = incidentMap,
+  sources: ReadonlyMap<string, SeedSource> = sourceMap,
+  vocab: Vocabulary = vocabulary,
+): string {
+  const reviewed = buildThemes(entries, "reviewed", incidents, sources, vocab);
+  const proposed = buildThemes(entries, "proposed", incidents, sources, vocab);
+  const reviewedCount = new Set(
+    entries.filter((e) => e.status === "reviewed").map((e) => e.incidentId),
+  ).size;
+  const proposedCount = new Set(
+    entries.filter((e) => e.status === "proposed").map((e) => e.incidentId),
+  ).size;
+  const ready = reviewed.filter((t) => t.incidents.length >= THEME_MINIMUM);
+  const out = [
+    "# Incident pattern themes",
+    "",
+    "Generated from `incident-patterns.json` and `incident-pattern-vocabulary.json` by `npm run docs:pattern-themes`. Don't edit by hand. Rules are in [incident-patterns.md](incident-patterns.md).",
+    "",
+    `Counts describe this feed only. ${reviewedCount} incidents have reviewed patterns today; quote a theme as "N of those incidents, as of <date>", never "most companies".`,
+    "",
+    `## Ready to share (${ready.length})`,
+    "",
+    `Patterns with at least ${THEME_MINIMUM} reviewed incidents.`,
+    "",
+  ];
+  if (ready.length === 0)
+    out.push("None yet. Review the proposed links below.", "");
+  for (const t of ready) out.push(...renderTheme(t, reviewedCount, vocab));
+  out.push(
+    `## Proposed, not for sharing (${proposedCount} incidents)`,
+    "",
+    "A preview of what review would produce. Don't quote these counts until the links are reviewed.",
+    "",
+  );
+  for (const t of proposed) out.push(...renderTheme(t, proposedCount, vocab));
+  return `${out.join("\n").trimEnd()}\n`;
+}

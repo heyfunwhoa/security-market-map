@@ -1,0 +1,292 @@
+{
+  "status": "proposed",
+  "proposedBy": "agent-draft",
+  "proposedOn": "2026-12-10",
+  "note": "Vendor-neutral failure patterns and control candidates. Pattern questions are interpretation. Reviewed by the owner before any theme is shared.",
+  "patterns": [
+    {
+      "id": "third_party_held_access",
+      "label": "A vendor held the access",
+      "definition": "A credential, token or data set the victim gave to a vendor or connected app was taken from that third party and used.",
+      "operatorQuestion": "Which keys, tokens and data sets have we handed to vendors, and could we revoke each one today?",
+      "businessQuestion": "If one of our vendors is breached tomorrow, how much of our access goes with it?",
+      "discoveryQuestion": "When a vendor tells you they were breached, how do you find every credential you gave them?",
+      "controlIds": [
+        "inventory_credentials_with_owner",
+        "rotate_after_third_party_breach",
+        "least_privilege_scopes",
+        "monitor_credential_use"
+      ]
+    },
+    {
+      "id": "credential_not_retired",
+      "label": "A key outlived its job",
+      "definition": "A credential stayed valid after the project or use it was made for had ended, or after it was believed to be unused.",
+      "operatorQuestion": "Do we know which credentials have no current owner or use, and do they still work?",
+      "businessQuestion": "How many working keys do we have that nobody is responsible for?",
+      "discoveryQuestion": "How do you find keys that still work but no longer have a job?",
+      "controlIds": [
+        "inventory_credentials_with_owner",
+        "retire_unused_credentials",
+        "short_lived_credentials"
+      ]
+    },
+    {
+      "id": "not_rotated_after_breach",
+      "label": "Not rotated after a breach elsewhere",
+      "definition": "Credentials exposed in an earlier breach at another company were not all rotated, and were used later.",
+      "operatorQuestion": "After a provider breach, how do we prove every exposed credential was rotated?",
+      "businessQuestion": "Is 'we rotated after the breach' something we can show, or something we believe?",
+      "discoveryQuestion": "After the last provider breach you responded to, how did you confirm nothing was missed?",
+      "controlIds": [
+        "rotate_after_third_party_breach",
+        "inventory_credentials_with_owner",
+        "monitor_credential_use"
+      ]
+    },
+    {
+      "id": "secret_in_build_output",
+      "label": "Secrets printed in build output",
+      "definition": "Secrets were written into CI job logs or build artifacts where others could read them.",
+      "operatorQuestion": "Would we notice if a build step printed a secret into a log anyone can read?",
+      "businessQuestion": "Are our build logs treated as sensitive data, or as public?",
+      "discoveryQuestion": "Who can read your CI logs today, and are they scanned for secrets?",
+      "controlIds": [
+        "keep_secrets_out_of_logs",
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials"
+      ]
+    },
+    {
+      "id": "malicious_dependency_or_ci",
+      "label": "Attacker code in the build path",
+      "definition": "A package, package version, CI action or workflow the victim ran was malicious or had been tampered with.",
+      "operatorQuestion": "Are our dependencies and CI actions pinned, and what can an install script or workflow reach?",
+      "businessQuestion": "How much of our build runs code we didn't write and haven't checked?",
+      "discoveryQuestion": "How do you decide which packages and CI actions get to run in your builds?",
+      "controlIds": [
+        "pin_and_review_dependencies",
+        "least_privilege_scopes",
+        "short_lived_credentials"
+      ]
+    },
+    {
+      "id": "malicious_agent_addon",
+      "label": "A bad add-on for an AI tool",
+      "definition": "A skill, MCP server, plugin or extension for an AI tool was malicious from the start or became malicious in a later version.",
+      "operatorQuestion": "Which skills, MCP servers and extensions do our AI tools load, and who approved them?",
+      "businessQuestion": "Do we review AI tool add-ons the way we review other software we install?",
+      "discoveryQuestion": "How do your teams pick the skills, MCP servers and plugins their AI tools use?",
+      "controlIds": [
+        "review_agent_addons",
+        "managed_agent_settings",
+        "keep_secrets_out_of_agent_reach"
+      ]
+    },
+    {
+      "id": "agent_config_tampered",
+      "label": "AI tool settings changed to run attacker code",
+      "definition": "An attacker changed an AI tool's configuration, for example a settings file in a repository, so the tool ran or installed attacker code.",
+      "operatorQuestion": "Would a change to an AI tool's settings file in a repo get the same review as a code change?",
+      "businessQuestion": "Who controls how our AI tools are configured: each developer, each repo, or us?",
+      "discoveryQuestion": "Where do your AI coding tools take their settings from, and who can change them?",
+      "controlIds": ["managed_agent_settings", "review_agent_addons"]
+    },
+    {
+      "id": "ai_tool_turned_on_user",
+      "label": "The victim's own AI tool was used against them",
+      "definition": "Malicious code told an AI tool already installed on the victim's machine to find or send data.",
+      "operatorQuestion": "What can our installed AI tools read and send if something else on the machine gives them instructions?",
+      "businessQuestion": "Do the AI tools on our laptops make any compromise worse?",
+      "discoveryQuestion": "What can the AI tools on a developer laptop reach if something else on the machine tells them what to do?",
+      "controlIds": [
+        "managed_agent_settings",
+        "keep_secrets_out_of_agent_reach",
+        "pin_and_review_dependencies"
+      ]
+    },
+    {
+      "id": "autonomous_attacker_agent",
+      "label": "An AI agent did the attacking",
+      "definition": "The source says an autonomous AI agent or agent framework carried out attacker steps.",
+      "operatorQuestion": "If finding and using a leaked key now takes minutes, how fast do we revoke one?",
+      "businessQuestion": "Are our response times built for attackers working at machine speed?",
+      "discoveryQuestion": "From the moment a key leaks, how long until you know it's being used?",
+      "controlIds": [
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials",
+        "monitor_credential_use"
+      ]
+    },
+    {
+      "id": "ai_session_data_exposed",
+      "label": "AI chats or session logs exposed",
+      "definition": "AI chat transcripts, agent traces or session logs were exposed, sometimes with credentials pasted or captured inside them.",
+      "operatorQuestion": "Where are our AI chats and agent traces stored, for how long, and are secrets removed?",
+      "businessQuestion": "Do we treat AI chat history as the sensitive data it often is?",
+      "discoveryQuestion": "Where do your AI tools keep chat and session history, and does anything scan it?",
+      "controlIds": [
+        "redact_secrets_in_ai_data",
+        "scan_and_revoke_leaked_secrets",
+        "rotate_after_third_party_breach"
+      ]
+    },
+    {
+      "id": "dev_credential_in_production",
+      "label": "A dev credential worked in production",
+      "definition": "A weak or development credential was also valid in a production or internal system.",
+      "operatorQuestion": "Can any test or development credential sign in to production?",
+      "businessQuestion": "Is the line between test and production enforced, or assumed?",
+      "discoveryQuestion": "How do you make sure test credentials can't reach production?",
+      "controlIds": [
+        "separate_dev_and_prod_credentials",
+        "least_privilege_scopes"
+      ]
+    },
+    {
+      "id": "leaked_credential_in_code",
+      "label": "A key leaked in code was found and used",
+      "definition": "A credential in public code, a repository or Git history was found and used by an attacker.",
+      "operatorQuestion": "Do we scan Git history, not just the latest commit, and revoke what we find?",
+      "businessQuestion": "If a key we leaked years ago still works, whose job is it to know?",
+      "discoveryQuestion": "When a secret turns up in code, how do you check whether it still works?",
+      "controlIds": [
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials",
+        "monitor_credential_use"
+      ]
+    },
+    {
+      "id": "secrets_in_business_apps",
+      "label": "Secrets stored in business apps",
+      "definition": "Credentials were stored in business systems such as a CRM, support tool or chat, and taken along with the data.",
+      "operatorQuestion": "Do we scan CRM, ticketing and chat systems for secrets, or only code?",
+      "businessQuestion": "Is our customer data also a store of our keys?",
+      "discoveryQuestion": "Have you ever looked for keys in your CRM, tickets or chat?",
+      "controlIds": ["scan_and_revoke_leaked_secrets", "least_privilege_scopes"]
+    },
+    {
+      "id": "ai_provider_key_abused",
+      "label": "Stolen AI service keys were used",
+      "definition": "Keys for AI model providers were stolen and the source states they were misused.",
+      "operatorQuestion": "Do we know every AI provider key in use, its spend limit and who owns it?",
+      "businessQuestion": "Would we find out about a stolen AI key from our bill or from our monitoring?",
+      "discoveryQuestion": "How do you track the AI provider keys your teams create?",
+      "controlIds": [
+        "inventory_credentials_with_owner",
+        "monitor_credential_use",
+        "rotate_after_third_party_breach"
+      ]
+    },
+    {
+      "id": "untrusted_input_runs_code",
+      "label": "Untrusted input ran code",
+      "definition": "A file or data set from outside, such as a dataset or model, ran code on a system that processed it.",
+      "operatorQuestion": "Do systems that process outside files run isolated, without standing credentials?",
+      "businessQuestion": "Does accepting data from users or partners mean running their code?",
+      "discoveryQuestion": "What credentials sit on the machines that process files from outside?",
+      "controlIds": [
+        "isolate_untrusted_workloads",
+        "short_lived_credentials",
+        "least_privilege_scopes"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "inventory_credentials_with_owner",
+      "label": "Inventory credentials with an owner",
+      "definition": "Keep a current list of credentials, where each lives, what it can reach and who owns it."
+    },
+    {
+      "id": "retire_unused_credentials",
+      "label": "Retire unused credentials",
+      "definition": "Revoke credentials when their project or use ends, and on a schedule when no use is seen."
+    },
+    {
+      "id": "rotate_after_third_party_breach",
+      "label": "Rotate after a third-party breach",
+      "definition": "When a vendor or provider is breached, rotate every credential it held or could see, and confirm none were missed."
+    },
+    {
+      "id": "short_lived_credentials",
+      "label": "Short-lived credentials",
+      "definition": "Prefer tokens that expire in minutes or hours over long-lived static keys."
+    },
+    {
+      "id": "least_privilege_scopes",
+      "label": "Least-privilege scopes",
+      "definition": "Give each credential, integration and agent only the access its job needs."
+    },
+    {
+      "id": "scan_and_revoke_leaked_secrets",
+      "label": "Scan, verify and revoke leaked secrets",
+      "definition": "Search code, history and other stores for secrets, check whether they still work, and revoke the live ones."
+    },
+    {
+      "id": "keep_secrets_out_of_logs",
+      "label": "Keep secrets out of logs",
+      "definition": "Mask secrets in CI and application logs and restrict who can read logs."
+    },
+    {
+      "id": "pin_and_review_dependencies",
+      "label": "Pin and review dependencies and CI actions",
+      "definition": "Pin packages and CI actions to reviewed versions or commit hashes, and limit what install scripts can reach."
+    },
+    {
+      "id": "review_agent_addons",
+      "label": "Review AI tool add-ons",
+      "definition": "Approve skills, MCP servers, plugins and extensions before use, and recheck them when they update."
+    },
+    {
+      "id": "managed_agent_settings",
+      "label": "Managed AI tool settings",
+      "definition": "Set AI tool configuration centrally so a repo or user setting can't turn off safeguards or add unapproved tools."
+    },
+    {
+      "id": "keep_secrets_out_of_agent_reach",
+      "label": "Keep secrets out of AI tools' reach",
+      "definition": "Keep keys out of files and folders AI tools can read, and give agents their own scoped credentials."
+    },
+    {
+      "id": "redact_secrets_in_ai_data",
+      "label": "Remove secrets from AI chats and traces",
+      "definition": "Scan and redact credentials in AI chat history, agent traces and session logs, and limit how long they're kept."
+    },
+    {
+      "id": "separate_dev_and_prod_credentials",
+      "label": "Separate dev and prod credentials",
+      "definition": "Make sure test and development credentials can't sign in to production systems."
+    },
+    {
+      "id": "monitor_credential_use",
+      "label": "Monitor credential use",
+      "definition": "Alert on a credential used from a new place, at a new volume or against new systems."
+    },
+    {
+      "id": "isolate_untrusted_workloads",
+      "label": "Isolate untrusted workloads",
+      "definition": "Process outside files and data sets in isolated environments without standing credentials."
+    }
+  ],
+  "impacts": [
+    { "id": "credentials_stolen", "label": "Credentials stolen" },
+    {
+      "id": "customer_data_accessed",
+      "label": "Customer or user data accessed"
+    },
+    {
+      "id": "source_code_accessed",
+      "label": "Source code or repositories accessed"
+    },
+    {
+      "id": "malicious_release_shipped",
+      "label": "Malicious code reached users"
+    },
+    {
+      "id": "customers_told_to_rotate",
+      "label": "Customers told to rotate credentials"
+    },
+    { "id": "ai_service_abused", "label": "AI service keys misused" }
+  ]
+}

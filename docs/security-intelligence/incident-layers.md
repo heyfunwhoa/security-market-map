@@ -27,3 +27,7 @@ Every incident is read in three layers, in this order. A later layer can point a
 - **Persona lenses** read layer 3: a catalog persona's categories plus its reviewed role notes.
 
 The page shows the layers top to bottom in this order, so a reader always sees what is known before anyone's view of it.
+
+## Patterns (proposed)
+
+A pattern layer adds stated timelines and impacts (facts), vendor-neutral failure patterns (placement) and control candidates (perspectives), written once per pattern for operators, business leaders and sellers. See [incident-patterns.md](incident-patterns.md) and the generated [themes](incident-pattern-themes.md).
