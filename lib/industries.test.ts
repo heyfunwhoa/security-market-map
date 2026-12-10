@@ -57,7 +57,8 @@ describe("industry reference layer", () => {
     expect(frameworksForIndustry("insurance").map((fw) => fw.id)).toContain("naic-668");
     const seats = seatsForIndustry("insurance");
     expect(seats[0]).toEqual({ seatId: "ciso", mandated: true });
-    expect(frameworksForIndustry("telecom")).toEqual([]);
+    expect(frameworksForIndustry("telecom").map((fw) => fw.id)).toEqual(["fcc-cpni"]);
+    expect(frameworksForIndustry("legal-professional-services")).toEqual([]);
   });
 
   it("shows every industry on the industries page with framework links", () => {

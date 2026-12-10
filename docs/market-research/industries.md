@@ -15,11 +15,11 @@ To place an account: take its NAICS code and match the longest prefix below (`in
 | Manufacturing | 31-33 | Critical Manufacturing, Chemical, Food and Agriculture | Manufacturing and industrial operations (OT) | ISA/IEC 62443 | — |
 | Defense and aerospace contractors | 3364, 336992, 541715 | Defense Industrial Base | Defense industrial base (CMMC) | CMMC | — |
 | Energy and utilities | 211, 2211, 2212, 486 | Energy, Nuclear Reactors, Materials, and Waste | Energy and utilities (NERC CIP) | NERC CIP, ISA/IEC 62443 | — |
-| Water and wastewater | 2213 | Water and Wastewater Systems | none yet | — | — |
+| Water and wastewater | 2213 | Water and Wastewater Systems | Water and wastewater utilities (AWIA Section 1433) | AWIA 1433 | — |
 | Retail and e-commerce | 44-45 | Commercial Facilities | Retail and e-commerce (PCI DSS) | PCI DSS | — |
 | Software and SaaS | 5132, 518, 5415 | Information Technology | Software / SaaS company; AI-native software company | — | — |
-| Telecommunications | 517 | Communications | none yet | — | — |
-| Transportation and logistics | 48-49 | Transportation Systems | none yet | — | — |
+| Telecommunications | 517 | Communications | Telecommunications carriers (FCC CPNI rules) | FCC CPNI rules | — |
+| Transportation and logistics | 48-49 | Transportation Systems | Pipelines and rail (TSA security directives) | TSA security directives | — |
 | Higher education | 6113 | Government Services and Facilities | Higher education (GLBA Safeguards Rule) | GLBA Safeguards Rule, NIST 800-171 | CISO / VP of security |
 | State and local government | 92 | Government Services and Facilities, Emergency Services | State and local government (CJIS) | CJIS | — |
 | Legal and professional services | 5411, 5412, 5416 | — | none yet | — | — |
@@ -33,14 +33,14 @@ To place an account: take its NAICS code and match the longest prefix below (`in
 - **Manufacturing.** Downtime and safety drive buying more than compliance; plant OT is often run outside IT.
 - **Defense and aerospace contractors.** Contract clauses (DFARS, CMMC) decide what is mandatory; flows down to subcontractors.
 - **Energy and utilities.** NERC CIP for the bulk electric system and TSA directives for pipelines; OT change windows set the pace.
-- **Water and wastewater.** Many small public utilities with thin staff. No ICP segment yet.
+- **Water and wastewater.** Many small public utilities with thin staff; operations often owns OT.
 - **Retail and e-commerce.** PCI DSS is contractual through card brands and acquirers; payment pages and seasonal peaks dominate.
 - **Software and SaaS.** Security is sold to customers as much as bought: SOC 2 reports and questionnaires gate revenue.
-- **Telecommunications.** Carrier networks and customer data are national-security targets. No ICP segment yet.
-- **Transportation and logistics.** TSA security directives cover some rail, aviation and pipeline operators. No ICP segment yet.
+- **Telecommunications.** Carrier networks and customer data are national-security targets; customer-facing identity is regulated.
+- **Transportation and logistics.** TSA security directives cover designated rail and pipeline operators; most logistics firms buy without a sector rule.
 - **Higher education.** Decentralized IT and research data; schools taking federal student aid fall under the GLBA Safeguards Rule.
 - **State and local government.** Procurement cycles and cooperative contracts; CJIS applies wherever criminal justice data flows.
-- **Legal and professional services.** Hold client data under contract and privilege; client audits drive security. No ICP segment yet.
+- **Legal and professional services.** Hold client data under contract and privilege; client audits drive security. No ICP segment yet: the ABA site was offline on 2026-12-10, so Model Rule 1.6(c) is not yet verified.
 
 ## NAICS 2022 sectors
 

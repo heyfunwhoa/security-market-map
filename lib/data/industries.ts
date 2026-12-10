@@ -154,8 +154,8 @@ export const industries: IndustryReference[] = [
     name: "Water and wastewater",
     naicsCodes: ["2213"],
     cisaSectorIds: ["water"],
-    segmentIds: [],
-    note: "Many small public utilities with thin staff. No ICP segment yet.",
+    segmentIds: ["water-awia-1433"],
+    note: "Many small public utilities with thin staff; operations often owns OT.",
     sourceIds: REF,
   },
   {
@@ -183,8 +183,8 @@ export const industries: IndustryReference[] = [
     name: "Telecommunications",
     naicsCodes: ["517"],
     cisaSectorIds: ["communications"],
-    segmentIds: [],
-    note: "Carrier networks and customer data are national-security targets. No ICP segment yet.",
+    segmentIds: ["telecom-cpni"],
+    note: "Carrier networks and customer data are national-security targets; customer-facing identity is regulated.",
     sourceIds: REF,
   },
   {
@@ -192,8 +192,8 @@ export const industries: IndustryReference[] = [
     name: "Transportation and logistics",
     naicsCodes: ["48-49"],
     cisaSectorIds: ["transportation"],
-    segmentIds: [],
-    note: "TSA security directives cover some rail, aviation and pipeline operators. No ICP segment yet.",
+    segmentIds: ["transportation-tsa"],
+    note: "TSA security directives cover designated rail and pipeline operators; most logistics firms buy without a sector rule.",
     sourceIds: REF,
   },
   {
@@ -221,7 +221,7 @@ export const industries: IndustryReference[] = [
     naicsCodes: ["5411", "5412", "5416"],
     cisaSectorIds: [],
     segmentIds: [],
-    note: "Hold client data under contract and privilege; client audits drive security. No ICP segment yet.",
+    note: "Hold client data under contract and privilege; client audits drive security. No ICP segment yet: the ABA site was offline on 2026-12-10, so Model Rule 1.6(c) is not yet verified.",
     sourceIds: REF,
   },
 ];
