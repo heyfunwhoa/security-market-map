@@ -1,0 +1,156 @@
+{
+  "batch": "2026-12-05-cloud-keys-and-mobile-apps",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "Found while sourcing two new lessons for A key's day (Cloud and Stuck). Each claim was checked against the primary write-up; third-party text is paraphrased, not copied. Searched incidents.seed.json and every candidate batch for LLMjacking, Sysdig, Symantec and hard-coded AWS keys in mobile apps: no matches. The Perplexity batch (2026-12-03) also involves stolen credentials used to reach Amazon Bedrock, but no source links it to the 2024 Sysdig campaign, so they stay separate.",
+  "excludedFromIncidents": [
+    "AWS quarantine test by Unit 42 (2026): a controlled test, not an incident",
+    "Cybernews study of hard-coded secrets in 156,000 iOS apps (2025): prevalence research without a specific victim incident"
+  ],
+  "excludedReason": "Research and controlled tests inform the lessons but are not incidents under the framework.",
+  "candidates": [
+    {
+      "incidentId": "incident:sysdig-llmjacking-stolen-cloud-credentials-2024",
+      "title": "LLMjacking: stolen cloud credentials used to reach hosted AI model services",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Sysdig Threat Research Team",
+          "canonicalUrl": "https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-05T23:15:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate mentions LLMjacking or Sysdig. The 2026-12-03 Perplexity candidate also targets Amazon Bedrock with stolen credentials, but in a different year with no stated link.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:sysdig-llmjacking-stolen-cloud-credentials-2024:1",
+          "statement": "Sysdig reported (May 6, 2024) an attack in which stolen cloud credentials were used to target ten cloud-hosted large language model services; it named the technique LLMjacking.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/"
+        },
+        {
+          "id": "claim:sysdig-llmjacking-stolen-cloud-credentials-2024:2",
+          "statement": "Per Sysdig, the credentials came from a system running a vulnerable version of Laravel (CVE-2021-3129).",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/"
+        },
+        {
+          "id": "claim:sysdig-llmjacking-stolen-cloud-credentials-2024:3",
+          "statement": "The attackers tested access with a deliberately invalid InvokeModel request; a validation error rather than an access-denied error showed the credentials could reach the models.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/"
+        },
+        {
+          "id": "claim:sysdig-llmjacking-stolen-cloud-credentials-2024:4",
+          "statement": "Sysdig estimated a worst case of over $46,000 per day in model costs to the victim, assuming quota-limit use of Claude 2.x across several regions.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Unknown: the victim organizations; Sysdig did not name them.",
+        "Estimate, not observed: the $46,000-per-day figure is Sysdig's worst-case calculation, not a measured loss.",
+        "Unknown: who ran the campaign; Sysdig describes resale of access but does not attribute it."
+      ]
+    },
+    {
+      "incidentId": "incident:symantec-mobile-apps-hardcoded-aws-credentials-2022",
+      "title": "Hard-coded AWS credentials in 1,859 mobile apps, including a banking identity SDK",
+      "incidentKind": "supply_chain",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Symantec (Broadcom)",
+          "canonicalUrl": "https://www.security.com/threat-intelligence/mobile-supply-chain-aws",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-05T23:15:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate mentions Symantec or hard-coded AWS credentials in mobile apps.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:symantec-mobile-apps-hardcoded-aws-credentials-2022:1",
+          "statement": "Symantec reported (September 1, 2022) finding 1,859 publicly available Android and iOS apps with hard-coded AWS credentials; 98% were iOS apps.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.security.com/threat-intelligence/mobile-supply-chain-aws"
+        },
+        {
+          "id": "claim:symantec-mobile-apps-hardcoded-aws-credentials-2022:2",
+          "statement": "Per Symantec, 77% of those apps contained valid AWS access tokens allowing access to private AWS cloud services, and close to half had tokens giving access to private files in Amazon S3.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.security.com/threat-intelligence/mobile-supply-chain-aws"
+        },
+        {
+          "id": "claim:symantec-mobile-apps-hardcoded-aws-credentials-2022:3",
+          "statement": "Symantec described a third-party digital identity SDK, used by several iOS banking apps, that contained cloud credentials; it reported over 300,000 biometric fingerprints exposed across five mobile banking apps.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.security.com/threat-intelligence/mobile-supply-chain-aws"
+        },
+        {
+          "id": "claim:symantec-mobile-apps-hardcoded-aws-credentials-2022:4",
+          "statement": "Symantec listed reasons apps embed the keys, including uploading or downloading media files and reading app configuration.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.security.com/threat-intelligence/mobile-supply-chain-aws"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Unknown: the app and SDK vendors; Symantec did not name them.",
+        "Unknown: whether anyone misused the exposed credentials; the report describes exposure, not confirmed abuse.",
+        "Unknown: whether the vendors rotated the keys and shipped fixed app versions."
+      ]
+    }
+  ]
+}
