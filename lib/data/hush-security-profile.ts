@@ -306,6 +306,16 @@ const seeds: SourceSeed[] = [
       "Hush uses a privileged database user to create and remove database users on demand, scoped by a privilege and matched to the workload by attestation criteria; credentials are delivered as an environment variable or volume mount.",
   },
   {
+    id: "src-hush-docs-remediation-wiki",
+    title: "Remediation Wiki — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/remediation-wiki/remediation-wiki-overview",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-09",
+    excerpt:
+      "Each article maps to an issue type Hush detects and gives step-by-step remediation guidance. The SendGrid article has the user create a new key, update configuration, deploy, revoke the exposed key in SendGrid and scrub Git history.",
+  },
+  {
     id: "src-hush-swimlane",
     title: "How Swimlane Went From Hunting Credentials to Eliminating Them",
     url: "https://www.hush.security/case-studies/how-swimlane-went-from-hunting-credentials-to-eliminating-them/",
@@ -709,6 +719,18 @@ const claimSeeds: ClaimSeed[] = [
     checkedAt: CONNECTIONS_CHECK,
     notes:
       "A long-lived privileged credential stays with Hush upstream. Credential lifetime and revocation timing are not stated on the page.",
+  },
+  {
+    id: "claim-hush-remediation-wiki",
+    subjectType: "product",
+    sourceId: "src-hush-docs-remediation-wiki",
+    capabilityId: "cap-secret-remediation",
+    statement:
+      "Hush's Remediation Wiki maps articles to the issue types Hush detects and gives step-by-step remediation guidance; the SendGrid example has the user create a new key, update configuration, deploy, revoke the exposed key in SendGrid and remove it from Git history.",
+    confidence: "medium",
+    checkedAt: "2026-12-09",
+    notes:
+      "Remediation method: guides. Read the overview and the SendGrid article only. Separately, Hush's access connectors can replace some credentials with just-in-time access; that is the optional replace step, not remediation.",
   },
   {
     id: "claim-hush-trust",

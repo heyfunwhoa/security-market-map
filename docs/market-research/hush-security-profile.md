@@ -126,6 +126,8 @@ What each integration reads (secret values, metadata only, identities, or ticket
 | Code platforms     | GitHub, GitLab                                                                                           |
 | SaaS and APIs      | Salesforce, Datadog, Twilio, SendGrid, Apigee                                                            |
 
+**Remediation.** For exposed credentials Hush links each finding to a Remediation Wiki article with step-by-step guidance; in the SendGrid example the user creates a new key, deploys it, revokes the old one in SendGrid and scrubs Git history. That places Hush at "guides" for remediation. Its access connectors are the separate, optional replace step. [S37]
+
 "Secretless" is per hop. The PostgreSQL connector keeps a privileged admin credential with Hush, and the Gemini connector can authenticate upstream with a service account key instead of federation. [S6] [S36] Hush's access model also lists static credential providers alongside dynamic ones. [S35] For each target, record which upstream credential Hush holds, credential lifetime and revocation behavior.
 
 ### What the current product pages add
@@ -200,6 +202,7 @@ Each source is primary, originally published by the named vendor, and checked on
 | S34 | [GitHub Integration, What This Integration Does and Permission Model](https://docs.hush.security/knowledgebase/docs/connections/integrations/github-integration)                              | Hush technical documentation        | Unknown                | Secret detection scope and read-only permissions; navigation lists the 26 integrations         |
 | S35 | [Access, Overview](https://docs.hush.security/knowledgebase/docs/access/access-overview)                                                                                                      | Hush technical documentation        | Unknown                | Universal Access Management model and static and dynamic credential providers                  |
 | S36 | [PostgreSQL Connector, Overview and Delivery Method](https://docs.hush.security/knowledgebase/docs/access/connectors/postgresql-connector)                                                    | Hush technical documentation        | Unknown                | Dynamic database users, privileged admin user and delivery; navigation lists the 26 connectors |
+| S37 | [Remediation Wiki overview and SendGrid article](https://docs.hush.security/knowledgebase/docs/remediation-wiki/remediation-wiki-overview)                                                    | Hush technical documentation        | Unknown                | Remediation method: step-by-step guidance per issue type                                       |
 
 **2026-12-08 refresh.** The homepage now leads with "IAM for AI agents and every non-human identity they run on" and keeps the three layers. No releases were published after the AIdP announcement. The Series A release moved from `/resources/` to `/news/`; S3 now points to the new URL. Several releases show one date on the news index and another in the dateline (Feb 22/24, Jul 24/28, Sep 16/17, Nov 30 and 1/12/2026); the catalog uses the dateline and notes the difference. The news index also lists selection for the 2026 CrowdStrike, AWS and NVIDIA startup accelerator (January 2026); only its summary was read, so it is not cited.
 

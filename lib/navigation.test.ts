@@ -9,7 +9,7 @@ const PAGES_BEFORE_REGROUP = [
 
 describe("site menu", () => {
   it("is grouped by what a visitor is trying to do", () => {
-    expect(NAV_GROUP_TITLES).toEqual(["Explore the market", "Learn", "Prepare a conversation", "News", "About this map"]);
+    expect(NAV_GROUP_TITLES).toEqual(["Map", "Prep", "What's new", "Learn", "About"]);
   });
 
   it("keeps every previous destination and lists the category, standards and Saved pages once", () => {
@@ -17,14 +17,14 @@ describe("site menu", () => {
     expect(new Set(NAV_HREFS).size).toBe(NAV_HREFS.length);
   });
 
-  it("orders Explore the market from broad to specific", () => {
+  it("orders Map from broad to specific", () => {
     expect(DESKTOP_DROPDOWNS[0].links.map((link) => link.href)).toEqual(["/domains", "/use-cases", "/categories", "/landscape", "/compare"]);
   });
 
-  it("shows four desktop dropdowns, News holding Incidents and Deals, and site pages in the footer", () => {
+  it("shows four desktop dropdowns in job order, What's new holding Incidents and Deals, and site pages in the footer", () => {
     expect(HEADER_LINKS).toEqual([]);
-    expect(DESKTOP_DROPDOWNS.map((group) => group.title)).toEqual(["Explore the market", "Learn", "Prepare a conversation", "News"]);
-    expect(DESKTOP_DROPDOWNS[3].links.map((link) => link.href)).toEqual(["/incidents", "/deals"]);
+    expect(DESKTOP_DROPDOWNS.map((group) => group.title)).toEqual(["Map", "Prep", "What's new", "Learn"]);
+    expect(DESKTOP_DROPDOWNS[2].links.map((link) => link.href)).toEqual(["/incidents", "/deals"]);
     const dropdownHrefs = DESKTOP_DROPDOWNS.flatMap((group) => group.links.map((link) => link.href));
     expect(FOOTER_LINKS.map((link) => link.href)).toEqual(["/methodology", "/sources", "/about"]);
     // Every page is still reachable on desktop: dropdowns, the direct link, or the footer.

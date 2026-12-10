@@ -40,7 +40,7 @@ export const capabilities: Capability[] = [
     id: "cap-credential-custody",
     slug: "credential-custody",
     name: "Credential custody",
-    description: "A standing secret is stored, checked out, and rotated by a vault or PAM product.",
+    description: "A standing secret is stored and checked out from a vault or PAM product. Rotation is tracked separately as secret rotation.",
     categoryId: "pam",
   },
   {
@@ -63,6 +63,20 @@ export const capabilities: Capability[] = [
     name: "Secret validity check",
     description: "Checking with the issuer whether a discovered credential still works.",
     categoryId: "secrets-detection",
+  },
+  {
+    id: "cap-secret-remediation",
+    slug: "secret-remediation",
+    name: "Secret remediation",
+    description: "Closing an exposed credential after it is found. Tools differ by method: some guide a person through the fix, some revoke the credential, and some rotate it end to end.",
+    categoryId: "secrets-detection",
+  },
+  {
+    id: "cap-secret-rotation",
+    slug: "secret-rotation",
+    name: "Secret rotation",
+    description: "A standing credential is replaced with a new one on a schedule or on demand, its users are moved over, and the old one is revoked.",
+    categoryId: "secrets-management",
   },
   {
     id: "cap-dynamic-secrets",
