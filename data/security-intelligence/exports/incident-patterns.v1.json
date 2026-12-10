@@ -181,7 +181,7 @@
         "axis": "method",
         "id": "ai_agent_attacker",
         "label": "An attacker used an AI agent",
-        "definition": "The source says a threat actor used an autonomous AI agent or agentic framework to carry out attacker steps.",
+        "definition": "The source says a threat actor used an AI agent, agentic framework or automated AI tooling to carry out attacker steps.",
         "controlIds": [
           "scan_and_revoke_leaked_secrets",
           "short_lived_credentials",
@@ -595,6 +595,207 @@
   },
   "incidents": [
     {
+      "incidentId": "incident:doordash-ai-tools-user-data-2026",
+      "title": "DoorDash: attackers using automated AI tools reached user contact information",
+      "disclosedOn": "2026-12-03",
+      "status": "proposed",
+      "patternIds": [
+        "exploited_vulnerability",
+        "ai_agent_attacker",
+        "customer_data"
+      ],
+      "controlIds": [
+        "least_privilege_scopes",
+        "monitor_credential_use",
+        "restrict_exposed_services",
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "ID.AM",
+        "PR.AA",
+        "PR.IR",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "cloud-detection",
+        "ctem",
+        "external-attack-surface",
+        "it-vulnerability-management",
+        "itdr",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "sspm",
+        "wim"
+      ],
+      "timeline": [
+        {
+          "event": "detected",
+          "on": "2026-11",
+          "sourceId": "source:doordash-nov-2026-security-incident"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read DoorDash's notice and checked the AI-tools statement, data affected, data not affected and response.",
+        "limitations": "The notice gives no date beyond November and no entry-point detail beyond 'the vulnerability'."
+      },
+      "rationale": "DoorDash says unauthorized actors used automated AI tools to gain access to user information, mostly contact details, and that it closed the vulnerability and patched the affected systems.",
+      "doesNotImply": "What the AI tools were, how many users were affected, or who the actors are; DoorDash says it doesn't know.",
+      "sources": [
+        {
+          "id": "source:doordash-nov-2026-security-incident",
+          "publisher": "DoorDash",
+          "type": "company_incident_report",
+          "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+          "publishedOn": null,
+          "lastReviewedOn": "2026-12-06",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:lifestance-vendor-data-access-2026",
+      "title": "LifeStance Health: incident at a third-party vendor exposes LifeStance data held on the vendor's systems",
+      "disclosedOn": "2026-12-03",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access"
+      ],
+      "controlIds": [
+        "inventory_credentials_with_owner",
+        "least_privilege_scopes",
+        "monitor_credential_use",
+        "rotate_after_third_party_breach"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "GV.SC",
+        "ID.AM",
+        "PR.AA",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-management",
+        "security-asset-management",
+        "sspm",
+        "third-party-risk"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "moderate",
+        "method": "Read LifeStance's 3 December 2026 release (PR Newswire copy).",
+        "limitations": "Single short release; LifeStance's own update page was not loaded."
+      },
+      "rationale": "LifeStance says one of its third-party vendors had a cybersecurity incident that resulted in unauthorized access to certain LifeStance data held on the vendor's systems.",
+      "doesNotImply": "Which vendor or what data; the release names neither.",
+      "sources": [
+        {
+          "id": "source:lifestance-cybersecurity-incident-statement-2026",
+          "publisher": "LifeStance Health (PR Newswire release, via Benzinga)",
+          "type": "company_incident_report",
+          "url": "https://www.benzinga.com/pressreleases/26/12/n63828199/lifestance-health-group-statement-cybersecurity-incident",
+          "publishedOn": "2026-12-03",
+          "lastReviewedOn": "2026-12-06",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:m365-device-code-phishing-rogue-devices-2026",
+      "title": "Device-code phishing campaign registers rogue Entra ID devices in hundreds of Microsoft 365 tenants",
+      "disclosedOn": "2026-12-03",
+      "status": "proposed",
+      "patternIds": [
+        "phishing_or_social_engineering",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "managed_agent_settings",
+        "monitor_credential_use",
+        "phishing_resistant_auth"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "PR.AA",
+        "PR.PS"
+      ],
+      "categoryIds": [
+        "agentic-runtime",
+        "ai-coding-assistant-security",
+        "cloud-detection",
+        "endpoint-control",
+        "itdr",
+        "nhi",
+        "seid",
+        "workforce-identity"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Huntress's post and checked the counts, the ROADtools default build, the device naming and the token persistence.",
+        "limitations": "Counts are Huntress partner tenants only. Huntress tracks two other clusters that may or may not be related."
+      },
+      "rationale": "Huntress says device-code phishing let the attacker steal session tokens and register its own devices in victims' Microsoft 365 tenants, observing 468 registrations across 326 identities in 305 organizations in November 2026; the registered devices get tokens that survive a password reset.",
+      "doesNotImply": "That one actor is behind every registration, or which organizations were affected.",
+      "sources": [
+        {
+          "id": "source:huntress-device-code-phishing-m365-2026",
+          "publisher": "Huntress",
+          "type": "security_research",
+          "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+          "publishedOn": null,
+          "lastReviewedOn": "2026-12-06",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
       "incidentId": "incident:perplexity-autonomous-ai-credential-hunt-2026",
       "title": "Autonomous AI agent probed Perplexity for cloud credentials and breached two other companies in a hunt for Amazon Bedrock access",
       "disclosedOn": "2026-12-02",
@@ -660,6 +861,273 @@
           "type": "company_incident_report",
           "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
           "publishedOn": "2026-12-02",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:softwareok-tampered-installers-2026",
+      "title": "SoftwareOK: Q-Dir and DesktopOK installers on the official download and update channel carried a Python RAT",
+      "disclosedOn": "2026-12-02",
+      "status": "proposed",
+      "patternIds": [
+        "tampered_installer_or_update",
+        "malicious_release_published"
+      ],
+      "controlIds": [
+        "pin_and_review_dependencies",
+        "verify_software_integrity"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "PR.PS"
+      ],
+      "categoryIds": [
+        "malware-analysis",
+        "sca",
+        "software-supply-chain"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Microsoft Threat Intelligence's post (2 December 2026) and checked the tampered channel, the payload and the attribution statement.",
+        "limitations": "Microsoft saw the trojan searching for AI and machine-learning software; that is discovery, not stated data theft."
+      },
+      "rationale": "Microsoft says installers and updaters for two SoftwareOK utilities on the vendor's official download and update channel were tampered with to install a Python remote access trojan while still launching the real application.",
+      "doesNotImply": "How the upstream packages were modified (Microsoft says it is unconfirmed), who did it, or how many users installed it.",
+      "sources": [
+        {
+          "id": "source:microsoft-softwareok-attack-chain-2026",
+          "publisher": "Microsoft Threat Intelligence",
+          "type": "security_research",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+          "publishedOn": "2026-12-02",
+          "lastReviewedOn": "2026-12-06",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:cyberstrikeai-isp-linux-intrusion-2026",
+      "title": "AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console",
+      "disclosedOn": "2026-12-01",
+      "status": "proposed",
+      "patternIds": [
+        "exploited_vulnerability",
+        "ai_agent_attacker",
+        "secret_hunting",
+        "customer_data",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "least_privilege_scopes",
+        "monitor_credential_use",
+        "restrict_exposed_services",
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "ID.AM",
+        "PR.AA",
+        "PR.IR",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "cloud-detection",
+        "ctem",
+        "external-attack-surface",
+        "it-vulnerability-management",
+        "itdr",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "sspm",
+        "wim"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Microsoft Threat Intelligence's post (1 December 2026) and checked the entry, timing, CyberStrikeAI link and the autonomy caveat.",
+        "limitations": "Microsoft maps initial access to exploiting a public-facing application. Seven more intrusions share patterns."
+      },
+      "rationale": "Microsoft says an intrusion at an internet service provider gained command execution through a custom PHP application, recovered database access material and queried subscriber records about seven minutes after the first recovered command, with activity consistent with AI-assisted orchestration linked to CyberStrikeAI infrastructure.",
+      "doesNotImply": "Full autonomy: Microsoft says AI assisted portions of the operation but the evidence doesn't establish complete autonomy. Victims are unnamed.",
+      "sources": [
+        {
+          "id": "source:microsoft-cyberstrikeai-linux-intrusion-2026",
+          "publisher": "Microsoft Threat Intelligence",
+          "type": "security_research",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "publishedOn": "2026-12-01",
+          "lastReviewedOn": "2026-12-06",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:ai-agents-payment-processor-card-theft-2026",
+      "title": "SOCRadar: exposed attacker server indicates AI agents breached three payment processors and took card data",
+      "disclosedOn": "2026-11-30",
+      "status": "proposed",
+      "patternIds": [
+        "ai_agent_attacker",
+        "payment_card_data"
+      ],
+      "controlIds": [
+        "monitor_credential_use",
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "PR.AA",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "wim"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-11-17",
+          "sourceId": "source:socradar-ai-agents-payment-processors-2026"
+        },
+        {
+          "event": "attacker_activity_end",
+          "on": "2026-11-25",
+          "sourceId": "source:socradar-ai-agents-payment-processors-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": 8,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "moderate",
+        "method": "Read SOCRadar's post (30 November 2026) and checked the dates, tools, counts and confidence statement.",
+        "limitations": "Dates bound the Strix assessments, not necessarily the card theft. 737,793 card numbers passed structural validation; 184,965 had CVVs."
+      },
+      "rationale": "SOCRadar says an exposed attacker server showed a financially motivated actor running the Strix autonomous pentesting agent across 26 affiliate and payment providers, and assesses with medium confidence that Cairn framework agents compromised three payment processors and exfiltrated card data.",
+      "doesNotImply": "That the victims have confirmed it; they are unnamed and the compromise is SOCRadar's medium-confidence assessment from the attacker's files.",
+      "sources": [
+        {
+          "id": "source:socradar-ai-agents-payment-processors-2026",
+          "publisher": "SOCRadar Threat Research Unit",
+          "type": "security_research",
+          "url": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/",
+          "publishedOn": "2026-11-30",
+          "lastReviewedOn": "2026-12-06",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:easydns-aws-account-login-customer-keys-2026",
+      "title": "Unauthorized login to easyDNS's AWS account exposed customer data, and stored customer AWS keys were used",
+      "disclosedOn": "2026-11-27",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access",
+        "credentials_secrets",
+        "customer_data"
+      ],
+      "controlIds": [
+        "inventory_credentials_with_owner",
+        "least_privilege_scopes",
+        "monitor_credential_use",
+        "rotate_after_third_party_breach"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "GV.SC",
+        "ID.AM",
+        "PR.AA",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-management",
+        "security-asset-management",
+        "sspm",
+        "third-party-risk"
+      ],
+      "timeline": [
+        {
+          "event": "detected",
+          "on": "2026-11-26",
+          "sourceId": "source:easydns-nov-2026-data-breach"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read easyDNS's post (27 November 2026, updated 30 November) and checked the login, stored keys, data exposed and data not exposed.",
+        "limitations": "No card numbers were obtained; billing data was last four digits and expiry. Count of keys used isn't stated."
+      },
+      "rationale": "easyDNS says it found an unauthorized login to its AWS account and reports of unauthorized use of customers' stored bring-your-own AWS keys, and that the breach also exposed customer contact details, limited billing data and unsalted easyMail password hashes.",
+      "doesNotImply": "How the AWS account login was obtained; easyDNS says its post-mortem continues.",
+      "sources": [
+        {
+          "id": "source:easydns-nov-2026-data-breach",
+          "publisher": "easyDNS",
+          "type": "company_incident_report",
+          "url": "https://easydns.com/blog/2026/11/27/easydns-data-breach/",
+          "publishedOn": "2026-11-27",
           "lastReviewedOn": "2026-12-05",
           "cadence": "event_driven",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
@@ -736,6 +1204,422 @@
       ]
     },
     {
+      "incidentId": "incident:1password-employee-github-account-backend-2026",
+      "title": "Attacker used a hijacked 1Password employee GitHub account to reach source code, CI/CD and customer account records",
+      "disclosedOn": "2026-11-25",
+      "status": "proposed",
+      "patternIds": [
+        "stolen_credential_used",
+        "customer_data",
+        "source_code",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "monitor_credential_use",
+        "phishing_resistant_auth",
+        "short_lived_credentials"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "PR.AA"
+      ],
+      "categoryIds": [
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-management",
+        "seid",
+        "wim",
+        "workforce-identity"
+      ],
+      "timeline": [
+        {
+          "event": "detected",
+          "on": "2026-11-19",
+          "sourceId": "source:1password-nov-2026-security-incident"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read 1Password's post (25 November 2026, with updates) and checked the account, data taken, CI/CD access and response.",
+        "limitations": "The invitation and recovery tokens need SSO or an emailed code to work. Number of customers affected isn't stated."
+      },
+      "rationale": "1Password says an attacker used an employee's corporate GitHub account, revoking what it calls the stolen token, to access source code and push code to backend services that downloaded administrative records for some customers, and reached its CI/CD system, which holds infrastructure secrets.",
+      "doesNotImply": "That vaults or vault contents were reached; 1Password says they weren't. How the token was stolen awaits a root cause analysis.",
+      "sources": [
+        {
+          "id": "source:1password-nov-2026-security-incident",
+          "publisher": "1Password",
+          "type": "company_incident_report",
+          "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+          "publishedOn": "2026-11-25",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:todoist-vcs-credential-ci-workflow-production-2026",
+      "title": "Stolen version-control credential let an attacker edit Todoist CI workflows, take over an employee account and reach production",
+      "disclosedOn": "2026-11-24",
+      "status": "proposed",
+      "patternIds": [
+        "stolen_credential_used",
+        "secret_hunting",
+        "customer_data",
+        "credentials_secrets",
+        "source_code",
+        "email_or_messages"
+      ],
+      "controlIds": [
+        "least_privilege_scopes",
+        "monitor_credential_use",
+        "phishing_resistant_auth",
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "PR.AA",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "seid",
+        "sspm",
+        "wim",
+        "workforce-identity"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-11-22",
+          "sourceId": "source:todoist-nov-2026-security-incident"
+        },
+        {
+          "event": "detected",
+          "on": "2026-11-23",
+          "sourceId": "source:todoist-nov-2026-security-incident"
+        },
+        {
+          "event": "contained",
+          "on": "2026-11-23",
+          "sourceId": "source:todoist-nov-2026-security-incident"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": 1,
+        "daysToContain": 1,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Doist's post (24 November 2026, with updates) and checked the timeline, data groups, credential searches and response.",
+        "limitations": "'Contained' is the removal of attacker accounts and access keys on 23 November (17:10 to 17:42 UTC); token revocations continued to 25 November."
+      },
+      "rationale": "Doist says an attacker used a stolen version-control credential to change automated workflows and collect more credentials, used one to take over an employee's access and reach production, then downloaded account records, queried for API tokens, searched customer content for credentials and read connected Outlook mailboxes.",
+      "doesNotImply": "How the first credential was stolen; Doist's leading theory, a compromised employee device, is unconfirmed.",
+      "sources": [
+        {
+          "id": "source:todoist-nov-2026-security-incident",
+          "publisher": "Doist (Todoist)",
+          "type": "company_incident_report",
+          "url": "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU",
+          "publishedOn": "2026-11-24",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:openrouter-inference-provider-prompt-leaks-2026",
+      "title": "OpenRouter off-boards three inference providers after researchers report data compromised or data policies not upheld",
+      "disclosedOn": "2026-11-22",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access",
+        "ai_chat_or_trace_data"
+      ],
+      "controlIds": [
+        "inventory_credentials_with_owner",
+        "least_privilege_scopes",
+        "monitor_credential_use",
+        "redact_secrets_in_ai_data",
+        "rotate_after_third_party_breach"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "GV.SC",
+        "ID.AM",
+        "PR.AA",
+        "PR.DS",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ai-data-security",
+        "ciem",
+        "cloud-detection",
+        "dlp",
+        "itdr",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "security-asset-management",
+        "sspm",
+        "third-party-risk"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "moderate",
+        "method": "Read OpenRouter's post (22 November 2026) and checked the off-boarding, endpoint removals and provider list.",
+        "limitations": "The providers' own posts and the Dragos report weren't read in this pass."
+      },
+      "rationale": "OpenRouter says researchers found that certain inference providers had data compromised or weren't upholding their data policies; it off-boarded three providers, removed 125 endpoints from zero-data-retention eligibility and notified potentially affected customers.",
+      "doesNotImply": "A breach of OpenRouter itself (it says there wasn't one), or which providers leaked what.",
+      "sources": [
+        {
+          "id": "source:openrouter-inference-provider-data-incidents-2026",
+          "publisher": "OpenRouter",
+          "type": "company_incident_report",
+          "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+          "publishedOn": "2026-11-22",
+          "lastReviewedOn": "2026-12-06",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:cleverbridge-payment-card-data-2026",
+      "title": "Cleverbridge: third party copied personal data, including some payment card data, from its e-commerce platform",
+      "disclosedOn": "2026-11-20",
+      "status": "proposed",
+      "patternIds": [
+        "payment_card_data",
+        "customer_data"
+      ],
+      "controlIds": [],
+      "csfCategoryIds": [],
+      "categoryIds": [],
+      "timeline": [
+        {
+          "event": "detected",
+          "on": "2026-11-04",
+          "sourceId": "source:cleverbridge-incident-update-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Cleverbridge's incident update and checked the dates, data and ransomware statement.",
+        "limitations": "No entry point is stated, so no 'how it got in' pattern is tagged."
+      },
+      "rationale": "Cleverbridge says it detected unauthorized activity on its platform on 4 November 2026 and later found a third party had copied a limited amount of personal data, including a small amount of payment card data, in a minority of cases with CVVs.",
+      "doesNotImply": "How the attacker got in or how many cardholders were affected; neither is stated.",
+      "sources": [
+        {
+          "id": "source:cleverbridge-incident-update-2026",
+          "publisher": "Cleverbridge",
+          "type": "company_incident_report",
+          "url": "https://grow.cleverbridge.com/incident-update",
+          "publishedOn": null,
+          "lastReviewedOn": "2026-12-06",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:microsoft-agent-framework-pypi-2026",
+      "title": "Microsoft agent-framework PyPI releases 1.26.1 and 1.26.2 shipped a cloud and CI credential stealer",
+      "disclosedOn": "2026-11-18",
+      "status": "proposed",
+      "patternIds": [
+        "malicious_dependency_or_ci",
+        "malicious_release_published"
+      ],
+      "controlIds": [
+        "least_privilege_scopes",
+        "pin_and_review_dependencies",
+        "short_lived_credentials",
+        "verify_software_integrity"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "PR.AA",
+        "PR.PS"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "malware-analysis",
+        "nhi",
+        "sca",
+        "secrets-management",
+        "software-supply-chain",
+        "sspm",
+        "wim"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-11-17",
+          "sourceId": "source:stepsecurity-agent-framework-pypi-2026"
+        },
+        {
+          "event": "contained",
+          "on": "2026-11-17",
+          "sourceId": "source:stepsecurity-agent-framework-pypi-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": 0,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read StepSecurity's post (18 November 2026) and checked the versions, timings, payload and unknowns.",
+        "limitations": "The second version was uploaded 2 minutes 23 seconds after the first was quarantined. A new maintainer account was added that day; its role isn't established."
+      },
+      "rationale": "StepSecurity says two malicious versions of Microsoft's agent-framework package were uploaded to PyPI on 17 November 2026 with a startup hook that harvests cloud and CI/CD credentials and tries to mint identity tokens; PyPI quarantined each within about 31 and 8 minutes.",
+      "doesNotImply": "How the attacker got publishing access, or that any token was actually issued or used.",
+      "sources": [
+        {
+          "id": "source:stepsecurity-agent-framework-pypi-2026",
+          "publisher": "StepSecurity",
+          "type": "security_research",
+          "url": "https://www.stepsecurity.io/blog/microsoft-agent-framework-pypi-package-compromised",
+          "publishedOn": "2026-11-18",
+          "lastReviewedOn": "2026-11-26",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:wellington-it-credit-unions-2026",
+      "title": "Wellington IT: incident exposes payee details from credit union mobile banking apps",
+      "disclosedOn": "2026-11-17",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access",
+        "exploited_vulnerability",
+        "customer_data"
+      ],
+      "controlIds": [
+        "inventory_credentials_with_owner",
+        "least_privilege_scopes",
+        "monitor_credential_use",
+        "restrict_exposed_services",
+        "rotate_after_third_party_breach"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "GV.SC",
+        "ID.AM",
+        "PR.AA",
+        "PR.IR",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "cloud-detection",
+        "ctem",
+        "external-attack-surface",
+        "it-vulnerability-management",
+        "itdr",
+        "nhi",
+        "secrets-management",
+        "security-asset-management",
+        "sspm",
+        "third-party-risk"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "moderate",
+        "method": "Read the Department of Finance statement of 19 November 2026 and checked the vulnerability, scope and fraud statements.",
+        "limitations": "Government statements relay what Wellington IT said; counts and dates aren't given. The 17 November statement was not reread."
+      },
+      "rationale": "Ireland's Department of Finance says Wellington IT, which runs mobile banking apps for credit unions, told the minister the vulnerability had been identified and closed, and that the incident is understood to involve payee details of app users.",
+      "doesNotImply": "That members' funds were accessed or defrauded; the statement says there's no evidence of either.",
+      "sources": [
+        {
+          "id": "source:ireland-dof-wellington-it-statement-2026",
+          "publisher": "Department of Finance (Ireland)",
+          "type": "government_alert",
+          "url": "https://www.gov.ie/en/department-of-finance/press-releases/statement-from-minister-of-state-robert-troy-following-meeting-with-wellington-it/",
+          "publishedOn": "2026-11-19",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
       "incidentId": "incident:midnight-neptune-claude-code-settings-2026",
       "title": "Suspected DPRK cluster backdoors crypto firms by editing Claude Code settings in internal repositories",
       "disclosedOn": "2026-11-16",
@@ -786,6 +1670,91 @@
           "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
           "publishedOn": "2026-11-16",
           "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:cl-sta-1238-cairn-ai-intrusions-2026",
+      "title": "AI-driven intrusion campaign using a forked Cairn pentest framework",
+      "disclosedOn": "2026-11-12",
+      "status": "proposed",
+      "patternIds": [
+        "exploited_vulnerability",
+        "exposed_service_or_default_credentials",
+        "ai_agent_attacker",
+        "credentials_secrets",
+        "customer_data"
+      ],
+      "controlIds": [
+        "inventory_credentials_with_owner",
+        "least_privilege_scopes",
+        "monitor_credential_use",
+        "restrict_exposed_services",
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "ID.AM",
+        "PR.AA",
+        "PR.IR",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "cloud-detection",
+        "ctem",
+        "external-attack-surface",
+        "it-vulnerability-management",
+        "itdr",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "security-asset-management",
+        "sspm",
+        "wim"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-08",
+          "sourceId": "source:unit42-cairn-ai-intrusions-2026"
+        },
+        {
+          "event": "attacker_activity_end",
+          "on": "2026-09",
+          "sourceId": "source:unit42-cairn-ai-intrusions-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Unit 42's post and checked dates, counts, models, outcomes and the vulnerability types.",
+        "limitations": "Unit 42 says the AI raised volume and coverage, not complexity; the weaknesses exploited were known."
+      },
+      "rationale": "Unit 42 says attackers used the open-source Cairn AI penetration-testing framework with Zhipu GLM and DeepSeek models to run 25 operations against at least 19 organizations, gaining access or data at 10, through known weaknesses such as authentication bypasses and weak or default credentials.",
+      "doesNotImply": "Who the victims are, or the China-nexus attribution as fact; Unit 42 holds it with moderate confidence.",
+      "sources": [
+        {
+          "id": "source:unit42-cairn-ai-intrusions-2026",
+          "publisher": "Palo Alto Networks Unit 42",
+          "type": "security_research",
+          "url": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/",
+          "publishedOn": "2026-11-12",
+          "lastReviewedOn": "2026-11-17",
           "cadence": "event_driven",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
