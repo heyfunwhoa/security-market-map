@@ -54,6 +54,7 @@ The risk register, control tests, and audit evidence. GRC platforms track whethe
 - "Security doesn't move revenue." — hypothesis
 - "The board needs a simple answer, not more detail." — hypothesis
 - "Audit won't accept a vendor's report as evidence." — hypothesis
+- "We can't rely on a tool's report without testing it." — hypothesis
 
 ## Triggers
 

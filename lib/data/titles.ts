@@ -154,6 +154,10 @@ export const acronymGlossary: AcronymEntry[] = [
   { acronym: "FP&A", expansion: "Financial planning and analysis", seatIds: ["cfo"] },
   { acronym: "HRIS", expansion: "Human resources information system", seatIds: ["hr-people", "iga-owner"] },
   { acronym: "CAE", expansion: "Chief Audit Executive", seatIds: ["internal-audit"] },
+  { acronym: "COO", expansion: "Chief Operating Officer", seatIds: ["coo-operations"] },
+  { acronym: "QSA", expansion: "Qualified Security Assessor (PCI)", seatIds: ["external-auditor"] },
+  { acronym: "CPA", expansion: "Certified Public Accountant", seatIds: ["external-auditor", "cfo"], caution: "Also common in finance teams" },
+  { acronym: "VAR", expansion: "Value-added reseller", seatIds: ["channel-partner"] },
   { acronym: "CRO", expansion: "Chief Risk Officer", seatIds: ["enterprise-risk", "revenue-leader"], caution: "Also Chief Revenue Officer (revenue-leader); confirm which" },
   { acronym: "ERM", expansion: "Enterprise risk management", seatIds: ["enterprise-risk"] },
   { acronym: "CDO", expansion: "Chief Data Officer", seatIds: ["chief-data-officer"], caution: "Also Chief Digital Officer, which maps closer to cio" },
@@ -230,6 +234,11 @@ export const titleForms: Record<string, TitleForm> = {
   "finance-ops": { stems: ["Accounts Payable", "Treasury", "Finance Operations", "Controller"], icNouns: ["Specialist", "Analyst", "Clerk"], levels: allBelowC },
   "marketing-leader": { stems: ["Marketing", "Marketing Operations", "Growth", "Demand Generation"], icNouns: [], levels: ["manager", "director", "vp", "c-level"] },
   communications: { stems: ["Communications", "Corporate Communications", "Public Relations", "PR"], icNouns: ["Specialist", "Manager"], levels: allBelowC },
+  "coo-operations": { stems: ["Plant Operations", "Manufacturing Operations", "Manufacturing", "Supply Chain", "Business Operations"], icNouns: ["Manager"], levels: ["manager", "director", "vp", "c-level"] },
+  "external-auditor": { stems: ["External Audit", "IT Assurance", "Attestation", "SOC 2 Assurance"], icNouns: ["Auditor", "Associate"], levels: allBelowC },
+  "cyber-insurance": { stems: ["Cyber Insurance", "Cyber Underwriting", "Cyber Risk Insurance"], icNouns: ["Underwriter", "Broker"], levels: allBelowC },
+  "breach-counsel": { stems: ["Data Breach", "Breach Response", "Privacy and Data Security"], icNouns: ["Attorney", "Counsel", "Associate"], levels: allBelowC },
+  "channel-partner": { stems: ["Reseller", "Solutions Provider", "Channel Sales"], icNouns: ["Account Manager", "Representative"], levels: allBelowC },
   "hr-people": { stems: ["People Operations", "People", "Human Resources", "HR", "HRIS"], icNouns: ["Specialist", "Partner", "Analyst"], levels: [...allBelowC, "c-level"] },
 };
 

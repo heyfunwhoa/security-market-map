@@ -34,6 +34,7 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | IRM | Insider risk management | Also integrated risk management (GRC) |
 | VM | Vulnerability management | Also virtual machine |
 | NOC | Network operations center | Network uptime, not the security operations center (SOC) |
+| CPA | Certified Public Accountant | Also common in finance teams |
 | CRO | Chief Risk Officer | Also Chief Revenue Officer (revenue-leader); confirm which |
 | CDO | Chief Data Officer | Also Chief Digital Officer, which maps closer to cio |
 | CMO | Chief Marketing Officer | In healthcare, also Chief Medical Officer |
@@ -102,11 +103,11 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
-| `cfo` CFO / finance | CFO, FP&A | **IC:** Finance Analyst; FP&A Analyst<br>**Sr IC:** Senior Finance Analyst; Lead Finance Analyst<br>**Mgr:** Finance Manager; FP&A Manager<br>**Dir:** Director of Finance; Head of Finance<br>**VP:** VP of Finance<br>**C:** CFO; Chief Financial Officer | Security spend rising without clear ROI (Socket)<br>Security budgets are mostly flat; under half grew in 2026 (TechTarget)<br>Budget pressure on security teams has leveled off but not reversed (ISC2) |
+| `cfo` CFO / finance | CFO, FP&A, CPA | **IC:** Finance Analyst; FP&A Analyst<br>**Sr IC:** Senior Finance Analyst; Lead Finance Analyst<br>**Mgr:** Finance Manager; FP&A Manager<br>**Dir:** Director of Finance; Head of Finance<br>**VP:** VP of Finance<br>**C:** CFO; Chief Financial Officer | Security spend rising without clear ROI (Socket)<br>Security budgets are mostly flat; under half grew in 2026 (TechTarget)<br>Budget pressure on security teams has leveled off but not reversed (ISC2) |
 | `procurement` Procurement / vendor management | — | **IC:** Procurement Specialist; Sourcing Specialist<br>**Sr IC:** Senior Procurement Specialist; Lead Procurement Specialist<br>**Mgr:** Procurement Manager; Sourcing Manager<br>**Dir:** Director of Procurement; Head of Procurement<br>**VP:** VP of Procurement | Third parties are involved in a growing share of breaches, so vendor reviews carry more weight (Verizon)<br>Vendor security reviews delay purchases (Whistic)<br>Overlapping vendors and renewals |
 | `finance-ops` Finance operations / accounts payable and treasury | AP | **IC:** Accounts Payable Specialist; Treasury Specialist<br>**Sr IC:** Senior Accounts Payable Specialist; Lead Accounts Payable Specialist<br>**Mgr:** Accounts Payable Manager; Treasury Manager<br>**Dir:** Director of Accounts Payable; Head of Accounts Payable<br>**VP:** VP of Accounts Payable | Business email compromise cost U.S. victims about $3 billion in 2025, mostly through wire transfers (Federal Bureau of Investigation)<br>Vendor bank-change requests are hard to verify at volume<br>Deepfaked voice or video of an executive asking for an urgent payment |
 
-## Executive & board (9)
+## Executive & board (10)
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
@@ -119,6 +120,7 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | `chief-data-officer` Chief Data Officer / data and analytics leader | CDO, CDAO | **Dir:** Director of Data; Head of Data<br>**VP:** VP of Data<br>**C:** Chief Data Officer; Chief Data and Analytics Officer | Can't say with confidence which sensitive data is in the warehouse or who can reach it<br>Data and AI governance is now data leaders' top priority as AI use grows (Gartner C-Level Communities (Evanta))<br>Pressure to feed data into AI faster than governance can approve it<br>Security controls that slow queries or pipelines get bypassed |
 | `marketing-leader` Marketing leader / CMO | CMO | **Mgr:** Marketing Manager; Marketing Operations Manager<br>**Dir:** Director of Marketing; Head of Marketing<br>**VP:** VP of Marketing<br>**C:** Chief Marketing Officer | Bulk senders to Gmail must run SPF, DKIM and DMARC or risk delivery problems (Google)<br>Attackers impersonate the brand to phish customers<br>Marketing tools and website scripts are added without security review |
 | `communications` Communications / PR lead | — | **IC:** Communications Specialist; Corporate Communications Specialist<br>**Sr IC:** Senior Communications Specialist; Lead Communications Specialist<br>**Mgr:** Communications Manager; Corporate Communications Manager<br>**Dir:** Director of Communications; Head of Communications<br>**VP:** VP of Communications | Public companies must disclose a material cyber incident within four business days of deciding it is material (K&L Gates)<br>Communications learns about an incident late and drafts without facts<br>Executive deepfakes and impersonation spread before the company can respond |
+| `coo-operations` COO / operations leader | COO | **Mgr:** Plant Operations Manager; Manufacturing Operations Manager<br>**Dir:** Director of Plant Operations; Head of Plant Operations<br>**VP:** VP of Plant Operations<br>**C:** COO; Chief Operating Officer | Ransomware reaching operations stops production, not just IT (Dragos)<br>Security changes compete with production windows and get pushed |
 
 ## People (1)
 
@@ -126,10 +128,14 @@ Use `matchTitle("Sr. Manager, Product Security")` in `lib/title-match.ts` to res
 | --- | --- | --- | --- |
 | `hr-people` HR / people operations | HRIS | **IC:** People Operations Specialist; People Specialist<br>**Sr IC:** Senior People Operations Specialist; Lead People Operations Specialist<br>**Mgr:** People Operations Manager; People Manager<br>**Dir:** Director of People Operations; Head of People Operations<br>**VP:** VP of People Operations | Offboarding has no clear owner, so former staff keep access (Efficiently Connected)<br>Access changes lag HR events<br>People-risk cases need fairness and privacy |
 
-## External providers (1)
+## External providers (5)
 
 | Seat | Acronyms | Typical titles by level | Pains |
 | --- | --- | --- | --- |
 | `mssp-ops` MSSP / MDR operations lead | MDR, MSSP | **IC:** Managed Security Services Analyst; Managed Detection and Response Analyst<br>**Sr IC:** Senior Managed Security Services Analyst; Lead Managed Security Services Analyst<br>**Mgr:** Managed Security Services Manager; Managed Detection and Response Manager<br>**Dir:** Director of Managed Security Services; Head of Managed Security Services<br>**VP:** VP of Managed Security Services | Per-tenant tooling cost squeezes margin<br>Analyst staffing and retention (SANS Institute) |
+| `external-auditor` External auditor / assessor | QSA, CPA | **IC:** External Audit Auditor; IT Assurance Auditor<br>**Sr IC:** Senior External Audit Auditor; Lead External Audit Auditor<br>**Mgr:** External Audit Manager; IT Assurance Manager<br>**Dir:** Director of External Audit; Head of External Audit<br>**VP:** VP of External Audit | Inspectors keep finding weak testing of IT general controls and system-generated reports (American Accounting Association)<br>Evidence arrives late, as screenshots, from people who don't own the control |
+| `cyber-insurance` Cyber insurance broker / underwriter | — | **IC:** Cyber Insurance Underwriter; Cyber Underwriting Underwriter<br>**Sr IC:** Senior Cyber Insurance Underwriter; Lead Cyber Insurance Underwriter<br>**Mgr:** Cyber Insurance Manager; Cyber Underwriting Manager<br>**Dir:** Director of Cyber Insurance; Head of Cyber Insurance<br>**VP:** VP of Cyber Insurance | Insurers focus on MFA, EDR, privileged access, backups and incident plans, and want proof the controls work (Lockton (insurance broker))<br>Applications are self-attested and hard to verify |
+| `breach-counsel` Outside breach counsel | — | **IC:** Data Breach Attorney; Breach Response Attorney<br>**Sr IC:** Senior Data Breach Attorney; Lead Data Breach Attorney<br>**Mgr:** Data Breach Manager; Breach Response Manager<br>**Dir:** Director of Data Breach; Head of Data Breach<br>**VP:** VP of Data Breach | More disclosed breaches lead to lawsuits, and third parties cause a quarter of matters (BakerHostetler)<br>Logs and evidence are missing or expired when the investigation starts |
+| `channel-partner` Reseller / solutions provider | VAR | **IC:** Reseller Account Manager; Solutions Provider Account Manager<br>**Sr IC:** Senior Reseller Account Manager; Lead Reseller Account Manager<br>**Mgr:** Reseller Manager; Solutions Provider Manager<br>**Dir:** Director of Reseller; Head of Reseller<br>**VP:** VP of Reseller | Most security spending runs through, with or to partners, so customers expect one to be in the deal (Canalys (now part of Omdia))<br>Vendor conflict over who owns the customer and the margin |
 
 Pains with a publisher in parentheses are sourced (survey or report; vendor-published sources are labeled in `lib/data/persona-sources.ts`). The rest are hypotheses.

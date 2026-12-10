@@ -11,7 +11,7 @@ Frameworks carried come from `lib/data/compliance-frameworks.ts` (see `complianc
 
 The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" means the role or occupation covers part of the seat's work. A dash means no reasonable match.
 
-## Executive and business leadership (9)
+## Executive and business leadership (10)
 
 | Seat | NICE work roles | SOC occupations | Frameworks carried | Note |
 |---|---|---|---|---|
@@ -24,6 +24,7 @@ The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" mea
 | `chief-data-officer` Chief Data Officer / data and analytics leader | IO-WRL-001 Data Analysis (partial); IO-WRL-003 Knowledge Management (partial) | 15-2051 Data Scientists (partial); 11-3021 Computer and Information Systems Managers (partial) | GDPR (consulted) | No single SOC occupation for data leaders. |
 | `marketing-leader` Marketing leader / CMO | — | 11-2021 Marketing Managers | GDPR (consulted) |  |
 | `communications` Communications / PR lead | — | 11-2032 Public Relations Managers | SEC cyber rules (consulted) |  |
+| `coo-operations` COO / operations leader | — | 11-1021 General and Operations Managers; 11-3051 Industrial Production Managers (partial) | — |  |
 
 ## Security (29)
 
@@ -99,11 +100,15 @@ The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" mea
 |---|---|---|---|---|
 | `hr-people` HR / people operations | OG-WRL-003 Cybersecurity Workforce Management (partial) | 11-3121 Human Resources Managers | — |  |
 
-## External providers (1)
+## External providers (5)
 
 | Seat | NICE work roles | SOC occupations | Frameworks carried | Note |
 |---|---|---|---|---|
 | `mssp-ops` MSSP / MDR operations lead | PD-WRL-001 Defensive Cybersecurity; PD-WRL-003 Incident Response (partial) | 15-1212 Information Security Analysts | UK Cyber Security and Resilience Bill (responsible) | Works for a provider, not the buying company. |
+| `external-auditor` External auditor / assessor | OG-WRL-016 Technology Program Auditing (partial) | 13-2011 Accountants and Auditors | — |  |
+| `cyber-insurance` Cyber insurance broker / underwriter | — | 13-2053 Insurance Underwriters; 41-3021 Insurance Sales Agents | — |  |
+| `breach-counsel` Outside breach counsel | OG-WRL-006 Cybersecurity Legal Advice | 23-1011 Lawyers | — |  |
+| `channel-partner` Reseller / solutions provider | — | 41-4011 Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products (partial) | — | Partner-side seller; no SOC code for resellers specifically. |
 
 ## NICE work roles with no seat
 
