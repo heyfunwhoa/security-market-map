@@ -89,3 +89,14 @@ An Exa research run looked for companies in the same scope. The 180 vendors the 
 ## Zoom back out
 
 - [Agentic endpoint deployment models](agentic-endpoint-deployment-models-2026-11.md) · [AI agent security peers](ai-agent-security-peers-2026-12.md) · [Bay use cases and pricing](https://security-market-map.vercel.app/products/bay-platform)
+
+## Source follow-up and Harba name disambiguation
+
+| Record | Buyer question and evidence |
+| --- | --- |
+| Waxell | Who supplies the service? The August 24, 2026 agreement identifies CallSine LLC as the entity doing business as Waxell. The platform profile retains its separate product evidence. [Master Service Agreement, opening paragraph](https://waxell.dev/legal/msa) |
+| HikmaAI | Where does enforcement happen? The vendor describes a customer-hosted gateway for supported traffic routed through it. Assessments run out of band. The platform page also describes air-gapped operation. Deployment sizing depends on the customer environment. [Platform architecture](https://hikmaai.io/en/platform/) |
+| Harba (harba.ai) | Can an operations team approve a CRM change and inspect what its AI workflow did? Harba implements managed workflows across business systems. Its Pipelines can pause at configured approval steps and expose run details. The Atlas placement under AI governance and adjacent agent observability covers those in-product controls. Retention and export terms remain open. [Platform](https://harba.ai/) · [Execution and run history](https://harba.ai/technical) |
+| HARBA (harba.net) | The existing endpoint-control record describes an AI security posture platform with an endpoint proxy. It retains vendor ID `harba`. The managed workforce platform uses `harba-ai`; its website terms identify Barley Digital Limited as the operator. [Endpoint platform](https://harba.net) · [Harba.ai website terms](https://harba.ai/terms) |
+
+Reviewed pages were read on December 10, 2026 UTC. Capability statements are vendor-published. Each profile links back to its category in the landscape. The Stack Atlas maintainer owns the next source review on January 10, 2027, or earlier if the product scope, agreement or trading name changes.

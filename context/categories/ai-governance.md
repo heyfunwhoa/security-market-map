@@ -3,7 +3,7 @@ id: "ai-governance"
 type: "category"
 name: "AI governance"
 layer: "core"
-vendors: 42
+vendors: 43
 ---
 
 # AI governance
@@ -37,6 +37,7 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 - Akto: API and AI security vendor. Its Atlas product discovers the AI tools employees use and enforces policy in browsers, desktop AI apps, IDEs and CLIs, including blocking unapproved MCP servers and sensitive data in prompts.
 - Saf3AI: SAF3AI presents a broad enterprise AI security and governance platform spanning discovery, AI-BOM, context graphs, runtime protection, guardrails, detection and response, red teaming, observability, FinOps and compliance. It says the platform maps agents, models, tools, MCP servers, data stores and identities, then applies policy and response controls.
 - Airia: Airia positions itself as an enterprise AI control plane combining discovery, security, governance, and orchestration across models, agents, tools, and MCP servers. It provides runtime controls that can allow, block, require approval, redact context, or log decisions.
+- Harba (harba.ai): Harba configures and operates AI workflows across business systems such as CRM and ERP. Its governance controls apply inside a customer's Harba workspace.
 - Aurascape: Visibility and control over employee and enterprise use of AI applications.
 - Aona AI: Workforce AI security: discovers employee AI use, enforces policy and protects sensitive prompts and files.
 - Nestria AI: Security and governance for agentic AI in regulated, data-sensitive and IP-sensitive industries.
