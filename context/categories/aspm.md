@@ -41,7 +41,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 - Cycode: Application security platform often shortlisted for secrets detection and ASPM. Scanner behavior is unverified in this seed.
 - ArmorCode: Appears on both application-testing and cloud-vulnerability graphics as a correlation layer. Not assumed to be the scanner.
-- Jit: Named on the supply-chain and product-security shortlist. Not a corporate VM scanner.
+- Jit: Developer-first AppSec bundle (SAST, SCA, IaC, secrets, containers, SBOM) that later moved toward an AI context graph. Acquired by Torq in May 2026, which is folding the context graph into its AI SOC platform. Not a corporate VM scanner.
 - Apiiro: Application-security posture vendor. Correlation is not the same as scanning.
 - OX Security: Supply-chain and ASPM candidate. Unverified.
 - Legit Security: Software supply-chain and ASPM vendor. Capabilities unverified.
