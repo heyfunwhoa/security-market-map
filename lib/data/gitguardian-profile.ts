@@ -50,12 +50,13 @@ const evidence = [
   },
   {
     key: "incident-remediation",
-    checkedAt: "2026-12-03",
+    checkedAt: "2026-12-09",
+    capabilityId: "cap-secret-remediation",
     title: "Remediating an exposed credential",
     url: "https://docs.gitguardian.com/platform/getting-started/first-incident",
-    section: "Critical steps to remediating a compromised secret",
-    statement: "GitGuardian's remediation guidance includes identifying workloads that depend on the credential, testing the replacement and revoking the exposed credential.",
-    caveat: "A closed incident records a workflow decision. The issuer and the affected service supply evidence of the outcome.",
+    section: "Recommended remediation workflow",
+    statement: "GitGuardian's recommended remediation workflow walks the user through securing storage, updating code, testing and deploying, rotating and revoking the credential, and checking for unauthorized access. The user carries out these steps; GitGuardian supplies context such as which workloads use the credential.",
+    caveat: "Remediation method: guides. A closed incident records a workflow decision. The issuer and the affected service supply evidence of the outcome.",
   },
   {
     key: "git",
