@@ -199,7 +199,7 @@ export const vendors: Vendor[] = [
     formerNames: [],
     website: "https://www.zluri.com/",
     positioning:
-      "SaaS access and identity governance candidate. No capability is asserted here.",
+      "SaaS management and identity governance, with discovery of human and non-human identities and automated access reviews, per Zluri. An Infotech company since 14 Oct 2026.",
     primaryCategoryIds: ["iga"],
     adjacentCategoryIds: ["adjacent-security", "sspm"],
     identityScopes: ["human"],
