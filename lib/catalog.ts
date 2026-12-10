@@ -1,5 +1,6 @@
 import { marketplaceListings } from "./data/marketplace-listings";
 import { asvVendors, asvProducts, asvSources, asvClaims } from "./data/agent-security-vendor-batch-2026-12-10";
+import { asvVendors, asvProducts, asvSources, asvClaims, asxVendors, asxProducts, asxSources, asxClaims } from "./data/agent-security-vendor-batch-2026-12-10";
 import { apiAiControlProducts, apiAiControlSources, apiAiControlClaims } from "./data/api-ai-controls-2026-12";
 import { endpointDlpEvidence } from "./data/endpoint-dlp-evidence";
 import { industryProductEvidence } from "./data/industry-product-evidence";
@@ -588,6 +589,7 @@ function parseCatalog(): Catalog {
       ...endpointDirProductClaims,
       ...aiSocMdrClaims,
       ...asvClaims,
+      ...asxClaims,
       ...gapBatchClaims,
       ...verificationClaims,
       ...codingAgentGuardrailClaims,
@@ -647,6 +649,7 @@ function parseCatalog(): Catalog {
           ...endpointDirVendors,
           ...aiSocMdrVendors,
           ...asvVendors,
+          ...asxVendors,
           ...gapBatchVendors,
           ...hushVendors,
           ...sacrIdentityGapVendors,
@@ -698,6 +701,7 @@ function parseCatalog(): Catalog {
         ...endpointDirProducts,
         ...aiSocMdrProducts,
         ...asvProducts,
+        ...asxProducts,
         ...gapBatchProducts,
         ...productSplitProducts,
         ...ciamCandidateProducts,
@@ -828,6 +832,7 @@ function parseCatalog(): Catalog {
         ...endpointDirSources,
         ...aiSocMdrSources,
         ...asvSources,
+        ...asxSources,
         ...gapBatchSources,
         ...verificationSources,
         ...codingAgentGuardrailSources,
