@@ -1,5 +1,6 @@
 import { catalog, sourceById, vendorById } from "./catalog";
 import type { CatalogEvent } from "./schema";
+import type { DealType, IntegrationStatus } from "./deal-candidates";
 import type { SearchHit } from "./search";
 
 /**
@@ -29,6 +30,10 @@ type DealSeed = {
   expectedClose?: string;
   /** Deal value exactly as a cited source states it. Omitted when no cited source states one. */
   value?: { amount: string; detail: string; sourceId: string };
+  /** Whole company, carve-out, acqui-hire, take-private or merger. Omitted until a reviewer sets it from the sources. */
+  dealType?: DealType;
+  /** After a close: whether the acquired product still stands alone, was renamed, folded in or retired. */
+  integration?: IntegrationStatus;
 };
 
 const DEAL_SEEDS: DealSeed[] = [
@@ -91,6 +96,9 @@ export type Deal = {
   targetCategories: DealCategory[];
   /** Latest dated step, used for ordering. */
   sortDate: string;
+  dealType?: DealType;
+  /** Closed deals only. */
+  integration?: IntegrationStatus;
 };
 
 /** One sentence per status, for the on-page legend. */
@@ -169,6 +177,8 @@ export function buildDeals(seeds: DealSeed[] = DEAL_SEEDS): Deal[] {
         daysToClose: announced?.date && closed?.date ? daysBetween(announced.date, closed.date) : null,
         targetCategories: categoriesFor(seed.targetVendorId, seed.targetProductId),
         sortDate: closed?.date ?? announced?.date ?? "",
+        dealType: seed.dealType,
+        integration: closed ? seed.integration : undefined,
       };
     })
     .sort((a, b) => b.sortDate.localeCompare(a.sortDate));
