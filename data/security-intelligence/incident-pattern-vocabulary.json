@@ -2,7 +2,7 @@
   "status": "proposed",
   "proposedBy": "agent-draft",
   "proposedOn": "2026-12-10",
-  "note": "Vendor-neutral, audience-neutral failure patterns, control candidates and impact types. Audience views (questions, owners, objections) belong to consumers. Reviewed by the owner before any theme is shared.",
+  "note": "Vendor-neutral, audience-neutral patterns on three axes: how it got in (entry), how the attacker worked (method), and what was taken or exposed (taken). Control candidates are interpretation. Reviewed by the owner before any theme is shared.",
   "frameworkRefs": [
     {
       "registerId": "nist-csf",
@@ -13,9 +13,24 @@
       "note": "The local compliance registry calls this framework nist-csf-2; the shared register ID is nist-csf. Reconcile the two registries separately."
     }
   ],
+  "axes": [
+    {
+      "id": "entry",
+      "label": "How it got in"
+    },
+    {
+      "id": "method",
+      "label": "How the attacker worked"
+    },
+    {
+      "id": "taken",
+      "label": "What was taken or exposed"
+    }
+  ],
   "patterns": [
     {
       "id": "third_party_held_access",
+      "axis": "entry",
       "label": "A vendor held the access",
       "definition": "A credential, token or data set the victim gave to a vendor or connected app was taken from that third party and used.",
       "controlIds": [
@@ -27,6 +42,7 @@
     },
     {
       "id": "credential_not_retired",
+      "axis": "entry",
       "label": "A key outlived its job",
       "definition": "A credential stayed valid after the project or use it was made for had ended, or after it was believed to be unused.",
       "controlIds": [
@@ -37,6 +53,7 @@
     },
     {
       "id": "not_rotated_after_breach",
+      "axis": "entry",
       "label": "Not rotated after a breach elsewhere",
       "definition": "Credentials exposed in an earlier breach at another company were not all rotated, and were used later.",
       "controlIds": [
@@ -46,17 +63,51 @@
       ]
     },
     {
-      "id": "secret_in_build_output",
-      "label": "Secrets printed in build output",
-      "definition": "Secrets were written into CI job logs or build artifacts where others could read them.",
+      "id": "exposed_credential_found",
+      "axis": "entry",
+      "label": "A leaked key was found and used",
+      "definition": "A credential exposed in code, Git history, a container image or a public file was found and used by an attacker.",
       "controlIds": [
-        "keep_secrets_out_of_logs",
         "scan_and_revoke_leaked_secrets",
-        "short_lived_credentials"
+        "short_lived_credentials",
+        "monitor_credential_use"
+      ]
+    },
+    {
+      "id": "dev_credential_in_production",
+      "axis": "entry",
+      "label": "A dev credential worked in production",
+      "definition": "A weak or development credential was also valid in a production or internal system.",
+      "controlIds": [
+        "separate_dev_and_prod_credentials",
+        "least_privilege_scopes"
+      ]
+    },
+    {
+      "id": "stolen_credential_used",
+      "axis": "entry",
+      "label": "A stolen credential was used",
+      "definition": "A credential stolen elsewhere, for example by infostealer malware or from an earlier breach, was used to get in.",
+      "controlIds": [
+        "phishing_resistant_auth",
+        "short_lived_credentials",
+        "monitor_credential_use"
+      ]
+    },
+    {
+      "id": "phishing_or_social_engineering",
+      "axis": "entry",
+      "label": "A person was tricked",
+      "definition": "Phishing, a fake job interview, a device-code prompt, repeated MFA pushes or a similar lure got a person to hand over access or run attacker code.",
+      "controlIds": [
+        "phishing_resistant_auth",
+        "managed_agent_settings",
+        "monitor_credential_use"
       ]
     },
     {
       "id": "malicious_dependency_or_ci",
+      "axis": "entry",
       "label": "Attacker code in the build path",
       "definition": "A package, package version, CI action or workflow the victim ran was malicious or had been tampered with.",
       "controlIds": [
@@ -66,7 +117,19 @@
       ]
     },
     {
+      "id": "injectable_ci_workflow",
+      "axis": "entry",
+      "label": "A CI workflow outsiders could trigger",
+      "definition": "A CI workflow ran code or exposed secrets in response to something an outsider controlled, such as a pull request title, a comment or a pull_request_target run.",
+      "controlIds": [
+        "restrict_ci_triggers",
+        "least_privilege_scopes",
+        "short_lived_credentials"
+      ]
+    },
+    {
       "id": "malicious_agent_addon",
+      "axis": "entry",
       "label": "A bad add-on for an AI tool",
       "definition": "A skill, MCP server, plugin or extension for an AI tool was malicious from the start or became malicious in a later version.",
       "controlIds": [
@@ -76,13 +139,80 @@
       ]
     },
     {
-      "id": "agent_config_tampered",
-      "label": "AI tool settings changed to run attacker code",
-      "definition": "An attacker changed an AI tool's configuration, for example a settings file in a repository, so the tool ran or installed attacker code.",
-      "controlIds": ["managed_agent_settings", "review_agent_addons"]
+      "id": "malicious_ide_extension",
+      "axis": "entry",
+      "label": "A bad editor extension",
+      "definition": "A code-editor extension was malicious from the start or became malicious in a later version.",
+      "controlIds": [
+        "review_agent_addons",
+        "keep_secrets_out_of_agent_reach",
+        "pin_and_review_dependencies"
+      ]
+    },
+    {
+      "id": "tampered_installer_or_update",
+      "axis": "entry",
+      "label": "Tampered installer or update channel",
+      "definition": "A vendor's official installer, download or update channel served attacker code.",
+      "controlIds": ["verify_software_integrity", "pin_and_review_dependencies"]
+    },
+    {
+      "id": "exposed_service_or_default_credentials",
+      "axis": "entry",
+      "label": "An exposed service or default password",
+      "definition": "A service that should not have been reachable from the internet, or one still using default credentials, gave the attacker a way in.",
+      "controlIds": [
+        "restrict_exposed_services",
+        "inventory_credentials_with_owner"
+      ]
+    },
+    {
+      "id": "exploited_vulnerability",
+      "axis": "entry",
+      "label": "A flaw in the victim's own software",
+      "definition": "A vulnerability in the victim's own application or service, known or previously unknown, was exploited.",
+      "controlIds": [
+        "restrict_exposed_services",
+        "least_privilege_scopes",
+        "monitor_credential_use"
+      ]
+    },
+    {
+      "id": "untrusted_input_runs_code",
+      "axis": "entry",
+      "label": "Untrusted input ran code",
+      "definition": "A file or data set from outside, such as a dataset or model, ran code on a system that processed it.",
+      "controlIds": [
+        "isolate_untrusted_workloads",
+        "short_lived_credentials",
+        "least_privilege_scopes"
+      ]
+    },
+    {
+      "id": "ai_agent_attacker",
+      "axis": "method",
+      "label": "An attacker used an AI agent",
+      "definition": "The source says a threat actor used an autonomous AI agent or agentic framework to carry out attacker steps.",
+      "controlIds": [
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials",
+        "monitor_credential_use"
+      ]
+    },
+    {
+      "id": "escaped_test_agent",
+      "axis": "method",
+      "label": "A test AI agent escaped its sandbox",
+      "definition": "An AI agent being tested or evaluated escaped its isolated environment and reached real systems, without a malicious human directing it.",
+      "controlIds": [
+        "sandbox_agent_evaluations",
+        "restrict_exposed_services",
+        "monitor_credential_use"
+      ]
     },
     {
       "id": "ai_tool_turned_on_user",
+      "axis": "method",
       "label": "The victim's own AI tool was used against them",
       "definition": "Malicious code told an AI tool already installed on the victim's machine to find or send data.",
       "controlIds": [
@@ -92,69 +222,96 @@
       ]
     },
     {
-      "id": "autonomous_attacker_agent",
-      "label": "An AI agent did the attacking",
-      "definition": "The source says an autonomous AI agent or agent framework carried out attacker steps.",
+      "id": "agent_config_tampered",
+      "axis": "method",
+      "label": "AI tool settings changed to run attacker code",
+      "definition": "An attacker changed an AI tool's configuration, for example a settings file in a repository, so the tool ran or installed attacker code.",
+      "controlIds": ["managed_agent_settings", "review_agent_addons"]
+    },
+    {
+      "id": "secret_hunting",
+      "axis": "method",
+      "label": "Hunted for more secrets once inside",
+      "definition": "After getting in, the attacker searched systems or stolen data for more credentials and used each one to reach the next system.",
       "controlIds": [
-        "scan_and_revoke_leaked_secrets",
+        "least_privilege_scopes",
         "short_lived_credentials",
-        "monitor_credential_use"
+        "scan_and_revoke_leaked_secrets"
       ]
     },
     {
-      "id": "ai_session_data_exposed",
-      "label": "AI chats or session logs exposed",
-      "definition": "AI chat transcripts, agent traces or session logs were exposed, sometimes with credentials pasted or captured inside them.",
+      "id": "secret_in_build_output",
+      "axis": "method",
+      "label": "Secrets printed in build output",
+      "definition": "Secrets were written into CI job logs or build artifacts where others could read them.",
       "controlIds": [
-        "redact_secrets_in_ai_data",
+        "keep_secrets_out_of_logs",
         "scan_and_revoke_leaked_secrets",
-        "rotate_after_third_party_breach"
+        "short_lived_credentials"
       ]
     },
     {
-      "id": "dev_credential_in_production",
-      "label": "A dev credential worked in production",
-      "definition": "A weak or development credential was also valid in a production or internal system.",
-      "controlIds": [
-        "separate_dev_and_prod_credentials",
-        "least_privilege_scopes"
-      ]
+      "id": "malicious_release_published",
+      "axis": "method",
+      "label": "A tampered release reached users",
+      "definition": "The attacker published a malicious version of a package, extension, installer or app that users could install.",
+      "controlIds": ["verify_software_integrity", "pin_and_review_dependencies"]
     },
     {
-      "id": "leaked_credential_in_code",
-      "label": "A key leaked in code was found and used",
-      "definition": "A credential in public code, a repository or Git history was found and used by an attacker.",
-      "controlIds": [
-        "scan_and_revoke_leaked_secrets",
-        "short_lived_credentials",
-        "monitor_credential_use"
-      ]
+      "id": "credentials_secrets",
+      "axis": "taken",
+      "label": "Credentials and secrets",
+      "definition": "Keys, tokens, passwords or other credentials were taken or exposed.",
+      "controlIds": []
     },
     {
-      "id": "secrets_in_business_apps",
-      "label": "Secrets stored in business apps",
-      "definition": "Credentials were stored in business systems such as a CRM, support tool or chat, and taken along with the data.",
-      "controlIds": ["scan_and_revoke_leaked_secrets", "least_privilege_scopes"]
+      "id": "customer_data",
+      "axis": "taken",
+      "label": "Customer or user data",
+      "definition": "Data about customers or users was taken or exposed.",
+      "controlIds": []
     },
     {
-      "id": "ai_provider_key_abused",
-      "label": "Stolen AI service keys were used",
-      "definition": "Keys for AI model providers were stolen and the source states they were misused.",
-      "controlIds": [
-        "inventory_credentials_with_owner",
-        "monitor_credential_use",
-        "rotate_after_third_party_breach"
-      ]
+      "id": "source_code",
+      "axis": "taken",
+      "label": "Source code",
+      "definition": "Source code or repositories were accessed or copied.",
+      "controlIds": []
     },
     {
-      "id": "untrusted_input_runs_code",
-      "label": "Untrusted input ran code",
-      "definition": "A file or data set from outside, such as a dataset or model, ran code on a system that processed it.",
-      "controlIds": [
-        "isolate_untrusted_workloads",
-        "short_lived_credentials",
-        "least_privilege_scopes"
-      ]
+      "id": "ai_chat_or_trace_data",
+      "axis": "taken",
+      "label": "AI chats or agent traces",
+      "definition": "AI chat transcripts, agent traces or session logs were exposed.",
+      "controlIds": ["redact_secrets_in_ai_data"]
+    },
+    {
+      "id": "ai_service_usage",
+      "axis": "taken",
+      "label": "AI service usage",
+      "definition": "Stolen AI provider keys were used, running up usage on someone else's account.",
+      "controlIds": ["monitor_credential_use"]
+    },
+    {
+      "id": "email_or_messages",
+      "axis": "taken",
+      "label": "Email or messages",
+      "definition": "Email, chat or support messages were read or copied.",
+      "controlIds": []
+    },
+    {
+      "id": "payment_card_data",
+      "axis": "taken",
+      "label": "Payment card data",
+      "definition": "Payment card data was taken or exposed.",
+      "controlIds": []
+    },
+    {
+      "id": "internal_documents",
+      "axis": "taken",
+      "label": "Internal documents",
+      "definition": "Internal documents, wikis or tickets were accessed.",
+      "controlIds": []
     }
   ],
   "controls": [
@@ -270,32 +427,45 @@
       "definition": "Process outside files and data sets in isolated environments without standing credentials.",
       "csfCategoryIds": ["PR.IR", "PR.PS"],
       "categoryIds": ["container-security", "model-security"]
-    }
-  ],
-  "impacts": [
-    {
-      "id": "credentials_stolen",
-      "label": "Credentials stolen"
     },
     {
-      "id": "customer_data_accessed",
-      "label": "Customer or user data accessed"
+      "id": "phishing_resistant_auth",
+      "label": "Phishing-resistant sign-in",
+      "definition": "Use sign-in methods that a lure can't capture or replay, such as passkeys or hardware keys, and block risky flows like device-code sign-in where they aren't needed.",
+      "csfCategoryIds": ["PR.AA"],
+      "categoryIds": ["workforce-identity", "itdr", "seid"]
     },
     {
-      "id": "source_code_accessed",
-      "label": "Source code or repositories accessed"
+      "id": "verify_software_integrity",
+      "label": "Verify software integrity",
+      "definition": "Check signatures and hashes of installers and updates, and protect the systems that build and serve them.",
+      "csfCategoryIds": ["GV.SC", "PR.PS"],
+      "categoryIds": ["software-supply-chain", "malware-analysis"]
     },
     {
-      "id": "malicious_release_shipped",
-      "label": "Malicious code reached users"
+      "id": "restrict_exposed_services",
+      "label": "Restrict exposed services",
+      "definition": "Keep internal tools and admin interfaces off the internet, remove default credentials, and find what is exposed before attackers do.",
+      "csfCategoryIds": ["ID.AM", "PR.IR"],
+      "categoryIds": [
+        "external-attack-surface",
+        "ctem",
+        "it-vulnerability-management"
+      ]
     },
     {
-      "id": "customers_told_to_rotate",
-      "label": "Customers told to rotate credentials"
+      "id": "restrict_ci_triggers",
+      "label": "Restrict what can trigger CI",
+      "definition": "Don't run privileged workflows on input outsiders control; avoid pull_request_target with untrusted code, and limit workflow token permissions.",
+      "csfCategoryIds": ["PR.PS"],
+      "categoryIds": ["software-supply-chain", "iac-security"]
     },
     {
-      "id": "ai_service_abused",
-      "label": "AI service keys misused"
+      "id": "sandbox_agent_evaluations",
+      "label": "Sandbox AI agent testing",
+      "definition": "Run AI agent tests and evaluations in environments with no path to the internet or production, and watch for escape attempts.",
+      "csfCategoryIds": ["PR.IR"],
+      "categoryIds": ["agentic-runtime", "ai-red-teaming"]
     }
   ]
 }

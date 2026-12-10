@@ -26,18 +26,25 @@ describe("incident pattern vocabulary", () => {
     for (const list of [
       vocabulary.patterns,
       vocabulary.controls,
-      vocabulary.impacts,
+      vocabulary.axes,
     ]) {
       const ids = list.map((x) => x.id);
       expect(new Set(ids).size).toBe(ids.length);
     }
   });
 
+  it("puts every pattern on a known axis", () => {
+    const axes = new Set(vocabulary.axes.map((a) => a.id));
+    for (const p of vocabulary.patterns)
+      expect(axes.has(p.axis), p.id).toBe(true);
+  });
+
   it("defines every pattern with known controls", () => {
     const controls = new Set(vocabulary.controls.map((c) => c.id));
     for (const p of vocabulary.patterns) {
       expect(p.definition.trim(), p.id).not.toBe("");
-      expect(p.controlIds.length, p.id).toBeGreaterThan(0);
+      if (p.axis !== "taken")
+        expect(p.controlIds.length, p.id).toBeGreaterThan(0);
       for (const id of p.controlIds)
         expect(controls.has(id), `${p.id} → ${id}`).toBe(true);
     }

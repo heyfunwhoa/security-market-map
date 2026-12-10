@@ -8,16 +8,25 @@ It's deliberately **audience-neutral**. It holds no personas, questions, objecti
 
 ## How it fits the three layers
 
-| Piece              | Layer        | File                                                     | What it holds                                                                                                                             |
-| ------------------ | ------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Timeline           | 1. Facts     | `incident-patterns.json`                                 | Dates the source states: exposure, attacker activity, detection, containment                                                              |
-| Stated impact      | 1. Facts     | `incident-patterns.json`                                 | Impacts the source states, from a short list                                                                                              |
-| Failure patterns   | 2. Placement | `incident-patterns.json`                                 | One or more patterns from the vocabulary, each with a rationale from the incident's own sources and a "does not imply" line               |
-| Control candidates | 2. Placement | `incident-pattern-vocabulary.json`                       | Controls that address each pattern, mapped to NIST CSF 2.0 Categories and Stack Atlas catalog categories. Never "would have prevented it" |
-| Themes             | Generated    | [incident-pattern-themes.md](incident-pattern-themes.md) | Each pattern with its incidents, counts, timing and sources                                                                               |
-| Export             | Generated    | `exports/incident-patterns.v1.json`                      | Everything above per incident, for other repositories to read                                                                             |
+| Piece              | Layer        | File                                                     | What it holds                                                                                                                                                                       |
+| ------------------ | ------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Timeline           | 1. Facts     | `incident-patterns.json`                                 | Dates the source states: exposure, attacker activity, detection, containment                                                                                                        |
+| Patterns           | 2. Placement | `incident-patterns.json`                                 | Patterns on three axes (how it got in, how the attacker worked, what was taken or exposed), each entry with a rationale from the incident's own sources and a "does not imply" line |
+| Control candidates | 2. Placement | `incident-pattern-vocabulary.json`                       | Controls that address each pattern, mapped to NIST CSF 2.0 Categories and Stack Atlas catalog categories. Never "would have prevented it"                                           |
+| Themes             | Generated    | [incident-pattern-themes.md](incident-pattern-themes.md) | Each pattern with its incidents, counts, timing and sources                                                                                                                         |
+| Export             | Generated    | `exports/incident-patterns.v1.json`                      | Everything above per incident, for other repositories to read                                                                                                                       |
 
 The layer order still holds: a pattern points at facts and never changes them. A pattern that needs a fact the record lacks is a reason to research the facts layer, not to state it here.
+
+## Three axes
+
+Each pattern sits on one axis, so counts don't mix causes with methods:
+
+- **How it got in** (`entry`): for example a vendor held the access, a stolen credential was used, a CI workflow outsiders could trigger.
+- **How the attacker worked** (`method`): for example an attacker used an AI agent, a test AI agent escaped its sandbox, hunted for more secrets once inside.
+- **What was taken or exposed** (`taken`): for example credentials, customer data, AI chats or agent traces.
+
+An entry can have patterns on any axis and leaves an axis empty when the source doesn't say. Controls attach to entry and method patterns. What the victim did in response belongs in a separate response field, not here.
 
 ## Joins
 
@@ -27,7 +36,7 @@ The layer order still holds: a pattern points at facts and never changes them. A
 
 ## Rules
 
-1. **Facts only from sources.** Timeline dates and impacts come from the incident's own `sourceIds`. Month precision (`2026-11`) is fine when that's all the source gives. Leave out what the source doesn't say; never estimate.
+1. **Facts only from sources.** Timeline dates and what was taken come from the incident's own `sourceIds`. Month precision (`2026-11`) is fine when that's all the source gives. Leave out what the source doesn't say; never estimate.
 2. **Patterns are vendor-neutral.** No pattern or control names a vendor or product. A pattern must still make sense with every company name removed.
 3. **Controls are candidates.** Recorded as "addresses this pattern", never "would have prevented or detected it" (same limit as the [classification framework](incident-classification-framework.md), item 9).
 4. **No audience wording.** Questions, objections and talk tracks for specific roles live in the consumers. Existing incident-level seller notes stay in `sales-notes.json`.

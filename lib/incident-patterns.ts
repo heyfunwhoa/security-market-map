@@ -39,7 +39,6 @@ export type IncidentPatternEntry = {
   incidentId: string;
   patternIds: string[];
   controlIds: string[];
-  statedImpacts: string[];
   timeline: TimelineEvent[];
   rationale: string;
   doesNotImply: string;
@@ -52,8 +51,12 @@ export type IncidentPatternEntry = {
   reviewedOn?: string;
 };
 
+export type PatternAxis = "entry" | "method" | "taken";
+
 export type PatternDefinition = {
   id: string;
+  /** entry: how it got in; method: how the attacker worked; taken: what was taken or exposed. */
+  axis: PatternAxis;
   label: string;
   definition: string;
   controlIds: string[];
@@ -83,7 +86,7 @@ export type Vocabulary = {
   frameworkRefs: FrameworkRef[];
   patterns: PatternDefinition[];
   controls: ControlDefinition[];
-  impacts: { id: string; label: string }[];
+  axes: { id: PatternAxis; label: string }[];
 };
 
 type SeedIncident = {
@@ -134,14 +137,11 @@ export function entryProblems(
   if (!incident) return [`unknown incident ${entry.incidentId}`];
   const patterns = new Set(vocab.patterns.map((p) => p.id));
   const controls = new Set(vocab.controls.map((c) => c.id));
-  const impacts = new Set(vocab.impacts.map((i) => i.id));
   if (entry.patternIds.length === 0) problems.push("no patterns");
   for (const id of entry.patternIds)
     if (!patterns.has(id)) problems.push(`unknown pattern ${id}`);
   for (const id of entry.controlIds)
     if (!controls.has(id)) problems.push(`unknown control ${id}`);
-  for (const id of entry.statedImpacts)
-    if (!impacts.has(id)) problems.push(`unknown impact ${id}`);
   if (entry.basedOnSourceIds.length === 0) problems.push("no sources");
   for (const id of entry.basedOnSourceIds) {
     if (!incident.sourceIds.includes(id))
@@ -315,7 +315,7 @@ function controlLine(id: string, vocab: Vocabulary): string {
 function renderTheme(theme: Theme, total: number, vocab: Vocabulary): string[] {
   const { pattern, incidents } = theme;
   const lines = [
-    `### ${pattern.label} (${incidents.length} of ${total})`,
+    `#### ${pattern.label} (${incidents.length} of ${total})`,
     "",
     pattern.definition,
     "",
@@ -331,6 +331,21 @@ function renderTheme(theme: Theme, total: number, vocab: Vocabulary): string[] {
     lines.push(`| ${i.title} | ${i.disclosedOn} | ${i.timing} | ${links} |`);
   }
   lines.push("");
+  return lines;
+}
+
+function renderByAxis(
+  themes: readonly Theme[],
+  total: number,
+  vocab: Vocabulary,
+): string[] {
+  const lines: string[] = [];
+  for (const axis of vocab.axes) {
+    const group = themes.filter((t) => t.pattern.axis === axis.id);
+    if (group.length === 0) continue;
+    lines.push(`### ${axis.label}`, "");
+    for (const t of group) lines.push(...renderTheme(t, total, vocab));
+  }
   return lines;
 }
 
@@ -373,14 +388,14 @@ export function renderThemesDoc(
   ];
   if (ready.length === 0)
     out.push("None yet. Review and verify the entries below.", "");
-  for (const t of ready) out.push(...renderTheme(t, shareableCount, vocab));
+  out.push(...renderByAxis(ready, shareableCount, vocab));
   out.push(
     `## Not for sharing yet (${notYetCount} incidents)`,
     "",
     `Proposed, or reviewed but not yet verified against the primary source (${reviewedUnverified} reviewed and unverified). Don't quote these counts.`,
     "",
   );
-  for (const t of preview) out.push(...renderTheme(t, notYetCount, vocab));
+  out.push(...renderByAxis(preview, notYetCount, vocab));
   return `${out.join("\n").trimEnd()}\n`;
 }
 
@@ -403,14 +418,17 @@ export function buildPatternExport(
     note: "Audience-neutral. Quote only entries with shareable: true (reviewed by the owner and verified against the primary source). csfCategoryIds join to the compliance registry; a control candidate never means it would have prevented the incident.",
     frameworkRefs: vocab.frameworkRefs,
     vocabulary: {
-      patterns: vocab.patterns.map(({ id, label, definition, controlIds }) => ({
-        id,
-        label,
-        definition,
-        controlIds,
-      })),
+      patterns: vocab.patterns.map(
+        ({ id, axis, label, definition, controlIds }) => ({
+          axis,
+          id,
+          label,
+          definition,
+          controlIds,
+        }),
+      ),
       controls: vocab.controls,
-      impacts: vocab.impacts,
+      axes: vocab.axes,
     },
     incidents: entries
       .filter((e) => e.status !== "rejected")
@@ -429,7 +447,6 @@ export function buildPatternExport(
           controlIds: e.controlIds,
           csfCategoryIds: csf,
           categoryIds: union(controls.map((c) => c.categoryIds)),
-          statedImpacts: e.statedImpacts,
           timeline: e.timeline,
           derivedTiming: derivedTiming(e),
           shareable: isShareable(e),
