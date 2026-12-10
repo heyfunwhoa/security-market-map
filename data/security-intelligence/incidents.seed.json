@@ -110,7 +110,7 @@
     "packageIds": [],
     "uncertaintyNotes": [
       "The Nx maintainers' own advisory is not yet captured as a source.",
-      "How the npm publishing token was first stolen is reported by secondary sources only.",
+      "Wiz's 28 August update traces the root cause to a GitHub Actions workflow open to code injection through pull request titles, run with the pull_request_target trigger.",
       "Any relationship to the Shai-Hulud npm compromise is by ecosystem only and has not been reviewed.",
       "No ATT&CK technique is asserted until a separate sourced mapping review."
     ],
@@ -145,7 +145,7 @@
     "kind": "intrusion",
     "disclosedOn": "2024-02-01",
     "occurredOn": null,
-    "summary": "Cloudflare reported that it did not rotate one service token and three service accounts leaked in the October 2023 Okta compromise because it mistakenly believed they were unused. A threat actor used them between 14 and 17 November 2023 to access Cloudflare's Confluence wiki and Jira.",
+    "summary": "Cloudflare reported that it did not rotate one service token and three service accounts leaked in the October 2023 Okta compromise because it mistakenly believed they were unused. A threat actor used them from 14 November 2023 to access Cloudflare's Confluence wiki and Jira, returned on 22 November to establish persistence and reach its source code system, and was detected on 23 November; all access was cut off on 24 November.",
     "epistemicStatus": "reported",
     "reviewStatus": "seed_reviewed",
     "affectedEcosystems": [
