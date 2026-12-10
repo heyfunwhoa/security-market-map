@@ -887,3 +887,113 @@ export const sacrCandidateVendorSources: Source[] = [
   { id: "src-cato-agentic-ai-security", title: "Cato Networks, AI Security for Agents", url: "https://www.catonetworks.com/platform/agentic-ai-security/", canonicalUrl: "https://www.catonetworks.com/platform/agentic-ai-security/", publisher: "Cato Networks", sourceType: "vendor_marketing", publishedAt: null, retrievedAt: "2026-12-10", volatility: "fast",
     excerpt: "Product page: discovers local, custom and managed agents with their tools, MCP servers, data access and execution paths, and applies runtime controls to stop unauthorised or unsafe actions before execution." },
 ];
+
+// Vendors featured in SACR's reports (not the UADP profiles), checked against first-party pages or launch coverage on 2026-12-10.
+// Observo AI (now SentinelOne) and LayerX (now Akamai Workforce Protector) are not added: both are owned by vendors already in the catalog.
+const NIC = ["not_an_identity_control"] as Vendor["identityScopes"];
+
+export const sacrReportVendors: Vendor[] = [
+  vendor({
+    id: "artemis-security", slug: "artemis-security", name: "Artemis Security", website: "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/artemis-emerges-from-stealth-with-70m-to-rebuild-security-operati-1157440",
+    positioning: "New York AI-native security operations platform (founded 2025) that connects to existing sources such as cloud audit logs, identity providers and EDR, learns the customer's environment, writes and tunes its own detections, and turns activity into investigation-ready cases. Launched with $70M in seed and Series A funding.",
+    primaryCategoryIds: ["siem"], adjacentCategoryIds: ["ai-soc-investigation", "detection-engineering"], identityScopes: NIC,
+    openQuestions: [
+      "Company website not confirmed; the website field points to the April 2026 launch press release.",
+      "SACR's SecOps report uses Artemis as its case study; SACR does not state sponsorship.",
+      "Not the same company as Artemis Global Technologies, which also sells an 'Artemis Platform'.",
+    ],
+    facts: [
+      { label: "Headquarters", value: "New York, United States", sourceId: "src-artemis-securityweek-launch" },
+      { label: "Founded", value: "2025", sourceId: "src-artemis-securityweek-launch" },
+    ],
+  }),
+  vendor({
+    id: "cimento-ai", slug: "cimento-ai", name: "Cimento AI", website: "https://cimento.ai/",
+    positioning: "Salt Lake City human risk management platform that keeps a continuously updated risk profile for each employee from email, identity and cloud tools, runs multi-channel phishing simulation, and can trigger responses such as revoking access through the identity provider.",
+    primaryCategoryIds: ["security-awareness"], adjacentCategoryIds: ["insider-risk"], identityScopes: NIC,
+    openQuestions: [
+      "Early-stage ($3M pre-seed); customer base and agent-risk features not checked.",
+      "SACR's HRM report uses Cimento as its case study.",
+    ],
+    facts: [
+      { label: "Headquarters", value: "Salt Lake City, Utah, United States", sourceId: "src-cimento-saasnews-preseed" },
+      { label: "Funding", value: "$3M pre-seed", sourceId: "src-cimento-saasnews-preseed" },
+    ],
+  }),
+  vendor({
+    id: "stream-security", slug: "stream-security", name: "Stream Security", formerNames: ["Lightlytics"], website: "https://stream.security/",
+    positioning: "Cloud detection and response platform built on CloudTwin, a real-time model of the cloud environment that updates with each configuration change, giving SOC teams the state context behind cloud alerts across AWS, Azure, GCP and Kubernetes.",
+    primaryCategoryIds: ["cloud-detection"], adjacentCategoryIds: ["cspm"], identityScopes: NIC,
+    openQuestions: ["SACR's cloud twin report uses Stream as its case study.", "Claims about replacing native tools such as GuardDuty come from third-party listings, not checked."],
+  }),
+  vendor({
+    id: "vega", slug: "vega", name: "Vega", website: "https://www.vega.io/",
+    positioning: "Security analytics platform (founded 2024) built on a federated 'Security Analytics Mesh' that queries data where it sits, in SIEMs, data lakes and object storage, for hunting, detection and triage without migrating data first. Raised $65M in 2025.",
+    primaryCategoryIds: ["siem"], adjacentCategoryIds: ["detection-engineering", "ai-soc-investigation", "security-data-pipelines"], identityScopes: NIC,
+    openQuestions: ["Headquarters given as both New York and Israel in coverage; not confirmed.", "SACR assessed Vega in its 2025 SIEM review."],
+    facts: [
+      { label: "Founded", value: "2024", sourceId: "src-vega-about" },
+      { label: "Funding", value: "$65M (2025)", sourceId: "src-vega-siliconangle-funding" },
+    ],
+  }),
+  vendor({
+    id: "scanner", slug: "scanner", name: "Scanner", website: "https://scanner.dev/",
+    positioning: "Security data lake that indexes logs where they already sit, mainly object storage such as S3, to give fast full-text search, continuous detections and long retention alongside or instead of a SIEM, with an MCP server for AI agents.",
+    primaryCategoryIds: ["log-management"], adjacentCategoryIds: ["siem", "security-data-pipelines"], identityScopes: NIC,
+    openQuestions: ["Co-sponsored SACR's 2026 SIEM architecture report.", "Speed and cost-reduction figures are vendor claims."],
+  }),
+  vendor({
+    id: "sola-security", slug: "sola-security", name: "Sola Security", website: "https://sola.security/",
+    positioning: "Tel Aviv AI security platform where teams generate custom security apps from prompts or pick ready-made ones, querying across cloud, SaaS and identity tools for posture, access and detection questions, with agentic workflows added in 2025.",
+    primaryCategoryIds: ["soar"], adjacentCategoryIds: ["cspm", "ciem"], identityScopes: NIC,
+    openQuestions: ["SACR's agentic ISPM report benchmarks Sola; how that benchmark was run is not checked.", "Category fit is loose: Sola describes itself as a security app-building platform, not a SOAR."],
+    facts: [
+      { label: "Headquarters", value: "Tel Aviv, Israel", sourceId: "src-sola-securityweek-series-a" },
+      { label: "Funding", value: "$30M seed (2025) and $35M Series A (2025)", sourceId: "src-sola-securityweek-series-a" },
+    ],
+  }),
+  vendor({
+    id: "anomali", slug: "anomali", name: "Anomali", website: "https://www.anomali.com/",
+    positioning: "Security and IT operations platform that combines SIEM, UEBA, SOAR, XDR and a threat intelligence platform (ThreatStream) on one data lake, pitching native fusion of customer telemetry with threat intelligence.",
+    primaryCategoryIds: ["siem"], adjacentCategoryIds: ["threat-intelligence", "soar"], identityScopes: NIC,
+    openQuestions: ["SACR assessed Anomali in its 2025 SIEM review.", "Customer outcome figures in press releases are vendor claims."],
+    facts: [{ label: "Headquarters", value: "Redwood City, California, United States", sourceId: "src-anomali-rsac-2025" }],
+  }),
+  vendor({
+    id: "exabeam", slug: "exabeam", name: "Exabeam", website: "https://www.exabeam.com/",
+    positioning: "SIEM and UEBA vendor that merged with LogRhythm in July 2024 and kept the Exabeam name, offering a cloud-native security operations platform plus a self-managed SIEM for on-premises customers.",
+    primaryCategoryIds: ["siem"], adjacentCategoryIds: ["insider-risk"], identityScopes: NIC,
+    openQuestions: ["SACR assessed Exabeam in its 2025 SIEM review.", "Migration path for remaining LogRhythm customers not checked."],
+    facts: [
+      { label: "Headquarters", value: "Broomfield, Colorado, United States", sourceId: "src-exabeam-logrhythm-merger" },
+      { label: "Ownership", value: "Merged with LogRhythm, July 2024", sourceId: "src-exabeam-logrhythm-merger" },
+    ],
+  }),
+];
+
+export const sacrReportVendorSources: Source[] = [
+  { id: "src-artemis-securityweek-launch", title: "SecurityWeek, Artemis emerges from stealth with $70 million", url: "https://www.securityweek.com/artemis-emerges-from-stealth-with-70-million/", canonicalUrl: "https://www.securityweek.com/artemis-emerges-from-stealth-with-70-million/", publisher: "SecurityWeek", sourceType: "news", publishedAt: null, retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Launch coverage: New York-based Artemis, founded in 2025, built an AI platform to detect and contain threats across applications, users, machines and cloud workloads, raising $70 million." },
+  { id: "src-artemis-aws-marketplace", title: "AWS Marketplace, Artemis listing", url: "https://aws.amazon.com/marketplace/pp/prodview-hhcmwpxckg2qc", canonicalUrl: "https://aws.amazon.com/marketplace/pp/prodview-hhcmwpxckg2qc", publisher: "Amazon Web Services", sourceType: "vendor_marketing", publishedAt: null, retrievedAt: "2026-12-10", volatility: "fast",
+    excerpt: "Vendor listing: connects to sources such as CloudTrail, Okta, Entra ID and CrowdStrike, learns the environment and creates and tunes detections, replacing alert volume with cases. Lists a 12-month platform contract at $5,000,000." },
+  { id: "src-cimento-saasnews-preseed", title: "The SaaS News, Cimento AI raises $3M pre-seed", url: "https://www.thesaasnews.com/news/cimento-ai-raises-3m-pre-seed-2/", canonicalUrl: "https://www.thesaasnews.com/news/cimento-ai-raises-3m-pre-seed-2/", publisher: "The SaaS News", sourceType: "news", publishedAt: null, retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Funding coverage: Salt Lake City-based Cimento AI, founded by Zain Rizavi, Eric Liu and Paul Kong, raised $3 million pre-seed led by Bowery Capital and Indie.vc for its AI-native human risk management platform." },
+  { id: "src-stream-security-msspalert-cloud-twin", title: "MSSP Alert, Stream Security delivers real-time cloud security", url: "https://msspalert.com/news/stream-security-delivers-real-time-cloud-security", canonicalUrl: "https://msspalert.com/news/stream-security-delivers-real-time-cloud-security", publisher: "MSSP Alert", sourceType: "news", publishedAt: null, retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Coverage: Stream Security, formerly Lightlytics, unveiled Cloud Twin, which models a cloud environment so teams can see the impact of each operation in real time and investigate exposure and threats." },
+  { id: "src-vega-about", title: "Vega, About", url: "https://vega.io/about", canonicalUrl: "https://vega.io/about", publisher: "Vega", sourceType: "vendor_marketing", publishedAt: null, retrievedAt: "2026-12-10", volatility: "moderate",
+    excerpt: "Company page: founded in 2024 and backed by Cyberstarts, Accel, Redpoint and CRV, Vega sells an agentic cyber defense platform on its Security Analytics Mesh, using security data wherever it sits without migration." },
+  { id: "src-vega-siliconangle-funding", title: "SiliconANGLE, Cybersecurity startup Vega gets $65M funding to replace SIEM with SAM", url: "https://siliconangle.com/2025/09/16/cybersecurity-startup-vega-gets-65m-funding-replace-siem-sam/", canonicalUrl: "https://siliconangle.com/2025/09/16/cybersecurity-startup-vega-gets-65m-funding-replace-siem-sam/", publisher: "SiliconANGLE", sourceType: "news", publishedAt: "2025-09-16", retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Funding coverage: Vega raised $65 million for a federated security analytics mesh that decouples detection from SIEM data storage." },
+  { id: "src-scanner-docs", title: "Scanner docs, What is Scanner", url: "https://docs.scanner.dev/scanner", canonicalUrl: "https://docs.scanner.dev/scanner", publisher: "Scanner", sourceType: "official_docs", publishedAt: null, retrievedAt: "2026-12-10", volatility: "moderate",
+    excerpt: "Product docs: Scanner indexes security data where it lives (object storage, SaaS tools and lake streams) for fast search, continuous detections and long retention without SIEM-scale costs, often alongside an existing SIEM." },
+  { id: "src-sola-securityweek-series-a", title: "SecurityWeek, Sola Security raises $35M to bring no-code app building to cybersecurity teams", url: "https://www.securityweek.com/sola-security-raises-35m-to-bring-no-code-app-building-to-cybersecurity-teams/", canonicalUrl: "https://www.securityweek.com/sola-security-raises-35m-to-bring-no-code-app-building-to-cybersecurity-teams/", publisher: "SecurityWeek", sourceType: "news", publishedAt: null, retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Funding coverage: the Israeli startup, out of stealth since March 2025 with a $30M seed, raised a $35M Series A for an AI no-code platform that designs and deploys custom security apps." },
+  { id: "src-anomali-rsac-2025", title: "Business Wire, Anomali sweeps Global InfoSec Awards at RSAC 2025", url: "https://www.businesswire.com/news/home/20250428663245/en", canonicalUrl: "https://www.businesswire.com/news/home/20250428663245/en", publisher: "Business Wire", sourceType: "press_release", publishedAt: "2025-04-28", retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Anomali press release (Redwood City, Calif.): describes itself as an AI-powered security and IT operations platform that fuses customer telemetry and threat intelligence in a cloud-native data lake." },
+  { id: "src-exabeam-logrhythm-merger", title: "Exabeam, Exabeam and LogRhythm complete merger", url: "https://www.exabeam.com/press-releases/exabeam-and-logrhythm-complete-merger-and-announce-new-company-details/", canonicalUrl: "https://www.exabeam.com/press-releases/exabeam-and-logrhythm-complete-merger-and-announce-new-company-details/", publisher: "Exabeam", sourceType: "press_release", publishedAt: "2024-07-17", retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "Press release (Broomfield, Colo.): Exabeam and LogRhythm completed their merger, kept the Exabeam name, and named the cloud-native Exabeam Security Operations Platform as the base of future products, with a self-managed SIEM option." },
+  { id: "src-sentinelone-10q-observo", title: "SentinelOne Form 10-Q (quarter ended 31 Oct 2026), acquisitions note", url: "https://www.sec.gov/Archives/edgar/data/0001583708/000158370826000064/s-20261031.htm", canonicalUrl: "https://www.sec.gov/Archives/edgar/data/0001583708/000158370826000064/s-20261031.htm", publisher: "U.S. Securities and Exchange Commission", sourceType: "official_docs", publishedAt: null, retrievedAt: "2026-12-10", volatility: "stable",
+    excerpt: "SEC filing: SentinelOne completed its acquisition of Observo, Inc., an AI-ready data pipeline provider, on 22 September 2025 for about $130.2 million in cash plus Class A common stock." },
+  { id: "src-akamai-workforce-protector", title: "Akamai, Workforce Protector (formerly LayerX)", url: "https://www.akamai.com/products/akamai-workforce-protector", canonicalUrl: "https://www.akamai.com/products/akamai-workforce-protector", publisher: "Akamai", sourceType: "vendor_marketing", publishedAt: null, retrievedAt: "2026-12-10", volatility: "moderate",
+    excerpt: "Product page: Akamai acquired LayerX; Akamai Workforce Protector, formerly LayerX, is a browser extension that adds security and AI usage control to any browser without switching browsers." },
+];

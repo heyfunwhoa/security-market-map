@@ -3,7 +3,7 @@ id: "security-data-pipelines"
 type: "category"
 name: "Security data pipeline platforms (SDPP)"
 layer: "core"
-vendors: 4
+vendors: 6
 ---
 
 # Security data pipeline platforms (SDPP)
@@ -34,6 +34,8 @@ Ingest, validate, normalize, enrich and route security telemetry before downstre
 ## Vendors (adjacent)
 
 - Panther
+- Vega
+- Scanner
 
 ## What buyers do instead
 

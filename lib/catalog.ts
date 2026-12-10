@@ -362,7 +362,7 @@ import {
   endpointDirClaims,
   endpointDirProductClaims,
 } from "./data/agentic-endpoint-directory-batch-2026-12";
-import { sacrSubstackSources, sacrCandidateVendors, sacrCandidateVendorSources } from "./data/sacr-substack-2026-12";
+import { sacrSubstackSources, sacrCandidateVendors, sacrCandidateVendorSources, sacrReportVendors, sacrReportVendorSources } from "./data/sacr-substack-2026-12";
 import {
   aiSocMdrVendors,
   aiSocMdrProducts,
@@ -559,6 +559,7 @@ function parseCatalog(): Catalog {
           dashVendor,
           ...agentStartupVendors,
           ...sacrCandidateVendors,
+          ...sacrReportVendors,
           ...formalVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
@@ -712,6 +713,7 @@ function parseCatalog(): Catalog {
         ...emailSecuritySources,
         ...sacrSubstackSources,
         ...sacrCandidateVendorSources,
+        ...sacrReportVendorSources,
         ...secopsWorkflowEvidence.sources,
         ...secopsProfileSources,
         ...aiAgentMarketSources,

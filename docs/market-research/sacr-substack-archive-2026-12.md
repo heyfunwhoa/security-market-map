@@ -104,7 +104,8 @@ None of these needs a new category now. Each maps onto existing IDs; the right m
 ## Candidate vendors not in the catalog
 
 - **Added from UADP profiles** (research candidates, first-party sources in the same data file): `sun-security`, `mint-security`, `jumpcloud`, `cato-networks`. Sun Security's site gives no founding date or headquarters, so those come only from SACR and are left as open questions.
-- **Not added, from reports** (each needs first-party sources before a vendor record): Artemis (SecOps case study), Cimento (HRM case study), Stream Security (cloud twin case study), Anomali, Exabeam and Vega (SIEM assessment), Observo AI (acquired by SentinelOne, per SACR), Scanner (SIEM sponsor), Sola (ISPM benchmark), LayerX (browser security).
+- **Added from reports** (research candidates, sources in the same data file): `artemis-security`, `cimento-ai`, `stream-security` (formerly Lightlytics), `vega`, `scanner`, `sola-security`, `anomali`, `exabeam` (merged with LogRhythm, 2024). Artemis's own domain is not confirmed, so its website field points to the launch release.
+- **Not added because they were acquired:** Observo AI is SentinelOne's (completed 22 Sep 2025, per SentinelOne's 10-Q), and LayerX is now Akamai Workforce Protector (Akamai product page). Both parents are already in the catalog; sources `src-sentinelone-10q-observo` and `src-akamai-workforce-protector` record the ownership.
 - **Already tracked another way:** CyberArk appears through Palo Alto Networks acquisition claims (`lib/data/claims.ts`).
 
 ## Items to verify before citing
