@@ -409,6 +409,102 @@ const seeds: SourceSeed[] = [
     excerpt:
       "Draft candidate European cybersecurity certification scheme for EU Digital Identity Wallets under the Cybersecurity Act, version for ECCG opinion and public review dated 31 Mar 2026.",
   },
+  // Batch 3 (2026-12-09): agent and workload identity protocols (IETF, MCP, A2A, SPIFFE, OpenID Foundation)
+  {
+    id: "src-ietf-wimse-arch-09",
+    title:
+      "IETF draft-ietf-wimse-arch-09, Workload Identity in a Multi System Environment (WIMSE) Architecture",
+    url: "https://datatracker.ietf.org/doc/html/draft-ietf-wimse-arch-09",
+    publisher: "IETF",
+    author: "J. Salowey, Y. Rosomakho and H. Tschofenig",
+    sourceType: "official_docs",
+    publishedAt: "2026-11-17",
+    volatility: "fast",
+    excerpt:
+      "Internet-Draft (informational, WG document). Section 3.4.11 treats AI agents as delegated workloads: distinct agents that need separate audit or revocation SHOULD NOT share a workload identity, and each hop in an agent-to-agent chain MUST scope and re-bind the security context.",
+  },
+  {
+    id: "src-ietf-wimse-aims-01",
+    title: "IETF draft-ietf-wimse-aims-01, AI Identity Management System",
+    url: "https://datatracker.ietf.org/doc/draft-ietf-wimse-aims/",
+    publisher: "IETF",
+    author:
+      "P. Kasselman, J. Lombardo, Y. Rosomakho, B. Campbell, N. Steele and A. Parecki",
+    sourceType: "official_docs",
+    publishedAt: "2026-11-02",
+    volatility: "fast",
+    excerpt:
+      "WIMSE working group draft proposing best practices for AI agent authentication and authorization using WIMSE and the OAuth 2.0 family, without defining new protocols; replaces draft-klrc-aiagent-auth.",
+  },
+  {
+    id: "src-ietf-rfc8693",
+    title: "RFC 8693, OAuth 2.0 Token Exchange",
+    url: "https://www.rfc-editor.org/rfc/rfc8693",
+    publisher: "IETF",
+    author: "M. Jones, A. Nadalin, B. Campbell, J. Bradley and C. Mortimore",
+    sourceType: "standard",
+    publishedAt: "2020-01-15",
+    volatility: "stable",
+    excerpt:
+      "Standards Track RFC defining an HTTP- and JSON-based Security Token Service protocol for obtaining tokens from OAuth 2.0 authorization servers, including tokens using impersonation and delegation.",
+  },
+  {
+    id: "src-ietf-txn-tokens-11",
+    title: "IETF draft-ietf-oauth-transaction-tokens-11, Transaction Tokens",
+    url: "https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/",
+    publisher: "IETF",
+    author: "A. Tulshibagwale, G. Fletcher and P. Kasselman",
+    sourceType: "official_docs",
+    publishedAt: "2026-07-30",
+    volatility: "fast",
+    excerpt:
+      "Standards-track Internet-Draft; WG consensus, waiting for write-up, with a Dec 2026 milestone to submit to the IESG. Txn-Tokens propagate user identity, workload identity and authorization context through a call chain within a trust domain, issued via RFC 8693.",
+  },
+  {
+    id: "src-mcp-authorization-2026-07-28",
+    title: "Model Context Protocol specification (2026-07-28): Authorization",
+    url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+    publisher: "Model Context Protocol",
+    sourceType: "official_docs",
+    publishedAt: "2026-07-28",
+    volatility: "fast",
+    excerpt:
+      "Authorization is optional; when used over HTTP, MCP servers act as OAuth 2.1 resource servers, MUST implement OAuth 2.0 Protected Resource Metadata (RFC 9728), and clients MUST send RFC 8707 resource indicators. STDIO implementations take credentials from the environment.",
+  },
+  {
+    id: "src-spiffe-overview",
+    title: "SPIFFE Overview",
+    url: "https://spiffe.io/docs/latest/spiffe-about/overview/",
+    publisher: "SPIFFE",
+    sourceType: "official_docs",
+    publishedAt: null,
+    volatility: "moderate",
+    excerpt:
+      "Open-source standards for identifying software systems; short-lived cryptographic identity documents (SVIDs) delivered through an API, in X.509, JWT and WIT formats. Lists issuers including SPIRE, Aembit, Cofide, Defakto, Google Cloud, Idira, Red Hat, Teleport and Vijil.",
+  },
+  {
+    id: "src-a2a-spec-1-0",
+    title: "Agent2Agent (A2A) Protocol Specification 1.0.0",
+    url: "https://a2a-protocol.org/latest/specification/",
+    publisher: "The Linux Foundation",
+    sourceType: "official_docs",
+    publishedAt: null,
+    volatility: "fast",
+    excerpt:
+      "Latest released version 1.0.0: an open standard for communication and interoperability between independent, opaque AI agent systems, reusing HTTP, JSON-RPC 2.0 and Server-Sent Events and aligning authentication and authorization with enterprise practice.",
+  },
+  {
+    id: "src-openid-agentic-ai-2025",
+    title: "OpenID Foundation, Identity Management for Agentic AI (whitepaper)",
+    url: "https://openid.net/wp-content/uploads/2025/10/Identity-Management-for-Agentic-AI.pdf",
+    publisher: "OpenID Foundation",
+    author: "AI Identity Management Community Group (lead editor Tobin South)",
+    sourceType: "official_docs",
+    publishedAt: "2025-10-07",
+    volatility: "moderate",
+    excerpt:
+      "OAuth 2.1 works for agents within single trust domains and synchronous operations but may fall short for cross-domain, highly autonomous or asynchronous cases; user impersonation by agents should be replaced by explicit delegated authority.",
+  },
 ];
 
 export const agentIdentityStandardsSources: Source[] = seeds.map((s) => ({
@@ -720,6 +816,71 @@ const claimSeeds: ClaimSeed[] = [
     "medium",
     "ENISA's draft candidate scheme (Mar 2026) would set up EU cybersecurity certification for European Digital Identity Wallets under the Cybersecurity Act, and says no EUDI Wallet had been deployed or certified in early 2026.",
     "Draft for ECCG opinion and public review; not adopted.",
+  ],
+  // Batch 3: agent and workload identity protocols
+  [
+    "claim-ietf-wimse-arch-agents",
+    "agent-identity",
+    "src-ietf-wimse-arch-09",
+    "medium",
+    "The IETF WIMSE architecture draft says logically distinct AI agents that need to be independently audited, revoked or subjected to policy should not share a workload identity, and that each hop in an agent-to-agent delegation chain must scope and re-bind the security context.",
+    "Internet-Draft -09 (17 Nov 2026), informational, work in progress. Section 3.4.11 treats AI agents as a special case of delegated workloads.",
+  ],
+  [
+    "claim-ietf-wimse-aims",
+    "agent-identity",
+    "src-ietf-wimse-aims-01",
+    "medium",
+    "The IETF WIMSE working group's AI Identity Management System draft proposes best practices for AI agent authentication and authorization built on WIMSE and the OAuth 2.0 family rather than new protocols.",
+    "WG document -01 (2 Nov 2026), informational, work in progress. Authors are from Defakto, AWS, Zscaler, Ping Identity, OpenAI and Okta.",
+  ],
+  [
+    "claim-ietf-rfc8693",
+    "wim",
+    "src-ietf-rfc8693",
+    "high",
+    "RFC 8693 (OAuth 2.0 Token Exchange, Jan 2020) defines a security token service protocol for obtaining tokens from OAuth 2.0 authorization servers, including tokens that express impersonation and delegation.",
+    "Standards Track RFC. WIMSE and the Transaction Tokens draft both build on it.",
+  ],
+  [
+    "claim-ietf-txn-tokens",
+    "wim",
+    "src-ietf-txn-tokens-11",
+    "medium",
+    "The IETF Transaction Tokens draft defines short-lived tokens that carry user identity, workload identity and authorization context through a call chain within one trust domain, issued through RFC 8693 token exchange.",
+    "Draft -11; OAuth WG consensus reached, waiting for write-up, with a Dec 2026 milestone to submit to the IESG. Not an RFC.",
+  ],
+  [
+    "claim-mcp-authorization-2026",
+    "mcp-security",
+    "src-mcp-authorization-2026-07-28",
+    "high",
+    "The MCP specification (2026-07-28) makes authorization optional, but when used over HTTP it has MCP servers act as OAuth 2.1 resource servers that must publish Protected Resource Metadata (RFC 9728), and clients must send RFC 8707 resource indicators naming the server.",
+    "STDIO-based servers are told to take credentials from the environment instead, which leaves local MCP servers outside OAuth.",
+  ],
+  [
+    "claim-spiffe-svid",
+    "wim",
+    "src-spiffe-overview",
+    "high",
+    "SPIFFE is a set of open-source standards that issue short-lived cryptographic identity documents (SVIDs) to workloads through an API, in X.509, JWT or WIT formats.",
+    "SPIFFE's own issuer table lists SPIRE, Aembit, Cofide, Defakto, Google Cloud, Idira, Red Hat, Teleport and Vijil (checked 2026-12-09).",
+  ],
+  [
+    "claim-a2a-1-0",
+    "agentic-runtime",
+    "src-a2a-spec-1-0",
+    "medium",
+    "The Agent2Agent (A2A) protocol, at version 1.0.0 under the Linux Foundation, is an open standard for communication between independent, opaque AI agent systems that reuses HTTP, JSON-RPC 2.0 and Server-Sent Events.",
+    "Only the introduction was read; the spec's authentication and authorization section was not loaded in full.",
+  ],
+  [
+    "claim-openid-agentic-ai",
+    "agent-identity",
+    "src-openid-agentic-ai-2025",
+    "medium",
+    "The OpenID Foundation's Oct 2025 whitepaper says OAuth 2.1 works for agents inside a single trust domain but may fall short for cross-domain, autonomous or asynchronous cases, and that agents impersonating users should be replaced by explicit delegated authority.",
+    "Community group whitepaper, not a specification.",
   ],
 ];
 

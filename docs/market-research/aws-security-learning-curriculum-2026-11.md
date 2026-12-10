@@ -2,6 +2,10 @@
 
 **Status:** proposed curriculum for review | **Date:** 2026-11-17 | **Owner:** Security Market Map (reference), Builder Academy (future instructional consumer) | **No cloud resources created**
 
+## December 2026 re:Invent extension
+
+See [AWS re:Invent 2026 security product map](aws-reinvent-2026-security-product-map.md) for named Continuum capabilities, IAM agent/workload identity, Greenlight and Assurance, the release/preview boundary, and the next service-level research queue. The existing eight-module foundation remains canonical; extend modules 2–8 with these examples. No learner progress or private interview context belongs in this public map.
+
 ## Complete Security Hub + AI expansion roadmap
 
 See [Security Hub + AI security curriculum and product roadmap](aws-security-hub-ai-curriculum-roadmap-2026-11.md) for Essentials and add-ons, native AWS integrations, all 23 curated Extended partners, Bedrock and AgentCore security, and phased learning implementation. This is a research curriculum, not released product coverage.

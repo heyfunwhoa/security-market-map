@@ -718,6 +718,171 @@ export const vendors: Vendor[] = [
 ];
 
 export const products: Product[] = [
+  {
+    "id": "aws-continuum-penetration-testing",
+    "slug": "aws-continuum-penetration-testing",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Continuum for penetration testing",
+    "positioning": "AWS says continuous penetration tests run at deployment in a CI/CD pipeline and emit remediation guidance. Its threat-modeling capability evaluates design documents or code using STRIDE.",
+    "primaryCategoryIds": [
+      "autonomous-pentesting"
+    ],
+    "adjacentCategoryIds": [
+      "threat-modeling",
+      "dast"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "not_an_identity_control"
+    ],
+    "availability": "generally_available",
+    "availabilityNote": "AWS announced GA for continuous testing and threat modeling on Dec 1; check the supported Regions and testing scope. Formerly AWS Security Agent.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-continuum-software-supply-chain",
+    "slug": "aws-continuum-software-supply-chain",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Continuum for software supply chain",
+    "positioning": "AWS says this capability evaluates open-source packages and MCP servers before installation, blocking those classified as malicious in supported developer or build environments.",
+    "primaryCategoryIds": [
+      "software-supply-chain"
+    ],
+    "adjacentCategoryIds": [
+      "mcp-security"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "not_an_identity_control"
+    ],
+    "availability": "limited",
+    "availabilityNote": "Package/MCP blocking is in public preview; hardened runtime images are separately in gated preview. Check supported environments and Regions.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-continuum-threats",
+    "slug": "aws-continuum-threats",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Continuum for threats",
+    "positioning": "AWS says the service correlates GuardDuty, CloudTrail, Config and customer context, produces an investigation report and can take authorized containment actions for supported AWS credentials and EC2 resources.",
+    "primaryCategoryIds": [
+      "ai-soc-investigation"
+    ],
+    "adjacentCategoryIds": [
+      "cloud-detection",
+      "soar"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "not_an_identity_control"
+    ],
+    "availability": "limited",
+    "availabilityNote": "Gated preview as of Dec 1; response options are limited to supported actions and customer authorization.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-threats-gated-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-continuum-agents",
+    "slug": "aws-continuum-agents",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Continuum for agents",
+    "positioning": "AWS says this capability discovers agents across AWS, Azure and GCP, including unregistered agents, and presents evidence about their identities, permissions, models and tools.",
+    "primaryCategoryIds": [
+      "shadow-ai-discovery"
+    ],
+    "adjacentCategoryIds": [
+      "agent-identity",
+      "ai-governance"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "agent"
+    ],
+    "availability": "limited",
+    "availabilityNote": "Gated preview in selected Regions; confirm supported workload and inventory coverage.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-iam-agent-workload-identity",
+    "slug": "aws-iam-agent-workload-identity",
+    "vendorId": "amazon-web-services",
+    "name": "AWS IAM agent and workload identity",
+    "positioning": "AWS describes runtime attestation through STS for supported workloads, identity-linked role sessions, short-lived JWT or X.509 credentials for non-AWS services, and attribution in CloudTrail.",
+    "primaryCategoryIds": [
+      "wim",
+      "agent-identity"
+    ],
+    "adjacentCategoryIds": [
+      "nhi"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "nhi",
+      "agent"
+    ],
+    "availability": "limited",
+    "availabilityNote": "IAM feature in preview for EKS, AgentCore Runtime and AgentCore Gateway; separate from IAM Roles Anywhere and Credential Broker.",
+    "officialUrl": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-greenlight",
+    "slug": "aws-greenlight",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Greenlight",
+    "positioning": "AWS says Greenlight helps translate procedures into approved deterministic policies and checks agent actions outside the agent before execution on supported enforcement surfaces.",
+    "primaryCategoryIds": [
+      "agentic-runtime"
+    ],
+    "adjacentCategoryIds": [
+      "ai-governance",
+      "mcp-security"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "agent"
+    ],
+    "availability": "limited",
+    "availabilityNote": "Preview; approved policies deploy to AgentCore Gateway and Strands Box. Check supported tools and Regions.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-assurance",
+    "slug": "aws-assurance",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Assurance",
+    "positioning": "AWS says Assurance discovers AWS resources, collects evidence for technical controls and maps evidence to regulatory or custom frameworks. Teams supply evidence for non-technical controls.",
+    "primaryCategoryIds": [
+      "grc-controls"
+    ],
+    "adjacentCategoryIds": [],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "not_an_identity_control"
+    ],
+    "availability": "generally_available",
+    "availabilityNote": "GA announced Dec 1 in selected Regions; verify framework and resource coverage.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+    "useCaseIds": []
+  },
   product({
     id: "anzenna-platform",
     slug: "anzenna-platform",

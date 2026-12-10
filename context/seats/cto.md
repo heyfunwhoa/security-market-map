@@ -29,8 +29,8 @@ Engineering strategy and delivery; co-sponsors platform and developer-security b
 ## Pains
 
 - Security work competes with the product roadmap for the same engineers — hypothesis
-- Security tools that aren't developer-friendly slow delivery — sourced ([Latio Tech](https://www.legitsecurity.com/hubfs/2026-Latio-Application-Security-Report.pdf))
-- Engineers lose hours each week triaging false positives and duplicate findings — sourced ([Digitalisation World](https://m.digitalisationworld.com/news/68715/growing-developer-focus-on-software-security))
+- Security tools that aren't developer-friendly slow delivery — sourced ([Invicti (quoting Latio Tech)](https://www.invicti.com/blog/web-security/latio-2026-application-security-market-report-the-move-to-outcome-driven-platforms))
+- Engineers lose hours each week triaging false positives and duplicate findings — sourced ([JFrog (press release)](https://jfrog.com/press-room/idc-study-shows-growing-developer-focus-on-software-security-impacting-competitive-advantage/))
 - Enterprise deals stall or slip when security proof arrives late — sourced ([Vanta](https://vanta.com/resources/security-communication-report))
 - AI coding tools and agents reach production systems before anyone sets access rules — hypothesis
 
