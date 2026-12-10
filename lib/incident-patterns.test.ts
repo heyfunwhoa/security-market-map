@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { csfCategories } from "@/lib/data/compliance-frameworks";
+// Pinned copy of the shared contract validator from technical-docs-platform.
+import { validateIncidentPatterns } from "@/lib/contracts/incident-patterns-v1/validate.mjs";
 import { catalog } from "@/lib/catalog";
 import {
   allPatternEntries,
@@ -231,6 +233,10 @@ describe("pattern themes", () => {
     const rendered = renderThemesDoc();
     if (process.env.UPDATE_PATTERN_THEMES) writeFileSync(DOC, rendered);
     expect(readFileSync(DOC, "utf8")).toBe(rendered);
+  });
+
+  it("passes the shared incident-patterns-v1 contract", () => {
+    expect(validateIncidentPatterns(buildPatternExport())).toEqual([]);
   });
 
   it("matches the generated export", () => {
