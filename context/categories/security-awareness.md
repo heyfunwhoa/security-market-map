@@ -3,7 +3,7 @@ id: "security-awareness"
 type: "category"
 name: "Security awareness"
 layer: "core"
-vendors: 13
+vendors: 14
 ---
 
 # Security awareness
@@ -40,6 +40,7 @@ Training and simulated phishing for people. It changes behavior. It does not rep
 
 - Proofpoint
 - Mimecast
+- Aikido Security
 - Doppel
 - Sublime Security
 - Kaseya

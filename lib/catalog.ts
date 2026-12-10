@@ -373,6 +373,12 @@ import {
   codingAgentGuardrailSources,
   codingAgentGuardrailClaims,
 } from "./data/coding-agent-guardrails-appsec-2026-12";
+import {
+  appsecProfileProducts,
+  appsecProfileSources,
+  appsecProfileClaims,
+  appsecProfileEvents,
+} from "./data/appsec-vendor-profiles-2026-12";
 import { productSplitSources, productSplitProducts, productSplitClaims } from "./data/product-split-2026-12";
 import { pricingStorySources, pricingStoryCustomerStories, pricingStorySignals } from "./data/pricing-stories-2026-12";
 import {
@@ -514,6 +520,7 @@ function parseCatalog(): Catalog {
       ...gapBatchClaims,
       ...verificationClaims,
       ...codingAgentGuardrailClaims,
+      ...appsecProfileClaims,
       ...productSplitClaims,
       ...ciamCandidateClaims,
       ...workforceCandidateClaims,
@@ -615,6 +622,7 @@ function parseCatalog(): Catalog {
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
         ...codingAgentGuardrailProducts,
+        ...appsecProfileProducts,
       ]),
     capabilities: z
       .array(capabilitySchema)
@@ -718,6 +726,7 @@ function parseCatalog(): Catalog {
         ...gapBatchSources,
         ...verificationSources,
         ...codingAgentGuardrailSources,
+        ...appsecProfileSources,
         ...productSplitSources,
         ...pricingStorySources,
         ...ciamCandidateSources,
@@ -752,6 +761,7 @@ function parseCatalog(): Catalog {
         ...bayGhosteyeEvents,
         ...agenticEndpointEvents,
         ...verificationEvents,
+        ...appsecProfileEvents,
         ...runtimeHumanEvents,
         ...ciamEvents,
         ...workstationEvents,

@@ -3,7 +3,7 @@ id: "sca"
 type: "category"
 name: "Software composition analysis"
 layer: "core"
-vendors: 27
+vendors: 28
 ---
 
 # Software composition analysis
@@ -37,14 +37,15 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Checkmarx: Homepage retrieved 26 Oct 2026 says SAST runs in the IDE and CI, and that secrets detection blocks credentials before they enter Git. SCA is named as flagging risky dependencies and is not a vulnerable-dependency cell.
 - Veracode: AppSec testing vendor. Often met in established programs. No capability cell is filled.
 - Mend: Named on SCA and SAST shortlists. Former name WhiteSource. No dependency claim is checked.
-- Endor Labs: Dependency and reachability vendor on SCA shortlists. No reachability claim is checked.
-- Aikido Security: AppSec vendor named across SCA, SAST, and secrets. Do not treat the logo as all three licensed.
+- Endor Labs: AppSec platform that began in open-source dependency security and now covers source code, dependencies and container images, using reachability analysis to cut noise. AURI brings free Skills, MCP and CLI tools to developers and coding agents, and coding-agent governance adds hook-based allow or deny. Co-founded by CEO Varun Badhwar and Dimitri Stiliadis; a backer of the Opengrep fork.
+- Aikido Security: Developer-first security platform founded in Ghent, spanning code, cloud, runtime and offensive testing, with autofix. Added Device Protection for developer workstations, an MCP server for coding agents and, in Oct 2026, Noon for workforce security including AI governance. Initiated the Opengrep fork of Semgrep CE. Raised a $370M Series C at a $4B valuation in Dec 2026.
 - Socket: Dependency supply-chain vendor. A malicious-package signal is not a CVE scanner unless that is what they show.
 - Labrador Labs: Software supply chain security vendor for SBOM generation, open-source vulnerability detection and license compliance.
 
 ## Vendors (adjacent)
 
 - GitHub
+- Semgrep
 - Aqua Security
 - Cycode
 - Synopsys

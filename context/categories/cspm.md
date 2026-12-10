@@ -3,7 +3,7 @@ id: "cspm"
 type: "category"
 name: "Cloud posture (CSPM)"
 layer: "core"
-vendors: 12
+vendors: 13
 ---
 
 # Cloud posture (CSPM)
@@ -40,6 +40,7 @@ Misconfiguration of cloud control planes: public storage, open security groups, 
 - Lacework
 - Uptycs
 - Gomboc
+- Aikido Security
 - Normalyze
 
 ## What buyers do instead
