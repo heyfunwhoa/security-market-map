@@ -124,7 +124,9 @@ describe("incident pattern entries", () => {
 });
 
 describe("verification gate", () => {
-  const base = allPatternEntries[0];
+  const base = allPatternEntries.find(
+    (e) => e.verification.status === "unverified",
+  )!;
   const verified = {
     ...base,
     status: "reviewed" as const,

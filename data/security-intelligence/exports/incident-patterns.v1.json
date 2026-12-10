@@ -628,7 +628,7 @@
       "timeline": [
         {
           "event": "detected",
-          "on": "2026-11",
+          "on": "2026-11-02",
           "sourceId": "source:notion-fireworks-advisory-2026"
         }
       ],
@@ -640,14 +640,14 @@
       },
       "shareable": false,
       "verification": {
-        "status": "unverified",
-        "verifiedAt": null,
-        "verifiedBy": null,
-        "confidence": "unassessed",
-        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "not_assessed"
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Notion's advisory (stored copy retrieved 2026-12-10) and checked notification dates, scope, key revocation, issuer reporting, disconnection and customer guidance.",
+        "limitations": "'Detected' here is the date the vendor first notified Notion; Fireworks first described the data as synthetic test data. The rotation advice is conditional, not for all customers; the feed's summary words it as a general instruction."
       },
-      "rationale": "Notion says attackers reached Notion AI chat transcripts held by its vendor Fireworks AI, revoked Notion API keys found in them and told customers to rotate any keys pasted into Notion AI.",
+      "rationale": "Notion says its vendor Fireworks AI first told it on 2 November that a dataset was accessed, which Notion found held Insights chat transcripts after analysing it on 8 November. Notion disconnected from Fireworks, revoked exposed Notion API keys found in the messages, reported third-party keys to their issuers, and told customers who pasted credentials into Notion AI during the incident window to rotate them.",
       "doesNotImply": "That Notion's own systems were breached, or that pasted third-party keys were confirmed misused. 'Stolen' here means exposed to the attacker.",
       "sources": [
         {
@@ -700,6 +700,11 @@
       ],
       "timeline": [
         {
+          "event": "exposure",
+          "on": "2026-10",
+          "sourceId": "source:barracuda-intrusion-2026"
+        },
+        {
           "event": "attacker_activity_start",
           "on": "2026-11-01",
           "sourceId": "source:barracuda-intrusion-2026"
@@ -718,15 +723,15 @@
       },
       "shareable": false,
       "verification": {
-        "status": "unverified",
-        "verifiedAt": null,
-        "verifiedBy": null,
-        "confidence": "unassessed",
-        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "not_assessed"
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Barracuda's post (stored copy retrieved 2026-12-10) and checked the key, vendor compromise, dates, account count, build-log step and customer instruction.",
+        "limitations": "The post calls it a 44-hour intrusion; its own timestamps (1 Nov 04:33 UTC to 2 Nov 23:31 UTC) span about 43 hours. The post doesn't say the vendor is an AI company, although the feed's title and summary do."
       },
-      "rationale": "Barracuda says a cloud key it gave an AI vendor for a past project was never retired, was used after the vendor was breached, and that the attacker made a build workflow print secrets into job logs.",
-      "doesNotImply": "That the vendor was negligent, or that any one control would have stopped the 44-hour intrusion.",
+      "rationale": "Barracuda says a cloud key it gave a third-party vendor for a past project was never retired, was found by the attacker after the vendor's development environment was compromised in October, and was used to move through about 10 cloud accounts. The attacker pushed branches that triggered a build workflow which printed secrets into the job log, encoded to get past masking.",
+      "doesNotImply": "That the vendor is an AI company (Barracuda's post says third-party vendor), that the vendor was negligent, or that any one control would have stopped the intrusion.",
       "sources": [
         {
           "id": "source:barracuda-intrusion-2026",
@@ -873,7 +878,7 @@
         "verifiedBy": null,
         "confidence": "unassessed",
         "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "not_assessed"
+        "limitations": "Primary source fetch awaiting permission on 2026-12-10."
       },
       "rationale": "Northflank says an attacker exploited an API flaw to reach the platform database and the keys that decrypt stored secrets; about 1.5% of customer teams had secrets extracted and reported misuse so far involves AI provider keys.",
       "doesNotImply": "That every extracted key was misused, or which AI providers were affected.",
@@ -1021,7 +1026,13 @@
         "source_code_accessed",
         "malicious_release_shipped"
       ],
-      "timeline": [],
+      "timeline": [
+        {
+          "event": "attacker_activity_end",
+          "on": "2026-11-01",
+          "sourceId": "source:cursor-incident-update-2026"
+        }
+      ],
       "derivedTiming": {
         "attackerWindowDays": null,
         "daysToDetect": null,
@@ -1030,15 +1041,15 @@
       },
       "shareable": false,
       "verification": {
-        "status": "unverified",
-        "verifiedAt": null,
-        "verifiedBy": null,
-        "confidence": "unassessed",
-        "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "not_assessed"
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Cursor's incident update (stored copy retrieved 2026-12-10) and checked the vendor key, trace bucket, unredacted credentials, SaaS and repository access, the 11-hour cache window and the 5,000-user ceiling.",
+        "limitations": "Start and detection dates aren't stated. Last observed attacker activity was 1 November and was blocked. Less than 0.01% of customers had API credentials exposed."
       },
       "rationale": "Cursor says a key it issued to its AI vendor was exposed there, copied coding-agent traces held unredacted credentials that the attacker used, and tampered extension builds sat in its marketplace cache for about 11 hours on 29 October.",
-      "doesNotImply": "That any user who received a tampered build was compromised, or that production systems were reached (Cursor says they were not).",
+      "doesNotImply": "That any user who received a tampered build was compromised, or that production was untouched: Cursor says production systems weren't affected and its release system was never accessed, but it redeployed production as a precaution. When the intrusion began isn't stated.",
       "sources": [
         {
           "id": "source:cursor-incident-update-2026",
@@ -1105,7 +1116,7 @@
         "verifiedBy": null,
         "confidence": "unassessed",
         "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "not_assessed"
+        "limitations": "Primary source is a post on X, which the fetch tool can't read reliably; needs a manual check."
       },
       "rationale": "Warp's CEO says a vendor in Warp's infrastructure was exploited and a limited amount of agent trace and telemetry data was reached; he says it appears to have come from an agent swarm.",
       "doesNotImply": "That an AI agent did the attack (the CEO says it appears so; the brief records attacker AI use as not stated) or that credentials were in the exposed traces.",
@@ -1162,7 +1173,7 @@
         "verifiedBy": null,
         "confidence": "unassessed",
         "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "not_assessed"
+        "limitations": "Primary source is a post on X, which the fetch tool can't read reliably; needs a manual check."
       },
       "rationale": "OpenCode says a breach affected Console users who had external AI providers linked; what was taken is not stated publicly.",
       "doesNotImply": "That provider keys were stolen or misused; key exposure is reported by others, not confirmed by OpenCode.",
@@ -1603,7 +1614,7 @@
         "verifiedBy": null,
         "confidence": "unassessed",
         "method": "Drafted from the owner-reviewed seed summary and brief; the primary sources were not reopened for these patterns, dates or impacts.",
-        "limitations": "not_assessed"
+        "limitations": "The Google Threat Intelligence post failed to load on 2026-12-10 (empty page shell); recheck or use a second primary source."
       },
       "rationale": "Google Threat Intelligence Group says compromised OAuth tokens for a connected sales app were used to export Salesforce data, which was then searched for secrets such as AWS keys and Snowflake tokens; all the app's tokens were revoked on 20 August.",
       "doesNotImply": "How the tokens were first obtained, or that every affected Salesforce customer had secrets taken. Activity ran through at least 18 August.",

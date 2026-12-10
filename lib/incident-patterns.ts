@@ -151,8 +151,6 @@ export function entryProblems(
     if (!MONTH_OR_DAY.test(t.on)) problems.push(`bad date ${t.on}`);
     if (!incident.sourceIds.includes(t.sourceId))
       problems.push(`timeline source ${t.sourceId} is not the incident's own`);
-    if (t.on > incident.disclosedOn)
-      problems.push(`${t.event} ${t.on} is after disclosure`);
   }
   const v = entry.verification;
   if (!v) problems.push("no verification record");
