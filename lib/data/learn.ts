@@ -446,7 +446,7 @@ export const scenarios: Scenario[] = [
     id: "credential-lifecycle",
     title: "The lifecycle of a credential",
     summary:
-      "Every machine credential moves through the same stages whether or not it ever leaks: create and distribute, inventory, assign an owner, rotate, expire, then revoke and retire. The stages follow the OWASP Secrets Management Cheat Sheet, with ownership and decommissioning from the OWASP Non-Human Identities Top 10. If a credential leaks at any stage, switch to the exposed-secret walkthrough.",
+      "Every machine credential moves through the same stages whether or not it ever leaks: create and distribute, inventory, assign an owner, rotate, expire, then revoke and retire. The stages follow the OWASP Secrets Management Cheat Sheet, with inventory from CIS Controls Safeguard 5.5 and ownership and decommissioning from the OWASP Non-Human Identities Top 10. If a credential leaks at any stage, switch to the exposed-secret walkthrough.",
     steps: [
       {
         id: "create",
@@ -462,7 +462,7 @@ export const scenarios: Scenario[] = [
         id: "inventory",
         title: "Inventory",
         narrative:
-          "Each credential is tied to the identity that uses it and where it lives. Regular audits show which ones are still in use.",
+          "Each credential is tied to the identity that uses it and where it lives. The inventory records at least an owner, a review date and a purpose, and a review at least quarterly shows which ones are still in use.",
         categoryId: "nhi",
         capabilityId: "cap-nhi-inventory",
         handoff:

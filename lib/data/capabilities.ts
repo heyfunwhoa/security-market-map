@@ -40,7 +40,7 @@ export const capabilities: Capability[] = [
     id: "cap-credential-custody",
     slug: "credential-custody",
     name: "Credential custody",
-    description: "A standing secret is stored, checked out, and rotated by a vault or PAM product.",
+    description: "A standing secret is stored and checked out from a vault or PAM product. Rotation is tracked separately as secret rotation.",
     categoryId: "pam",
   },
   {
