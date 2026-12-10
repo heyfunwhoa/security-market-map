@@ -362,6 +362,7 @@ import {
   endpointDirClaims,
   endpointDirProductClaims,
 } from "./data/agentic-endpoint-directory-batch-2026-12";
+import { sacrSubstackSources } from "./data/sacr-substack-2026-12";
 import {
   aiSocMdrVendors,
   aiSocMdrProducts,
@@ -708,6 +709,7 @@ function parseCatalog(): Catalog {
         ...standardsSources,
         ...agentIdentityStandardsSources,
         ...emailSecuritySources,
+        ...sacrSubstackSources,
         ...secopsWorkflowEvidence.sources,
         ...secopsProfileSources,
         ...aiAgentMarketSources,
