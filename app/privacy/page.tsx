@@ -20,7 +20,8 @@ export default function PrivacyPage() {
           <p>On the <Link className="underline underline-offset-4" href="/domains/appsec/checkout-release#release-journey">checkout release walkthrough</Link>, I count visits where the example enters the middle half of the screen and visits where it stays there for 30 seconds in total. The timer pauses when you scroll away or hide the tab. Each count includes only the guide path and section name.</p>
         </section>
         <section><h2 className="mb-2 text-xl">Saved items and feedback</h2>
-          <p>Saved items live in your browser. When you submit feedback, your report and the page it refers to can become a public GitHub issue. Leave personal and confidential information out of reports. The feedback service uses bot checks and IP-based rate limits to reduce spam.</p>
+          <p>Saved items live in your browser. When you submit feedback, your report and the page it refers to can become a public GitHub issue. Leave personal and confidential information out of reports. The feedback service uses bot checks and IP-based rate limits to reduce spam. Contact details are removed before a report is filed. To keep a report private, email <a className="underline underline-offset-4" href="mailto:hello@kristenaing.com">hello@kristenaing.com</a> instead.</p>
+          <p>On Prep pages, choosing &ldquo;Useful? Yes&rdquo; counts one event with only the seat it refers to.</p>
         </section>
         <p><a className="underline underline-offset-4" href="https://vercel.com/docs/analytics/privacy-policy">How Vercel handles analytics data</a></p>
       </div>
