@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 86
+vendors: 87
 ---
 
 # Agentic runtime enforcement
@@ -83,6 +83,7 @@ A check on a live agent action before it completes. Directory, governance, privi
 - SlashID
 - TrustFour
 - Neo Security
+- Legit Security
 - Lasso Security
 - Operant AI
 - Bloom Security
