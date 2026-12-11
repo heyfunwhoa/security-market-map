@@ -26,4 +26,4 @@ A feed sometimes lists a sale as a "growth investment". If the primary source sa
 
 ## Intake
 
-The first batch came from Fireround's `rounds/search` (sector `cybersecurity`, certainty `announced`). Fireround only covers rounds announced from 2026 onward and marks most rows unverified, so every row is checked against the company's announcement before it lands here. A weekly scheduled pull is not built yet; it would need a Firecrawl API key stored as a repository secret.
+The first batch came from Fireround's `rounds/search` (sector `cybersecurity`, certainty `announced`). Fireround only covers rounds announced from 2026 onward and marks most rows unverified, so every row is checked against the company's announcement before it lands here. The weekly pull runs through [`data/intake`](../intake/README.md), which collects leads for a reviewer to check before anything lands here.
