@@ -27,6 +27,8 @@ AI agents now run on employee laptops (coding agents, desktop assistants) as wel
 
 #### Funding timeline
 
+Bay disclosed both rounds in its [10 November 2026 announcement](https://www.bay.io/blog/bay-emerges-from-stealth-with-50m-after-fortune-100-companies-used-its-platform-to-triple-autonomous-ai-agent-use-2). Round amounts and investor roles checked on 10 December 2026.
+
 | Date                                     | Round                                       | Amount | Lead                                     | Other investors named                                                         | Total after | Source     |
 | ---------------------------------------- | ------------------------------------------- | ------ | ---------------------------------------- | ----------------------------------------------------------------------------- | ----------- | ---------- |
 | 2026, before launch (date not disclosed) | Seed                                        | $13M   | YL Ventures and Striker Venture Partners | None named                                                                    | $13M        | [BF1]      |
