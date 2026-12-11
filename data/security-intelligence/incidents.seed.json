@@ -466,23 +466,24 @@
     "kind": "breach",
     "disclosedOn": "2025-08-26",
     "occurredOn": null,
-    "summary": "Google Threat Intelligence Group reported that from as early as 8 August through at least 18 August 2025, the actor it tracks as UNC6395 used compromised OAuth tokens for the Salesloft Drift app to export large volumes of data from many Salesforce instances, then searched the data for secrets such as AWS access keys and Snowflake tokens. Salesloft and Salesforce revoked all Drift access and refresh tokens on 20 August. In a 28 August update, Google confirmed Drift Email tokens were used on 9 August to read mail in a very small number of Google Workspace accounts.",
+    "summary": "Google Threat Intelligence Group reported that from as early as 8 August through at least 18 August 2025, the actor it tracks as UNC6395 used compromised OAuth tokens for the Salesloft Drift app to export large volumes of data from many Salesforce instances, then searched the data for secrets such as AWS access keys and Snowflake tokens. Salesloft and Salesforce revoked all Drift access and refresh tokens on 20 August. In a 28 August update, Google confirmed Drift Email tokens were used on 9 August to read mail in a very small number of Google Workspace accounts. In its September 6 update, Salesloft said Mandiant traced the integration tokens to Drift's AWS environment after earlier access to Salesloft's GitHub account.",
     "epistemicStatus": "reported",
     "reviewStatus": "seed_reviewed",
     "affectedEcosystems": [
       "saas"
     ],
     "sourceIds": [
-      "source:gtig-salesloft-drift-2025"
+      "source:gtig-salesloft-drift-2025",
+      "source:salesloft-mandiant-drift-2025-09-06"
     ],
     "techniqueIds": [],
     "packageIds": [],
     "uncertaintyNotes": [
-      "How the Drift OAuth tokens were first obtained is not covered by this source.",
+      "Salesloft identifies where the tokens were obtained. Its September 6 update does not explain the exact path from GitHub to Drift's AWS environment.",
       "Counts of affected organizations vary by outlet and are not recorded here.",
       "No ATT&CK technique is asserted until a separate sourced mapping review."
     ],
-    "lastReviewedOn": "2026-11-17"
+    "lastReviewedOn": "2026-12-11"
   },
   {
     "id": "incident:mercedes-benz-github-token-2024",

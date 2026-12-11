@@ -240,6 +240,16 @@
     "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
   },
   {
+    "id": "source:salesloft-mandiant-drift-2025-09-06",
+    "publisher": "Salesloft",
+    "type": "company_incident_report",
+    "url": "https://trust.salesloft.com/#:~:text=Update%20on%20Mandiant%20Drift%20and%20Salesloft%20Application%20Investigations",
+    "publishedOn": "2025-09-06",
+    "lastReviewedOn": "2026-12-11",
+    "cadence": "event_driven",
+    "rightsNote": "September 6 investigation update, What Happened. Cite and paraphrase the findings attributed to Mandiant. Recheck if Salesloft publishes a revised account."
+  },
+  {
     "id": "source:redhunt-mercedes-github-token-2024",
     "publisher": "RedHunt Labs",
     "type": "security_research",

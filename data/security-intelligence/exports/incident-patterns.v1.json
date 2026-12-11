@@ -2793,14 +2793,14 @@
       "shareable": false,
       "verification": {
         "status": "verified",
-        "verifiedAt": "2026-12-10",
-        "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
+        "verifiedAt": "2026-12-11",
+        "verifiedBy": "Codex (agent), owner review pending",
         "confidence": "high",
-        "method": "Read Google Threat Intelligence Group's post (26 August 2025, with its 28 August update) and checked the dates, token abuse, data export, secret searching and token revocation.",
+        "method": "Read Google Threat Intelligence Group's post (26 August 2025, with its 28 August update) and checked the dates, token abuse, data export, secret searching and token revocation. Checked the September 6 Salesloft update for the location of the token theft and the limits of its account of the earlier GitHub access.",
         "limitations": "Activity ran from as early as 8 August through at least 18 August 2025. The post says the actor targeted credentials such as AWS keys and Snowflake tokens in the exported data; how many were used isn't stated. The 28 August update widens scope to all Drift integrations, including Drift Email tokens used on 9 August."
       },
       "rationale": "Google Threat Intelligence Group says compromised OAuth tokens for a connected sales app were used to export Salesforce data, which was then searched for secrets such as AWS keys and Snowflake tokens; all the app's tokens were revoked on 20 August.",
-      "doesNotImply": "How the tokens were first obtained, or that every affected Salesforce customer had secrets taken. Activity ran through at least 18 August.",
+      "doesNotImply": "The sources do not establish the exact path from GitHub to Drift's AWS environment or which credentials were used from each customer's exported records. Activity ran through at least 18 August.",
       "sources": [
         {
           "id": "source:gtig-salesloft-drift-2025",
@@ -2811,6 +2811,16 @@
           "lastReviewedOn": "2026-11-17",
           "cadence": "event_driven",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:salesloft-mandiant-drift-2025-09-06",
+          "publisher": "Salesloft",
+          "type": "company_incident_report",
+          "url": "https://trust.salesloft.com/#:~:text=Update%20on%20Mandiant%20Drift%20and%20Salesloft%20Application%20Investigations",
+          "publishedOn": "2025-09-06",
+          "lastReviewedOn": "2026-12-11",
+          "cadence": "event_driven",
+          "rightsNote": "September 6 investigation update, What Happened. Cite and paraphrase the findings attributed to Mandiant. Recheck if Salesloft publishes a revised account."
         }
       ]
     },
