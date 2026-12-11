@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/chrome";
 import { LandscapeBrowser, type LandscapeEdge, type LandscapeRow } from "@/components/landscape-browser";
 import { catalog, vendorById } from "@/lib/catalog";
 import { personaFilterLabel } from "@/lib/format";
+import { companySearchEntries } from "@/lib/landscape-filters";
 
 export const metadata = { title: "Landscape" };
 
@@ -64,7 +65,7 @@ export default function LandscapePage() {
         <Suspense fallback={<p role="status">Loading landscape filters…</p>}>
         <LandscapeBrowser
           rows={rows}
-          companies={catalog.vendors.map(({ name, slug, formerNames }) => ({ name, slug, formerNames })).sort((a, b) => a.name.localeCompare(b.name))}
+          companies={companySearchEntries(catalog.vendors)}
           edges={edges}
           categories={catalog.categories.map((category) => ({ id: category.id, label: category.name, slug: category.slug, domainIds: category.domainIds }))}
           domains={catalog.domains.map((domain) => ({ id: domain.id, label: domain.name }))}
