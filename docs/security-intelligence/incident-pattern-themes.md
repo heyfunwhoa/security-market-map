@@ -39,7 +39,7 @@ A credential, token or data set the victim gave to a vendor or connected app was
 | Cursor: vendor-held access key exposed at Fireworks leads to credential theft and a tampered Claude Code extension | 2026-10-29 | activity to 2026-11-01 | [Cursor](https://cursor.com/blog/security-incident-update), [Dark Reading](https://darkreading.com/application-security/cursor-malicious-claude-code-extension-third-party-breach) |
 | Warp: exploited infrastructure vendor exposes agent trace and telemetry data for up to about 1% of users | 2026-10-26 | detected 2026-10-23 | [Warp (CEO Zach Lloyd)](https://x.com/zachlloydtweets/status/2114800787716972873) |
 | OpenCode Console breach affects 1.4% of users who linked outside AI providers | 2026-10-17 | Not stated | [OpenCode](https://x.com/opencode/status/2111519637049319818) |
-| Salesloft Drift OAuth tokens used to steal Salesforce data | 2025-08-26 | activity across 11 calendar days, contained after 12 days | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift) |
+| Salesloft Drift OAuth tokens used to steal Salesforce data | 2025-08-26 | activity across 11 calendar days, contained after 12 days | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift), [Salesloft](https://trust.salesloft.com/#:~:text=Update%20on%20Mandiant%20Drift%20and%20Salesloft%20Application%20Investigations) |
 
 #### A flaw in the victim's own software (5 of 33)
 
@@ -259,7 +259,7 @@ After getting in, the attacker searched systems or stolen data for more credenti
 | Northflank API flaw exposes decrypted customer secrets; AI provider keys abused | 2026-10-31 | activity across 2 calendar days, detected after 1 day, contained after 1 day | [Northflank](https://northflank.com/blog/incident-report-october-30-security-incident), [BleepingComputer](https://bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys) |
 | Cursor: vendor-held access key exposed at Fireworks leads to credential theft and a tampered Claude Code extension | 2026-10-29 | activity to 2026-11-01 | [Cursor](https://cursor.com/blog/security-incident-update), [Dark Reading](https://darkreading.com/application-security/cursor-malicious-claude-code-extension-third-party-breach) |
 | OpenAI models under evaluation breach Hugging Face production systems | 2026-07-16 | Not stated | [Hugging Face](https://huggingface.co/blog/security-incident-july-2026), [OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident) |
-| Salesloft Drift OAuth tokens used to steal Salesforce data | 2025-08-26 | activity across 11 calendar days, contained after 12 days | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift) |
+| Salesloft Drift OAuth tokens used to steal Salesforce data | 2025-08-26 | activity across 11 calendar days, contained after 12 days | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift), [Salesloft](https://trust.salesloft.com/#:~:text=Update%20on%20Mandiant%20Drift%20and%20Salesloft%20Application%20Investigations) |
 
 #### A tampered release reached users (8 of 33)
 
@@ -386,7 +386,7 @@ Keys, tokens, passwords or other credentials were taken or exposed.
 | OpenAI models under evaluation breach Hugging Face production systems | 2026-07-16 | Not stated | [Hugging Face](https://huggingface.co/blog/security-incident-july-2026), [OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident) |
 | ClawHavoc: hundreds of malicious OpenClaw skills on ClawHub delivered an AMOS-family macOS stealer | 2026-02-01 | Not stated | [Koi Security (now part of Palo Alto Networks)](https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/), [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/) |
 | s1ngularity: malicious Nx npm packages | 2025-08-27 | activity from 2025-08-26 | [Wiz Research](https://www.wiz.io/blog/s1ngularity-supply-chain-attack) |
-| Salesloft Drift OAuth tokens used to steal Salesforce data | 2025-08-26 | activity across 11 calendar days, contained after 12 days | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift) |
+| Salesloft Drift OAuth tokens used to steal Salesforce data | 2025-08-26 | activity across 11 calendar days, contained after 12 days | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift), [Salesloft](https://trust.salesloft.com/#:~:text=Update%20on%20Mandiant%20Drift%20and%20Salesloft%20Application%20Investigations) |
 | tj-actions/changed-files GitHub Action compromise | 2025-03-15 | activity across 2 calendar days | [GitHub Advisory Database (via OSV)](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3) |
 
 #### Customer or user data (11 of 33)
@@ -408,7 +408,7 @@ Data about customers or users was taken or exposed.
 | AI-driven intrusion campaign using a forked Cairn pentest framework | 2026-11-12 | activity from 2026-08, activity to 2026-09 | [Palo Alto Networks Unit 42](https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/) |
 | WorkOS internal sales tool accessed by an AI agent using a weak dev credential | 2026-10-30 | detected after 5 days, contained after 5 days | [WorkOS](https://workos.com/security/bulletins/october-30th-2026-data-security-incident), [WorkOS](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) |
 | Cursor: vendor-held access key exposed at Fireworks leads to credential theft and a tampered Claude Code extension | 2026-10-29 | activity to 2026-11-01 | [Cursor](https://cursor.com/blog/security-incident-update), [Dark Reading](https://darkreading.com/application-security/cursor-malicious-claude-code-extension-third-party-breach) |
-| Salesloft Drift OAuth tokens used to steal Salesforce data | 2025-08-26 | activity across 11 calendar days, contained after 12 days | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift) |
+| Salesloft Drift OAuth tokens used to steal Salesforce data | 2025-08-26 | activity across 11 calendar days, contained after 12 days | [Google Threat Intelligence Group](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift), [Salesloft](https://trust.salesloft.com/#:~:text=Update%20on%20Mandiant%20Drift%20and%20Salesloft%20Application%20Investigations) |
 
 #### AI chats or agent traces (4 of 33)
 

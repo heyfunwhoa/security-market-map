@@ -2089,20 +2089,21 @@
     "id": "brief:salesloft-drift-oauth-tokens-2025",
     "incidentId": "incident:salesloft-drift-oauth-tokens-2025",
     "headline": "Stolen Salesloft Drift tokens drain data from Salesforce instances",
-    "overview": "Google says an actor used compromised OAuth tokens for the Salesloft Drift app to export data from many Salesforce instances in August 2025. It then searched the data for secrets like AWS keys and Snowflake tokens.",
+    "overview": "Salesloft says the attacker obtained integration tokens in Drift's AWS environment. Google found that the attacker used Drift tokens to export Salesforce data in August 2025 and searched it for other credentials.",
     "bullets": {
       "scale": "Many Salesforce instances; counts vary by outlet",
       "keyDetail": "Exported data was mined for more secrets",
-      "unknown": "How the Drift tokens were first obtained"
+      "unknown": "How the attacker got from GitHub into Drift's AWS environment"
     },
     "entry": "Compromised OAuth tokens for the Drift app",
-    "taken": "Salesforce data, then secrets found in it",
+    "taken": "Salesforce records that the attacker searched for credentials",
     "secretInvolved": "yes",
     "attackerUsedAi": "unknown",
     "attack": [],
     "attackVersion": "Enterprise v20.1",
     "basedOnSourceIds": [
-      "source:gtig-salesloft-drift-2025"
+      "source:gtig-salesloft-drift-2025",
+      "source:salesloft-mandiant-drift-2025-09-06"
     ],
     "status": "reviewed",
     "proposedBy": "agent-draft",

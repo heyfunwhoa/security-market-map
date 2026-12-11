@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "asOf": "2026-12-06",
+  "asOf": "2026-12-11",
   "usageRules": [
     "Every fact comes from the listed sources; cite the source when you use it.",
     "Each source's rightsNote limits how it may be reused. Keep it with the citation, and check the publisher's terms before reusing any source text.",
@@ -4891,17 +4891,17 @@
       "kind": "breach",
       "disclosedOn": "2025-08-26",
       "occurredOn": null,
-      "summary": "Google Threat Intelligence Group reported that from as early as 8 August through at least 18 August 2025, the actor it tracks as UNC6395 used compromised OAuth tokens for the Salesloft Drift app to export large volumes of data from many Salesforce instances, then searched the data for secrets such as AWS access keys and Snowflake tokens. Salesloft and Salesforce revoked all Drift access and refresh tokens on 20 August. In a 28 August update, Google confirmed Drift Email tokens were used on 9 August to read mail in a very small number of Google Workspace accounts.",
+      "summary": "Google Threat Intelligence Group reported that from as early as 8 August through at least 18 August 2025, the actor it tracks as UNC6395 used compromised OAuth tokens for the Salesloft Drift app to export large volumes of data from many Salesforce instances, then searched the data for secrets such as AWS access keys and Snowflake tokens. Salesloft and Salesforce revoked all Drift access and refresh tokens on 20 August. In a 28 August update, Google confirmed Drift Email tokens were used on 9 August to read mail in a very small number of Google Workspace accounts. In its September 6 update, Salesloft said Mandiant traced the integration tokens to Drift's AWS environment after earlier access to Salesloft's GitHub account.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas"
       ],
       "uncertaintyNotes": [
-        "How the Drift OAuth tokens were first obtained is not covered by this source.",
+        "Salesloft identifies where the tokens were obtained. Its September 6 update does not explain the exact path from GitHub to Drift's AWS environment.",
         "Counts of affected organizations vary by outlet and are not recorded here.",
         "No ATT&CK technique is asserted until a separate sourced mapping review."
       ],
-      "lastReviewedOn": "2026-11-17",
+      "lastReviewedOn": "2026-12-11",
       "sources": [
         {
           "id": "source:gtig-salesloft-drift-2025",
@@ -4910,6 +4910,14 @@
           "url": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift",
           "publishedOn": "2025-08-26",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:salesloft-mandiant-drift-2025-09-06",
+          "publisher": "Salesloft",
+          "type": "company_incident_report",
+          "url": "https://trust.salesloft.com/#:~:text=Update%20on%20Mandiant%20Drift%20and%20Salesloft%20Application%20Investigations",
+          "publishedOn": "2025-09-06",
+          "rightsNote": "September 6 investigation update, What Happened. Cite and paraphrase the findings attributed to Mandiant. Recheck if Salesloft publishes a revised account."
         }
       ],
       "salesNote": {
