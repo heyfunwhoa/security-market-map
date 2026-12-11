@@ -943,9 +943,26 @@
         }
       ],
       "secretExposure": {
-        "secretTypes": [],
+        "secretTypes": [
+          {
+            "id": "api_key",
+            "name": "API key (non-AI)"
+          },
+          {
+            "id": "session_sso_token",
+            "name": "Session or SSO token"
+          },
+          {
+            "id": "oauth_integration_token",
+            "name": "OAuth or integration token"
+          },
+          {
+            "id": "password",
+            "name": "Password"
+          }
+        ],
         "exposureLocations": [],
-        "note": null
+        "note": "How the first API tokens were obtained is not published, so the starting location is left empty. 2FA secrets and recovery codes have no secret-type label of their own."
       },
       "marketCategories": []
     },
