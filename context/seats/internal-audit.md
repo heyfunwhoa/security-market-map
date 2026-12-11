@@ -34,6 +34,7 @@ _None recorded._
 ## Objections
 
 - "Audit won't accept a vendor's report as evidence." Usually about: Audit must test controls independently; a dashboard alone doesn't show the control ran all period. Reframe to test: Show exportable, time-stamped records audit can sample and re-perform, not a summary score. — hypothesis
+- "We can't rely on a tool's report without testing it." Usually about: Auditors must test the system that produces evidence before relying on it. Reframe to test: Ask what the auditor would need to test to rely on the report, and plan for that. — hypothesis
 
 ## Qualification questions
 

@@ -1,5 +1,6 @@
 import { catalog, type Catalog } from "./catalog";
 import { companySizeBands } from "./data/company-segments";
+import { cisaSectors, industries, naicsSectors } from "./data/industries";
 import { acronymGlossary, seniorityLevels, titleForms, titleRules } from "./data/titles";
 import { seats } from "./persona-graph";
 import type { SeniorityLevel } from "./schema";
@@ -13,7 +14,7 @@ import { seatCrosswalk } from "./data/role-crosswalk";
  * ICP scoring) to consume without importing the whole catalog. Served at /api/persona-model.
  * Bump PERSONA_MODEL_VERSION when a field is renamed or removed.
  */
-export const PERSONA_MODEL_VERSION = "1.3.0";
+export const PERSONA_MODEL_VERSION = "1.5.0";
 
 const LEVELS: SeniorityLevel[] = ["ic", "senior-ic", "manager", "director", "vp", "c-level"];
 
@@ -62,6 +63,18 @@ export function personaModel(source: Catalog = catalog) {
     })),
     csfCategories,
     segmentOverlays: source.segmentOverlays,
+    // 1.4.0: industry reference layer (NAICS 2022 + CISA sectors, editorial grouping).
+    industries: industries.map((industry) => ({
+      id: industry.id,
+      name: industry.name,
+      naicsCodes: industry.naicsCodes,
+      cisaSectorIds: industry.cisaSectorIds,
+      segmentIds: industry.segmentIds,
+      // 1.5.0: frameworks that apply across the industry when a condition holds.
+      frameworkLinks: industry.frameworkLinks ?? [],
+    })),
+    naicsSectors,
+    cisaSectors,
     acronymGlossary,
     titleRules,
     sourceIds: [...new Set(seats(source).flatMap((seat) => [

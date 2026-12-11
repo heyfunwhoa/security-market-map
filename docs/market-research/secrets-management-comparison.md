@@ -2,6 +2,11 @@
 
 Original inventory dated 2026-10-13. Buyer scenarios expanded 2026-11-20 UTC. Status: candidate research; pending maintainer editorial review. Sources observed 2026-10-13; publication dates unknown unless explicitly stated. Evidence is vendor/project-reported, not independently tested. Owner: repository maintainer. Next editorial review target: 2026-11-13 or material product change; no scheduled monitoring implied.
 
+## December 8, 2026 research extension
+
+- [Akeyless profile](akeyless-profile.md): Identity & Secrets Intelligence GA on December 2, documented code-secret status policies, graph and runtime authority; scope and SKU checks pending.
+- [Reducing standing access](standing-access-reduction-foundation.md): compare vaulting, dynamic issuance, federation, credential brokering, and agent authorization without collapsing those controls.
+
 ## Seven secrets management buyer decisions
 
 The [incident handoff guide](./workforce-identity-and-credential-response.md#from-public-alert-to-confirmed-containment) explains who acts after a public finding and what proves issuer revocation, application cutover and the scope of the usage review.

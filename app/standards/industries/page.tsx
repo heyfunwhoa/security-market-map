@@ -10,6 +10,8 @@ import { formatDate } from "@/lib/format";
 import { appsecSsdlcPath } from "@/lib/data/appsec-ssdlc";
 import { industryAiReferences, industrySecurity, industrySecurityPath } from "@/lib/data/industry-security";
 import { pageMetadata } from "@/lib/page-metadata";
+import { cisaSectors, industries } from "@/lib/data/industries";
+import { frameworksForIndustry } from "@/lib/industries";
 
 const title = "Industry security and AI requirements";
 const description = "Compare application security, cloud controls and AI oversight across six industries. Use the example evidence and publisher guidance to scope each deployment.";
@@ -114,6 +116,27 @@ export default function IndustrySecurityPage() {
       <h2 id="ai-guidance" className="scroll-mt-24 text-xl font-semibold">Shared AI guidance</h2>
       <p className="my-2">Record the intended use, data sources, provider and deployment roles, approval authority, evaluation results and review triggers. Apply sector requirements alongside the AI review where both are in scope.</p>
       <PublisherReferences entries={industryAiReferences} />
+    </section>
+    <section aria-labelledby="industry-reference" className="mt-8 text-sm leading-6">
+      <h2 id="industry-reference" className="scroll-mt-24 text-xl font-semibold">Industry reference: NAICS and CISA sectors</h2>
+      <p className="my-2 max-w-3xl">One list that ICP segments, frameworks and accounts point to. Codes are NAICS 2022 (U.S. Census Bureau); sectors are CISA&apos;s 16 critical infrastructure sectors. The groupings are an editorial mapping, not an official crosswalk. Frameworks come from each industry&apos;s ICP segments; ones marked &ldquo;if&rdquo; apply only when the stated condition holds.</p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full min-w-[40rem] border-collapse text-left">
+          <thead><tr className="border-b border-border"><th scope="col" className="py-2 pr-3">Industry</th><th scope="col" className="py-2 pr-3">NAICS 2022</th><th scope="col" className="py-2 pr-3">CISA sector</th><th scope="col" className="py-2 pr-3">ICP segments</th><th scope="col" className="py-2">Frameworks</th></tr></thead>
+          <tbody>
+            {industries.map((industry) => (
+              <tr key={industry.id} id={`industry-${industry.id}`} className="scroll-mt-24 border-b border-border align-top">
+                <th scope="row" className="py-2 pr-3 font-semibold">{industry.practiceId ? <a className="text-primary underline underline-offset-4" href={`#${industry.practiceId}`}>{industry.name}</a> : industry.name}</th>
+                <td className="py-2 pr-3">{industry.naicsCodes.join(", ")}</td>
+                <td className="py-2 pr-3">{industry.cisaSectorIds.map((id) => cisaSectors.find((sector) => sector.id === id)?.name.replace(/ Sector$/, "")).join(", ") || "None"}</td>
+                <td className="py-2 pr-3">{industry.segmentIds.map((id) => catalog.segmentOverlays.find((segment) => segment.id === id)?.name).join("; ") || "None yet"}</td>
+                <td className="py-2">{frameworksForIndustry(industry.id).map((fw, index) => <span key={fw.id}>{index ? ", " : ""}<Link className="text-primary underline underline-offset-4" href={`/standards/frameworks/${fw.id}`}>{fw.shortName}</Link>{fw.when ? <span className="text-muted-foreground"> (if: {fw.when.charAt(0).toLowerCase() + fw.when.slice(1)})</span> : null}</span>)}{frameworksForIndustry(industry.id).length ? null : "None"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-2">Full table with seats and notes: <a className={link} href="https://github.com/heyfunwhoa/security-market-map/blob/main/docs/market-research/industries.md">industries.md</a>.</p>
     </section>
   </main>;
 }

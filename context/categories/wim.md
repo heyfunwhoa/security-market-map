@@ -8,7 +8,7 @@ vendors: 11
 
 # Workload identity management (WIM)
 
-How a running workload proves what it is and gets a short-lived credential for the next hop, without a stored secret: attestation, issued workload identities such as SPIFFE IDs, federation between clouds and CI, and policy on which workload may reach which resource. NHI programs inventory and govern identities that already exist. WIM changes how workloads authenticate. A vault stores or issues secrets. WIM tries to remove the stored secret.
+How a running workload proves what it is and gets a short-lived credential for the next hop, without a stored secret: attestation, issued workload identities such as SPIFFE IDs, federation between clouds and CI, and policy on which workload may reach which resource. NHI programs inventory and govern identities that already exist. WIM changes how workloads authenticate and obtain authorized access, also called workload IAM (WIAM) in market language. Federation, credential brokering and dynamic issuance can reduce persistent secrets at particular hops; a broker may retain an upstream credential.
 
 **Buyer question:** Can this service, job, or container prove what it is at runtime and get access without a long-lived key?
 
@@ -32,7 +32,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-- Aembit: Aembit's non-human identity page describes policy-based, secretless, just-in-time access between workloads and resources. Its Credential Providers docs, checked 7 Dec 2026, name AWS, Azure and GCP workload identity federation and describe injecting a credential into the request after attestation. Inventory and decommissioning are not on those pages.
+- Aembit: Aembit's non-human identity page describes policy-based, secretless, just-in-time access between workloads and resources. Its Credential Providers docs, checked 7 Dec 2026, name AWS, Azure and GCP workload identity federation and describe injecting a credential into the request after attestation. The blended identity docs also describe evaluating user and agent attributes together and downstream gateway policies. Inventory and decommissioning are not established by these sources.
 - SPIFFE / SPIRE (CNCF): Open-source workload identity standards (SPIFFE) and reference implementation (SPIRE). Project documentation describes short-lived SVIDs and node and workload attestation. A project, not a commercial vendor.
 - Defakto: Defakto describes a non-human IAM platform built on SPIFFE that replaces secrets and standing access with short-lived, verified identities for workloads, CI/CD jobs, machines and AI agents. It is also listed on the SPIFFE project's implementer table.
 - Riptides: Riptides describes kernel-level, SPIFFE-based workload identity, secretless credentials, automatic mTLS and per-agent controls for AI agents.
