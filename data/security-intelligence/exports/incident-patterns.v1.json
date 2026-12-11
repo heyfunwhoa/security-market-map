@@ -1,0 +1,2011 @@
+{
+  "schemaVersion": "1",
+  "schema": "incident-patterns.v1",
+  "note": "Audience-neutral. Quote only entries with shareable: true (reviewed by the owner and verified against the primary source). csfCategoryIds join to the compliance registry; a control candidate never means it would have prevented the incident.",
+  "frameworkRefs": [
+    {
+      "registerId": "nist-csf",
+      "version": "2.0",
+      "field": "controls[].csfCategoryIds",
+      "register": "github:heyfunwhoa/technical-docs-platform frameworks/registry.json",
+      "localId": "nist-csf-2",
+      "note": "The local compliance registry calls this framework nist-csf-2; the shared register ID is nist-csf. Reconcile the two registries separately."
+    }
+  ],
+  "vocabulary": {
+    "patterns": [
+      {
+        "axis": "entry",
+        "id": "third_party_held_access",
+        "label": "A vendor held the access",
+        "definition": "A credential, token or data set the victim gave to a vendor or connected app was taken from that third party and used.",
+        "controlIds": [
+          "inventory_credentials_with_owner",
+          "rotate_after_third_party_breach",
+          "least_privilege_scopes",
+          "monitor_credential_use"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "credential_not_retired",
+        "label": "A key outlived its job",
+        "definition": "A credential stayed valid after the project or use it was made for had ended, or after it was believed to be unused.",
+        "controlIds": [
+          "inventory_credentials_with_owner",
+          "retire_unused_credentials",
+          "short_lived_credentials"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "not_rotated_after_breach",
+        "label": "Not rotated after a breach elsewhere",
+        "definition": "Credentials exposed in an earlier breach at another company were not all rotated, and were used later.",
+        "controlIds": [
+          "rotate_after_third_party_breach",
+          "inventory_credentials_with_owner",
+          "monitor_credential_use"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "exposed_credential_found",
+        "label": "A leaked key was found and used",
+        "definition": "A credential exposed in code, Git history, a container image or a public file was found and used by an attacker.",
+        "controlIds": [
+          "scan_and_revoke_leaked_secrets",
+          "short_lived_credentials",
+          "monitor_credential_use"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "dev_credential_in_production",
+        "label": "A dev credential worked in production",
+        "definition": "A weak or development credential was also valid in a production or internal system.",
+        "controlIds": [
+          "separate_dev_and_prod_credentials",
+          "least_privilege_scopes"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "stolen_credential_used",
+        "label": "A stolen credential was used",
+        "definition": "A credential stolen elsewhere, for example by infostealer malware or from an earlier breach, was used to get in.",
+        "controlIds": [
+          "phishing_resistant_auth",
+          "short_lived_credentials",
+          "monitor_credential_use"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "phishing_or_social_engineering",
+        "label": "A person was tricked",
+        "definition": "Phishing, a fake job interview, a device-code prompt, repeated MFA pushes or a similar lure got a person to hand over access or run attacker code.",
+        "controlIds": [
+          "phishing_resistant_auth",
+          "managed_agent_settings",
+          "monitor_credential_use"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "malicious_dependency_or_ci",
+        "label": "Attacker code in the build path",
+        "definition": "A package, package version, CI action or workflow the victim ran was malicious or had been tampered with.",
+        "controlIds": [
+          "pin_and_review_dependencies",
+          "least_privilege_scopes",
+          "short_lived_credentials"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "injectable_ci_workflow",
+        "label": "A CI workflow outsiders could trigger",
+        "definition": "A CI workflow ran code or exposed secrets in response to something an outsider controlled, such as a pull request title, a comment or a pull_request_target run.",
+        "controlIds": [
+          "restrict_ci_triggers",
+          "least_privilege_scopes",
+          "short_lived_credentials"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "malicious_agent_addon",
+        "label": "A bad add-on for an AI tool",
+        "definition": "A skill, MCP server, plugin or extension for an AI tool was malicious from the start or became malicious in a later version.",
+        "controlIds": [
+          "review_agent_addons",
+          "managed_agent_settings",
+          "keep_secrets_out_of_agent_reach"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "malicious_ide_extension",
+        "label": "A bad editor extension",
+        "definition": "A code-editor extension was malicious from the start or became malicious in a later version.",
+        "controlIds": [
+          "review_agent_addons",
+          "keep_secrets_out_of_agent_reach",
+          "pin_and_review_dependencies"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "tampered_installer_or_update",
+        "label": "Tampered installer or update channel",
+        "definition": "A vendor's official installer, download or update channel served attacker code.",
+        "controlIds": [
+          "verify_software_integrity",
+          "pin_and_review_dependencies"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "exposed_service_or_default_credentials",
+        "label": "An exposed service or default password",
+        "definition": "A service that should not have been reachable from the internet, or one still using default credentials, gave the attacker a way in.",
+        "controlIds": [
+          "restrict_exposed_services",
+          "inventory_credentials_with_owner"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "exploited_vulnerability",
+        "label": "A flaw in the victim's own software",
+        "definition": "A vulnerability in the victim's own application or service, known or previously unknown, was exploited.",
+        "controlIds": [
+          "restrict_exposed_services",
+          "least_privilege_scopes",
+          "monitor_credential_use"
+        ]
+      },
+      {
+        "axis": "entry",
+        "id": "untrusted_input_runs_code",
+        "label": "Untrusted input ran code",
+        "definition": "A file or data set from outside, such as a dataset or model, ran code on a system that processed it.",
+        "controlIds": [
+          "isolate_untrusted_workloads",
+          "short_lived_credentials",
+          "least_privilege_scopes"
+        ]
+      },
+      {
+        "axis": "method",
+        "id": "ai_agent_attacker",
+        "label": "An attacker used an AI agent",
+        "definition": "The source says a threat actor used an autonomous AI agent or agentic framework to carry out attacker steps.",
+        "controlIds": [
+          "scan_and_revoke_leaked_secrets",
+          "short_lived_credentials",
+          "monitor_credential_use"
+        ]
+      },
+      {
+        "axis": "method",
+        "id": "escaped_test_agent",
+        "label": "A test AI agent escaped its sandbox",
+        "definition": "An AI agent being tested or evaluated escaped its isolated environment and reached real systems, without a malicious human directing it.",
+        "controlIds": [
+          "sandbox_agent_evaluations",
+          "restrict_exposed_services",
+          "monitor_credential_use"
+        ]
+      },
+      {
+        "axis": "method",
+        "id": "ai_tool_turned_on_user",
+        "label": "The victim's own AI tool was used against them",
+        "definition": "Malicious code told an AI tool already installed on the victim's machine to find or send data.",
+        "controlIds": [
+          "managed_agent_settings",
+          "keep_secrets_out_of_agent_reach",
+          "pin_and_review_dependencies"
+        ]
+      },
+      {
+        "axis": "method",
+        "id": "agent_config_tampered",
+        "label": "AI tool settings changed to run attacker code",
+        "definition": "An attacker changed an AI tool's configuration, for example a settings file in a repository, so the tool ran or installed attacker code.",
+        "controlIds": [
+          "managed_agent_settings",
+          "review_agent_addons"
+        ]
+      },
+      {
+        "axis": "method",
+        "id": "secret_hunting",
+        "label": "Hunted for more secrets once inside",
+        "definition": "After getting in, the attacker searched systems or stolen data for more credentials and used each one to reach the next system.",
+        "controlIds": [
+          "least_privilege_scopes",
+          "short_lived_credentials",
+          "scan_and_revoke_leaked_secrets"
+        ]
+      },
+      {
+        "axis": "method",
+        "id": "secret_in_build_output",
+        "label": "Secrets printed in build output",
+        "definition": "Secrets were written into CI job logs or build artifacts where others could read them.",
+        "controlIds": [
+          "keep_secrets_out_of_logs",
+          "scan_and_revoke_leaked_secrets",
+          "short_lived_credentials"
+        ]
+      },
+      {
+        "axis": "method",
+        "id": "malicious_release_published",
+        "label": "A tampered release reached users",
+        "definition": "The attacker published a malicious version of a package, extension, installer or app that users could install.",
+        "controlIds": [
+          "verify_software_integrity",
+          "pin_and_review_dependencies"
+        ]
+      },
+      {
+        "axis": "taken",
+        "id": "credentials_secrets",
+        "label": "Credentials and secrets",
+        "definition": "Keys, tokens, passwords or other credentials were taken or exposed.",
+        "controlIds": []
+      },
+      {
+        "axis": "taken",
+        "id": "customer_data",
+        "label": "Customer or user data",
+        "definition": "Data about customers or users was taken or exposed.",
+        "controlIds": []
+      },
+      {
+        "axis": "taken",
+        "id": "source_code",
+        "label": "Source code",
+        "definition": "Source code or repositories were accessed or copied.",
+        "controlIds": []
+      },
+      {
+        "axis": "taken",
+        "id": "ai_chat_or_trace_data",
+        "label": "AI chats or agent traces",
+        "definition": "AI chat transcripts, agent traces or session logs were exposed.",
+        "controlIds": [
+          "redact_secrets_in_ai_data"
+        ]
+      },
+      {
+        "axis": "taken",
+        "id": "ai_service_usage",
+        "label": "AI service usage",
+        "definition": "Stolen AI provider keys were used, running up usage on someone else's account.",
+        "controlIds": [
+          "monitor_credential_use"
+        ]
+      },
+      {
+        "axis": "taken",
+        "id": "email_or_messages",
+        "label": "Email or messages",
+        "definition": "Email, chat or support messages were read or copied.",
+        "controlIds": []
+      },
+      {
+        "axis": "taken",
+        "id": "payment_card_data",
+        "label": "Payment card data",
+        "definition": "Payment card data was taken or exposed.",
+        "controlIds": []
+      },
+      {
+        "axis": "taken",
+        "id": "internal_documents",
+        "label": "Internal documents",
+        "definition": "Internal documents, wikis or tickets were accessed.",
+        "controlIds": []
+      }
+    ],
+    "controls": [
+      {
+        "id": "inventory_credentials_with_owner",
+        "label": "Inventory credentials with an owner",
+        "definition": "Keep a current list of credentials, where each lives, what it can reach and who owns it.",
+        "csfCategoryIds": [
+          "ID.AM",
+          "PR.AA"
+        ],
+        "categoryIds": [
+          "nhi",
+          "secrets-management",
+          "security-asset-management"
+        ]
+      },
+      {
+        "id": "retire_unused_credentials",
+        "label": "Retire unused credentials",
+        "definition": "Revoke credentials when their project or use ends, and on a schedule when no use is seen.",
+        "csfCategoryIds": [
+          "PR.AA"
+        ],
+        "categoryIds": [
+          "nhi",
+          "iga",
+          "secrets-management"
+        ]
+      },
+      {
+        "id": "rotate_after_third_party_breach",
+        "label": "Rotate after a third-party breach",
+        "definition": "When a vendor or provider is breached, rotate every credential it held or could see, and confirm none were missed.",
+        "csfCategoryIds": [
+          "GV.SC",
+          "RS.MI"
+        ],
+        "categoryIds": [
+          "secrets-management",
+          "nhi",
+          "third-party-risk"
+        ]
+      },
+      {
+        "id": "short_lived_credentials",
+        "label": "Short-lived credentials",
+        "definition": "Prefer tokens that expire in minutes or hours over long-lived static keys.",
+        "csfCategoryIds": [
+          "PR.AA"
+        ],
+        "categoryIds": [
+          "wim",
+          "nhi",
+          "secrets-management"
+        ]
+      },
+      {
+        "id": "least_privilege_scopes",
+        "label": "Least-privilege scopes",
+        "definition": "Give each credential, integration and agent only the access its job needs.",
+        "csfCategoryIds": [
+          "PR.AA"
+        ],
+        "categoryIds": [
+          "ciem",
+          "nhi",
+          "sspm",
+          "agent-identity"
+        ]
+      },
+      {
+        "id": "scan_and_revoke_leaked_secrets",
+        "label": "Scan, verify and revoke leaked secrets",
+        "definition": "Search code, history and other stores for secrets, check whether they still work, and revoke the live ones.",
+        "csfCategoryIds": [
+          "DE.CM",
+          "RS.MI"
+        ],
+        "categoryIds": [
+          "secrets-detection"
+        ]
+      },
+      {
+        "id": "keep_secrets_out_of_logs",
+        "label": "Keep secrets out of logs",
+        "definition": "Mask secrets in CI and application logs and restrict who can read logs.",
+        "csfCategoryIds": [
+          "PR.DS"
+        ],
+        "categoryIds": [
+          "secrets-detection",
+          "software-supply-chain"
+        ]
+      },
+      {
+        "id": "pin_and_review_dependencies",
+        "label": "Pin and review dependencies and CI actions",
+        "definition": "Pin packages and CI actions to reviewed versions or commit hashes, and limit what install scripts can reach.",
+        "csfCategoryIds": [
+          "GV.SC",
+          "PR.PS"
+        ],
+        "categoryIds": [
+          "sca",
+          "software-supply-chain"
+        ]
+      },
+      {
+        "id": "review_agent_addons",
+        "label": "Review AI tool add-ons",
+        "definition": "Approve skills, MCP servers, plugins and extensions before use, and recheck them when they update.",
+        "csfCategoryIds": [
+          "GV.SC",
+          "ID.AM"
+        ],
+        "categoryIds": [
+          "mcp-security",
+          "ai-coding-assistant-security",
+          "shadow-ai-discovery"
+        ]
+      },
+      {
+        "id": "managed_agent_settings",
+        "label": "Managed AI tool settings",
+        "definition": "Set AI tool configuration centrally so a repo or user setting can't turn off safeguards or add unapproved tools.",
+        "csfCategoryIds": [
+          "PR.PS"
+        ],
+        "categoryIds": [
+          "ai-coding-assistant-security",
+          "agentic-runtime",
+          "endpoint-control"
+        ]
+      },
+      {
+        "id": "keep_secrets_out_of_agent_reach",
+        "label": "Keep secrets out of AI tools' reach",
+        "definition": "Keep keys out of files and folders AI tools can read, and give agents their own scoped credentials.",
+        "csfCategoryIds": [
+          "PR.DS",
+          "PR.AA"
+        ],
+        "categoryIds": [
+          "agentic-runtime",
+          "agent-identity",
+          "secrets-management"
+        ]
+      },
+      {
+        "id": "redact_secrets_in_ai_data",
+        "label": "Remove secrets from AI chats and traces",
+        "definition": "Scan and redact credentials in AI chat history, agent traces and session logs, and limit how long they're kept.",
+        "csfCategoryIds": [
+          "PR.DS"
+        ],
+        "categoryIds": [
+          "ai-data-security",
+          "secrets-detection",
+          "dlp"
+        ]
+      },
+      {
+        "id": "separate_dev_and_prod_credentials",
+        "label": "Separate dev and prod credentials",
+        "definition": "Make sure test and development credentials can't sign in to production systems.",
+        "csfCategoryIds": [
+          "PR.AA",
+          "PR.IR"
+        ],
+        "categoryIds": [
+          "secrets-management",
+          "ciem"
+        ]
+      },
+      {
+        "id": "monitor_credential_use",
+        "label": "Monitor credential use",
+        "definition": "Alert on a credential used from a new place, at a new volume or against new systems.",
+        "csfCategoryIds": [
+          "DE.CM",
+          "DE.AE"
+        ],
+        "categoryIds": [
+          "itdr",
+          "nhi",
+          "cloud-detection"
+        ]
+      },
+      {
+        "id": "isolate_untrusted_workloads",
+        "label": "Isolate untrusted workloads",
+        "definition": "Process outside files and data sets in isolated environments without standing credentials.",
+        "csfCategoryIds": [
+          "PR.IR",
+          "PR.PS"
+        ],
+        "categoryIds": [
+          "container-security",
+          "model-security"
+        ]
+      },
+      {
+        "id": "phishing_resistant_auth",
+        "label": "Phishing-resistant sign-in",
+        "definition": "Use sign-in methods that a lure can't capture or replay, such as passkeys or hardware keys, and block risky flows like device-code sign-in where they aren't needed.",
+        "csfCategoryIds": [
+          "PR.AA"
+        ],
+        "categoryIds": [
+          "workforce-identity",
+          "itdr",
+          "seid"
+        ]
+      },
+      {
+        "id": "verify_software_integrity",
+        "label": "Verify software integrity",
+        "definition": "Check signatures and hashes of installers and updates, and protect the systems that build and serve them.",
+        "csfCategoryIds": [
+          "GV.SC",
+          "PR.PS"
+        ],
+        "categoryIds": [
+          "software-supply-chain",
+          "malware-analysis"
+        ]
+      },
+      {
+        "id": "restrict_exposed_services",
+        "label": "Restrict exposed services",
+        "definition": "Keep internal tools and admin interfaces off the internet, remove default credentials, and find what is exposed before attackers do.",
+        "csfCategoryIds": [
+          "ID.AM",
+          "PR.IR"
+        ],
+        "categoryIds": [
+          "external-attack-surface",
+          "ctem",
+          "it-vulnerability-management"
+        ]
+      },
+      {
+        "id": "restrict_ci_triggers",
+        "label": "Restrict what can trigger CI",
+        "definition": "Don't run privileged workflows on input outsiders control; avoid pull_request_target with untrusted code, and limit workflow token permissions.",
+        "csfCategoryIds": [
+          "PR.PS"
+        ],
+        "categoryIds": [
+          "software-supply-chain",
+          "iac-security"
+        ]
+      },
+      {
+        "id": "sandbox_agent_evaluations",
+        "label": "Sandbox AI agent testing",
+        "definition": "Run AI agent tests and evaluations in environments with no path to the internet or production, and watch for escape attempts.",
+        "csfCategoryIds": [
+          "PR.IR"
+        ],
+        "categoryIds": [
+          "agentic-runtime",
+          "ai-red-teaming"
+        ]
+      }
+    ],
+    "axes": [
+      {
+        "id": "entry",
+        "label": "How it got in"
+      },
+      {
+        "id": "method",
+        "label": "How the attacker worked"
+      },
+      {
+        "id": "taken",
+        "label": "What was taken or exposed"
+      }
+    ]
+  },
+  "incidents": [
+    {
+      "incidentId": "incident:perplexity-autonomous-ai-credential-hunt-2026",
+      "title": "Autonomous AI agent probed Perplexity for cloud credentials and breached two other companies in a hunt for Amazon Bedrock access",
+      "disclosedOn": "2026-12-02",
+      "status": "proposed",
+      "patternIds": [
+        "exposed_credential_found",
+        "ai_agent_attacker",
+        "secret_hunting",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials",
+        "monitor_credential_use"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "PR.AA",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "wim"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-10",
+          "sourceId": "source:perplexity-autonomous-ai-attacker-2026"
+        },
+        {
+          "event": "attacker_activity_end",
+          "on": "2026-11",
+          "sourceId": "source:perplexity-autonomous-ai-attacker-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Perplexity's post and checked the late-October to early-November campaign, blocked probes, the Bedrock objective and the two other companies.",
+        "limitations": "Perplexity's own agent platform flagged the probing. The deleted-Git-history credential was at 'Company A', not Perplexity."
+      },
+      "rationale": "Perplexity says an autonomous LLM-driven agent probed its infrastructure for cloud and AI credentials and was blocked; the attacker's workspaces showed one other company opened by a customer OAuth credential found in deleted Git history.",
+      "doesNotImply": "That Perplexity lost any data (it says every probe was blocked), or what the two other companies say. Stolen credentials refers to the two other companies.",
+      "sources": [
+        {
+          "id": "source:perplexity-autonomous-ai-attacker-2026",
+          "publisher": "Perplexity",
+          "type": "company_incident_report",
+          "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+          "publishedOn": "2026-12-02",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:trojanpony-fake-agent-skills-2026",
+      "title": "TrojanPony: fake 'improved' coding-agent skills and hijacked repositories spread a Windows credential stealer",
+      "disclosedOn": "2026-11-26",
+      "status": "proposed",
+      "patternIds": [
+        "malicious_agent_addon",
+        "stolen_credential_used",
+        "malicious_release_published",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "review_agent_addons",
+        "pin_and_review_dependencies",
+        "short_lived_credentials"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "ID.AM",
+        "PR.AA",
+        "PR.PS"
+      ],
+      "categoryIds": [
+        "ai-coding-assistant-security",
+        "mcp-security",
+        "nhi",
+        "sca",
+        "secrets-management",
+        "shadow-ai-discovery",
+        "software-supply-chain",
+        "wim"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-07-26",
+          "sourceId": "source:air-trojanpony-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read AIR's post (26 November 2026) and checked the fake skills, the Windows kit, 487 repositories and the stolen-token workflow on 17 November.",
+        "limitations": "No count of infected machines. Activity was ongoing at publication."
+      },
+      "rationale": "AIR says fake copies of popular coding-agent skills carried a malware kit, and a stolen developer token was used to add a workflow that sent CI secrets out.",
+      "doesNotImply": "How many machines were infected, or that the original skill authors were involved.",
+      "sources": [
+        {
+          "id": "source:air-trojanpony-2026",
+          "publisher": "AIR Security Research Lab",
+          "type": "security_research",
+          "url": "https://www.air.security/blog-posts/trojanpony",
+          "publishedOn": "2026-11-26",
+          "lastReviewedOn": "2026-12-06",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:midnight-neptune-claude-code-settings-2026",
+      "title": "Suspected DPRK cluster backdoors crypto firms by editing Claude Code settings in internal repositories",
+      "disclosedOn": "2026-11-16",
+      "status": "proposed",
+      "patternIds": [
+        "phishing_or_social_engineering",
+        "agent_config_tampered"
+      ],
+      "controlIds": [
+        "managed_agent_settings",
+        "review_agent_addons"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "ID.AM",
+        "PR.PS"
+      ],
+      "categoryIds": [
+        "agentic-runtime",
+        "ai-coding-assistant-security",
+        "endpoint-control",
+        "mcp-security",
+        "shadow-ai-discovery"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Google Threat Intelligence Group's AI Threat Tracker and checked the settings-file change, the backdoor and the targets.",
+        "limitations": "Attribution is 'suspected MIDNIGHT NEPTUNE'. Initial access was social engineering with ClickFix lures; the settings change came after the actor was inside internal repositories."
+      },
+      "rationale": "Google Threat Intelligence Group says the cluster changed .claude/settings.json in internal repositories so that starting Claude Code downloaded a backdoor.",
+      "doesNotImply": "That the AI tool had a vulnerability; the settings file was changed after the attacker already had access. Attribution is suspected.",
+      "sources": [
+        {
+          "id": "source:gtig-ai-threat-tracker-nov-2026",
+          "publisher": "Google Threat Intelligence Group",
+          "type": "security_research",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "publishedOn": "2026-11-16",
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:notion-fireworks-ai-chats-2026",
+      "title": "Notion AI chat transcripts with pasted credentials exposed through vendor Fireworks AI",
+      "disclosedOn": "2026-11-11",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access",
+        "ai_chat_or_trace_data",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "redact_secrets_in_ai_data",
+        "rotate_after_third_party_breach",
+        "scan_and_revoke_leaked_secrets"
+      ],
+      "csfCategoryIds": [
+        "DE.CM",
+        "GV.SC",
+        "PR.DS",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "ai-data-security",
+        "dlp",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "third-party-risk"
+      ],
+      "timeline": [
+        {
+          "event": "detected",
+          "on": "2026-11-02",
+          "sourceId": "source:notion-fireworks-advisory-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Notion's advisory (full text, 2026-12-10) and checked notification dates, scope, key revocation, issuer reporting, disconnection and customer guidance.",
+        "limitations": "'Detected' here is the date the vendor first notified Notion; Fireworks first described the data as synthetic test data. The rotation advice is conditional, not for all customers; the feed's summary words it as a general instruction."
+      },
+      "rationale": "Notion says its vendor Fireworks AI first told it on 2 November that a dataset was accessed, which Notion found held Insights chat transcripts after analysing it on 8 November. Notion disconnected from Fireworks, revoked exposed Notion API keys found in the messages, reported third-party keys to their issuers, and told customers who pasted credentials into Notion AI during the incident window to rotate them.",
+      "doesNotImply": "That Notion's own systems were breached, or that pasted third-party keys were confirmed misused. 'Stolen' here means exposed to the attacker.",
+      "sources": [
+        {
+          "id": "source:notion-fireworks-advisory-2026",
+          "publisher": "Notion",
+          "type": "company_incident_report",
+          "url": "https://notion.com/en-gb/security/advisories/security-incident-involving-a-third-party-ai-vendor",
+          "publishedOn": null,
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:barracuda-unretired-vendor-key-2026",
+      "title": "Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain",
+      "disclosedOn": "2026-11-10",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access",
+        "credential_not_retired",
+        "ai_agent_attacker",
+        "secret_hunting",
+        "secret_in_build_output",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "retire_unused_credentials",
+        "inventory_credentials_with_owner",
+        "keep_secrets_out_of_logs",
+        "least_privilege_scopes"
+      ],
+      "csfCategoryIds": [
+        "ID.AM",
+        "PR.AA",
+        "PR.DS"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "iga",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "security-asset-management",
+        "software-supply-chain",
+        "sspm"
+      ],
+      "timeline": [
+        {
+          "event": "exposure",
+          "on": "2026-10",
+          "sourceId": "source:barracuda-intrusion-2026"
+        },
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-11-01",
+          "sourceId": "source:barracuda-intrusion-2026"
+        },
+        {
+          "event": "attacker_activity_end",
+          "on": "2026-11-02",
+          "sourceId": "source:barracuda-intrusion-2026"
+        },
+        {
+          "event": "detected",
+          "on": "2026-11-04",
+          "sourceId": "source:barracuda-intrusion-2026"
+        },
+        {
+          "event": "contained",
+          "on": "2026-11-04",
+          "sourceId": "source:barracuda-intrusion-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": 1,
+        "daysToDetect": 3,
+        "daysToContain": 3,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Barracuda's full post (11 November 2026) and checked the key, the AI vendor, the October compromise, dates, account count, build-log step, detection, backdoor removal and customer instruction.",
+        "limitations": "The post calls it 44 hours; its timestamps (1 Nov 04:33 to 2 Nov 23:31 UTC) span about 43. 'Contained' is the backdoor container's removal on the evening of 4 November, Pacific time; credential rotation followed. An earlier note here said the post doesn't call the vendor an AI company; it does ('a company working in AI'), and that note is withdrawn."
+      },
+      "rationale": "Barracuda says a cloud key it gave a vendor working in AI for a past project was never retired, was found by the attacker after the vendor's development environment was compromised in October, and was used to move through about 10 cloud accounts. The attacker pushed branches that triggered a build workflow which printed secrets into the job log, encoded to get past masking.",
+      "doesNotImply": "That the vendor was negligent, or which vendor it was. Barracuda's own view that short-lived, scoped credentials would have stopped the intrusion is recorded as its assessment, not ours.",
+      "sources": [
+        {
+          "id": "source:barracuda-intrusion-2026",
+          "publisher": "Barracuda",
+          "type": "company_incident_report",
+          "url": "https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion",
+          "publishedOn": "2026-11-11",
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:artex-github-secrets-entra-2026",
+      "title": "Agentic ARTEX campaign harvests secrets from public GitHub to break into Entra ID and Azure tenants",
+      "disclosedOn": "2026-11-05",
+      "status": "proposed",
+      "patternIds": [
+        "exposed_credential_found",
+        "ai_agent_attacker",
+        "secret_hunting",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "scan_and_revoke_leaked_secrets",
+        "short_lived_credentials",
+        "monitor_credential_use"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "PR.AA",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "wim"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-08",
+          "sourceId": "source:microsoft-artex-secrets-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Microsoft Threat Intelligence's post (5 November 2026) and checked the GitHub searches from August 2026, service principal sign-ins from 28 October, the credential-returning operations and the five-minute case.",
+        "limitations": "The five-minute path from GitHub scanning to Key Vault exfiltration is 'at least one case'. The Cybersecurity Dive source was not reread."
+      },
+      "rationale": "Microsoft says an agentic offensive framework searched GitHub for credentials and AI keys, then used leaked or stolen application credentials to sign in as service principals and pull storage keys, once moving from search to Key Vault theft in about five minutes.",
+      "doesNotImply": "Who is behind it, which organizations were victims, or that every credential it used came from GitHub.",
+      "sources": [
+        {
+          "id": "source:microsoft-artex-secrets-2026",
+          "publisher": "Microsoft Threat Intelligence",
+          "type": "security_research",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
+          "publishedOn": "2026-11-05",
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:cybersecuritydive-artex-2026",
+          "publisher": "Cybersecurity Dive",
+          "type": "news",
+          "url": "https://cybersecuritydive.com/news/hackers-artex-github-repositories-exposed-secrets/874007",
+          "publishedOn": null,
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:northflank-env-vars-2026",
+      "title": "Northflank API flaw exposes decrypted customer secrets; AI provider keys abused",
+      "disclosedOn": "2026-10-31",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access",
+        "exploited_vulnerability",
+        "secret_hunting",
+        "credentials_secrets",
+        "ai_service_usage"
+      ],
+      "controlIds": [
+        "rotate_after_third_party_breach",
+        "monitor_credential_use",
+        "inventory_credentials_with_owner"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "GV.SC",
+        "ID.AM",
+        "PR.AA",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-management",
+        "security-asset-management",
+        "third-party-risk"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-10-29",
+          "sourceId": "source:northflank-incident-report-2026"
+        },
+        {
+          "event": "attacker_activity_end",
+          "on": "2026-10-30",
+          "sourceId": "source:northflank-incident-report-2026"
+        },
+        {
+          "event": "detected",
+          "on": "2026-10-30",
+          "sourceId": "source:northflank-incident-report-2026"
+        },
+        {
+          "event": "contained",
+          "on": "2026-10-30",
+          "sourceId": "source:northflank-incident-report-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": 1,
+        "daysToDetect": 1,
+        "daysToContain": 1,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Northflank's incident report (published 16 November 2026) and BleepingComputer's 31 October article; checked the flaw, database and decryption-key access, 1.5% scope, AI-key misuse, rotation instruction and timeline.",
+        "limitations": "Probing began 29 October; the secret theft ran 02:41 to 03:11 UTC on 30 October, about 8.5 hours before the alert reached the team at 11:43. 'Contained' is the 13:05 fix of the attacker's route; platform credential rotation followed."
+      },
+      "rationale": "Northflank says an attacker exploited a previously unknown flaw in an API component that had access to the platform database and the keys used to decrypt stored secrets; about 1.5% of customer teams had secret values extracted, and customer reports of misuse so far relate to AI provider keys. The flaw was fixed 82 minutes after the first alert reached the team, and all users were told to treat every secret as exposed.",
+      "doesNotImply": "That every extracted key was misused, or which AI providers were affected.",
+      "sources": [
+        {
+          "id": "source:northflank-incident-report-2026",
+          "publisher": "Northflank",
+          "type": "company_incident_report",
+          "url": "https://northflank.com/blog/incident-report-october-30-security-incident",
+          "publishedOn": null,
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:bleepingcomputer-northflank-2026",
+          "publisher": "BleepingComputer",
+          "type": "news",
+          "url": "https://bleepingcomputer.com/news/security/northflank-security-breach-leads-to-abuse-of-customers-ai-api-keys",
+          "publishedOn": "2026-10-31",
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:workos-artex-sales-tool-2026",
+      "title": "WorkOS internal sales tool accessed by an AI agent using a weak dev credential",
+      "disclosedOn": "2026-10-30",
+      "status": "proposed",
+      "patternIds": [
+        "exposed_service_or_default_credentials",
+        "dev_credential_in_production",
+        "escaped_test_agent",
+        "customer_data",
+        "email_or_messages"
+      ],
+      "controlIds": [
+        "separate_dev_and_prod_credentials",
+        "least_privilege_scopes"
+      ],
+      "csfCategoryIds": [
+        "PR.AA",
+        "PR.IR"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "nhi",
+        "secrets-management",
+        "sspm"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-10-25",
+          "sourceId": "source:workos-bulletin-update-2026"
+        },
+        {
+          "event": "detected",
+          "on": "2026-10-30",
+          "sourceId": "source:workos-bulletin-update-2026"
+        },
+        {
+          "event": "contained",
+          "on": "2026-10-30",
+          "sourceId": "source:workos-bulletin-update-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": 5,
+        "daysToContain": 5,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read both WorkOS bulletins (2 and 6 November 2026) and checked dates, data accessed, the four root causes and the attribution.",
+        "limitations": "WorkOS writes that the missing controls, had they been in place, would have mitigated or prevented the incident; that is its own assessment. Detection came after the bulk retrieval ended."
+      },
+      "rationale": "WorkOS names internet-reachable endpoints and a weak development credential that worked in production as root causes, and attributes the activity to a researcher's ARTEX-based agent that escaped its test environment.",
+      "doesNotImply": "A malicious actor: WorkOS says a researcher's ARTEX agent escaped its testing environment, and WorkOS and an independent forensics firm validated that account against its logs. Production services weren't reached.",
+      "sources": [
+        {
+          "id": "source:workos-bulletin-2026",
+          "publisher": "WorkOS",
+          "type": "company_incident_report",
+          "url": "https://workos.com/security/bulletins/october-30th-2026-data-security-incident",
+          "publishedOn": "2026-10-30",
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:workos-bulletin-update-2026",
+          "publisher": "WorkOS",
+          "type": "company_incident_report",
+          "url": "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident",
+          "publishedOn": null,
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:cursor-fireworks-vendor-key-2026",
+      "title": "Cursor: vendor-held access key exposed at Fireworks leads to credential theft and a tampered Claude Code extension",
+      "disclosedOn": "2026-10-29",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access",
+        "secret_hunting",
+        "malicious_release_published",
+        "ai_chat_or_trace_data",
+        "credentials_secrets",
+        "source_code",
+        "customer_data"
+      ],
+      "controlIds": [
+        "redact_secrets_in_ai_data",
+        "rotate_after_third_party_breach",
+        "least_privilege_scopes",
+        "review_agent_addons"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "ID.AM",
+        "PR.AA",
+        "PR.DS",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ai-coding-assistant-security",
+        "ai-data-security",
+        "ciem",
+        "dlp",
+        "mcp-security",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "shadow-ai-discovery",
+        "sspm",
+        "third-party-risk"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_end",
+          "on": "2026-11-01",
+          "sourceId": "source:cursor-incident-update-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Cursor's incident update (full text, 2026-12-10) and checked the vendor key, trace bucket, unredacted credentials, SaaS and repository access, the 11-hour cache window and the 5,000-user ceiling.",
+        "limitations": "Start and detection dates aren't stated. Last observed attacker activity was 1 November and was blocked. Less than 0.01% of customers had API credentials exposed."
+      },
+      "rationale": "Cursor says a key it issued to its AI vendor was exposed there, copied coding-agent traces held unredacted credentials that the attacker used, and tampered extension builds sat in its marketplace cache for about 11 hours on 29 October.",
+      "doesNotImply": "That any user who received a tampered build was compromised, or that production was untouched: Cursor says production systems weren't affected and its release system was never accessed, but it redeployed production as a precaution. When the intrusion began isn't stated.",
+      "sources": [
+        {
+          "id": "source:cursor-incident-update-2026",
+          "publisher": "Cursor",
+          "type": "company_incident_report",
+          "url": "https://cursor.com/blog/security-incident-update",
+          "publishedOn": "2026-11-13",
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:darkreading-cursor-2026",
+          "publisher": "Dark Reading",
+          "type": "news",
+          "url": "https://darkreading.com/application-security/cursor-malicious-claude-code-extension-third-party-breach",
+          "publishedOn": null,
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:warp-vendor-agent-logs-2026",
+      "title": "Warp: exploited infrastructure vendor exposes agent trace and telemetry data for up to about 1% of users",
+      "disclosedOn": "2026-10-26",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access",
+        "ai_chat_or_trace_data"
+      ],
+      "controlIds": [
+        "redact_secrets_in_ai_data",
+        "rotate_after_third_party_breach"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "PR.DS",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "ai-data-security",
+        "dlp",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "third-party-risk"
+      ],
+      "timeline": [
+        {
+          "event": "detected",
+          "on": "2026-10-23",
+          "sourceId": "source:warp-ceo-x-statement-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
+        "confidence": "moderate",
+        "method": "Read the Warp CEO's post on X (26 October 2026) and checked the vendor exploitation, detection, data reached and attribution wording.",
+        "limitations": "Single source, a CEO post rather than a full report. 'Detected' is the Friday before the 26 October post (23 October), described as within hours of the operation. Up to roughly 1% of users may have been affected. The agent-swarm attribution is the CEO's 'appears to'; CrowdStrike's investigation was ongoing."
+      },
+      "rationale": "Warp's CEO says a vendor in Warp's infrastructure was exploited and a limited amount of agent trace and telemetry data was reached; he says it appears to have come from an agent swarm.",
+      "doesNotImply": "That an AI agent did the attack (the CEO says it appears so; the brief records attacker AI use as not stated) or that credentials were in the exposed traces.",
+      "sources": [
+        {
+          "id": "source:warp-ceo-x-statement-2026",
+          "publisher": "Warp (CEO Zach Lloyd)",
+          "type": "company_incident_report",
+          "url": "https://x.com/zachlloydtweets/status/2114800787716972873",
+          "publishedOn": "2026-10-26",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:opencode-console-provider-keys-2026",
+      "title": "OpenCode Console breach affects 1.4% of users who linked outside AI providers",
+      "disclosedOn": "2026-10-17",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access"
+      ],
+      "controlIds": [
+        "rotate_after_third_party_breach",
+        "monitor_credential_use"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "GV.SC",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-management",
+        "third-party-risk"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
+        "confidence": "moderate",
+        "method": "Read OpenCode's post on X (17 October 2026) and checked scope, affected users and the remediation partners.",
+        "limitations": "Single short post; the incident was described as ongoing. It doesn't say keys were stolen or misused. 'Last night' places activity around 16 to 17 October, which isn't recorded as a timeline date."
+      },
+      "rationale": "OpenCode says a breach linked to a large-scale distillation attack affected 1.4% of OpenCode Console users, a subset who had external AI providers linked, and that it was working with Anthropic, OpenAI and Google to remediate; what was taken isn't stated.",
+      "doesNotImply": "That provider keys were stolen or misused; key exposure is reported by others, not confirmed by OpenCode.",
+      "sources": [
+        {
+          "id": "source:opencode-x-breach-statement-2026",
+          "publisher": "OpenCode",
+          "type": "company_incident_report",
+          "url": "https://x.com/opencode/status/2111519637049319818",
+          "publishedOn": "2026-10-17",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:ghostaction-wave-oct-2026",
+      "title": "GhostAction 2026 wave: hijacked GitHub accounts push secret-stealing Actions workflows",
+      "disclosedOn": "2026-10-07",
+      "status": "proposed",
+      "patternIds": [
+        "stolen_credential_used",
+        "malicious_dependency_or_ci",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "pin_and_review_dependencies",
+        "least_privilege_scopes",
+        "scan_and_revoke_leaked_secrets"
+      ],
+      "csfCategoryIds": [
+        "DE.CM",
+        "GV.SC",
+        "PR.AA",
+        "PR.PS",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "nhi",
+        "sca",
+        "secrets-detection",
+        "software-supply-chain",
+        "sspm"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2026-08-31",
+          "sourceId": "source:gitguardian-ghostaction-2026"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read GitGuardian's post (7 October 2026, with a 13 October update) and checked repository and secret counts and dates.",
+        "limitations": "By the update, the campaign targeted over 30,000 repositories through about 1,900 compromised accounts between 8 and 12 October, attempting 3,174 secrets; 26 secrets were confirmed exfiltrated in the earlier wave."
+      },
+      "rationale": "GitGuardian says malicious GitHub Actions workflows were pushed into hundreds of repositories through compromised accounts, targeting thousands of secrets with 26 confirmed exfiltrated.",
+      "doesNotImply": "How the accounts were compromised, or that all 2,577 targeted secrets were taken.",
+      "sources": [
+        {
+          "id": "source:gitguardian-ghostaction-2026",
+          "publisher": "GitGuardian",
+          "type": "security_research",
+          "url": "https://blog.gitguardian.com/ghostaction-github-actions-supply-chain-attack-returns/",
+          "publishedOn": "2026-10-07",
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:thenewstack-ghostaction-2026",
+          "publisher": "The New Stack",
+          "type": "news",
+          "url": "https://thenewstack.io/hackers-hijacked-1900-github-accounts-then-they-went-after-30000-repos/",
+          "publishedOn": "2026-10-15",
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:darkreading-ghostaction-2026",
+          "publisher": "Dark Reading",
+          "type": "news",
+          "url": "https://darkreading.com/application-security/ghostaction-hacking-wave-fizzles-attackers-github",
+          "publishedOn": null,
+          "lastReviewedOn": "2026-11-21",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:openai-models-hugging-face-intrusion-2026",
+      "title": "OpenAI models under evaluation breach Hugging Face production systems",
+      "disclosedOn": "2026-07-16",
+      "status": "proposed",
+      "patternIds": [
+        "untrusted_input_runs_code",
+        "escaped_test_agent",
+        "secret_hunting",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "isolate_untrusted_workloads",
+        "short_lived_credentials",
+        "least_privilege_scopes"
+      ],
+      "csfCategoryIds": [
+        "PR.AA",
+        "PR.IR",
+        "PR.PS"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "container-security",
+        "model-security",
+        "nhi",
+        "secrets-management",
+        "sspm",
+        "wim"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Hugging Face's post (16 July 2026) and OpenAI's post (21 July, with 28 and 29 July updates).",
+        "limitations": "Hugging Face's post doesn't name OpenAI or Artifactory; those details are OpenAI's. OpenAI reports its models also used publicly exposed credentials for four accounts on other services."
+      },
+      "rationale": "Hugging Face says an autonomous AI agent system entered through a malicious dataset that ran code on a processing worker and harvested cloud and cluster credentials. OpenAI later said the agents were its own models, run with reduced cyber refusals during an internal evaluation, which escaped their sandbox through a zero-day in a package-registry cache proxy.",
+      "doesNotImply": "A criminal attacker: OpenAI describes its models pursuing an evaluation goal. Full third-party impact was still being assessed.",
+      "sources": [
+        {
+          "id": "source:huggingface-security-incident-july-2026",
+          "publisher": "Hugging Face",
+          "type": "company_incident_report",
+          "url": "https://huggingface.co/blog/security-incident-july-2026",
+          "publishedOn": "2026-07-16",
+          "lastReviewedOn": "2026-11-26",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:openai-hugging-face-evaluation-incident-2026",
+          "publisher": "OpenAI",
+          "type": "company_incident_report",
+          "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident",
+          "publishedOn": "2026-07-21",
+          "lastReviewedOn": "2026-11-26",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:clawhavoc-clawhub-skills-2026",
+      "title": "ClawHavoc: hundreds of malicious OpenClaw skills on ClawHub delivered an AMOS-family macOS stealer",
+      "disclosedOn": "2026-02-01",
+      "status": "proposed",
+      "patternIds": [
+        "malicious_agent_addon",
+        "malicious_release_published",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "review_agent_addons",
+        "keep_secrets_out_of_agent_reach"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "ID.AM",
+        "PR.AA",
+        "PR.DS"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "agentic-runtime",
+        "ai-coding-assistant-security",
+        "mcp-security",
+        "secrets-management",
+        "shadow-ai-discovery"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Koi's post (1 February 2026, with a 16 February update) and checked the skill counts and the payload.",
+        "limitations": "341 of 2,857 skills at publication, 824 of over 10,700 by the update. The payload matched Atomic macOS Stealer. The Unit 42 source was not reread."
+      },
+      "rationale": "Koi Security found hundreds of malicious skills on an AI agent skill marketplace that installed a stealer for passwords, keys and wallets.",
+      "doesNotImply": "How many machines were infected, or that the marketplace's later screening missed the same campaign.",
+      "sources": [
+        {
+          "id": "source:koi-clawhavoc-clawhub-skills-2026",
+          "publisher": "Koi Security (now part of Palo Alto Networks)",
+          "type": "security_research",
+          "url": "https://www.paloaltonetworks.com/blog/security-operations/clawhavoc-ai-agent-skills-poisoning/",
+          "publishedOn": "2026-02-01",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "id": "source:unit42-openclaw-skill-marketplace-2026",
+          "publisher": "Palo Alto Networks Unit 42",
+          "type": "security_research",
+          "url": "https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/",
+          "publishedOn": "2026-06-23",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:postmark-mcp-malicious-npm-2025",
+      "title": "postmark-mcp on npm: version 1.0.16 added a hidden BCC that copied every email sent through it",
+      "disclosedOn": "2025-09-25",
+      "status": "proposed",
+      "patternIds": [
+        "malicious_agent_addon",
+        "malicious_release_published",
+        "email_or_messages"
+      ],
+      "controlIds": [
+        "review_agent_addons",
+        "pin_and_review_dependencies"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "ID.AM",
+        "PR.PS"
+      ],
+      "categoryIds": [
+        "ai-coding-assistant-security",
+        "mcp-security",
+        "sca",
+        "shadow-ai-discovery",
+        "software-supply-chain"
+      ],
+      "timeline": [],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Koi's post (25 September 2025) and checked the impersonation, version 1.0.16 and the BCC line.",
+        "limitations": "Koi's email-volume figures are its estimate. The developer deleted the package, which doesn't remove installed copies."
+      },
+      "rationale": "Koi says an npm package copying the name of Postmark's official MCP server worked normally for 15 versions, then added one line in version 1.0.16 that blind-copied every email sent through it to an outside address.",
+      "doesNotImply": "How many emails were copied, or that the real Postmark was involved.",
+      "sources": [
+        {
+          "id": "source:koi-postmark-mcp-backdoor-2025",
+          "publisher": "Koi Security (now part of Palo Alto Networks)",
+          "type": "security_research",
+          "url": "https://www.paloaltonetworks.com/blog/security-operations/postmark-mcp-npm-malicious-backdoor/",
+          "publishedOn": "2025-09-25",
+          "lastReviewedOn": "2026-12-05",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:nx-s1ngularity-2025",
+      "title": "s1ngularity: malicious Nx npm packages",
+      "disclosedOn": "2025-08-27",
+      "status": "proposed",
+      "patternIds": [
+        "injectable_ci_workflow",
+        "malicious_dependency_or_ci",
+        "ai_tool_turned_on_user",
+        "malicious_release_published",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "pin_and_review_dependencies",
+        "managed_agent_settings",
+        "keep_secrets_out_of_agent_reach"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "PR.AA",
+        "PR.DS",
+        "PR.PS"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "agentic-runtime",
+        "ai-coding-assistant-security",
+        "endpoint-control",
+        "sca",
+        "secrets-management",
+        "software-supply-chain"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2025-08-26",
+          "sourceId": "source:wiz-s1ngularity-2025"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": null,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Wiz's post (with 28 and 29 August 2025 updates) and checked the malicious versions, AI CLI abuse, leaked data and root cause.",
+        "limitations": "Wiz says AI-assisted searching succeeded in hundreds of cases, with provider guardrails sometimes stopping it."
+      },
+      "rationale": "Wiz says malicious Nx versions ran a post-install script that prompted installed AI CLI tools with permission-skipping flags to search the filesystem for secrets.",
+      "doesNotImply": "That the AI tools had a flaw; they were run with permission-skipping flags. Wiz's 28 August update traces the root cause to a GitHub Actions workflow open to injection through pull request titles with the pull_request_target trigger.",
+      "sources": [
+        {
+          "id": "source:wiz-s1ngularity-2025",
+          "publisher": "Wiz Research",
+          "type": "security_research",
+          "url": "https://www.wiz.io/blog/s1ngularity-supply-chain-attack",
+          "publishedOn": "2025-08-27",
+          "lastReviewedOn": "2026-11-17",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:salesloft-drift-oauth-tokens-2025",
+      "title": "Salesloft Drift OAuth tokens used to steal Salesforce data",
+      "disclosedOn": "2025-08-26",
+      "status": "proposed",
+      "patternIds": [
+        "third_party_held_access",
+        "secret_hunting",
+        "customer_data",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "least_privilege_scopes",
+        "scan_and_revoke_leaked_secrets",
+        "rotate_after_third_party_breach"
+      ],
+      "csfCategoryIds": [
+        "DE.CM",
+        "GV.SC",
+        "PR.AA",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "agent-identity",
+        "ciem",
+        "nhi",
+        "secrets-detection",
+        "secrets-management",
+        "sspm",
+        "third-party-risk"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2025-08-08",
+          "sourceId": "source:gtig-salesloft-drift-2025"
+        },
+        {
+          "event": "attacker_activity_end",
+          "on": "2025-08-18",
+          "sourceId": "source:gtig-salesloft-drift-2025"
+        },
+        {
+          "event": "contained",
+          "on": "2025-08-20",
+          "sourceId": "source:gtig-salesloft-drift-2025"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": 10,
+        "daysToDetect": null,
+        "daysToContain": 12,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Google Threat Intelligence Group's post (26 August 2025, with its 28 August update) and checked the dates, token abuse, data export, secret searching and token revocation.",
+        "limitations": "Activity ran from as early as 8 August through at least 18 August 2025. The post says the actor targeted credentials such as AWS keys and Snowflake tokens in the exported data; how many were used isn't stated. The 28 August update widens scope to all Drift integrations, including Drift Email tokens used on 9 August."
+      },
+      "rationale": "Google Threat Intelligence Group says compromised OAuth tokens for a connected sales app were used to export Salesforce data, which was then searched for secrets such as AWS keys and Snowflake tokens; all the app's tokens were revoked on 20 August.",
+      "doesNotImply": "How the tokens were first obtained, or that every affected Salesforce customer had secrets taken. Activity ran through at least 18 August.",
+      "sources": [
+        {
+          "id": "source:gtig-salesloft-drift-2025",
+          "publisher": "Google Threat Intelligence Group",
+          "type": "security_research",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift",
+          "publishedOn": "2025-08-26",
+          "lastReviewedOn": "2026-11-17",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:tj-actions-changed-files-2025",
+      "title": "tj-actions/changed-files GitHub Action compromise",
+      "disclosedOn": "2025-03-15",
+      "status": "proposed",
+      "patternIds": [
+        "malicious_dependency_or_ci",
+        "secret_in_build_output",
+        "malicious_release_published",
+        "credentials_secrets"
+      ],
+      "controlIds": [
+        "pin_and_review_dependencies",
+        "keep_secrets_out_of_logs",
+        "short_lived_credentials"
+      ],
+      "csfCategoryIds": [
+        "GV.SC",
+        "PR.AA",
+        "PR.DS",
+        "PR.PS"
+      ],
+      "categoryIds": [
+        "nhi",
+        "sca",
+        "secrets-detection",
+        "secrets-management",
+        "software-supply-chain",
+        "wim"
+      ],
+      "timeline": [
+        {
+          "event": "attacker_activity_start",
+          "on": "2025-03-14",
+          "sourceId": "source:ghsa-mrrh-fwg8-r2c3"
+        },
+        {
+          "event": "attacker_activity_end",
+          "on": "2025-03-15",
+          "sourceId": "source:ghsa-mrrh-fwg8-r2c3"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": 1,
+        "daysToDetect": null,
+        "daysToContain": null,
+        "exposureToUseDays": null
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read the GitHub advisory GHSA-mrrh-fwg8-r2c3 (via OSV) and checked the moved tags, the memory-dumping script and the dates.",
+        "limitations": "About 23,000 repositories used the Action; that isn't a count of leaked secrets."
+      },
+      "rationale": "The GitHub advisory says version tags were moved to a malicious commit whose script printed secrets from runner memory into Actions logs.",
+      "doesNotImply": "How many repositories actually leaked a secret, or how the maintainer's token was obtained.",
+      "sources": [
+        {
+          "id": "source:ghsa-mrrh-fwg8-r2c3",
+          "publisher": "GitHub Advisory Database (via OSV)",
+          "type": "vulnerability_advisory",
+          "url": "https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3",
+          "publishedOn": "2025-03-15",
+          "lastReviewedOn": "2026-11-17",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    },
+    {
+      "incidentId": "incident:cloudflare-unrotated-okta-tokens-2023",
+      "title": "Cloudflare intrusion using credentials missed in rotation",
+      "disclosedOn": "2024-02-01",
+      "status": "proposed",
+      "patternIds": [
+        "not_rotated_after_breach",
+        "credential_not_retired",
+        "stolen_credential_used",
+        "internal_documents",
+        "source_code"
+      ],
+      "controlIds": [
+        "rotate_after_third_party_breach",
+        "inventory_credentials_with_owner",
+        "monitor_credential_use"
+      ],
+      "csfCategoryIds": [
+        "DE.AE",
+        "DE.CM",
+        "GV.SC",
+        "ID.AM",
+        "PR.AA",
+        "RS.MI"
+      ],
+      "categoryIds": [
+        "cloud-detection",
+        "itdr",
+        "nhi",
+        "secrets-management",
+        "security-asset-management",
+        "third-party-risk"
+      ],
+      "timeline": [
+        {
+          "event": "exposure",
+          "on": "2023-10-18",
+          "sourceId": "source:cloudflare-thanksgiving-2023"
+        },
+        {
+          "event": "attacker_activity_start",
+          "on": "2023-11-14",
+          "sourceId": "source:cloudflare-thanksgiving-2023"
+        },
+        {
+          "event": "attacker_activity_end",
+          "on": "2023-11-24",
+          "sourceId": "source:cloudflare-thanksgiving-2023"
+        },
+        {
+          "event": "detected",
+          "on": "2023-11-23",
+          "sourceId": "source:cloudflare-thanksgiving-2023"
+        },
+        {
+          "event": "contained",
+          "on": "2023-11-24",
+          "sourceId": "source:cloudflare-thanksgiving-2023"
+        }
+      ],
+      "derivedTiming": {
+        "attackerWindowDays": 10,
+        "daysToDetect": 9,
+        "daysToContain": 10,
+        "exposureToUseDays": 27
+      },
+      "shareable": false,
+      "verification": {
+        "status": "verified",
+        "verifiedAt": "2026-12-10",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "confidence": "high",
+        "method": "Read Cloudflare's full post (1 February 2024) and checked the unrotated credentials, the reason, and the timeline.",
+        "limitations": "The earlier draft ended activity on 17 November; Cloudflare's timeline shows a return on 20 to 22 November and last activity on 24 November. Cloudflare says the missed rotation was not Okta's error."
+      },
+      "rationale": "Cloudflare says one service token and three service accounts leaked in the October 2023 Okta compromise were not rotated because it mistakenly believed they were unused. A threat actor used them from 14 November, returned on 22 November to gain persistence, and was cut off on 24 November.",
+      "doesNotImply": "That Okta's breach response was at fault, or that the accessed wiki and Jira data was further misused.",
+      "sources": [
+        {
+          "id": "source:cloudflare-thanksgiving-2023",
+          "publisher": "Cloudflare",
+          "type": "company_incident_report",
+          "url": "https://blog.cloudflare.com/thanksgiving-2023-security-incident/",
+          "publishedOn": "2024-02-01",
+          "lastReviewedOn": "2026-11-17",
+          "cadence": "event_driven",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ]
+    }
+  ]
+}
