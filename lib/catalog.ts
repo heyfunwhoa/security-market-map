@@ -295,6 +295,12 @@ import {
   mcpSecurityClaims,
 } from "./data/mcp-security-scanners";
 import {
+  apiSecuritySources,
+  apiSecurityProducts,
+  apiSecurityClaims,
+  apiSecurityEvents,
+} from "./data/api-security-enrichment-2026-12";
+import {
   agentSecurityVendors,
   agentSecurityProducts,
   agentSecuritySources,
@@ -513,6 +519,7 @@ function parseCatalog(): Catalog {
       ...runtimeHumanClaims,
       ...mcpSecurityClaims,
       ...agentSecurityClaims,
+      ...apiSecurityClaims,
       ...appsecGapClaims,
       ...clientSideEvidence.claims,
       ...industryProductEvidence.claims,
@@ -626,6 +633,7 @@ function parseCatalog(): Catalog {
         ...expandedProducts,
         ...developerEndpointProducts,
         ...categoryFillProducts,
+        ...apiSecurityProducts,
         ...gapBatch2Products,
         ...bayGhosteyeProducts,
         ...agenticEndpointProducts,
@@ -734,6 +742,7 @@ function parseCatalog(): Catalog {
         ...runtimeHumanSources,
         ...mcpSecuritySources,
         ...agentSecuritySources,
+        ...apiSecuritySources,
         ...appsecGapSources,
         ...clientSideEvidence.sources,
         ...industryProductEvidence.sources,
@@ -827,6 +836,7 @@ function parseCatalog(): Catalog {
         ...sacrAcquiredEvents,
         ...sacrFigureCheckEvents,
         ...obsIastShadowEvents,
+        ...apiSecurityEvents,
         ...dealPromotionEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),

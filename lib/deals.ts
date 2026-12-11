@@ -91,6 +91,7 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "snyk-invariant-labs", acquirer: "Snyk", acquirerVendorId: "snyk", target: "Invariant Labs", targetProductId: "snyk-invariant-mcp-scan", closedEventId: "evt-scp-snyk-invariant" },
   { id: "socket-secure-annex", acquirer: "Socket", acquirerVendorId: "socket", target: "Secure Annex", targetProductId: "socket-platform", closedEventId: "evt-scp-socket-secure-annex" },
   { id: "ibm-hashicorp", acquirer: "IBM", acquirerVendorId: "ibm", target: "HashiCorp", targetVendorId: "hashicorp", closedEventId: "evt-ibm-hashicorp", value: { amount: "$6.4B", detail: "Enterprise value; $35 per share in cash", sourceId: "src-ibm-hashicorp" } },
+  { id: "harness-traceable", acquirer: "Harness", target: "Traceable", targetVendorId: "traceable", announcedEventId: "evt-harness-traceable-announce", closedEventId: "evt-harness-traceable-close" },
 ];
 
 export type DealParty = { name: string; href?: string; vendorId?: string };
