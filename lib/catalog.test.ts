@@ -28,6 +28,21 @@ describe("catalog integrity", () => {
     expect(catalogProblems(catalog)).toEqual([]);
   });
 
+  it.each([
+    ["arcjet-agent-runtime", "arcjet", "cap-agent-preexec-control", "cap-secret-verification"],
+    ["cyberhaven", "cyberhaven", "cap-dlp", "cap-agent-preexec-control"],
+    ["microsoft-purview-endpoint-dlp", "microsoft", "cap-dlp", "cap-agent-action-audit"],
+  ])("links %s to endpoint workflows with product-specific evidence", (id, vendorId, documented, unconfirmed) => {
+    const products = catalog.products.filter((product) => product.id === id);
+    expect(products).toHaveLength(1);
+    expect(products[0].vendorId).toBe(vendorId);
+    expect(products[0].useCaseIds).toEqual(expect.arrayContaining([
+      "uc-developer-endpoint", "uc-agentic-endpoint", "uc-sensitive-data",
+    ]));
+    expect(evidenceCell(catalog.claims, id, documented, catalog.asOf).status).toBe("evidenced");
+    expect(evidenceCell(catalog.claims, id, unconfirmed, catalog.asOf).status).toBe("unknown");
+  });
+
   it("keeps standing-access research scoped to the right products, sources and categories", () => {
     const isi = catalog.products.find((product) => product.id === "akeyless-isi");
     expect(isi?.vendorId).toBe("akeyless");

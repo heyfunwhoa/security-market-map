@@ -3,7 +3,7 @@ id: "ai-data-security"
 type: "category"
 name: "AI data security"
 layer: "core"
-vendors: 20
+vendors: 21
 ---
 
 # AI data security
@@ -35,6 +35,7 @@ Sensitive data entering a prompt, retrieved by an agent, or leaving through a to
 - Nightfall
 - Metomic
 - Cyera
+- Cyberhaven
 - Teleskope
 - Concentric AI
 - Sentra

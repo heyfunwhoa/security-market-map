@@ -1,4 +1,5 @@
 import { apiAiControlProducts, apiAiControlSources, apiAiControlClaims } from "./data/api-ai-controls-2026-12";
+import { endpointDlpEvidence } from "./data/endpoint-dlp-evidence";
 import { industryProductEvidence } from "./data/industry-product-evidence";
 import { industryDataControls } from "./data/industry-data-controls";
 import {
@@ -516,6 +517,7 @@ function parseCatalog(): Catalog {
       ...appsecGapClaims,
       ...clientSideEvidence.claims,
       ...industryProductEvidence.claims,
+      ...endpointDlpEvidence.claims,
       ...ispmWimClaims,
       ...identityAnalystClaims,
       ...publicMonitoringClaims,
@@ -737,6 +739,7 @@ function parseCatalog(): Catalog {
         ...appsecGapSources,
         ...clientSideEvidence.sources,
         ...industryProductEvidence.sources,
+        ...endpointDlpEvidence.sources,
         ...ispmWimSources,
         ...identityAnalystSources,
         ...industryIdentitySources,

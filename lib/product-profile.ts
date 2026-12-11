@@ -910,6 +910,14 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
         "Guards live in the developer's code, so they cover agents the team builds, not third-party agents on laptops.",
     },
     {
+      title: "Protect coding-agent sessions",
+      summary: "Hooks can block an attempted credential read or detect sensitive tool output and limit later calls.",
+      capabilityIds: ["cap-dev-ai-tool-hook", "cap-agent-preexec-control"],
+      claimIds: ["claim-endpoint-dlp-arcjet-hooks", "claim-endpoint-dlp-arcjet-runtime-secrets"],
+      check: "Try a dummy credential file and inspect the tool decision, the transcript and the next outbound action.",
+      boundary: "Client support and timeout behavior vary. A decision after execution cannot undo an earlier read.",
+    },
+    {
       title: "Audit",
       summary: "Arcjet audits what happened in each run.",
       capabilityIds: ["cap-agent-action-audit"],

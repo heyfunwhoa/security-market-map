@@ -111,10 +111,20 @@ Every vendor discussed in this note, with the record that holds its evidence. "V
 | Backslash Security | Agentless MDM script; optional sensor | Vendor, news | [Explainer](https://www.backslash.security/learning/endpoint-ai-visibility-without-a-permanent-background-agent-what-actually); [Graph release](https://cybermagazine.com/globenewswire/3335286); [SecurityWeek](https://www.securityweek.com/backslash-raises-19-million-to-secure-vibe-coding/) | `backslash-security`, `backslash-agentic-endpoint` |
 | Knostic — Kirin and AgentMesh | Inside the agent loop; user-space client (third-party) | Vendor, third-party profile | [Knostic](https://www.knostic.ai/coding-assistants-agents-mcp); [NHIMG](https://nhimg.org/understanding-knostic) | `knostic`, `knostic-kirin` |
 | Check Point — Workforce AI Security | MDM script, scheduled | Vendor docs | [Admin guide](https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Workforce-AI-Security-Admin-Guide/Topics-Workforce-AI-Security-AG/Deployment.htm) | Note only (`checkpoint` vendor exists) |
-| Cyberhaven | Browser extension | Analyst | SACR ECP | `cyberhaven` |
+| Cyberhaven Flow | Endpoint agent with data lineage and DLP policies. SACR separately described a browser extension. | Vendor, analyst | [Endpoint DLP](https://www.cyberhaven.com/product/data-loss-prevention) and [AI Security FAQ](https://www.cyberhaven.com/product/ai-security) | `cyberhaven` |
+| Arcjet | Coding assistants invoke hooks before tool execution. Coverage and timeout behavior vary by client. | Vendor docs and comparison | [Coding-agent docs](https://docs.arcjet.com/coding-agents/) and [runtime secret detection](https://arcjet.com/compare/secret-scanning-tools-vs-runtime-secret-detection) | `arcjet-agent-runtime` |
+| Microsoft Purview Endpoint DLP | Device policy checks access to a protected item by a listed application. | Vendor docs | [Endpoint support](https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about) and [restricted apps](https://learn.microsoft.com/en-us/purview/dlp-configure-endpoint-settings) | `microsoft-purview-endpoint-dlp` |
 | Asymptote Labs | Open-source hooks into 23+ harnesses | News | Existing record | `asymptote-beacon` |
 | Manifold | Endpoints; model unknown | News | Existing record | `manifold-aidr` |
 | Bloom, Pluto, Origin, Ent, Bold, NeuralTrust, Harmonic | See table above | Vendor, news | See above | Recorded 26 Nov |
+
+### Worked example: a coding assistant reaches for a credential file
+
+A developer needs to read build logs. A coding assistant working on the same device also attempts to open a credential file. The buyer wants to know which actor made the request, when a rule can intervene and whether the developer can finish the original task. Compare the [developer workstation](https://stack.kristenaing.com/use-cases/developer-endpoint-protection), [agentic endpoint](https://stack.kristenaing.com/use-cases/agentic-endpoint-control) and [sensitive data](https://stack.kristenaing.com/use-cases/sensitive-data) workflows.
+
+Use a dummy value on an onboarded test device. Try the file from the developer's application and from each supported coding assistant. Record whether the file opened, whether its contents reached the model or transcript, whether a subsequent transfer was blocked, and which user and process appear in the event. For application-based policies, verify classification and the matched executable. For hooks, record client version, installation scope and timeout behavior. A blocked transfer alone leaves the read and transcript questions open.
+
+Source review on 2026-12-11 UTC. These are vendor-documented controls and proposed checks. The [claim records](../../lib/data/endpoint-dlp-evidence.ts) link the supporting section and limitations for each product. Human review and tenant testing are pending.
 
 ## What actually differs (sourced, not ranked)
 
