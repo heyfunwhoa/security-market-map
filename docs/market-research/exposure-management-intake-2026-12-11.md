@@ -45,6 +45,13 @@ Sharing a category does not make these direct competitors. No public win/loss or
 - Averlon funding: coverage gives $8M seed with totals of $10M–$10.5M; no primary release read.
 - Outcome figures from Cogent and Averlon have no published method.
 
+## Full profiles
+
+- [Dux](dux-profile-2026-12.md): company, seed round, three-stage product, evaluation questions.
+- [Zafran](zafran-profile-2026-12.md): company, funding timeline with disagreements, Exposure Graph and agents, evaluation questions.
+
+Zafran's Series C and Cisco strategic investment are added to the funding candidates. Nagomi, Cogent Security and Averlon profiles are next.
+
 ## Review and handoff
 
 - Human reviewer / date / decision: **pending**.
