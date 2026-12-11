@@ -117,7 +117,7 @@ None of these needs a new category now. Each maps onto existing IDs; the right m
   - Netskope: latest ARR is $960M as of 31 Oct 2026 (`src-netskope-q3-fy27`; Q2 $899M in `src-netskope-q2-fy27`).
   - Glow: $180M at a $1.2B valuation confirmed by Glow's release (`src-glow-launch-release`, now a funding fact on `glow`); round structure differs across coverage.
   - Sysdig AI Defense: generally available, announced 4-5 Nov 2026 (`src-sysdig-ai-defense-launch`, launch event on `sysdig`).
-  - Google–Wiz deal metrics: not rechecked in this pass.
+  - Google–Wiz: $32B all-cash agreement (18 Mar 2025) and close (11 Mar 2026) confirmed by Google's releases; added as deal `google-wiz` with an ownership fact on `wiz`.
 - **Model capability claims** (Claude Mythos, GPT cyber models). Attribute to SACR, or check the model provider's own release.
 - **Hush Security profile.** The published text contains an editorial leftover ("Suggested closing line"). The capability description is unaffected, but quote it carefully.
 
