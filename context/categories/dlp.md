@@ -3,7 +3,7 @@ id: "dlp"
 type: "category"
 name: "Data loss prevention"
 layer: "core"
-vendors: 33
+vendors: 34
 ---
 
 # Data loss prevention
@@ -64,6 +64,7 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Virtru
 - PKWARE
 - Menlo Security
+- Legion Security
 - Ent
 - Harmonic Security
 - Material Security

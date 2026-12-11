@@ -295,6 +295,13 @@ import {
   mcpSecurityClaims,
 } from "./data/mcp-security-scanners";
 import {
+  legionVendors,
+  legionProducts,
+  legionSources,
+  legionClaims,
+  legionEvents,
+} from "./data/legion-security-2026-12";
+import {
   otRecoverySources,
   otRecoveryProducts,
   otRecoveryClaims,
@@ -525,6 +532,7 @@ function parseCatalog(): Catalog {
       ...runtimeHumanClaims,
       ...mcpSecurityClaims,
       ...agentSecurityClaims,
+      ...legionClaims,
       ...otRecoveryClaims,
       ...apiSecurityClaims,
       ...appsecGapClaims,
@@ -592,6 +600,7 @@ function parseCatalog(): Catalog {
           ...secretsSweepVendors,
           ...expandedVendors,
           ...categoryFillVendors,
+          ...legionVendors,
           ...gapBatch2Vendors,
           ...bayGhosteyeVendors,
           ...agenticEndpointVendors,
@@ -640,6 +649,7 @@ function parseCatalog(): Catalog {
         ...expandedProducts,
         ...developerEndpointProducts,
         ...categoryFillProducts,
+        ...legionProducts,
         ...otRecoveryProducts,
         ...apiSecurityProducts,
         ...gapBatch2Products,
@@ -750,6 +760,7 @@ function parseCatalog(): Catalog {
         ...runtimeHumanSources,
         ...mcpSecuritySources,
         ...agentSecuritySources,
+        ...legionSources,
         ...otRecoverySources,
         ...apiSecuritySources,
         ...appsecGapSources,
@@ -845,6 +856,7 @@ function parseCatalog(): Catalog {
         ...sacrAcquiredEvents,
         ...sacrFigureCheckEvents,
         ...obsIastShadowEvents,
+        ...legionEvents,
         ...otRecoveryEvents,
         ...apiSecurityEvents,
         ...dealPromotionEvents,

@@ -3,7 +3,7 @@ id: "soar"
 type: "category"
 name: "SOAR and response automation"
 layer: "core"
-vendors: 14
+vendors: 15
 ---
 
 # SOAR and response automation
@@ -51,6 +51,7 @@ From 5 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Intezer
 - Binalyze
 - Anvilogic
+- Legion Security
 - Anomali
 
 ## What buyers do instead
