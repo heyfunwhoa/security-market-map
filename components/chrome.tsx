@@ -169,31 +169,45 @@ export function SiteHeader({ asOf, profileComparisons }: { asOf: string; profile
 }
 
 export function SiteFooter({ asOf }: { asOf: string }) {
+  const linkClass = "inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 hover:text-foreground";
   return (
     <footer data-site-chrome className="mt-16 border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <p>
-          <span className="font-medium text-foreground">stack atlas</span>: the security and engineering world, mapped with sources.
-          Independent research notes. Not an official Gartner, Forrester, IDC, SACR, or vendor classification,
-          and not a ranking. Formerly the Security Market Map.
-        </p>
-        <p className="flex flex-wrap gap-x-4 gap-y-1">
-          {FOOTER_LINKS.map((link) => <Link key={link.href} href={link.href} className="underline underline-offset-4 hover:text-foreground">{link.label}</Link>)}
-          <SomethingOff defaultKind="feedback" />
-          <span>As of {formatDate(asOf)}</span>
-          <a href="https://www.kristenaing.com" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-foreground">
-            <KristenAingMark size={16} />by Kristen Aing
-          </a>
-        </p>
-        <div className="flex items-center gap-3 xl:hidden">
-          <span>Theme</span>
-          <ThemeChoice />
+      <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground">
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <p className="font-heading text-lg font-medium text-foreground">stack atlas</p>
+            <p className="mt-1 leading-6">Independent research on security and engineering tools.</p>
+            <p className="mt-2 max-w-prose text-xs leading-5">
+              Formerly the Security Market Map. The atlas does not rank products or represent
+              official classifications from Gartner, Forrester, IDC, SACR, or vendors.
+            </p>
+          </div>
+          <div>
+            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5">
+              {FOOTER_LINKS.map((link) => (
+                <Link key={link.href} href={link.href} className={linkClass}>{link.label}</Link>
+              ))}
+              <Link href="/privacy" className={linkClass}>Privacy</Link>
+              <SomethingOff label="Give feedback" defaultKind="feedback" />
+            </nav>
+            <p className="flex flex-wrap items-center gap-x-2">
+              <span>Related atlas</span>
+              <a href="https://secrets.kristenaing.com/" className={linkClass}>Secret Scanning Atlas</a>
+            </p>
+          </div>
         </div>
-        <p className="sm:basis-full">
-          Also in the atlas family:{" "}
-          <a href="https://secrets.kristenaing.com/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
-          (secrets detectors compared).
-        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border pt-3">
+          <div className="flex flex-wrap items-center gap-x-4">
+            <a href="https://www.kristenaing.com" className={cn(linkClass, "gap-1.5")}>
+              <KristenAingMark size={16} />by Kristen Aing
+            </a>
+            <time dateTime={asOf} className="text-xs">As of {formatDate(asOf)}</time>
+          </div>
+          <div className="flex items-center gap-3 xl:hidden">
+            <span>Theme</span>
+            <ThemeChoice />
+          </div>
+        </div>
       </div>
     </footer>
   );

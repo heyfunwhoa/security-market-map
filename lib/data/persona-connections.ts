@@ -1,4 +1,5 @@
 import type { UseCaseSeatsInput } from "../schema";
+import { aiModelsCategoryOwners } from "./ai-models-inference";
 import { observabilityCategoryOwners } from "./observability-pilot";
 
 /**
@@ -138,6 +139,7 @@ export const orphanCategoryOwners: Record<string, string[]> = {
   "pqc-readiness": ["security-architect", "data-security"],
   // KRU-398 pilot: first categories outside the cybersecurity family.
   ...observabilityCategoryOwners,
+  ...aiModelsCategoryOwners,
   "agentic-runtime": ["identity-security", "ai-owner"],
   ciam: ["identity-security"],
   "security-ratings": ["grc-owner"],

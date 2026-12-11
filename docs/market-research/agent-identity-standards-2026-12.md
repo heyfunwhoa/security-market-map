@@ -69,6 +69,7 @@ These are the specifications agent-identity products are built on. They are prot
 | ----------------------------------------------------- | ------------------------------------------------ | ----------------- |
 | IETF WIMSE architecture, section 3.4.11 on AI agents  | Internet-Draft -09, Nov 2026                     | agent identity    |
 | IETF WIMSE AI Identity Management System (AIMS)       | WG draft -01, Nov 2026                           | agent identity    |
+| Workload Authorization Grant (WAG)                    | Individual draft -02, Nov 2026 (added Dec 10)    | agent identity    |
 | RFC 8693 OAuth 2.0 Token Exchange                     | RFC, Jan 2020                                    | workload identity |
 | OAuth Transaction Tokens                              | Draft -11; WG consensus; IESG milestone Dec 2026 | workload identity |
 | MCP authorization spec                                | Spec revision 2026-07-28                         | MCP security      |
@@ -79,6 +80,7 @@ These are the specifications agent-identity products are built on. They are prot
 - **Registry entries:** `ietf-wimse`, `oauth-token-exchange`, `oauth-transaction-tokens`, `mcp-authorization`, `spiffe`, `a2a-protocol`.
 - **No registry entry:** the OpenID paper, which is a whitepaper rather than a specification.
 - **A2A:** only the introduction and version were read.
+- **WAG (added 2026-12-10):** an individual draft, not a working group document. Claims only, no registry entry yet. A second claim records Anthropic's 8 Dec 2026 beta announcement; its statements about Datadog, PostHog, Defakto and Okta are Anthropic's. Hush's planned WAG support is a claim on the Hush profile.
 - **SPIFFE issuers:** the claim records the issuers SPIFFE lists. Being on or off that list is not a capability finding about any vendor.
 
 ## Notes on status
@@ -93,3 +95,26 @@ These are the specifications agent-identity products are built on. They are prot
 ## Not added
 
 - **COSIS overlays themselves:** no agent overlay draft has been published.
+
+## Batch 4 (2026-12-10): AIUC-1, MITRE ATLAS and government AI guidance
+
+All sources loaded in full on 2026-12-10. Claims are `needs_review`; none are typed `standard` except where a final standard exists, and here only official pages are cited (`official_docs`).
+
+| Item | Source | Placement | Registry entry |
+| --- | --- | --- | --- |
+| AIUC-1 | standard.aiuc-1.com governance page | ai-governance | `aiuc-1` (certifiable-standard) |
+| MITRE ATLAS | atlas.mitre.org | ai-red-teaming, agent-identity | none: threat knowledge base, treated like ATT&CK |
+| Careful Adoption of Agentic AI Services (NSA, ASD's ACSC, CISA, Cyber Centre, NCSC-NZ, NCSC-UK; Apr 2026) | NSA press release; CISA resource page | agent-identity | `five-eyes-agentic-ai-guidance` |
+| AI Data Security (CISA, NSA, FBI and partners; May 2025) | CISA resource page | ai-data-security | none |
+| Deploying AI Systems Securely (NSA AISC and partners; Apr 2024) | CISA alert | ai-application-security | none |
+| UK AI Cyber Security Code of Practice (Jan 2025) | gov.uk | ai-governance | `uk-ai-cyber-code` |
+| ETSI EN 304 223 (V2.1.1, Dec 2025; announced 14 Jan 2026) | ETSI press release | ai-governance | `etsi-en-304-223` |
+| EU General-Purpose AI Code of Practice (Jul 2025) | European Commission | ai-governance | `eu-gpai-code` |
+
+Notes:
+
+- CISA's page for the agentic guidance is now titled "Careful Adoption of Agentic SI Services" (super intelligence). The NSA release keeps "AI". Both are cited; the registry carries both titles as aliases.
+- AIUC certifies and also runs the technical evaluations itself (an independent-evaluator pilot started Q3 2026). That is stated in the claim note, not judged.
+- ATLAS counts (16 tactics, 235 techniques, 44 mitigations, 85 case studies) are as shown on 2026-12-10 and change monthly.
+- ETSI EN version and adoption date come from the EN PDF header seen in search results; the claim itself cites only the press release.
+- The two older CISA pieces are announcement pages; the PDFs were not read.

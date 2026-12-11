@@ -3,7 +3,7 @@ id: "detection-engineering"
 type: "category"
 name: "Detection engineering lifecycle"
 layer: "core"
-vendors: 7
+vendors: 9
 ---
 
 # Detection engineering lifecycle
@@ -35,6 +35,8 @@ Design, test, version, deploy and measure security detections using known teleme
 - Tenzir
 - Panther
 - LimaCharlie
+- Artemis Security
+- Vega
 - Cymulate
 
 ## What buyers do instead

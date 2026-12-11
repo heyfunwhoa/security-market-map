@@ -3,7 +3,7 @@ id: "cloud-detection"
 type: "category"
 name: "Cloud detection and response"
 layer: "core"
-vendors: 10
+vendors: 11
 ---
 
 # Cloud detection and response
@@ -42,6 +42,7 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Uptycs: Cloud security and detection vendor. Not assumed to be a corporate EDR product.
 - Sweet Security: Named on the application-runtime row. Confirm whether the product is cloud runtime or API protection before comparing it with a WAF.
 - ClearVector: Identity-driven detection and response for cloud production environments: attributes activity to human, machine, third-party and AI identities across cloud control planes, workloads and SaaS such as GitHub. Not an API or WAF traffic product.
+- Stream Security: Cloud detection and response platform built on CloudTwin, a real-time model of the cloud environment that updates with each configuration change, giving SOC teams the state context behind cloud alerts across AWS, Azure, GCP and Kubernetes.
 
 ## Vendors (adjacent)
 
