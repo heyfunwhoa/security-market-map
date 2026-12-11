@@ -298,6 +298,11 @@ import {
   mcpSecurityClaims,
 } from "./data/mcp-security-scanners";
 import {
+  iamMdrNdrSources,
+  iamMdrNdrClaims,
+  iamMdrNdrEvents,
+} from "./data/iga-mdr-ndr-enrichment-2026-12";
+import {
   identityEnrichmentSources,
   identityEnrichmentClaims,
   identityEnrichmentEvents,
@@ -541,6 +546,7 @@ function parseCatalog(): Catalog {
       ...runtimeHumanClaims,
       ...mcpSecurityClaims,
       ...agentSecurityClaims,
+      ...iamMdrNdrClaims,
       ...identityEnrichmentClaims,
       ...legionClaims,
       ...otRecoveryClaims,
@@ -770,6 +776,7 @@ function parseCatalog(): Catalog {
         ...runtimeHumanSources,
         ...mcpSecuritySources,
         ...agentSecuritySources,
+        ...iamMdrNdrSources,
         ...identityEnrichmentSources,
         ...legionSources,
         ...otRecoverySources,
@@ -868,6 +875,7 @@ function parseCatalog(): Catalog {
         ...sacrAcquiredEvents,
         ...sacrFigureCheckEvents,
         ...obsIastShadowEvents,
+        ...iamMdrNdrEvents,
         ...identityEnrichmentEvents,
         ...legionEvents,
         ...otRecoveryEvents,
