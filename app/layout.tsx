@@ -1,7 +1,7 @@
 import { isProductResearchSlug } from "@/lib/product-destination";
 import { productComparisonUrl } from "@/lib/landscape-shortlist";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
 import { catalog } from "@/lib/catalog";
@@ -11,13 +11,16 @@ import { SITE_URL } from "@/lib/site";
 import { PrintPrep } from "@/components/print-prep";
 import { PageAnalytics } from "@/components/page-analytics";
 
-const geist = Geist({
-  subsets: ["latin"],
+// Geist is self-hosted (SIL OFL 1.1, see app/fonts/OFL-Geist.txt) so builds don't fetch from Google Fonts.
+const geist = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
   variable: "--font-geist",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
 });
 
