@@ -3,7 +3,7 @@ id: "agent-identity"
 type: "category"
 name: "AI agent identity and runtime authorization"
 layer: "core"
-vendors: 45
+vendors: 46
 ---
 
 # AI agent identity and runtime authorization
@@ -61,6 +61,7 @@ Inventory and registration of agents, autonomous identity, delegated authorizati
 - Riptides
 - AuthMind
 - Anthropic
+- OpenAI
 - Tego AI
 - Agen.co
 - BotAris

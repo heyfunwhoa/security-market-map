@@ -1,7 +1,7 @@
 import type { Claim, Product, Vendor } from "../schema";
 import { agentIdentityStandardsSources } from "./agent-identity-standards-2026-12";
 
-// Anthropic, added 2026-12-10 as an agent platform, not a security vendor. Research candidate only.
+// Anthropic, added 2026-12-10 as a model provider (AI models domain) and agent platform, not a security vendor. Research candidate only.
 // One source: Anthropic's 8 Dec 2026 WAG announcement, read in full on 2026-12-10. The source record
 // lives with the agent identity standards because it also backs the WAG category claim.
 // Placement: agentic runtime (agent platform) first, agent identity adjacent, because the platform
@@ -18,9 +18,9 @@ export const anthropicVendors: Vendor[] = [
     formerNames: [],
     website: "https://www.anthropic.com/",
     positioning:
-      "AI model developer whose agent platforms (Claude Managed Agents and Claude Tag) host enterprise agents. Listed here as an agent platform that issues identities for the agents it runs, not as a security vendor.",
-    primaryCategoryIds: ["agentic-runtime"],
-    adjacentCategoryIds: ["agent-identity"],
+      "Model provider selling access to its Claude models through the Anthropic API, and running agent platforms (Claude Managed Agents and Claude Tag) that issue identities for the agents they host. Listed in the AI models domain and as an agent platform, not as a security vendor.",
+    primaryCategoryIds: ["foundation-model-apis"],
+    adjacentCategoryIds: ["agentic-runtime", "agent-identity"],
     identityScopes: ["agent"],
     verificationStatus: "research_candidate",
     openQuestions: [

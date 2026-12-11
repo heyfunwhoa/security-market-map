@@ -99,6 +99,14 @@ import {
   observabilityProducts,
   observabilitySources,
 } from "./data/observability-pilot";
+import {
+  aiModelsCategories,
+  aiModelsClaims,
+  aiModelsDomainSeeds,
+  aiModelsProducts,
+  aiModelsSources,
+  aiModelsVendors,
+} from "./data/ai-models-inference";
 import { categories } from "./data/categories";
 import { claims } from "./data/claims";
 import {
@@ -421,9 +429,10 @@ const allCategories = [
   ...categories,
   ...ecosystemCategories,
   ...observabilityCategories,
+  ...aiModelsCategories,
 ];
 
-const domains = [...domainSeeds, ...observabilityDomainSeeds].map((seed) => ({
+const domains = [...domainSeeds, ...observabilityDomainSeeds, ...aiModelsDomainSeeds].map((seed) => ({
   ...seed,
   categoryIds: allCategories
     .filter((category) => category.domainIds.includes(seed.id))
@@ -510,6 +519,7 @@ function parseCatalog(): Catalog {
       ...agentStartupProductClaims,
       ...formalProductClaims,
       ...anthropicClaims,
+      ...aiModelsClaims,
       ...agentGapClaims,
       ...agentGapProductClaims,
       ...endpointDirClaims,
@@ -560,6 +570,7 @@ function parseCatalog(): Catalog {
           ...agentStartupVendors,
           ...formalVendors,
           ...anthropicVendors,
+          ...aiModelsVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
           ...aiSocMdrVendors,
@@ -606,6 +617,7 @@ function parseCatalog(): Catalog {
         ...agentStartupProducts,
         ...formalProducts,
         ...anthropicProducts,
+        ...aiModelsProducts,
         ...agentGapProducts,
         ...endpointDirProducts,
         ...aiSocMdrProducts,
@@ -719,6 +731,7 @@ function parseCatalog(): Catalog {
         ...dashSources,
         ...agentStartupSources,
         ...formalSources,
+        ...aiModelsSources,
         ...agentGapSources,
         ...endpointDirSources,
         ...aiSocMdrSources,
