@@ -1,5 +1,6 @@
 import { catalog, sourceById, vendorById } from "./catalog";
 import type { CatalogEvent } from "./schema";
+import type { DealType, IntegrationStatus } from "./deal-candidates";
 import type { SearchHit } from "./search";
 
 /**
@@ -29,6 +30,10 @@ type DealSeed = {
   expectedClose?: string;
   /** Deal value exactly as a cited source states it. Omitted when no cited source states one. */
   value?: { amount: string; detail: string; sourceId: string };
+  /** Whole company, carve-out, acqui-hire, take-private or merger. Omitted until a reviewer sets it from the sources. */
+  dealType?: DealType;
+  /** After a close: whether the acquired product still stands alone, was renamed, folded in or retired. */
+  integration?: IntegrationStatus;
 };
 
 const DEAL_SEEDS: DealSeed[] = [
@@ -36,6 +41,16 @@ const DEAL_SEEDS: DealSeed[] = [
     id: "f5-zenity", acquirer: "F5", acquirerVendorId: "f5", target: "Zenity", targetVendorId: "zenity",
     announcedEventId: "evt-peer-f5-zenity-agreement", expectedClose: "F5 fiscal Q2 2027",
     value: { amount: "Approximately $700 million", detail: "Purchase consideration subject to customary adjustments, plus employee retention equity", sourceId: "src-peer-zenity-agreement" },
+  },
+  {
+    id: "proofpoint-varonis", acquirer: "Proofpoint", acquirerVendorId: "proofpoint", target: "Varonis", targetVendorId: "varonis",
+    announcedEventId: "evt-deal-proofpoint-varonis-agree", expectedClose: "First half of 2027", dealType: "take_private",
+    value: { amount: "About $6.3B", detail: "All cash; $49.75 per Varonis share", sourceId: "src-deal-proofpoint-varonis-8k" },
+  },
+  {
+    id: "securonix-opentext-smbc", acquirer: "Securonix", acquirerVendorId: "securonix", target: "OpenText SMB and consumer security business",
+    announcedEventId: "evt-deal-securonix-opentext-smbc-agree", expectedClose: "OpenText fiscal 2027", dealType: "carve_out",
+    value: { amount: "US$800M", detail: "Before adjustments; US$400M cash plus a roughly US$400M promissory note", sourceId: "src-deal-opentext-smbc-8k" },
   },
   { id: "crowdstrike-zscaler", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Zscaler", targetVendorId: "zscaler", announcedEventId: "evt-zscaler-crowdstrike-agree", expectedClose: "2H of CrowdStrike FY2028", value: { amount: "About $43.9B", detail: "All-stock enterprise value; 1.135 CrowdStrike shares per Zscaler share", sourceId: "src-crowdstrike-zscaler-agree" } },
   { id: "panw-applied-compute", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Applied Compute", announcedEventId: "evt-panw-applied-compute-agree", expectedClose: "Palo Alto Networks fiscal Q3 2027", value: { amount: "$4.5B", detail: "All stock, subject to adjustments", sourceId: "src-panw-applied-compute" } },
@@ -91,6 +106,9 @@ export type Deal = {
   targetCategories: DealCategory[];
   /** Latest dated step, used for ordering. */
   sortDate: string;
+  dealType?: DealType;
+  /** Closed deals only. */
+  integration?: IntegrationStatus;
 };
 
 /** One sentence per status, for the on-page legend. */
@@ -169,6 +187,8 @@ export function buildDeals(seeds: DealSeed[] = DEAL_SEEDS): Deal[] {
         daysToClose: announced?.date && closed?.date ? daysBetween(announced.date, closed.date) : null,
         targetCategories: categoriesFor(seed.targetVendorId, seed.targetProductId),
         sortDate: closed?.date ?? announced?.date ?? "",
+        dealType: seed.dealType,
+        integration: closed ? seed.integration : undefined,
       };
     })
     .sort((a, b) => b.sortDate.localeCompare(a.sortDate));

@@ -279,6 +279,7 @@ import {
   obsIastShadowClaims,
   obsIastShadowEvents,
 } from "./data/observability-iast-shadow-ai-batch-2026-12";
+import { dealPromotionSources, dealPromotionEvents } from "./data/deal-promotions-2026-12";
 import {
   mcpSecurityVendors,
   mcpSecurityProducts,
@@ -361,6 +362,12 @@ import {
   endpointDirClaims,
   endpointDirProductClaims,
 } from "./data/agentic-endpoint-directory-batch-2026-12";
+import {
+  aiSocMdrVendors,
+  aiSocMdrProducts,
+  aiSocMdrSources,
+  aiSocMdrClaims,
+} from "./data/ai-soc-mdr-intake-batch-2026-12";
 import {
   gapBatchVendors,
   gapBatchProducts,
@@ -506,6 +513,7 @@ function parseCatalog(): Catalog {
       ...agentGapProductClaims,
       ...endpointDirClaims,
       ...endpointDirProductClaims,
+      ...aiSocMdrClaims,
       ...gapBatchClaims,
       ...verificationClaims,
       ...productSplitClaims,
@@ -552,6 +560,7 @@ function parseCatalog(): Catalog {
           ...formalVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
+          ...aiSocMdrVendors,
           ...gapBatchVendors,
           ...hushVendors,
           ...sacrIdentityGapVendors,
@@ -596,6 +605,7 @@ function parseCatalog(): Catalog {
         ...formalProducts,
         ...agentGapProducts,
         ...endpointDirProducts,
+        ...aiSocMdrProducts,
         ...gapBatchProducts,
         ...productSplitProducts,
         ...ciamCandidateProducts,
@@ -708,6 +718,7 @@ function parseCatalog(): Catalog {
         ...formalSources,
         ...agentGapSources,
         ...endpointDirSources,
+        ...aiSocMdrSources,
         ...gapBatchSources,
         ...verificationSources,
         ...productSplitSources,
@@ -720,6 +731,7 @@ function parseCatalog(): Catalog {
         ...sacrRemainingSources,
         ...apiAiControlSources,
         ...obsIastShadowSources,
+        ...dealPromotionSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
@@ -754,6 +766,7 @@ function parseCatalog(): Catalog {
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
         ...obsIastShadowEvents,
+        ...dealPromotionEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),

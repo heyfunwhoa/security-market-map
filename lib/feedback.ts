@@ -8,6 +8,7 @@ import { SITE_URL } from "./site";
  */
 
 export const FEEDBACK_REPO = "heyfunwhoa/security-market-map";
+export const FEEDBACK_EMAIL = "hello@kristenaing.com";
 export const FEEDBACK_KINDS = ["correction", "feedback"] as const;
 export type FeedbackKind = (typeof FEEDBACK_KINDS)[number];
 
@@ -94,4 +95,28 @@ export function githubFallbackUrl(input: Pick<FeedbackInput, "kind" | "page" | "
   if (input.record) params.set("record", input.record);
   if (input.claimId) params.set("claim", input.claimId);
   return `https://github.com/${FEEDBACK_REPO}/issues/new?${params.toString()}`;
+}
+
+/**
+ * "Prefer email?" link: opens the reader's mail app with this page's context filled in.
+ * Email stays private (nothing is filed publicly), so it suits readers who'd rather not post.
+ */
+export function feedbackMailto(
+  input: Pick<FeedbackInput, "kind" | "page" | "record" | "claimId"> & { pageTitle?: string; quote?: string },
+): string {
+  const where = input.pageTitle?.trim() || input.page;
+  const subject = `stack atlas: ${input.kind === "correction" ? "correction" : "feedback"} on ${where}`;
+  const lines = [
+    input.kind === "correction" ? "What looks wrong, and what should it say?" : "My comment:",
+    "",
+    "",
+    "Source link (if you have one):",
+    "",
+    "---",
+    `Page: ${SITE_URL}${input.page}`,
+    input.record ? `Record: ${input.record}` : null,
+    input.claimId ? `Claim ID: ${input.claimId}` : null,
+    input.quote ? `Statement: "${input.quote}"` : null,
+  ].filter((line): line is string => line !== null);
+  return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject.slice(0, 150))}&body=${encodeURIComponent(lines.join("\n"))}`;
 }
