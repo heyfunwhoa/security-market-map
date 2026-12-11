@@ -92,7 +92,7 @@ All capability statements below are vendor-reported unless marked otherwise. Not
 | NeuralTrust | AI gateway and runtime protection at the agent's traffic layer; no endpoint agent | NeuralTrust post | `neuraltrust-platform` |
 | Harmonic Security | Endpoint agent for sensitive data in AI tools plus an MCP gateway for tool calls | Harmonic pages | `harmonic-platform` |
 
-Relationships recorded for the agentic endpoint use case (`agenticEndpointRelationships`), each with a buyer scenario and none marked direct competitor: GitGuardian–Bay (complement: secrets on the laptop vs per-action decisions), Aikido–Koi (partial overlap on package installs), Origin–Bay (complement: record vs gate), Harmonic–Bay (overlap on MCP tool calls; data vs endpoint budget), Bloom–Island (partial overlap on AI asset posture), Ent–Bold (intent-based DLP scope), NeuralTrust–Zenity (sensorless tool-call control). Still to add: Cyberhaven, Island Enterprise Browser and Safety need product records before relationships.
+Relationships recorded for the agentic endpoint use case (`agenticEndpointRelationships`), each with a buyer scenario and none marked direct competitor: GitGuardian–Bay (complement: secrets on the laptop vs per-action decisions), Aikido–Koi (partial overlap on package installs), Origin–Bay (complement: record vs gate), Harmonic–Bay (overlap on MCP tool calls; data vs endpoint budget), Bloom–Island (partial overlap on AI asset posture), Ent–Bold (intent-based DLP scope), NeuralTrust–Zenity (sensorless tool-call control). Cyberhaven now has a product record. Its overlap with Bay on blocking a local credential read remains an open question. The Island Enterprise Browser and Safety comparisons also remain open.
 
 ## Full vendor list and evidence
 
