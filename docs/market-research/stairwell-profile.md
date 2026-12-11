@@ -35,16 +35,16 @@ Can we tell whether a file newly flagged in threat intelligence was ever on our 
 
 | Investor                                            | Who they are                        | Role in this company                  |
 | --------------------------------------------------- | ----------------------------------- | ------------------------------------- |
-| [Accel](investors.md#accel)                         | Multi-stage VC                      | Seed lead; Series A co-lead; Series B |
-| [Sequoia Capital](investors.md#sequoia-capital)     | Multi-stage VC                      | Seed; Series A co-lead; Series B      |
-| [Section 32](investors.md#section-32)               | VC founded by GV founder Bill Maris | Series B lead                         |
-| [Gradient Ventures](investors.md#gradient-ventures) | Google's AI-focused fund            | Seed; Series B                        |
-| [Lux Capital](investors.md#lux-capital)             | Science and frontier-tech VC        | Series B                              |
-| [Allen & Company](investors.md#allen--company)      | New York investment bank            | Seed                                  |
-| [Eric Schmidt](investors.md#individual-investors)   | Former Google CEO                   | Series B (angel)                      |
-| [Michael Ovitz](investors.md#individual-investors)  | CAA co-founder                      | Series B (angel)                      |
+| Accel                         | Multi-stage VC                      | Seed lead; Series A co-lead; Series B |
+| Sequoia Capital     | Multi-stage VC                      | Seed; Series A co-lead; Series B      |
+| Section 32               | VC founded by GV founder Bill Maris | Series B lead                         |
+| Gradient Ventures | Google's AI-focused fund            | Seed; Series B                        |
+| Lux Capital             | Science and frontier-tech VC        | Series B                              |
+| Allen & Company      | New York investment bank            | Seed                                  |
+| Eric Schmidt   | Former Google CEO                   | Series B (angel)                      |
+| Michael Ovitz  | CAA co-founder                      | Series B (angel)                      |
 
-Full entries, cross-company patterns and sources: [investor overview](investors.md).
+Full entries, cross-company patterns and sources: investor overview.
 
 </details>
 

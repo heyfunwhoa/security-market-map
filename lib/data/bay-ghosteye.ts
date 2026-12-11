@@ -7,8 +7,7 @@ import type { CatalogEvent, Claim, Product, Source, Vendor } from "../schema";
 const CHECKED = "2026-11-23";
 // Monthly source recheck of the Bay sources (src-bay-*); claims citing them carry this lastCheckedAt.
 const BAY_RECHECKED = "2026-12-01";
-// Bay's own product pages, read in full on this date for the use-case deep dive
-// (docs/market-research/bay-use-cases-2026-12.md). Claims citing them override lastCheckedAt.
+// Bay's own product pages, read in full on this date. Claims citing them override lastCheckedAt.
 const BAY_SITE_CHECKED = "2026-12-08";
 const BAY_FUNDING_CHECKED = "2026-12-10";
 
