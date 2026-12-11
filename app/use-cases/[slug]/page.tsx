@@ -12,6 +12,8 @@ import { catalog, findUseCase, vendorById } from "@/lib/catalog";
 import { pageMetadata } from "@/lib/page-metadata";
 import { shortlistUrl } from "@/lib/landscape-shortlist";
 import { relationshipLabel } from "@/lib/format";
+import { BuyerJourneyEntry } from "@/components/buyer-journey-entry";
+import { journeyForUseCase } from "@/lib/data/buyer-journeys";
 
 export function generateStaticParams() {
   return catalog.useCases.map((useCase) => ({ slug: useCase.slug }));
@@ -39,6 +41,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ slug: 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <PageIntro kicker="Use case" title={useCase.name} lede={useCase.buyerQuestion} />
+      {journeyForUseCase(useCase.id) && <BuyerJourneyEntry journey={journeyForUseCase(useCase.id)!} href={`/use-cases/${useCase.slug}/decide`} />}
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-6 text-sm leading-6">
           <section>
