@@ -2957,15 +2957,23 @@ export const ecosystemVendors: Vendor[] = [
     id: "semgrep",
     slug: "semgrep",
     name: "Semgrep",
-    formerNames: [],
+    formerNames: ["r2c"],
     website: "https://semgrep.dev/",
     positioning:
-      "Homepage retrieved 26 Oct 2026 describes static analysis, marketed as SAST, in CLI, CI, IDEs, and pull requests. SCA and secrets scanning are named on that page and are not separate cells.",
+      "San Francisco AppSec company with open-source roots. The commercial platform covers Semgrep Code (static analysis with Multimodal AI detection and triage), Supply Chain, Secrets, and Guardian for scanning what coding agents write. The free Community Edition engine stays LGPL 2.1, but Semgrep-maintained rules moved to a restrictive rules license in Dec 2024, which led other AppSec vendors to launch the Opengrep fork.",
     primaryCategoryIds: ["sast"],
-    adjacentCategoryIds: ["secrets-detection", "aspm"],
+    adjacentCategoryIds: ["secrets-detection", "aspm", "ai-coding-assistant-security", "sca"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Is the team using the open-source engine, the platform, or both?"],
+    openQuestions: [
+      "Is the team using the open-source engine, the platform, or both?",
+      "If a vendor in the evaluation embeds Semgrep rules, is that use licensed under the Dec 2024 rules license?",
+      "Guardian is sold per seat on its own: is it bought by AppSec as part of the platform, or by developer teams separately?",
+    ],
+    facts: [
+      { label: "Headquarters", value: "San Francisco, California", sourceId: "src-avp-semgrep-securityweek-series-d" },
+      { label: "Funding", value: "$100M Series D, Feb 2025, led by Menlo Ventures; $204M total (news report)", sourceId: "src-avp-semgrep-securityweek-series-d" },
+    ],
   }),
   vendor({
     id: "checkmarx",
@@ -4404,12 +4412,20 @@ export const ecosystemVendors: Vendor[] = [
     name: "Endor Labs",
     formerNames: [],
     website: "https://www.endorlabs.com/",
-    positioning: "Dependency and reachability vendor on SCA shortlists. No reachability claim is checked.",
+    positioning:
+      "AppSec platform that began in open-source dependency security and now covers source code, dependencies and container images, using reachability analysis to cut noise. AURI brings free Skills, MCP and CLI tools to developers and coding agents, and coding-agent governance adds hook-based allow or deny. Co-founded by CEO Varun Badhwar and Dimitri Stiliadis; a backer of the Opengrep fork.",
     primaryCategoryIds: ["sca", "software-supply-chain"],
-    adjacentCategoryIds: ["sast"],
+    adjacentCategoryIds: ["sast", "ai-coding-assistant-security", "container-security"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Is the evaluation reachability, or a full SCA replacement?"],
+    openQuestions: [
+      "Is the evaluation reachability, or a full SCA replacement?",
+      "Which parts of AURI are free, and where does the paid platform start?",
+      "Does coding-agent governance require the paid platform?",
+    ],
+    facts: [
+      { label: "Funding", value: "$93M Series B, Apr 2025, led by DFJ Growth; $163M total (news report)", sourceId: "src-avp-endor-techcrunch-series-b" },
+    ],
   }),
   vendor({
     id: "scribe-security",
@@ -4477,12 +4493,22 @@ export const ecosystemVendors: Vendor[] = [
     name: "Aikido Security",
     formerNames: [],
     website: "https://www.aikido.dev/",
-    positioning: "AppSec vendor named across SCA, SAST, and secrets. Do not treat the logo as all three licensed.",
+    positioning:
+      "Developer-first security platform founded in Ghent, spanning code, cloud, runtime and offensive testing, with autofix. Added Device Protection for developer workstations, an MCP server for coding agents and, in Oct 2026, Noon for workforce security including AI governance. Initiated the Opengrep fork of Semgrep CE. Raised a $370M Series C at a $4B valuation in Dec 2026.",
     primaryCategoryIds: ["sast", "sca"],
-    adjacentCategoryIds: ["secrets-detection", "software-supply-chain", "endpoint-control"],
+    adjacentCategoryIds: ["secrets-detection", "software-supply-chain", "endpoint-control", "ai-coding-assistant-security", "cspm", "security-awareness"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Which modules are in the trial?"],
+    openQuestions: [
+      "Which modules are in the trial?",
+      "Is Noon sold separately from the AppSec platform, and who buys it?",
+      "Which acquisitions since 2025 are integrated into the product today?",
+    ],
+    facts: [
+      { label: "Headquarters", value: "Ghent, Belgium (registered address; offices in Chicago and London)", sourceId: "src-avp-aikido-series-c" },
+      { label: "Founded", value: "2022 (analyst report)", sourceId: "src-avp-aikido-futurum" },
+      { label: "Funding", value: "$370M Series C at a $4B valuation, Dec 2026, led by PSG", sourceId: "src-avp-aikido-series-c" },
+    ],
   }),
   vendor({
     id: "apiiro",

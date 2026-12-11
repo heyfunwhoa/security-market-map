@@ -3,7 +3,7 @@ id: "container-security"
 type: "category"
 name: "Container and Kubernetes security"
 layer: "core"
-vendors: 6
+vendors: 7
 ---
 
 # Container and Kubernetes security
@@ -42,6 +42,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 ## Vendors (adjacent)
 
 - Snyk
+- Endor Labs
 - Cloudsmith
 
 ## What buyers do instead

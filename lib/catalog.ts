@@ -386,6 +386,18 @@ import {
 } from "./data/appsec-ai-endpoint-gap-batch-2026-12";
 import { verificationSources, verificationClaims, verificationEvents } from "./data/vendor-verification-2026-12";
 import {
+  codingAgentGuardrailProducts,
+  codingAgentGuardrailSources,
+  codingAgentGuardrailClaims,
+} from "./data/coding-agent-guardrails-appsec-2026-12";
+import {
+  appsecProfileProducts,
+  appsecProfileSources,
+  appsecProfileClaims,
+  appsecProfileEvents,
+  appsecProfileProductClaims,
+} from "./data/appsec-vendor-profiles-2026-12";
+import {
   supplyChainProfileProducts,
   supplyChainProfileSources,
   supplyChainProfileClaims,
@@ -536,6 +548,9 @@ function parseCatalog(): Catalog {
       ...aiSocMdrClaims,
       ...gapBatchClaims,
       ...verificationClaims,
+      ...codingAgentGuardrailClaims,
+      ...appsecProfileClaims,
+      ...appsecProfileProductClaims,
       ...supplyChainProfileClaims,
       ...supplyChainProfileProductClaims,
       ...productSplitClaims,
@@ -648,6 +663,8 @@ function parseCatalog(): Catalog {
         ...obsIastShadowProducts,
         ...ciamAnalystProducts,
         ...ciamB2bProducts,
+        ...codingAgentGuardrailProducts,
+        ...appsecProfileProducts,
         ...supplyChainProfileProducts,
       ]),
     capabilities: z
@@ -758,6 +775,8 @@ function parseCatalog(): Catalog {
         ...aiSocMdrSources,
         ...gapBatchSources,
         ...verificationSources,
+        ...codingAgentGuardrailSources,
+        ...appsecProfileSources,
         ...supplyChainProfileSources,
         ...productSplitSources,
         ...pricingStorySources,
@@ -794,6 +813,7 @@ function parseCatalog(): Catalog {
         ...bayGhosteyeEvents,
         ...agenticEndpointEvents,
         ...verificationEvents,
+        ...appsecProfileEvents,
         ...supplyChainProfileEvents,
         ...runtimeHumanEvents,
         ...ciamEvents,

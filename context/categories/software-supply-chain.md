@@ -27,7 +27,7 @@ The path from a dependency, image, or build to what runs in production. SCA, SBO
 ## Vendors (primary)
 
 - Chainguard: Supplies hardened open-source artifacts rather than scanning: minimal zero-CVE container images, libraries, OS packages and VMs, plus hardened CI/CD workflows and AI agent skills through Chainguard Repository (Mar 2026). Founded in 2021 by ex-Google engineers; raised a $356M Series D at $3.5B and a $280M growth round in 2025.
-- Endor Labs: Dependency and reachability vendor on SCA shortlists. No reachability claim is checked.
+- Endor Labs: AppSec platform that began in open-source dependency security and now covers source code, dependencies and container images, using reachability analysis to cut noise. AURI brings free Skills, MCP and CLI tools to developers and coding agents, and coding-agent governance adds hook-based allow or deny. Co-founded by CEO Varun Badhwar and Dimitri Stiliadis; a backer of the Opengrep fork.
 - Scribe Security: Supply-chain and attestation candidate. An SBOM is not proof the build was protected.
 - Jit: Developer-first AppSec bundle (SAST, SCA, IaC, secrets, containers, SBOM) that later moved toward an AI context graph. Acquired by Torq in May 2026, which is folding the context graph into its AI SOC platform. Not a corporate VM scanner.
 - Arnica: Pipelineless AppSec platform connected directly to source control, covering secrets, SCA and AI SAST. Its Arnie suite adds agentic rules that govern what coding agents (Copilot, Cursor, Claude Code) may do, plus an inventory of MCPs and skills. CEO and co-founder Nir Valtman; a backer of the Opengrep fork.

@@ -84,6 +84,9 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "menlo-votiro", acquirer: "Menlo Security", acquirerVendorId: "menlo-security", target: "Votiro", targetProductId: "votiro-cdr", announcedEventId: "evt-menlo-votiro", closeNotStated: true },
   { id: "panw-cyberark", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "CyberArk", announcedEventId: "evt-panw-agree", closedEventId: "evt-panw-close", value: { amount: "Per-share terms only", detail: "$45.00 cash plus 2.2005 Palo Alto Networks shares per CyberArk share; no total stated", sourceId: "src-panw-agree" } },
   { id: "twilio-stytch", acquirer: "Twilio", target: "Stytch", targetVendorId: "stytch", closedEventId: "event-ciam-stytch-acquisition" },
+  // Endor Labs announced Autonomous Plane as already acquired, so the one event is the close. Price undisclosed.
+  { id: "endor-autonomous-plane", acquirer: "Endor Labs", acquirerVendorId: "endor-labs", target: "Autonomous Plane", targetProductId: "endor-labs-platform", closedEventId: "evt-avp-endor-autonomous-plane" },
+  { id: "aikido-root", acquirer: "Aikido Security", acquirerVendorId: "aikido", target: "Root", announcedEventId: "evt-avp-aikido-root", closeNotStated: true },
   // Snyk and Socket announced these as already acquired, so the one event is the close. Prices undisclosed.
   { id: "snyk-invariant-labs", acquirer: "Snyk", acquirerVendorId: "snyk", target: "Invariant Labs", targetProductId: "snyk-invariant-mcp-scan", closedEventId: "evt-scp-snyk-invariant" },
   { id: "socket-secure-annex", acquirer: "Socket", acquirerVendorId: "socket", target: "Secure Annex", targetProductId: "socket-platform", closedEventId: "evt-scp-socket-secure-annex" },
