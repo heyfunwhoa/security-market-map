@@ -106,7 +106,9 @@ export const agenticEndpointVendors: Vendor[] = [
       "Glow's AWS listing calls the product agentless, while its platform FAQ offers an optional Glow Agent for install and run control. Which controls need that agent is not stated.",
       "Pricing is contract-only on AWS Marketplace with no public figure; the pricing unit (endpoint, user or agent) is not stated.",
       "SACR places Glow in endpoint control and prevention zones 1 and 2; the Backslash post describing install-time blocking is competitor-authored.",
+      "Glow's release calls the $180M its funding at a $1.2B valuation; Calcalist reports it as three rounds (a $20M seed, a $60M Series A and a $100M Series B) while other coverage calls it one Series A. Round structure is unconfirmed.",
     ],
+    facts: [{ label: "Funding", value: "$180M at a $1.2B valuation (July 2026)", sourceId: "src-glow-launch-release" }],
   }),
 ];
 

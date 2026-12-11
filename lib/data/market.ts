@@ -644,6 +644,7 @@ export const vendors: Vendor[] = [
     identityScopes: ["human", "nhi"],
     verificationStatus: "research_candidate",
     openQuestions: ["Is CIEM already entitled in the Wiz agreement?"],
+    facts: [{ label: "Ownership", value: "Google (Google Cloud); agreed 18 Mar 2025, closed 11 Mar 2026; Wiz brand retained", sourceId: "src-google-wiz-close" }],
   }),
   vendor({
     id: "crowdstrike",

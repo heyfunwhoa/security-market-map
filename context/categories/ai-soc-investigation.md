@@ -3,7 +3,7 @@ id: "ai-soc-investigation"
 type: "category"
 name: "AI SOC investigation"
 layer: "core"
-vendors: 12
+vendors: 14
 ---
 
 # AI SOC investigation
@@ -42,6 +42,8 @@ AI agents that investigate alerts end to end: pull context from the tools alread
 - Torq
 - Swimlane
 - Elastic
+- Artemis Security
+- Vega
 - TENEX.AI
 
 ## What buyers do instead

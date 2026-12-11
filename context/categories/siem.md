@@ -3,7 +3,7 @@ id: "siem"
 type: "category"
 name: "SIEM"
 layer: "core"
-vendors: 21
+vendors: 27
 ---
 
 # SIEM
@@ -43,6 +43,10 @@ From 5 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Rapid7: Homepage retrieved 26 Oct 2026 lists MDR, exposure management, attack surface management, SIEM, cloud security, vulnerability management, and threat intelligence as separate offers. None of those blurbs fills a patch, misconfiguration, or detection-content cell.
 - Panther: Panther describes itself as a cloud-native SIEM and AI SOC platform on a security data lake, with detection-as-code workflows.
 - Elastic: Elastic describes Elastic Security as SIEM, endpoint protection and cloud security in one solution, built on Elasticsearch.
+- Artemis Security: New York AI-native security operations platform (founded 2025) that connects to existing sources such as cloud audit logs, identity providers and EDR, learns the customer's environment, writes and tunes its own detections, and turns activity into investigation-ready cases. Launched with $70M in seed and Series A funding.
+- Vega: Security analytics platform (founded 2024) built on a federated 'Security Analytics Mesh' that queries data where it sits, in SIEMs, data lakes and object storage, for hunting, detection and triage without migrating data first. Raised $65M in 2025.
+- Anomali: Security and IT operations platform that combines SIEM, UEBA, SOAR, XDR and a threat intelligence platform (ThreatStream) on one data lake, pitching native fusion of customer telemetry with threat intelligence.
+- Exabeam: SIEM and UEBA vendor that merged with LogRhythm in July 2024 and kept the Exabeam name, offering a cloud-native security operations platform plus a self-managed SIEM for on-premises customers.
 
 ## Vendors (adjacent)
 
@@ -60,6 +64,8 @@ From 5 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Tenzir
 - DataBahn
 - Anvilogic
+- Scanner
+- Observo AI
 - Daylight
 - TENEX.AI
 - Huntress
