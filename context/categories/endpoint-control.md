@@ -3,7 +3,7 @@ id: "endpoint-control"
 type: "category"
 name: "Endpoint control and prevention"
 layer: "core"
-vendors: 23
+vendors: 24
 ---
 
 # Endpoint control and prevention
@@ -26,7 +26,7 @@ Controls aimed at what a device is doing above the file and the process: develop
 
 ## Vendors (primary)
 
-- Cyberhaven: Named by SACR in July 2026 among endpoint-control specialists, beside data-movement detection. No endpoint or DLP capability is checked.
+- Cyberhaven: Cyberhaven describes endpoint DLP that combines content inspection with data lineage. Its AI Security offering tracks coding-agent tool calls and data access and can apply policy when agents handle sensitive files.
 - Neo Security: Named by SACR as an endpoint-control specialist. Boston-based, Israeli-founded "agentic software control" company that emerged from stealth on 20 Jul 2026 with $100M (a16z, Bessemer): a full endpoint agent inventories AI agents and AI-enabled apps, scores risk, attributes actions and enforces policy on the device. Product detail in agentic-endpoint.ts.
 - Bloom Security: Tel Aviv company that came out of stealth in July 2026 with a $20M seed. Inventories AI agents, MCP servers, browser extensions, IDE plugins and code packages on employee devices and sets guardrails on what agents may access, execute and transmit.
 - Glow: Palo Alto company with most staff in Israel, founded 2025, that says it controls how AI agents and people do work: inventory of endpoint software and AI tools, hooks that decide coding-agent actions before they run, AI tool governance and software allowlisting. Launched July 2026 with a $180M Series A.
@@ -43,6 +43,7 @@ Controls aimed at what a device is doing above the file and the process: develop
 - Backslash Security
 - Knostic
 - Pluto Security
+- Arcjet
 - Sun Security
 - Autonomous Security
 - Canyon Road

@@ -3,7 +3,7 @@ id: "ai-coding-assistant-security"
 type: "category"
 name: "AI coding assistant security"
 layer: "core"
-vendors: 18
+vendors: 19
 ---
 
 # AI coding assistant security
@@ -43,6 +43,7 @@ Controls for coding agents such as Cursor, Claude Code, Copilot and Codex: what 
 - Socket
 - Backslash Security
 - Knostic
+- Arcjet
 - Sondera
 - Ovalix
 - Autonomous Security

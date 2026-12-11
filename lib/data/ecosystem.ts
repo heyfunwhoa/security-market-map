@@ -4139,12 +4139,12 @@ export const ecosystemVendors: Vendor[] = [
     name: "Cyberhaven",
     formerNames: [],
     website: "https://www.cyberhaven.com/",
-    positioning: "Named by SACR in July 2026 among endpoint-control specialists, beside data-movement detection. No endpoint or DLP capability is checked.",
-    primaryCategoryIds: ["endpoint-control"],
-    adjacentCategoryIds: ["dlp", "insider-risk"],
-    identityScopes: ["human"],
+    positioning: "Cyberhaven describes endpoint DLP that combines content inspection with data lineage. Its AI Security offering tracks coding-agent tool calls and data access and can apply policy when agents handle sensitive files.",
+    primaryCategoryIds: ["endpoint-control", "dlp"],
+    adjacentCategoryIds: ["insider-risk", "ai-data-security"],
+    identityScopes: ["human", "agent"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Data loss on the endpoint, or the broader endpoint-control story?"],
+    openQuestions: ["On which OS and client versions can policy stop a credential-file read before its contents enter a transcript?", "How are reads attributed when a coding assistant launches a child shell?"],
   }),
   vendor({
     id: "neo-security",
@@ -5026,7 +5026,8 @@ export const ecosystemVendors: Vendor[] = [
 ];
 
 export const ecosystemProducts: Product[] = [
-  ...ecosystemVendors.map((item) =>
+  // Cyberhaven now has a researched product with the same stable ID in developer-endpoint.ts.
+  ...ecosystemVendors.filter((item) => item.id !== "cyberhaven").map((item) =>
     product({
       id: item.id,
       slug: item.slug,

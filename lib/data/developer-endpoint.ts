@@ -4,6 +4,26 @@ import type { Claim, Product, Source } from "../schema";
 const reviewed = "2026-10-30";
 export const developerEndpointProducts: Product[] = [
   {
+    id: "cyberhaven", slug: "cyberhaven", vendorId: "cyberhaven",
+    name: "Cyberhaven Flow data loss prevention and AI Security",
+    positioning: "Cyberhaven says an endpoint agent follows sensitive data into coding assistants and applies policy using its origin, content and destination.",
+    primaryCategoryIds: ["dlp", "endpoint-control"], adjacentCategoryIds: ["ai-data-security", "insider-risk"],
+    deployment: ["unknown"], identityScopes: ["human", "agent"], availability: "unknown",
+    availabilityNote: "Cyberhaven documents endpoint DLP and AI controls in Flow. Confirm licensing, operating systems and which action is enforced for each client.",
+    officialUrl: "https://www.cyberhaven.com/product/ai-security",
+    useCaseIds: ["uc-sensitive-data", "uc-agentic-endpoint", "uc-developer-endpoint"],
+  },
+  {
+    id: "microsoft-purview-endpoint-dlp", slug: "microsoft-purview-endpoint-dlp", vendorId: "microsoft",
+    name: "Microsoft Purview Endpoint DLP",
+    positioning: "Applies DLP rules to protected items on onboarded devices. An administrator can restrict a listed application's access to a protected file and review the activity in Purview.",
+    primaryCategoryIds: ["dlp"], adjacentCategoryIds: ["endpoint-control"],
+    deployment: ["saas"], identityScopes: ["human"], availability: "unknown",
+    availabilityNote: "Microsoft documents Windows and macOS support with activity-specific limits. Confirm device onboarding, policy scope and tenant entitlement.",
+    officialUrl: "https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about",
+    useCaseIds: ["uc-sensitive-data", "uc-developer-endpoint", "uc-agentic-endpoint"],
+  },
+  {
     id: "gitguardian-developer-endpoint", slug: "gitguardian-developer-endpoint",
     vendorId: "gitguardian", name: "GitGuardian Developer Endpoint Protection",
     positioning: "Scheduled local secrets discovery with AI hooks and honeytoken workflows; not continuous host EDR.",

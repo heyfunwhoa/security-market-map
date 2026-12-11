@@ -81,7 +81,7 @@ const patches: Record<string, Patch> = {
     positioning:
       "San Francisco developer security company founded 2023 by David Mytton (previously Server Density and Console.dev). SDKs run bot detection, rate limits, prompt-injection checks and data redaction in code; Guards (May 2026) and agent runtime security (Sep 2026) extend that into agent tool handlers and workflows. $3.6M seed led by a16z (Sep 2024) and $8.3M Series A led by Plural (Oct 2025), about $12M total.",
     openQuestions: [
-      "The coding-agent runtime announcement was seen only via a social post; confirm on a first-party page.",
+      "Which clients and versions enforce the required policy during an outage?",
       "One aggregator lists $20.6M total; most coverage says $12M.",
     ],
   },
