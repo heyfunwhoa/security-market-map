@@ -3,7 +3,7 @@ id: "ciem"
 type: "category"
 name: "CIEM and access intelligence"
 layer: "core"
-vendors: 14
+vendors: 15
 ---
 
 # CIEM and access intelligence
@@ -29,7 +29,7 @@ Cloud entitlement posture and the question of effective access: what a human or 
 
 - Veza: Access intelligence vendor. Buyers use this class of product to see effective permissions. This atlas does not treat Veza as a joiner-mover-leaver suite.
 - Wiz: CNAPP vendor. Cloud entitlement conversations often happen here. That is adjacent budget to IGA, not a certification suite, unless a sourced claim says otherwise. Wiz markets a DSPM solution for cloud data security. Vendor-reported DSPM scope reviewed 2026-10-13.
-- Sonrai Security: Cloud identity and entitlement candidate on CIEM shortlists beside Wiz and Veza. No permission graph is sourced.
+- Sonrai Security: Cloud Permissions Firewall: restricts unused permissions, quarantines dormant identities and blocks risky services or regions through org-level cloud policies on AWS, Azure and GCP, per Sonrai. Seen on CIEM shortlists beside Wiz and Veza. No permission graph is sourced.
 - Andromeda Security: Shown on SACR's NHI ecosystem graphic under cloud identity for humans and non-humans. No graph or entitlement claim is sourced.
 
 ## Vendors (adjacent)
@@ -42,6 +42,7 @@ Cloud entitlement posture and the question of effective access: what a human or 
 - Apono
 - Symmetry Systems
 - Act Security
+- Sola Security
 - ObserveID
 - Unosecur
 

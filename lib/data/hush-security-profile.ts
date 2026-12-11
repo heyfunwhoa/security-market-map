@@ -61,7 +61,7 @@ export const hushProducts: Product[] = [
     identityScopes: ["nhi", "agent"],
     availability: "generally_available",
     availabilityNote:
-      "Unified Access Management Platform GA announced 24 Feb 2026; Agent Identity Provider GA announced 30 Nov 2026. Discovery uses API integrations plus a Kubernetes or eBPF sensor; September 2026 release notes add a Kubernetes on-premises gateway option and list MDM endpoint discovery as beta. A Free Forever plan is published; its caps are stated in different units on different pages (apps, identities, policies, protected agents). Enterprise pricing not published.",
+      "Unified Access Management Platform GA announced 24 Feb 2026; Agent Identity Provider GA announced 30 Nov 2026. Discovery uses API integrations plus a Kubernetes or eBPF sensor; September 2026 release notes add a Kubernetes on-premises gateway option and list MDM endpoint discovery as beta. A Free Forever plan is published; its caps are stated in different units on different pages (apps, identities, policies, protected agents). The AWS Marketplace Starter Pack has a published annual package price; the enterprise licensing formula and included capacity remain undisclosed.",
     officialUrl: "https://www.hush.security/",
     useCaseIds: ["uc-nhi", "uc-agent", "uc-wim"],
   },
@@ -173,6 +173,16 @@ const seeds: SourceSeed[] = [
     retrievedAt: REFRESHED,
     excerpt:
       "GA of Hush AIdP: agent registration and lifecycle, scoped just-in-time access, delegated workflows across hops, and enforcement and audit on calls to MCP servers, APIs and enterprise resources.",
+  },
+  {
+    id: "src-hush-wag-blog",
+    title: "Building on WAG: From Agent Identity to Enterprise Control",
+    url: "https://www.hush.security/blog/building-on-wag-from-agent-identity-to-enterprise-control/",
+    sourceType: "vendor_marketing",
+    publishedAt: "2026-12-10",
+    retrievedAt: "2026-12-10",
+    excerpt:
+      "Hush CTO blog: Hush is adding WAG support, both accepting WAG credentials as one more way to prove an agent's identity and issuing them for agents customers run themselves. Positions Hush AIdP and the Hush Identity Gateway as the layer for acting on behalf of a person, delegation chains, per-call policy and one audit trail.",
   },
   {
     id: "src-hush-agents-page",
@@ -507,6 +517,18 @@ const claimSeeds: ClaimSeed[] = [
     checkedAt: PROFILE_CHECK,
     notes:
       "Release wording checked in full on 2026-12-03; reloaded 2026-12-08. The news index lists 30 Nov 2026 and the dateline reads 1/12/2026. Supported agent and resource combinations are not listed.",
+  },
+  {
+    id: "claim-hush-wag-planned",
+    subjectType: "product",
+    sourceId: "src-hush-wag-blog",
+    capabilityId: null,
+    statement:
+      "Hush says it is adding support for the Workload Authorization Grant (WAG), both accepting WAG credentials alongside the workload identities it already supports and issuing them for agents customers run outside an agent platform.",
+    confidence: "low",
+    checkedAt: "2026-12-10",
+    notes:
+      "Planned, not shipped: the blog says \"is adding\". Vendor blog read 2026-12-10. WAG itself is an individual IETF draft (see claim-ietf-wag); the blog's line that it is up for working group adoption isn't reflected on datatracker, which shows no stream.",
   },
   {
     id: "claim-hush-agent-inventory",
