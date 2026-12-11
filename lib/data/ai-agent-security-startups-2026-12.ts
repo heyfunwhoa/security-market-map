@@ -24,13 +24,12 @@ export const agentStartupVendors: Vendor[] = [
     id: "onyx-security",
     slug: "onyx-security",
     name: "Onyx Security",
-    website: "https://www.businesswire.com/news/home/20260729713522/en/",
+    website: "https://www.onyx.security/",
     positioning:
       'New York and Tel Aviv company (2024) selling a "secure AI control plane": discovery of AI agents in the enterprise and unified control for security, governance and infrastructure teams.',
     primaryCategoryIds: ["ai-governance"],
     adjacentCategoryIds: ["agentic-runtime"],
     openQuestions: [
-      "Company website not confirmed; the website field points to the Series B press release.",
       "Agent and session counts (1.1M agents, 66M sessions) and the $640M valuation come from coverage, not checked against a first-party page.",
       "Control points (endpoint, gateway, SaaS API) not checked.",
     ],
@@ -39,14 +38,13 @@ export const agentStartupVendors: Vendor[] = [
     id: "tenet-security",
     slug: "tenet-security",
     name: "Tenet Security",
-    website:
-      "https://www.securityweek.com/tenet-security-emerges-from-stealth-with-6-million-seed-funding/amp/",
+    website: "https://tenetsecurity.ai/",
     positioning:
       "Company founded in Tel Aviv and now US-based that uses a lightweight runtime sensor watching operating system behavior, network and API calls and agent reasoning to predict and block dangerous agent actions before they run.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-security"],
     openQuestions: [
-      "Company website and US city not confirmed.",
+      "US city not confirmed; the site names no office.",
       "Announcement date not shown on the article page.",
       "Which agents and operating systems the sensor supports not checked.",
     ],
@@ -70,14 +68,12 @@ export const agentStartupVendors: Vendor[] = [
     id: "helmet-security",
     slug: "helmet-security",
     name: "Helmet Security",
-    website:
-      "https://www.securityweek.com/helmet-security-emerges-from-stealth-mode-with-9-million-in-funding/amp/",
+    website: "https://www.helmetsecurity.com/",
     positioning:
       "Washington, D.C. company that finds, monitors and controls connections between AI agents and software or data, centered on MCP servers, and can block noncompliant connections.",
     primaryCategoryIds: ["mcp-security"],
     adjacentCategoryIds: ["ai-governance"],
     openQuestions: [
-      "Company website not confirmed.",
       "Announcement date not shown on the article page.",
       "Lead investor not stated.",
     ],
@@ -86,14 +82,12 @@ export const agentStartupVendors: Vendor[] = [
     id: "trent-ai",
     slug: "trent-ai",
     name: "Trent AI",
-    website:
-      "https://www.securityweek.com/trent-ai-emerges-from-stealth-with-13-million-in-funding/amp/",
+    website: "https://trent.ai/",
     positioning:
       "London company (2025) founded by former AWS engineering leaders. Collaborating agents scan an agent's code, dependencies, infrastructure and runtime behavior, then patch vulnerabilities, change configurations and validate fixes across the agent lifecycle.",
     primaryCategoryIds: ["ai-application-security"],
     adjacentCategoryIds: ["agentic-runtime"],
     openQuestions: [
-      "Company website not confirmed.",
       "Announcement date not shown on the article page.",
       "Runtime coverage depth versus build-time scanning not checked.",
     ],
@@ -102,15 +96,13 @@ export const agentStartupVendors: Vendor[] = [
     id: "ciphero",
     slug: "ciphero",
     name: "Ciphero",
-    website:
-      "https://www.securityweek.com/ai-security-firm-ciphero-emerges-from-stealth-with-2-5-million-in-funding/amp/",
+    website: "https://www.ciphero.ai/",
     positioning:
       "New York company from the Fakespot founders that monitors and validates AI interactions by people and autonomous agents across the enterprise to prevent data loss and attacks, including unsanctioned AI use.",
     primaryCategoryIds: ["ai-governance"],
     adjacentCategoryIds: ["ai-data-security", "shadow-ai-discovery"],
     identityScopes: ["human", "agent"],
     openQuestions: [
-      "Company website not confirmed.",
       "Announcement date not shown on the article page.",
       "Pre-seed stage; availability not stated.",
     ],
