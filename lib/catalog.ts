@@ -99,6 +99,14 @@ import {
   observabilityProducts,
   observabilitySources,
 } from "./data/observability-pilot";
+import {
+  aiModelsCategories,
+  aiModelsClaims,
+  aiModelsDomainSeeds,
+  aiModelsProducts,
+  aiModelsSources,
+  aiModelsVendors,
+} from "./data/ai-models-inference";
 import { categories } from "./data/categories";
 import { claims } from "./data/claims";
 import {
@@ -348,6 +356,7 @@ import {
   formalClaims,
   formalProductClaims,
 } from "./data/formal-2026-12";
+import { anthropicClaims, anthropicProducts, anthropicVendors } from "./data/anthropic-2026-12";
 import {
   agentGapVendors,
   agentGapProducts,
@@ -422,9 +431,10 @@ const allCategories = [
   ...categories,
   ...ecosystemCategories,
   ...observabilityCategories,
+  ...aiModelsCategories,
 ];
 
-const domains = [...domainSeeds, ...observabilityDomainSeeds].map((seed) => ({
+const domains = [...domainSeeds, ...observabilityDomainSeeds, ...aiModelsDomainSeeds].map((seed) => ({
   ...seed,
   categoryIds: allCategories
     .filter((category) => category.domainIds.includes(seed.id))
@@ -510,6 +520,8 @@ function parseCatalog(): Catalog {
       ...formalClaims,
       ...agentStartupProductClaims,
       ...formalProductClaims,
+      ...anthropicClaims,
+      ...aiModelsClaims,
       ...agentGapClaims,
       ...agentGapProductClaims,
       ...endpointDirClaims,
@@ -562,6 +574,8 @@ function parseCatalog(): Catalog {
           ...sacrReportVendors,
           ...sacrAcquiredVendors,
           ...formalVendors,
+          ...anthropicVendors,
+          ...aiModelsVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
           ...aiSocMdrVendors,
@@ -607,6 +621,8 @@ function parseCatalog(): Catalog {
         dashProduct,
         ...agentStartupProducts,
         ...formalProducts,
+        ...anthropicProducts,
+        ...aiModelsProducts,
         ...agentGapProducts,
         ...endpointDirProducts,
         ...aiSocMdrProducts,
@@ -726,6 +742,7 @@ function parseCatalog(): Catalog {
         ...dashSources,
         ...agentStartupSources,
         ...formalSources,
+        ...aiModelsSources,
         ...agentGapSources,
         ...endpointDirSources,
         ...aiSocMdrSources,

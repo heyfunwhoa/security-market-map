@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import DomainsPage from "../app/domains/page";
 import HomePage from "../app/page";
 import { catalog, catalogProblems, otherFamilyDomains, securityClaims, securityDomains } from "./catalog";
+import { aiModelsClaims } from "./data/ai-models-inference";
+import { anthropicClaims } from "./data/anthropic-2026-12";
 import { observabilityCategories, observabilityClaims, observabilityProducts } from "./data/observability-pilot";
 
 // KRU-398: the first domain outside cybersecurity. These tests pin the guardrails, not the copy.
@@ -12,8 +14,11 @@ describe("observability pilot (KRU-398)", () => {
 
   it("adds one non-security domain and leaves the security family untouched", () => {
     expect(securityDomains).toHaveLength(11);
-    expect(otherFamilyDomains.map((domain) => [domain.id, domain.family])).toEqual([["observability", "observability-reliability"]]);
-    const observability = otherFamilyDomains[0];
+    expect(otherFamilyDomains.map((domain) => [domain.id, domain.family])).toEqual([
+      ["observability", "observability-reliability"],
+      ["ai-models", "ai-models-inference"],
+    ]);
+    const observability = otherFamilyDomains.find((domain) => domain.id === "observability")!;
     expect(observability.categoryIds.sort()).toEqual(observabilityCategories.map((category) => category.id).sort());
     // No pilot category is placed in a security domain, and no security category moved family.
     for (const category of observabilityCategories) expect(category.domainIds.some((id) => securityIds.has(id))).toBe(false);
@@ -62,7 +67,11 @@ describe("observability pilot (KRU-398)", () => {
     expect(securityClaims.some((claim) => pilotIds.has(claim.id))).toBe(false);
     // Datadog's secret-scanning claim is still a security claim.
     expect(securityClaims.some((claim) => claim.id === "claim-secrets-sweep-datadog-secrets")).toBe(true);
-    expect(securityClaims.length).toBe(catalog.claims.length - observabilityClaims.length);
+    // Only claims from domains outside security are left off: the observability pilot, the AI models
+    // domain, and Anthropic's vendor-level claim (Anthropic's primary category is a model category).
+    const securityIdSet = new Set(securityClaims.map((claim) => claim.id));
+    const outside = new Set([...observabilityClaims, ...aiModelsClaims, ...anthropicClaims].map((claim) => claim.id));
+    for (const claim of catalog.claims) if (!securityIdSet.has(claim.id)) expect(outside.has(claim.id), claim.id).toBe(true);
     const html = renderToStaticMarkup(createElement(HomePage));
     for (const product of observabilityProducts) expect(html).not.toContain(`#product-${product.id}`);
   });
