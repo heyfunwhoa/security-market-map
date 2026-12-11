@@ -1,0 +1,234 @@
+{
+  "batch": "2026-12-10-december-cyber-deals",
+  "status": "candidate_only",
+  "publishable": false,
+  "discoveryContext": "First run of the deals intake on 2026-12-10: a news search for cybersecurity acquisitions reported that day, plus the Fireround funding feed, which listed Netcraft's sale to PSG as a growth round. Each primary page was loaded and checked; Palo Alto Networks' three Israeli deals have no primary source yet. Proofpoint–Varonis dates from October and is included because the published deals list does not have it. Proofpoint–Varonis and Securonix–OpenText were promoted to lib/deals.ts on 2026-12-10 after their 8-Ks were checked.",
+  "candidates": [
+    {
+      "id": "psg-netcraft",
+      "acquirer": {
+        "name": "PSG Equity"
+      },
+      "target": {
+        "name": "Netcraft"
+      },
+      "dealType": "whole_company",
+      "stage": "announced",
+      "announced": {
+        "date": "2026-12-08",
+        "summary": "Netcraft, which detects and disrupts cybercrime, agreed to be acquired by growth equity firm PSG Equity. The headline calls it a growth investment; the body describes an acquisition.",
+        "sources": [
+          {
+            "url": "https://www.netcraft.com/company/news/netcraft-psg-equity-growth-investment",
+            "publisher": "Netcraft",
+            "role": "primary",
+            "published": "2026-12-08",
+            "checkedAt": "2026-12-10"
+          }
+        ]
+      },
+      "expectedClose": "First quarter of 2027, subject to regulatory approvals",
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "Price not disclosed.",
+        "Netcraft is not on the map yet; decide whether it belongs before publishing (brand protection / takedown).",
+        "The Fireround funding feed lists this as a growth round. It is routed here as an acquisition because Netcraft's release says 'definitive agreement to be acquired'."
+      ]
+    },
+    {
+      "id": "helium-leen",
+      "acquirer": {
+        "name": "Helium Ventures"
+      },
+      "seller": {
+        "name": "Leen, Inc."
+      },
+      "target": {
+        "name": "Leen unified API business"
+      },
+      "scope": "Leen's unified security-data API business, including the Leen platform, OnRamp and Iris.",
+      "dealType": "carve_out",
+      "stage": "closed",
+      "announcedAsCompleted": true,
+      "closed": {
+        "date": "2026-12-09",
+        "summary": "Helium Ventures, a holding company that buys software businesses, announced it had acquired Leen's unified API business.",
+        "sources": [
+          {
+            "url": "https://www.prnewswire.com/news-releases/helium-ventures-acquires-leen-the-unified-api-for-security-data-302961709.html",
+            "publisher": "Helium Ventures (PR Newswire)",
+            "role": "primary",
+            "published": "2026-12-09",
+            "checkedAt": "2026-12-10"
+          },
+          {
+            "url": "https://www.chemanalyst.com/NewsAndDeals/NewsDetails/helium-ventures-acquires-leen-expands-security-api-45873",
+            "publisher": "ChemAnalyst",
+            "role": "coverage",
+            "published": "2026-12-10",
+            "checkedAt": "2026-12-10"
+          }
+        ]
+      },
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "Price not disclosed.",
+        "The release covers Leen's unified API business, not explicitly the whole Leen, Inc. entity; keep it as a carve-out unless a source says otherwise.",
+        "Leen is not on the map yet; decide whether it belongs (security data integration layer)."
+      ]
+    },
+    {
+      "id": "panw-tamnoon",
+      "acquirer": {
+        "name": "Palo Alto Networks",
+        "vendorId": "palo-alto-networks"
+      },
+      "target": {
+        "name": "Tamnoon"
+      },
+      "dealType": "whole_company",
+      "stage": "closed",
+      "announcedAsCompleted": true,
+      "closed": {
+        "date": null,
+        "summary": "Israeli press reported on Dec 10 that Palo Alto Networks has bought cloud security company Tamnoon; a co-founder confirmed it on LinkedIn and Palo Alto declined to comment.",
+        "sources": [
+          {
+            "url": "https://www.timesofisrael.com/palo-alto-networks-buys-3-israeli-startups-to-bolster-its-ai-cybersecurity-platform/",
+            "publisher": "Times of Israel",
+            "role": "coverage",
+            "published": "2026-12-10",
+            "checkedAt": "2026-12-10"
+          },
+          {
+            "url": "https://www.calcalistech.com/ctechnews/article/z6pk5lem2",
+            "publisher": "Calcalist",
+            "role": "coverage",
+            "published": "2026-12-10",
+            "checkedAt": "2026-12-10"
+          }
+        ]
+      },
+      "value": {
+        "amount": "About $70 million",
+        "basis": "reported",
+        "sourceUrl": "https://www.calcalistech.com/ctechnews/article/z6pk5lem2"
+      },
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "Primary source needed: no Palo Alto Networks or Tamnoon announcement loaded; find the co-founder's LinkedIn post or a company release.",
+        "Close date not stated.",
+        "The $70M value is a press estimate, not stated by either party; publish as undisclosed unless a party confirms it."
+      ]
+    },
+    {
+      "id": "panw-botanica",
+      "acquirer": {
+        "name": "Palo Alto Networks",
+        "vendorId": "palo-alto-networks"
+      },
+      "target": {
+        "name": "Botanica Software Labs"
+      },
+      "dealType": "acqui_hire",
+      "stage": "closed",
+      "announcedAsCompleted": true,
+      "closed": {
+        "date": null,
+        "summary": "Israeli press reported on Dec 10 that Palo Alto Networks has bought Botanica, a roughly ten-person security R&D firm, mainly for its engineers.",
+        "sources": [
+          {
+            "url": "https://www.calcalistech.com/ctechnews/article/z6pk5lem2",
+            "publisher": "Calcalist",
+            "role": "coverage",
+            "published": "2026-12-10",
+            "checkedAt": "2026-12-10"
+          },
+          {
+            "url": "https://www.timesofisrael.com/palo-alto-networks-buys-3-israeli-startups-to-bolster-its-ai-cybersecurity-platform/",
+            "publisher": "Times of Israel",
+            "role": "coverage",
+            "published": "2026-12-10",
+            "checkedAt": "2026-12-10"
+          }
+        ]
+      },
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "Primary source needed: no Palo Alto Networks or Botanica announcement loaded.",
+        "Close date and price not stated.",
+        "Treated as an acqui-hire because coverage describes a team purchase rather than a product; no products to move."
+      ]
+    },
+    {
+      "id": "panw-beacon",
+      "acquirer": {
+        "name": "Palo Alto Networks",
+        "vendorId": "palo-alto-networks"
+      },
+      "target": {
+        "name": "Beacon Security"
+      },
+      "dealType": "unknown",
+      "stage": "watching",
+      "signals": [
+        {
+          "date": "2026-12-10",
+          "summary": "Israeli press reported that Palo Alto Networks finalized a deal for Beacon Security, an AI security startup, for tens of millions of dollars, citing people familiar with the matter.",
+          "sources": [
+            {
+              "url": "https://www.timesofisrael.com/palo-alto-networks-buys-3-israeli-startups-to-bolster-its-ai-cybersecurity-platform/",
+              "publisher": "Times of Israel",
+              "role": "reported",
+              "published": "2026-12-10",
+              "checkedAt": "2026-12-10"
+            },
+            {
+              "url": "https://www.calcalistech.com/ctechnews/article/z6pk5lem2",
+              "publisher": "Calcalist",
+              "role": "reported",
+              "published": "2026-12-10",
+              "checkedAt": "2026-12-10"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "Move to closed only when Palo Alto Networks or Beacon confirms the deal on the record."
+      ]
+    },
+    {
+      "id": "salesforce-noma",
+      "acquirer": {
+        "name": "Salesforce"
+      },
+      "target": {
+        "name": "Noma Security",
+        "vendorId": "noma"
+      },
+      "dealType": "unknown",
+      "stage": "watching",
+      "signals": [
+        {
+          "date": "2026-12-10",
+          "summary": "Calcalist reported that Salesforce is in talks to buy Noma Security, which secures enterprise AI systems and agents, at an estimated $1.6–1.7 billion.",
+          "sources": [
+            {
+              "url": "https://www.calcalistech.com/ctechnews/article/ankmtuatz",
+              "publisher": "Calcalist",
+              "role": "reported",
+              "published": "2026-12-10",
+              "checkedAt": "2026-12-10"
+            }
+          ]
+        }
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "Talks only. Move to announced only when Salesforce or Noma announces an agreement.",
+        "Noma is already on the map (vendor noma, product noma-platform)."
+      ]
+    }
+  ]
+}

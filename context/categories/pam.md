@@ -3,7 +3,7 @@ id: "pam"
 type: "category"
 name: "PAM and PIM"
 layer: "core"
-vendors: 25
+vendors: 26
 ---
 
 # PAM and PIM
@@ -51,6 +51,7 @@ Privileged elevation, just-in-time access, session controls, credential custody,
 - Silverfort
 - SpecterOps
 - Venafi
+- JumpCloud
 - ThreatLocker
 - Linx Security
 - ObserveID
