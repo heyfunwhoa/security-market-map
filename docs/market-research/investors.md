@@ -149,15 +149,17 @@ Labels: **[E]** sourced to the round announcement or the investor's own site; **
 
 ### Individual investors
 
-| Person          | Background                                | Invested in            |
-| --------------- | ----------------------------------------- | ---------------------- |
-| George Kurtz    | CEO and co-founder of CrowdStrike [B]     | Descope seed [E]       |
-| Assaf Rappaport | CEO of Wiz, per Bay's release [E]         | Bay Series A [E]       |
-| Eric Schmidt    | Former Google CEO [B]                     | Stairwell Series B [E] |
-| Michael Ovitz   | Co-founder of Creative Artists Agency [B] | Stairwell Series B [E] |
+| Person          | Background                                    | Invested in               |
+| --------------- | --------------------------------------------- | ------------------------- |
+| George Kurtz    | CEO and co-founder of CrowdStrike [B]         | Descope seed [E]          |
+| Assaf Rappaport | CEO of Wiz, per Bay's release [E]             | Bay Series A [E]          |
+| Jeetu Patel     | Cisco Chief Product Officer, per Ynetnews [E] | Bay, round not stated [E] |
+| Manoj Apte      | Former Zscaler CSO, per Ynetnews [E]          | Bay, round not stated [E] |
+| Eric Schmidt    | Former Google CEO [B]                         | Stairwell Series B [E]    |
+| Michael Ovitz   | Co-founder of Creative Artists Agency [B]     | Stairwell Series B [E]    |
 
 ## Sources
 
-Round sources are listed in each company profile. Investor descriptions marked [E] come from: [YL Ventures Fund V announcement](https://www.ylventures.com/news-and-insights/blog/ylv-fund-v-at-400m-the-largest-seed-fund-ever-raised-for-cybersecurity/); [Striker Venture Partners](https://striker.vc/) and [Dealroom on Striker](https://app.dealroom.co/news/feed/us-fund-striker-commits-82m-to-israeli-ai-and-cybersecurity-startups); [S32 team page](https://www.s32.com/team/bill-maris); [Cerca Partners](https://cerca-partners.com/); [Triventures](https://www.triventures.vc/about/); [SVCI](https://www.svci.io/); [Hush Series A release](https://www.hush.security/news/hush-security-raises-30m-to-close-the-ai-agent-governance-gap-with-akamai-joining-as-strategic-investor/); [Bay release on Business Wire](https://www.businesswire.com/news/home/20261110782760/en/Bay-Emerges-From-Stealth-With-%2450M-After-Fortune-100-Companies-Used-Its-Platform-to-Triple-Autonomous-AI-Agent-Use); [Descope extension release](https://www.descope.com/press-release/seed-funding-advisory-board); [Lightspeed post](https://lsvp.com/?p=16596).
+Round sources are listed in each company profile. Investor descriptions marked [E] come from: [YL Ventures Fund V announcement](https://www.ylventures.com/news-and-insights/blog/ylv-fund-v-at-400m-the-largest-seed-fund-ever-raised-for-cybersecurity/); [Striker Venture Partners](https://striker.vc/) and [Dealroom on Striker](https://app.dealroom.co/news/feed/us-fund-striker-commits-82m-to-israeli-ai-and-cybersecurity-startups); [S32 team page](https://www.s32.com/team/bill-maris); [Cerca Partners](https://cerca-partners.com/); [Triventures](https://www.triventures.vc/about/); [SVCI](https://www.svci.io/); [Hush Series A release](https://www.hush.security/news/hush-security-raises-30m-to-close-the-ai-agent-governance-gap-with-akamai-joining-as-strategic-investor/); [Ynetnews on Bay, 11 Nov 2026](https://ynetnews.com/business/article/hy100j0g0ml); [Bay release on Business Wire](https://www.businesswire.com/news/home/20261110782760/en/Bay-Emerges-From-Stealth-With-%2450M-After-Fortune-100-Companies-Used-Its-Platform-to-Triple-Autonomous-AI-Agent-Use); [Descope extension release](https://www.descope.com/press-release/seed-funding-advisory-board); [Lightspeed post](https://lsvp.com/?p=16596).
 
 This page holds public facts about firms and their public roles in rounds. It contains no private contact details.
