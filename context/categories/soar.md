@@ -3,7 +3,7 @@ id: "soar"
 type: "category"
 name: "SOAR and response automation"
 layer: "core"
-vendors: 12
+vendors: 14
 ---
 
 # SOAR and response automation
@@ -38,6 +38,7 @@ From 5 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Tines: Tines describes a secure environment for AI agents, apps and automation, built by every team and governed by IT and Security.
 - Torq: Torq describes an AI SOC platform built on its Hyperautomation workflow engine, with AI agents for triage, investigation and response. Acquired Jit in May 2026 and is building Jit's context graph into the platform.
 - Swimlane: Swimlane describes Turbine as an agentic AI automation platform for SOC, vulnerability management and compliance teams, sold to enterprises and MSSPs.
+- Sola Security: Tel Aviv AI security platform where teams generate custom security apps from prompts or pick ready-made ones, querying across cloud, SaaS and identity tools for posture, access and detection questions, with agentic workflows added in 2025.
 
 ## Vendors (adjacent)
 
@@ -50,6 +51,7 @@ From 5 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Intezer
 - Binalyze
 - Anvilogic
+- Anomali
 
 ## What buyers do instead
 

@@ -3,7 +3,7 @@ id: "threat-intelligence"
 type: "category"
 name: "Threat intelligence"
 layer: "core"
-vendors: 17
+vendors: 18
 ---
 
 # Threat intelligence
@@ -43,6 +43,7 @@ Finished reporting and indicator feeds that detection teams use. This map keeps 
 - Stairwell
 - SOC Prime
 - ZeroFox
+- Anomali
 - iVerify
 - Lookout
 - Authentic8

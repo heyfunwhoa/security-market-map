@@ -3,7 +3,7 @@ id: "ai-gateway"
 type: "category"
 name: "AI gateway and LLM firewall"
 layer: "core"
-vendors: 10
+vendors: 11
 ---
 
 # AI gateway and LLM firewall
@@ -34,6 +34,7 @@ An inline proxy for traffic between applications or agents and models, inspectin
 ## Vendors (adjacent)
 
 - NeuralTrust
+- Cato Networks
 - Formal
 - aizome
 - mcp.run

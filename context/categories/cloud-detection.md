@@ -3,7 +3,7 @@ id: "cloud-detection"
 type: "category"
 name: "Cloud detection and response"
 layer: "core"
-vendors: 9
+vendors: 10
 ---
 
 # Cloud detection and response
@@ -41,6 +41,7 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Gem Security: Named in the cloud-security box beside CNAPP and cloud detection. Ownership was not re-checked. No detection claim is filled.
 - Uptycs: Cloud security and detection vendor. Not assumed to be a corporate EDR product.
 - Sweet Security: Named on the application-runtime row. Confirm whether the product is cloud runtime or API protection before comparing it with a WAF.
+- Stream Security: Cloud detection and response platform built on CloudTwin, a real-time model of the cloud environment that updates with each configuration change, giving SOC teams the state context behind cloud alerts across AWS, Azure, GCP and Kubernetes.
 
 ## Vendors (adjacent)
 
