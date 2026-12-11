@@ -1,11 +1,11 @@
 import type { Claim, Product, Source, Vendor } from "../schema";
 
 // AI agent security vendor batch, 2026-12-10. Research candidates only.
-// Scope: vendors in Bay's classification (agentic runtime enforcement, MCP security, endpoint control) not yet in the catalog,
+// Scope: vendors in agentic runtime enforcement, MCP security and endpoint control not yet in the catalog,
 // plus new products under existing vendors (Nightfall MCP Gateway, Legit VibeGuard 2.0).
 // Each profile comes from the vendor's own pages plus one news or press source where available, read by a
 // Firecrawl research agent; Metano and Evoke were spot-checked by hand. Positioning text is paraphrased.
-// Sharing a category with Bay does not make these direct competitors.
+// Sharing a category does not make these direct competitors.
 // See docs/market-research/agent-security-vendor-batch-2026-12-10.md.
 
 export const asvVendors: Vendor[] = [
