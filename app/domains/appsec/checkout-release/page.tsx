@@ -1,3 +1,4 @@
+import { WorkedExampleSection } from "@/components/worked-example-section";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
@@ -27,7 +28,7 @@ export default function CheckoutReleasePage() {
         ))}
       </nav>
 
-      <section aria-labelledby="release-journey">
+      <WorkedExampleSection page={checkoutReleasePath} section="release-journey">
         <h2 id="release-journey" className={heading}>Release walkthrough</h2>
         <p className="mt-2 text-sm text-muted-foreground">Illustrative scenario for a checkout service that handles customer invoices and loads third-party browser scripts.</p>
         <ol className="mt-4 space-y-3">
@@ -41,7 +42,7 @@ export default function CheckoutReleasePage() {
             </li>
           ))}
         </ol>
-      </section>
+      </WorkedExampleSection>
 
       <section className="mt-10" aria-labelledby="control-boundaries">
         <h2 id="control-boundaries" className={heading}>Technology comparisons</h2>

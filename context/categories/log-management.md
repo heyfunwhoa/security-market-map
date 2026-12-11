@@ -3,7 +3,7 @@ id: "log-management"
 type: "category"
 name: "Log management and analytics"
 layer: "core"
-vendors: 1
+vendors: 3
 ---
 
 # Log management and analytics
@@ -27,10 +27,11 @@ Collect, process, store, search and archive log events from hosts, containers, c
 ## Vendors (primary)
 
 - Datadog: Observability and security vendor. This map covers its secret scanning and, as a KRU-398 pilot, its APM, log management and incident management documentation. Research candidate; see product-level evidence and scope.
+- Scanner: Security data lake that indexes logs where they already sit, mainly object storage such as S3, to give fast full-text search, continuous detections and long retention alongside or instead of a SIEM, with an MCP server for AI agents.
 
 ## Vendors (adjacent)
 
-_None recorded._
+- Observo AI
 
 ## What buyers do instead
 
