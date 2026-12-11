@@ -279,6 +279,7 @@ import {
   obsIastShadowClaims,
   obsIastShadowEvents,
 } from "./data/observability-iast-shadow-ai-batch-2026-12";
+import { dealPromotionSources, dealPromotionEvents } from "./data/deal-promotions-2026-12";
 import {
   mcpSecurityVendors,
   mcpSecurityProducts,
@@ -730,6 +731,7 @@ function parseCatalog(): Catalog {
         ...sacrRemainingSources,
         ...apiAiControlSources,
         ...obsIastShadowSources,
+        ...dealPromotionSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
@@ -764,6 +766,7 @@ function parseCatalog(): Catalog {
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
         ...obsIastShadowEvents,
+        ...dealPromotionEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),
