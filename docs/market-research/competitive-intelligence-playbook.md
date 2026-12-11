@@ -12,6 +12,8 @@ Give an enterprise AE, future Head of Sales, technical seller or job candidate a
 
 **SOC file analysis and AI investigation:** [File analysis, retained-evidence hunting and AI investigation (Nov 2026)](file-analysis-ai-investigation-landscape-2026-11.md) — candidate research by layer, not typed claims.
 
+**Adjacent engineering market:** [Production reliability for AI-written code: rollout verification and AI SRE (Dec 2026)](production-reliability-ai-sre-rollout-2026-12.md) — candidate research by stage of the change loop, not typed claims.
+
 **Profile pilot evidence.** [Descope, WorkOS and Stairwell](profile-pilot-evidence-2026-11-24.md) links vendor documentation to open questions about offboarding, file collection and historical investigation.
 
 **First applied case:** [Agentic SecOps and MSSP/MDR competitive landscape](agentic-secops-competitive-landscape.md).
