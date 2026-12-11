@@ -26,7 +26,7 @@ Local security contact inside a product engineering team; translates AppSec asks
 
 ## Pains
 
-- Developers lose hours a week triaging noisy security findings — sourced ([Digitalisation World](https://m.digitalisationworld.com/news/68715/growing-developer-focus-on-software-security))
+- Developers lose hours a week triaging noisy security findings — sourced ([JFrog (press release)](https://jfrog.com/press-room/idc-study-shows-growing-developer-focus-on-software-security-impacting-competitive-advantage/))
 - Security work isn't in the sprint plan — hypothesis
 - No time or training to triage findings — hypothesis
 

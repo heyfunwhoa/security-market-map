@@ -1,24 +1,26 @@
 import { isProductResearchSlug } from "@/lib/product-destination";
 import { productComparisonUrl } from "@/lib/landscape-shortlist";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { ThemeProvider } from "next-themes";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
-import { catalog, domainIdsForCategories, searchAliases, searchIndex } from "@/lib/catalog";
-import { incidentSearchHits } from "@/lib/incident-feed";
-import { dealSearchHits } from "@/lib/deals";
+import { catalog } from "@/lib/catalog";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { PrintPrep } from "@/components/print-prep";
-import { Analytics } from "@vercel/analytics/next";
+import { PageAnalytics } from "@/components/page-analytics";
 
-const geist = Geist({
-  subsets: ["latin"],
+// Geist is self-hosted (SIL OFL 1.1, see app/fonts/OFL-Geist.txt) so builds don't fetch from Google Fonts.
+const geist = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  weight: "100 900",
   variable: "--font-geist",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
 });
 
@@ -56,9 +58,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-foreground">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
         <TooltipProvider>
           <a
             href="#content"
@@ -66,12 +70,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Skip to content
           </a>
-          <SiteHeader profileComparisons={profileComparisons} hits={[...searchIndex(), ...incidentSearchHits(domainIdsForCategories), ...dealSearchHits(domainIdsForCategories)]} aliases={searchAliases()} asOf={catalog.asOf} />
+          <SiteHeader profileComparisons={profileComparisons} asOf={catalog.asOf} />
           <PrintPrep />
           <div id="content" tabIndex={-1}>{children}</div>
           <SiteFooter asOf={catalog.asOf} />
         </TooltipProvider>
-        <Analytics />
+        </ThemeProvider>
+        <PageAnalytics />
         </body>
     </html>
   );

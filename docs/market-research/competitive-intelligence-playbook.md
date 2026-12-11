@@ -12,6 +12,8 @@ Give an enterprise AE, future Head of Sales, technical seller or job candidate a
 
 **SOC file analysis and AI investigation:** [File analysis, retained-evidence hunting and AI investigation (Nov 2026)](file-analysis-ai-investigation-landscape-2026-11.md) — candidate research by layer, not typed claims.
 
+**Adjacent engineering market:** [Production reliability for AI-written code: rollout verification and AI SRE (Dec 2026)](production-reliability-ai-sre-rollout-2026-12.md) — candidate research by stage of the change loop, not typed claims.
+
 **Profile pilot evidence.** [Descope, WorkOS and Stairwell](profile-pilot-evidence-2026-11-24.md) links vendor documentation to open questions about offboarding, file collection and historical investigation.
 
 **First applied case:** [Agentic SecOps and MSSP/MDR competitive landscape](agentic-secops-competitive-landscape.md).
@@ -172,3 +174,19 @@ No crawler, RAG embedding store, new third-party subscription, new canonical ven
 - [ ] Top 3 differentiation hypotheses have explicit falsification criteria.
 - [ ] Interview/GTM action is separated from the shared public source claim.
 - [ ] Monitoring owner and next editorial review are set.
+
+## Production reliability profiles
+
+Follow one checkout change through review, release and investigation. Before merge, a reviewer needs evidence about a proposed change. During rollout, the release owner needs a signal to continue or roll back. During an incident, the developer needs the failing execution path or the value at a line. Record which artifact answers each question and who can act on it.
+
+| Evaluation question | Standalone research profile |
+| --- | --- |
+| Could this proposed change break a known customer scenario? | [PlayerZero code simulations](../../research/vendors/playerzero.md) |
+| Is the new version healthy enough to expand the rollout? | [Harness Continuous Delivery verification](../../research/vendors/harness-continuous-verification.md) |
+| Which version introduced errors, and what state can we capture in the running service? | [Datadog APM](../../research/vendors/datadog-runtime-debugging.md) |
+| What were the values at one line on a matching request? | [Dynatrace Live Debugger](../../research/vendors/dynatrace-live-debugger.md) |
+| Can a production issue lead to an evidence-backed fix PR? | [Sentry Seer](../../research/vendors/sentry-seer.md) |
+
+The broader Atlas entry is [Observability and reliability](https://security-market-map.vercel.app/domains/observability). Pre-merge simulation and delivery verification are adjacent engineering workflows. The [rollout and AI SRE landscape proposal](https://github.com/heyfunwhoa/security-market-map/pull/326) covers the wider market.
+
+**Research status.** Candidate profiles, checked 2026-12-06. Capabilities are attributed to the vendors. Comparison notes, buyer roles and pilots are editorial. Customer buying frequency and comparative outcomes are unknown. The Stack Atlas maintainer owns review. Recheck Sentry on 2026-12-08 and the set by 2027-01-15, or earlier on a material product change. Sources are linked with short paraphrases. Human review is pending.

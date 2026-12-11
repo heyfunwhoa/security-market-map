@@ -40,7 +40,7 @@ Shared category membership does not make two vendors direct competitors. The buy
 | Palo Alto Networks | Closed CyberArk (11 Feb 2026, now Idira); Prisma AIRS; Cortex Agentic Endpoint Security for coding agents and MCP servers (24 Nov 2026 blog). Coverage attributes the endpoint piece to the 2026 Koi acquisition and model security to Protect AI (2025). | `evt-panw-close`, `evt-panw-agentic-endpoint` |
 | SentinelOne | Prompt Security (2025): employee AI use visibility, MCP gateway. | existing Prompt Security record |
 | Cisco | Robust Intelligence (2024); Astrix (closed 29 Jun 2026). | `evt-astrix-cisco-close` |
-| Identity vendors | SailPoint–Entro (closed 29 Jun 2026); Okta–Permiso (closed Aug 2026, reported); Cyera–Oasis (closed 3 Sep 2026). | existing events |
+| Identity vendors | SailPoint–Entro (closed 29 Jun 2026); Okta–Permiso (closed 26 Aug 2026 per Okta's release; catalog record `permiso`); Cyera–Oasis (closed 3 Sep 2026). | existing events |
 | Others (reported, not separately checked) | Check Point–Lakera; F5–CalypsoAI (Jan 2026); Cato–Aim (2025); Snyk–Invariant Labs (2025, recorded); Zscaler–SPLX (2025). Channel Insider's [2026 recap](https://www.channelinsider.com/channel-business/mergers-and-acquisitions/news-2026-cybersecurity-acquisitions-recap/) also lists ServiceNow–Armis and Veza, Proofpoint–Varonis and 1Password–Apono. | not promoted |
 
 **Opportunity:** cross-sell AI controls into an installed base (CrowdStrike cites ~8,000 Zscaler customers). Incumbents win where the buyer wants fewer agents on the device and one console. Their limit is speed: most AI capability arrives by acquisition and takes quarters to integrate, and a pending deal (CrowdStrike–Zscaler) can freeze roadmaps and buying decisions in the meantime.
@@ -98,6 +98,9 @@ Derived from Bay's public launch material and named customers (Micron, Peloton, 
 - Trigger events: an AI rollout deadline, an agent-caused incident or near-miss, a board question about AI risk, an audit finding on shadow AI.
 
 **Buying committee**
+
+See [Bay’s category and budget hypotheses by buying trigger](bay-ghosteye-profiles-2026-11.md#likely-budget-by-buying-trigger) for the distinction between the rollout sponsor, policy owner and potential payer.
+
 - Economic buyer: CISO or VP Security; sometimes CIO/CTO when the rollout is an AI-adoption program.
 - Champions: head of security engineering, endpoint security lead, AppSec/ProdSec lead for coding agents, AI platform or developer productivity owner.
 - Influencers and blockers: IT/endpoint admins (deployment), IAM (identity integration), GRC and privacy (policy and audit), developer experience leaders (friction), procurement.

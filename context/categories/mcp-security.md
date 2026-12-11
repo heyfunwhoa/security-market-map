@@ -3,7 +3,7 @@ id: "mcp-security"
 type: "category"
 name: "MCP and tool security"
 layer: "core"
-vendors: 18
+vendors: 76
 ---
 
 # MCP and tool security
@@ -33,9 +33,22 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - Runlayer: Runlayer markets an MCP security platform: a gateway that controls which apps agents reach, threat detection on MCP requests, observability and permissions tied to the identity provider.
 - Ultra Security: Platform that sits between AI agents and the MCP servers and connectors they use to enforce real-time policy, govern access, log agent activity and detect anomalies. Founding team from Vanta and Secureframe.
 - Helmet Security: Washington, D.C. company that finds, monitors and controls connections between AI agents and software or data, centered on MCP servers, and can block noncompliant connections.
+- Qubra: Qubra describes an enterprise real-time security proxy that governs agent interactions and tool calls, with identity-aware controls, MCP Security Gateway, approvals and zero-retention deployment.
+- DeepintShield: DeepintShield is a commercial managed, hybrid or self-hosted AI-security platform applying policy at input, retrieval, action, MCP and output stages, with Allow/Deny/Require-approval decisions for agent tool calls.
+- KAiZAI: KAiZAI provides a dedicated managed MCP server that authenticates agents through an identity provider, scopes access down to individual tools/functions, routes service calls, and logs prompts and tool calls to enterprise SIEMs.
+- Impart: Impart provides inline, programmable runtime protection that enforces deterministic controls for LLM, MCP, agent, API, and bot traffic, blocking tool poisoning, command execution, privilege escalation, goal hijacking, and tool misuse.
+- BlueRock: BlueRock scans agents, skills, tools, and MCP servers, then provides runtime visibility, real-time guardrails, isolated execution, and policy controls to stop unsafe agent actions before they occur.
+- Gopher Security: Gopher discovers MCP servers and agents, assigns identity and policy to every tool call, checks prompt/tool/data/action dimensions, and allows, redacts or blocks with replayable audit records.
+- AgentBouncer: AgentBouncer embeds MCP access controls that verify OAuth scopes or agent signatures, enforce per-tool policies, rate limits and replay protection, and provides paid Pro, Business and Enterprise plans.
+- Whiteswan: Whiteswan's Agentic Gateway assigns cryptographic identity to agents and evaluates every MCP and A2A tool call in-line against policy before execution, allowing, denying or elevating scoped access.
+- Pomerium: Identity-aware proxy that evaluates identity, context and policy on every request to private apps and services, now extended to AI agents: per-user permissions in shared ('multiplayer') agent sessions, blocking unauthorized tool calls and logging access decisions.
+- Obot: Open-source enterprise AI control plane and MCP gateway: one endpoint and OAuth setup across hosted MCP servers, SSO/OIDC and role-scoped access, policies on what agents can call, full logs of tool calls and LLM requests, and discovery of shadow agents, MCPs and skills. Cloud or self-hosted.
+- mcp.run: Turbo MCP: a self-hosted, standards-compliant MCP gateway and management platform with an admin-approved MCP server registry, OIDC integration, audited activity logs, DLP features and a kill switch that cuts agent access without blocking human access.
+- Lunar.dev: Enterprise MCP gateway and AI control plane: agent inventory, lineage from user to agent to model to MCP server to tool, an admin-vetted MCP catalog, a risk-evaluation sandbox, and intent-aware, time-bound access controls enforced at the gateway.
 
 ## Vendors (adjacent)
 
+- Snyk
 - Bay
 - Backslash Security
 - Knostic
@@ -47,6 +60,51 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - Zenity
 - Pillar Security
 - Straiker
+- Dash Security
+- Sun Security
+- Formal
+- Ovalix
+- Autonomous Security
+- Canyon Road
+- PointGuard AI
+- MagicMirror Security
+- Anomity
+- Certiv
+- Agen.co
+- Akto
+- Unbound
+- Evoke Security
+- Metano
+- Radware
+- Saf3AI
+- Permit.io
+- NetFoundry
+- TrueFoundry
+- Solo.io
+- Barndoor AI
+- Arcade.dev
+- Airia
+- Highflame
+- Ferentin
+- Waxell
+- HARBA
+- Prismor
+- HikmaAI
+- Cortexa Labs
+- Identra
+- WhiteFin
+- RuntimeAI
+- Denovo Security
+- Track Security
+- Wingback Security
+- Agent Sentinel
+- Delphi Security
+- Harden
+- Shrike Security
+- aizome
+- Kong
+- TrojAI
+- WhiteMatter
 
 ## What buyers do instead
 

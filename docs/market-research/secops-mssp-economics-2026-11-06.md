@@ -185,3 +185,35 @@ All observed and last checked **2026-11-06**. Publication dates are **Unknown** 
 ## Source recheck — 2026-11-22
 
 Rechecked against live pages: Todyl Exceed case (53% lower costs, 50% fewer products; onboarding metric still renders as `41$`) [V1]; Torq RSM case (75+ monthly onboarding hours, 200+ customers in three weeks, 82% of cases automated; SentinelOne, Stellar Cyber, Intezer named) [V3]; Conifers nested multi-tenancy and 2–4-hour onboarding [V4]; Blumira per-user MSP pricing with volume discounts, no device or per-GB fees, rates not published [V5]; Huntress pricing units and included SOC [V6]; LimaCharlie bring-your-own AI subscription [V10]; SACR coverage areas including General Cybersecurity [S1]. Corrected: Huntress prices (now MSRP $8.99 and $4.00) and the Conifers throughput figure (removed). Not rechecked: V2, V7, V8, V9, V11, S2, S3.
+
+## Service-delivery lens additions — 2026-12-10
+
+Extends sections 1–2 rather than adding a taxonomy. Who runs the work, who owns the customer, and what is contracted are separate questions. Ask each of them for any AI SOC or MDR offer:
+
+| Dimension | Question to answer |
+| --- | --- |
+| Service operator | Who works the cases day to day: the customer, a provider, or the vendor? |
+| Customer and data ownership | Who holds the end-customer relationship and the data? |
+| Service level | Is there a contractual SLA, and for which tier? |
+| Pricing unit | Per alert, per case, per tenant, per endpoint or platform fee? |
+| Escalation | Who makes consequential calls and who approves response actions? |
+| Tenant boundary | How is one client's data and configuration kept from another's? |
+| Enablement vs displacement | Does the offer help a provider deliver its service, or replace the provider? |
+
+Attributed observations (vendor-published, read 2026-12-10; not independently verified):
+
+- **Vendor runs the service:** TENEX.AI ([tenex-ai](../../lib/data/ai-soc-mdr-intake-batch-2026-12.ts)) sells three tiers on the customer's own SIEM, from customer-run cases to a fully managed, SLA-backed MDR [V12]. Daylight (`daylight-security`) is also an MDR operator.
+- **Software for providers:** Swimlane says its AI SOC for MSSPs leaves the customer relationship, data and service with the provider, and names cross-tenant threat intelligence and a central command center [V13]. Qevlar AI reports I-TRACING deploying it across its SOCs and reselling it [V14]. Arambh Labs describes per-client configuration and an approval-gated MSSP pilot [V15].
+- **In-house replacing a provider:** Prophet's case study describes one Fortune 500 manufacturer replacing its MSSP with Prophet's agents as the first line. Over 60 days it reports 88% of alerts closed by suppression rules and a 5-minute mean investigation against a manual baseline of about 20 minutes; the "~11 analyst years" figure is a projection [V16]. One customer's choice is not evidence of industry-wide displacement.
+
+Use `customer_reported_outcome` from the [evidence slice](../product/secops-mssp-competitive-evidence-slice.md) for these figures; `direct_competitive_displacement` stays Unknown.
+
+| ID | Publisher / type | Original source |
+| --- | --- | --- |
+| V12 | TENEX.AI / vendor service page | https://tenex.ai/agentic-secops/agentic-mdr |
+| V13 | Swimlane / press release, 2026-07-22 | https://swimlane.com/news/mssp-ai-soc/ |
+| V14 | Qevlar AI / press release, 2026-01-30 | https://www.qevlar.com/post/i-tracing-partners-with-qevlar-ai-to-scale-managed-security-services-in-europe |
+| V15 | Arambh Labs / vendor MSSP page | https://arambhlabs.com/solutions/mssps |
+| V16 | Prophet Security / vendor-published customer case | https://www.prophetsecurity.ai/case-studies/fortune-500-global-manufacturer-replacing-an-mssp-with-an-agentic-soc-on-every-alert |
+
+Batch details and reconciliation: [AI SOC, MDR and exposure management intake batch](ai-soc-mdr-intake-batch-2026-12.md).

@@ -210,13 +210,16 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Discover",
       summary:
-        "A short-lived collector pushed through MDM or EDR inventories agents, MCP servers, extensions, packages, skills and local models, then exits.",
+        "A short-lived collector pushed through MDM or EDR inventories agents, MCP servers, extensions, packages, skills and local models, then exits. Bay also describes flagging risky agent settings, finding AI use in the browser and finding agents in cloud workspaces.",
       capabilityIds: ["cap-agent-asset-inventory"],
       claimIds: [
         "claim-bay-wave",
         "claim-ae-bay-agentless",
         "claim-ae-sacr-bay-deploy",
-        "claim-bay-micron-rollout",
+        "claim-bay-micron-rollout-2026-12",
+        "claim-bay-site-posture",
+        "claim-bay-site-browser",
+        "claim-bay-site-cloud",
       ],
       check:
         "Confirm OS coverage, the MDM or EDR used for rollout, scan cadence and how fast a newly installed agent appears.",
@@ -237,7 +240,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Decide",
       summary:
-        "When an agent proposes an action, the AI tool hands it to Bay Enforcer through a native hook, which returns Allow, Ask or Deny using the whole session.",
+        "When an agent proposes an action, the AI tool hands it to Bay Enforcer through a native hook, which returns a decision using the whole session. Bay also describes steering an agent toward an approved way to finish.",
       capabilityIds: [
         "cap-agent-preexec-control",
         "cap-agent-session-context",
@@ -252,11 +255,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Record",
       summary:
-        "The action, session context, policy and verdict feed the inventory and entity graph for investigation.",
+        "Bay describes recording each session's prompts, responses, tool calls and skill use, separating human actions from agent actions, and sending events to the SIEM in OCSF format.",
       capabilityIds: ["cap-agent-action-audit"],
       claimIds: [],
       check:
-        "Confirm event fields, retention, export to the SIEM and who owns follow-up on an Ask or Deny.",
+        "Confirm event fields, retention, whether metadata-only mode drops prompts from the record, and who owns follow-up on an Ask or Deny.",
       boundary:
         "An audit trail of agent actions is not proof that every risky action was intercepted.",
     },
@@ -265,44 +268,44 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Discover",
       summary:
-        "A lightweight endpoint agent and browser extension watch what people and AI agents do on the device. No recorded source lists the agents, tools or assets it inventories.",
+        "A lightweight user-space agent and browser extension watch what people and AI agents do on the device. Ent names AI tools it sees, including Codex, Claude Code, Claude Cowork, GitHub Copilot and Cursor.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: [],
+      claimIds: ["claim-ent-deploy", "claim-ent-ai-tools"],
       check:
-        "Ask which AI clients, agents and MCP servers it recognizes, and whether it inventories them or only watches activity.",
+        "Ask whether it inventories MCP servers, skills and plugins or only the AI tools and their activity.",
       boundary:
-        "Watching activity is not the same as keeping an inventory of agents and tools.",
+        "No recorded source says Ent inventories MCP servers, skills or plugins.",
     },
     {
       title: "Read intent",
       summary:
         "Small AI models on the device interpret the intent behind user and agent behavior before a risky action is finalized.",
       capabilityIds: ["cap-agent-session-context"],
-      claimIds: ["claim-ae-ent-intent"],
+      claimIds: ["claim-ae-ent-intent", "claim-ent-models"],
       check:
         "Run the same harmless action twice with different context, such as an approved upload and an off-policy one, and compare the verdicts.",
       boundary:
-        "Intent reading is reported in launch news, not documented by Ent. Which signals the models use is not stated.",
+        "Ent describes its models (EntSense for behavior sequences, EntLM for content) and publishes its own benchmarks; none are independently tested.",
     },
     {
       title: "Intervene",
       summary:
         "Ent steps in before risky actions complete, across insider risk, DLP, AI governance and threat prevention.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: ["claim-ae-ent-intent", "claim-ae-ent-uses"],
+      claimIds: ["claim-ae-ent-intent", "claim-ae-ent-uses", "claim-ent-interventions"],
       check:
         "Trigger a risky test action from a person and from an AI agent, and confirm each is stopped before it completes.",
       boundary:
-        "Coverage spans people and agents, but no recorded source names which AI agents or tools it can stop mid-action.",
+        "Responses range from a warning to a block. No recorded source says which agent actions, such as MCP tool calls, it can stop mid-action.",
     },
     {
       title: "Record",
       summary:
         "Ent lists investigation among its uses. Deployment is SaaS or self-hosted in the customer's own cloud.",
       capabilityIds: ["cap-agent-action-audit"],
-      claimIds: ["claim-ae-ent-uses"],
+      claimIds: ["claim-ae-ent-uses", "claim-ent-microsoft"],
       check:
-        "Confirm what each event records, where it is stored in the self-hosted option and how it reaches the SIEM.",
+        "Confirm what each event records, where it is stored in the self-hosted option and how it reaches Sentinel or another SIEM.",
       boundary:
         "No recorded source describes the audit trail's contents or retention.",
     },
@@ -311,46 +314,57 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Inventory",
       summary:
-        "Asset Intelligence keeps a continuous inventory of endpoints and the software on them.",
+        "A Collector scheduled through MDM scans each endpoint for installed software, AI tools, extensions, packages and MCP servers, and leaves nothing running between scans.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-glow-modules"],
+      claimIds: ["claim-ae-glow-inventory-2026-12", "claim-ae-glow-deploy-2026-12"],
       check:
-        "Confirm whether the inventory itemizes AI agents, MCP servers, skills and extensions, or only applications.",
+        "Install an MCP server and a skill on a test device and see how long it takes to appear at your chosen scan schedule.",
       boundary:
-        "A software inventory does not establish that individual AI components are listed.",
+        "A scheduled scan is periodic. Live discovery between scans needs the hooks, the browser extension or the optional Glow Agent.",
     },
     {
       title: "Decide",
       summary:
-        "Glow's context and reasoning engine decides whether software is allowed to stay on the endpoint or should be removed.",
-      capabilityIds: [],
-      claimIds: ["claim-ae-glow-reasoning"],
+        "Hooks in Claude Code, Cursor and Codex evaluate each agent action before it executes; rules are decided on the device and hold offline.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-ae-glow-hooks-2026-12"],
       check:
-        "Install an unapproved AI tool on a test device and time how long until Glow flags or removes it.",
+        "Run a destructive shell command and an MCP write call through a hooked agent and time the verdict.",
       boundary:
-        "This decides whether software may be installed or run. It is not a per-action decision inside a running agent.",
+        "Hooks cover agents that expose them. Glow publishes no latency figure, and coverage for agents without hooks is not described.",
     },
     {
       title: "Control",
       summary:
-        "Software Control applies policy and remediation to what runs, and Safe AI Adoption steers employees from shadow AI to managed tools.",
+        "Allow, block, steer the agent to an approved alternative or ask a person to approve. Separately, policy decides which AI tools, MCP servers, skills and software may install or run.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: ["claim-ae-glow-modules"],
+      claimIds: ["claim-ae-glow-hooks-2026-12", "claim-ae-glow-modules-2026-12", "claim-ae-glow-reasoning"],
       check:
-        "Ask whether any control acts on an individual agent action, or only on which tools are allowed.",
+        "Ask which controls need the optional Glow Agent and which work with only the Collector, hooks and browser extension.",
       boundary:
-        "No recorded source describes blocking an agent action before it runs.",
+        "Glow's AWS listing calls the product agentless; its platform FAQ says install and run control uses the optional Glow Agent.",
     },
     {
-      title: "Read usage",
+      title: "Record",
       summary:
-        "An Anthropic integration reads Claude Enterprise usage, analytics and compliance activity through an API key and reconstructs Claude Code managed settings.",
+        "Every prompt, response and tool call is recorded with secrets masked and tied to a named user, and alerts go to a SIEM or SOAR with the session attached. A separate Anthropic integration reads Claude Enterprise usage through an API key.",
       capabilityIds: ["cap-agent-action-audit"],
-      claimIds: ["claim-ae-glow-anthropic"],
+      claimIds: ["claim-ae-glow-audit-2026-12", "claim-ae-glow-anthropic"],
       check:
-        "Confirm which other AI vendors have similar integrations and how often data is pulled.",
+        "Confirm transcript retention, who can open transcripts, and the webhook payload your SIEM receives.",
       boundary:
-        "This is a read-only API integration, not an endpoint hook, and it describes no blocking.",
+        "Retention is not published. The Anthropic integration is read-only and describes no blocking.",
+    },
+    {
+      title: "Tune",
+      summary:
+        "Glowy turns a plain-English request into a scoped rule and backtests it on past sessions; every rule starts in audit mode.",
+      capabilityIds: ["cap-agent-policy-learning"],
+      claimIds: ["claim-ae-glow-rules-2026-12"],
+      check:
+        "Write one rule in plain English, review the backtest, then measure false positives before leaving audit mode.",
+      boundary:
+        "Vendor description only; no customer data on how long rules stay in audit mode.",
     },
   ],
   "bold-endpoint": [
@@ -396,84 +410,92 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
     {
       title: "Watch AI use",
       summary:
-        "An endpoint agent reads interactions with AI tools such as Claude Cowork, Cursor and Codex, deployed through Intune, Jamf or Kandji.",
+        "A browser extension and endpoint agent show which AI tools people use, with what data and for which business task.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-harmonic-endpoint"],
+      claimIds: ["claim-ae-harmonic-endpoint-2026-12", "claim-ae-harmonic-tiers-2026-12"],
       check:
-        "Confirm the full list of supported AI tools and how a newly installed one is picked up.",
+        "Compare its tool list with your SaaS and endpoint inventories after a week.",
       boundary:
-        "Watching named AI tools is not the same as an inventory of every agent and MCP server.",
+        "Discovery of MCP clients and servers is only in the Command tier.",
     },
     {
       title: "Coach",
       summary:
-        "When sensitive data is detected in an AI interaction, the user is coached away from sharing it.",
+        "Small language models classify prompts and warn, nudge or block in under 200 milliseconds.",
       capabilityIds: [],
-      claimIds: ["claim-ae-harmonic-endpoint"],
+      claimIds: ["claim-ae-harmonic-tiers-2026-12", "claim-ae-harmonic-endpoint-2026-12"],
       check:
-        "Paste test-sensitive data into a supported AI tool and confirm whether it is coached, blocked or only logged.",
-      boundary: "Coaching a person is not the same as blocking an agent.",
+        "Paste test customer data in a browser tool and a desktop app and compare what happens.",
+      boundary:
+        "Inline controls on desktop apps are limited to supported Windows apps.",
     },
     {
       title: "Govern tool calls",
       summary:
-        "An MCP gateway lets security teams see and control every tool call agents make and step in when an action or data falls outside policy.",
+        "A local MCP gateway sets read, write and execute permissions for agents and blocks destructive or unauthorized tool calls.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: [],
+      claimIds: ["claim-ae-harmonic-tiers-2026-12"],
       check:
-        "Route a test agent through the gateway, make an off-policy tool call and confirm it is stopped before it runs.",
+        "Route a test agent through the gateway and try a write it should not have.",
       boundary:
-        "Control applies to tool calls that go through the MCP gateway, not to actions an agent takes directly on the device.",
+        "Covers MCP tool calls only; shell commands and file edits outside MCP are not described.",
     },
     {
       title: "Record",
-      summary: "No recorded source describes logging or audit.",
+      summary:
+        "Alerts go to a SIEM or SOAR by webhook from Guide upward; a full prompt audit log is an add-on.",
       capabilityIds: ["cap-agent-action-audit"],
-      claimIds: [],
-      check: "Confirm what the gateway and endpoint agent log, and where.",
-      boundary: "Unknown.",
+      claimIds: ["claim-ae-harmonic-audit-2026-12"],
+      check:
+        "Confirm whether the audit log add-on is in your quote.",
+      boundary:
+        "Hosted in the EU by default, with US options; retention not stated.",
     },
   ],
   "bloom-platform": [
     {
       title: "Inventory",
       summary:
-        "A continuously updated inventory of applications, browser extensions, IDE plugins, AI tools, MCP servers and local code across the endpoint fleet.",
+        "Live inventory of software, extensions, AI tools, MCP servers and packages on each endpoint, with who built them and what they can access.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: [],
+      claimIds: ["claim-ae-bloom-inventory-2026-12"],
       check:
-        "Install a test MCP server and IDE plugin, then time how long until each appears.",
+        "Install an unapproved extension and an MCP server and time how long each takes to appear.",
       boundary:
-        "Reported in trade coverage; the collection method is not stated.",
+        "Bloom does not describe its endpoint component.",
     },
     {
       title: "Assess",
       summary:
-        "Bloom finds over-permissioned agent configurations and scales them back.",
+        "Risk comes from marketplace intelligence, static analysis and behavioral sandboxing, weighed against the user's role and access.",
       capabilityIds: [],
-      claimIds: ["claim-ae-bloom-guardrails"],
+      claimIds: ["claim-ae-bloom-guardrails", "claim-ae-bloom-prevention-2026-12"],
       check:
-        "Configure a test agent with broad permissions and confirm what Bloom flags and changes.",
+        "Ask for the risk reasoning on one tool used by two different roles.",
       boundary:
-        "From an investor's interview with Bloom's CEO; no product documentation is recorded.",
+        "Context scoring is vendor-described only.",
     },
     {
-      title: "Guardrail",
+      title: "Prevent",
       summary:
-        "Runtime guardrails limit what each AI agent can access, execute and transmit.",
+        "Blocks risky packages and skills before install across npm, the Chrome Web Store and Open VSX, and scales over-permissioned MCP servers back to safe defaults.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: ["claim-ae-bloom-guardrails"],
+      claimIds: ["claim-ae-bloom-prevention-2026-12", "claim-ae-bloom-guardrails"],
       check:
-        "Run a harmless off-policy command through a test agent and confirm it is stopped before it runs.",
-      boundary: "The mechanism and the supported agents are not stated.",
+        "Install a known-malicious test package and a risky extension.",
+      boundary:
+        "Per-action blocking of a running agent's tool calls is not described.",
     },
     {
-      title: "Record",
-      summary: "No recorded source describes logging or audit.",
+      title: "Remediate",
+      summary:
+        "Removes risky tools and revokes permissions with a preview of who is affected, and messages affected employees.",
       capabilityIds: ["cap-agent-action-audit"],
-      claimIds: [],
-      check: "Confirm event fields, retention and SIEM export.",
-      boundary: "Unknown.",
+      claimIds: ["claim-ae-bloom-aws-2026-12"],
+      check:
+        "Run a removal on a pilot group and confirm the preview matched.",
+      boundary:
+        "Audit trail and retention are not described.",
     },
   ],
   "neo-platform": [
@@ -482,7 +504,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Neo positions itself as discovering AI agents, AI-enabled apps, skills, plug-ins and extensions on the endpoint.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: [],
+      claimIds: ["claim-peer-neo-surfaces"],
       check: "Ask for the list of agent types and components it detects.",
       boundary: "Positioning only; no recorded claim backs the inventory yet.",
     },
@@ -501,7 +523,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Neo positions itself as scoring risk, attributing actions and enforcing policy before risky activity runs.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: [],
+      claimIds: ["claim-peer-neo-node"],
       check:
         "Run a harmless risky action through a test agent and confirm it is stopped before it runs.",
       boundary:
@@ -715,7 +737,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Noma discovers agents, MCP servers and skills on employee machines through the customer's existing EDR or MDM, with no extra endpoint agent.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: [],
+      claimIds: ["claim-peer-cap-noma-inventory"],
       check:
         "Confirm which EDR and MDM tools are supported and how fast a new agent appears.",
       boundary: "Discovery alone does not block anything.",
@@ -738,7 +760,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Noma inspects each action with session, data access, identity and behavior context to stop risky behavior at runtime.",
       capabilityIds: ["cap-agent-session-context"],
-      claimIds: [],
+      claimIds: ["claim-peer-noma-runtime"],
       check:
         "Run a harmless risky action and confirm whether it is stopped before or after it runs.",
       boundary:
@@ -888,6 +910,14 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
         "Guards live in the developer's code, so they cover agents the team builds, not third-party agents on laptops.",
     },
     {
+      title: "Protect coding-agent sessions",
+      summary: "Hooks can block an attempted credential read or detect sensitive tool output and limit later calls.",
+      capabilityIds: ["cap-dev-ai-tool-hook", "cap-agent-preexec-control"],
+      claimIds: ["claim-endpoint-dlp-arcjet-hooks", "claim-endpoint-dlp-arcjet-runtime-secrets"],
+      check: "Try a dummy credential file and inspect the tool decision, the transcript and the next outbound action.",
+      boundary: "Client support and timeout behavior vary. A decision after execution cannot undo an earlier read.",
+    },
+    {
       title: "Audit",
       summary: "Arcjet audits what happened in each run.",
       capabilityIds: ["cap-agent-action-audit"],
@@ -1000,7 +1030,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Geordie gives visibility into agents across cloud, code and endpoint environments.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-rhp-geordie-scope"],
+      claimIds: [
+        "claim-rhp-geordie-scope",
+        "claim-peer-geordie-inventory",
+        "claim-peer-geordie-owkin",
+      ],
       check: "Confirm discovery method in each environment.",
       boundary: "Co-founder statement in news.",
     },
@@ -1009,7 +1043,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Geordie positions Beam for runtime remediation using context engineering.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: [],
+      claimIds: ["claim-peer-geordie-beam"],
       check:
         "Ask what Beam changes at runtime and whether it stops an action before it runs.",
       boundary:
@@ -1082,7 +1116,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Policy blocks assets above a risk threshold, allow-lists sanctioned AI clients, removes or updates risky components and locks unsafe settings.",
       capabilityIds: ["cap-agent-preexec-control"],
-      claimIds: ["claim-ae-island-enforce", "claim-ae-island-realtime"],
+      claimIds: ["claim-ae-island-enforce", "claim-ae-island-realtime-2026-12"],
       check:
         "Trigger each policy action on a test device, in each deployment mode, and time how long it takes to apply.",
       boundary:
@@ -1106,7 +1140,13 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "An endpoint component, rolled out through Palo Alto's deployment portal or as a script through MDM or EDR, inventories agents, packages, extensions, IDE plugins, MCP servers and models.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-koi-deploy", "claim-ae-koi-mdm-script", "claim-ae-sacr-koi-deploy"],
+      claimIds: [
+        "claim-ae-koi-deploy",
+        "claim-ae-koi-mdm-script",
+        "claim-ae-koi-cogentrix-script",
+        "claim-ae-sacr-koi-deploy",
+        "claim-peer-cortex-packaging",
+      ],
       check:
         "Ask which pieces the pilot needs (endpoint package, registry proxy, SASE routing) and confirm macOS, Windows and Linux coverage on real devices.",
       boundary:
@@ -1117,7 +1157,11 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "Guardrails stop unverified packages and browser add-ons before they run, and remediation removes flagged plugins, npm packages and connectors.",
       capabilityIds: [],
-      claimIds: ["claim-ae-koi-remediate", "claim-ae-koi-cogentrix", "claim-ae-koi-wwt"],
+      claimIds: [
+        "claim-ae-koi-remediate",
+        "claim-ae-koi-cogentrix",
+        "claim-ae-koi-wwt",
+      ],
       check:
         "Install a benign test package and extension that policy should block, then confirm removal and that the registry proxy stops reinstall.",
       boundary:
@@ -1127,12 +1171,15 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       title: "Decide",
       summary:
         "Runtime policies block, or pause for user approval, shell, file, MCP tool, skill and network actions before they run, for Cursor, Claude Code and Antigravity.",
-      capabilityIds: ["cap-agent-preexec-control", "cap-agent-unhooked-coverage"],
+      capabilityIds: [
+        "cap-agent-preexec-control",
+        "cap-agent-unhooked-coverage",
+      ],
       claimIds: [],
       check:
         "Run a harmless synthetic action in each named agent and confirm Block and Ask both fire before it runs; repeat in an agent outside the list.",
       boundary:
-        "Three agents are named and the interception mechanism is not described. Coverage for other AI tools is not shown.",
+        "The original runtime-policy source names these three agents. Check the current agent and event support for the pilot edition.",
     },
     {
       title: "Trace",
@@ -1152,22 +1199,28 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       summary:
         "The existing Falcon sensor inventories known and shadow AI agents, running or dormant, on Windows and macOS.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-guardian-nov-status"],
+      claimIds: [
+        "claim-ae-guardian-nov-status",
+        "claim-peer-guardian-platform",
+      ],
       check:
         "Confirm the sensor version and licence needed, and how quickly a newly installed agent appears in the inventory.",
       boundary:
-        "Windows and macOS today. Linux, cloud workload and Kubernetes coverage is announced, not shipped.",
+        "Ask about the specific feature and OS. CrowdStrike lists network inspection as GA on Windows and early access on Mac in its November update.",
     },
     {
       title: "Decide",
       summary:
         "Agent Access Controls allow or block whole agents. For Claude Code, OpenAI Codex, GitHub Copilot, OpenCode and Cursor, agent hooks block harmful actions before they run.",
-      capabilityIds: ["cap-agent-preexec-control", "cap-agent-unhooked-coverage"],
+      capabilityIds: [
+        "cap-agent-preexec-control",
+        "cap-agent-unhooked-coverage",
+      ],
       claimIds: ["claim-ae-guardian-access", "claim-ae-guardian-siliconangle"],
       check:
         "Block an unapproved test agent, then run a harmless risky action inside each supported agent and confirm it stops before it runs.",
       boundary:
-        "Per-action blocking is a vendor claim for five named agents. Any other agent can only be allowed or blocked as a whole.",
+        "The November launch lists supported hooks. Check which events each hook intercepts and which requests pass through the gateway.",
     },
     {
       title: "Trace",
@@ -1177,8 +1230,7 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       claimIds: [],
       check:
         "Run a scripted agent task and confirm the execution chain shows the prompt, tool call and resulting process or file change.",
-      boundary:
-        "Visibility after the fact is not prevention.",
+      boundary: "Visibility after the fact is not prevention.",
     },
     {
       title: "Record",
@@ -1188,78 +1240,112 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       claimIds: ["claim-ae-guardian-siem"],
       check:
         "Confirm which fields reach the SIEM, the retention period and the licence it needs.",
-      boundary:
-        "No field list or retention period is stated.",
+      boundary: "No field list or retention period is stated.",
     },
   ],
   "backslash-agentic-endpoint": [
     {
       title: "Discover",
       summary:
-        "A short script pushed through existing MDM runs, reports and exits, listing agents, models, MCP servers, skills, hooks, rules files, plugins and connectors; the Agentic Fabric Graph maps them.",
+        "An MDM-pushed script inventories agents, MCP servers, models, skills, hooks and the identities they use, and maps them in the Agentic Fabric Graph.",
       capabilityIds: ["cap-agent-asset-inventory"],
-      claimIds: ["claim-ae-backslash-graph"],
+      claimIds: ["claim-ae-backslash-graph", "claim-ae-backslash-model"],
       check:
-        "Confirm how often the script runs through MDM, supported operating systems, and how fast a new agent or MCP server shows up.",
+        "Check whether personal-account use and local network access show up for a test agent.",
       boundary:
-        "A script that has exited gives a point-in-time view, not live monitoring.",
+        "The discovery script runs and exits, so inventory is periodic unless the on-host sensor is installed.",
     },
     {
       title: "Decide",
       summary:
-        "Backslash's on-host component blocks risky agent actions inline before they run, using allow-lists, deny-lists and per-team policy.",
+        "The optional on-host sensor blocks risky agent actions inline before they run and flags drift from the agent's original intent.",
       capabilityIds: ["cap-agent-preexec-control", "cap-agent-unhooked-coverage"],
-      claimIds: ["claim-ae-backslash-model", "claim-ae-backslash-onhost"],
+      claimIds: ["claim-ae-backslash-runtime-2026-12", "claim-ae-backslash-onhost"],
       check:
-        "Run the pilot with and without the on-host component and confirm which mode blocks a harmless synthetic action before it runs.",
+        "Plant a hidden instruction in a test issue and see whether the credential read and outbound push are blocked.",
       boundary:
-        "Blocking needs the on-host component; the agentless script alone cannot block anything, by Backslash's own description.",
+        "Needs the on-host sensor. No published latency; the 8 ms figure is a demo panel.",
     },
     {
       title: "Record",
       summary:
-        "Any session or action history would sit here; the recorded sources do not describe one for the endpoint product.",
+        "Traces each run from prompt to tool call to outcome and generates evidence for EU AI Act, NIS2, DORA and SOC 2.",
       capabilityIds: ["cap-agent-session-context", "cap-agent-action-audit"],
-      claimIds: [],
+      claimIds: ["claim-ae-backslash-audit-2026-12"],
       check:
-        "Ask what is logged when policy fires, where it is exported and how long it is kept.",
+        "Export one blocked session and check it holds the prompt, the tool call and the policy that fired.",
       boundary:
-        "Backslash mentions compliance audit evidence, which is not the same as a record of each agent action.",
+        "Default retention is not stated.",
     },
   ],
   "knostic-kirin": [
     {
       title: "Vet installs",
       summary:
-        "AgentMesh rates skills, VS Code extensions and MCP servers Dangerous, Risky or Clean, and Kirin blocks Dangerous items before install.",
+        "AgentMesh rates skills, MCP servers and VS Code extensions dangerous, risky or clean, and Kirin blocks dangerous ones before install.",
       capabilityIds: [],
       claimIds: ["claim-ae-knostic-agentmesh"],
       check:
-        "Install a known-bad test skill or extension and confirm the verdict and the block.",
+        "Install a skill with a hidden instruction and an unpinned MCP server, and see which verdict each gets.",
       boundary:
-        "Install vetting controls what lands, not what an agent later does with approved tools.",
+        "Verdicts come from Knostic's catalog; items outside it rely on Kirin's own scan.",
     },
     {
       title: "Decide",
       summary:
-        "Kirin runs inside supported agents and checks every tool call against policy before it runs.",
-      capabilityIds: ["cap-agent-preexec-control", "cap-agent-unhooked-coverage"],
-      claimIds: ["claim-ae-knostic-agents", "claim-ae-knostic-deploy"],
+        "Kirin checks each agent action against policy before it runs. It is a user-space client with agent hooks for Claude Code and Cowork, and an IDE extension for Cursor and VS Code.",
+      capabilityIds: ["cap-agent-preexec-control"],
+      claimIds: ["claim-ae-knostic-deploy-2026-12", "claim-ae-knostic-kirin"],
       check:
-        "Run a harmless risky command in each supported agent and confirm it is stopped before it runs; repeat in an agent not on the list.",
+        "Run a destructive command and paste a test secret in each agent you use, starting in Monitor mode, then switch to Enforce.",
       boundary:
-        "Coverage is limited to listed agents. How Kirin is installed comes only from a third-party profile.",
+        "Knostic's two pages disagree on whether Codex and Gemini CLI are supported today. Linux is in beta.",
     },
     {
       title: "Discover and record",
       summary:
-        "Blocked actions, drift and vulnerabilities roll up into one dashboard and the SIEM.",
-      capabilityIds: ["cap-agent-asset-inventory", "cap-agent-session-context", "cap-agent-action-audit"],
-      claimIds: [],
+        "The client watches network traffic for AI services to find shadow AI. Team and above keep audit and per-endpoint activity logs; Enterprise streams them to a SIEM.",
+      capabilityIds: ["cap-agent-asset-inventory", "cap-agent-action-audit"],
+      claimIds: ["claim-ae-knostic-audit-2026-12"],
       check:
-        "Confirm which fields reach the SIEM, how long they are kept, and whether the inventory finds agents Kirin is not installed in.",
+        "Confirm what a SIEM event contains and how long logs are kept.",
       boundary:
-        "Knostic's page shows an Inventory screen but does not explain how discovery works.",
+        "Shadow AI discovery is visibility-only. Retention is not stated.",
+    },
+    {
+      title: "Price",
+      summary:
+        "Kirin is free up to five users, $15 per user per month on Team and custom on Enterprise.",
+      capabilityIds: [],
+      claimIds: ["claim-ae-knostic-pricing-2026-12"],
+      check:
+        "Price the Enterprise tier for your developer count and confirm which detections need the add-on.",
+      boundary:
+        "Per-user list prices; enterprise discounts are not public.",
+    },
+  ],
+  "sentinelone-prompt-security": [
+    {
+      title: "Protect employee AI use",
+      summary:
+        "SentinelOne describes detecting sensitive information in employee prompts and applying redaction or block policies.",
+      capabilityIds: [],
+      claimIds: ["claim-agent-prompt-security"],
+      check:
+        "Use synthetic sensitive text to check the supported corporate and personal AI tools in scope.",
+      boundary:
+        "Supported clients and rollout requirements vary by deployment.",
+    },
+    {
+      title: "Evaluate a hosted action",
+      summary:
+        "Prompt Security returns a result to AWS Policy in AgentCore for selected actions.",
+      capabilityIds: [],
+      claimIds: ["claim-peer-prompt-agentcore"],
+      check:
+        "Send two dummy records through a configured AgentCore workflow. Verify the permitted record proceeds and the restricted one is denied.",
+      boundary:
+        "The AWS decision has a defined scope. Test employee-device enforcement separately.",
     },
   ],
   "zenity-platform": [
@@ -1278,23 +1364,28 @@ export const productProfileSteps: Record<string, ProfileStep[]> = {
       title: "Decide",
       summary:
         "Native agent hooks and the Zenity MCP gateway block or modify a dangerous tool call before it runs, using the prompt, tool calls, commands and memory to infer intent.",
-      capabilityIds: ["cap-agent-preexec-control", "cap-agent-session-context", "cap-agent-unhooked-coverage"],
-      claimIds: ["claim-ae-zenity-hooks", "claim-ae-zenity-gateway"],
+      capabilityIds: [
+        "cap-agent-preexec-control",
+        "cap-agent-session-context",
+        "cap-agent-unhooked-coverage",
+      ],
+      claimIds: [
+        "claim-ae-zenity-hooks",
+        "claim-ae-zenity-gateway",
+        "claim-peer-zenity-copilot",
+      ],
       check:
         "Trigger a harmless risky tool call in each listed agent, once through a hook and once through the MCP gateway, and confirm both stop it before it runs.",
       boundary:
-        "Only agents that expose hooks, or route tools through the gateway, can be decided before execution.",
+        "Ask which integration handles the selected action. Zenity describes limited prevention for supported Copilot Studio agents and telemetry for Microsoft Copilot Cowork.",
     },
     {
       title: "Record",
-      summary:
-        "Zenity lists audit trails among its governance features.",
+      summary: "Zenity lists audit trails among its governance features.",
       capabilityIds: ["cap-agent-action-audit"],
       claimIds: [],
-      check:
-        "Ask for the audit event fields, retention and SIEM export.",
-      boundary:
-        "Audit trails are named but not described.",
+      check: "Ask for the audit event fields, retention and SIEM export.",
+      boundary: "Audit trails are named but not described.",
     },
   ],
   "gitguardian-developer-endpoint": [

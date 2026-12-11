@@ -1,9 +1,11 @@
+import { claimFirm } from "@/lib/claim-firm";
 import { ProfileLink } from "@/components/catalog-profile-navigation";
 import { ProductCategoryLinks } from "@/components/product-category-links";
 import { AnchorHeading } from "@/components/anchor-heading";
 import { SourceBadge } from "@/components/source-badge";
 import { StatusPill } from "@/components/chrome";
 import { ProductEvidenceExplorer } from "@/components/product-evidence-explorer";
+import { MarketplaceAvailability } from "@/components/marketplace-availability";
 import { catalog, claimsForSubject } from "@/lib/catalog";
 import { claimNeedsRecheck } from "@/lib/coverage";
 import { resolveProfileSteps } from "@/lib/product-profile";
@@ -20,7 +22,7 @@ function ProofItem({ claim }: { claim: Claim }) {
   const label = source?.title ?? source?.publisher ?? "Recorded source";
   return (
     <li className="flex min-w-0 items-start gap-x-2 border-t border-border pt-2 first:border-t-0 first:pt-0">
-      <span className="flex min-h-11 shrink-0 items-center"><SourceBadge claim={claim} /></span>
+      <span className="flex min-h-11 shrink-0 items-center"><SourceBadge claim={claim} by={claimFirm(claim)} /></span>
       <details className="group min-w-0 flex-1">
         <summary className="flex min-h-11 cursor-pointer items-center">
           <span className="min-w-0 flex-1 truncate text-sm group-open:whitespace-normal">
@@ -31,7 +33,7 @@ function ProofItem({ claim }: { claim: Claim }) {
           {label} · {claim.publishedAt ?? "No publish date"} · checked{" "}
           {claim.lastCheckedAt}
         </p>
-        <a
+        <a data-atlas-citation
           href={claim.sourceUrl}
           aria-label={`Open original source: ${claim.statement}`}
           className={`${LINK} text-sm`}
@@ -45,8 +47,7 @@ function ProofItem({ claim }: { claim: Claim }) {
 
 /**
  * Source-based product profile: where it fits, steps with their recorded proof, company context,
- * pilot questions and every source. Each statement comes from a recorded claim, event, story or price;
- * gaps say Unknown or "No recorded source".
+ * pilot questions and every source. Editorial budget hypotheses have their own label.
  */
 export function ProductProfile({
   product,
@@ -105,6 +106,12 @@ export function ProductProfile({
                 <dt className="font-semibold">Deployment</dt>
                 <dd className="mt-1">{fit.deployment}</dd>
               </div>
+              {fit.budgetHypothesis && (
+                <div>
+                  <dt className="font-semibold">Likely budget (hypothesis)</dt>
+                  <dd className="mt-1">{fit.budgetHypothesis}</dd>
+                </div>
+              )}
               <div>
                 <dt className="font-semibold">Analyst view</dt>
                 <dd className="mt-1">
@@ -246,7 +253,7 @@ export function ProductProfile({
                 </span>{" "}
                 ·{" "}
                 {sourceUrl(event.sourceId) ? (
-                  <a href={sourceUrl(event.sourceId)} className={LINK}>
+                  <a data-atlas-citation href={sourceUrl(event.sourceId)} className={LINK}>
                     {event.title}
                   </a>
                 ) : (
@@ -292,7 +299,7 @@ export function ProductProfile({
               <li key={story.id}>
                 <StatusPill status={story.proofType} />{" "}
                 {sourceUrl(story.sourceId) ? (
-                  <a href={sourceUrl(story.sourceId)} className={LINK}>
+                  <a data-atlas-citation href={sourceUrl(story.sourceId)} className={LINK}>
                     {story.title}
                   </a>
                 ) : (
@@ -314,6 +321,14 @@ export function ProductProfile({
               <li key={price.id}>
                 <StatusPill status={price.signalType} /> {price.statement}{" "}
                 <span className="text-muted-foreground">{price.caveats}</span>
+                <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                  {sourceUrl(price.sourceId) ? (
+                    <a href={sourceUrl(price.sourceId)} className={LINK} aria-label={`Open pricing source: ${price.statement}`}>
+                      {catalog.sources.find((source) => source.id === price.sourceId)?.title ?? "Pricing source"}
+                    </a>
+                  ) : null}
+                  <span>Checked <time dateTime={price.asOf}>{price.asOf}</time></span>
+                </div>
               </li>
             ))}
           </ul>
@@ -322,6 +337,7 @@ export function ProductProfile({
             No sourced pricing recorded.
           </p>
         )}
+        <MarketplaceAvailability productId={product.id} />
       </section>
 
       <section aria-labelledby="investigate" className="mt-9">

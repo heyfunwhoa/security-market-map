@@ -406,6 +406,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-ai-soc-bc81082",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 4 May 2026 abstract says AI SOC platforms extend SOAR with generative AI and task-focused agents for normalization, correlation, enrichment, summarization, triage, hunting, case management and orchestrated response.",
     subjectType: "category",
@@ -419,6 +420,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-ai-soc-scope-2025",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 4 Aug 2025 landscape says AI SOC platforms investigate alerts and respond to threats with less manual effort, and that they are not detection engines on their own but analyze alerts that other tools already generated.",
     subjectType: "category",
@@ -432,6 +434,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-siem-transforming-2025",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 24 Sep 2025 report says SIEM is not disappearing but transforming: despite pricing and volume pressure and competition from XDR, data lakes and security data pipelines, it remains central to the SOC and its definition has expanded.",
     subjectType: "category",
@@ -445,6 +448,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-siem-central-20250624",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 24 Jun 2025 blog says the security analytics platform is the central location where security operations takes place, and that Forrester has called this the security analytics platform market rather than the SIEM market since 2015.",
     subjectType: "category",
@@ -458,6 +462,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-xdr-lc80923",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 5 Dec 2024 Leadership Compass abstract says the report examines XDR solutions that provide comprehensive observability and remediation across endpoints and networks, including cloud environments.",
     subjectType: "category",
@@ -471,6 +476,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-xdr-purpose-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 5 Feb 2026 abstract says XDR platforms are used to augment detection engineering, accelerate detection and response, and enhance analyst experience.",
     subjectType: "category",
@@ -484,6 +490,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-ndr-bc82021",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 6 May 2026 abstract describes NDR as network-first visibility with traffic and encrypted-traffic analysis, threat-intelligence enrichment, behavioral baselining and explainable investigations, driving playbook-based response through integrations.",
     subjectType: "category",
@@ -497,6 +504,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-nav-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 21 May 2025 abstract says network analysis and visibility solutions identify threats across sophisticated networks, uncover posture improvements and use supplemental telemetry to orchestrate response.",
     subjectType: "category",
@@ -510,6 +518,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-cti-lb82047",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 5 Nov 2026 abstract says organizations use threat intelligence to guide detection, patching and risk decisions, and that source coverage alone is no longer a useful measure because intelligence that reaches no control or decision-maker adds cost without reducing risk.",
     subjectType: "category",
@@ -523,6 +532,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ti-definition-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 9 Dec 2025 abstract says threat intelligence provides actionable insight into potential or active threats targeting a specific organization, industry or geography.",
     subjectType: "category",
@@ -536,6 +546,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ti-operationalize-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 22 Jul 2026 abstract says threat intelligence can improve detection, analyst experience and vulnerability prioritization, but operationalizing it at scale can be manual and full of roadblocks.",
     subjectType: "category",
@@ -549,6 +560,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-mdr-bc81061",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 11 May 2026 abstract says MDR provides 24/7 monitoring, telemetry correlation, validated detection and analyst-led investigation and response, augmented by automation and AI.",
     subjectType: "category",
@@ -562,6 +574,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-mdr-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 4 Feb 2025 abstract says MDR emerged as an innovative offering that substantially disrupted the status quo in managed security services.",
     subjectType: "category",
@@ -575,6 +588,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-soar-ai-soc-lc81057",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 20 Apr 2026 abstract covers the security automation market, historically called SOAR, examining alert triage, integrations, investigative support, case management and response automation.",
     subjectType: "category",
@@ -588,6 +602,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-dpm-20241112",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 12 Nov 2024 blog says data pipeline management tools can route, reduce, redact, enrich or transform data.",
     subjectType: "category",
@@ -601,6 +616,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ai-agents-triage-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 25 Jun 2026 blog says AI agents are increasingly supporting security operations center functions, particularly triage and investigation.",
     subjectType: "category",
@@ -614,6 +630,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-xdr-direction-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 25 Jun 2026 blog says XDR vendors are building detection and response platforms that cover more domains with more specific detection than before.",
     subjectType: "category",
@@ -627,6 +644,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ndr-nav-20251015",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 15 Oct 2025 blog says many call NAV capabilities network detection and response, and that NAV predates the NDR term and better reflects solutions that mostly deploy passively without native response.",
     subjectType: "category",
@@ -640,6 +658,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-mdr-role-20260316",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 16 Mar 2026 blog says MDR teams are optimized for continuity and speed: they triage alerts, apply playbooks and maintain visibility across complex environments.",
     subjectType: "category",
@@ -653,6 +672,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-detection-eng-ai-soc-2026",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 27 Jul 2026 report says several AI SOC vendors are adding detection engineering and even SIEM capabilities, partly because weak upstream detections cap the value of downstream investigation and response.",
     subjectType: "category",
@@ -666,6 +686,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-privacy-mgmt-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 25 Jun 2025 abstract says privacy management software helps organizations become and remain compliant, unlock the ethical use of sensitive data including for AI and generative AI, and respond quickly to privacy risks.",
     subjectType: "category",
@@ -679,6 +700,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-data-layer-lb80905",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 28 Apr 2026 abstract says traditional controls tied to individual systems no longer provide consistent protection as sensitive data spreads across clouds, analytics and AI, and that platforms enforcing policy at the data layer control access by humans, services and AI.",
     subjectType: "category",
@@ -692,6 +714,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-modern-dlp-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 16 Jun 2025 abstract says DLP technology remains a core component of data security and that modern DLP incorporates richer context to enable risk-based responses.",
     subjectType: "category",
@@ -705,6 +728,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-encryption-2025",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 23 Sep 2025 abstract says full-disk, file and email encryption are widespread, and that privacy practices are driving encryption of data at rest, in transit and in use.",
     subjectType: "category",
@@ -718,6 +742,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-hsm-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 21 Jan 2026 abstract says hardware security modules provide the foundation of modern asymmetric and symmetric encryption, tokenization, digital signature and time stamping.",
     subjectType: "category",
@@ -731,6 +756,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-crypto-agility-2026",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 15 May 2026 abstract says crypto-agility has become an urgent enterprise requirement as post-quantum cryptography, machine identities and regulation expose the risk of treating cryptographic infrastructure as static.",
     subjectType: "category",
@@ -744,6 +770,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-irm-program-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 27 Jan 2026 blog says insider risk management is an ongoing program to protect against, detect and respond to insider incidents.",
     subjectType: "category",
@@ -757,6 +784,7 @@ export const secopsDataAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-insider-ai-agents-2026",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 28 Sep 2026 blog says insider risk management has so far focused on human insiders, and that AI agents add a new type of insider because of their autonomy, decision-making ability and access.",
     subjectType: "category",

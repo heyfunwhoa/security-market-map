@@ -99,7 +99,7 @@ export function CedarRidgeScenario({ mode, step }: { mode?: string; step?: strin
                       const source = sourceById(id);
                       return source ? (
                         <li key={id} className="flex flex-wrap items-center gap-x-2">
-                          <a className={linkClass} href={source.url}>{source.title}</a>
+                          <a data-atlas-citation className={linkClass} href={source.url}>{source.title}</a>
                           <StatusPill status={source.sourceType} />
                         </li>
                       ) : <li key={id}>Source unavailable</li>;

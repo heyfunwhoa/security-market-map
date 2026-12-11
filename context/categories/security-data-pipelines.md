@@ -3,7 +3,7 @@ id: "security-data-pipelines"
 type: "category"
 name: "Security data pipeline platforms (SDPP)"
 layer: "core"
-vendors: 4
+vendors: 7
 ---
 
 # Security data pipeline platforms (SDPP)
@@ -30,10 +30,13 @@ Ingest, validate, normalize, enrich and route security telemetry before downstre
 - Cribl: Cribl markets Stream as a vendor-agnostic telemetry pipeline that collects, reduces, enriches and routes data to SIEMs, lakes and other tools.
 - Tenzir: Tenzir documents a data pipeline engine for security teams to collect, parse, normalize, store and route security telemetry.
 - DataBahn: DataBahn describes itself as an AI-native security data fabric that ingests, normalizes, enriches and routes security telemetry.
+- Observo AI: AI-native telemetry pipeline that classifies, masks, enriches and routes security data in real time before it reaches a SIEM or data lake. Acquired by SentinelOne (announced 8 Sep 2025, closed 22 Sep 2025) to feed its AI SIEM and data offerings.
 
 ## Vendors (adjacent)
 
 - Panther
+- Vega
+- Scanner
 
 ## What buyers do instead
 
@@ -50,5 +53,7 @@ Ingest, validate, normalize, enrich and route security telemetry before downstre
 - Missing or malformed telemetry
 - SIEM migration
 - Multi-destination routing
+- The SIEM contract renews, ingest costs jump, or the team plans a move to a new SIEM or data lake.
+- The company funds or hires its first dedicated detection engineers.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

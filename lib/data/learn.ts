@@ -56,9 +56,14 @@ export const glossary: GlossaryTerm[] = [
     id: "wim",
     term: "Workload identity management (WIM)",
     definition:
-      "Issuing, attesting, and authorizing identities for running software so it can reach other services without a stored secret. It changes how a workload authenticates. NHI governance decides who owns it.",
+      "Issuing, attesting, and authorizing identities for running software so it can reach other services without a stored secret. Workload identity and access management (WIAM) is related market language for the identity and access-policy job. NHI governance decides who owns the identity.",
     categoryId: "wim",
-    relatedTermIds: ["workload-identity", "federation", "workload-attestation", "nhi"],
+    relatedTermIds: [
+      "workload-identity",
+      "federation",
+      "workload-attestation",
+      "nhi",
+    ],
   },
   {
     id: "workload-attestation",
@@ -197,6 +202,38 @@ export const glossary: GlossaryTerm[] = [
     relatedTermIds: ["dynamic-secret", "secret"],
   },
   {
+    id: "revoke",
+    term: "Revoke",
+    definition:
+      "Invalidate a credential so it no longer authenticates. Revoking ends the exposure right away and does not create a replacement, so anything still using the credential breaks.",
+    categoryId: "secrets-detection",
+    relatedTermIds: ["secret", "rotate", "remediation"],
+  },
+  {
+    id: "rotate",
+    term: "Rotate",
+    definition:
+      "Replace a credential with a new one, move everything that used the old one over, then revoke the old one. It is revoking without the outage. Teams also rotate on a schedule when nothing has leaked.",
+    categoryId: "secrets-management",
+    relatedTermIds: ["secret", "revoke", "remediation"],
+  },
+  {
+    id: "remediation",
+    term: "Remediation (secrets)",
+    definition:
+      "The set of actions that close an exposure: revoke or rotate, remove the credential from code and history, check logs for use, fix why it leaked and close the ticket. A tool that supports remediation may do these steps or may only open a ticket and show instructions.",
+    categoryId: "secrets-detection",
+    relatedTermIds: ["revoke", "rotate", "short-lived-access"],
+  },
+  {
+    id: "short-lived-access",
+    term: "Short-lived access",
+    definition:
+      "A credential issued when a workload asks for it and expired automatically, so there is no standing secret to leak. It can come from native federation, dynamic secrets or a broker. It is an optional step after remediation, only for systems that support it, and something upstream may still hold a long-lived credential.",
+    categoryId: "wim",
+    relatedTermIds: ["dynamic-secret", "federation", "remediation"],
+  },
+  {
     id: "standing",
     term: "Standing privilege",
     definition:
@@ -292,6 +329,205 @@ export const glossary: GlossaryTerm[] = [
     categoryId: "agent-identity",
     relatedTermIds: ["nhi", "mcp"],
   },
+  {
+    "id": "secretless-authentication",
+    "term": "Secretless authentication",
+    "definition": "Authentication without a persistent shared secret at a specified access hop. The workload may still receive a temporary credential, and a broker may retain an upstream secret.",
+    "categoryId": "wim",
+    "relatedTermIds": [
+      "secret",
+      "wim",
+      "federation"
+    ]
+  },
+  {
+    "id": "standing-credential",
+    "term": "Standing credential",
+    "definition": "Credential material that remains available or valid between uses. Reducing its lifetime and copies differs from removing a persistent privilege grant.",
+    "categoryId": "secrets-management",
+    "relatedTermIds": [
+      "secret",
+      "standing",
+      "dynamic-secret"
+    ]
+  },
+  {
+    "id": "credential-lease",
+    "term": "Credential lease and time to live (TTL)",
+    "definition": "A time-bounded credential or authorization grant. Verify target-side expiry, renewal, revocation and whether already-open sessions survive.",
+    "categoryId": "secrets-management",
+    "relatedTermIds": [
+      "dynamic-secret",
+      "jit",
+      "standing-credential"
+    ]
+  },
+  {
+    "id": "credential-rotation",
+    "term": "Credential rotation",
+    "definition": "Replacing credential material at the issuing system and moving consumers to the replacement. Updating a vault copy alone does not prove the old value is invalid.",
+    "categoryId": "secrets-management",
+    "relatedTermIds": [
+      "credential-revocation",
+      "vault"
+    ]
+  },
+  {
+    "id": "credential-revocation",
+    "term": "Credential revocation",
+    "definition": "Invalidating a credential or grant at its issuer or enforcing resource. Disabling future issuance and waiting for expiry are not necessarily immediate revocation.",
+    "categoryId": "secrets-management",
+    "relatedTermIds": [
+      "credential-rotation",
+      "credential-lease"
+    ]
+  },
+  {
+    "id": "provider-verification",
+    "term": "Active provider verification",
+    "definition": "Checking with the credential's issuer whether a detected credential is accepted. An unsupported or failed verification attempt does not establish invalidity.",
+    "categoryId": "secrets-detection",
+    "relatedTermIds": [
+      "secret",
+      "credential-revocation",
+      "runtime-credential-observability"
+    ]
+  },
+  {
+    "id": "runtime-credential-observability",
+    "term": "Runtime credential observability",
+    "definition": "Evidence that a workload loads or uses credential material in an observed runtime. Non-observation is not proof that a credential is invalid or unused everywhere.",
+    "categoryId": "nhi",
+    "relatedTermIds": [
+      "nhi",
+      "provider-verification",
+      "identity-lineage"
+    ]
+  },
+  {
+    "id": "identity-lineage",
+    "term": "Identity lineage",
+    "definition": "Relationships among an identity, its accountable owner, credentials, permissions, workloads and target resources. Distinguish observed and inferred edges.",
+    "categoryId": "nhi",
+    "relatedTermIds": [
+      "identity",
+      "entitlement",
+      "runtime-credential-observability"
+    ]
+  },
+  {
+    "id": "credential-broker",
+    "term": "Credential broker",
+    "definition": "A service that obtains credentials on behalf of an authorized workload or agent and delivers or injects them for access. Examine upstream credentials and bypass paths.",
+    "categoryId": "wim",
+    "relatedTermIds": [
+      "dynamic-secret",
+      "federation",
+      "wim"
+    ]
+  },
+  {
+    "id": "zsp",
+    "term": "Zero standing privilege (ZSP)",
+    "definition": "An objective of minimizing permanently granted privileges by granting only justified access for the required duration. A short-lived token alone does not prove persistent permissions are absent.",
+    "categoryId": "pam",
+    "relatedTermIds": [
+      "standing",
+      "jit",
+      "entitlement"
+    ]
+  },
+  {
+    "id": "spiffe",
+    "term": "Secure Production Identity Framework for Everyone (SPIFFE)",
+    "definition": "Open specifications for securely identifying workloads and issuing short-lived verifiable identity documents across environments.",
+    "categoryId": "wim",
+    "relatedTermIds": [
+      "svid",
+      "workload-attestation",
+      "federation"
+    ],
+    "sourceId": "src-wim-spiffe-overview"
+  },
+  {
+    "id": "svid",
+    "term": "SPIFFE Verifiable Identity Document (SVID)",
+    "definition": "Cryptographically verifiable identity material representing a workload's SPIFFE identity, such as an X.509 or JWT SVID.",
+    "categoryId": "wim",
+    "relatedTermIds": [
+      "spiffe",
+      "workload-identity",
+      "workload-attestation"
+    ],
+    "sourceId": "src-wim-spiffe-overview"
+  },
+  {
+    "id": "aidp",
+    "term": "Agent identity provider (AIdP)",
+    "definition": "Emerging vendor market language for registering and authenticating agents, issuing identities or tokens, and governing resource access. It is not a standardized product category.",
+    "categoryId": "agent-identity",
+    "relatedTermIds": [
+      "agent",
+      "obo",
+      "token-exchange"
+    ]
+  },
+  {
+    "id": "obo",
+    "term": "On-behalf-of access (OBO)",
+    "definition": "A service or agent acts for an authenticated user under authorized delegation. The resource must enforce the resulting identity and scope; verify whether the actor remains distinguishable.",
+    "categoryId": "agent-identity",
+    "relatedTermIds": [
+      "agent",
+      "token-exchange",
+      "a2a-delegation"
+    ],
+    "sourceId": "src-rfc8693-token-exchange"
+  },
+  {
+    "id": "a2a-delegation",
+    "term": "Agent-to-agent delegation",
+    "definition": "One agent delegates an operation to another. Preserve authorization and accountability across the handoff; do not infer implementation of a particular A2A protocol.",
+    "categoryId": "agent-identity",
+    "relatedTermIds": [
+      "agent",
+      "obo",
+      "token-exchange"
+    ]
+  },
+  {
+    "id": "token-exchange",
+    "term": "OAuth token exchange",
+    "definition": "A standardized flow for requesting a security token using existing token evidence, with support for delegation and impersonation. Resource, audience and scope constrain what is requested.",
+    "categoryId": "agent-identity",
+    "relatedTermIds": [
+      "obo",
+      "federation",
+      "credential-lease"
+    ],
+    "sourceId": "src-rfc8693-token-exchange"
+  },
+  {
+    "id": "pdp",
+    "term": "Policy decision point (PDP)",
+    "definition": "The component that evaluates policy and returns an authorization decision; the enforcement point must actually apply that decision.",
+    "categoryId": "identity-orchestration",
+    "relatedTermIds": [
+      "pep",
+      "entitlement"
+    ]
+  },
+  {
+    "id": "pep",
+    "term": "Policy enforcement point (PEP)",
+    "definition": "The component that enforces the authorization decision at the relevant resource or request path. Direct routes outside that point require separate controls.",
+    "categoryId": "identity-orchestration",
+    "relatedTermIds": [
+      "pdp",
+      "mcp",
+      "agent"
+    ]
+  },
 ];
 
 export const distinctions: Distinction[] = [
@@ -338,6 +574,29 @@ export const distinctions: Distinction[] = [
     ],
   },
   {
+    id: "revoke-rotate-remediate",
+    title: "Revoke, rotate, remediate, replace",
+    lede: "These get used as if they mean the same thing. They do not. In a call, ask which one the tool actually does.",
+    rows: [
+      {
+        label: "Revoke",
+        body: "Make the credential stop working. The exposure ends right away, and anything still using it breaks.",
+      },
+      {
+        label: "Rotate",
+        body: "Issue a new credential, move every user of the old one over, then revoke the old one. It is revoking without the outage. Teams also rotate on a schedule when nothing leaked.",
+      },
+      {
+        label: "Remediate",
+        body: "The whole fix after a leak: revoke or rotate, remove it from code and history, check logs for use, fix why it leaked and close the ticket. Some tools do these steps. Many only guide a person through them.",
+      },
+      {
+        label: "Replace (optional)",
+        body: "Stop holding a standing secret for that workload. It gets short-lived access when it asks, through native federation, dynamic secrets or a broker. This only works for systems that support it, and something upstream may still hold a long-lived credential.",
+      },
+    ],
+  },
+  {
     id: "identity-posture-detection-entitlement",
     title: "Identity posture and detection, CIEM, and IGA",
     lede: "Four identity jobs that get sold under one word: risk. This map groups posture (ISPM) and detection (ITDR) in one category because the same vendors sell both, but they still answer different questions. Ask which one the buyer is asking before you name a vendor.",
@@ -379,9 +638,174 @@ export const distinctions: Distinction[] = [
       },
     ],
   },
+  {
+    id: "agent-posture-vs-enforcement",
+    title: "Posture and enforcement for AI agents",
+    lede: "Two clocks run at once. Posture work finds what is exposed and moves through scan, finding, ticket and fix over hours or days. An agent's action completes in seconds, so only a control in the action's path can stop it. SACR frames this as control moving to the endpoint and browser; treat that as one analyst's lens. Ask which clock the buyer is trying to fix.",
+    rows: [
+      {
+        label: "Posture",
+        body: "What is exposed, and to whom? Inventory, cloud and data posture, and findings ranked for a fix. It feeds the controls with context. It does not stop an action already in progress.",
+      },
+      {
+        label: "Enforcement",
+        body: "What is this action allowed to do right now? A decision at the tool call, MCP server, browser, API or upload, then allow, redact or block. It needs posture data to know what matters.",
+      },
+      {
+        label: "What to ask a vendor",
+        body: "How many unsafe actions did the control stop, and which flows were redacted, in a pilot like ours? Alerts raised are not the same evidence. Which of those controls ship today, and which are roadmap or demo only?",
+      },
+    ],
+  },
 ];
 
 export const scenarios: Scenario[] = [
+  {
+    id: "credential-lifecycle",
+    title: "The lifecycle of a credential",
+    summary:
+      "Every machine credential moves through the same stages whether or not it ever leaks: create and distribute, inventory, assign an owner, rotate, expire, then revoke and retire. The stages follow the OWASP Secrets Management Cheat Sheet, with inventory from CIS Controls Safeguard 5.5 and ownership and decommissioning from the OWASP Non-Human Identities Top 10. If a credential leaks at any stage, switch to the exposed-secret walkthrough.",
+    steps: [
+      {
+        id: "create",
+        title: "Create and distribute",
+        narrative:
+          "The credential is generated with enough randomness, scoped to the least privilege it needs and delivered over a safe channel, usually from a vault or the platform rather than a config file.",
+        categoryId: "pam",
+        capabilityId: "cap-credential-custody",
+        handoff:
+          "A credential nobody can find later cannot be rotated or retired. It needs to be in an inventory.",
+      },
+      {
+        id: "inventory",
+        title: "Inventory",
+        narrative:
+          "Each credential is tied to the identity that uses it and where it lives. The inventory records at least an owner, a review date and a purpose, and a review at least quarterly shows which ones are still in use.",
+        categoryId: "nhi",
+        capabilityId: "cap-nhi-inventory",
+        handoff:
+          "An inventory entry with no owner is still a risk. Someone has to answer for it.",
+      },
+      {
+        id: "owner",
+        title: "Assign an owner",
+        narrative:
+          "Every non-human identity has a named owner and a reason to exist. When the owner leaves, ownership moves to someone else, and periodic recertification confirms it is still needed.",
+        categoryId: "nhi",
+        capabilityId: "cap-nhi-ownership",
+        handoff:
+          "The owner decides how often the credential rotates and when it should be retired.",
+      },
+      {
+        id: "rotate",
+        title: "Rotate",
+        narrative:
+          "The credential is replaced on a schedule or on demand: a new one is issued, its users move over and the old one is revoked. Automating this for machine credentials is what keeps it from being skipped.",
+        categoryId: "secrets-management",
+        capabilityId: "cap-secret-rotation",
+        handoff:
+          "The shorter a credential lives, the less rotation matters. Where the target supports it, let it expire.",
+      },
+      {
+        id: "expire",
+        title: "Expire",
+        narrative:
+          "Where supported, the credential carries a time limit or lease and stops working on its own. Short-lived access is the far end of this: issued on request and gone in minutes or hours.",
+        categoryId: "secrets-management",
+        capabilityId: "cap-dynamic-secrets",
+        handoff:
+          "A time limit in the vault does not always end access at the target. Check that the target enforces it too.",
+      },
+      {
+        id: "retire",
+        title: "Revoke and retire",
+        narrative:
+          "When the workload is decommissioned or the credential is no longer needed, it is revoked and the identity is retired, not just left unused.",
+        categoryId: "nhi",
+        capabilityId: "cap-nhi-lifecycle",
+        handoff:
+          "If the credential leaked at any point, the exposed-secret walkthrough covers find, verify, assign an owner and remediate.",
+      },
+    ],
+  },
+  {
+    id: "exposed-secret",
+    title: "The lifecycle of an exposed secret",
+    summary:
+      "This is the incident path, separate from the everyday credential lifecycle. Every exposed credential moves through the same steps: find, verify, assign an owner and remediate. Replacing it with short-lived access is an optional step after that, and only for systems that support it. Each step lists the products with sourced claims for it, so the steps stay neutral and the differences come from evidence.",
+    steps: [
+      {
+        id: "find",
+        title: "Find the credential",
+        narrative:
+          "A scanner finds credential material where it should not be: code, history, tickets, chat, images or build logs. Coverage depends on which sources the tool connects to and which credential types it recognizes.",
+        categoryId: "secrets-detection",
+        capabilityId: "cap-secret-discovery",
+        handoff:
+          "A match is not proof of risk. Someone has to check whether the credential still works.",
+      },
+      {
+        id: "verify",
+        title: "Check whether it still works",
+        narrative:
+          "Validity checking asks the issuer whether the credential authenticates. A live credential is urgent. A dead one may only need cleanup.",
+        categoryId: "secrets-detection",
+        capabilityId: "cap-secret-verification",
+        handoff:
+          "A live credential needs an owner before anyone can safely change it.",
+      },
+      {
+        id: "owner",
+        title: "Assign an owner",
+        narrative:
+          "The credential belongs to an identity: a service account, CI job or app registration. Someone has to own it and know what depends on it, or revoking it can break production.",
+        categoryId: "nhi",
+        capabilityId: "cap-nhi-ownership",
+        handoff:
+          "The owner decides how to remediate: revoke now, or rotate so nothing breaks.",
+      },
+      {
+        id: "remediate",
+        title: "Remediate: guide, revoke or rotate",
+        narrative:
+          "Remediation closes the exposure: revoke or rotate the credential, remove it from code and history, check logs for use and fix why it leaked. Tools differ in method. Some guide a person through the fix, some revoke the credential, and some rotate it end to end.",
+        categoryId: "secrets-detection",
+        capabilityId: "cap-secret-remediation",
+        handoff:
+          "Remediation is required. Replacing the credential with short-lived access is optional and only works where the target supports it.",
+      },
+      {
+        id: "replace-federation",
+        title: "Optional: replace with native federation",
+        narrative:
+          "Where the platform supports it, the workload proves its identity and gets a short-lived token, such as a cloud role or workload identity, with no stored secret for that hop.",
+        categoryId: "wim",
+        capabilityId: "cap-workload-federation",
+        handoff:
+          "Federation only reaches targets that accept it. Many SaaS APIs and databases still need a credential.",
+      },
+      {
+        id: "replace-dynamic",
+        title: "Optional: replace with dynamic secrets",
+        narrative:
+          "A secrets manager creates a credential when the workload asks and revokes it when the lease ends. It still holds a long-lived administrative credential for the target to do that.",
+        categoryId: "secrets-management",
+        capabilityId: "cap-dynamic-secrets",
+        handoff:
+          "Ask what long-lived credential the manager holds upstream and who can read it.",
+      },
+      {
+        id: "replace-broker",
+        title: "Optional: replace through a credential broker",
+        narrative:
+          "Where a target only accepts a key or password, a broker issues or injects a scoped credential at call time so the workload never stores it. Coverage is a list of supported targets, not every system.",
+        categoryId: "wim",
+        capabilityId: "cap-wim-credential-brokering",
+        handoff:
+          "Check which targets are supported, where the broker runs and what credential it keeps upstream. Anything not covered goes back to remediation.",
+      },
+    ],
+  },
   {
     id: "live-key",
     title: "A live key, then an agent",

@@ -3,7 +3,7 @@ id: "dlp"
 type: "category"
 name: "Data loss prevention"
 layer: "core"
-vendors: 29
+vendors: 34
 ---
 
 # Data loss prevention
@@ -38,6 +38,7 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 - Anzenna: Anzenna helps security teams control what employees send to AI tools and investigate unusual data movement when someone leaves the company.
 - Nightfall: Nightfall markets sensitive-data discovery and classification alongside data exfiltration prevention across SaaS, endpoints, email, and AI workflows. Vendor-reported positioning reviewed 2026-10-13; scope and effectiveness are not independently tested. DSPM is an adjacent discovery use case, not an assertion of full DSPM parity.
+- Cyberhaven: Cyberhaven describes endpoint DLP that combines content inspection with data lineage. Its AI Security offering tracks coding-agent tool calls and data access and can apply policy when agents handle sensitive files.
 - Forcepoint: DLP incumbent named beside email and web controls. The channel on the order form is the product. No policy is checked.
 - Code42: Endpoint data-movement candidate, often discussed as insider risk. Not assumed to be email DLP or DSPM.
 - Strac: SaaS DLP candidate. No app coverage or block is checked.
@@ -55,7 +56,6 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - BigID
 - Imperva
 - DTEX Systems
-- Cyberhaven
 - Spin.AI
 - Teleskope
 - Concentric AI
@@ -64,10 +64,15 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Virtru
 - PKWARE
 - Menlo Security
+- Legion Security
 - Ent
 - Harmonic Security
 - Material Security
 - Sublime Security
+- Cato Networks
+- LayerX
+- MagicMirror Security
+- 1stProtect.ai
 
 ## What buyers do instead
 

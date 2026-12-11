@@ -28,7 +28,7 @@ Run a people-risk program and its cases, often with HR and legal.
 
 ## Pains
 
-- Insider incidents are costly and take months to contain — sourced ([Ponemon Institute](https://ponemon.dtexsystems.com))
+- Insider incidents are costly and take over two months to contain — sourced ([Ponemon Institute](https://ponemon.dtex.ai/))
 - Privacy and HR limits on monitoring — hypothesis
 - Cases cut across HR, legal, and security — hypothesis
 

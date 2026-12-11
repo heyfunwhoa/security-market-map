@@ -25,6 +25,9 @@ Ship AI gateways, models, and agents; often not the owner of the security bar.
 - AI agent identity and runtime authorization (`agent-identity`)
 - NHI and workload identity (`nhi`)
 - AI governance (`ai-governance`)
+- Foundation model APIs (`foundation-model-apis`)
+- Cloud model platforms (`cloud-model-platforms`)
+- Inference platforms (`inference-platforms`)
 - Agentic runtime enforcement (`agentic-runtime`)
 - Agent observability (`agent-observability`)
 - Model and infrastructure security (`model-security`)
@@ -48,6 +51,7 @@ Ship AI gateways, models, and agents; often not the owner of the security bar.
 ## Buying triggers
 
 - Teams start deploying AI agents or MCP servers with access to internal systems. — hypothesis
+- A data platform migration or AI program needs internal data opened up quickly. — hypothesis
 
 ## Not a fit when
 

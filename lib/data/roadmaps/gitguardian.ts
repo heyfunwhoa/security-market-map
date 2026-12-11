@@ -12,7 +12,7 @@
  */
 import type { RoadmapItem, VendorRoadmap } from "@/lib/vendor-roadmaps";
 
-const atlasHandoff = { label: "Track in Secret Scanning Atlas", href: "https://detector-coverage-atlas.vercel.app/gitguardian" };
+const atlasHandoff = { label: "Track in Secret Scanning Atlas", href: "https://secrets.kristenaing.com/gitguardian" };
 
 export const gitguardianRoadmap: VendorRoadmap = {
   vendorId: "gitguardian",

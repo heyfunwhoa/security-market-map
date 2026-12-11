@@ -73,7 +73,7 @@ export default async function LearnPage({
             >
               <h3 className="text-xl">{term.term}</h3>
               <p className="mt-2 text-sm leading-6">{term.definition}</p>
-              {term.sourceId && <a className="mt-2 inline-block text-sm text-primary underline underline-offset-4" href={sourceById(term.sourceId)?.canonicalUrl}>
+              {term.sourceId && <a data-atlas-citation className="mt-2 inline-block text-sm text-primary underline underline-offset-4" href={sourceById(term.sourceId)?.canonicalUrl}>
                 {sourceById(term.sourceId)?.title}
               </a>}
             </article>

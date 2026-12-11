@@ -3,7 +3,7 @@ id: "aspm"
 type: "category"
 name: "Application security posture"
 layer: "core"
-vendors: 11
+vendors: 19
 ---
 
 # Application security posture
@@ -39,12 +39,16 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-- Cycode: Application security platform often shortlisted for secrets detection and ASPM. Scanner behavior is unverified in this seed.
+- Cycode: AppSec platform combining application security testing, software supply-chain security and ASPM, now branded an Agentic Development Security Platform. ADLC Security (GA May 2026) discovers shadow AI, coding assistants and MCP servers, governs them with an AI bill of materials, and blocks secrets leaking into prompts; it now reaches developer workstations (package-install blocking, early access) and citizen developers (private preview). Maestro coordinates security agents to fix findings. Also known for secrets detection.
 - ArmorCode: Appears on both application-testing and cloud-vulnerability graphics as a correlation layer. Not assumed to be the scanner.
-- Jit: Named on the supply-chain and product-security shortlist. Not a corporate VM scanner.
+- Jit: Developer-first AppSec bundle (SAST, SCA, IaC, secrets, containers, SBOM) that later moved toward an AI context graph. Acquired by Torq in May 2026, which is folding the context graph into its AI SOC platform. Not a corporate VM scanner.
 - Apiiro: Application-security posture vendor. Correlation is not the same as scanning.
 - OX Security: Supply-chain and ASPM candidate. Unverified.
-- Legit Security: Software supply-chain and ASPM vendor. Capabilities unverified.
+- Legit Security: Agentic AppSec and ASPM platform that maps applications, pipelines and code ownership and uses AI agents to prepare fixes. VibeGuard runs on developer endpoints to discover coding agents and block dangerous commands, MCP servers and skills. Founded in 2020 by Roni Fuchs, Liav Caspi and Lior Barak; a backer of the Opengrep fork.
+- Nullify: AI product security platform that triages, prioritizes and helps fix vulnerabilities across the lifecycle, modeled on security engineer workflows.
+- Mobb: Auto-remediation that turns scanner findings into code fixes committed to the repository.
+- Whitespots: Self-hosted application security platform that runs SAST, DAST, SCA, IaC and custom scanners in one workflow.
+- Wabbi: Orchestration platform that applies application security policy and release gates across the development lifecycle.
 
 ## Vendors (adjacent)
 
@@ -53,6 +57,10 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Checkmarx
 - Silk Security
 - Brinqa
+- Depthfirst
+- Cytix
+- Qodo
+- BoostSecurity
 
 ## What buyers do instead
 

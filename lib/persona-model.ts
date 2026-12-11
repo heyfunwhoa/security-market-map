@@ -1,16 +1,20 @@
 import { catalog, type Catalog } from "./catalog";
 import { companySizeBands } from "./data/company-segments";
+import { cisaSectors, industries, naicsSectors } from "./data/industries";
 import { acronymGlossary, seniorityLevels, titleForms, titleRules } from "./data/titles";
 import { seats } from "./persona-graph";
 import type { SeniorityLevel } from "./schema";
 import { seatsByFunction, typicalTitles } from "./title-match";
+import { frameworksForSeat } from "./compliance-frameworks";
+import { complianceFrameworks, csfCategories } from "./data/compliance-frameworks";
+import { seatCrosswalk } from "./data/role-crosswalk";
 
 /**
  * One JSON-able snapshot of the persona model, for other projects (Account Signal Engine, GTM tools,
  * ICP scoring) to consume without importing the whole catalog. Served at /api/persona-model.
  * Bump PERSONA_MODEL_VERSION when a field is renamed or removed.
  */
-export const PERSONA_MODEL_VERSION = "1.2.0";
+export const PERSONA_MODEL_VERSION = "1.5.0";
 
 const LEVELS: SeniorityLevel[] = ["ic", "senior-ic", "manager", "director", "vp", "c-level"];
 
@@ -35,10 +39,42 @@ export function personaModel(source: Catalog = catalog) {
         titleForm: titleForms[seat.id],
         typicalTitles: typicalTitles(seat.id),
         profile: seat.profile,
+        // 1.3.0: NICE work roles and SOC occupations (editorial mapping) and the frameworks this seat carries.
+        crosswalk: seatCrosswalk[seat.id] ?? { nice: [], soc: [] },
+        frameworks: frameworksForSeat(seat.id).map(({ framework, role, sourced }) => ({
+          frameworkId: framework.id,
+          role,
+          evidence: sourced ? "sourced" : "hypothesis",
+        })),
       };
     }),
     useCaseSeats: source.useCaseSeats,
+    // 1.3.0: compliance framework registry summary (no source excerpts).
+    complianceFrameworks: complianceFrameworks.map((framework) => ({
+      id: framework.id,
+      name: framework.name,
+      shortName: framework.shortName,
+      kind: framework.kind,
+      obligation: framework.obligation,
+      jurisdiction: framework.jurisdiction,
+      csfCategoryIds: framework.csfCategoryIds,
+      categoryIds: framework.categoryIds,
+      sourceIds: framework.sourceIds,
+    })),
+    csfCategories,
     segmentOverlays: source.segmentOverlays,
+    // 1.4.0: industry reference layer (NAICS 2022 + CISA sectors, editorial grouping).
+    industries: industries.map((industry) => ({
+      id: industry.id,
+      name: industry.name,
+      naicsCodes: industry.naicsCodes,
+      cisaSectorIds: industry.cisaSectorIds,
+      segmentIds: industry.segmentIds,
+      // 1.5.0: frameworks that apply across the industry when a condition holds.
+      frameworkLinks: industry.frameworkLinks ?? [],
+    })),
+    naicsSectors,
+    cisaSectors,
     acronymGlossary,
     titleRules,
     sourceIds: [...new Set(seats(source).flatMap((seat) => [

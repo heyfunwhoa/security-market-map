@@ -19,6 +19,7 @@ export const sourceTypeSchema = z.enum([
 export const verificationStatusSchema = z.enum([
   "verified",
   "vendor_published",
+  "analyst_published",
   "needs_review",
   "conflicting",
   "superseded",
@@ -80,12 +81,13 @@ export const categoryGroupSchema = z.enum([
   "offensive",
   "platform",
   "observability",
+  "ai-models",
 ]);
 /**
  * Market family a domain belongs to. Cybersecurity is the original and default family. Other
  * families hold technology markets outside security; each one is added by a reviewed pilot (KRU-398).
  */
-export const domainFamilySchema = z.enum(["cybersecurity", "observability-reliability"]);
+export const domainFamilySchema = z.enum(["cybersecurity", "observability-reliability", "ai-models-inference"]);
 export const domainDepthSchema = z.enum(["evidenced", "mapped"]);
 export const eventKindSchema = z.enum([
   "acquisition",
@@ -141,6 +143,14 @@ export const domainSchema = z.object({
   neighborIds: z.array(z.string()),
 });
 
+export const vendorFactLabelSchema = z.enum(["Headquarters", "Founded", "Ownership", "Funding"]);
+export const vendorFactSchema = z.object({
+  label: vendorFactLabelSchema,
+  value: z.string().min(1),
+  sourceId: z.string().min(1),
+});
+export type VendorFact = z.infer<typeof vendorFactSchema>;
+
 export const vendorSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
@@ -154,6 +164,8 @@ export const vendorSchema = z.object({
   identityScopes: z.array(identityScopeSchema),
   verificationStatus: z.literal("research_candidate"),
   openQuestions: z.array(z.string().min(1)).min(1),
+  /** Short company facts for the profile's at-a-glance panel. Each cites a source; the source type says how strong it is. */
+  facts: z.array(vendorFactSchema).optional(),
 });
 
 export const eventSchema = z.object({
@@ -517,6 +529,33 @@ export const pricingSignalSchema = z.object({
   sourceId: z.string().min(1),
   caveats: z.string().min(1),
 });
+
+export const marketplaceSchema = z.enum(["aws", "azure", "gcp"]);
+/**
+ * Where a buyer can procure a product through a cloud marketplace.
+ * listed: a listing for this product, published by the vendor or its parent.
+ * vendor_listed: the vendor has a listing, but it names a different or broader product.
+ * not_found: no matching listing in the marketplace's own search on checkedAt. Not proof it can't be bought there.
+ * first_party: the product belongs to that cloud provider, so a marketplace listing doesn't apply.
+ */
+export const marketplaceListingStatusSchema = z.enum(["listed", "vendor_listed", "not_found", "first_party"]);
+export const marketplaceListingSchema = z
+  .object({
+    id: z.string().min(1),
+    productId: z.string().min(1),
+    marketplace: marketplaceSchema,
+    status: marketplaceListingStatusSchema,
+    listingTitle: z.string().min(1).nullable(),
+    /** Canonical listing page, without tracking parameters. Required when listed or vendor_listed. */
+    listingUrl: z.string().url().nullable(),
+    checkedAt: isoDate,
+    note: z.string().min(1).nullable(),
+  })
+  .refine(
+    (row) => (row.status === "listed" || row.status === "vendor_listed") === (row.listingUrl !== null && row.listingTitle !== null),
+    { message: "listingUrl and listingTitle are required exactly when a listing exists" },
+  );
+export type MarketplaceListing = z.infer<typeof marketplaceListingSchema>;
 
 export const glossaryTermSchema = z.object({
   id: z.string().min(1),

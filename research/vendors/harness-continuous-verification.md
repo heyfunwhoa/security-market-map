@@ -1,0 +1,13 @@
+# Harness Continuous Delivery: deployment verification
+
+**Buyer question.** A new checkout version is serving a small share of traffic. Should the release engineer expand the rollout, pause for review, or restore the previous version?
+
+**Where it fits.** Harness is the vendor. Deployment verification is part of its Continuous Delivery offering. The Atlas already tracks Harness Application Security Testing under the same vendor. The release decision uses different inputs and belongs to the delivery or platform team. [Existing Harness vendor record](https://security-market-map.vercel.app/vendors/harness) · [Continuous Delivery verification](https://www.harness.io/products/continuous-delivery/ai-assisted-deployment-verification)
+
+**How it works.** The team connects a source of service-health data to a deployment pipeline. In Harness's Kubernetes example, a Verify step reads Prometheus metrics and compares the new version with the stable one over a configured window. Harness describes comparing logs and metrics against a baseline and supporting notification, manual review or automatic rollback. A meaningful health signal and a configured response are prerequisites for acting on the result. [Harness tutorial, adding a Continuous Verification step](https://www.harness.io/blog/verifying-your-kubernetes-deployments-made-easy) · [Verification and rollback options](https://www.harness.io/products/continuous-delivery/ai-assisted-deployment-verification)
+
+**When it overlaps.** Harness and Hud can inform the same rollout decision. Harness starts with health signals available to the pipeline. Hud documents a sensor that compares the changed functions with earlier versions and can notify the delivery pipeline when it recommends a rollback. Ask which system supplies the evidence and which has permission to reverse the release. [Hud deployment monitoring](https://docs.hud.io/docs/what-you-can-do-with-hud) · [Harness deployment verification](https://www.harness.io/products/continuous-delivery/ai-assisted-deployment-verification)
+
+**Pilot question.** In staging, introduce a delay affecting only coupon orders. Check whether the chosen metric notices the affected cohort, how much traffic is needed, and what the pipeline does when the signal is missing. Record the reason for the decision separately from whether rollback succeeds.
+
+**Evidence.** Primary Harness product page (publication date unknown) and vendor tutorial (published 2023-06-02, updated 2026-11-16), observed and last checked 2026-12-06. Buyer-specific signal quality, entitlement and rollback success remain open. [Research status and related profiles](../../docs/market-research/competitive-intelligence-playbook.md#production-reliability-profiles)

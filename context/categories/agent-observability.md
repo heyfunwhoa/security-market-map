@@ -3,7 +3,7 @@ id: "agent-observability"
 type: "category"
 name: "Agent observability"
 layer: "core"
-vendors: 2
+vendors: 10
 ---
 
 # Agent observability
@@ -27,12 +27,19 @@ A record of what agents were asked, what they did and what changed, for investig
 
 ## Vendors (primary)
 
-_None recorded._
+- Arize AI: Agent observability and evaluation: traces of what an agent did, span, trace and session evals, and prompt testing before release. Phoenix is the open-source edition; Arize AX is the managed platform. Built on OpenInference and OpenTelemetry.
+- Braintrust: Observability and evals for AI agents: inspects every prompt, response and tool call in production, searches app logs, scores outputs with LLMs, code or humans, and turns trace patterns into evals that test a fix before release.
+- HoneyHive: Agent observability and evaluation: replays each run step by step (tool calls, prompts and decisions), follows long-running and multi-agent trajectories, scores live traffic and alerts by email or webhook when a score breaks a threshold.
+- Weights & Biases: AI developer platform. W&B Weave gives observability for production agents (sessions, turns, tools and sub-agents traced as first-class objects), monitoring signals with Slack and webhook alerts, an evaluation framework and Weave Guardrails scorers. Owned by CoreWeave since 5 May 2025.
+- Fiddler AI: Describes itself as a control plane for enterprise AI agents: monitoring and evals, inline guardrails on the agent's request and response path (PII, PHI and secrets redaction), an inventory of connected agents and a record of each enforcement decision. CrowdStrike announced its intent to acquire Fiddler on 3 Nov 2026.
 
 ## Vendors (adjacent)
 
 - Origin
 - Asymptote Labs
+- Mint Security
+- Certiv
+- Harba (harba.ai)
 
 ## What buyers do instead
 

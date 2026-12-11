@@ -3,7 +3,7 @@ id: "ai-data-security"
 type: "category"
 name: "AI data security"
 layer: "core"
-vendors: 11
+vendors: 21
 ---
 
 # AI data security
@@ -27,6 +27,7 @@ Sensitive data entering a prompt, retrieved by an agent, or leaving through a to
 ## Vendors (primary)
 
 - Harmonic Security: AI data protection company: an endpoint agent reads AI tool interactions on employee devices and coaches users away from sharing sensitive data, and an MCP gateway controls what agents can share and do through tool calls. Deploys through Intune, Jamf or Kandji.
+- Opsin: Finds and governs data oversharing and exposure risk from enterprise AI assistants and agents.
 
 ## Vendors (adjacent)
 
@@ -34,12 +35,21 @@ Sensitive data entering a prompt, retrieved by an agent, or leaving through a to
 - Nightfall
 - Metomic
 - Cyera
+- Cyberhaven
 - Teleskope
 - Concentric AI
 - Sentra
 - Bold Security
 - WitnessAI
 - Ciphero
+- Ovalix
+- MagicMirror Security
+- Agen.co
+- Akto
+- Aurascape
+- Aona AI
+- Pangea
+- Fiddler AI
 
 ## What buyers do instead
 

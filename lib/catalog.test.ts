@@ -28,6 +28,47 @@ describe("catalog integrity", () => {
     expect(catalogProblems(catalog)).toEqual([]);
   });
 
+  it.each([
+    ["arcjet-agent-runtime", "arcjet", "cap-agent-preexec-control", "cap-secret-verification"],
+    ["cyberhaven", "cyberhaven", "cap-dlp", "cap-agent-preexec-control"],
+    ["microsoft-purview-endpoint-dlp", "microsoft", "cap-dlp", "cap-agent-action-audit"],
+  ])("links %s to endpoint workflows with product-specific evidence", (id, vendorId, documented, unconfirmed) => {
+    const products = catalog.products.filter((product) => product.id === id);
+    expect(products).toHaveLength(1);
+    expect(products[0].vendorId).toBe(vendorId);
+    expect(products[0].useCaseIds).toEqual(expect.arrayContaining([
+      "uc-developer-endpoint", "uc-agentic-endpoint", "uc-sensitive-data",
+    ]));
+    expect(evidenceCell(catalog.claims, id, documented, catalog.asOf).status).toBe("evidenced");
+    expect(evidenceCell(catalog.claims, id, unconfirmed, catalog.asOf).status).toBe("unknown");
+  });
+
+  it("keeps standing-access research scoped to the right products, sources and categories", () => {
+    const isi = catalog.products.find((product) => product.id === "akeyless-isi");
+    expect(isi?.vendorId).toBe("akeyless");
+    expect(isi?.primaryCategoryIds).toContain("nhi");
+    expect(catalog.products.filter((product) => product.id === "akeyless-github-scanner")).toHaveLength(1);
+    expect(catalog.events.find((event) => event.id === "evt-akeyless-isi-ga-20261202")?.sourceId).toBe("src-akeyless-isi-ga-20261202");
+    for (const [product, capability] of [
+      ["akeyless-isi", "cap-nhi-inventory"],
+      ["aembit", "cap-agent-decision"],
+      ["keycard", "cap-agent-decision"],
+      ["defakto-platform", "cap-workload-federation"],
+    ]) {
+      expect(evidenceCell(catalog.claims, product, capability, catalog.asOf).status).toBe("evidenced");
+    }
+    expect(evidenceCell(catalog.claims, "akeyless-isi", "cap-secret-verification", catalog.asOf).status).toBe("unknown");
+    expect(evidenceCell(catalog.claims, "akeyless-github-scanner", "cap-secret-verification", catalog.asOf).status).toBe("unknown");
+    expect(evidenceCell(catalog.claims, "akeyless-isi", "cap-dynamic-secrets", catalog.asOf).status).toBe("unknown");
+    const termIds = new Set(catalog.glossary.map((term) => term.id));
+    for (const id of ["secretless-authentication", "provider-verification", "runtime-credential-observability", "zsp", "spiffe", "svid", "aidp", "obo", "token-exchange", "pdp", "pep"]) {
+      const term = catalog.glossary.find((item) => item.id === id);
+      expect(term).toBeDefined();
+      expect(term?.relatedTermIds.every((related) => termIds.has(related))).toBe(true);
+      if (term?.sourceId) expect(catalog.sources.some((source) => source.id === term.sourceId)).toBe(true);
+    }
+  });
+
   it("keeps the workstation shortlist attached to its product providers and scoped evidence", () => {
     const expected = {
       "limacharlie-binlib": "limacharlie",
@@ -73,10 +114,34 @@ describe("catalog integrity", () => {
   it("reserves verified for an independent public standard", () => {
     const verified = catalog.claims.filter((claim) => claim.verificationStatus === "verified");
     expect(verified.map((claim) => claim.id).sort()).toEqual([
+      "claim-cert-lifecycle-nccoe",
+      "claim-crq-open-fair",
+      "claim-fraud-ato-oat008",
+      "claim-mtd-nist-800-124",
+      "claim-nist-800-53-updates-2025",
+      "claim-nist-api-inventory-2026",
+      "claim-nist-api-spec-2026",
+      "claim-nist-fips203-mlkem-2024",
+      "claim-nist-model-weights-2024",
+      "claim-nist-phishing-resistant-aal2-2025",
+      "claim-nist-ssdf-threat-modeling-2024",
+      "claim-nist-syncable-authenticators-2025",
+      "claim-owasp-a02-misconfiguration-2025",
+      "claim-owasp-a03-components-2025",
+      "claim-owasp-a03-supply-chain-2025",
+      "claim-owasp-a06-insecure-design-2025",
+      "claim-owasp-a09-logging-2025",
+      "claim-owasp-aisvs-agent-identity",
       "claim-owasp-aisvs-bounded-actions",
+      "claim-owasp-aisvs-mcp",
+      "claim-owasp-appsec-program-2025",
+      "claim-owasp-asvs5-baseline",
       "claim-owasp-asvs5-secrets",
+      "claim-owasp-llm01-2026",
       "claim-owasp-llm02-2026",
       "claim-owasp-llm03-2026",
+      "claim-owasp-llm04-2026",
+      "claim-owasp-llm05-2026",
       "claim-owasp-nhi",
       "claim-owasp-nhi-top10",
     ]);
@@ -341,7 +406,8 @@ describe("catalog integrity", () => {
     expect(evidenceCell(catalog.claims, "sentinelone-platform", "cap-endpoint-detect", "2026-10-26").status).toBe(
       "unknown",
     );
-    expect(evidenceCell(catalog.claims, "crowdstrike-identity", "cap-itdr", "2026-10-26").status).toBe("unknown");
+    // Dec 2026: filled from CrowdStrike's own ITDR page (claim-crowdstrike-identity-itdr), not from the company name.
+    expect(evidenceCell(catalog.claims, "crowdstrike-identity", "cap-itdr", "2026-10-26").status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "proofpoint", "cap-dlp", "2026-10-26").status).toBe("unknown");
     expect(evidenceCell(catalog.claims, "anzenna-platform", "cap-dlp", "2026-11-27").status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "gitguardian-developer-endpoint", "cap-dev-local-secret-scan", "2026-10-30").status).toBe("evidenced");
@@ -537,7 +603,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.observedAt).toBe("2026-10-26");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
@@ -611,7 +677,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.observedAt).toBe("2026-10-27");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
@@ -706,7 +772,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
       const source = catalog.sources.find((item) => item.id === claim?.sourceId);
@@ -777,7 +843,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
       const source = catalog.sources.find((item) => item.id === claim?.sourceId);
@@ -843,7 +909,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
       const source = catalog.sources.find((item) => item.id === claim?.sourceId);
@@ -884,7 +950,7 @@ describe("catalog integrity", () => {
       expect(claim, id).toBeDefined();
       expect(claim?.subjectType).toBe("category");
       expect(claim?.capabilityId).toBeNull();
-      expect(claim?.verificationStatus).toBe("needs_review");
+      expect(claim?.verificationStatus).toBe(claim?.sourceType === "analyst" ? "analyst_published" : "needs_review");
       expect(claim?.sourceType).toBe("analyst");
       expect(claim?.lastCheckedAt).toBe("2026-10-27");
       const source = catalog.sources.find((item) => item.id === claim?.sourceId);
@@ -1115,8 +1181,10 @@ describe("Cyera Identity and the NHI shortlist", () => {
     expect(evidenceCell(catalog.claims, "entro", "cap-nhi-lifecycle", asOf).status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "clutch", "cap-nhi-inventory", asOf).status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "clutch", "cap-nhi-ownership", asOf).status).toBe("unknown");
-    expect(evidenceCell(catalog.claims, "clutch", "cap-nhi-lifecycle", asOf).status).toBe("unknown");
-    expect(evidenceCell(catalog.claims, "aembit", "cap-workload-federation", asOf).status).toBe("unknown");
+    // Dec 2026: Clutch's lifecycle page states creation through decommissioning (claim-clutch-lifecycle).
+    expect(evidenceCell(catalog.claims, "clutch", "cap-nhi-lifecycle", asOf).status).toBe("evidenced");
+    // Dec 2026: Aembit's Credential Providers docs name AWS, Azure and GCP federation (claim-aembit-cloud-federation).
+    expect(evidenceCell(catalog.claims, "aembit", "cap-workload-federation", asOf).status).toBe("evidenced");
     expect(evidenceCell(catalog.claims, "aembit", "cap-nhi-inventory", asOf).status).toBe("unknown");
     expect(catalog.claims.find((claim) => claim.id === "claim-aembit-secretless")?.capabilityId).toBeNull();
 

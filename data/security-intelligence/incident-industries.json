@@ -524,5 +524,204 @@
     "proposedOn": "2026-11-26",
     "reviewedBy": "Kristen Aing",
     "reviewedOn": "2026-11-28"
+  },
+  {
+    "id": "industry:andromeda-credential-exposure-2026:technology",
+    "incidentId": "incident:andromeda-credential-exposure-2026",
+    "industry": "technology",
+    "rationale": "Andromeda, the organization the notice names, is an AI infrastructure provider.",
+    "basedOnSourceIds": [
+      "source:andromeda-october-incident-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:trigger-dev-env-vars-2026:technology",
+    "incidentId": "incident:trigger-dev-env-vars-2026",
+    "industry": "technology",
+    "rationale": "Trigger.dev, the organization the disclosure names, is a developer platform company.",
+    "basedOnSourceIds": [
+      "source:trigger-dev-status-disclosure-2026",
+      "source:trigger-dev-incident-report-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:near-ai-sglang-rce-2026:technology",
+    "incidentId": "incident:near-ai-sglang-rce-2026",
+    "industry": "technology",
+    "rationale": "NEAR AI, the organization the report names, runs AI cloud and inference services.",
+    "basedOnSourceIds": [
+      "source:near-ai-sglang-incident-report-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:opsshield-cpguard-update-channel-2026:technology",
+    "incidentId": "incident:opsshield-cpguard-update-channel-2026",
+    "industry": "technology",
+    "rationale": "OPSSHIELD, the organization the disclosure names, publishes the cPGuard server software.",
+    "basedOnSourceIds": [
+      "source:opsshield-cpguard-advisory-2026",
+      "source:opsshield-incident-disclosure-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:opencode-console-provider-keys-2026:technology",
+    "incidentId": "incident:opencode-console-provider-keys-2026",
+    "industry": "technology",
+    "rationale": "OpenCode, the organization the statement names, makes an AI coding tool.",
+    "basedOnSourceIds": [
+      "source:opencode-x-breach-statement-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:warp-vendor-agent-logs-2026:technology",
+    "incidentId": "incident:warp-vendor-agent-logs-2026",
+    "industry": "technology",
+    "rationale": "Warp, the organization the statement names, is a software company whose users' agent traces were affected.",
+    "basedOnSourceIds": [
+      "source:warp-ceo-x-statement-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:iris-plaza-cloud-service-2026:retail",
+    "incidentId": "incident:iris-plaza-cloud-service-2026",
+    "industry": "retail",
+    "rationale": "Iris Plaza, the organization the notice names, runs an online store.",
+    "basedOnSourceIds": [
+      "source:iris-plaza-second-notice-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:wellington-it-credit-unions-2026:technology",
+    "incidentId": "incident:wellington-it-credit-unions-2026",
+    "industry": "technology",
+    "rationale": "Wellington IT, the organization the statements name, operates mobile banking apps for credit unions. Industry describes the named organization, not the credit unions.",
+    "basedOnSourceIds": [
+      "source:ireland-dof-credit-union-incident-2026",
+      "source:ireland-dof-wellington-it-statement-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:perplexity-autonomous-ai-credential-hunt-2026:technology",
+    "incidentId": "incident:perplexity-autonomous-ai-credential-hunt-2026",
+    "industry": "technology",
+    "rationale": "Perplexity, the organization the post names, is an AI search company. The two other companies are unnamed.",
+    "basedOnSourceIds": [
+      "source:perplexity-autonomous-ai-attacker-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:credit-mutuel-arkea-2026:financial_services",
+    "incidentId": "incident:credit-mutuel-arkea-2026",
+    "industry": "financial_services",
+    "rationale": "Crédit Mutuel Arkéa, the organization the Q&A names, is a bank.",
+    "basedOnSourceIds": [
+      "source:credit-mutuel-arkea-attack-qa-2026"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:redhat-cloud-services-npm-miasma-2026:technology",
+    "incidentId": "incident:redhat-cloud-services-npm-miasma-2026",
+    "industry": "technology",
+    "rationale": "Red Hat, the organization the bulletin names, is a software company.",
+    "basedOnSourceIds": [
+      "source:redhat-rhsb-2026-006"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:1password-employee-github-account-backend-2026:technology",
+    "incidentId": "incident:1password-employee-github-account-backend-2026",
+    "industry": "technology",
+    "rationale": "1Password, the organization the post names, is a software company.",
+    "basedOnSourceIds": [
+      "source:1password-nov-2026-security-incident"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:todoist-vcs-credential-ci-workflow-production-2026:technology",
+    "incidentId": "incident:todoist-vcs-credential-ci-workflow-production-2026",
+    "industry": "technology",
+    "rationale": "Doist, the organization the incident page names, is a software company.",
+    "basedOnSourceIds": [
+      "source:todoist-nov-2026-security-incident"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "id": "industry:easydns-aws-account-login-customer-keys-2026:technology",
+    "incidentId": "incident:easydns-aws-account-login-customer-keys-2026",
+    "industry": "technology",
+    "rationale": "easyDNS, the organization the notice names, is a DNS and domain services provider.",
+    "basedOnSourceIds": [
+      "source:easydns-nov-2026-data-breach"
+    ],
+    "status": "proposed",
+    "proposedBy": "agent-draft",
+    "proposedOn": "2026-12-05",
+    "reviewedBy": null,
+    "reviewedOn": null
   }
 ]

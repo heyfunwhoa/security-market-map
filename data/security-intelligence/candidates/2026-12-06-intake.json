@@ -1,0 +1,304 @@
+{
+  "batch": "2026-12-06-intake",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "First run of docs/security-intelligence/intake-runbook.md on 2026-12-06 (window 2026-11-21 to 2026-12-05, cap 15, at most 4 per domain), covering all 11 site domains. Each candidate's primary page was loaded in full where one exists; four candidates (Radware, Entra Connect Health, College Board, Bazaarvoice) are flagged 'Primary source needed'.",
+  "excludedFromIncidents": [
+    "1Password, Todoist, easyDNS, SAP (already promoted or held by PR #339)",
+    "wfx-loot GitHub CI stealer (already published)",
+    "Perplexity autonomous AI attack (already published)",
+    "Ethersphere bee-js hijack and PolinRider (disclosed before the window)",
+    "Fake 'micresoft' npm packages flagged 1 December (no primary source found; only social posts)",
+    "Ping Identity PingIDM KEV entries and the Strix-found Ping CI token (vulnerability findings, no confirmed incident)",
+    "Databricks npm malware study and Mandiant AI Risk report (trend research, no single incident)",
+    "Next plc supplier incident (notice says only 'benign data' and no customer data; too thin)",
+    "iQSTEL/GlobeTopper 8-K (filed 20 November, before the window)",
+    "Okta's INCEPTION extortion-site tracking (threat-actor tracking, no single confirmed victim)",
+    "myColorado, Osaic, Revolve, JPMorgan marketing-vendor, Medcom (lower relevance to the site's buyers or no primary loaded; candidates for a later run)"
+  ],
+  "excludedReason": "Already in the feed or backlog, outside the 14-day window, out of scope, or no primary source and too thin to propose.",
+  "candidates": [
+    {
+      "incidentId": "incident:azure-apim-classic-secrets-exploitation-2026",
+      "title": "Azure API Management Classic flaw exploited to reach stored secrets",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "CISA",
+          "canonicalUrl": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "Microsoft (Tech Community)",
+          "canonicalUrl": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "SecurityWeek",
+          "canonicalUrl": "https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers CVE-2026-139934 or the Norwegian energy-sector reports.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:azure-apim-classic-secrets-exploitation-2026:1",
+          "statement": "CISA added CVE-2026-139934, a Microsoft Azure API Management incorrect-authorization vulnerability, to its Known Exploited Vulnerabilities catalog on 4 December 2026 based on evidence of active exploitation.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "id": "claim:azure-apim-classic-secrets-exploitation-2026:2",
+          "statement": "Microsoft published guidance on 21 November 2026 for finding and rotating secrets stored in Azure API Management instances, noting that updating a value in API Management does not revoke the old credential at its issuer.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://techcommunity.microsoft.com/blog/integrationsonazureblog/rotating-credentials-in-azure-api-management/4575478"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Microsoft's loaded guide does not itself describe exploitation. The KEV catalog entry (seen only as a search excerpt) says the flaw lets an unauthenticated attacker perform administrative operations, including secrets management, on Classic-tier instances; load it before promotion.",
+        "Which organizations were affected is not stated by the loaded primaries. Press reports name Norwegian energy firms, including Skagerak Energi; not confirmed here.",
+        "This may be better recorded as one exploitation campaign or as per-victim incidents; reviewer decision."
+      ]
+    },
+    {
+      "incidentId": "incident:radware-cloud-waf-api-customer-keys-2026",
+      "title": "Radware: exposed internal Cloud WAF management API leaks customer cloud access keys",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "BleepingComputer",
+          "canonicalUrl": "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T02:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers Radware.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:radware-cloud-waf-api-customer-keys-2026:1",
+          "statement": "BleepingComputer reported that a Radware root-cause report, shared by an anonymous source, says an unauthorized party accessed an internal-only Cloud WAF management API reachable from the internet without authentication on 19 November 2026, exposing customer account details and, for some customers, cloud access keys.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: no Radware-hosted statement or customer notice was found in this run; the quoted root-cause report reached the press through an anonymous source.",
+        "Whether exposed keys were used is still under investigation per the press report."
+      ]
+    },
+    {
+      "incidentId": "incident:microsoft-entra-connect-health-tenant-metadata-2026",
+      "title": "Microsoft Entra Connect Health flaw gave unauthorized read access to tenant metadata, including admin contacts",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Forbes",
+          "canonicalUrl": "https://www.forbes.com/sites/larsdaniel/2026/11/25/microsoft-entra-connect-health-flaw-exposed-admin-emails-tenant-data/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers Entra Connect Health.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:microsoft-entra-connect-health-tenant-metadata-2026:1",
+          "statement": "Forbes reported that Microsoft notified affected customers through Azure Service Health that a vulnerability in Microsoft Entra Connect Health resulted in unauthorized read-only access to tenant metadata, including administrator email addresses.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.forbes.com/sites/larsdaniel/2026/11/25/microsoft-entra-connect-health-flaw-exposed-admin-emails-tenant-data/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: Microsoft's notice went to affected tenants through Azure Service Health and was shared by administrators; no public Microsoft page was found in this run.",
+        "Secondary reports say Microsoft detected the issue on 9 November, fixed it on 19 November and began notifying on 20 November; confirm from Microsoft before promotion."
+      ]
+    },
+    {
+      "incidentId": "incident:college-board-account-financial-aid-2026",
+      "title": "College Board: attackers reach student account registration and financial-aid systems; a linked vendor is also breached",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Fox News (citing College Board)",
+          "canonicalUrl": "https://www.foxnews.com/tech/college-board-data-breach-puts-students-risk",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers College Board or the CSS Profile vendor.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:college-board-account-financial-aid-2026:1",
+          "statement": "Press reports say College Board confirmed attackers accessed systems used for student account registration and financial-aid applications, and that a third-party vendor storing submitted financial-aid information suffered a separate breach it believes is linked.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.foxnews.com/tech/college-board-data-breach-puts-students-risk"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: no College Board-hosted statement was found in this run; its statements reached the press by email.",
+        "Reports of AI tools in the attack come from press coverage, not a College Board page."
+      ]
+    },
+    {
+      "incidentId": "incident:bazaarvoice-review-platform-retailer-data-2026",
+      "title": "Bazaarvoice: attack on the product-review provider exposes retailer customer data (dm and others)",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Bitdefender (citing dm)",
+          "canonicalUrl": "https://www.bitdefender.com/en-gb/blog/hotforsecurity/dm-bazaarvoice-customer-data-breach",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-06T03:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No published incident or open candidate covers Bazaarvoice or dm.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:bazaarvoice-review-platform-retailer-data-2026:1",
+          "statement": "Bitdefender reported that German retailer dm warned customers some of their personal information was exposed in a cyberattack on Bazaarvoice, a third-party provider that manages product reviews, with customers in Austria and the Czech Republic also affected.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.bitdefender.com/en-gb/blog/hotforsecurity/dm-bazaarvoice-customer-data-breach"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: neither Bazaarvoice's nor dm's own notice was loaded in this run. Secondary reports date the attack to 15–22 October 2026.",
+        "Other retailers using Bazaarvoice may be affected; none are confirmed here."
+      ]
+    }
+  ]
+}

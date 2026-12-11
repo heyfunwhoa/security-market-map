@@ -87,7 +87,7 @@ export function AppSecExampleLibrary({ examples, topics, workflows }: {
                   <div><dt className="font-semibold">What to verify</dt><dd>{limitation}</dd></div>
                 </dl>
                 <ul className="mt-2 flex flex-wrap gap-x-4">
-                  <li><a className={`${link} inline-flex min-h-11 items-center`} href={source.href}>{source.title}</a></li>
+                  <li><a data-atlas-citation className={`${link} inline-flex min-h-11 items-center`} href={source.href}>{source.title}</a></li>
                   {category && <li><a className={`${link} inline-flex min-h-11 items-center`} href={category.href}>{category.name} products</a></li>}
                 </ul>
               </article>

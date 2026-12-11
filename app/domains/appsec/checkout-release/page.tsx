@@ -1,3 +1,4 @@
+import { WorkedExampleSection } from "@/components/worked-example-section";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
@@ -27,7 +28,7 @@ export default function CheckoutReleasePage() {
         ))}
       </nav>
 
-      <section aria-labelledby="release-journey">
+      <WorkedExampleSection page={checkoutReleasePath} section="release-journey">
         <h2 id="release-journey" className={heading}>Release walkthrough</h2>
         <p className="mt-2 text-sm text-muted-foreground">Illustrative scenario for a checkout service that handles customer invoices and loads third-party browser scripts.</p>
         <ol className="mt-4 space-y-3">
@@ -41,7 +42,7 @@ export default function CheckoutReleasePage() {
             </li>
           ))}
         </ol>
-      </section>
+      </WorkedExampleSection>
 
       <section className="mt-10" aria-labelledby="control-boundaries">
         <h2 id="control-boundaries" className={heading}>Technology comparisons</h2>
@@ -56,7 +57,7 @@ export default function CheckoutReleasePage() {
             </div>
             <ul className="flex flex-wrap gap-x-4 text-sm">{sourceIds.map((id) => {
               const source = sourceById(id)!;
-              return <li key={id}><a className={link} href={source.canonicalUrl}>{source.title}</a></li>;
+              return <li key={id}><a data-atlas-citation className={link} href={source.canonicalUrl}>{source.title}</a></li>;
             })}</ul>
           </div>
         ))}
@@ -103,7 +104,7 @@ export default function CheckoutReleasePage() {
                   <div><dt className="font-semibold">Plan or edition in this pilot</dt><dd>Unknown until scoped. {prerequisite}</dd></div>
                   <div><dt className="font-semibold">Pilot outcome</dt><dd>Unknown until measured against the scorecard below.</dd></div>
                 </dl>
-                <a className={`${link} text-sm`} href={source.canonicalUrl}>{source.title}</a>
+                <a data-atlas-citation className={`${link} text-sm`} href={source.canonicalUrl}>{source.title}</a>
                 <p className="text-xs text-muted-foreground">Source checked {formatDate(claim.lastCheckedAt)}</p>
               </article>
             );

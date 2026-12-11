@@ -308,6 +308,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-sast-20260105",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 5 Jan 2026 blog defines SAST as solutions that analyze an application's proprietary source code, byte-code or binary without requiring the program to be executed.",
     subjectType: "category",
@@ -321,6 +322,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-sast-ai-code-20251126",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 26 Nov 2025 report says security tools built for static analysis and human authorship are now misaligned with AI-driven output.",
     subjectType: "category",
@@ -334,6 +336,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-sca-inventory-20241029",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 29 Oct 2024 blog says SCA tools build an inventory of open-source and third-party components so teams can find and remediate vulnerabilities, license risks, conflicts and noncompliant usage.",
     subjectType: "category",
@@ -347,6 +350,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-sca-reachability-20250520",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 20 May 2025 blog says SCA is valued for generating an SBOM and that static reachability, whether first-party code calls the vulnerable function, should be table stakes.",
     subjectType: "category",
@@ -360,6 +364,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-sca-agents-20260821",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 21 Aug 2026 Black Hat notes describe the return of software composition analysis in a new form, extending to the components AI agents use.",
     subjectType: "category",
@@ -373,6 +378,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-aspm-context-20260402",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 2 Apr 2026 blog says detection is becoming commoditized while context is not, and that correlating findings with exploitability, reachability, runtime exposure and business impact separates leaders.",
     subjectType: "category",
@@ -386,6 +392,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-api-definition-2024",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 1 Nov 2024 blog defines API security software as software that discovers and analyzes API traffic and endpoints and implements policies and controls to protect APIs from unauthorized access and abuse.",
     subjectType: "category",
@@ -399,6 +406,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-api-components",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's abstract (updated 27 May 2025) lists governance, discovery, testing, authentication and authorization, protection, detection, response and third-party API use as the components of API security.",
     subjectType: "category",
@@ -412,6 +420,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-api-lifecycle-bc80971",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 1 Aug 2025 abstract says businesses need unified platforms for security and governance across the API lifecycle, using discovery, runtime protection, compliance and analytics.",
     subjectType: "category",
@@ -425,6 +434,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-api-ai-lb80920",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 28 May 2026 abstract says every AI system acts through APIs, retrieving context, invoking tools and chaining decisions across enterprise infrastructure.",
     subjectType: "category",
@@ -438,6 +448,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-wapp-definition-20260603",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 3 Jun 2026 blog defines web application protection as unified, integrated solutions that examine input to and responses from web apps, mobile apps and APIs, detect and block application exploits, volumetric and business-logic attacks, and recommend and enforce security policies.",
     subjectType: "category",
@@ -451,6 +462,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-wapp-consolidation",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 16 Oct 2025 abstract says most WAF vendors, after building and buying bot management and API security, have consolidated their offerings into unified web application protection platforms.",
     subjectType: "category",
@@ -464,6 +476,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-waap-bc81050",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 24 Sep 2025 abstract says WAAPs outperform traditional WAFs by using behavioral analysis, AI algorithms and adaptive threat detection.",
     subjectType: "category",
@@ -477,6 +490,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-genai-defense-bc81051",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 19 Jan 2026 abstract says generative AI systems introduce security challenges traditional tools handle poorly, including prompt injection, data exposure, regulatory compliance and harmful output.",
     subjectType: "category",
@@ -490,6 +504,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-genai-defense-lc81042",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 2 Dec 2025 abstract describes the generative AI defense market as solutions that protect AI interactions, manage associated risks and integrate with traditional and AI-specific security systems.",
     subjectType: "category",
@@ -503,6 +518,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-ai-red-team-20250930",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 30 Sep 2025 blog says AI red teaming blends offensive security tactics with safety evaluations for bias, toxicity and reputational harm.",
     subjectType: "category",
@@ -516,6 +532,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-ai-risk-semantic-20260218",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 18 Feb 2026 report says deploying AI introduces novel security risks that are semantic and probabilistic in nature, not simply based on bugs in lines of code.",
     subjectType: "category",
@@ -529,6 +546,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-sscs-pipeline-20261015",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 15 Oct 2026 blog says software supply chain security is no longer just about knowing which open-source libraries are in your applications, and that development environments, source code repositories, build systems, CI/CD pipelines, credentials and release processes are targets because compromising them can give attackers a trusted route to downstream users.",
     subjectType: "category",
@@ -542,6 +560,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-forrester-sscs-lifecycle",
+    verificationStatus: "analyst_published",
     statement:
       "Forrester's 8 Oct 2026 abstract says firms must treat the software supply chain as a lifecycle problem with role-based responsibilities for producers, operators and choosers.",
     subjectType: "category",
@@ -555,6 +574,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-kc-sscs-lc81221",
+    verificationStatus: "analyst_published",
     statement:
       "KuppingerCole's 2023 abstract says software supply chain security is evolving toward end-to-end SDLC capabilities, including source and build integrity, vulnerability management and visibility across APIs and containers.",
     subjectType: "category",
@@ -568,6 +588,7 @@ export const appsecAnalystClaims: Claim[] = [
   {
     ...base,
     id: "claim-sacr-agent-components-20260821",
+    verificationStatus: "analyst_published",
     statement:
       "SACR's 21 Aug 2026 Black Hat notes call skills, MCP servers and plugins the least governed layer of the stack and say vetting must be continuous because trusted components get hijacked after approval.",
     subjectType: "category",

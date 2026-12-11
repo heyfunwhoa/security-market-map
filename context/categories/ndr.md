@@ -3,7 +3,7 @@ id: "ndr"
 type: "category"
 name: "Network detection and response"
 layer: "core"
-vendors: 7
+vendors: 9
 ---
 
 # Network detection and response
@@ -29,8 +29,8 @@ Detection from network traffic and metadata. This map keeps it as its own catego
 ## Vendors (primary)
 
 - ExtraHop: Network detection and response candidate. Not a firewall and not an endpoint agent.
-- Vectra AI: Network detection vendor also discussed for identity signals. No detection claim is checked.
-- Corelight: Network evidence vendor on NDR shortlists. Treat it as telemetry until a detection page is sourced.
+- Vectra AI: Network detection vendor that says its platform covers network, identity, cloud, SaaS and AI environments. Acquired Netography (Vectra Fusion) in Oct 2025. Detection efficacy not checked.
+- Corelight: Open-core NDR built on Zeek and Suricata, sold on-premises, as SaaS, hybrid or multi-cloud. Corelight markets AI-powered detection and agentic triage; detection depth not tested.
 - Darktrace: Network detection incumbent. A shortlist name, not a sourced comparison with ExtraHop or Vectra.
 
 ## Vendors (adjacent)
@@ -38,6 +38,8 @@ Detection from network traffic and metadata. This map keeps it as its own catego
 - Illumio
 - Claroty
 - Nozomi Networks
+- WatchGuard
+- Trellix
 
 ## What buyers do instead
 

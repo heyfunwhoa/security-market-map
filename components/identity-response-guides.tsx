@@ -70,7 +70,7 @@ export function CredentialExposureHandoff() {
           <Evidence label="Product documentation for this example" ids={item.claimIds} />
           {item.sourceIds.map((id) => {
             const source = sourceById(id)!;
-            return <p key={id} className="text-sm leading-6"><a className={link} href={source.canonicalUrl}>{source.title}</a> · {source.publisher} issuer documentation</p>;
+            return <p key={id} className="text-sm leading-6"><a data-atlas-citation className={link} href={source.canonicalUrl}>{source.title}</a> · {source.publisher} issuer documentation</p>;
           })}
           <Link className={link} href={`/categories/${item.guide}`}>Compare the credential management options</Link>
         </article>

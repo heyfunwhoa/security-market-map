@@ -1,0 +1,81 @@
+name: Weekly source recheck
+
+# Every Monday, load every catalog source and post what needs a person to one rolling issue
+# labelled "source-recheck", then ask the Internet Archive to save copies of sources that have none
+# (docs/source-recheck.md). Read-only for the repository: it never edits data or opens pull requests.
+# Free on standard runners because the repository is public.
+on:
+  schedule:
+    - cron: "23 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: source-recheck
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Export the source list
+        run: SOURCE_LIST_OUT="$RUNNER_TEMP/sources.json" npx vitest run lib/source-recheck.test.ts
+      - name: Check every source
+        run: node --experimental-strip-types scripts/recheck-sources.ts "$RUNNER_TEMP/sources.json" "$RUNNER_TEMP/report.md" "$RUNNER_TEMP/full.md"
+      - name: Full report in the run summary
+        run: cat "$RUNNER_TEMP/full.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the source-recheck issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          printf '\n\nFull list: %s\n' "$RUN_URL" >> "$RUNNER_TEMP/report.md"
+          # Reader reports from the site's "Something off?" form, so Monday review is one place.
+          gh label create from-site --repo "$REPO" --color fbca04 --description "Filed by a reader through the site form" --force
+          reports=$(gh issue list --repo "$REPO" --label from-site --state open --limit 50 --json number,title --jq '.[] | "- [ ] #\(.number) \(.title)"')
+          if [ -n "$reports" ]; then
+            printf '\n\n## Reader reports to review\n\n%s\n' "$reports" >> "$RUNNER_TEMP/report.md"
+          else
+            printf '\n\n## Reader reports to review\n\nNone open.\n' >> "$RUNNER_TEMP/report.md"
+          fi
+          gh label create source-recheck --repo "$REPO" --color c5def5 --description "Weekly source recheck results" --force
+          number=$(gh issue list --repo "$REPO" --label source-recheck --state open --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            gh issue create --repo "$REPO" --title "Weekly source recheck" --label source-recheck --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh issue edit "$number" --repo "$REPO" --body-file "$RUNNER_TEMP/report.md"
+            gh issue comment "$number" --repo "$REPO" --body "$(head -n 3 "$RUNNER_TEMP/report.md" | tail -n 1)"
+          fi
+      # Archiving runs after the issue is updated, so a slow Internet Archive can never block the list.
+      - name: Save missing Internet Archive copies
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          ARCHIVE_LOOKUPS: "300"
+          ARCHIVE_LIMIT: "20"
+        run: |
+          echo "" > "$RUNNER_TEMP/archive.md"
+          node --experimental-strip-types scripts/archive-sources.ts "$RUNNER_TEMP/sources.json" "$RUNNER_TEMP/archive.md"
+      - name: Add archive progress to the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [ -s "$RUNNER_TEMP/archive.md" ] && grep -q "Internet Archive" "$RUNNER_TEMP/archive.md" || { echo "No archive results this run."; exit 0; }
+          number=$(gh issue list --repo "$REPO" --label source-recheck --state open --json number --jq '.[0].number // empty')
+          [ -n "$number" ] && gh issue comment "$number" --repo "$REPO" --body-file "$RUNNER_TEMP/archive.md"
+          cat "$RUNNER_TEMP/archive.md" >> "$GITHUB_STEP_SUMMARY"

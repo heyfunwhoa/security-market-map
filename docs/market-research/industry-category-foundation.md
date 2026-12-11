@@ -4,6 +4,8 @@
 
 ## Expanded research and explanation system
 
+- [Reducing standing access](standing-access-reduction-foundation.md): vendor-neutral terminology, eight existing category boundaries, technical evaluation and source-linked alternatives.
+
 - [Current-state audit](category-audit-2026-11-06.md): all 77 categories, evidence counts, source gaps and implementation priorities.
 - [Adjacent category guide](adjacent-category-guide.md): 12 worked explanations spanning identity, AppSec, cloud, data, network, exposure, governance, supply chain, AI, recovery, OT and validation.
 - [Category explanation system](../product/category-explanation-system.md): a consistent orientation, workflow and evaluation structure with scoped source references.
@@ -97,6 +99,43 @@ Both answer "who is signing in?", but for different populations, owners and budg
 
 These concise definitions synthesize the existing catalog and are educational, not a mandatory standard. Exact scope varies by implementation. SACR provides additional terminology [F2]; its emerging frameworks remain attributed rather than universal categories.
 
+### Two models: the credential lifecycle and the exposure path
+
+Best practice keeps the everyday lifecycle of a credential separate from what happens after it leaks. OWASP's Secrets Management Cheat Sheet lists the lifecycle stages as creation, distribution, rotation, revocation and expiration, and puts post-leak steps (revoke, rotate, remove from the exposed system, review logs) under incident response, titled "Remediation" [F3]. NIST SP 800-57 describes the same arc for cryptographic keys in four phases: pre-operational, operational, post-operational and destroyed [F4]. The OWASP Non-Human Identities Top 10 adds ownership and decommissioning: every NHI should have an assigned owner, be recertified periodically and be decommissioned when no longer needed [F5]. CIS Controls v8.1 Safeguard 5.5 covers inventory directly: keep an inventory of service accounts recording at least the department owner, review date and purpose, and review it at least quarterly [F6].
+
+**The credential lifecycle.** This applies to every credential, whether or not it leaks.
+
+| Stage                 | Question                                               | Capability                                                                       |
+| --------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Create and distribute | Is it scoped to least privilege and delivered safely?  | `cap-credential-custody`                                                         |
+| Inventory             | Do we know it exists, where it lives and what uses it? | `cap-nhi-inventory`                                                              |
+| Assign an owner       | Who answers for it, and is it still needed?            | `cap-nhi-ownership`                                                              |
+| Rotate                | Is it replaced on a schedule or on demand?             | `cap-secret-rotation`                                                            |
+| Expire                | Does it stop working on its own where supported?       | `cap-dynamic-secrets` (and `cap-wim-short-lived-identity` for workload identity) |
+| Revoke and retire     | Is it removed when the workload or need goes away?     | `cap-nhi-lifecycle`                                                              |
+
+Inventory and ownership come from CIS Safeguard 5.5 and OWASP NHI1 rather than the OWASP secrets lifecycle list. The exposure path below branches off at any stage when a credential leaks, and its Remediate step matches OWASP's "Remediation" heading. On the Learn page, both are walkthroughs that list products with sourced claims at each step.
+
+### The lifecycle of an exposed secret
+
+Secrets detection, secrets management, NHI governance and workload identity meet in one sequence. Use it to place a product by what it does at each step, before naming a vendor.
+
+| Step                            | Required? | Question                                               | Capability                                                                         |
+| ------------------------------- | --------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Find                            | Yes       | Where is credential material that should not be there? | `cap-secret-discovery`                                                             |
+| Verify                          | Yes       | Does it still work?                                    | `cap-secret-verification`                                                          |
+| Assign an owner                 | Yes       | Which identity is it, and who can change it safely?    | `cap-nhi-ownership`                                                                |
+| Remediate                       | Yes       | Is the exposure closed?                                | `cap-secret-remediation`                                                           |
+| Replace with short-lived access | Optional  | Can this workload stop holding a standing secret?      | `cap-workload-federation`, `cap-dynamic-secrets` or `cap-wim-credential-brokering` |
+
+**Terms.** Revoke makes a credential stop working. Rotate issues a new one, moves its users over, then revokes the old one. Remediate is the whole fix after a leak and includes revoking or rotating. Replace is optional, applies only where the target supports it, and something upstream may still hold a long-lived credential. Definitions are on the Learn page.
+
+**Remediation method.** Record how a product remediates as one of three values: guides (a person does the fix), revokes, or rotates end to end. A guide-only product is not missing a step; it covers it differently.
+
+**Replace options.** List them by type before vendor: native federation, dynamic secrets from a secrets manager, then a credential broker. For each, record supported targets, where it runs and which long-lived credential stays upstream.
+
+**Neutral words on shared pages.** Use the step names above. Keep a vendor's own terms, such as "secretless", on that vendor's profile and attribute them. Mark an empty cell "None documented", not "not supported".
+
 ## Deeper first slice: endpoint and security operations
 
 Use this workflow to learn the work before looking at vendors:
@@ -145,7 +184,7 @@ Illustrative discovery sequence: identify the business impact → establish the 
 
 A “better detection” project could use existing tools, buy software, improve data, hire specialists or outsource a service. Track those options before assuming a new product category creates a new budget line. Technical champion, economic buyer, procurement and operator may be different people.
 
-For each project capture: trigger, affected business process, existing spend, budget owner, decision date, implementation owner, recurring labor, service costs and success criteria. No budget percentages, market growth rates or historical trends are asserted here; those need dated research with a stated sample and methodology.
+For each project capture: trigger, affected business process, existing spend, budget owner, decision date, implementation owner, recurring labor, service costs and success criteria. No budget percentages, market growth rates or historical trends are asserted here; those need dated research with a stated sample and methodology. Dated evidence for AI-related spending, including where that money sits in the budget, is in [AI security budget signals — December 2026](ai-security-budget-signals-2026-12.md).
 
 ## Reusable category-page structure
 
@@ -180,6 +219,10 @@ This is an initial foundation across the industry, with greater SecOps depth. It
 
 - **[F1] NIST Cybersecurity Framework:** https://www.nist.gov/cyberframework. Official framework hub, inspected 2026-11-06; page publication date Unknown. Supports the risk-outcome framing, not vendor categories or spending claims.
 - **[F2] SACR:** https://softwareanalyst.io/reports and https://softwareanalyst.io/glossary. Analyst coverage and terminology, inspected 2026-11-06; live-page publication dates Unknown. Use brief paraphrases and attribution; no copied rankings or graphics.
+- **[F3] OWASP Secrets Management Cheat Sheet:** https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html (source ledger `src-owasp-secrets-cheat-sheet`). Section 2.7 Secret Lifecycle (creation, distribution, rotation, revocation, expiration) and section 9.2 Remediation (revoke, rotate, remove, review logs), read 2026-12-09; page publication date Unknown. Community guidance, not a mandatory standard.
+- **[F4] NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management:** https://doi.org/10.6028/NIST.SP.800-57pt1r5. The four key lifecycle phases were confirmed 2026-12-09 from NIST's key-management lifecycle slides (https://csrc.nist.gov/CSRC/media/Events/Key-Management-Workshop-2001/documents/lifecycle-slides.pdf); the full 170-page publication was not read. Written for cryptographic keys; applied here by analogy.
+- **[F5] OWASP Non-Human Identities Top 10 (2025), NHI1 Improper Offboarding:** https://owasp.github.io/www-project-non-human-identities-top-10/2025/1-improper-offboarding/. Assigned owners, periodic recertification and decommissioning, read 2026-12-09. The page does not use the word "inventory"; its closest guidance is auditing active NHIs.
+- **[F6] CIS Controls v8.1, Safeguard 5.5 Establish and Maintain an Inventory of Service Accounts:** https://cas.docs.cisecurity.org/en/latest/source/Controls5/ (CIS Controls Assessment Specification; framework record `cis-controls`, ledger source `src-persona-cis-controls`). Inventory with department owner, review date and purpose; reviews at least quarterly. Read 2026-12-09 on CIS's assessment-specification site; the Controls PDF itself was not read.
 - **Existing repository foundation:** `lib/data/ecosystem.ts`, `lib/data/categories.ts`, [security personas](security-org-personas.md) and the [research playbook](competitive-intelligence-playbook.md). The atlas is an editorial synthesis of these existing records, not independently measured market evidence.
 - CISA's Zero Trust Maturity Model page returned HTTP 403 in this session; no new claim here depends on that inaccessible page.
 - Placement: `/landscape` → existing domains → categories → vendor/product evidence. Existing IDs are reused; no schema or navigation changes.

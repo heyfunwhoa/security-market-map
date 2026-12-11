@@ -19,6 +19,7 @@ import {
   talkTracksDocument,
   type FeedIncident,
   type IncidentFilters,
+  type LensOption,
 } from "@/lib/incident-feed";
 
 const MAX_BUTTON_OPTIONS = 6;
@@ -81,14 +82,58 @@ function FilterGroup({
   );
 }
 
+type LensView = LensOption & { count: number; categoryNames: string[] };
+
+/** Saved views of the one feed, each a set of catalog categories (docs/security-intelligence/incident-lenses.md). */
+function LensBar({ lenses, value, total, onChange }: { lenses: LensView[]; value: string; total: number; onChange: (lens: string) => void }) {
+  const current = lenses.find((lens) => lens.id === value);
+  const options = [{ id: "all", label: "All incidents", count: total }, ...lenses];
+  return (
+    <nav aria-label="Lenses" className="mt-8">
+      <ul className="flex flex-wrap gap-x-1 gap-y-1 border-b border-border">
+        {options.map((option) => {
+          const on = option.id === value;
+          return (
+            <li key={option.id}>
+              <button
+                type="button"
+                aria-pressed={on}
+                onClick={() => onChange(option.id)}
+                className={cn(
+                  "-mb-px min-h-11 border-b-2 px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  on ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {option.label} <span className="font-mono text-xs text-muted-foreground">{option.count}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-sm text-muted-foreground" aria-live="polite">
+        {current ? (
+          <>
+            {current.description} <span className="text-foreground">Covers:</span> {current.categoryNames.join(", ")}.
+          </>
+        ) : (
+          "Every reviewed incident. Pick a lens to see one part of the map."
+        )}
+      </p>
+    </nav>
+  );
+}
+
 export type CategoryVendors = { label: string; href: string; total: number; vendors: { name: string; href: string }[] };
 
 export function IncidentFeed({
   feed,
+  lenses = [],
   categories,
   vendorsByCategory = {},
 }: {
   feed: FeedIncident[];
+  /** Lenses with at least one reviewed incident, built on the server. */
+  lenses?: LensView[];
   /** Only categories with at least one reviewed incident link. */
   categories: { id: string; label: string }[];
   /** Primary vendors per category, shown for call prep when a category is selected. */
@@ -97,8 +142,8 @@ export function IncidentFeed({
   const [filtersOpen, setFiltersOpen] = useState(false);
   const panelId = useId();
   const searchParams = useSearchParams();
-  const filters = readIncidentFilters(searchParams, feed);
-  const visible = filterIncidents(feed, filters);
+  const filters = readIncidentFilters(searchParams, feed, lenses);
+  const visible = filterIncidents(feed, filters, lenses);
   const navigate = (next: IncidentFilters) => {
     const url = incidentFilterUrl(next);
     if (url !== window.location.pathname + window.location.search) window.history.pushState(null, "", url);
@@ -121,12 +166,15 @@ export function IncidentFeed({
   const activeCount = [filters.kind, filters.ecosystem, filters.category, filters.industry, filters.secret, filters.location].filter(
     (value) => value !== "all",
   ).length;
-  const active = activeCount > 0;
+  const active = activeCount > 0 || filters.lens !== "all";
   const prepVendors = filters.category !== "all" ? vendorsByCategory[filters.category] : undefined;
 
   return (
-    <section aria-label="Incident feed" className="mt-8">
-      <div className="space-y-3 rounded-xl border border-border p-4">
+    <section aria-label="Incident feed">
+      {lenses.length > 0 && (
+        <LensBar lenses={lenses} value={filters.lens} total={feed.length} onChange={(lens) => navigate({ ...filters, lens })} />
+      )}
+      <div className="mt-6 space-y-3 rounded-xl border border-border p-4">
         {/* On phones the filters fold behind one button so the first incident stays in view. */}
         <button
           type="button"

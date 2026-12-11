@@ -30,12 +30,14 @@ Deliver reliable self-service: pipelines, environments, developer portals, infra
 - Application performance monitoring and distributed tracing (`apm-distributed-tracing`)
 - Log management and analytics (`log-management`)
 - Reliability incident management (`reliability-incident-management`)
+- Cloud model platforms (`cloud-model-platforms`)
+- Inference platforms (`inference-platforms`)
 - AI gateway and LLM firewall (`ai-gateway`)
 
 ## Pains
 
 - Security tickets and credential requests create toil — hypothesis
-- Hardcoded secrets keep leaking into code and stay in Git history — sourced ([NDSS Symposium (Meli, McNiece, Reaves; NC State University)](https://www.ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_04B-3_Meli_paper.pdf))
+- Hardcoded secrets keep leaking into code and stay in Git history — sourced ([GitGuardian](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026-pr); [NDSS Symposium (Meli, McNiece, Reaves; NC State University)](https://www.ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_04B-3_Meli_paper.pdf))
 
 ## Objections
 

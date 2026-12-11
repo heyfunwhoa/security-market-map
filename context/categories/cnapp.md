@@ -3,7 +3,7 @@ id: "cnapp"
 type: "category"
 name: "Cloud-native application protection"
 layer: "adjacent"
-vendors: 10
+vendors: 13
 ---
 
 # Cloud-native application protection
@@ -49,6 +49,9 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 - Gem Security
 - Sweet Security
+- Raven
+- Data Theorem
+- Xcitium
 
 ## What buyers do instead
 

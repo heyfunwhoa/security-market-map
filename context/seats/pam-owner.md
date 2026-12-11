@@ -4,8 +4,8 @@ type: "seat"
 name: "PAM owner"
 kind: "persona"
 function: "security"
-sourcedPains: 1
-pains: 3
+sourcedPains: 2
+pains: 4
 ---
 
 # PAM owner
@@ -27,6 +27,7 @@ Control standing and just-in-time privileged access, vaulted credentials, and se
 ## Pains
 
 - Long-lived cloud keys that never rotate act as standing privilege — sourced ([Datadog](https://investors.datadoghq.com/news-releases/news-release-details/datadogs-2025-state-cloud-security-report-finds-companies))
+- Most permissions granted to cloud identities are never used, so standing privilege builds up — sourced ([Microsoft](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-product-and-services/security/pdf/2024-State-of-Multicloud-Security-Risk-Report.pdf))
 - Standing admin privilege is hard to remove — hypothesis
 - App teams resist moving credentials into the vault — hypothesis
 
