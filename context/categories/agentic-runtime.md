@@ -3,7 +3,7 @@ id: "agentic-runtime"
 type: "category"
 name: "Agentic runtime enforcement"
 layer: "core"
-vendors: 84
+vendors: 86
 ---
 
 # Agentic runtime enforcement
@@ -99,6 +99,8 @@ A check on a live agent action before it completes. Directory, governance, privi
 - Trent AI
 - Cato Networks
 - Formal
+- Anthropic
+- OpenAI
 - Ovalix
 - Raven
 - Airlock Digital
