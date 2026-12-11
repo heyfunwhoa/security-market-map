@@ -3,7 +3,7 @@ id: "mcp-security"
 type: "category"
 name: "MCP and tool security"
 layer: "core"
-vendors: 38
+vendors: 40
 ---
 
 # MCP and tool security
@@ -40,6 +40,7 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 
 ## Vendors (adjacent)
 
+- Snyk
 - Bay
 - Backslash Security
 - Knostic
@@ -52,6 +53,7 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - Pillar Security
 - Straiker
 - Dash Security
+- Sun Security
 - Formal
 - Ovalix
 - Autonomous Security

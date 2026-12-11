@@ -4,6 +4,8 @@ Use this checklist for a vendor addition, category change or factual correction.
 
 Start with the [research intake and template index](docs/product/research-intake.md) to route market/domain, category, vendor/product, decision and evidence changes. Each template retains its own review and maintenance requirements; the router is documentation, not automated enforcement.
 
+For public research surfaces, follow the proposed [sitewide research provenance and attribution contract](docs/product/research-provenance-and-attribution.md): credit discovery and category framing near the content, keep technical claims separately sourced, reuse the source ledger, and document coverage gaps. This is an editorial requirement proposal pending review; sitewide implementation and automated enforcement are not established.
+
 ## Minimum submission
 
 - Search existing IDs, aliases and open PRs. Reuse records; distinguish the parent company from its products.

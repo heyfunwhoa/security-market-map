@@ -3,7 +3,7 @@ id: "ai-governance"
 type: "category"
 name: "AI governance"
 layer: "core"
-vendors: 39
+vendors: 40
 ---
 
 # AI governance
@@ -42,6 +42,7 @@ Inventory of AI systems, the policy that applies to them, and the audit trail. G
 
 ## Vendors (adjacent)
 
+- Cycode
 - Neo Security
 - Bay
 - Pluto Security

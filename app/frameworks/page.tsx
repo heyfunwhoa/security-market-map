@@ -33,6 +33,31 @@ export default function FrameworksPage() {
               </p>
               <p className="mt-1">{item.question}</p>
               <p className="mt-2 text-muted-foreground">{item.stale}</p>
+              {item.step === "Decommission" && (
+                <details className="mt-3 border-t border-border pt-2">
+                  <summary className="cursor-pointer font-medium focus-visible:outline-2 focus-visible:outline-offset-2">
+                    Retiring a reporting integration
+                  </summary>
+                  <p className="mt-2">
+                    In this fictional example, Finance retires a nightly reporting tool. Its service account still has
+                    read access to billing, and its key was rotated last week. Platform checks the job schedules and
+                    finds a month-end export that uses the same account.
+                  </p>
+                  <p className="mt-2">
+                    Platform moves the export to a dedicated account with access to just the billing data it needs.
+                    Finance confirms the export completes with the expected totals. Platform then disables the old
+                    account and revokes its key.
+                  </p>
+                  <p className="mt-2 font-medium">
+                    What still runs under this account, how often does it run, and who can confirm it works after we move it?
+                  </p>
+                  <p className="mt-2">
+                    <a className="text-primary underline underline-offset-4" href="https://learn.microsoft.com/en-us/entra/architecture/govern-service-accounts#deprovision-service-accounts">
+                      Microsoft guidance on deprovisioning service accounts
+                    </a>
+                  </p>
+                </details>
+              )}
             </li>
           ))}
         </ol>

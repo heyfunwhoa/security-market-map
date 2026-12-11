@@ -87,6 +87,17 @@ N candidates from <start date> to <run date>.
 typecheck, lint, tests: <result>
 ```
 
+## Source checks and corrections
+
+These rules apply to every check against a source: weekly intake, [follow-up checks](follow-up-checks.md) and [pattern verification](incident-patterns.md).
+
+1. **One path for changes.** When a check finds that a source adds to or contradicts a published record, list it under "Possible updates to published records" in that day's review record (`review-YYYY-MM-DD.md`). Mark contradictions as **corrections**. Edit the record only in a pull request the owner approves, and record the old wording in the review record.
+2. **Read the full text before calling something an error.** A summarizing fetch can miss a detail. On 2026-12-10 one reported that Barracuda's post never called its vendor an AI company; the full text says "a company working in AI." Confirm absence against the full page.
+3. **Fetch method by source type.** Posts on X and some JavaScript-heavy pages (for example Google Cloud blog posts) may not load through a plain fetch; a Firecrawl scrape worked for both on 2026-12-10. Note the method in the verification record.
+4. **Titles and summaries use the source's words for who and what.** Don't add a description of the victim, vendor, attacker or cause that the source doesn't use.
+5. **Single source.** When an incident rests only on social posts, add an uncertainty note starting `Single source:`. Public claims carry that caveat until a fuller report or a second primary source appears. `lib/incident-source-labels.test.ts` checks this.
+6. **Where corrections reach.** After a correction merges, update every place that quotes the old wording: pattern entries, the export, and any private story or content drafts.
+
 ## Stop and report instead of guessing
 
 - A page asks for a login, payment, or a CAPTCHA.
