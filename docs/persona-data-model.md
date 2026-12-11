@@ -78,7 +78,7 @@ Once the owning PR is reviewed, merged, and its deployment is verified, a consum
 GET /api/persona-model
 ```
 
-The payload carries `version` (`PERSONA_MODEL_VERSION` in `lib/persona-model.ts`). Bump it when a field is renamed or removed. 1.1.0 renamed the `legal` stakeholder to `legal-counsel` and added `field_validated`, pain category/use-case links, and new source types; 1.0.0 was never released. 1.2.0 added `relatedCapabilityIds` on pains (additive). 1.3.0 added, per seat, `crosswalk` (NICE work roles and SOC occupations, editorial) and `frameworks` (`frameworkId`, `role`, `evidence`), plus top-level `complianceFrameworks` and `csfCategories` (additive). 1.4.0 added top-level `industries` (`id`, `name`, `naicsCodes`, `cisaSectorIds`, `segmentIds`), `naicsSectors` and `cisaSectors` (additive); see `docs/market-research/industries.md`.
+The payload carries `version` (`PERSONA_MODEL_VERSION` in `lib/persona-model.ts`). Bump it when a field is renamed or removed. 1.1.0 renamed the `legal` stakeholder to `legal-counsel` and added `field_validated`, pain category/use-case links, and new source types; 1.0.0 was never released. 1.2.0 added `relatedCapabilityIds` on pains (additive). 1.3.0 added, per seat, `crosswalk` (NICE work roles and SOC occupations, editorial) and `frameworks` (`frameworkId`, `role`, `evidence`), plus top-level `complianceFrameworks` and `csfCategories` (additive). 1.4.0 added top-level `industries` (`id`, `name`, `naicsCodes`, `cisaSectorIds`, `segmentIds`), `naicsSectors` and `cisaSectors` (additive); see `docs/market-research/industries.md`. 1.5.0 added `frameworkLinks` (`frameworkId`, `when`) on each industry (additive).
 
 ## Keeping it honest
 

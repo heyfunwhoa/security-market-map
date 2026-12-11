@@ -1,5 +1,5 @@
 name: Suggest a correction
-description: Report a wrong, outdated or unsourced statement on the Security Market Map.
+description: Report a wrong, outdated or unsourced statement on stack atlas (formerly the Security Market Map).
 title: "Correction: "
 labels: ["correction"]
 body:

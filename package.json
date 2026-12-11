@@ -25,10 +25,13 @@
     "export:customer-references": "UPDATE_CUSTOMER_REFERENCE_EXPORT=1 vitest run lib/customer-reference-export.test.ts",
     "docs:org-map": "UPDATE_ORG_MAP=1 vitest run lib/org-map.test.ts",
     "docs:frameworks": "UPDATE_FRAMEWORKS_DOC=1 vitest run lib/compliance-frameworks.test.ts",
-    "docs:industries": "UPDATE_INDUSTRIES_DOC=1 vitest run lib/industries.test.ts"
+    "docs:industries": "UPDATE_INDUSTRIES_DOC=1 vitest run lib/industries.test.ts",
+    "docs:pattern-themes": "UPDATE_PATTERN_THEMES=1 vitest run lib/incident-patterns.test.ts",
+    "patterns:review": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/review-patterns.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "botid": "^1.5.15",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",

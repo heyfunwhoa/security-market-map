@@ -52,7 +52,7 @@ export default function DomainsPage() {
         <section className="mt-12" aria-labelledby="beyond-security">
           <h2 id="beyond-security" className="text-3xl tracking-tight">Beyond security · pilot</h2>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-            A first technology domain outside security, added as a reviewed pilot. It uses the same
+            Technology domains outside security, each added as a reviewed pilot. They use the same
             rules: categories are teaching notes, vendor claims cite official pages, and anything not
             cited stays Unknown.
           </p>

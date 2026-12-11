@@ -321,6 +321,14 @@ export function ProductProfile({
               <li key={price.id}>
                 <StatusPill status={price.signalType} /> {price.statement}{" "}
                 <span className="text-muted-foreground">{price.caveats}</span>
+                <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                  {sourceUrl(price.sourceId) ? (
+                    <a href={sourceUrl(price.sourceId)} className={LINK} aria-label={`Open pricing source: ${price.statement}`}>
+                      {catalog.sources.find((source) => source.id === price.sourceId)?.title ?? "Pricing source"}
+                    </a>
+                  ) : null}
+                  <span>Checked <time dateTime={price.asOf}>{price.asOf}</time></span>
+                </div>
               </li>
             ))}
           </ul>

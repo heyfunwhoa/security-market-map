@@ -18,6 +18,7 @@ import { ProfileBreadcrumbs, ProfileLink } from "@/components/catalog-profile-na
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { correctionUrl, vendorAdditionUrl } from "@/lib/corrections";
+import { SomethingOff } from "@/components/something-off";
 import { capabilitiesWithoutClaims, relationshipGroups, vendorTrail } from "@/lib/vendor-wayfinding";
 import { vendorTimeline } from "@/lib/vendor-timeline";
 import { VendorPrintBrief } from "@/components/vendor-print-brief";
@@ -130,13 +131,9 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
             Formerly {name}
           </span>
         ))}
-        <a
-          className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
-          href={correctionUrl({ path: `/vendors/${vendor.slug}`, title: vendor.name, record: `vendor:${vendor.id}` })}
-          data-print="hide"
-        >
-          Suggest a correction
-        </a>
+        <span className="text-sm text-muted-foreground">
+          <SomethingOff label="Suggest a correction" record={`vendor:${vendor.id}`} />
+        </span>
         <a
           className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           href={vendorAdditionUrl({ id: vendor.id, name: vendor.name })}
@@ -387,6 +384,18 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                 <StatusPill status={price.signalType} />
                 <p className="mt-2">{price.statement}</p>
                 <p className="mt-1 text-muted-foreground">{price.caveats}</p>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                  {sourceById(price.sourceId)?.url ? (
+                    <a
+                      className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring"
+                      href={sourceById(price.sourceId)?.url}
+                      aria-label={`Open pricing source: ${price.statement}`}
+                    >
+                      {sourceById(price.sourceId)?.title ?? "Pricing source"}
+                    </a>
+                  ) : null}
+                  <span>Checked <time dateTime={price.asOf}>{price.asOf}</time></span>
+                </div>
               </li>
             ))}
           </ul>
