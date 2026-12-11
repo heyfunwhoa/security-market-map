@@ -47,10 +47,13 @@ Sharing a category does not make these direct competitors. No public win/loss or
 
 ## Full profiles
 
-- [Dux](dux-profile-2026-12.md): company, seed round, three-stage product, evaluation questions.
-- [Zafran](zafran-profile-2026-12.md): company, funding timeline with disagreements, Exposure Graph and agents, evaluation questions.
+Each follows the repo's source-based profile layout: buyer decision, company, funding, positioning timeline, customer evidence, product and architecture, shortlist hypotheses, pilot design, unknowns and a source record.
 
-Zafran's Series C and Cisco strategic investment are added to the funding candidates. Nagomi, Cogent Security and Averlon profiles are next.
+- [Dux](dux-profile-2026-12.md)
+- [Zafran](zafran-profile-2026-12.md)
+- [Nagomi Security](nagomi-profile-2026-12.md)
+- [Cogent Security](cogent-security-profile-2026-12.md)
+- [Averlon](averlon-profile-2026-12.md)
 
 ## Review and handoff
 

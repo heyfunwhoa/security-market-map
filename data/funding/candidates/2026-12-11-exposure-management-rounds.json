@@ -196,6 +196,93 @@
         "Amount undisclosed; the company says it extends $130M total, Calcalist expects more than $140M.",
         "Amex Ventures' earlier strategic investment is referenced by the company but its announcement was not read; not recorded."
       ]
+    },
+    {
+      "id": "cogent-security-2025-07-seed",
+      "company": {
+        "name": "Cogent Security",
+        "domain": "cogent.com",
+        "vendorId": "cogent-security"
+      },
+      "whatTheyDo": "AI agents for enterprise vulnerability remediation.",
+      "stage": "seed",
+      "stageAsWritten": null,
+      "amount": {
+        "asWritten": "$11 million",
+        "usdMillions": 11
+      },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": null,
+      "announcedOn": "2025-07-14",
+      "leadInvestors": [
+        "Greylock Partners"
+      ],
+      "otherInvestors": [
+        "Lockstep"
+      ],
+      "certainty": "announced",
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20250714138382/en",
+          "publisher": "Cogent Security (Business Wire)",
+          "role": "primary",
+          "published": "2025-07-14",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "corrections": [],
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "The release does not call the round a seed; later coverage and the Series A announcement do."
+      ]
+    },
+    {
+      "id": "nagomi-2024-04-series-a",
+      "company": {
+        "name": "Nagomi Security",
+        "domain": "nagomisecurity.com",
+        "vendorId": "nagomi"
+      },
+      "whatTheyDo": "Exposure management built on the effectiveness of a company's existing security controls.",
+      "stage": "series_a",
+      "stageAsWritten": "Series A",
+      "amount": {
+        "asWritten": "$23M",
+        "usdMillions": 23
+      },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": "$30 million",
+      "announcedOn": "2024-04-24",
+      "leadInvestors": [
+        "TCV"
+      ],
+      "otherInvestors": [
+        "CrowdStrike Falcon Fund",
+        "Okta Ventures",
+        "Team8"
+      ],
+      "certainty": "announced",
+      "sources": [
+        {
+          "url": "https://team8.vc/?p=1054710",
+          "publisher": "Team8",
+          "role": "primary",
+          "published": "2024-04-24",
+          "checkedAt": "2026-12-11"
+        },
+        {
+          "url": "https://www.securityweek.com/nagomi-security-emerges-from-stealth-with-30-million-in-funding/",
+          "publisher": "SecurityWeek",
+          "role": "coverage",
+          "published": "2024-04-24",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "corrections": [
+        "The company release announces $30 million in total; Team8 splits it into a $7M seed it led and a $23M Series A led by TCV."
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": []
     }
   ]
 }
