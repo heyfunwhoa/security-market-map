@@ -7,7 +7,7 @@ Records: [agent-security-vendor-batch-2026-12-10.ts](../../lib/data/agent-securi
 ## Zoom level and placement
 
 - **Domain:** AI and agent security.
-- **Scope:** vendors in Bay's classification that the catalog didn't have yet. Bay's product is placed in agentic runtime enforcement, with endpoint control, endpoint security and MCP security as adjacent categories. See the [Bay profile](bay-ghosteye-profiles-2026-11.md) and [deployment models](agentic-endpoint-deployment-models-2026-11.md).
+- **Scope:** vendors that discover AI agents and their tools and act on risky actions, in agentic runtime enforcement and the adjacent endpoint control, endpoint security and MCP security categories, that the catalog didn't have yet. See [deployment models](agentic-endpoint-deployment-models-2026-11.md).
 - **Buyer question:** which tools can see agents and their tools, and decide on an action before it runs? Where does that decision happen: on the device, inside the agent, or in a gateway?
 - **Zoom out:** [agentic runtime enforcement](https://security-market-map.vercel.app/categories/agentic-runtime) and [MCP and tool security](https://security-market-map.vercel.app/categories/mcp-security).
 
@@ -36,7 +36,7 @@ Records: [agent-security-vendor-batch-2026-12-10.ts](../../lib/data/agent-securi
 
 ## Reading it (editorial)
 
-- **Closest to Bay's on-device approach:** Evoke, Metano, Legit VibeGuard 2.0, and Radware as far as its pages describe it. Each says it discovers agents and their tools on devices and acts on risky actions. None is established as a direct substitute. That depends on the buyer scenario, and on coverage that nobody has tested.
+- **On the device:** Evoke, Metano, Legit VibeGuard 2.0, and Radware as far as its pages describe it. Each says it discovers agents and their tools on devices and acts on risky actions. None is established as a direct substitute. That depends on the buyer scenario, and on coverage that nobody has tested.
 - **Inside the agent or its build:** Vijil and Marquor work in code that the customer's own agents run. They fit agents a company builds, not tools employees install.
 - **Gateways:** Permit, Nightfall, NetFoundry, TrueFoundry, Solo.io, Barndoor, Arcade and Airia control MCP or agent traffic in the network path. As the deployment note explains, gateways miss local actions such as stdio MCP servers and shell commands. That usually makes them a complement to an on-device tool, not a replacement.
 - **Identity and developer-risk angles:** Rig separates agent activity from the human identity it runs under. BlueFlag records developer and coding-agent risk; the pages read don't say it blocks actions before they run.
@@ -82,13 +82,13 @@ An Exa research run looked for companies in the same scope. The 180 vendors the 
 | Qubra | Qubra MCP Security Gateway / Autonomous Guardrail | MCP security | Chappaqua, New York, United States | Not stated |
 | Whiteswan | Whiteswan Agentic Gateway / Inline Authorization Engine | MCP security | Belmont, California, United States | $1.4 million pre-seed, July 2023, reported by Mandos; PitchBook instead reports a $1.5 million seed round in July 2023. |
 
-**Reading it (editorial):** most of these are small and early, and few have independent coverage. BlueRock ($25M Series A) and Impart ($12M Series A) are the most established. Most are gateways or control planes in the network path. Only Identra, HARBA, HikmaAI (HikmaEdge) and Waxell describe software on employee devices, which is closest to Bay's approach.
+**Reading it (editorial):** most of these are small and early, and few have independent coverage. BlueRock ($25M Series A) and Impart ($12M Series A) are the most established. Most are gateways or control planes in the network path. Only Identra, HARBA, HikmaAI (HikmaEdge) and Waxell describe software that runs on employee devices.
 
 **Evidence:** descriptions come from each vendor's own site, summarized by the research agent. I spot-checked BlueRock and Waxell by hand. Treat every capability as a vendor claim and every funding figure as unconfirmed.
 
 ## Zoom back out
 
-- [Agentic endpoint deployment models](agentic-endpoint-deployment-models-2026-11.md) · [AI agent security peers](ai-agent-security-peers-2026-12.md) · [Bay use cases and pricing](https://security-market-map.vercel.app/products/bay-platform)
+- [Agentic endpoint deployment models](agentic-endpoint-deployment-models-2026-11.md) · [AI agent security peers](ai-agent-security-peers-2026-12.md)
 
 ## Source follow-up and Harba name disambiguation
 
