@@ -3,7 +3,7 @@ id: "sast"
 type: "category"
 name: "Static analysis (SAST)"
 layer: "core"
-vendors: 30
+vendors: 31
 ---
 
 # Static analysis (SAST)
@@ -36,13 +36,13 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
-- Snyk: AppSec vendor associated with dependencies, code, and containers. No scanner capability is checked in this seed.
-- Semgrep: Homepage retrieved 26 Oct 2026 describes static analysis, marketed as SAST, in CLI, CI, IDEs, and pull requests. SCA and secrets scanning are named on that page and are not separate cells.
+- Snyk: Developer-first AppSec incumbent for code, dependencies, containers and IaC, now positioned as an AI Trust Platform. Added AI agent security research and MCP scanning through its Jun 2025 acquisition of Invariant Labs, and built out Evo, its AI security line: AI-SPM (GA Mar 2026), Agentic Development Security for coding agents on developer machines (GA Jun 2026), Continuous Offensive Security (GA Aug 2026) and Agentic AppSec agents (preview, Oct 2026). Snyk says Evo drives 60% of new deals. Growth has slowed (2025 revenue $309.2M, up 11%, per UK filings) and leadership is in transition: an interim CEO since 2026, with founder Guy Podjarny back as chairman.
+- Semgrep: San Francisco AppSec company with open-source roots. The commercial platform covers Semgrep Code (static analysis with Multimodal AI detection and triage), Supply Chain, Secrets, and Guardian for scanning what coding agents write. The free Community Edition engine stays LGPL 2.1, but Semgrep-maintained rules moved to a restrictive rules license in Dec 2024, which led other AppSec vendors to launch the Opengrep fork.
 - Checkmarx: Homepage retrieved 26 Oct 2026 says SAST runs in the IDE and CI, and that secrets detection blocks credentials before they enter Git. SCA is named as flagging risky dependencies and is not a vulnerable-dependency cell.
 - Veracode: AppSec testing vendor. Often met in established programs. No capability cell is filled.
 - Mend: Named on SCA and SAST shortlists. Former name WhiteSource. No dependency claim is checked.
 - Synopsys: Named on application-testing shortlists. The software-integrity business has been discussed separately from the chip business. Confirm the current product name before a comparison.
-- Aikido Security: AppSec vendor named across SCA, SAST, and secrets. Do not treat the logo as all three licensed.
+- Aikido Security: Developer-first security platform founded in Ghent, spanning code, cloud, runtime and offensive testing, with autofix. Added Device Protection for developer workstations, an MCP server for coding agents and, in Oct 2026, Noon for workforce security including AI governance. Initiated the Opengrep fork of Semgrep CE. Raised a $370M Series C at a $4B valuation in Dec 2026.
 - Depthfirst: Applied AI lab selling an AI security platform that reasons across code and business logic to find exploitable flaws and propose fixes.
 
 ## Vendors (adjacent)
@@ -54,6 +54,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - ArmorCode
 - Endor Labs
 - Jit
+- Arnica
 - Apiiro
 - Black Duck
 - OpenText
