@@ -8,8 +8,8 @@
       "source:1password-nov-2026-security-incident"
     ],
     "openedOn": "2026-12-05",
-    "lastCheckedOn": null,
-    "nextCheckOn": "2026-12-12",
+    "lastCheckedOn": "2026-12-09",
+    "nextCheckOn": "2026-12-16",
     "status": "open",
     "answer": null
   },
@@ -22,8 +22,8 @@
       "source:easydns-nov-2026-data-breach"
     ],
     "openedOn": "2026-12-05",
-    "lastCheckedOn": null,
-    "nextCheckOn": "2026-12-12",
+    "lastCheckedOn": "2026-12-09",
+    "nextCheckOn": "2026-12-16",
     "status": "open",
     "answer": null
   },
@@ -36,8 +36,8 @@
       "source:todoist-nov-2026-security-incident"
     ],
     "openedOn": "2026-12-05",
-    "lastCheckedOn": null,
-    "nextCheckOn": "2026-12-12",
+    "lastCheckedOn": "2026-12-09",
+    "nextCheckOn": "2026-12-16",
     "status": "open",
     "answer": null
   },
@@ -50,8 +50,8 @@
       "source:andromeda-october-incident-2026"
     ],
     "openedOn": "2026-12-05",
-    "lastCheckedOn": null,
-    "nextCheckOn": "2026-12-12",
+    "lastCheckedOn": "2026-12-09",
+    "nextCheckOn": "2027-01-09",
     "status": "open",
     "answer": null
   },
@@ -64,8 +64,8 @@
       "source:warp-ceo-x-statement-2026"
     ],
     "openedOn": "2026-12-05",
-    "lastCheckedOn": null,
-    "nextCheckOn": "2026-12-12",
+    "lastCheckedOn": "2026-12-09",
+    "nextCheckOn": "2026-12-16",
     "status": "open",
     "answer": null
   },
@@ -78,8 +78,8 @@
       "source:opencode-x-breach-statement-2026"
     ],
     "openedOn": "2026-12-05",
-    "lastCheckedOn": null,
-    "nextCheckOn": "2026-12-12",
+    "lastCheckedOn": "2026-12-09",
+    "nextCheckOn": "2027-01-09",
     "status": "open",
     "answer": null
   },
@@ -93,10 +93,33 @@
       "source:bleepingcomputer-apify-2026"
     ],
     "openedOn": "2026-12-05",
-    "lastCheckedOn": null,
+    "lastCheckedOn": "2026-12-09",
     "nextCheckOn": "2026-12-12",
+    "status": "answered",
+    "answer": {
+      "note": "Yes. Apify published a preliminary report on 20 November (linked from its status page). It describes the attack path: working API tokens, including a higher-privileged staff token, then a previously unknown vulnerability in an internal networking service, an internal session cache, and bulk reads through internal admin tools. It does not say how the first tokens were obtained; a full report with the root cause is still to come.",
+      "sourceId": "source:apify-preliminary-report-2026",
+      "answeredOn": "2026-12-09"
+    }
+  },
+  {
+    "id": "followup:apify-internal-credential-2026:full-report",
+    "incidentId": "incident:apify-internal-credential-2026",
+    "question": "Has Apify published the full incident report with the root cause, including how the first API tokens (among them a staff token) were obtained?",
+    "whyItMatters": "Sets the exposure starting location and may name the networking-service vulnerability.",
+    "watchSourceIds": [
+      "source:apify-status-incident-2026",
+      "source:apify-preliminary-report-2026"
+    ],
+    "openedOn": "2026-12-09",
+    "lastCheckedOn": null,
+    "nextCheckOn": "2026-12-16",
     "status": "open",
-    "answer": null
+    "answer": null,
+    "watchUrls": [
+      "https://status.apify.com/incidents/sxd1dj5j6749",
+      "https://trust.apify.com/resources?s=ief8itmfzyi5m4pst51sd&name=preliminary-report-security-incident-11-/-26"
+    ]
   },
   {
     "id": "followup:south-korea-banks-artex-2026:linkage",
@@ -210,8 +233,8 @@
       "source:fireworks-security-bulletin-2026"
     ],
     "openedOn": "2026-12-05",
-    "lastCheckedOn": null,
-    "nextCheckOn": "2026-12-12",
+    "lastCheckedOn": "2026-12-09",
+    "nextCheckOn": "2027-01-09",
     "status": "open",
     "answer": null
   },
