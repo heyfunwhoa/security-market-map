@@ -192,7 +192,7 @@
       "id": "ai_agent_attacker",
       "axis": "method",
       "label": "An attacker used an AI agent",
-      "definition": "The source says a threat actor used an autonomous AI agent or agentic framework to carry out attacker steps.",
+      "definition": "The source says a threat actor used an AI agent, agentic framework or automated AI tooling to carry out attacker steps.",
       "controlIds": [
         "scan_and_revoke_leaked_secrets",
         "short_lived_credentials",
