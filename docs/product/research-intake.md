@@ -33,7 +33,7 @@ Do not create new production IDs or a parallel source registry through these doc
 
 ## UI intake pilot and incremental profile enrichment (2026-12-09)
 
-Status: implementation proposal in [draft PR #451](https://github.com/heyfunwhoa/security-market-map/pull/451); tests and human review pending. Builds on the completed editorial intake exercise [KRU-218](https://linear.app/krusty/issue/KRU-218) under [KRU-211](https://linear.app/krusty/issue/KRU-211), not a replacement for it. Keep existing implementation/release gates.
+Status: merged in [PR #451](https://github.com/heyfunwhoa/security-market-map/pull/451) as `6bace0e` on 2026-12-09 with owner approval. Local exact-commit and browser acceptance was recorded after merge; see [Two-company pilot acceptance and lessons](#two-company-pilot-acceptance-and-lessons-2026-12-09). Builds on the completed editorial intake exercise [KRU-218](https://linear.app/krusty/issue/KRU-218) under [KRU-211](https://linear.app/krusty/issue/KRU-211), not a replacement for it. Keep existing implementation/release gates.
 
 ### Reuse map
 
@@ -58,13 +58,36 @@ Status: implementation proposal in [draft PR #451](https://github.com/heyfunwhoa
 
 ### Next bounded slices (not yet implemented)
 
-- Finish PR #451 with source re-review, catalog integrity, keyboard, small viewport, 200% zoom, focus and privacy checks. Exercise both new-company and existing-profile paths. Sondera is the new-company candidate; [Intezer](../market-research/intezer-profile.md) (vendor `intezer`, product `intezer-ai-soc`) is the existing-profile enrichment candidate. Candidate changes are reviewed separately; no duplicate vendor or product is created. Both draft intake cases now have typed candidate records; generated context, exact-head checks and browser review remain release gates.
+- Done: PR #451 exercised both paths. Sondera was the new-company case and [Intezer](../market-research/intezer-profile.md) (vendor `intezer`, product `intezer-ai-soc`) the existing-profile enrichment case. Acceptance is recorded below. The real GitHub issue form on github.com and a human editorial review of the two profiles are still open.
 - Extend the resolver with normalized exact domain matches and pending-request lookup using reviewed public-safe metadata, after defining ambiguity and failure behavior. Never make a live privileged lookup from the public browser. A collision or unavailable lookup remains unresolved; no automatic merge. Do not duplicate the catalog or Linear queue.
 - Extend the existing coverage helpers and research-gaps presentation only after mapping actual schema-backed fields. For company facts, products, capabilities, deployment, sources, customers and pricing, distinguish no recorded evidence, present, needs review, conflicting and stale. Do not generate a universal percentage or claim that a present field is complete. Use existing volatility windows and claim status; do not guess missing structured facts from prose.
 - Add a proposed-change preview using existing source and claim IDs, previous/current statement, scope, source date, status and reviewer disposition. Reconcile the existing `/sources?view=review` experience before adding a maintainer-only queue. Durable/authenticated integration is a separate reviewed slice; no auto-publish, cross-repo writes or additional storage until necessary.
 - Prove one offline accepted Research Hub package and correction/retraction flow using the existing evidence contract and KRU-211/KRU-54 work before proposing live collection. Do not repeat already completed template pilots or start parallel migration writers.
 
 Acceptance: a missing vendor request cannot directly create catalog records; a filtered match retains query/shortlist and offers broader search; an existing-company request pre-fills the stable vendor ID; duplicate/ambiguous/pending requests are resolved or explicitly held by maintainer; every promoted statement retains scope and source; existing search and correction behavior remain intact. Public GitHub links do not forward raw query or private notes. Test the actual external issue form and review state before release.
+
+### Two-company pilot acceptance and lessons (2026-12-09)
+
+Checked against merge commit `6bace0e7229dec08d29b86118d466a31075ddb47` (PR head `466266aa7387b78dbdcabdd53f1dbfa007a8e561`). No later commit on main changes the intake code, form or pilot records.
+
+**Evidence, by kind:**
+
+- **Local commands at `6bace0e`:** research integrity 7/7; Vitest 105 files, 1,139 tests; `next typegen`, typecheck and lint pass; release policy node tests 8/8; `npm audit --omit=dev --audit-level=high` reports 0 vulnerabilities. `npm run context:md` produced no diff, so the generated context matches the catalog.
+- **Hosted runs (GitHub Actions):** CI, Security scans (TruffleHog introduced secrets, Trivy, production audit) and Semgrep all ran every step and passed on the PR head (runs 48447442675, 48447442673, 48447442686) and on the merge push (48447772135, 48447771813, 48447771821).
+- **Not run locally:** production build (the sandbox blocks Google Fonts), Semgrep (rule registry blocked), TruffleHog (binary download blocked) and Storybook build. For these, rely on the hosted runs above.
+- **Real browser (headless Chrome, `next dev`):** 23 of 23 checks pass. These cover Sondera and Intezer search; an unmatched query; the former name "Prelude Security" resolving to Origin; filtered recovery for both companies, with the query and shortlist kept; a blank query not showing intake; enrichment links on both profiles; 320, 375, 768 and 1280 px plus 200% zoom; and keyboard focus. The script and results live outside the repo, in the session record.
+- **Not observed:** the GitHub issue form rendered on github.com with its prefill (it needs a signed-in session, and no issue was submitted), production deployment of `6bace0e`, and screen-reader output.
+
+**Reusable lessons:**
+
+1. **Acceptance has to land before the merge, not after.** Earlier checkpoints were blocked by local DNS failures, and draft PRs skip hosted CI. So the first full run of checks came only when the PR was marked ready, and the merge followed within minutes. Next time, run checks on a network-enabled checkout as soon as the branch is reconciled, and have the release operator confirm the PR body's acceptance table against the exact head before merging.
+2. **Record each check's state as passed, failed, skipped or not run.** A combined "success" status or a Vercel status is not build evidence. Check the job and step conclusions.
+3. **Use real aliases for acceptance.** Neither pilot company has a former name, so the alias path was tested with an existing catalog record (Origin, formerly Prelude Security), not an invented one.
+4. **The privacy boundary works as a contract.** The outbound link is static, sends no `Referer` header, and never carries search text. An existing profile passes only its canonical `vendor:<id>`, company name and title. Reuse the same rule for any future handoff: canonical public identity in, visitor input never.
+5. **Use three states for empty results.** No query or a visible match means do nothing; a match hidden by filters means offer a broader search; no match anywhere means offer intake. This kept duplicate requests from being invited and fits other search surfaces without new storage.
+6. **Generated files are a merge gate.** Run `npm run context:md` on the final head and check for an empty diff. It is cheap and caught nothing this time only because the regeneration commit was already on the branch.
+
+Linear follow-up: KRU-211 (source-to-outcome model), KRU-138 (handoff contract) and KRU-68 (public-only intake policy) each carry the lesson that applies to them.
 
 ## Connection record
 

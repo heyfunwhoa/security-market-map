@@ -24,13 +24,12 @@ export const agentStartupVendors: Vendor[] = [
     id: "onyx-security",
     slug: "onyx-security",
     name: "Onyx Security",
-    website: "https://www.businesswire.com/news/home/20260729713522/en/",
+    website: "https://www.onyx.security/",
     positioning:
       'New York and Tel Aviv company (2024) selling a "secure AI control plane": discovery of AI agents in the enterprise and unified control for security, governance and infrastructure teams.',
     primaryCategoryIds: ["ai-governance"],
     adjacentCategoryIds: ["agentic-runtime"],
     openQuestions: [
-      "Company website not confirmed; the website field points to the Series B press release.",
       "Agent and session counts (1.1M agents, 66M sessions) and the $640M valuation come from coverage, not checked against a first-party page.",
       "Control points (endpoint, gateway, SaaS API) not checked.",
     ],
@@ -39,14 +38,13 @@ export const agentStartupVendors: Vendor[] = [
     id: "tenet-security",
     slug: "tenet-security",
     name: "Tenet Security",
-    website:
-      "https://www.securityweek.com/tenet-security-emerges-from-stealth-with-6-million-seed-funding/amp/",
+    website: "https://tenetsecurity.ai/",
     positioning:
       "Company founded in Tel Aviv and now US-based that uses a lightweight runtime sensor watching operating system behavior, network and API calls and agent reasoning to predict and block dangerous agent actions before they run.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-security"],
     openQuestions: [
-      "Company website and US city not confirmed.",
+      "US city not confirmed; the site names no office.",
       "Announcement date not shown on the article page.",
       "Which agents and operating systems the sensor supports not checked.",
     ],
@@ -55,14 +53,13 @@ export const agentStartupVendors: Vendor[] = [
     id: "ultra-security",
     slug: "ultra-security",
     name: "Ultra Security",
-    website:
-      "https://fintech.global/2026/10/22/ultra-security-raises-10m-as-ai-agents-outrun-defences/",
+    website: "https://ultra.security/",
     positioning:
       "Platform that sits between AI agents and the MCP servers and connectors they use to enforce real-time policy, govern access, log agent activity and detect anomalies. Founding team from Vanta and Secureframe.",
     primaryCategoryIds: ["mcp-security"],
     adjacentCategoryIds: ["agentic-runtime", "ai-governance"],
     openQuestions: [
-      "Company website and headquarters not confirmed.",
+      "Headquarters not confirmed on the company site.",
       "No lead investor named in coverage.",
       "AARM conformance claim is vendor-stated; the standard was not checked.",
     ],
@@ -71,14 +68,12 @@ export const agentStartupVendors: Vendor[] = [
     id: "helmet-security",
     slug: "helmet-security",
     name: "Helmet Security",
-    website:
-      "https://www.securityweek.com/helmet-security-emerges-from-stealth-mode-with-9-million-in-funding/amp/",
+    website: "https://www.helmetsecurity.com/",
     positioning:
       "Washington, D.C. company that finds, monitors and controls connections between AI agents and software or data, centered on MCP servers, and can block noncompliant connections.",
     primaryCategoryIds: ["mcp-security"],
     adjacentCategoryIds: ["ai-governance"],
     openQuestions: [
-      "Company website not confirmed.",
       "Announcement date not shown on the article page.",
       "Lead investor not stated.",
     ],
@@ -87,14 +82,12 @@ export const agentStartupVendors: Vendor[] = [
     id: "trent-ai",
     slug: "trent-ai",
     name: "Trent AI",
-    website:
-      "https://www.securityweek.com/trent-ai-emerges-from-stealth-with-13-million-in-funding/amp/",
+    website: "https://trent.ai/",
     positioning:
       "London company (2025) founded by former AWS engineering leaders. Collaborating agents scan an agent's code, dependencies, infrastructure and runtime behavior, then patch vulnerabilities, change configurations and validate fixes across the agent lifecycle.",
     primaryCategoryIds: ["ai-application-security"],
     adjacentCategoryIds: ["agentic-runtime"],
     openQuestions: [
-      "Company website not confirmed.",
       "Announcement date not shown on the article page.",
       "Runtime coverage depth versus build-time scanning not checked.",
     ],
@@ -103,15 +96,13 @@ export const agentStartupVendors: Vendor[] = [
     id: "ciphero",
     slug: "ciphero",
     name: "Ciphero",
-    website:
-      "https://www.securityweek.com/ai-security-firm-ciphero-emerges-from-stealth-with-2-5-million-in-funding/amp/",
+    website: "https://www.ciphero.ai/",
     positioning:
       "New York company from the Fakespot founders that monitors and validates AI interactions by people and autonomous agents across the enterprise to prevent data loss and attacks, including unsanctioned AI use.",
     primaryCategoryIds: ["ai-governance"],
     adjacentCategoryIds: ["ai-data-security", "shadow-ai-discovery"],
     identityScopes: ["human", "agent"],
     openQuestions: [
-      "Company website not confirmed.",
       "Announcement date not shown on the article page.",
       "Pre-seed stage; availability not stated.",
     ],
@@ -120,15 +111,13 @@ export const agentStartupVendors: Vendor[] = [
     id: "newcore",
     slug: "newcore",
     name: "NewCore",
-    website:
-      "https://techcrunch.com/2026/06/15/ai-agents-are-becoming-employees-newcore-emerges-with-66m-to-give-them-identities/",
+    website: "https://newcore.com/",
     positioning:
       "Tel Aviv and San Francisco identity platform built to authenticate, govern and control humans, machines and AI agents under one architecture, rather than extending a human-workforce directory.",
     primaryCategoryIds: ["agent-identity"],
     adjacentCategoryIds: ["workforce-identity", "nhi"],
     identityScopes: ["human", "nhi", "agent"],
     openQuestions: [
-      "Company website not confirmed; the website field points to launch coverage.",
       "Round reported as a $66M seed (TechCrunch, SecurityWeek) and as a $16M seed plus $50M Series A (Globes, citing sources).",
       "Positions against Okta and Microsoft Entra per coverage; that is the company's framing, not a parity claim.",
     ],

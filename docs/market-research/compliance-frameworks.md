@@ -417,7 +417,7 @@ Texas Risk and Authorization Management Program (TX-RAMP). Texas Department of I
 - **Related:** `fedramp`, `iso-27001`
 - **Sources:** [Texas Department of Information Resources](https://dir.texas.gov/information-security/texas-risk-and-authorization-management-program-tx-ramp)
 
-## Certifiable standards (5)
+## Certifiable standards (6)
 
 ### ISO 27001 — `iso-27001`
 
@@ -484,6 +484,19 @@ HITRUST CSF. HITRUST Alliance; United States (healthcare-heavy).
 - **Related:** `hipaa-security`, `iso-27001`
 - **Sources:** [HITRUST Alliance](https://hitrustalliance.net/hitrust-framework)
 
+### AIUC-1 — `aiuc-1`
+
+AIUC-1 AI agent security, safety and reliability standard. Artificial Intelligence Underwriting Company (AIUC); International; Quarterly releases.
+
+- **Obligation:** Voluntary
+- **Applies to:** Organizations certifying AI agents; certification combines an accredited audit with AIUC-run technical evaluations.
+- **Who carries it:** AI security (responsible); GRC or trust lead (responsible); Procurement / vendor management (consulted: Asking AI vendors for AIUC-1 reports)
+- **CSF 2.0 Categories:** GV.RM, GV.SC, ID.RA
+- **Product categories:** `ai-governance`, `agentic-runtime`, `ai-red-teaming`
+- **ICP segments:** —
+- **Related:** `csa-aicm`, `owasp-aivss`, `iso-42001`
+- **Sources:** [Artificial Intelligence Underwriting Company (AIUC)](https://standard.aiuc-1.com/standard-governance)
+
 ## Attestations (2)
 
 ### SOC 2 — `soc-2`
@@ -512,7 +525,7 @@ Swift Customer Security Controls Framework (CSCF). Swift; Global.
 - **Related:** `pci-dss`
 - **Sources:** [Swift](https://www.swift.com/myswift/customer-security-programme/understand-controls)
 
-## Voluntary frameworks (18)
+## Voluntary frameworks (22)
 
 ### NIST CSF 2.0 — `nist-csf-2`
 
@@ -747,6 +760,58 @@ ENISA Multilayer Framework for Good Cybersecurity Practices for AI. ENISA; Europ
 - **ICP segments:** —
 - **Related:** `eu-ai-act`
 - **Sources:** [ENISA](https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai)
+
+### Five Eyes agentic AI guidance — `five-eyes-agentic-ai-guidance`
+
+Careful Adoption of Agentic AI Services (joint guidance). NSA, ASD's ACSC, CISA, Canadian Centre for Cyber Security, NCSC-NZ, NCSC-UK; United States, Australia, Canada, New Zealand, United Kingdom; Apr 2026.
+
+- **Obligation:** Voluntary
+- **Applies to:** Developers, vendors and operators of agentic AI, with emphasis on critical infrastructure and defense.
+- **Who carries it:** CISO / VP of security (accountable); AI security (responsible); Identity security lead (consulted: Privilege risk is the first risk space)
+- **CSF 2.0 Categories:** GV.RM, PR.AA, DE.CM
+- **Product categories:** `agentic-runtime`, `agent-identity`, `ai-governance`
+- **ICP segments:** —
+- **Related:** `nist-ai-rmf`, `owasp-genai-top-10`
+- **Sources:** [NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4475134/nsa-joins-the-asds-acsc-and-others-to-release-guidance-on-agentic-artificial-in/), [CISA](https://www.cisa.gov/resources-tools/resources/careful-adoption-agentic-si-services)
+
+### UK AI Cyber Code — `uk-ai-cyber-code`
+
+UK AI Cyber Security Code of Practice. UK Department for Science, Innovation and Technology; United Kingdom; Jan 2025.
+
+- **Obligation:** Voluntary
+- **Applies to:** Developers, system operators and other stakeholders in the AI supply chain.
+- **Who carries it:** AI security (responsible); GRC or trust lead (consulted)
+- **CSF 2.0 Categories:** GV.RM, PR.PS
+- **Product categories:** `ai-governance`
+- **ICP segments:** —
+- **Related:** `etsi-en-304-223`
+- **Sources:** [UK Department for Science, Innovation and Technology](https://www.gov.uk/government/publications/ai-cyber-security-code-of-practice)
+
+### ETSI EN 304 223 — `etsi-en-304-223`
+
+ETSI EN 304 223 Baseline Cyber Security Requirements for AI Models and Systems. ETSI; European Standard (used globally); V2.1.1 (Dec 2025).
+
+- **Obligation:** Voluntary
+- **Applies to:** Vendors, integrators and operators across the AI supply chain for deployed AI systems, including generative AI.
+- **Who carries it:** AI security (responsible); Product security lead (consulted); GRC or trust lead (consulted)
+- **CSF 2.0 Categories:** GV.RM, PR.PS, ID.RA
+- **Product categories:** `ai-governance`, `model-security`
+- **ICP segments:** —
+- **Related:** `uk-ai-cyber-code`, `eu-ai-act`
+- **Sources:** [ETSI](https://www.etsi.org/newsroom/press-releases/2627-etsi-releases-world-leading-standard-for-securing-ai/)
+
+### EU GPAI Code — `eu-gpai-code`
+
+EU General-Purpose AI Code of Practice. European Commission (AI Office); European Union; Jul 2025.
+
+- **Obligation:** Voluntary
+- **Applies to:** Providers of general-purpose AI models; the Safety and Security chapter only for models with systemic risk.
+- **Who carries it:** Legal / general counsel (accountable); AI platform owner (responsible); AI security (consulted)
+- **CSF 2.0 Categories:** GV.OC, GV.RM
+- **Product categories:** `ai-governance`
+- **ICP segments:** —
+- **Related:** `eu-ai-act`
+- **Sources:** [European Commission](https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai)
 
 ## Practice frameworks (20)
 
@@ -1014,21 +1079,21 @@ Agent2Agent (A2A) Protocol. The Linux Foundation; International; 1.0.0.
 
 | CSF Category | Frameworks |
 |---|---|
-| GV.OC Organizational Context | ISO 42005 |
-| GV.RM Risk Management Strategy | ISO 27001, EU AI Act, NIST AI RMF, ISO 42001, NIST AI 600-1, NIST Cyber AI Profile, CSA AICM, ISO 23894, ISO 42005, ENISA FAICP, OSFI B-13 |
+| GV.OC Organizational Context | ISO 42005, EU GPAI Code |
+| GV.RM Risk Management Strategy | ISO 27001, EU AI Act, NIST AI RMF, ISO 42001, NIST AI 600-1, NIST Cyber AI Profile, CSA AICM, ISO 23894, ISO 42005, ENISA FAICP, OSFI B-13, AIUC-1, Five Eyes agentic AI guidance, UK AI Cyber Code, ETSI EN 304 223, EU GPAI Code |
 | GV.RR Roles, Responsibilities, and Authorities | ISO 27001, SEC cyber rules, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NAIC #668 |
 | GV.PO Policy | ISO 27001, SOC 2, NIST 800-53, GDPR, EU AI Act, ISO 42001, HITRUST CSF, EUDIW certification |
 | GV.OV Oversight | SOC 2, FedRAMP, CMMC, SEC cyber rules, NYDFS Part 500, DORA, NIS2, NIST AI RMF, UK Cyber Security and Resilience Bill, CCPA cybersecurity audits, SOX 404 |
-| GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline, EU CRA, FDA 524B, UNECE R155, UK Cyber Security and Resilience Bill, SEC Reg S-P, NIST SSDF, CSA CCM, NIST SSDF AI, CSA AICM, NAIC #668, TX-RAMP, OSFI B-13 |
+| GV.SC Cybersecurity Supply Chain Risk Management | NIST 800-53, GLBA Safeguards Rule, ISA/IEC 62443, DORA, NIS2, SLSA, OWASP DevSecOps Guideline, EU CRA, FDA 524B, UNECE R155, UK Cyber Security and Resilience Bill, SEC Reg S-P, NIST SSDF, CSA CCM, NIST SSDF AI, CSA AICM, NAIC #668, TX-RAMP, OSFI B-13, AIUC-1 |
 | ID.AM Asset Management | CIS Controls, NERC CIP, ISA/IEC 62443, OWASP NHI Top 10, FDA 524B, OWASP MCP Top 10 |
-| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF, OWASP AITG, NIST AI 600-1, NIST AI 100-2, NIST Cyber AI Profile, OWASP AI Exchange, OWASP AIVSS, CSA MAESTRO, ISO 27090, ISO 23894, NAIC #668, TX-RAMP, AWIA 1433 |
+| ID.RA Risk Assessment | ISO 27001, NIST 800-53, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, EU AI Act, NIST AI RMF, OWASP Top 10, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, CCPA cybersecurity audits, NIST SSDF, OWASP AITG, NIST AI 600-1, NIST AI 100-2, NIST Cyber AI Profile, OWASP AI Exchange, OWASP AIVSS, CSA MAESTRO, ISO 27090, ISO 23894, NAIC #668, TX-RAMP, AWIA 1433, AIUC-1, ETSI EN 304 223 |
 | ID.IM Improvement | ISO 27001, ISO 42001, OWASP AITG |
-| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF, OWASP ASVS, OWASP AISVS, OWASP MCP Top 10, NIST 800-63, NIST 800-207A, NIST IR 8587, ISO 24760, EUDIW certification, 21 CFR Part 11, SOX 404, Swift CSCF, FCC CPNI rules, IETF WIMSE, RFC 8693, OAuth Txn-Tokens, MCP authorization, SPIFFE, A2A |
+| PR.AA Identity Management, Authentication, and Access Control | ISO 27001, SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, NYDFS Part 500, NERC CIP, NIS2, OWASP NHI Top 10, CCPA cybersecurity audits, TSA security directives, UK PSTI, NIST 800-207, CSA CCM, HITRUST CSF, OWASP ASVS, OWASP AISVS, OWASP MCP Top 10, NIST 800-63, NIST 800-207A, NIST IR 8587, ISO 24760, EUDIW certification, 21 CFR Part 11, SOX 404, Swift CSCF, FCC CPNI rules, IETF WIMSE, RFC 8693, OAuth Txn-Tokens, MCP authorization, SPIFFE, A2A, Five Eyes agentic AI guidance |
 | PR.AT Awareness and Training | NIST 800-171 |
 | PR.DS Data Security | ISO 27001, SOC 2, NIST 800-53, NIST 800-171, CMMC, CJIS, PCI DSS, HIPAA Security Rule, GLBA Safeguards Rule, GDPR, SEC Reg S-P, CCPA cybersecurity audits, CSA CCM, HITRUST CSF, 21 CFR Part 11, FCC CPNI rules |
-| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM, OWASP ASVS, OWASP AISVS, OWASP ACS, NIST SSDF AI, NIST Cyber AI Profile, OWASP AI Exchange, CSA AICM, ISO 27090, ENISA FAICP, 21 CFR Part 11, SOX 404, A2A |
+| PR.PS Platform Security | CIS Controls, NIST 800-53, PCI DSS, ISA/IEC 62443, SLSA, OWASP Top 10, OWASP DevSecOps Guideline, OWASP GenAI Top 10, EU CRA, FDA 524B, UNECE R155, UK PSTI, NIST SSDF, CSA CCM, OWASP ASVS, OWASP AISVS, OWASP ACS, NIST SSDF AI, NIST Cyber AI Profile, OWASP AI Exchange, CSA AICM, ISO 27090, ENISA FAICP, 21 CFR Part 11, SOX 404, A2A, UK AI Cyber Code, ETSI EN 304 223 |
 | PR.IR Technology Infrastructure Resilience | NERC CIP, ISA/IEC 62443, DORA, TSA security directives, NIST 800-207, NIST 800-207A, Swift CSCF, OSFI B-13 |
-| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF, OWASP ACS, NIST IR 8587, ISO 27090, TX-RAMP, Swift CSCF, FCC CPNI rules |
+| DE.CM Continuous Monitoring | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, CMMC, PCI DSS, NYDFS Part 500, NERC CIP, UNECE R155, TSA security directives, NIST 800-207, HITRUST CSF, OWASP ACS, NIST IR 8587, ISO 27090, TX-RAMP, Swift CSCF, FCC CPNI rules, Five Eyes agentic AI guidance |
 | DE.AE Adverse Event Analysis | — |
 | RS.MA Incident Management | SOC 2, CIS Controls, NIST 800-53, FedRAMP, NIST 800-171, HIPAA Security Rule, GLBA Safeguards Rule, CIRCIA, SEC Reg S-P, OSFI B-13, AWIA 1433 |
 | RS.AN Incident Analysis | — |

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mock } from "node:test";
-import { it } from "vitest";
-import { observePageEngagement, pageOnlyEvent } from "./page-engagement";
+import { it, expect, vi } from "vitest";
+import { observePageEngagement, observeVisibleMilestones, pageOnlyEvent } from "./page-engagement";
 
 it("counts visible time once per milestone, pausing in background and starting over on navigation", () => {
   mock.timers.enable({ apis: ["Date", "setTimeout"] });
@@ -60,5 +60,56 @@ it("counts visible time once per milestone, pausing in background and starting o
     Reflect.deleteProperty(globalThis, "window");
     mock.restoreAll();
     mock.timers.reset();
+  }
+});
+
+it("counts one reach and 30 cumulative seconds only while both the example and tab are visible", () => {
+  vi.useFakeTimers();
+  const doc = Object.assign(new EventTarget(), {
+    visibilityState: "visible",
+    documentElement: { clientHeight: 800 },
+  });
+  vi.stubGlobal("document", doc);
+  vi.stubGlobal("window", Object.assign(new EventTarget(), {
+    location: new URL("https://example.org/guide"), setTimeout, clearTimeout,
+  }));
+  let intersect!: (visible: boolean) => void;
+  class Observer {
+    constructor(callback: IntersectionObserverCallback) {
+      intersect = (isIntersecting) => callback(
+        [{ isIntersecting } as IntersectionObserverEntry], this as unknown as IntersectionObserver,
+      );
+    }
+    observe() {}
+    disconnect() {}
+  }
+  vi.stubGlobal("IntersectionObserver", Observer);
+  const report = vi.fn();
+  try {
+    const stop = observeVisibleMilestones("/guide", [0, 30], report, {} as HTMLElement);
+    vi.advanceTimersByTime(60_000);
+    expect(report).not.toHaveBeenCalled();
+    intersect(true);
+    vi.advanceTimersByTime(10_000);
+    intersect(false);
+    vi.advanceTimersByTime(60_000);
+    doc.visibilityState = "hidden";
+    doc.dispatchEvent(new Event("visibilitychange"));
+    intersect(true);
+    vi.advanceTimersByTime(60_000);
+    expect(report.mock.calls).toEqual([[0]]);
+    doc.visibilityState = "visible";
+    doc.dispatchEvent(new Event("visibilitychange"));
+    vi.advanceTimersByTime(19_999);
+    expect(report.mock.calls).toEqual([[0]]);
+    vi.advanceTimersByTime(1);
+    intersect(false);
+    intersect(true);
+    vi.advanceTimersByTime(60_000);
+    stop();
+    expect(report.mock.calls).toEqual([[0], [30]]);
+  } finally {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
   }
 });

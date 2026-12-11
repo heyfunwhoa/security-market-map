@@ -3,7 +3,7 @@ id: "ciem"
 type: "category"
 name: "CIEM and access intelligence"
 layer: "core"
-vendors: 14
+vendors: 15
 ---
 
 # CIEM and access intelligence
@@ -42,6 +42,7 @@ Cloud entitlement posture and the question of effective access: what a human or 
 - Apono
 - Symmetry Systems
 - Act Security
+- Sola Security
 - ObserveID
 - Unosecur
 

@@ -463,7 +463,7 @@ export const vendors: Vendor[] = [
     positioning:
       "AWS offers services for storing secrets, managing cloud access, checking configurations and prioritizing exposures. Amazon Cognito serves application teams managing customer sign-in.",
     primaryCategoryIds: ["secrets-management", "cnapp", "cspm"],
-    adjacentCategoryIds: ["nhi", "ciem", "wim", "ctem", "ciam"],
+    adjacentCategoryIds: ["nhi", "ciem", "wim", "ctem", "ciam", "cloud-model-platforms"],
     identityScopes: ["nhi", "not_an_identity_control", "human"],
     verificationStatus: "research_candidate",
     openQuestions: ["Are secrets single-cloud, and who owns IAM Identity Center versus the vault?"],
@@ -644,6 +644,7 @@ export const vendors: Vendor[] = [
     identityScopes: ["human", "nhi"],
     verificationStatus: "research_candidate",
     openQuestions: ["Is CIEM already entitled in the Wiz agreement?"],
+    facts: [{ label: "Ownership", value: "Google (Google Cloud); agreed 18 Mar 2025, closed 11 Mar 2026; Wiz brand retained", sourceId: "src-google-wiz-close" }],
   }),
   vendor({
     id: "crowdstrike",
