@@ -4,9 +4,16 @@
 
 **Method:** every `incidentId` in a candidate batch that is not in `incidents.seed.json` is listed. Its status comes from the latest review record that names it. "Not reviewed" means no review record mentions the ID.
 
-**Totals:** 13 pending: 3 parked, 10 held for a primary source, 0 likely duplicates, 0 not reviewed.
+**Totals:** 17 pending: 3 parked, 10 held for a primary source, 0 likely duplicates, 4 not reviewed.
 
-## Not reviewed yet (0)
+## Not reviewed yet (4)
+
+| Incident ID                                                | Batch                                                                                                                                                                 |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `incident:sysdig-llmjacking-stolen-cloud-credentials-2024` | [2026-12-05-cloud-keys-and-mobile-apps](../../data/security-intelligence/candidates/2026-12-05-cloud-keys-and-mobile-apps.json) (added after the 2026-12-06 snapshot) |
+| `incident:amazon-q-vscode-extension-malicious-code-2025`   | [2026-12-10-agent-story-evidence](../../data/security-intelligence/candidates/2026-12-10-agent-story-evidence.json)                                                   |
+| `incident:hugging-face-spaces-secrets-access-2024`         | [2026-12-10-agent-story-evidence](../../data/security-intelligence/candidates/2026-12-10-agent-story-evidence.json)                                                   |
+| `incident:replit-agent-deleted-saastr-database-2025`       | [2026-12-10-agent-story-evidence](../../data/security-intelligence/candidates/2026-12-10-agent-story-evidence.json) (primary source needed)                           |
 
 ## Held: needs a primary source (10)
 
