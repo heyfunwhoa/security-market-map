@@ -1040,7 +1040,7 @@
       "kind": "breach",
       "disclosedOn": "2026-11-11",
       "occurredOn": null,
-      "summary": "Notion's advisory says its vendor Fireworks AI told it in early November 2026 that attackers accessed a dataset of Notion AI chat transcripts used for the Insights feature, affecting fewer than 1% of workspaces. Notion revoked Notion API keys found in affected messages, reported third-party API keys to their issuers, disconnected from Fireworks and told customers to rotate any passwords or keys pasted into Notion AI.",
+      "summary": "Notion's advisory says its vendor Fireworks AI first told it on 2 November 2026 that a small dataset had been accessed, which Notion initially found held only synthetic test data. After Fireworks reported possible customer data on 6 November and confirmed the dataset on 8 November, Notion found it included Notion AI chat transcripts used for the Insights feature, affecting fewer than 1% of workspaces. Notion disconnected from Fireworks, revoked Notion API keys found in affected messages, reported third-party API keys to their issuers, and told affected workspaces to rotate any credentials pasted into Notion AI during the incident timeframe.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas",
@@ -1126,7 +1126,7 @@
       "kind": "intrusion",
       "disclosedOn": "2026-11-10",
       "occurredOn": null,
-      "summary": "Barracuda says it gave a cloud access key to a third-party AI vendor for a past project and never retired it. After the vendor's development environment was compromised, the attacker used the key from 1 to 2 November 2026, about 44 hours, moving through about 10 cloud accounts via a chain of stolen secrets and making a build workflow print secrets into job logs. Barracuda asked affected Managed XDR customers to recreate integration credentials.",
+      "summary": "Barracuda says it gave a cloud access key to a third-party vendor, a company working in AI, for a past project and never retired it. After the vendor's development environment was compromised in October, the attacker used the key from 1 to 2 November 2026, about 44 hours, moving through about 10 cloud accounts via a chain of stolen secrets and pushing branches that triggered a build workflow which printed secrets into job logs, encoded to get past log masking. Barracuda found the activity on 4 November, after it had stopped, and asked affected Managed XDR customers to recreate integration credentials.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "ci_cd",
@@ -1135,7 +1135,9 @@
       "uncertaintyNotes": [
         "The AI vendor is unnamed; not assumed to be Fireworks.",
         "The $740,000 compute figure in Barracuda's post refers to Railway, not Barracuda.",
-        "Barracuda says the tooling matches ARTEX, which many groups use; the match describes method, not actor."
+        "Barracuda says the tooling matches ARTEX, which many groups use; the match describes method, not actor.",
+        "Barracuda's own timestamps (1 November 04:33 to 2 November 23:31 UTC) span about 43 hours; '44 hours' is its rounded figure.",
+        "Barracuda writes that short-lived, narrowly scoped credentials would have stopped the intrusion at its first step. That is the victim's own assessment, recorded as such."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -2071,7 +2073,7 @@
       "kind": "intrusion",
       "disclosedOn": "2026-10-31",
       "occurredOn": null,
-      "summary": "Northflank's incident report says that on 30 October 2026 an attacker exploited a previously unknown flaw in an API component to run commands with access to the platform database and the keys used to decrypt stored secrets. About 1.5% of customer teams had secret values extracted, and reported misuse so far involves AI provider keys. Northflank told all users to treat every secret as exposed and rotated platform keys.",
+      "summary": "Northflank's incident report says that on 30 October 2026 an attacker exploited a previously unknown flaw in an API component to run commands with access to the platform database and the keys used to decrypt stored secrets. About 1.5% of customer teams had secret values extracted (1.8% of stored secret values), and reported misuse so far involves AI provider keys. Northflank fixed the flaw 82 minutes after the first alert, told all users to treat every secret as exposed, rotated platform keys and engaged FTI Consulting.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas",
@@ -2081,7 +2083,9 @@
         "Who raised the first alert differs: Northflank credits its own monitoring at 11:43 UTC; BleepingComputer says the alert came from Wiz. Both are kept attributed.",
         "disclosedOn uses BleepingComputer's 31 October report, the earliest dated public account captured; Northflank's full report is dated later.",
         "No shared attacker with other October AI-platform incidents is established.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "No ATT&CK technique is asserted until a separate sourced mapping review.",
+        "Northflank's timeline puts the theft at 02:41 to 03:11 UTC on 30 October, after probing that began on 29 October; the alert reached the team at 11:43, about 8.5 hours after the theft ended.",
+        "Northflank says the attacker appears to have used AI code generation to modify its scripts in real time; the brief still records attacker AI use as unknown pending review."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -2329,7 +2333,8 @@
         "Downstream of incident:fireworks-ai-eval-secrets-2026; kept separate by owner decision.",
         "Fewer than 0.01% of customers had API credentials exposed; at most 5,000 users could have received the tampered builds.",
         "Not a vulnerability in Anthropic's product or Open VSX, per Cursor.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "No ATT&CK technique is asserted until a separate sourced mapping review.",
+        "Cursor says the last attacker activity it saw was on 1 November and was blocked. It redeployed all production infrastructure as a precaution, while saying production systems were not affected."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -2458,7 +2463,8 @@
         "'Agent swarm' and the starting point in a vendor dependency are Warp's working assessment ('appears', 'likely'), not a finding.",
         "The 1% figure is stated as an upper bound pending investigation.",
         "The statement is a post by Warp's CEO on X; no fuller Warp incident report was found in this review.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "No ATT&CK technique is asserted until a separate sourced mapping review.",
+        "Single source: one post on X by Warp's CEO. Public claims should say so until a fuller report or second primary source appears."
       ],
       "lastReviewedOn": "2026-12-05",
       "sources": [
@@ -2873,7 +2879,8 @@
         "How the 'distillation attack' relates to the intrusion, the root cause and the attacker are not stated.",
         "Reports of unauthorized spend on affected provider accounts come from users and secondary coverage, not from OpenCode.",
         "Third-party roundups (e.g. Wiz's 'Black October' list) group this with other AI developer platform incidents; no shared attacker is established by OpenCode's statement.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "No ATT&CK technique is asserted until a separate sourced mapping review.",
+        "Single source: one short post on X by OpenCode. Public claims should say so until a fuller report or second primary source appears."
       ],
       "lastReviewedOn": "2026-12-05",
       "sources": [
@@ -4791,7 +4798,7 @@
       ],
       "uncertaintyNotes": [
         "The Nx maintainers' own advisory is not yet captured as a source.",
-        "How the npm publishing token was first stolen is reported by secondary sources only.",
+        "Wiz's 28 August update traces the root cause to a GitHub Actions workflow open to code injection through pull request titles, run with the pull_request_target trigger.",
         "Any relationship to the Shai-Hulud npm compromise is by ecosystem only and has not been reviewed.",
         "No ATT&CK technique is asserted until a separate sourced mapping review."
       ],
@@ -4874,7 +4881,7 @@
       "kind": "breach",
       "disclosedOn": "2025-08-26",
       "occurredOn": null,
-      "summary": "Google Threat Intelligence Group reported that from as early as 8 August through at least 18 August 2025, the actor it tracks as UNC6395 used compromised OAuth tokens for the Salesloft Drift app to export large volumes of data from many Salesforce instances, then searched the data for secrets such as AWS access keys and Snowflake tokens. Salesloft and Salesforce revoked all Drift access and refresh tokens on 20 August. Google later confirmed Drift Email tokens were used on 9 August to read mail in a very small number of Google Workspace accounts.",
+      "summary": "Google Threat Intelligence Group reported that from as early as 8 August through at least 18 August 2025, the actor it tracks as UNC6395 used compromised OAuth tokens for the Salesloft Drift app to export large volumes of data from many Salesforce instances, then searched the data for secrets such as AWS access keys and Snowflake tokens. Salesloft and Salesforce revoked all Drift access and refresh tokens on 20 August. In a 28 August update, Google confirmed Drift Email tokens were used on 9 August to read mail in a very small number of Google Workspace accounts.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas"
@@ -5173,7 +5180,7 @@
       "kind": "intrusion",
       "disclosedOn": "2024-02-01",
       "occurredOn": null,
-      "summary": "Cloudflare reported that it did not rotate one service token and three service accounts leaked in the October 2023 Okta compromise because it mistakenly believed they were unused. A threat actor used them between 14 and 17 November 2023 to access Cloudflare's Confluence wiki and Jira.",
+      "summary": "Cloudflare reported that it did not rotate one service token and three service accounts leaked in the October 2023 Okta compromise because it mistakenly believed they were unused. A threat actor used them from 14 November 2023 to access Cloudflare's Confluence wiki and Jira, returned on 22 November to establish persistence and reach its source code system, and was detected on 23 November; all access was cut off on 24 November.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas"

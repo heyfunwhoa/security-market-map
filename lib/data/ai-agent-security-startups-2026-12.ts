@@ -53,14 +53,13 @@ export const agentStartupVendors: Vendor[] = [
     id: "ultra-security",
     slug: "ultra-security",
     name: "Ultra Security",
-    website:
-      "https://fintech.global/2026/10/22/ultra-security-raises-10m-as-ai-agents-outrun-defences/",
+    website: "https://ultra.security/",
     positioning:
       "Platform that sits between AI agents and the MCP servers and connectors they use to enforce real-time policy, govern access, log agent activity and detect anomalies. Founding team from Vanta and Secureframe.",
     primaryCategoryIds: ["mcp-security"],
     adjacentCategoryIds: ["agentic-runtime", "ai-governance"],
     openQuestions: [
-      "Company website and headquarters not confirmed.",
+      "Headquarters not confirmed on the company site.",
       "No lead investor named in coverage.",
       "AARM conformance claim is vendor-stated; the standard was not checked.",
     ],
@@ -112,15 +111,13 @@ export const agentStartupVendors: Vendor[] = [
     id: "newcore",
     slug: "newcore",
     name: "NewCore",
-    website:
-      "https://techcrunch.com/2026/06/15/ai-agents-are-becoming-employees-newcore-emerges-with-66m-to-give-them-identities/",
+    website: "https://newcore.com/",
     positioning:
       "Tel Aviv and San Francisco identity platform built to authenticate, govern and control humans, machines and AI agents under one architecture, rather than extending a human-workforce directory.",
     primaryCategoryIds: ["agent-identity"],
     adjacentCategoryIds: ["workforce-identity", "nhi"],
     identityScopes: ["human", "nhi", "agent"],
     openQuestions: [
-      "Company website not confirmed; the website field points to launch coverage.",
       "Round reported as a $66M seed (TechCrunch, SecurityWeek) and as a $16M seed plus $50M Series A (Globes, citing sources).",
       "Positions against Okta and Microsoft Entra per coverage; that is the company's framing, not a parity claim.",
     ],

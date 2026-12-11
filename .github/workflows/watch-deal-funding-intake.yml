@@ -1,0 +1,89 @@
+name: Weekly deal and funding intake
+
+on:
+  schedule:
+    # Weekly, Monday, after the vendor feed watcher. Deals and rounds are reviewed in one weekly PR.
+    - cron: "17 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deal-funding-intake
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      # Pushes bot/deal-funding-leads only; main changes through the reviewed PR.
+      contents: write
+      pull-requests: write
+      # Bot-token pushes don't trigger pull_request workflows, so CI is dispatched on the branch.
+      actions: write
+    env:
+      BRANCH: bot/deal-funding-leads
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Continue an open review, if there is one
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Leads still waiting in an open PR stay there; new ones are appended so nothing is re-added.
+          open=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            git fetch --quiet origin "refs/heads/$BRANCH"
+            git checkout --quiet -B "$BRANCH" FETCH_HEAD
+          else
+            git checkout --quiet -B "$BRANCH"
+          fi
+          echo "OPEN_PR=$open" >> "$GITHUB_ENV"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: List vendors on the map
+        run: INTAKE_VENDOR_NAMES="$RUNNER_TEMP/vendor-names.json" npx vitest run lib/intake-vendor-names.test.ts
+      - name: Read feeds
+        id: intake
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          set -o pipefail
+          INTAKE_VENDOR_NAMES="$RUNNER_TEMP/vendor-names.json" node --experimental-strip-types scripts/watch-deal-funding-intake.ts 2>&1 | tee intake.log
+          echo "added=$(sed -n 's/^INTAKE_LEADS_ADDED=//p' intake.log)" >> "$GITHUB_OUTPUT"
+          if grep -q '^INTAKE_SKIPPED=1' intake.log; then
+            echo "Skipped: add a FIRECRAWL_API_KEY repository secret to turn on the weekly intake." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          failures=$(sed -n 's/^INTAKE_FAILURES=//p' intake.log)
+          if [ "${failures:-0}" != "0" ]; then echo "::warning::$failures source(s) could not be read; see the log. Other sources' leads were still collected."; fi
+          { echo '### New leads'; echo '```'; grep '^  + ' intake.log || echo 'None'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Push leads to the review branch
+        if: github.ref == 'refs/heads/main' && steps.intake.outputs.added != '0' && steps.intake.outputs.added != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/intake/leads.json
+          git commit --quiet -m "Weekly deal and funding leads ($(date -u +%F))"
+          if [ -n "$OPEN_PR" ]; then
+            git push --quiet origin "HEAD:refs/heads/$BRANCH"
+          else
+            # The previous review was merged or closed; start the branch again from main.
+            git push --quiet --force origin "HEAD:refs/heads/$BRANCH"
+          fi
+          pr="$OPEN_PR"
+          if [ -z "$pr" ]; then
+            echo "New deal and funding leads from the weekly intake. They are unverified pointers: check each against its primary source, write candidates in data/deals/candidates or data/funding/candidates, and set each lead's status to checked or dismissed. See [the intake README](https://github.com/$GITHUB_REPOSITORY/blob/main/data/intake/README.md)." > "$RUNNER_TEMP/pr.md"
+            pr=$(gh pr create --head "$BRANCH" --base main --title "Weekly deal and funding leads" --body-file "$RUNNER_TEMP/pr.md")
+          fi
+          echo "Lead review: $pr" >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run ci.yml --ref "$BRANCH"

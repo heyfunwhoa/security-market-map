@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { type FeedbackKind, githubFallbackUrl, MESSAGE_MAX } from "@/lib/feedback";
+import { FEEDBACK_EMAIL, type FeedbackKind, feedbackMailto, githubFallbackUrl, MESSAGE_MAX } from "@/lib/feedback";
 
 type Status =
   | { state: "idle" }
@@ -189,6 +189,16 @@ export function SomethingOff({
             <p className="text-xs text-muted-foreground">
               This becomes a public GitHub issue, with the page you&apos;re on attached. Don&apos;t include names, emails or
               anything private; contact details are removed automatically.
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Prefer to keep it private?{" "}
+              <a
+                href={feedbackMailto({ kind, page, record, claimId, quote, pageTitle: typeof document === "undefined" ? undefined : document.title })}
+                className="underline underline-offset-4 hover:text-foreground"
+              >
+                Email {FEEDBACK_EMAIL}
+              </a>{" "}
+              with this page filled in.
             </p>
             {status.state === "error" ? (
               <p role="alert" className="text-sm">

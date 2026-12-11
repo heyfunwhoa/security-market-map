@@ -3,7 +3,7 @@ id: "enterprise-browser"
 type: "category"
 name: "Enterprise browser"
 layer: "core"
-vendors: 8
+vendors: 9
 ---
 
 # Enterprise browser
@@ -30,6 +30,7 @@ A managed browser as the work surface, used alongside virtual desktop and secure
 - Island: Enterprise browser vendor. It still depends on the workforce identity provider.
 - Menlo Security: Menlo Security sells secure enterprise browser and workspace security. It announced the acquisition of Votiro, a CDR and data detection and response vendor, on 2025-02-19, and votiro.com now redirects to Menlo.
 - Push Security: Browser-based security vendor. It says it observes how users actually log in, including accounts, authentication methods and shadow apps, and guides MFA and SSO adoption in the browser.
+- LayerX: Browser security delivered as an extension on the browsers employees already use, covering extension risk, web and SaaS data leakage and GenAI usage control. Acquired by Akamai (announced 14 May 2026, closed 2 Jul 2026) and now sold as Akamai Workforce Protector.
 - DefensX: Zero trust secure browser extension and enterprise browser for web isolation and endpoint protection.
 - Garrison Technology: Hardware-enforced browser isolation and cross-domain solutions; acquired by Everfox.
 - Authentic8: Cloud web isolation (Silo) for secure browsing and online research without exposing the endpoint.

@@ -3,7 +3,7 @@ id: "insider-risk"
 type: "category"
 name: "Insider risk"
 layer: "core"
-vendors: 10
+vendors: 13
 ---
 
 # Insider risk
@@ -39,8 +39,11 @@ Behavior that suggests data theft or misuse by someone who already has access. T
 - Forcepoint
 - Code42
 - Fortra
+- Legion Security
 - Ent
 - Bold Security
+- Cimento AI
+- Exabeam
 
 ## What buyers do instead
 

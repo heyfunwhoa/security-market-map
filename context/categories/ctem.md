@@ -3,7 +3,7 @@ id: "ctem"
 type: "category"
 name: "Continuous threat exposure management"
 layer: "adjacent"
-vendors: 13
+vendors: 14
 ---
 
 # Continuous threat exposure management
@@ -35,6 +35,7 @@ _None recorded._
 - Brinqa
 - Nucleus Security
 - Horizon3.ai
+- Dux
 - Zafran
 - Nagomi Security
 - Seemplicity
