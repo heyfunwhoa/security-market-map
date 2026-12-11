@@ -243,3 +243,7 @@ Source mix: Gartner and Forrester for agendas and forecasts; IANS/Artico for sec
 - Consumer disposition: Market Map research update; other repos may link after owner review. No private account, career or forecast stores changed.
 - Rights: original short paraphrases and links only; no copied analyst graphics, paywalled reports or proprietary rankings. Full paid reports were not reviewed.
 - Reviewer: pending. No merge, application publication or deployment implied. Correction: amend through a PR, preserve source vintage and mark superseded facts.
+
+## Dated follow-up: December 4, 2026
+
+See the [December review](cio-ciso-budget-review-2026-12-04.md) for new CFO funding-intention evidence, source-status caveats and append-only tracker vintages. The November baseline above is preserved; new observations do not retroactively verify its sources. Human review remains pending.
