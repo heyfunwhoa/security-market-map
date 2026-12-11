@@ -3,7 +3,7 @@ id: "endpoint-control"
 type: "category"
 name: "Endpoint control and prevention"
 layer: "core"
-vendors: 28
+vendors: 30
 ---
 
 # Endpoint control and prevention

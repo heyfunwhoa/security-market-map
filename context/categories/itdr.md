@@ -3,7 +3,7 @@ id: "itdr"
 type: "category"
 name: "Identity threat detection and posture (ITDR, ISPM)"
 layer: "core"
-vendors: 31
+vendors: 32
 ---
 
 # Identity threat detection and posture (ITDR, ISPM)

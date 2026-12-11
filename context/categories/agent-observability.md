@@ -3,7 +3,7 @@ id: "agent-observability"
 type: "category"
 name: "Agent observability"
 layer: "core"
-vendors: 9
+vendors: 10
 ---
 
 # Agent observability
