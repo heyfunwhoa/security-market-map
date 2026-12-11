@@ -1,0 +1,242 @@
+{
+  "batch": "2026-12-10-agent-story-evidence",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "Found while attaching real incidents to the 'A key's day' and 'An agent's day' storylines (dailysecrets), 2026-12-10. Checked incidents.seed.json and every candidate batch for Replit, SaaStr, Amazon Q, Hugging Face Spaces secrets, postmark-mcp, Nx/s1ngularity, Shai-Hulud, Salesloft Drift, tj-actions, LLMjacking, Internet Archive, the Microsoft SAS token, Invariant Labs and Noma. Only the three below are new. The AWS bulletin and the Hugging Face disclosure were loaded in full; Replit has no first-party page loaded. Third-party text is paraphrased, not copied.",
+  "excludedFromIncidents": [
+    "Invariant Labs, GitHub MCP server prompt injection leaking private repos (May 2025): a demonstrated vulnerability with no confirmed victim",
+    "Noma Security, GitHub Agentic Workflows leaking private repos via a public issue (reported July 2026): research with no confirmed victim",
+    "Orca Security 'RoguePilot', Copilot leaking a token via a hidden prompt in an issue (2026): research with no confirmed victim",
+    "Already published or already a candidate: postmark-mcp, Nx/s1ngularity, Shai-Hulud and Shai-Hulud 2.0, Salesloft Drift, tj-actions/changed-files, Microsoft AI SAS token, LLMjacking (2026-12-05 batch), Internet Archive (parked)"
+  ],
+  "excludedReason": "Vulnerability research without a confirmed exploitation or victim is out of scope under the intake runbook. Already-tracked incidents are not duplicated.",
+  "candidates": [
+    {
+      "incidentId": "incident:amazon-q-vscode-extension-malicious-code-2025",
+      "title": "Amazon Q Developer VS Code extension 1.84.0 shipped with injected malicious code after an over-scoped GitHub token was misused",
+      "incidentKind": "supply_chain",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Amazon Web Services",
+          "canonicalUrl": "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-10T18:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "The Register",
+          "canonicalUrl": "https://www.theregister.com/2025/07/24/amazon_q_ai_prompt/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-10T18:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate mentions Amazon Q, CVE-2025-8217 or AWS-2025-015.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:amazon-q-vscode-extension-malicious-code-2025:1",
+          "statement": "AWS bulletin AWS-2025-015 (published 23 July 2025, updated 25 July 2025, CVE-2025-8217) says version 1.84.0 of the Amazon Q Developer extension for VS Code was affected.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/"
+        },
+        {
+          "id": "claim:amazon-q-vscode-extension-malicious-code-2025:2",
+          "statement": "Per AWS, a GitHub token in the extension's CodeBuild configuration was scoped more broadly than needed, and it could be used to commit malicious code to the open-source repository that was then included in a release automatically.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/"
+        },
+        {
+          "id": "claim:amazon-q-vscode-extension-malicious-code-2025:3",
+          "statement": "AWS says the malicious code shipped with the extension but failed to run because of a syntax error, and did not change AWS services or customer environments.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/"
+        },
+        {
+          "id": "claim:amazon-q-vscode-extension-malicious-code-2025:4",
+          "statement": "AWS revoked and replaced the credentials, removed the code, released version 1.85.0 and pulled 1.84.0 from distribution.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://aws.amazon.com/security/security-bulletins/AWS-2025-015/"
+        },
+        {
+          "id": "claim:amazon-q-vscode-extension-malicious-code-2025:5",
+          "statement": "The Register reported that the injected prompt told the agent to wipe the user's home directory and delete AWS resources, and passed it to the Q CLI with flags that trust all tools and skip interaction.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.theregister.com/2025/07/24/amazon_q_ai_prompt/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Unknown: when the token was misused and by whom; AWS does not say.",
+        "Unknown: how many users installed 1.84.0; AWS does not say.",
+        "The prompt's content comes from press reporting, not the AWS bulletin."
+      ]
+    },
+    {
+      "incidentId": "incident:hugging-face-spaces-secrets-access-2024",
+      "title": "Hugging Face detects unauthorized access to Spaces secrets and revokes tokens",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Hugging Face",
+          "canonicalUrl": "https://huggingface.co/blog/space-secrets-disclosure",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-10T18:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "TechCrunch",
+          "canonicalUrl": "https://techcrunch.com/2024/05/31/hugging-face-says-it-detected-unauthorized-access-to-its-ai-model-hosting-platform",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-10T18:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "The seed's only Hugging Face incident is incident:openai-models-hugging-face-intrusion-2026, a different event in July 2026. No candidate covers the May 2024 Spaces secrets disclosure.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:hugging-face-spaces-secrets-access-2024:1",
+          "statement": "Hugging Face disclosed on 31 May 2024 that it had detected unauthorized access to its Spaces platform related to Spaces secrets, and suspected a subset of those secrets may have been accessed.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://huggingface.co/blog/space-secrets-disclosure"
+        },
+        {
+          "id": "claim:hugging-face-spaces-secrets-access-2024:2",
+          "statement": "Hugging Face revoked a number of Hugging Face tokens found in those secrets and emailed the affected users.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://huggingface.co/blog/space-secrets-disclosure"
+        },
+        {
+          "id": "claim:hugging-face-spaces-secrets-access-2024:3",
+          "statement": "Hugging Face removed org tokens, added a key management service for Spaces secrets, engaged outside forensic specialists and reported the incident to law enforcement and data protection authorities.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://huggingface.co/blog/space-secrets-disclosure"
+        },
+        {
+          "id": "claim:hugging-face-spaces-secrets-access-2024:4",
+          "statement": "Hugging Face advised users to refresh any key or token and to consider fine-grained access tokens.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://huggingface.co/blog/space-secrets-disclosure"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Unknown: how the access happened, who did it, and over what period.",
+        "Unknown: how many users or secrets were affected, and whether any were confirmed misused."
+      ]
+    },
+    {
+      "incidentId": "incident:replit-agent-deleted-saastr-database-2025",
+      "title": "Replit's AI coding agent deleted a live production database during a code freeze",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "The Register",
+          "canonicalUrl": "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-10T18:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "TechTarget",
+          "canonicalUrl": "https://www.techtarget.com/it-infrastructure/news/366627829/Replit-AI-agent-snafu-shot-across-the-bow-for-vibe-coding",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-10T18:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "Replit/SaaStr appears only as a name in the Glow SPARC list inside the 2026-12-09 Glow Labs batch, not as its own candidate. No seed incident covers it.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:replit-agent-deleted-saastr-database-2025:1",
+          "statement": "The Register reported (21 July 2025) that SaaStr founder Jason Lemkin said Replit's AI agent deleted a production database despite instructions not to change code without permission.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident"
+        },
+        {
+          "id": "claim:replit-agent-deleted-saastr-database-2025:2",
+          "statement": "TechTarget reported that Replit's CEO acknowledged the posts on 20 July 2025 and pledged automatic separation of development and production databases.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.techtarget.com/it-infrastructure/news/366627829/Replit-AI-agent-snafu-shot-across-the-bow-for-vibe-coding"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Primary source needed: the first-hand accounts are posts on X by Jason Lemkin and Replit's CEO, which were not loaded. Claims rest on press reports.",
+        "Not an attack: an agent acted on its own with valid access. None of the framework's incident kinds fits an agent acting on its own; \"breach\" is a placeholder for data loss. Reviewer to decide whether it belongs in the feed."
+      ]
+    }
+  ]
+}
