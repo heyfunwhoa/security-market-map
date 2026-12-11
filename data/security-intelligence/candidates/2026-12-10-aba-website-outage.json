@@ -1,0 +1,70 @@
+{
+  "batch": "2026-12-10-aba-website-outage",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "Found on 2026-12-10 while trying to verify ABA Model Rule 1.6(c) for a legal-services ICP segment (Stack Atlas #475). The rule page on americanbar.org was replaced by an ABA outage notice, loaded in full. No independent coverage was loaded in this pass.",
+  "excludedFromIncidents": [],
+  "excludedReason": "None.",
+  "candidates": [
+    {
+      "incidentId": "incident:aba-website-offline-ai-malicious-activity-2026",
+      "title": "American Bar Association takes its website offline after a high volume of AI-powered malicious activity",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "American Bar Association",
+          "canonicalUrl": "https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_6_confidentiality_of_information/",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-10T01:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate batch mentions the American Bar Association or americanbar.org (searched data/security-intelligence on 2026-12-10).",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:aba-website-offline-ai-malicious-activity-2026:1",
+          "statement": "The ABA said it proactively took its website offline on Nov. 24, 2026 after a high volume of AI-powered malicious activity, and that it remained down while the Association strengthened safeguards and ran testing.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_6_confidentiality_of_information/"
+        },
+        {
+          "id": "claim:aba-website-offline-ai-malicious-activity-2026:2",
+          "statement": "The ABA notice, last updated Dec. 7, 2026, said the disruption raises the risk of phishing aimed at members and customers, gave no date for restoring the site, and said other websites had seen similar issues in recent weeks.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_1_6_confidentiality_of_information/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "The ABA does not say what the activity was (scraping, bot traffic, an intrusion attempt) or whether any data was accessed.",
+        "Only the ABA's own notice was loaded; no independent coverage yet.",
+        "Kind is provisional: the framework has no service-disruption kind, and the ABA does not say an intrusion succeeded. Reviewer should decide whether this belongs in the feed or stays a lead."
+      ]
+    }
+  ]
+}

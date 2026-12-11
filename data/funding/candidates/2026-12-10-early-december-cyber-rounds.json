@@ -1,0 +1,174 @@
+{
+  "batch": "2026-12-10-early-december-cyber-rounds",
+  "status": "candidate_only",
+  "publishable": false,
+  "discoveryContext": "First run of the funding intake on 2026-12-10: Fireround rounds/search for sector cybersecurity, certainty announced, since 2026-12-01 (8 rows). Every row was checked against the company's own announcement. Fireround marked all 8 rows unverified, and several had wrong leads, names or dates; the fields below follow the primary sources, and each disagreement is listed under corrections.",
+  "rerouted": [
+    {
+      "name": "Netcraft",
+      "reason": "Fireround listed a PSG Equity growth round, but Netcraft's release says it entered a definitive agreement to be acquired by PSG Equity.",
+      "routedTo": "data/deals/candidates/2026-12-10-december-cyber-deals.json#psg-netcraft"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "xage-2026-12-growth",
+      "company": { "name": "Xage Security", "domain": "xage.com", "vendorId": "xage" },
+      "whatTheyDo": "Zero trust access and identity security for critical infrastructure and other high-stakes environments.",
+      "stage": "growth",
+      "stageAsWritten": "growth investment",
+      "amount": { "asWritten": "$65 million", "usdMillions": 65 },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": "$155 million",
+      "announcedOn": "2026-12-09",
+      "leadInvestors": ["GI Partners"],
+      "otherInvestors": ["Piva Capital", "SAIC", "Aramco Ventures", "Academy Securities"],
+      "certainty": "announced",
+      "sources": [
+        { "url": "https://www.globenewswire.com/news-release/2026/12/09/3418245/0/en/xage-security-receives-significant-growth-investment-from-gi-partners-to-lead-identity-security-in-the-ai-era.html", "publisher": "Xage Security (GlobeNewswire)", "role": "primary", "published": "2026-12-09", "checkedAt": "2026-12-10" },
+        { "url": "https://fireround.dev/companies/xage-security", "publisher": "Fireround", "role": "aggregator", "published": null, "checkedAt": "2026-12-10" }
+      ],
+      "corrections": [
+        "Fireround dated the round 2026-12-05; the release is dated 2026-12-09.",
+        "Fireround listed Science Applications International, SAIC and Academy Ventures separately; the release names SAIC and Academy Securities."
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": []
+    },
+    {
+      "id": "method-security-2026-12-series-b",
+      "company": { "name": "Method Security", "domain": "method.security" },
+      "whatTheyDo": "AI-driven security platform for companies and government agencies.",
+      "stage": "series_b",
+      "stageAsWritten": "Series B",
+      "amount": { "asWritten": "$140M", "usdMillions": 140 },
+      "valuationAsWritten": "$1.4B",
+      "totalRaisedAsWritten": null,
+      "announcedOn": "2026-12-03",
+      "leadInvestors": ["Elad Gil", "Thrive Capital"],
+      "otherInvestors": [],
+      "certainty": "announced",
+      "sources": [
+        { "url": "https://www.method.security/blog/series-b", "publisher": "Method Security", "role": "primary", "published": "2026-12-03", "checkedAt": "2026-12-10" },
+        { "url": "https://fireround.dev/companies/method-security", "publisher": "Fireround", "role": "aggregator", "published": null, "checkedAt": "2026-12-10" }
+      ],
+      "corrections": [
+        "Fireround named the company 'Cyber Startup Method' and listed ten lead investors; the company's post names Elad Gil and Thrive Capital as leads.",
+        "Fireround gave a $166M total; the company's post gives no total."
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": ["Other participating investors are not named in the company's post; leave empty unless a primary source names them."]
+    },
+    {
+      "id": "aikido-2026-12-series-c",
+      "company": { "name": "Aikido Security", "domain": "aikido.dev", "vendorId": "aikido" },
+      "whatTheyDo": "Application security platform built for software development teams.",
+      "stage": "series_c",
+      "stageAsWritten": "Series C",
+      "amount": { "asWritten": "$370M", "usdMillions": 370 },
+      "valuationAsWritten": "$4B",
+      "totalRaisedAsWritten": null,
+      "announcedOn": "2026-12-03",
+      "leadInvestors": ["PSG"],
+      "otherInvestors": ["ADIA", "Ontario Teachers' Pension Plan", "Macquarie Capital Venture Capital", "Headline", "Greyhound", "AVP", "HV Capital", "Singular", "Notion Capital", "Redalpine"],
+      "certainty": "announced",
+      "sources": [
+        { "url": "https://www.aikido.dev/blog/funding-series-c", "publisher": "Aikido Security", "role": "primary", "published": "2026-12-03", "checkedAt": "2026-12-10" },
+        { "url": "https://fireround.dev/companies/aikido-security", "publisher": "Fireround", "role": "aggregator", "published": null, "checkedAt": "2026-12-10" }
+      ],
+      "corrections": [
+        "Fireround named the company 'Macquarie Capital Venture Capital', linked a customer story as the announcement and listed five leads; Aikido's post says PSG led.",
+        "Fireround gave a $455M total; Aikido's post gives no total."
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": ["Aikido's post thanks the other investors without saying whether each joined this round; confirm before listing them as participants."]
+    },
+    {
+      "id": "cyrebro-2026-12-strategic",
+      "company": { "name": "CYREBRO AI", "domain": "cyrebro.io" },
+      "whatTheyDo": "Agentic security operations platform for MSPs and MSSPs.",
+      "stage": "strategic",
+      "stageAsWritten": "strategic investment",
+      "amount": { "asWritten": "$25 million", "usdMillions": 25 },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": "$86 million",
+      "announcedOn": "2026-12-03",
+      "leadInvestors": ["Cipher Ridge Capital"],
+      "otherInvestors": [],
+      "certainty": "announced",
+      "sources": [
+        { "url": "https://www.cyrebro.io/news/agentic-soc-os", "publisher": "CYREBRO AI", "role": "primary", "published": "2026-12-03", "checkedAt": "2026-12-10" },
+        { "url": "https://fireround.dev/companies/cyrebro", "publisher": "Fireround", "role": "aggregator", "published": null, "checkedAt": "2026-12-10" }
+      ],
+      "corrections": ["The release says Cipher Ridge Capital is the sole investor in this round."],
+      "reviewStatus": "candidate",
+      "openQuestions": []
+    },
+    {
+      "id": "defendify-2026-12-series-b",
+      "company": { "name": "Defendify", "domain": "defendify.com" },
+      "whatTheyDo": "All-in-one cybersecurity platform for small and mid-sized organizations.",
+      "stage": "series_b",
+      "stageAsWritten": "Series B",
+      "amount": { "asWritten": "$8 million", "usdMillions": 8 },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": "more than $18 million",
+      "announcedOn": "2026-12-01",
+      "leadInvestors": ["Advantage Capital"],
+      "otherInvestors": ["3dot6 Ventures", "Maine Technology Institute", "CEI"],
+      "certainty": "announced",
+      "sources": [
+        { "url": "https://www.defendify.com/newsroom/defendify-secures-series-b-to-bring-smarter-stronger-cybersecurity-to-more-organizations", "publisher": "Defendify", "role": "primary", "published": "2026-12-01", "checkedAt": "2026-12-10" },
+        { "url": "https://fireround.dev/companies/defendify-2", "publisher": "Fireround", "role": "aggregator", "published": null, "checkedAt": "2026-12-10" }
+      ],
+      "corrections": [
+        "Fireround dated the round 2026-12-02 (the wire date); the release dateline is 2026-12-01.",
+        "The $8 million includes converted notes, per the release."
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": ["The release says Advantage Capital led in partnership with the Community Development Venture Capital Alliance; decide whether to list CDVCA as a co-lead."]
+    },
+    {
+      "id": "mint-security-2026-12",
+      "company": { "name": "Mint Security", "domain": "mint.security" },
+      "whatTheyDo": "Visibility into and control over the AI agents an enterprise's employees use.",
+      "stage": "undisclosed",
+      "stageAsWritten": null,
+      "amount": { "asWritten": "$35 million", "usdMillions": 35 },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": null,
+      "announcedOn": "2026-12-01",
+      "leadInvestors": [],
+      "otherInvestors": ["Accel", "Dell Technologies Capital", "Picture Capital"],
+      "certainty": "announced",
+      "sources": [
+        { "url": "https://www.mint.security/blog/introducing-mint-security", "publisher": "Mint Security", "role": "primary", "published": "2026-12-01", "checkedAt": "2026-12-10" },
+        { "url": "https://fireround.dev/companies/mint-security", "publisher": "Fireround", "role": "aggregator", "published": null, "checkedAt": "2026-12-10" }
+      ],
+      "corrections": ["Fireround called it seed and Series A led by Accel and Dell Technologies Capital; Mint's post gives neither the round names nor a lead."],
+      "reviewStatus": "candidate",
+      "openQuestions": ["Round names and lead are unstated by the company; Fireround cites Business Insider for them. Confirm before adding."]
+    },
+    {
+      "id": "konasense-2026-12-seed",
+      "company": { "name": "KonaSense", "domain": "konasense.com" },
+      "whatTheyDo": "Cybersecurity and AI governance for businesses, based in Brazil.",
+      "stage": "seed",
+      "stageAsWritten": "seed",
+      "amount": { "asWritten": "US$5 million", "usdMillions": 5 },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": "US$6.3 million",
+      "announcedOn": "2026-12-03",
+      "leadInvestors": ["14B"],
+      "otherInvestors": ["Google AI Futures Fund", "Monashees"],
+      "certainty": "announced",
+      "sources": [
+        { "url": "https://www.konasense.com/blog/konasense-raises-5-million-seed", "publisher": "KonaSense", "role": "primary", "published": "2026-12-03", "checkedAt": "2026-12-10" },
+        { "url": "https://fireround.dev/companies/konasense", "publisher": "Fireround", "role": "aggregator", "published": null, "checkedAt": "2026-12-10" }
+      ],
+      "corrections": ["Fireround listed Google AI Futures Fund and Monashees as co-leads; the company's post says 14B led and they participated."],
+      "reviewStatus": "candidate",
+      "openQuestions": []
+    }
+  ]
+}

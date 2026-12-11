@@ -3,7 +3,7 @@ id: "security-awareness"
 type: "category"
 name: "Security awareness"
 layer: "core"
-vendors: 14
+vendors: 15
 ---
 
 # Security awareness
@@ -34,6 +34,7 @@ Training and simulated phishing for people. It changes behavior. It does not rep
 - Hoxhunt: Helsinki company founded 2016 by Mika Aalto (CEO), Pyry Åvist (CTO) and two other co-founders. Adaptive, gamified phishing training that rewards reporting, behavior risk analytics, automated handling of reported threats and, more recently, deepfake simulations. $40M Series B led by Level Equity (May 2022), about $43M total; 200+ employees.
 - Brightside AI: Swiss company (Brightside Technologies SA, Prilly/Lausanne, 2023), CEO Andrey Suzdaltsev and COO Andrey Lazarev. OSINT-personalized phishing, live AI vishing with voice cloning, consent-based deepfake video, and digital footprint monitoring. $1M from Social Links (Nov 2023); Tech4Trust accelerator; selling through MSSP partners.
 - Breacher.ai: Orlando company (Breacher.ai Corp), founder and CEO Jason Thatcher. Red-team style deepfake social engineering: agentic voice, live deepfake video in meeting apps and help-desk verification tests, sold self-serve from $199/month, as managed engagements and white-label through MSSPs.
+- Cimento AI: Salt Lake City human risk management platform that keeps a continuously updated risk profile for each employee from email, identity and cloud tools, runs multi-channel phishing simulation, and can trigger responses such as revoking access through the identity provider.
 - Secure Code Warrior: Secure coding training platform for developers, with hands-on labs and developer risk scoring.
 
 ## Vendors (adjacent)

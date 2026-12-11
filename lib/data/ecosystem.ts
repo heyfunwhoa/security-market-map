@@ -1840,7 +1840,7 @@ export const ecosystemCategories: Category[] = [
     budgetSource: "AI platform or AI security. Hypothesis; verify with the buyer.",
     triggers: ["Several teams calling different model providers", "Sensitive data showing up in prompts", "Model spend with no owner"],
     outcomes: ["One known path for model traffic", "Prompt and response policy applied consistently"],
-    adjacentCategoryIds: ["mcp-security", "ai-application-security", "ai-data-security", "api-security"],
+    adjacentCategoryIds: ["mcp-security", "ai-application-security", "ai-data-security", "api-security", "foundation-model-apis", "cloud-model-platforms", "inference-platforms"],
     exampleWorkflow:
       "An internal app sends a prompt containing a customer's account number. The gateway redacts it before the model sees it and logs the event. A developer calling the model directly bypasses this.",
     flow: {
@@ -2937,12 +2937,21 @@ export const ecosystemVendors: Vendor[] = [
     name: "Snyk",
     formerNames: [],
     website: "https://snyk.io/",
-    positioning: "AppSec vendor associated with dependencies, code, and containers. No scanner capability is checked in this seed.",
+    positioning:
+      "Developer-first AppSec incumbent for code, dependencies, containers and IaC, now positioned as an AI Trust Platform. Added AI agent security research and MCP scanning through its Jun 2025 acquisition of Invariant Labs, and built out Evo, its AI security line: AI-SPM (GA Mar 2026), Agentic Development Security for coding agents on developer machines (GA Jun 2026), Continuous Offensive Security (GA Aug 2026) and Agentic AppSec agents (preview, Oct 2026). Snyk says Evo drives 60% of new deals. Growth has slowed (2025 revenue $309.2M, up 11%, per UK filings) and leadership is in transition: an interim CEO since 2026, with founder Guy Podjarny back as chairman.",
     primaryCategoryIds: ["sca", "sast"],
-    adjacentCategoryIds: ["container-security", "aspm", "iac-security"],
+    adjacentCategoryIds: ["container-security", "aspm", "iac-security", "ai-coding-assistant-security", "mcp-security"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Which Snyk products are licensed: open source, code, container, or IaC?"],
+    openQuestions: [
+      "Which Snyk products are licensed: open source, code, container, or IaC?",
+      "Who is the permanent CEO, and does the leadership change affect roadmap or renewal terms?",
+      "Is Invariant's agent guardrail technology sold today, or still research inside Snyk Labs?",
+    ],
+    facts: [
+      { label: "Headquarters", value: "London and Boston (news report); founded in Israel", sourceId: "src-scp-snyk-calcalist-filings" },
+      { label: "Funding", value: "$196.5M Series G at a $7.4B valuation, 2022 (news report)", sourceId: "src-scp-snyk-calcalist-filings" },
+    ],
   }),
   vendor({
     id: "semgrep",
@@ -3341,12 +3350,22 @@ export const ecosystemVendors: Vendor[] = [
     name: "Cycode",
     formerNames: [],
     website: "https://cycode.com/",
-    positioning: "Application security platform often shortlisted for secrets detection and ASPM. Scanner behavior is unverified in this seed.",
+    positioning:
+      "AppSec platform combining application security testing, software supply-chain security and ASPM, now branded an Agentic Development Security Platform. ADLC Security (GA May 2026) discovers shadow AI, coding assistants and MCP servers, governs them with an AI bill of materials, and blocks secrets leaking into prompts; it now reaches developer workstations (package-install blocking, early access) and citizen developers (private preview). Maestro coordinates security agents to fix findings. Also known for secrets detection.",
     primaryCategoryIds: ["secrets-detection", "aspm"],
-    adjacentCategoryIds: ["sast", "sca", "cloud-vulnerability", "software-supply-chain"],
+    adjacentCategoryIds: ["sast", "sca", "cloud-vulnerability", "software-supply-chain", "ai-coding-assistant-security", "ai-governance"],
     identityScopes: ["nhi"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Is the evaluation secrets detection, ASPM, or both?"],
+    openQuestions: [
+      "Is the evaluation secrets detection, ASPM, or both?",
+      "Which package managers and operating systems does Workstation Protection support, and when does it leave early access?",
+      "Which coding agents and MCP clients do AI Guardrails reach, and how (IDE extension, CLI hook, or endpoint agent)?",
+    ],
+    facts: [
+      { label: "Headquarters", value: "New York, NY; R&D in Tel Aviv (vendor-stated)", sourceId: "src-scp-cycode-llms-info" },
+      { label: "Founded", value: "2019 (vendor-stated)", sourceId: "src-scp-cycode-llms-info" },
+      { label: "Funding", value: "About $81M through Series B (vendor-stated)", sourceId: "src-scp-cycode-llms-info" },
+    ],
   }),
   vendor({
     id: "appomni",
@@ -4371,12 +4390,21 @@ export const ecosystemVendors: Vendor[] = [
     name: "Chainguard",
     formerNames: [],
     website: "https://www.chainguard.dev/",
-    positioning: "Software supply-chain vendor associated with hardened images. Not an SCA scanner by assumption.",
+    positioning:
+      "Supplies hardened open-source artifacts rather than scanning: minimal zero-CVE container images, libraries, OS packages and VMs, plus hardened CI/CD workflows and AI agent skills through Chainguard Repository (Mar 2026). Founded in 2021 by ex-Google engineers; raised a $356M Series D at $3.5B and a $280M growth round in 2025.",
     primaryCategoryIds: ["software-supply-chain", "container-security"],
-    adjacentCategoryIds: ["sca"],
+    adjacentCategoryIds: ["sca", "ai-coding-assistant-security"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Images, build identity, or a scanner?"],
+    openQuestions: [
+      "Images, build identity, or a scanner?",
+      "Which artifact lines does the team need beyond images: libraries, OS packages, actions, or agent skills?",
+    ],
+    facts: [
+      { label: "Headquarters", value: "Kirkland, Washington (news report)", sourceId: "src-scp-chainguard-securityweek-d" },
+      { label: "Founded", value: "2021 (news report)", sourceId: "src-scp-chainguard-securityweek-d" },
+      { label: "Funding", value: "$356M Series D at a $3.5B valuation, Apr 2025, led by Kleiner Perkins and IVP", sourceId: "src-scp-chainguard-series-d" },
+    ],
   }),
   vendor({
     id: "endor-labs",
@@ -4431,12 +4459,20 @@ export const ecosystemVendors: Vendor[] = [
     name: "Arnica",
     formerNames: [],
     website: "https://www.arnica.io/",
-    positioning: "Pipeline and secrets-adjacent vendor on supply-chain shortlists. Scanner behavior is unverified.",
+    positioning:
+      "Pipelineless AppSec platform connected directly to source control, covering secrets, SCA and AI SAST. Its Arnie suite adds agentic rules that govern what coding agents (Copilot, Cursor, Claude Code) may do, plus an inventory of MCPs and skills. CEO and co-founder Nir Valtman; a backer of the Opengrep fork.",
     primaryCategoryIds: ["software-supply-chain"],
-    adjacentCategoryIds: ["secrets-detection"],
+    adjacentCategoryIds: ["secrets-detection", "sast", "ai-coding-assistant-security"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Pipeline controls, secrets, or both?"],
+    openQuestions: [
+      "Pipeline controls, secrets, or both?",
+      "How are agentic rules enforced if a developer edits or ignores them?",
+      "Has Arnica raised beyond its 2022 seed? No later round was found.",
+    ],
+    facts: [
+      { label: "Funding", value: "$7M seed, Oct 2022, led by Joule Ventures and First Rays (news report)", sourceId: "src-scp-arnica-techcrunch-seed" },
+    ],
   }),
   vendor({
     id: "xygeni",
@@ -4545,12 +4581,22 @@ export const ecosystemVendors: Vendor[] = [
     name: "Legit Security",
     formerNames: [],
     website: "https://www.legitsecurity.com/",
-    positioning: "Software supply-chain and ASPM vendor. Capabilities unverified.",
+    positioning:
+      "Agentic AppSec and ASPM platform that maps applications, pipelines and code ownership and uses AI agents to prepare fixes. VibeGuard runs on developer endpoints to discover coding agents and block dangerous commands, MCP servers and skills. Founded in 2020 by Roni Fuchs, Liav Caspi and Lior Barak; a backer of the Opengrep fork.",
     primaryCategoryIds: ["software-supply-chain", "aspm"],
-    adjacentCategoryIds: ["secrets-detection"],
+    adjacentCategoryIds: ["secrets-detection", "ai-coding-assistant-security", "agentic-runtime"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Pipeline controls, or a backlog of findings?"],
+    openQuestions: [
+      "Pipeline controls, or a backlog of findings?",
+      "Is VibeGuard sold separately from the ASPM platform?",
+      "How is the VibeGuard endpoint component deployed, and which agents does it cover beyond Claude Code, Cursor and Copilot?",
+    ],
+    facts: [
+      { label: "Headquarters", value: "Tel Aviv, Israel (news report, 2023); recent releases carry a Boston dateline", sourceId: "src-scp-legit-series-b" },
+      { label: "Founded", value: "2020 (news report)", sourceId: "src-scp-legit-ynet" },
+      { label: "Funding", value: "$80M total; investors include CRV, Bessemer, Cyberstarts and TCV (news report)", sourceId: "src-scp-legit-ynet" },
+    ],
   }),
   vendor({
     id: "socket",
@@ -4558,12 +4604,20 @@ export const ecosystemVendors: Vendor[] = [
     name: "Socket",
     formerNames: [],
     website: "https://socket.dev/",
-    positioning: "Dependency supply-chain vendor. A malicious-package signal is not a CVE scanner unless that is what they show.",
+    positioning:
+      "Open-source supply-chain security focused on malicious and risky packages rather than CVE lists alone: SCA, threat intel, an install-time firewall and Socket Zero patches. Acquired Secure Annex in Apr 2026 to extend coverage to browser and editor extensions, MCP servers and AI tools. Founded in 2020 by CEO Feross Aboukhadijeh; $1B valuation in May 2026.",
     primaryCategoryIds: ["sca", "software-supply-chain"],
-    adjacentCategoryIds: ["endpoint-control"],
+    adjacentCategoryIds: ["endpoint-control", "ai-coding-assistant-security"],
     identityScopes: ["not_an_identity_control"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Which ecosystems, and does it block the install?"],
+    openQuestions: [
+      "Which ecosystems, and does it block the install?",
+      "Which extension and MCP coverage from Secure Annex is live inside Socket today?",
+    ],
+    facts: [
+      { label: "Founded", value: "2020 (vendor-stated)", sourceId: "src-scp-socket-series-c" },
+      { label: "Funding", value: "$60M Series C at a $1B valuation, May 2026, led by Thrive Capital; $125M total (news report)", sourceId: "src-scp-socket-securityweek" },
+    ],
   }),
   vendor({
     id: "noname",

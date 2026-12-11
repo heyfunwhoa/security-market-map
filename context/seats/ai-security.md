@@ -47,6 +47,7 @@ Controls for models, AI apps, agents, and AI data paths, including approved acti
 - Are AI agents or MCP servers being given access to internal systems? Good fit if: Agent pilots with real credentials or tool access. (high weight, hypothesis)
 - Is there a named owner for AI risk? Good fit if: An AI security role or AI governance committee. (medium weight, hypothesis)
 - Is AI use limited to a chat tool with no internal data? Poor fit if: No AI features or agents in production. (medium weight, hypothesis)
+- Does the team judge agent controls by actions stopped rather than alerts raised? Good fit if: Pilot criteria that count blocked or redacted agent actions, not alert volume. (medium weight, hypothesis)
 
 ## Buying triggers
 

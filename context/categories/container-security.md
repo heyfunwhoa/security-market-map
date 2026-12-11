@@ -36,7 +36,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 - Aqua Security: Container and cloud-native security candidate. No image or runtime capability is checked.
 - Sysdig: Cloud and container security vendor named beside Wiz, Orca, and Aqua. Modules unverified.
-- Chainguard: Software supply-chain vendor associated with hardened images. Not an SCA scanner by assumption.
+- Chainguard: Supplies hardened open-source artifacts rather than scanning: minimal zero-CVE container images, libraries, OS packages and VMs, plus hardened CI/CD workflows and AI agent skills through Chainguard Repository (Mar 2026). Founded in 2021 by ex-Google engineers; raised a $356M Series D at $3.5B and a $280M growth round in 2025.
 - RapidFort: Container and image-hardening vendor on the supply-chain row. Not assumed to scan application code.
 
 ## Vendors (adjacent)

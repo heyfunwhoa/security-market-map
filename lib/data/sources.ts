@@ -1095,6 +1095,19 @@ export const sources: Source[] = [
       "FAQ saying brand changes toward Idira begin 31 May 2026 and that the platform name becomes Idira in a phased rollout.",
   },
   {
+    id: "src-vault-databases",
+    title: "Vault database secrets engine",
+    url: "https://developer.hashicorp.com/vault/docs/secrets/databases",
+    canonicalUrl: "https://developer.hashicorp.com/vault/docs/secrets/databases",
+    publisher: "HashiCorp",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-09",
+    volatility: "stable",
+    excerpt:
+      "Static roles: Vault stores and automatically rotates database passwords on a rotation_period or rotation_schedule. Dynamic roles use leases and Vault's revocation system.",
+  },
+  {
     id: "src-vault-dynamic",
     title: "Vault static and dynamic secrets",
     url: "https://developer.hashicorp.com/vault/tutorials/get-started/understand-static-dynamic-secrets",
@@ -1262,6 +1275,19 @@ export const sources: Source[] = [
     volatility: "moderate",
     excerpt:
       "Push protection blocks secrets before they reach a repository. Repository-level protection requires GitHub Secret Protection.",
+  },
+  {
+    id: "src-truffle-home",
+    title: "Truffle Security homepage",
+    url: "https://trufflesecurity.com/",
+    canonicalUrl: "https://trufflesecurity.com/",
+    publisher: "Truffle Security",
+    sourceType: "vendor_marketing",
+    publishedAt: null,
+    retrievedAt: "2026-12-09",
+    volatility: "fast",
+    excerpt:
+      "Continuous monitoring tracks key status to identify whether remediation has occurred, with customized alerts asking developers to rotate keys; each fix is automatically re-verified.",
   },
   {
     id: "src-trufflehog",
