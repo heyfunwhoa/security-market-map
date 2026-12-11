@@ -39,6 +39,7 @@ A record of what agents were asked, what they did and what changed, for investig
 - Asymptote Labs
 - Mint Security
 - Certiv
+- Harba (harba.ai)
 
 ## What buyers do instead
 
