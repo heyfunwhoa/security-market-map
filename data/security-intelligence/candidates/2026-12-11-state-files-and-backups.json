@@ -1,0 +1,245 @@
+{
+  "batch": "2026-12-11-state-files-and-backups",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "Found on 2026-12-11 while sourcing A key's day story drafts about secrets in Terraform state files, S3 object versions and database backups. Each claim was checked against the primary write-up (Sysdig, Neo Security, UpGuard); third-party text is paraphrased, not copied. Searched incidents.seed.json and every candidate batch for SCARLETEEL, Sysdig Terraform, EY, Ernst & Young, Neo Security, APIsec and UpGuard: no matching incident. Sysdig appears only in the 2026-12-05 LLMjacking candidate, a different incident.",
+  "excludedFromIncidents": [
+    "Pen Test Partners, Terraform state file in an overly permissive S3 bucket (assessment write-up): an authorized assessment with an unnamed client, not an incident",
+    "Sansec study of online stores leaving backups in public folders (2023): prevalence research without a specific victim incident",
+    "Cloud Security Alliance article on S3 versioning as shadow data (2023): guidance, not an incident"
+  ],
+  "excludedReason": "Assessments, prevalence studies and guidance inform the stories but are not incidents under the framework.",
+  "candidates": [
+    {
+      "incidentId": "incident:sysdig-scarleteel-terraform-state-aws-2023",
+      "title": "SCARLETEEL: Kubernetes container compromise leads to AWS data theft and a Terraform state file with another account's keys",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Sysdig Threat Research Team",
+          "canonicalUrl": "https://sysdig.com/blog/cloud-breach-terraform-data-theft/",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-11T16:30:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "Cloud Security Alliance",
+          "canonicalUrl": "https://cloudsecurityalliance.org/articles/scarleteel-operation-leveraging-terraform-kubernetes-and-aws-for-data-theft",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-11T16:30:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate mentions SCARLETEEL or a Terraform state file. The 2026-12-05 Sysdig LLMjacking candidate is a different incident.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:sysdig-scarleteel-terraform-state-aws-2023:1",
+          "statement": "Sysdig reported (February 28, 2023) that an attacker exploited a public-facing service in a self-managed Kubernetes cluster hosted in AWS and ran code inside the container.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://sysdig.com/blog/cloud-breach-terraform-data-theft/"
+        },
+        {
+          "id": "claim:sysdig-scarleteel-terraform-state-aws-2023:2",
+          "statement": "Per Sysdig, the attacker took the worker node's temporary role credentials from the instance metadata service (IMDSv1), and the role had excessive read permissions.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://sysdig.com/blog/cloud-breach-terraform-data-theft/"
+        },
+        {
+          "id": "claim:sysdig-scarleteel-terraform-state-aws-2023:3",
+          "statement": "Per Sysdig, a Terraform state file stored in an S3 bucket held an IAM user's access key and secret key in clear text for a second, connected AWS account; the attacker's attempts to use them mostly failed for lack of permissions.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://sysdig.com/blog/cloud-breach-terraform-data-theft/"
+        },
+        {
+          "id": "claim:sysdig-scarleteel-terraform-state-aws-2023:4",
+          "statement": "Per Sysdig, the attacker disabled some CloudTrail logging, took proprietary software and keys from Lambda function code, read over 1 TB from S3, and ran a cryptominer.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://sysdig.com/blog/cloud-breach-terraform-data-theft/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Unknown: the victim organization; Sysdig refers only to a customer environment.",
+        "Unknown: who the attacker was; Sysdig names the operation, not an actor.",
+        "Unknown: whether the keys in the Terraform state file were rotated afterward."
+      ]
+    },
+    {
+      "incidentId": "incident:ey-sql-server-backup-exposed-azure-2025",
+      "title": "EY: publicly reachable 4 TB SQL Server backup in cloud storage",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Neo Security",
+          "canonicalUrl": "https://www.neosecurity.nl/blog/ey-data-leak-4tb-sql-server-backup",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-11T16:30:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "The Register",
+          "canonicalUrl": "https://www.theregister.com/2025/10/29/ey_exposes_4tb_sql_database/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-11T16:30:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate mentions EY, Ernst & Young or Neo Security.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:ey-sql-server-backup-exposed-azure-2025:1",
+          "statement": "Neo Security reported finding a publicly reachable file of about 4 TB whose first bytes matched an unencrypted SQL Server backup, in storage tied to an Azure subscription.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.neosecurity.nl/blog/ey-data-leak-4tb-sql-server-backup"
+        },
+        {
+          "id": "claim:ey-sql-server-backup-exposed-azure-2025:2",
+          "statement": "Per Neo Security, it downloaded only the first 1,000 bytes and traced ownership to EY through merger documents and a DNS SOA lookup pointing to ey.com.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.neosecurity.nl/blog/ey-data-leak-4tb-sql-server-backup"
+        },
+        {
+          "id": "claim:ey-sql-server-backup-exposed-azure-2025:3",
+          "statement": "Per Neo Security, it found no security contact and sent about 15 LinkedIn messages before reaching EY's CSIRT; the issue was triaged and fully remediated one week later.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.neosecurity.nl/blog/ey-data-leak-4tb-sql-server-backup"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Not confirmed: what the backup contained. Neo Security says SQL backups typically hold API keys, tokens and service account passwords, but confirmed only the file format; news reports that list secrets as present go beyond the primary source.",
+        "Kind: filed as breach, the closest allowed value, for a public exposure; no unauthorized download is confirmed.",
+        "Unknown: how long the file was exposed and whether anyone else downloaded it.",
+        "Unknown: the exact date of discovery; Neo Security's post gives none. Secondary coverage is dated October 2025.",
+        "Unknown: the Azure storage service involved; Neo Security says only that it was in an Azure subscription."
+      ]
+    },
+    {
+      "incidentId": "incident:apisec-elasticsearch-exposed-credentials-2025",
+      "title": "APIsec: open Elasticsearch database with scan data and stored service credentials",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "UpGuard",
+          "canonicalUrl": "https://www.upguard.com/breaches/data-leak-apisec",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-11T16:30:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "TechCrunch",
+          "canonicalUrl": "https://techcrunch.com/2025/03/31/api-testing-firm-apisec-exposed-customer-data-during-security-lapse/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-11T16:30:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate mentions APIsec or UpGuard.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:apisec-elasticsearch-exposed-credentials-2025:1",
+          "statement": "UpGuard reported finding, on March 5, 2025, an exposed Elasticsearch database of over 3 TB belonging to APIsec, holding API scan configurations, scan results from 2018 to 2025, and personal information collected during scans.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.upguard.com/breaches/data-leak-apisec"
+        },
+        {
+          "id": "claim:apisec-elasticsearch-exposed-credentials-2025:2",
+          "statement": "Per UpGuard, an accounts index held six entries with service credentials, including an AWS access key and secret key and Slack and GitHub accounts, created in 2018; one AWS key also appeared in 218 scanner configurations. UpGuard did not test whether they were active.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.upguard.com/breaches/data-leak-apisec"
+        },
+        {
+          "id": "claim:apisec-elasticsearch-exposed-credentials-2025:3",
+          "statement": "Per UpGuard, the database was secured the same day it was detected.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.upguard.com/breaches/data-leak-apisec"
+        },
+        {
+          "id": "claim:apisec-elasticsearch-exposed-credentials-2025:4",
+          "statement": "TechCrunch reported that APIsec said the credentials belonged to a former employee who left two years earlier and were disabled when the employee left.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://techcrunch.com/2025/03/31/api-testing-firm-apisec-exposed-customer-data-during-security-lapse/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Unknown: whether the stored credentials still worked; UpGuard did not test them and APIsec says they were disabled.",
+        "Kind: filed as breach, the closest allowed value, for a public exposure; no unauthorized access is confirmed.",
+        "Unknown: how long the database was exposed before March 5, 2025, and whether anyone else accessed it."
+      ]
+    }
+  ]
+}
