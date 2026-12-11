@@ -3,7 +3,7 @@ id: "endpoint-control"
 type: "category"
 name: "Endpoint control and prevention"
 layer: "core"
-vendors: 24
+vendors: 30
 ---
 
 # Endpoint control and prevention
@@ -31,6 +31,8 @@ Controls aimed at what a device is doing above the file and the process: develop
 - Bloom Security: Tel Aviv company that came out of stealth in July 2026 with a $20M seed. Inventories AI agents, MCP servers, browser extensions, IDE plugins and code packages on employee devices and sets guardrails on what agents may access, execute and transmit.
 - Glow: Palo Alto company with most staff in Israel, founded 2025, that says it controls how AI agents and people do work: inventory of endpoint software and AI tools, hooks that decide coding-agent actions before they run, AI tool governance and software allowlisting. Launched July 2026 with a $180M Series A.
 - Airlock Digital: Adelaide, Australia application allowlisting vendor that extends its deny-by-default endpoint control to AI agents. Its Agentic Control capability uses the existing Airlock Enforcement Agent to evaluate an agent's proposed commands before they run and returns the policy decision to the agent (Agentic Steering).
+- HARBA: HARBA offers a commercial AI-security-posture platform that discovers AI assets and MCP servers and enforces signed runtime policies on AI/MCP traffic, including blocking unsafe tool calls, redaction and agent containment.
+- Identra: Identra says it inventories AI across browser, endpoint, identity, SaaS and cloud, records agent runs, and enforces policy at the tool call for coding agents, MCP servers, skills and plugins.
 - ThreatLocker: Zero trust endpoint platform built on application allowlisting, with storage, network, privilege and detection modules.
 
 ## Vendors (adjacent)
@@ -51,6 +53,10 @@ Controls aimed at what a device is doing above the file and the process: develop
 - Anomity
 - Certiv
 - Agen.co
+- Evoke Security
+- Metano
+- Waxell
+- HikmaAI
 - Remedio
 - 1stProtect.ai
 

@@ -3,7 +3,7 @@ id: "agent-observability"
 type: "category"
 name: "Agent observability"
 layer: "core"
-vendors: 9
+vendors: 10
 ---
 
 # Agent observability
@@ -39,6 +39,7 @@ A record of what agents were asked, what they did and what changed, for investig
 - Asymptote Labs
 - Mint Security
 - Certiv
+- Harba (harba.ai)
 
 ## What buyers do instead
 

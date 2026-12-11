@@ -3,7 +3,7 @@ id: "shadow-ai-discovery"
 type: "category"
 name: "Shadow AI and AI usage discovery"
 layer: "core"
-vendors: 16
+vendors: 17
 ---
 
 # Shadow AI and AI usage discovery
@@ -39,6 +39,7 @@ Finding the AI tools, accounts, browser extensions and agents employees use, san
 - Cato Networks
 - LayerX
 - Formal
+- Evoke Security
 - Aurascape
 - Aona AI
 - Reco

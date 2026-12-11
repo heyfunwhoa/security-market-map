@@ -3,7 +3,7 @@ id: "agent-identity"
 type: "category"
 name: "AI agent identity and runtime authorization"
 layer: "core"
-vendors: 47
+vendors: 52
 ---
 
 # AI agent identity and runtime authorization
@@ -35,6 +35,8 @@ Inventory and registration of agents, autonomous identity, delegated authorizati
 - NewCore: Tel Aviv and San Francisco identity platform built to authenticate, govern and control humans, machines and AI agents under one architecture, rather than extending a human-workforce directory.
 - JumpCloud: Cloud identity, access and device management vendor. Agentic IAM (launched April 2026, extended September 2026) discovers agents, registers them as identities with a required human owner, and governs their access alongside employees and devices.
 - Agentic Fabriq: Brokered access control for AI agents. For coding agents on developer machines, it ties each session to a named developer through OAuth, keeps provider credentials in a vault and injects them server-side, and logs every call.
+- Permit.io: Permit MCP Gateway gives each AI agent an identity delegated from a person and evaluates every MCP tool call against policy outside the model. It provides trust levels, consent, and an audit log for agent actions.
+- Arcade.dev: Arcade positions itself as an actions runtime and authorization layer that lets agents use enterprise tools on behalf of authenticated users. It centralizes authentication, authorization, policy enforcement, tool execution, and governance for production agents.
 - Hush Security: Identity platform for AI agents and non-human identities. The homepage leads with "IAM for AI agents" and groups the product into three layers: securing agents (discovery, an Agent Identity Provider and an access gateway), securing NHIs (runtime inventory, owners and lifecycle) and secretless access (verified workload identity and just-in-time credentials). The September 2025 launch led with replacing vault-managed static secrets; agent identity became the headline in 2026.
 - P0 Security: Just-in-time privileged access vendor now leading with runtime access control for AI agents. The Runtime Access platform names Access Management, Privilege Governance, Policy Studio and Inventory modules and applies one authorization model to users, machines and agents: discover identities and access paths, authorize each action at runtime with JIT privilege, deny or review, and log the full action chain.
 - SGNL: Continuous Identity: a runtime access enforcement layer between identity providers and the SaaS and hyperscaler resources that people, NHIs and AI agents reach, granting, denying or revoking access as risk changes. Acquired by CrowdStrike (announced 8 Jan 2026, closed 20 Feb 2026); sgnl.ai now serves CrowdStrike Falcon Next-Gen Identity Security.
@@ -65,6 +67,9 @@ Inventory and registration of agents, autonomous identity, delegated authorizati
 - OpenAI
 - Tego AI
 - Agen.co
+- Marquor
+- Highflame
+- Rig Security
 - BotAris
 - Linx Security
 - Permiso Security

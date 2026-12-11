@@ -3,7 +3,7 @@ id: "ai-red-teaming"
 type: "category"
 name: "AI red teaming and agent testing"
 layer: "core"
-vendors: 17
+vendors: 19
 ---
 
 # AI red teaming and agent testing
@@ -45,6 +45,8 @@ Attacking a model, AI application or agent before and after release to find prom
 
 - NeuralTrust
 - Straiker
+- Vijil
+- Saf3AI
 - Alice
 - DeepKeep
 - Guardrails AI
