@@ -67,6 +67,7 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "fortinet-virtue-ai", acquirer: "Fortinet", acquirerVendorId: "fortinet", target: "Virtue AI", targetVendorId: "virtue-ai", closedEventId: "evt-fortinet-virtue-close" },
   { id: "harvey-guardrails-ai", acquirer: "Harvey", target: "Guardrails AI", targetVendorId: "guardrails-ai", closedEventId: "evt-harvey-guardrails-close" },
   { id: "dragos-runzero", acquirer: "Dragos", acquirerVendorId: "dragos", target: "runZero", targetVendorId: "runzero", closedEventId: "evt-dragos-runzero-close" },
+  { id: "delinea-strongdm", acquirer: "Delinea", acquirerVendorId: "delinea", target: "StrongDM", targetVendorId: "strongdm", announcedEventId: "evt-delinea-strongdm-agree", closedEventId: "evt-delinea-acquires-strongdm", expectedClose: "Q1 2026" },
   { id: "okta-permiso", acquirer: "Okta", acquirerVendorId: "okta", target: "Permiso", targetVendorId: "permiso", announcedEventId: "evt-okta-permiso-intent", closedEventId: "evt-okta-permiso-close" },
   { id: "sailpoint-entro", acquirer: "SailPoint", acquirerVendorId: "sailpoint", target: "Entro", targetVendorId: "entro", announcedEventId: "evt-entro-intent", closedEventId: "evt-entro-close" },
   // Torq announced Jit as already acquired, so the one event is the close. Price undisclosed.

@@ -133,11 +133,12 @@ describe("deals and acquisitions", () => {
     expect(byId["crowdstrike-sgnl"]).toBe(43);
     expect(byId["a10-trojai"]).toBeNull();
     expect(byId["chkp-lakera"]).toBe(36);
+    expect(byId["delinea-strongdm"]).toBe(49);
     expect(byId["servicenow-armis"]).toBe(118);
     expect(byId["mitsubishi-nozomi"]).toBe(141);
     expect(byId["accenture-dragos"]).toBe(95);
     expect(byId["commvault-satori"]).toBe(35);
-    expect(medianDaysToClose(deals)).toEqual({ days: 43, count: 19 });
+    expect(medianDaysToClose(deals)).toEqual({ days: 46, count: 20 });
     expect(byId["harness-traceable"]).toBe(22);
     expect(medianDaysToClose([])).toBeNull();
   });

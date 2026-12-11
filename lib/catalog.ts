@@ -295,6 +295,11 @@ import {
   mcpSecurityClaims,
 } from "./data/mcp-security-scanners";
 import {
+  identityEnrichmentSources,
+  identityEnrichmentClaims,
+  identityEnrichmentEvents,
+} from "./data/identity-profile-enrichment-2026-12";
+import {
   legionVendors,
   legionProducts,
   legionSources,
@@ -532,6 +537,7 @@ function parseCatalog(): Catalog {
       ...runtimeHumanClaims,
       ...mcpSecurityClaims,
       ...agentSecurityClaims,
+      ...identityEnrichmentClaims,
       ...legionClaims,
       ...otRecoveryClaims,
       ...apiSecurityClaims,
@@ -760,6 +766,7 @@ function parseCatalog(): Catalog {
         ...runtimeHumanSources,
         ...mcpSecuritySources,
         ...agentSecuritySources,
+        ...identityEnrichmentSources,
         ...legionSources,
         ...otRecoverySources,
         ...apiSecuritySources,
@@ -856,6 +863,7 @@ function parseCatalog(): Catalog {
         ...sacrAcquiredEvents,
         ...sacrFigureCheckEvents,
         ...obsIastShadowEvents,
+        ...identityEnrichmentEvents,
         ...legionEvents,
         ...otRecoveryEvents,
         ...apiSecurityEvents,
