@@ -1,5 +1,7 @@
+import { archivedCopyUrl } from "@/lib/source-archive";
+import { claimFirm } from "@/lib/claim-firm";
 import Link from "next/link";
-import { correctionUrl } from "@/lib/corrections";
+import { SomethingOff } from "@/components/something-off";
 import { RecheckBadge } from "@/components/recheck-badge";
 import { SourceBadge } from "@/components/source-badge";
 import { catalog, sourceById } from "@/lib/catalog";
@@ -22,7 +24,7 @@ export function ClaimList({ claims, labels, linkable = false }: { claims: Claim[
       {claims.map((claim) => (
         <li key={claim.id} id={linkable ? claim.id : undefined} tabIndex={linkable ? -1 : undefined} className="min-w-0 scroll-mt-24 [overflow-wrap:anywhere] rounded-xl border border-border bg-card p-4 target:ring-2 target:ring-ring">
           <div className="flex flex-wrap items-center gap-2">
-            <SourceBadge claim={claim} />
+            <SourceBadge claim={claim} by={claimFirm(claim)} />
             {claimNeedsRecheck(claim, catalog.sources, catalog.asOf) ? <RecheckBadge asOf={catalog.asOf} /> : null}
             {labels?.[claim.id] ? (
               <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium">{labels[claim.id]}</span>
@@ -37,13 +39,13 @@ export function ClaimList({ claims, labels, linkable = false }: { claims: Claim[
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{noteWithoutCaveat(claim.notes)}</p>
           ) : null}
           <ClaimSource claim={claim} />
-          <a
-            href={correctionUrl({ path: `/sources?claim=${encodeURIComponent(claim.id)}`, title: claim.statement.slice(0, 60), record: `${claim.subjectType}:${claim.subjectId}`, claimId: claim.id })}
-            className="mt-2 inline-flex min-h-11 items-center text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
-            data-print="hide"
-          >
-            Suggest a correction
-          </a>
+          <SomethingOff
+            label="Suggest a correction"
+            variant="inline"
+            record={`${claim.subjectType}:${claim.subjectId}`}
+            claimId={claim.id}
+            quote={claim.statement}
+          />
         </li>
       ))}
     </ul>
@@ -64,7 +66,7 @@ function ClaimSource({ claim }: { claim: Claim }) {
   const source = sourceById(claim.sourceId);
   return (
     <div className="mt-3 text-sm">
-      <a
+      <a data-atlas-citation
         href={claim.sourceUrl}
         className="inline-block font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
@@ -96,6 +98,13 @@ function ClaimSource({ claim }: { claim: Claim }) {
               <dd className="inline">{formatDate(source.retrievedAt)}</dd>
             </div>
           </dl>
+          <a
+            href={archivedCopyUrl(claim.sourceUrl, source.retrievedAt)}
+            className="mt-2 inline-flex min-h-11 items-center text-xs text-primary underline underline-offset-4"
+          >
+            Archived copy (Internet Archive, nearest to {formatDate(source.retrievedAt)})
+            <span className="sr-only">. May differ slightly from the page we read.</span>
+          </a>
           {source.excerpt ? (
             <figure className="mt-2 border-l-2 border-border pl-2">
               <figcaption className="text-xs font-medium">Registry summary of this source (paraphrased; the claim above may cite a different passage)</figcaption>

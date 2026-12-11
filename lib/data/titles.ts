@@ -70,7 +70,7 @@ export const acronymGlossary: AcronymEntry[] = [
   { acronym: "TPRM", expansion: "Third-party risk management", seatIds: ["grc-owner"] },
   { acronym: "VRM", expansion: "Vendor risk management", seatIds: ["grc-owner"] },
   { acronym: "DPO", expansion: "Data Protection Officer", seatIds: ["privacy"] },
-  { acronym: "CPO", expansion: "Chief Privacy Officer", seatIds: ["privacy"], caution: "Also Chief Product Officer or Chief People Officer" },
+  { acronym: "CPO", expansion: "Chief Privacy Officer", seatIds: ["privacy"], caution: "Also Chief Product Officer (head-of-product) or Chief People Officer" },
   { acronym: "SATE", expansion: "Security awareness, training and education", seatIds: ["security-awareness"] },
   { acronym: "HRM", expansion: "Human risk management", seatIds: ["security-awareness"], caution: "Also human resources management" },
 
@@ -153,6 +153,17 @@ export const acronymGlossary: AcronymEntry[] = [
   { acronym: "GC", expansion: "General Counsel", seatIds: ["legal-counsel"] },
   { acronym: "FP&A", expansion: "Financial planning and analysis", seatIds: ["cfo"] },
   { acronym: "HRIS", expansion: "Human resources information system", seatIds: ["hr-people", "iga-owner"] },
+  { acronym: "CAE", expansion: "Chief Audit Executive", seatIds: ["internal-audit"] },
+  { acronym: "COO", expansion: "Chief Operating Officer", seatIds: ["coo-operations"] },
+  { acronym: "QSA", expansion: "Qualified Security Assessor (PCI)", seatIds: ["external-auditor"] },
+  { acronym: "CPA", expansion: "Certified Public Accountant", seatIds: ["external-auditor", "cfo"], caution: "Also common in finance teams" },
+  { acronym: "VAR", expansion: "Value-added reseller", seatIds: ["channel-partner"] },
+  { acronym: "CRO", expansion: "Chief Risk Officer", seatIds: ["enterprise-risk", "revenue-leader"], caution: "Also Chief Revenue Officer (revenue-leader); confirm which" },
+  { acronym: "ERM", expansion: "Enterprise risk management", seatIds: ["enterprise-risk"] },
+  { acronym: "CDO", expansion: "Chief Data Officer", seatIds: ["chief-data-officer"], caution: "Also Chief Digital Officer, which maps closer to cio" },
+  { acronym: "CDAO", expansion: "Chief Data and Analytics Officer", seatIds: ["chief-data-officer"] },
+  { acronym: "CMO", expansion: "Chief Marketing Officer", seatIds: ["marketing-leader"], caution: "In healthcare, also Chief Medical Officer" },
+  { acronym: "AP", expansion: "Accounts payable", seatIds: ["finance-ops"] },
 ];
 
 export type TitleForm = {
@@ -214,6 +225,20 @@ export const titleForms: Record<string, TitleForm> = {
   procurement: { stems: ["Procurement", "Sourcing", "Strategic Sourcing", "Purchasing", "Vendor Management"], icNouns: ["Specialist", "Analyst", "Buyer"], levels: allBelowC },
   "legal-counsel": { stems: ["Legal", "Commercial Legal", "Corporate Legal"], icNouns: ["Counsel", "Attorney", "Paralegal"], levels: allBelowC },
   "board-audit-committee": { stems: ["Board", "Audit Committee", "Risk Committee"], icNouns: ["Director", "Member"], levels: ["c-level"] },
+  "head-of-product": { stems: ["Product", "Product Management"], icNouns: [], levels: ["director", "vp", "c-level"] },
+  "internal-audit": { stems: ["Internal Audit", "IT Audit", "Audit"], icNouns: ["Auditor", "Analyst"], levels: [...allBelowC, "c-level"] },
+  "enterprise-risk": { stems: ["Enterprise Risk", "Enterprise Risk Management", "Risk Management", "Operational Risk"], icNouns: ["Analyst", "Specialist"], levels: [...allBelowC, "c-level"] },
+  "revenue-leader": { stems: ["Sales", "Revenue", "Sales Engineering", "Solutions Engineering"], icNouns: [], levels: ["director", "vp", "c-level"] },
+  "help-desk-support": { stems: ["Customer Support", "Support Operations", "Technical Support", "Customer Experience"], icNouns: ["Agent", "Specialist", "Representative"], levels: icToDirector },
+  "chief-data-officer": { stems: ["Data", "Data and Analytics", "Data Governance", "Data Platform", "Analytics"], icNouns: [], levels: ["director", "vp", "c-level"] },
+  "finance-ops": { stems: ["Accounts Payable", "Treasury", "Finance Operations", "Controller"], icNouns: ["Specialist", "Analyst", "Clerk"], levels: allBelowC },
+  "marketing-leader": { stems: ["Marketing", "Marketing Operations", "Growth", "Demand Generation"], icNouns: [], levels: ["manager", "director", "vp", "c-level"] },
+  communications: { stems: ["Communications", "Corporate Communications", "Public Relations", "PR"], icNouns: ["Specialist", "Manager"], levels: allBelowC },
+  "coo-operations": { stems: ["Plant Operations", "Manufacturing Operations", "Manufacturing", "Supply Chain", "Business Operations"], icNouns: ["Manager"], levels: ["manager", "director", "vp", "c-level"] },
+  "external-auditor": { stems: ["External Audit", "IT Assurance", "Attestation", "SOC 2 Assurance"], icNouns: ["Auditor", "Associate"], levels: allBelowC },
+  "cyber-insurance": { stems: ["Cyber Insurance", "Cyber Underwriting", "Cyber Risk Insurance"], icNouns: ["Underwriter", "Broker"], levels: allBelowC },
+  "breach-counsel": { stems: ["Data Breach", "Breach Response", "Privacy and Data Security"], icNouns: ["Attorney", "Counsel", "Associate"], levels: allBelowC },
+  "channel-partner": { stems: ["Reseller", "Solutions Provider", "Channel Sales"], icNouns: ["Account Manager", "Representative"], levels: allBelowC },
   "hr-people": { stems: ["People Operations", "People", "Human Resources", "HR", "HRIS"], icNouns: ["Specialist", "Partner", "Analyst"], levels: [...allBelowC, "c-level"] },
 };
 

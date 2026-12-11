@@ -3,7 +3,7 @@ id: "dast"
 type: "category"
 name: "Dynamic testing (DAST)"
 layer: "core"
-vendors: 9
+vendors: 14
 ---
 
 # Dynamic testing (DAST)
@@ -39,6 +39,11 @@ Testing a running application from the outside. Useful against what is deployed.
 - Tenable
 - Strix
 - Tenzai
+- Cytix
+- NowSecure
+- Appknox
+- Data Theorem
+- Whitespots
 
 ## What buyers do instead
 

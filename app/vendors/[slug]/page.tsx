@@ -1,3 +1,6 @@
+import { CoverageLine } from "@/components/coverage-line";
+import { PageActions } from "@/components/page-actions";
+import { vendorCoverage } from "@/lib/research-coverage";
 import { GitGuardianBuyerQuestions, GitGuardianPlatformProfile } from "@/components/gitguardian-platform-profile";
 import { VendorRoadmap } from "@/components/vendor-roadmap";
 import { CompanyResearchGaps, companyResearchGaps } from "@/components/company-research-gaps";
@@ -5,11 +8,17 @@ import { productDestination } from "@/lib/product-destination";
 import { productComparisonUrl, shortlistUrl } from "@/lib/landscape-shortlist";
 import { landscapeFilterUrl, initialLandscapeFilters, productSectionId } from "@/lib/landscape-filters";
 import { ProductBuyerContext } from "@/components/product-buyer-context";
+import { VendorAtAGlance } from "@/components/vendor-at-a-glance";
+import { ProductSectionNav } from "@/components/product-section-nav";
+import { Timeline, TimelineContent, TimelineItem } from "@/components/ui/timeline";
+import { TRUST_TONES, type TrustLabel } from "@/lib/evidence-labels";
+import { ChevronDown } from "lucide-react";
 import { isProductResearchSlug } from "@/lib/product-research";
 import { ProfileBreadcrumbs, ProfileLink } from "@/components/catalog-profile-navigation";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { correctionUrl } from "@/lib/corrections";
+import { correctionUrl, vendorAdditionUrl } from "@/lib/corrections";
+import { SomethingOff } from "@/components/something-off";
 import { capabilitiesWithoutClaims, relationshipGroups, vendorTrail } from "@/lib/vendor-wayfinding";
 import { vendorTimeline } from "@/lib/vendor-timeline";
 import { VendorPrintBrief } from "@/components/vendor-print-brief";
@@ -76,6 +85,28 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
     }))],
   }));
 
+  const notResearched = [
+    related.length === 0 && "related products",
+    vendorDeals.length === 0 && events.length === 0 && "acquisitions or renames",
+    vendorClaims.length === 0 && "company-level claims",
+    stories.length === 0 && "customer stories",
+    prices.length === 0 && "pricing",
+  ].filter((item): item is string => Boolean(item));
+
+  // Template order for every vendor page (docs/product/page-templates.md): what it is, what it
+  // does, what it sells, where it's bought, what changed, commercial signals, then the questions
+  // still open for the call.
+  const pageSections = [
+    { id: "at-a-glance", label: "At a glance" },
+    { id: "evidence", label: "Evidence" },
+    ...(vendorClaims.length > 0 ? [{ id: "company-claims", label: "Company claims" }] : []),
+    { id: "products", label: products.length === 1 ? "Product" : `Products (${products.length})` },
+    ...(related.length > 0 ? [{ id: "related-heading", label: "Where it's bought" }] : []),
+    ...(vendorDeals.length > 0 || events.length > 0 ? [{ id: "deals", label: "Acquisitions" }] : []),
+    { id: "change-log", label: "What changed" },
+    { id: gaps ? "research-gaps" : "open-questions", label: "Questions for the call" },
+  ];
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
       <VendorPrintBrief
@@ -91,6 +122,8 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
       />
       <ProfileBreadcrumbs catalogFallback={{ href: landscapeFilterUrl(initialLandscapeFilters, vendor.name), label: "Catalog results" }} trail={trail} current={vendor.name} />
       <PageIntro kicker="Company" title={vendor.name} lede={vendor.positioning} />
+      <CoverageLine coverage={vendorCoverage(vendor.id)} kind="vendor" className="mt-2" />
+      <PageActions kind="vendor" href={`/vendors/${vendor.slug}`} name={vendor.name} />
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <StatusPill status={vendor.verificationStatus} />
         {vendor.formerNames.map((name) => (
@@ -98,23 +131,20 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
             Formerly {name}
           </span>
         ))}
-        <a className="text-sm text-primary underline-offset-4 hover:underline" href={vendor.website}>
-          Official site
-        </a>
+        <span className="text-sm text-muted-foreground">
+          <SomethingOff label="Suggest a correction" record={`vendor:${vendor.id}`} />
+        </span>
         <a
-          className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
-          href={correctionUrl({ path: `/vendors/${vendor.slug}`, title: vendor.name, record: `vendor:${vendor.id}` })}
+          className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          href={vendorAdditionUrl({ id: vendor.id, name: vendor.name })}
+          referrerPolicy="no-referrer"
           data-print="hide"
         >
-          Suggest a correction
+          Suggest profile research (public GitHub issue)
         </a>
       </div>
-      {vendor.identityScopes.length > 0 ? (
-        <p className="mt-3 text-sm text-muted-foreground">
-          Scope marked for filtering: {vendor.identityScopes.map(scopeLabel).join(", ")}. Scope is a
-          research starting point, not a certified coverage claim.
-        </p>
-      ) : null}
+      <ProductSectionNav sections={pageSections} />
+      <VendorAtAGlance vendor={vendor} categories={catalog.categories} sourceFor={sourceById} lastChecked={summary.lastChecked ?? null} />
       {vendor.id === "gitguardian" && <>
         <GitGuardianBuyerQuestions />
         <GitGuardianPlatformProfile />
@@ -131,7 +161,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           </ul>
         </details>
       </nav>}
-      <section aria-labelledby="evidence-summary" className="mt-6 rounded-xl border border-border bg-card p-4">
+      <section id="evidence" tabIndex={-1} aria-labelledby="evidence-summary" className="vp-section mt-6 scroll-mt-24 rounded-xl border border-border bg-card p-4">
         <h2 id="evidence-summary" className="text-lg font-semibold">Evidence on this page</h2>
         {summary.total === 0 ? (
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -139,10 +169,14 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
           </p>
         ) : (
           <>
-            <p className="mt-2 text-sm leading-6">
-              {summary.labelCounts.map(([label, count]) => `${count} ${label}`).join(" · ")}
-              {summary.lastChecked ? ` · last checked ${formatDate(summary.lastChecked)}` : ""}
-            </p>
+            <ul aria-label="Claims by how far they were checked" className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+              {summary.labelCounts.map(([label, count]) => (
+                <li key={label} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${TRUST_TONES[label as TrustLabel] ?? "border-border"}`}>
+                  <span className="font-semibold tabular-nums">{count}</span> {label}
+                </li>
+              ))}
+              {summary.lastChecked ? <li className="text-muted-foreground">Last checked {formatDate(summary.lastChecked)}</li> : null}
+            </ul>
             {summary.capabilityNames.length > 0 ? (
               <ul aria-label="Capabilities with a claim" className="mt-3 flex flex-wrap gap-2">
                 {summary.capabilityNames.map((name) => (
@@ -177,7 +211,14 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
       </section>
       {monitor ? <ResearchPanelLive initial={monitor} /> : null}
 
-      <section className="mt-8">
+      {vendorClaims.length > 0 ? <section id="company-claims" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
+        <h2 className="text-2xl">Company-level claims</h2>
+        <div className="mt-3">
+          <ClaimList claims={vendorClaims} />
+        </div>
+      </section> : null}
+
+      <section id="products" tabIndex={-1} className="vp-section mt-8 scroll-mt-24">
         <h2 className="text-2xl">Products</h2>
         {products.length === 0 && <div className="mt-2 text-sm">
           <p>No product is mapped to this company yet.</p>
@@ -198,37 +239,31 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
               <p className="mt-2 text-sm text-muted-foreground">
                 {availabilityLabel(product.availability)}. {product.availabilityNote}
               </p>
-              <a className="mt-2 inline-block text-sm text-primary underline-offset-4 hover:underline" href={product.officialUrl}>
+              <a className="mt-1 inline-flex min-h-11 items-center text-sm text-primary underline-offset-4 hover:underline" href={product.officialUrl}>
                 Product source
               </a>
               <ProfileLink href={productComparisonUrl(product)} className="ml-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">Compare {product.name}</ProfileLink>
               <div className="mt-3">
                 <h4 className="mb-3 font-semibold">Product evidence and research gaps</h4>
                 <ClaimList claims={claimsForSubject("product", product.id)} linkable />
-                <div className="mt-4">
-                  <ProductBuyerContext categories={catalog.categories} primaryIds={product.primaryCategoryIds} adjacentIds={product.adjacentCategoryIds} />
-                </div>
+                <details className="vp-disclosure group mt-4 rounded-lg border border-border px-4">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                    Who buys this, and the decision they make
+                    <ChevronDown aria-hidden="true" className="vp-chevron size-4 shrink-0 text-muted-foreground group-open:rotate-180" />
+                  </summary>
+                  <div className="pb-4">
+                    <ProductBuyerContext categories={catalog.categories} primaryIds={product.primaryCategoryIds} adjacentIds={product.adjacentCategoryIds} />
+                  </div>
+                </details>
               </div>
             </li>
           ))}
         </ul>
       </section>
 
-      {gaps ? (
-        <CompanyResearchGaps gaps={gaps} questions={vendor.openQuestions} claims={productClaims} />
-      ) : (
-        <section className="mt-10">
-          <h2 className="text-2xl">Open questions</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
-            {vendor.openQuestions.map((question) => <li key={question}>{question}</li>)}
-          </ul>
-        </section>
-      )}
-
-      <section className="mt-10" aria-labelledby="related-heading">
-        <h2 id="related-heading" className="text-2xl">Related products by use case</h2>
+      {related.length > 0 ? <section className="mt-10" aria-labelledby="related-heading">
+        <h2 id="related-heading" tabIndex={-1} className="scroll-mt-24 text-2xl">Related products by use case</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Only links recorded with a reason, in a named buyer scenario. Products are never paired because they share a category.</p>
-        {related.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">No related product is recorded yet.</p> : null}
         {related.map((group) => (
           <div key={group.heading} className="mt-5">
             <h3 className="text-lg font-semibold">{group.heading}</h3>
@@ -260,7 +295,7 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
                   <p className="mt-1 text-muted-foreground">{edge.rationale}</p>
                   {other && edge.type === "direct_competitor" && <ProfileLink href={shortlistUrl([product.id, other.id], edge.useCaseId)} className="mr-4 inline-flex min-h-11 items-center text-primary underline underline-offset-4">Compare {product.name} and {other.name}</ProfileLink>}
                   {source && (
-                    <a href={source.url} className="mt-1 inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+                    <a data-atlas-citation href={source.url} className="mt-1 inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
                       {source.publisher} · {source.title}
                     </a>
                   )}
@@ -270,9 +305,9 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
             </ul>
           </div>
         ))}
-      </section>
+      </section> : null}
 
-      <section className="mt-10">
+      {vendorDeals.length > 0 || events.length > 0 ? <section id="deals" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
         <h2 className="text-2xl">Acquisitions and renames</h2>
         {vendorDeals.length ? (
           <p className="mt-1 text-sm text-muted-foreground">
@@ -287,44 +322,51 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
             · <Link href="/deals" className="text-primary underline underline-offset-4">See all deals and acquisitions</Link>
           </p>
         ) : null}
-        {events.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">No dated corporate event in this seed.</p>
-        ) : (
+        {events.length > 0 ? (
           <ol className="mt-3 space-y-3">
             {events.map((event) => (
               <li key={event.id} className="rounded-xl border border-border p-4 text-sm leading-6">
                 <p className="text-xs text-muted-foreground">{formatDate(event.date)}</p>
                 <p className="font-semibold">{event.title}</p>
                 <p className="mt-1">{event.summary}</p>
-                <a className="text-primary underline underline-offset-4" href={sourceById(event.sourceId)?.url}>
+                <a data-atlas-citation className="text-primary underline underline-offset-4" href={sourceById(event.sourceId)?.url}>
                   Source
                 </a>
               </li>
             ))}
           </ol>
-        )}
-      </section>
+        ) : null}
+      </section> : null}
 
-      <section className="mt-10">
-        <h2 className="text-2xl">Company-level claims</h2>
-        <div className="mt-3">
-          <ClaimList claims={vendorClaims} />
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 id="customer-stories" className="scroll-mt-24 text-2xl">Customer stories</h2>
-        {stories.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">
-            None seeded. Vendor-published stories are not implied, and no customer logos were added to fill the page.
-          </p>
+      <section id="change-log" tabIndex={-1} className="vp-section mt-10 scroll-mt-24" aria-labelledby="change-log-heading">
+        <h2 id="change-log-heading" className="text-2xl">What changed</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Built from the dates on this company&apos;s events and claims. Nothing here is added by hand. The full claims are above.</p>
+        {timeline.length === 0 ? (
+          <p className="mt-3 text-sm text-muted-foreground">No dated change yet.</p>
         ) : (
-          <ul className="mt-3 space-y-3">
+          <Timeline className="mt-4">
+            {timeline.slice(0, 12).map((entry, index, shown) => (
+              <TimelineItem key={`${entry.date}-${entry.kind}-${index}`} state={entry.kind === "checked" ? "future" : "past"} last={index === shown.length - 1}>
+                <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{formatDate(entry.date)} · {entry.label}</p>
+                <TimelineContent className="mt-0.5">
+                  <p className="line-clamp-3">{entry.text}</p>
+                  {entry.href ? <a href={entry.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source</a> : null}
+                </TimelineContent>
+              </TimelineItem>
+            ))}
+          </Timeline>
+        )}
+        {timeline.length > 12 ? <p className="mt-3 text-sm text-muted-foreground">Showing the 12 most recent of {timeline.length} entries.</p> : null}
+      </section>
+
+      {stories.length > 0 ? <section className="mt-10">
+        <h2 id="customer-stories" className="scroll-mt-24 text-2xl">Customer stories</h2>
+        <ul className="mt-3 space-y-3">
             {stories.map((story) => (
               <li key={story.id} className="rounded-xl border border-border p-4 text-sm leading-6">
                 <StatusPill status={story.proofType} />
                 <h3 className="mt-2 font-semibold">
-                  <a className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring" href={sourceById(story.sourceId)?.url}>
+                  <a data-atlas-citation className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring" href={sourceById(story.sourceId)?.url}>
                     {story.title}
                   </a>
                 </h3>
@@ -332,16 +374,10 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
               </li>
             ))}
           </ul>
-        )}
-      </section>
+      </section> : null}
 
-      <section className="mt-10">
+      {prices.length > 0 ? <section className="mt-10">
         <h2 className="text-2xl">Pricing signals</h2>
-        {prices.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">
-            No public list price, promotional offer, field signal, or quote is recorded for these products.
-          </p>
-        ) : (
           <ul className="mt-3 space-y-3">
             {prices.map((price) => (
               <li key={price.id} className="rounded-xl border border-border p-4 text-sm leading-6">
@@ -351,27 +387,38 @@ export default async function VendorPage({ params }: { params: Promise<{ slug: s
               </li>
             ))}
           </ul>
-        )}
-      </section>
+      </section> : null}
 
-      <section className="mt-10" aria-labelledby="change-log">
-        <h2 id="change-log" className="text-2xl">What changed</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Built from the dates on this company&apos;s events and claims. Nothing here is added by hand. The full claims are above.</p>
-        {timeline.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">No dated change yet.</p>
-        ) : (
-          <ol className="mt-4 space-y-4 border-l-2 border-border pl-5">
-            {timeline.slice(0, 12).map((entry, index) => (
-              <li key={`${entry.date}-${entry.kind}-${index}`} className="relative text-sm leading-6">
-                <span aria-hidden="true" className={`absolute top-1.5 -left-[27px] size-3 rounded-full border-2 border-background ${entry.kind === "checked" ? "bg-stone-400" : "bg-primary"}`} />
-                <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{formatDate(entry.date)} · {entry.label}</p>
-                <p className="mt-0.5 line-clamp-3">{entry.text}</p>
-                {entry.href ? <a href={entry.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">Source</a> : null}
-              </li>
-            ))}
-          </ol>
-        )}
-        {timeline.length > 12 ? <p className="mt-3 text-sm text-muted-foreground">Showing the 12 most recent of {timeline.length} entries.</p> : null}
+      {gaps ? (
+        <CompanyResearchGaps gaps={gaps} questions={vendor.openQuestions} claims={productClaims} />
+      ) : (
+        <section id="open-questions" tabIndex={-1} className="vp-section mt-10 scroll-mt-24">
+          <h2 className="text-2xl">Open questions</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6">
+            {vendor.openQuestions.map((question) => <li key={question}>{question}</li>)}
+          </ul>
+        </section>
+      )}
+
+      {notResearched.length > 0 ? (
+        <section className="mt-10" aria-labelledby="not-researched">
+          <h2 id="not-researched" className="text-lg font-semibold">Not researched yet</h2>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
+            Nothing is recorded for {notResearched.join(", ")}. Missing here means no one has looked yet, not that none exists.
+          </p>
+        </section>
+      ) : null}
+
+      <section className="mt-10 border-t border-border pt-6 text-sm leading-6 text-muted-foreground" aria-labelledby="about-profile">
+        <h2 id="about-profile" className="text-base font-semibold text-foreground">About this profile</h2>
+        <p className="mt-1">
+          Status: <StatusPill status={vendor.verificationStatus} />. The status says how far this company record has been reviewed, not how good the company is.
+        </p>
+        {vendor.identityScopes.length > 0 ? (
+          <p className="mt-2">
+            Scope tags used for filtering: {vendor.identityScopes.map(scopeLabel).join(", ")}. These are a research starting point, not a certified coverage claim.
+          </p>
+        ) : null}
       </section>
     </main>
   );

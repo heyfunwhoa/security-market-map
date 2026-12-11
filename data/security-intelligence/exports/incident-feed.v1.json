@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "asOf": "2026-12-05",
+  "asOf": "2026-12-06",
   "usageRules": [
     "Every fact comes from the listed sources; cite the source when you use it.",
     "Each source's rightsNote limits how it may be reused. Keep it with the citation, and check the publisher's terms before reusing any source text.",
@@ -11,6 +11,130 @@
     "Secret types and exposure location are only what the sources state; an empty list means not stated, not none. Location is where the first exposed secret sat."
   ],
   "incidents": [
+    {
+      "id": "incident:doordash-ai-tools-user-data-2026",
+      "slug": "doordash-ai-tools-user-data-2026",
+      "title": "DoorDash: attackers using automated AI tools reached user contact information",
+      "kind": "breach",
+      "disclosedOn": "2026-12-03",
+      "occurredOn": null,
+      "summary": "DoorDash said that in November 2026 it found unauthorized actors had used automated AI tools to gain access to information about its users, and that it shut down the access, patched the affected systems and opened an investigation. It said most of the affected data was contact information such as names, email addresses, phone numbers and delivery addresses, and that no full bank account data, payment card data, passwords or government ID numbers were accessed. DoorDash said it contacted law enforcement, engaged an independent cybersecurity firm and notified affected users, and that it has no evidence of who the actors are or of the data being used to cause harm.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "DoorDash's notice shows no publication date; 3 December 2026 comes from press coverage.",
+        "The number of affected users and the entry point are not stated.",
+        "What 'automated AI tools' means in practice is not described.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:doordash-nov-2026-security-incident",
+          "publisher": "DoorDash",
+          "type": "company_incident_report",
+          "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+          "publishedOn": null,
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:m365-device-code-phishing-rogue-devices-2026",
+      "slug": "m365-device-code-phishing-rogue-devices-2026",
+      "title": "Device-code phishing campaign registers rogue Entra ID devices in hundreds of Microsoft 365 tenants",
+      "kind": "intrusion",
+      "disclosedOn": "2026-12-03",
+      "occurredOn": null,
+      "summary": "Huntress reported an active device-code phishing campaign in which the attacker registers its own Windows devices to compromised Microsoft 365 accounts, observing 468 registrations across 326 identities in 305 organizations during November 2026. Huntress says most rogue devices are named MH- followed by 16 hex characters and report Windows build 10.0.19041.928, the default in the public ROADtools toolkit. A device registered to a compromised account receives a Primary Refresh Token, which gives single sign-on to the user's Microsoft 365 apps and keeps working after a password reset.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "microsoft_cloud"
+      ],
+      "uncertaintyNotes": [
+        "Huntress's page shows no publication date; 3 December 2026 comes from press coverage.",
+        "The affected organizations are Huntress partner tenants and are not named.",
+        "Whether this is one actor or several using the same tooling is not stated."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:huntress-device-code-phishing-m365-2026",
+          "publisher": "Huntress",
+          "type": "security_research",
+          "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+          "publishedOn": null,
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": [
+        {
+          "categoryId": "itdr",
+          "categoryName": "Identity threat detection and posture (ITDR, ISPM)",
+          "rationale": "Huntress describes attackers registering their own devices to compromised accounts and keeping access through tokens that survive a password reset, the identity-persistence risk identity threat detection tools are bought to find.",
+          "doesNotImply": "That any identity threat detection product detected or would have stopped this campaign."
+        }
+      ]
+    },
+    {
+      "id": "incident:lifestance-vendor-data-access-2026",
+      "slug": "lifestance-vendor-data-access-2026",
+      "title": "LifeStance Health: incident at a third-party vendor exposes LifeStance data held on the vendor's systems",
+      "kind": "breach",
+      "disclosedOn": "2026-12-03",
+      "occurredOn": null,
+      "summary": "LifeStance Health said on 3 December 2026 that one of its third-party vendors had a cybersecurity incident that resulted in unauthorized access to certain LifeStance data held on the vendor's systems, and that LifeStance's own operations were not affected. It said it activated incident response, engaged outside experts and had not determined the incident to be material.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [],
+      "uncertaintyNotes": [
+        "The release names neither the vendor nor the data involved. Press reports say a marketing vendor and patient names, phone numbers and emails; not confirmed by the loaded release.",
+        "The loaded copy is LifeStance's PR Newswire release as republished by Benzinga; LifeStance's own update page was not loaded.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:lifestance-cybersecurity-incident-statement-2026",
+          "publisher": "LifeStance Health (PR Newswire release, via Benzinga)",
+          "type": "company_incident_report",
+          "url": "https://www.benzinga.com/pressreleases/26/12/n63828199/lifestance-health-group-statement-cybersecurity-incident",
+          "publishedOn": "2026-12-03",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": [
+        {
+          "categoryId": "third-party-risk",
+          "categoryName": "Third-party risk",
+          "rationale": "LifeStance says the unauthorized access happened on a third-party vendor's systems holding LifeStance data, the vendor-exposure risk third-party risk programs are bought to manage.",
+          "doesNotImply": "That a third-party risk tool would have flagged this vendor, which LifeStance does not name."
+        }
+      ]
+    },
     {
       "id": "incident:perplexity-autonomous-ai-credential-hunt-2026",
       "slug": "perplexity-autonomous-ai-credential-hunt-2026",
@@ -30,8 +154,7 @@
         "No actor is named. Cairn is an open-source harness also seen in other campaigns, including incident:cl-sta-1238-cairn-ai-intrusions-2026; no link between the operators is stated.",
         "The attacker's intended use of the targeted models is not known.",
         "Perplexity's page shows no publication date; 2 December 2026 comes from outside citations of the post.",
-        "Perplexity also describes its own product's role in detection. That is the company's account, not evidence that a product would have prevented the incident.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "Perplexity also describes its own product's role in detection. That is the company's account, not evidence that a product would have prevented the incident."
       ],
       "lastReviewedOn": "2026-12-05",
       "sources": [
@@ -41,6 +164,128 @@
           "type": "company_incident_report",
           "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
           "publishedOn": "2026-12-02",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:softwareok-tampered-installers-2026",
+      "slug": "softwareok-tampered-installers-2026",
+      "title": "SoftwareOK: Q-Dir and DesktopOK installers on the official download and update channel carried a Python RAT",
+      "kind": "supply_chain",
+      "disclosedOn": "2026-12-02",
+      "occurredOn": null,
+      "summary": "Microsoft Threat Intelligence reported on 2 December 2026 that installers and updaters for SoftwareOK's Q-Dir and DesktopOK utilities on the vendor's official download and update channel were tampered with to install DeviceSync, a Python remote access trojan, while still launching the real application. Microsoft saw the trojan used for system discovery and for searches for AI and machine-learning software, and on some devices a separate native backdoor with its own command-and-control connections. Microsoft says it has not attributed the activity to a named actor and that how the upstream packages were modified is unconfirmed.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [],
+      "uncertaintyNotes": [
+        "No statement from SoftwareOK was found.",
+        "Press reports cite AhnLab ASEC as an earlier reporter; its report was not loaded, so disclosedOn is Microsoft's date.",
+        "The number of affected users is not stated."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:microsoft-softwareok-attack-chain-2026",
+          "publisher": "Microsoft Threat Intelligence",
+          "type": "security_research",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+          "publishedOn": "2026-12-02",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": [
+        {
+          "categoryId": "software-supply-chain",
+          "categoryName": "Software supply chain",
+          "rationale": "Microsoft describes installers and updaters on the vendor's official download and update channel tampered with to deliver a remote access trojan, a compromise of the software delivery chain.",
+          "doesNotImply": "That software supply chain tools cover consumer download sites or would have caught this tampering."
+        },
+        {
+          "categoryId": "malware-analysis",
+          "categoryName": "File and malware analysis",
+          "rationale": "Microsoft analyzed the delivered Python trojan and a separate native backdoor, the file-level analysis this category exists for.",
+          "doesNotImply": "That a malware analysis product was used by Microsoft or would have flagged these files earlier."
+        }
+      ]
+    },
+    {
+      "id": "incident:cyberstrikeai-isp-linux-intrusion-2026",
+      "slug": "cyberstrikeai-isp-linux-intrusion-2026",
+      "title": "AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console",
+      "kind": "intrusion",
+      "disclosedOn": "2026-12-01",
+      "occurredOn": null,
+      "summary": "Microsoft Threat Intelligence reported on 1 December 2026 an intrusion at an internet service provider in which rapid, adaptive activity on Linux systems was consistent with AI-assisted orchestration, and linked infrastructure in the operation to an instance of CyberStrikeAI. After entering through a custom PHP application and recovering database access material, the operation queried subscriber records about seven minutes after the first recovered command and uploaded PHP shells to three peer servers within 13 minutes. Microsoft says AI assisted portions of the operation but the evidence does not establish complete autonomy, and it saw seven more intrusions with shared patterns that it could not link to a known AI console.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents"
+      ],
+      "uncertaintyNotes": [
+        "The internet service provider and the seven other victims are not named.",
+        "The link to CyberStrikeAI is through infrastructure, not code; Microsoft says the platform is built for authorized penetration testing."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:microsoft-cyberstrikeai-linux-intrusion-2026",
+          "publisher": "Microsoft Threat Intelligence",
+          "type": "security_research",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "publishedOn": "2026-12-01",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:ai-agents-payment-processor-card-theft-2026",
+      "slug": "ai-agents-payment-processor-card-theft-2026",
+      "title": "SOCRadar: exposed attacker server indicates AI agents breached three payment processors and took card data",
+      "kind": "breach",
+      "disclosedOn": "2026-11-30",
+      "occurredOn": null,
+      "summary": "SOCRadar reported on 30 November 2026 that an exposed attacker server showed a financially motivated actor had run the open-source Strix agent for 28 assessments of 26 affiliate and payment providers between 17 and 25 November 2026. SOCRadar assesses with medium confidence that agents from the Cairn framework compromised three payment processors and exfiltrated card data, giving 737,793 card numbers that passed structural validation, 184,965 of them with CVVs. SOCRadar says it notified all affected entities and identifies them only by region and sector.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents",
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "The victims are not named and have not confirmed publicly. All figures come from the attacker's files as analyzed by SOCRadar, and the compromise is SOCRadar's medium-confidence assessment.",
+        "Whether this belongs in the feed's scope or a broader card-fraud category is open for the reviewer; it is recorded because it is a sourced intrusion carried out by AI agents.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:socradar-ai-agents-payment-processors-2026",
+          "publisher": "SOCRadar Threat Research Unit",
+          "type": "security_research",
+          "url": "https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/",
+          "publishedOn": "2026-11-30",
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
       ],
@@ -69,8 +314,7 @@
       "uncertaintyNotes": [
         "How the AWS account login was obtained is not published; easyDNS says its post-mortem continues.",
         "easyDNS reports unauthorized use of some customers' stored AWS keys but not how many keys were exposed or used, or what they were used for.",
-        "easyDNS says the incident was not related to the php2shell vulnerabilities.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "easyDNS says the incident was not related to the php2shell vulnerabilities."
       ],
       "lastReviewedOn": "2026-12-05",
       "sources": [
@@ -93,6 +337,57 @@
       "marketCategories": []
     },
     {
+      "id": "incident:trojanpony-fake-agent-skills-2026",
+      "slug": "trojanpony-fake-agent-skills-2026",
+      "title": "TrojanPony: fake 'improved' coding-agent skills and hijacked repositories spread a Windows credential stealer",
+      "kind": "malware_campaign",
+      "disclosedOn": "2026-11-26",
+      "occurredOn": null,
+      "summary": "AIR Security Research Lab reported on 26 November 2026 that since July an attacker had published fake 'improved' copies of popular coding-agent skills and plugins, such as ponytail and andrej-karpathy-skills, carrying a Windows malware kit; 487 public repositories carried the kit as of 26 November. The kit runs a renamed, validly signed Notepad++ updater that side-loads a malicious libcurl.dll, adds Microsoft Defender exclusions and installs a trojan that abuse.ch tracks as MopsStealer. Using a stolen token from one developer, the attacker committed the kit to 20 of that developer's repositories on 17 November and added a GitHub Actions workflow that sent CI secrets to a Telegram chat.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "ai_agents",
+        "github",
+        "github_actions"
+      ],
+      "uncertaintyNotes": [
+        "No count of infected machines is given.",
+        "AIR says three public skill scanners marked one malicious skill as passing; that is AIR's observation of third-party tools on 26 November and is not repeated as fact here."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:air-trojanpony-2026",
+          "publisher": "AIR Security Research Lab",
+          "type": "security_research",
+          "url": "https://www.air.security/blog-posts/trojanpony",
+          "publishedOn": "2026-11-26",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": [
+        {
+          "categoryId": "ai-coding-assistant-security",
+          "categoryName": "AI coding assistant security",
+          "rationale": "AIR describes fake copies of popular coding-agent skills and plugins delivering malware, the risk from what developers add to AI coding assistants.",
+          "doesNotImply": "That any AI coding assistant security product detected these skills."
+        },
+        {
+          "categoryId": "software-supply-chain",
+          "categoryName": "Software supply chain",
+          "rationale": "AIR describes 487 public repositories carrying the kit and a stolen token used to commit it to one developer's repositories with a malicious workflow, a source and build pipeline compromise.",
+          "doesNotImply": "That software supply chain tools would have blocked the commits or the workflow."
+        }
+      ]
+    },
+    {
       "id": "incident:1password-employee-github-account-backend-2026",
       "slug": "1password-employee-github-account-backend-2026",
       "title": "Attacker used a hijacked 1Password employee GitHub account to reach source code, CI/CD and customer account records",
@@ -109,8 +404,7 @@
       "uncertaintyNotes": [
         "How the employee's GitHub account was taken over is not yet published; 1Password says a root cause analysis will follow.",
         "1Password does not say how many customers' records were downloaded.",
-        "The invitation and recovery tokens are described by 1Password as unable to access an account on their own; it reports no evidence of account takeovers.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "The invitation and recovery tokens are described by 1Password as unable to access an account on their own; it reports no evidence of account takeovers."
       ],
       "lastReviewedOn": "2026-12-05",
       "sources": [
@@ -149,8 +443,7 @@
         "How the first version-control credential was stolen is not established; Doist's leading theory, a compromised employee device, is unconfirmed.",
         "Doist says the recorded commands show what the attacker requested, not that every search completed or every result was retrieved.",
         "The version-control platform is not named.",
-        "disclosedOn is the page's first publication (24 November 2026, 16:11 UTC), from its update log.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "disclosedOn is the page's first publication (24 November 2026, 16:11 UTC), from its update log."
       ],
       "lastReviewedOn": "2026-12-05",
       "sources": [
@@ -160,6 +453,95 @@
           "type": "company_incident_report",
           "url": "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU",
           "publishedOn": "2026-11-24",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": []
+    },
+    {
+      "id": "incident:openrouter-inference-provider-prompt-leaks-2026",
+      "slug": "openrouter-inference-provider-prompt-leaks-2026",
+      "title": "OpenRouter off-boards three inference providers after researchers report data compromised or data policies not upheld",
+      "kind": "breach",
+      "disclosedOn": "2026-11-22",
+      "occurredOn": null,
+      "summary": "OpenRouter said on 22 November 2026 that researchers had reported that certain inference providers had data compromised or had shown evidence that their data policies were not upheld, and that the findings showed no breach of OpenRouter itself. It said it off-boarded three providers, removed 125 endpoints from Zero Data Retention eligibility (some as a precaution) and notified all potentially affected customers. OpenRouter credits a Dragos report and links security announcements from Atlas Cloud, GMI Cloud, MiniMax, Novita, Phala, Prime Intellect, StreamLake and Together.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "OpenRouter's notice does not name the three off-boarded providers. Press reports name Together AI, Phala and Novita; not confirmed by OpenRouter's page.",
+        "The providers' own posts and the Dragos report were not loaded. Press reports say Together's post describes a coding agent committing a credential to a public repository; not used here.",
+        "Recorded as one event from OpenRouter's notice. It can be split into per-provider records if the providers' own posts are loaded.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:openrouter-inference-provider-data-incidents-2026",
+          "publisher": "OpenRouter",
+          "type": "company_incident_report",
+          "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+          "publishedOn": "2026-11-22",
+          "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "salesNote": null,
+      "industries": [],
+      "secretExposure": {
+        "secretTypes": [],
+        "exposureLocations": [],
+        "note": null
+      },
+      "marketCategories": [
+        {
+          "categoryId": "third-party-risk",
+          "categoryName": "Third-party risk",
+          "rationale": "OpenRouter off-boarded three inference providers it routes customer requests to after reports that some providers' data was compromised or their data policies were not upheld.",
+          "doesNotImply": "That a third-party risk program would have surfaced these provider issues first."
+        },
+        {
+          "categoryId": "ai-data-security",
+          "categoryName": "AI data security",
+          "rationale": "The reported issue is how inference providers handled data sent to AI models, the exposure AI data security tools are bought to control.",
+          "doesNotImply": "That any AI data security product would have prevented the provider-side issues."
+        }
+      ]
+    },
+    {
+      "id": "incident:cleverbridge-payment-card-data-2026",
+      "slug": "cleverbridge-payment-card-data-2026",
+      "title": "Cleverbridge: third party copied personal data, including some payment card data, from its e-commerce platform",
+      "kind": "breach",
+      "disclosedOn": "2026-11-20",
+      "occurredOn": null,
+      "summary": "Cleverbridge said it detected unauthorized activity in its platform on 4 November 2026, took the affected systems offline and brought them back the same day, and later found that a third party had copied a limited amount of personal data, including a small amount of payment card data. It said the data may include details of payment cards used for purchases through Cleverbridge, in a minority of cases with CVV data, and that the incident was not ransomware. Cleverbridge began notifying affected people on 20 November.",
+      "epistemicStatus": "reported",
+      "affectedEcosystems": [
+        "saas"
+      ],
+      "uncertaintyNotes": [
+        "Cleverbridge's page shows no publication date; disclosedOn is 20 November, the date Cleverbridge says it began notifying affected people.",
+        "How the attacker got in and how many cardholders were affected are not stated.",
+        "Merchants whose customers were affected are not named.",
+        "No ATT&CK technique is asserted until a separate sourced mapping review."
+      ],
+      "lastReviewedOn": "2026-12-06",
+      "sources": [
+        {
+          "id": "source:cleverbridge-incident-update-2026",
+          "publisher": "Cleverbridge",
+          "type": "company_incident_report",
+          "url": "https://grow.cleverbridge.com/incident-update",
+          "publishedOn": null,
           "rightsNote": "Citation and short paraphrase only; check publisher terms before reuse."
         }
       ],
@@ -190,8 +572,7 @@
       "uncertaintyNotes": [
         "StepSecurity says the initial access vector, the credential used and the uploader's identity are not established.",
         "A new maintainer account was added to the project the same day; its role is not established.",
-        "Static analysis shows token requests were attempted, not that tokens were issued or used.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "Static analysis shows token requests were attempted, not that tokens were issued or used."
       ],
       "lastReviewedOn": "2026-11-26",
       "sources": [
@@ -378,8 +759,7 @@
       ],
       "uncertaintyNotes": [
         "Victim names and count are not stated; attribution is 'suspected'.",
-        "Not a Claude Code vulnerability: the attacker already had repository access and abused a configuration file.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "Not a Claude Code vulnerability: the attacker already had repository access and abused a configuration file."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -503,8 +883,7 @@
       ],
       "uncertaintyNotes": [
         "Root cause and the origin of the first credential are not yet published; Apify promised a preliminary report by 20 November, not found as of 21 November.",
-        "Token rotation and 2FA-reset details come from a customer notice seen by BleepingComputer, not Apify's public page.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "Token rotation and 2FA-reset details come from a customer notice seen by BleepingComputer, not Apify's public page."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -576,8 +955,7 @@
       "uncertaintyNotes": [
         "Accounts overlap heavily with GhostAction's October wave, but Aikido does not attribute November to the same actor.",
         "Counts differ by source and method (1,806, 1,835 and SafeDep's 8,093 repositories with malicious commits).",
-        "disclosedOn uses the earliest dated coverage captured; Aikido's post date was not captured.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "disclosedOn uses the earliest dated coverage captured; Aikido's post date was not captured."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -662,7 +1040,7 @@
       "kind": "breach",
       "disclosedOn": "2026-11-11",
       "occurredOn": null,
-      "summary": "Notion's advisory says its vendor Fireworks AI told it in early November 2026 that attackers accessed a dataset of Notion AI chat transcripts used for the Insights feature, affecting fewer than 1% of workspaces. Notion revoked Notion API keys found in affected messages, reported third-party API keys to their issuers, disconnected from Fireworks and told customers to rotate any passwords or keys pasted into Notion AI.",
+      "summary": "Notion's advisory says its vendor Fireworks AI first told it on 2 November 2026 that a small dataset had been accessed, which Notion initially found held only synthetic test data. After Fireworks reported possible customer data on 6 November and confirmed the dataset on 8 November, Notion found it included Notion AI chat transcripts used for the Insights feature, affecting fewer than 1% of workspaces. Notion disconnected from Fireworks, revoked Notion API keys found in affected messages, reported third-party API keys to their issuers, and told affected workspaces to rotate any credentials pasted into Notion AI during the incident timeframe.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas",
@@ -748,7 +1126,7 @@
       "kind": "intrusion",
       "disclosedOn": "2026-11-10",
       "occurredOn": null,
-      "summary": "Barracuda says it gave a cloud access key to a third-party AI vendor for a past project and never retired it. After the vendor's development environment was compromised, the attacker used the key from 1 to 2 November 2026, about 44 hours, moving through about 10 cloud accounts via a chain of stolen secrets and making a build workflow print secrets into job logs. Barracuda asked affected Managed XDR customers to recreate integration credentials.",
+      "summary": "Barracuda says it gave a cloud access key to a third-party vendor, a company working in AI, for a past project and never retired it. After the vendor's development environment was compromised in October, the attacker used the key from 1 to 2 November 2026, about 44 hours, moving through about 10 cloud accounts via a chain of stolen secrets and pushing branches that triggered a build workflow which printed secrets into job logs, encoded to get past log masking. Barracuda found the activity on 4 November, after it had stopped, and asked affected Managed XDR customers to recreate integration credentials.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "ci_cd",
@@ -758,7 +1136,8 @@
         "The AI vendor is unnamed; not assumed to be Fireworks.",
         "The $740,000 compute figure in Barracuda's post refers to Railway, not Barracuda.",
         "Barracuda says the tooling matches ARTEX, which many groups use; the match describes method, not actor.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "Barracuda's own timestamps (1 November 04:33 to 2 November 23:31 UTC) span about 43 hours; '44 hours' is its rounded figure.",
+        "Barracuda writes that short-lived, narrowly scoped credentials would have stopped the intrusion at its first step. That is the victim's own assessment, recorded as such."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -908,8 +1287,7 @@
       "uncertaintyNotes": [
         "Wiz gives no victim count; Sentra says dozens of Qubole customers were affected.",
         "How the Qubole account credentials were obtained is unknown; Qubole had not commented.",
-        "The attacker used the open-source TruffleHog tool to check which stolen credentials were live. Sales use: mention neutrally as attackers using open-source tools; it does not imply Truffle Security involvement.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "The attacker used the open-source TruffleHog tool to check which stolen credentials were live. Sales use: mention neutrally as attackers using open-source tools; it does not imply Truffle Security involvement."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -1000,8 +1378,7 @@
         "The report says access began 'as early as' 8 November; occurredOn is left null.",
         "Observation of confidential-mode requests is stated as possible, not confirmed.",
         "The 25 November update widens agent exposure beyond 18 without giving a figure.",
-        "NEAR AI found no indication that stored Private Chat conversations or uploaded files were accessed.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "NEAR AI found no indication that stored Private Chat conversations or uploaded files were accessed."
       ],
       "lastReviewedOn": "2026-11-30",
       "sources": [
@@ -1039,8 +1416,7 @@
       ],
       "uncertaintyNotes": [
         "Attribution is not stated.",
-        "Dosu says customers need to take no action; that is the company's assessment.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "Dosu says customers need to take no action; that is the company's assessment."
       ],
       "lastReviewedOn": "2026-11-26",
       "sources": [
@@ -1126,8 +1502,7 @@
       ],
       "uncertaintyNotes": [
         "A campaign with unnamed victims; recorded as an incident by owner decision.",
-        "Microsoft does not attribute this activity to Storm-0940 or any named actor.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "Microsoft does not attribute this activity to Storm-0940 or any named actor."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -1698,7 +2073,7 @@
       "kind": "intrusion",
       "disclosedOn": "2026-10-31",
       "occurredOn": null,
-      "summary": "Northflank's incident report says that on 30 October 2026 an attacker exploited a previously unknown flaw in an API component to run commands with access to the platform database and the keys used to decrypt stored secrets. About 1.5% of customer teams had secret values extracted, and reported misuse so far involves AI provider keys. Northflank told all users to treat every secret as exposed and rotated platform keys.",
+      "summary": "Northflank's incident report says that on 30 October 2026 an attacker exploited a previously unknown flaw in an API component to run commands with access to the platform database and the keys used to decrypt stored secrets. About 1.5% of customer teams had secret values extracted (1.8% of stored secret values), and reported misuse so far involves AI provider keys. Northflank fixed the flaw 82 minutes after the first alert, told all users to treat every secret as exposed, rotated platform keys and engaged FTI Consulting.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas",
@@ -1708,7 +2083,9 @@
         "Who raised the first alert differs: Northflank credits its own monitoring at 11:43 UTC; BleepingComputer says the alert came from Wiz. Both are kept attributed.",
         "disclosedOn uses BleepingComputer's 31 October report, the earliest dated public account captured; Northflank's full report is dated later.",
         "No shared attacker with other October AI-platform incidents is established.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "No ATT&CK technique is asserted until a separate sourced mapping review.",
+        "Northflank's timeline puts the theft at 02:41 to 03:11 UTC on 30 October, after probing that began on 29 October; the alert reached the team at 11:43, about 8.5 hours after the theft ended.",
+        "Northflank says the attacker appears to have used AI code generation to modify its scripts in real time; the brief still records attacker AI use as unknown pending review."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -1956,7 +2333,8 @@
         "Downstream of incident:fireworks-ai-eval-secrets-2026; kept separate by owner decision.",
         "Fewer than 0.01% of customers had API credentials exposed; at most 5,000 users could have received the tampered builds.",
         "Not a vulnerability in Anthropic's product or Open VSX, per Cursor.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "No ATT&CK technique is asserted until a separate sourced mapping review.",
+        "Cursor says the last attacker activity it saw was on 1 November and was blocked. It redeployed all production infrastructure as a precaution, while saying production systems were not affected."
       ],
       "lastReviewedOn": "2026-11-21",
       "sources": [
@@ -2085,7 +2463,8 @@
         "'Agent swarm' and the starting point in a vendor dependency are Warp's working assessment ('appears', 'likely'), not a finding.",
         "The 1% figure is stated as an upper bound pending investigation.",
         "The statement is a post by Warp's CEO on X; no fuller Warp incident report was found in this review.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "No ATT&CK technique is asserted until a separate sourced mapping review.",
+        "Single source: one post on X by Warp's CEO. Public claims should say so until a fuller report or second primary source appears."
       ],
       "lastReviewedOn": "2026-12-05",
       "sources": [
@@ -2500,7 +2879,8 @@
         "How the 'distillation attack' relates to the intrusion, the root cause and the attacker are not stated.",
         "Reports of unauthorized spend on affected provider accounts come from users and secondary coverage, not from OpenCode.",
         "Third-party roundups (e.g. Wiz's 'Black October' list) group this with other AI developer platform incidents; no shared attacker is established by OpenCode's statement.",
-        "No ATT&CK technique is asserted until a separate sourced mapping review."
+        "No ATT&CK technique is asserted until a separate sourced mapping review.",
+        "Single source: one short post on X by OpenCode. Public claims should say so until a fuller report or second primary source appears."
       ],
       "lastReviewedOn": "2026-12-05",
       "sources": [
@@ -4418,7 +4798,7 @@
       ],
       "uncertaintyNotes": [
         "The Nx maintainers' own advisory is not yet captured as a source.",
-        "How the npm publishing token was first stolen is reported by secondary sources only.",
+        "Wiz's 28 August update traces the root cause to a GitHub Actions workflow open to code injection through pull request titles, run with the pull_request_target trigger.",
         "Any relationship to the Shai-Hulud npm compromise is by ecosystem only and has not been reviewed.",
         "No ATT&CK technique is asserted until a separate sourced mapping review."
       ],
@@ -4501,7 +4881,7 @@
       "kind": "breach",
       "disclosedOn": "2025-08-26",
       "occurredOn": null,
-      "summary": "Google Threat Intelligence Group reported that from as early as 8 August through at least 18 August 2025, the actor it tracks as UNC6395 used compromised OAuth tokens for the Salesloft Drift app to export large volumes of data from many Salesforce instances, then searched the data for secrets such as AWS access keys and Snowflake tokens. Salesloft and Salesforce revoked all Drift access and refresh tokens on 20 August. Google later confirmed Drift Email tokens were used on 9 August to read mail in a very small number of Google Workspace accounts.",
+      "summary": "Google Threat Intelligence Group reported that from as early as 8 August through at least 18 August 2025, the actor it tracks as UNC6395 used compromised OAuth tokens for the Salesloft Drift app to export large volumes of data from many Salesforce instances, then searched the data for secrets such as AWS access keys and Snowflake tokens. Salesloft and Salesforce revoked all Drift access and refresh tokens on 20 August. In a 28 August update, Google confirmed Drift Email tokens were used on 9 August to read mail in a very small number of Google Workspace accounts.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas"
@@ -4800,7 +5180,7 @@
       "kind": "intrusion",
       "disclosedOn": "2024-02-01",
       "occurredOn": null,
-      "summary": "Cloudflare reported that it did not rotate one service token and three service accounts leaked in the October 2023 Okta compromise because it mistakenly believed they were unused. A threat actor used them between 14 and 17 November 2023 to access Cloudflare's Confluence wiki and Jira.",
+      "summary": "Cloudflare reported that it did not rotate one service token and three service accounts leaked in the October 2023 Okta compromise because it mistakenly believed they were unused. A threat actor used them from 14 November 2023 to access Cloudflare's Confluence wiki and Jira, returned on 22 November to establish persistence and reach its source code system, and was detected on 23 November; all access was cut off on 24 November.",
       "epistemicStatus": "reported",
       "affectedEcosystems": [
         "saas"

@@ -25,6 +25,7 @@ Secure the shared internal platform: CI/CD guardrails, workload identity, runtim
 - Infrastructure-as-code security (`iac-security`)
 - Secrets management (`secrets-management`)
 - Application security posture (`aspm`)
+- Certificate lifecycle management (PKI) (`certificate-lifecycle`)
 
 ## Pains
 

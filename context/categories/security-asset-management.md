@@ -3,7 +3,7 @@ id: "security-asset-management"
 type: "category"
 name: "Cyber asset management"
 layer: "core"
-vendors: 3
+vendors: 7
 ---
 
 # Cyber asset management
@@ -28,10 +28,14 @@ A consolidated inventory of devices, accounts, and cloud assets from the tools t
 
 - Axonius: Cyber asset management vendor. The inventory is the product. It does not replace EDR or vulnerability scanning.
 - JupiterOne: Asset and relationship graph on CAASM shortlists beside Axonius. No coverage claim is checked.
+- runZero: Agentless asset discovery and exposure management across IT, OT, IoT, cloud and mobile: asset inventory, exposures, attack paths and segmentation validation without agents, authentication or appliances. Acquired by Dragos on 21 Sep 2026 alongside NetRise.
 
 ## Vendors (adjacent)
 
 - Armis
+- Tanium
+- Iru
+- Panaseer
 
 ## What buyers do instead
 

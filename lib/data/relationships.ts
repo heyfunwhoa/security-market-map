@@ -820,6 +820,9 @@ export const relationships: Relationship[] = [
 ];
 
 export const pricingSignals: PricingSignal[] = [
+  { id: "price-bay-aws-endpoint", productId: "bay-platform", signalType: "public_list", statement: "Bay's AWS Marketplace listing prices Bay Endpoint at $24,000 for 100 endpoints on a 12-month contract.", amountLabel: "$24,000 / 100 endpoints / 12 months", asOf: "2026-12-08", sourceId: "src-bay-aws-marketplace", caveats: "Marketplace list price; private offers and negotiated pricing may differ." },
+  { id: "price-bay-aws-cloud", productId: "bay-platform", signalType: "public_list", statement: "The same listing prices Bay Cloud Workloads at $12,000 for 100 cloud workloads on a 12-month contract.", amountLabel: "$12,000 / 100 cloud workloads / 12 months", asOf: "2026-12-08", sourceId: "src-bay-aws-marketplace", caveats: "Marketplace list price; private offers may differ." },
+  { id: "price-bay-aws-browser", productId: "bay-platform", signalType: "public_list", statement: "The listing prices Bay Browser, an add-on to Bay Endpoint, at $8,000 for 100 browser licenses on a 12-month contract.", amountLabel: "$8,000 / 100 browser licenses / 12 months", asOf: "2026-12-08", sourceId: "src-bay-aws-marketplace", caveats: "Add-on to Bay Endpoint; private offers may differ." },
   {
     id: "price-gitguardian-nhi-free",
     productId: "gitguardian",

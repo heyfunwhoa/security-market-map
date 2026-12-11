@@ -8,7 +8,7 @@ vendors: 4
 
 # Identity orchestration and authorization
 
-Policy engines and relationship-based authorization that sit beside the directory and the IGA suite. They decide an action. They are not, by themselves, a certification campaign.
+Policy engines and relationship-based authorization that sit beside directories and IGA suites. A policy decision point evaluates attributes, relationships and scope; a policy enforcement point applies the decision to an action. A decision alone is neither enforcement nor an access certification.
 
 **Buyer question:** Where does the allow or deny happen at the moment of the call?
 

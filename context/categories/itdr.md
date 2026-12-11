@@ -3,7 +3,7 @@ id: "itdr"
 type: "category"
 name: "Identity threat detection and posture (ITDR, ISPM)"
 layer: "core"
-vendors: 22
+vendors: 31
 ---
 
 # Identity threat detection and posture (ITDR, ISPM)
@@ -43,6 +43,8 @@ From 7 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - SentinelOne: Homepage retrieved 26 Oct 2026 describes endpoint and identity protection in one agent, and says the platform detects, contains, and responds. That detection sentence is not an endpoint-only cell and not an ITDR cell.
 - AuthMind: AuthMind markets identity observability: correlating access-path activity of human, non-human and AI agent identities across cloud, SaaS and on-premises.
 - SpyCloud: SpyCloud connects recovered breach and infostealer data to customer watchlists for investigation.
+- Permiso Security: Identity threat detection and response vendor, now part of Okta and branded "Permiso by Okta" on its product pages. The Universal Identity Graph links human, non-human and AI identities to their credentials and runtime actions. Named lines: Discover (free identity inventory), Protect (posture), Defend (ITDR), a Risk Score Engine, AI Security (agent discovery, runtime attribution and kill switches) and SandyClaw (sandbox for agent skills). Okta announced the acquisition on 30 Jul 2026 and closed it on 26 Aug 2026.
+- Unosecur: Unified Identity Fabric for humans, NHIs and AI agents across multi-cloud, SaaS, IdPs and on-premises: inventory and access-path graph, activity monitoring with MITRE ATT&CK-aligned insights, least-privilege enforcement with access reviews and compliance mapping, and an MCP Gateway for MCP-connected agents.
 
 ## Vendors (adjacent)
 
@@ -55,12 +57,19 @@ From 7 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Vectra AI
 - DTEX Systems
 - Obsidian Security
+- ClearVector
 - Thinkst Applied Research
 - Acalvio
 - Orchid Security
 - Push Security
 - Searchlight Cyber
 - Material Security
+- Huntress
+- Linx Security
+- ObserveID
+- Reco
+- SGNL
+- Oak
 
 ## What buyers do instead
 
@@ -81,5 +90,6 @@ From 7 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Attack-path assessment
 - A breach or near-miss starts with stolen or abused credentials.
 - The MDR provider misses an incident or can't cover cloud and identity.
+- A caller impersonating an employee gets, or nearly gets, a password or MFA reset from the help desk.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

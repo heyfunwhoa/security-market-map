@@ -215,7 +215,7 @@ export const vendors: Vendor[] = [
     positioning:
       "IBM Verify is a workforce identity stack. IBM closed the HashiCorp acquisition in February 2025. Keep Vault as a separate product and a separate evaluation from Verify.",
     primaryCategoryIds: ["workforce-identity"],
-    adjacentCategoryIds: ["iga", "secrets-management"],
+    adjacentCategoryIds: ["iga", "secrets-management", "pqc-readiness"],
     identityScopes: ["human"],
     verificationStatus: "research_candidate",
     openQuestions: ["Is the incumbent Verify, Vault, or both, and who owns each contract?"],
@@ -416,12 +416,12 @@ export const vendors: Vendor[] = [
     formerNames: [],
     website: "https://www.strongdm.com/",
     positioning:
-      "Infrastructure access product on privileged-access shortlists. No capability is asserted in this seed.",
+      "Universal access management with just-in-time runtime authorization, per Delinea. Part of Delinea since 5 Mar 2026; www.strongdm.com redirected to delinea.com/strongdm on 9 Dec 2026.",
     primaryCategoryIds: ["pam"],
     adjacentCategoryIds: ["nhi"],
     identityScopes: ["human"],
     verificationStatus: "research_candidate",
-    openQuestions: ["What infrastructure is in scope, and is there already a vault?"],
+    openQuestions: ["What infrastructure is in scope, and is there already a vault?", "Is StrongDM still sold on its own, or only as part of the Delinea Platform?"],
   }),
   vendor({
     id: "hashicorp",
@@ -447,12 +447,12 @@ export const vendors: Vendor[] = [
     formerNames: [],
     website: "https://www.akeyless.io/",
     positioning:
-      "Secrets management and machine-credential vendor. Shortlist it against Vault for issuance. Do not assume NHI governance parity.",
-    primaryCategoryIds: ["secrets-management"],
-    adjacentCategoryIds: ["nhi"],
-    identityScopes: ["nhi"],
+      "Secrets management and machine access platform. On 2 Dec 2026 Akeyless announced Identity & Secrets Intelligence (ISI) for discovering identities, secrets and certificates and prioritizing risk through policies and a security graph. Separate issuance, discovery and agent runtime products when evaluating the platform.",
+    primaryCategoryIds: ["secrets-management", "nhi"],
+    adjacentCategoryIds: ["secrets-detection", "agent-identity", "agentic-runtime"],
+    identityScopes: ["nhi", "agent"],
     verificationStatus: "research_candidate",
-    openQuestions: ["Is the evaluation vault replacement, or machine-identity governance?"],
+    openQuestions: ["Which ISI, secrets management and runtime controls are licensed and deployed? How are code credentials validated and how is access actually enforced?"],
   }),
   vendor({
     id: "amazon-web-services",
@@ -463,7 +463,7 @@ export const vendors: Vendor[] = [
     positioning:
       "AWS offers services for storing secrets, managing cloud access, checking configurations and prioritizing exposures. Amazon Cognito serves application teams managing customer sign-in.",
     primaryCategoryIds: ["secrets-management", "cnapp", "cspm"],
-    adjacentCategoryIds: ["nhi", "ciem", "wim", "ctem", "ciam"],
+    adjacentCategoryIds: ["nhi", "ciem", "wim", "ctem", "ciam", "cloud-model-platforms"],
     identityScopes: ["nhi", "not_an_identity_control", "human"],
     verificationStatus: "research_candidate",
     openQuestions: ["Are secrets single-cloud, and who owns IAM Identity Center versus the vault?"],
@@ -644,6 +644,7 @@ export const vendors: Vendor[] = [
     identityScopes: ["human", "nhi"],
     verificationStatus: "research_candidate",
     openQuestions: ["Is CIEM already entitled in the Wiz agreement?"],
+    facts: [{ label: "Ownership", value: "Google (Google Cloud); agreed 18 Mar 2025, closed 11 Mar 2026; Wiz brand retained", sourceId: "src-google-wiz-close" }],
   }),
   vendor({
     id: "crowdstrike",
@@ -718,6 +719,171 @@ export const vendors: Vendor[] = [
 ];
 
 export const products: Product[] = [
+  {
+    "id": "aws-continuum-penetration-testing",
+    "slug": "aws-continuum-penetration-testing",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Continuum for penetration testing",
+    "positioning": "AWS says continuous penetration tests run at deployment in a CI/CD pipeline and emit remediation guidance. Its threat-modeling capability evaluates design documents or code using STRIDE.",
+    "primaryCategoryIds": [
+      "autonomous-pentesting"
+    ],
+    "adjacentCategoryIds": [
+      "threat-modeling",
+      "dast"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "not_an_identity_control"
+    ],
+    "availability": "generally_available",
+    "availabilityNote": "AWS announced GA for continuous testing and threat modeling on Dec 1; check the supported Regions and testing scope. Formerly AWS Security Agent.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-continuum-software-supply-chain",
+    "slug": "aws-continuum-software-supply-chain",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Continuum for software supply chain",
+    "positioning": "AWS says this capability evaluates open-source packages and MCP servers before installation, blocking those classified as malicious in supported developer or build environments.",
+    "primaryCategoryIds": [
+      "software-supply-chain"
+    ],
+    "adjacentCategoryIds": [
+      "mcp-security"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "not_an_identity_control"
+    ],
+    "availability": "limited",
+    "availabilityNote": "Package/MCP blocking is in public preview; hardened runtime images are separately in gated preview. Check supported environments and Regions.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-software-supply-chain-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-continuum-threats",
+    "slug": "aws-continuum-threats",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Continuum for threats",
+    "positioning": "AWS says the service correlates GuardDuty, CloudTrail, Config and customer context, produces an investigation report and can take authorized containment actions for supported AWS credentials and EC2 resources.",
+    "primaryCategoryIds": [
+      "ai-soc-investigation"
+    ],
+    "adjacentCategoryIds": [
+      "cloud-detection",
+      "soar"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "not_an_identity_control"
+    ],
+    "availability": "limited",
+    "availabilityNote": "Gated preview as of Dec 1; response options are limited to supported actions and customer authorization.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-threats-gated-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-continuum-agents",
+    "slug": "aws-continuum-agents",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Continuum for agents",
+    "positioning": "AWS says this capability discovers agents across AWS, Azure and GCP, including unregistered agents, and presents evidence about their identities, permissions, models and tools.",
+    "primaryCategoryIds": [
+      "shadow-ai-discovery"
+    ],
+    "adjacentCategoryIds": [
+      "agent-identity",
+      "ai-governance"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "agent"
+    ],
+    "availability": "limited",
+    "availabilityNote": "Gated preview in selected Regions; confirm supported workload and inventory coverage.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-iam-agent-workload-identity",
+    "slug": "aws-iam-agent-workload-identity",
+    "vendorId": "amazon-web-services",
+    "name": "AWS IAM agent and workload identity",
+    "positioning": "AWS describes runtime attestation through STS for supported workloads, identity-linked role sessions, short-lived JWT or X.509 credentials for non-AWS services, and attribution in CloudTrail.",
+    "primaryCategoryIds": [
+      "wim",
+      "agent-identity"
+    ],
+    "adjacentCategoryIds": [
+      "nhi"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "nhi",
+      "agent"
+    ],
+    "availability": "limited",
+    "availabilityNote": "IAM feature in preview for EKS, AgentCore Runtime and AgentCore Gateway; separate from IAM Roles Anywhere and Credential Broker.",
+    "officialUrl": "https://aws.amazon.com/blogs/security/aws-iam-now-gives-each-ai-agent-and-workload-its-own-identity-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-greenlight",
+    "slug": "aws-greenlight",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Greenlight",
+    "positioning": "AWS says Greenlight helps translate procedures into approved deterministic policies and checks agent actions outside the agent before execution on supported enforcement surfaces.",
+    "primaryCategoryIds": [
+      "agentic-runtime"
+    ],
+    "adjacentCategoryIds": [
+      "ai-governance",
+      "mcp-security"
+    ],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "agent"
+    ],
+    "availability": "limited",
+    "availabilityNote": "Preview; approved policies deploy to AgentCore Gateway and Strands Box. Check supported tools and Regions.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+    "useCaseIds": []
+  },
+  {
+    "id": "aws-assurance",
+    "slug": "aws-assurance",
+    "vendorId": "amazon-web-services",
+    "name": "AWS Assurance",
+    "positioning": "AWS says Assurance discovers AWS resources, collects evidence for technical controls and maps evidence to regulatory or custom frameworks. Teams supply evidence for non-technical controls.",
+    "primaryCategoryIds": [
+      "grc-controls"
+    ],
+    "adjacentCategoryIds": [],
+    "deployment": [
+      "cloud_native"
+    ],
+    "identityScopes": [
+      "not_an_identity_control"
+    ],
+    "availability": "generally_available",
+    "availabilityNote": "GA announced Dec 1 in selected Regions; verify framework and resource coverage.",
+    "officialUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+    "useCaseIds": []
+  },
   product({
     id: "anzenna-platform",
     slug: "anzenna-platform",
@@ -979,7 +1145,7 @@ export const products: Product[] = [
     slug: "okta-iga",
     vendorId: "okta",
     name: "Okta Identity Governance",
-    positioning: "Okta's governance offer. No capability cell is filled until a current docs page is cited.",
+    positioning: "Okta's governance offer. Its Access Certifications docs, checked 7 Dec 2026, describe scheduled campaigns with automatic remediation.",
     primaryCategoryIds: ["iga"],
     adjacentCategoryIds: ["workforce-identity"],
     deployment: ["saas"],
@@ -1279,7 +1445,7 @@ export const products: Product[] = [
     slug: "beyondtrust-pam",
     vendorId: "beyondtrust",
     name: "BeyondTrust privileged access",
-    positioning: "PAM shortlist. SKU must be confirmed.",
+    positioning: "PAM shortlist. Password Safe docs, checked 7 Dec 2026, describe combined password and session management. Confirm which modules are licensed.",
     primaryCategoryIds: ["pam"],
     adjacentCategoryIds: ["secrets-management"],
     deployment: ["unknown"],
@@ -1294,7 +1460,7 @@ export const products: Product[] = [
     slug: "delinea-secret-server",
     vendorId: "delinea",
     name: "Delinea Secret Server",
-    positioning: "Privileged vault buyers already know. Static custody versus session control is an open question.",
+    positioning: "Privileged vault buyers already know. Its session recording docs, checked 7 Dec 2026, describe recorded, watchable and terminable launched sessions as licensed features.",
     primaryCategoryIds: ["pam", "secrets-management"],
     adjacentCategoryIds: [],
     deployment: ["unknown"],
@@ -1324,7 +1490,7 @@ export const products: Product[] = [
     slug: "strongdm",
     vendorId: "strongdm",
     name: "StrongDM",
-    positioning: "Infrastructure access. Capabilities unknown in this seed.",
+    positioning: "Infrastructure access with just-in-time runtime authorization; now part of Delinea. Resource coverage below the platform level is not sourced.",
     primaryCategoryIds: ["pam"],
     adjacentCategoryIds: [],
     deployment: ["unknown"],
@@ -1363,6 +1529,21 @@ export const products: Product[] = [
     availabilityNote: unknown,
     officialUrl: "https://www.akeyless.io/",
     useCaseIds: ["uc-vault", "uc-nhi"],
+  }),
+  product({
+    id: "akeyless-isi",
+    slug: "akeyless-isi",
+    vendorId: "akeyless",
+    name: "Akeyless Identity & Secrets Intelligence",
+    positioning: "Discovery of identities, secrets and certificates, built-in risk policies, relationship graph and remediation guidance across connected environments. Distinct from credential issuance and the existing GitHub scanner.",
+    primaryCategoryIds: ["nhi"],
+    adjacentCategoryIds: ["secrets-detection", "secrets-management", "ciem"],
+    deployment: ["unknown"],
+    identityScopes: ["nhi"],
+    availability: "generally_available",
+    availabilityNote: "Vendor announced GA on 2 Dec 2026; documentation requires ISI entitlement and appropriate administrative permission. Edition, region and full connector coverage not verified.",
+    officialUrl: "https://docs.akeyless.io/docs/identity-and-secrets-intelligence",
+    useCaseIds: ["uc-nhi"],
   }),
   product({
     id: "aws-security-hub",
@@ -1629,7 +1810,7 @@ export const products: Product[] = [
     slug: "crowdstrike-identity",
     vendorId: "crowdstrike",
     name: "CrowdStrike identity protection",
-    positioning: "SKU name unconfirmed. Do not check ITDR features from the company name.",
+    positioning: "CrowdStrike's ITDR page, checked 7 Dec 2026, is titled Falcon Identity Protection and sells it inside Falcon Next-Gen Identity Security. Confirm the SKU on the order form.",
     primaryCategoryIds: ["itdr"],
     adjacentCategoryIds: ["endpoint-security", "itdr"],
     deployment: ["unknown"],
@@ -1680,7 +1861,7 @@ export const products: Product[] = [
     deployment: ["unknown"],
     identityScopes: ["human"],
     availability: "unknown",
-    availabilityNote: "SpecterOps product family. Community versus Enterprise is an open question.",
+    availabilityNote: "SpecterOps lists AD, Entra, GitHub, Okta and macOS coverage for Enterprise; AWS, Entra Agent ID and BloodHound Hunter were preview or beta in a 28 Jul 2026 post. Community Edition is point-in-time only.",
     officialUrl: "https://specterops.io/",
     useCaseIds: ["uc-itdr"],
   }),
@@ -1702,6 +1883,15 @@ export const products: Product[] = [
 ];
 
 export const events: CatalogEvent[] = [
+  {
+    id: "evt-akeyless-isi-ga-20261202",
+    vendorId: "akeyless",
+    date: "2026-12-02",
+    kind: "launch",
+    title: "Akeyless announces Identity & Secrets Intelligence GA",
+    summary: "Vendor describes connected-source identity, secret and certificate discovery, policy-based risk assessment, graph context and remediation guidance. GA is vendor-reported; edition and enforcement coverage not independently verified.",
+    sourceId: "src-akeyless-isi-ga-20261202",
+  },
   {
     id: "evt-gitguardian-saas-20261125", vendorId: "gitguardian", date: "2026-11-25", kind: "availability_note",
     title: "GitGuardian extends NHI Governance to every SaaS plan",

@@ -3,7 +3,7 @@ id: "ai-coding-assistant-security"
 type: "category"
 name: "AI coding assistant security"
 layer: "core"
-vendors: 2
+vendors: 18
 ---
 
 # AI coding assistant security
@@ -27,12 +27,27 @@ Controls for coding agents such as Cursor, Claude Code, Copilot and Codex: what 
 
 ## Vendors (primary)
 
-_None recorded._
+- Qodo: AI code review platform that checks pull requests and IDE changes for bugs, missing tests and violations of team and security rules.
+- Corridor: Code security for AI coding agents: guardrails that steer agents toward secure code and checks before changes ship.
 
 ## Vendors (adjacent)
 
+- Snyk
+- Semgrep
+- Cycode
+- Chainguard
+- Endor Labs
+- Arnica
+- Aikido Security
+- Legit Security
+- Socket
 - Backslash Security
 - Knostic
+- Sondera
+- Ovalix
+- Autonomous Security
+- Agentic Fabriq
+- Unbound
 
 ## What buyers do instead
 

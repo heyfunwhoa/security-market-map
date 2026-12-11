@@ -3,7 +3,7 @@ id: "product-security-program"
 type: "category"
 name: "Product security program"
 layer: "core"
-vendors: 3
+vendors: 5
 ---
 
 # Product security program
@@ -33,6 +33,8 @@ _None recorded._
 - IriusRisk
 - HiddenLayer
 - Security Compass
+- Secure Code Warrior
+- Wabbi
 
 ## What buyers do instead
 

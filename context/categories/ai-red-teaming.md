@@ -3,7 +3,7 @@ id: "ai-red-teaming"
 type: "category"
 name: "AI red teaming and agent testing"
 layer: "core"
-vendors: 2
+vendors: 17
 ---
 
 # AI red teaming and agent testing
@@ -28,12 +28,26 @@ Attacking a model, AI application or agent before and after release to find prom
 
 ## Vendors (primary)
 
-_None recorded._
+- AIM Intelligence: AI red teaming, guardrails and safety evaluation for AI systems, including computer-using agents.
+- Gray Swan: Vulnerability assessment, automated testing and protection for AI models and deployments.
+- Repello AI: AI asset inventory, red teaming and runtime guardrails for production AI systems and employee workstations.
+- Mindgard: Automated AI red teaming, discovery and threat response for AI agents, models and applications.
+- HydroX AI: AI security platform for red teaming, evaluation and protection of AI models and apps.
+- TestSavant: AI security assurance: red teaming, guardrails and compliance checks for AI applications.
+- Giskard: Continuous red teaming and testing of LLM apps and agents for prompt injection, data leakage and bias before production.
+- CalypsoAI: AI inference security (runtime guardrails, red teaming at scale and data security for generative and agentic AI). Acquired by F5 (announced 11 Sep 2025, closed 29 Sep 2025) and relaunched as F5 AI Guardrails and F5 AI Red Team.
+- Enkrypt AI: Agentic AI security and compliance platform: continuous, use-case-specific red teaming, guardrails that turn AI policy into runtime protection, and monitoring for new threats across text and multimodal AI.
+- TrojAI: Security platform for agentic AI with build-time red teaming and runtime protection against prompt injection, data leakage, toxic content and tool abuse, including rogue MCP servers. Acquired by A10 Networks on 15 Jun 2026; the site now reads 'TrojAI by A10 Networks'.
+- Virtue AI: AI runtime protection and automated validation for autonomous AI systems: agentic red teaming, agent governance and visibility, continuous validation and multimodal guardrails. Acquired by Fortinet on 17 Aug 2026; virtueai.com now serves Fortinet's FortiAIGate page.
+- ZioSec: AI agent offensive security: ZioSec Offense continuously attacks the agents a company runs across prompts, tools, memory and trust boundaries; Voidhawk watches app and API attack traffic out of band and can push scoped rules into Cloudflare, Fastly or AWS edge controls; plus pentesting, consulting and agentic incident response services.
 
 ## Vendors (adjacent)
 
 - NeuralTrust
 - Straiker
+- Alice
+- DeepKeep
+- Guardrails AI
 
 ## What buyers do instead
 

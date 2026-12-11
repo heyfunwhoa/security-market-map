@@ -3,7 +3,7 @@ id: "cyber-recovery"
 type: "category"
 name: "Cyber recovery"
 layer: "core"
-vendors: 4
+vendors: 5
 ---
 
 # Cyber recovery
@@ -33,7 +33,7 @@ Backup and recovery built for a ransomware event: immutable copies and a tested 
 
 ## Vendors (adjacent)
 
-_None recorded._
+- Halcyon
 
 ## What buyers do instead
 
@@ -51,5 +51,6 @@ _None recorded._
 - A backup renewal
 - The company becomes subject to SEC cybersecurity disclosure rules or files its first annual disclosure.
 - An EU financial entity works through DORA ICT risk-management requirements.
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

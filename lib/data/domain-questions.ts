@@ -78,6 +78,14 @@ export const domainQuestions: DomainQuestion[] = [
     domainId: "cloud",
   },
   {
+    id: "platform",
+    name: "Platform and workloads",
+    question: "Can workloads get the access they need without long-lived secrets, and run only what we meant to ship?",
+    categories: "Secrets management, workload identity, NHI, container and Kubernetes security, infrastructure as code, software supply chain, certificates",
+    examples: "HashiCorp, Akeyless, Doppler, Infisical, Amazon Web Services, Google",
+    domainId: "platform",
+  },
+  {
     id: "secops",
     name: "Security operations",
     question: "What happened, and how do we respond?",

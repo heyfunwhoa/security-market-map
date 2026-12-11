@@ -114,7 +114,7 @@ it("keeps the GitGuardian mode comparison reachable with an evidence link for ev
       const label = `Source<span class="sr-only"> for ${mode}: ${question}</span>`;
       const link = section.slice(0, section.indexOf(label)).split("<a ").at(-1);
       expect(section).toContain(label);
-      expect(link).toMatch(/^href="https:\/\/docs\.gitguardian\.com\//);
+      expect(link).toMatch(/(?:^|\s)href="https:\/\/docs\.gitguardian\.com\//);
     }
   }
 });

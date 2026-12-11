@@ -493,3 +493,75 @@ Status: implemented on branch `design/compare-dot-grid`; draft PR, not merged or
   - Playwright Chromium with reduced motion against the built app: compare at 1280, 768 and 375 px plus dark mode; attack path at 1280 and 375 px. No page-level horizontal overflow. An earlier version overflowed on phones, because screen-reader-only labels escaped the scroll box; it is fixed by making the scroll region `relative`. Keyboard focus on a dot plus Enter moved to the matching evidence cell.
 - **Not yet checked.** 200% zoom, a real screen reader, real devices, and a Vercel preview.
 - **Rollback.** Revert the two new components, their tests, the workbench and attack-path call sites, and this record. No data or package changes.
+
+## Incident "At a glance" brief · 2026-12-06
+
+- **Reuse:** the incident page's existing bordered section, `dl` layout and link class; no new component.
+- **Adapt:** an "At a glance" box above "What was reported" (headline, two-sentence overview, three labeled bullets); "How they got in", "What was taken" and "Secret involved" join the Classification grid; the ATT&CK cell in Classification now lists reviewed techniques as links to the official ATT&CK page, with the pinned version.
+- **New:** none.
+- **States:** the box renders only for a reviewed brief; "Not taken" only when the source states it. Without reviewed mappings the ATT&CK cell keeps the "not evaluated" pill.
+- **Responsive / keyboard / motion:** the `dl` stacks to one column below `sm`; links are ordinary focusable anchors with screen-reader text naming the external site; no motion.
+
+## Desktop header dropdowns · 2026-12-02
+
+Status: implemented on branch `design/header-navigation-menu` (draft PR); not merged or deployed. Owner: repository maintainer.
+
+- **User task and destination:** reach any page from the header without opening the full-height drawer. `components/chrome.tsx` (`SiteHeader`), all routes.
+- **Before:** the desktop header showed 4 links (Domains, Products, Use cases, Compare). The other 15 pages, including Incidents, needed the Menu drawer.
+- **After (≥1280 px, `xl`):** one dropdown per existing menu group ("Explore the market", "Prepare a conversation", "Research"), each listing every page with its description, plus Incidents as a direct link. Groups with more than four pages use two columns. Below `xl`, the existing Sheet drawer is unchanged; the Menu button is hidden at `xl` and up. No page, label, description or group changed.
+- **Component decision: new primitive, adapted.** `components/ui/navigation-menu.tsx` is adapted from shadcn/ui `navigation-menu` (MIT, https://ui.shadcn.com/docs/components/navigation-menu) on Radix NavigationMenu from the installed `radix-ui` 1.8.1. Motion uses the installed `tw-animate-css`. **No new dependency.** Local changes: site tokens and 44 px targets; the viewport morphs width/height between menus; content slides from the side the pointer came from; all motion is behind `motion-safe:`.
+- **Why Radix NavigationMenu over a hand-built dropdown:** it already handles roving focus, arrow keys, Escape with focus return, hover intent and the shared animated viewport. It's also the same primitive family as the existing Sheet, Tabs and Accordion.
+- **Verification (local dev server, headless Chrome 1366 and 1280 px):** all three dropdowns open by click and by Enter. Hover switches menus and the viewport resizes (Explore 664×276, Prepare 376×256, Research 664×572). The Research panel stays inside a 1280 px window (right edge 1249 px). Tab moves into the panel and Escape returns focus to its trigger. With `prefers-reduced-motion: reduce`, no animation runs. At 390 px the dropdowns are hidden and the Menu button shows. `npm test` 969/969, lint and typecheck pass.
+- **Not verified:** `next build` could not fetch Google Fonts in the sandbox (network), so the production build is left to CI. Screen-reader announcement, 200% zoom and touch-only tablets at ≥1280 px were not tested.
+- **Motion timing (same PR):** enter 200 ms ease-out, exit 150 ms ease-in; viewport size change 200 ms ease-out. This follows NN/g's 100–500 ms range ("shortest that isn't jarring") and the enter-decelerates / exit-accelerates convention, with exits shorter than entrances. Radix's own delays are kept: 200 ms hover intent before opening, 150 ms before closing after the pointer leaves. Measured on the dev server: a fast pass across the header opens nothing; hover opens Explore at ~320 ms; the pointer can cross the gap into the panel without closing it; after leaving, the panel is gone at ~360 ms (it was ~510 ms when the 300 ms duration also slowed the exit); Escape closes it while still hovered (WCAG 1.4.13: hoverable, dismissible, persistent).
+- **Phone drawer (same PR):** below `xl`, the drawer's three groups fold with the existing `components/ui/accordion.tsx` (Radix Accordion, already in the repo). The group holding the current page starts open, or "Explore the market" on pages outside the menu, so the drawer opens about one screen tall at 390 px. Each group title shows its page count. Checked at 390 px: on `/incidents` only Research is open; on `/` only Explore is open; tapping toggles; under reduced motion the fold animation is `none`.
+- **Rollback:** revert `components/chrome.tsx`, `components/ui/navigation-menu.tsx`, the test change and this section. No data or dependency changes.
+
+## Trust label explanations · 2026-12-02
+
+Status: implemented on branch `design/trust-label-popover` (draft PR); not merged or deployed. Owner: repository maintainer.
+
+- **User task and destination:** see what a trust label means where it appears, without leaving the page. `StatusPill` in `components/chrome.tsx`, used on 23 routes and components.
+- **Before:** the meanings existed (`TRUST_MEANINGS` in `lib/evidence-labels.ts`) but only appeared on `/methodology`. Board A2 on the UI options canvas called for showing a label's meaning when it is tapped.
+- **After:** a pill whose status maps to one of the eight trust labels is a button that opens a popover. It shows the family (Checked, Has a source, Not settled, No evidence), the label, its meaning and a link to `/methodology#trust-labels`. Neutral pills (availability, source type, taxonomy) are unchanged spans. `explain={false}` keeps a pill as plain text where it sits inside another control: `SourceBadge` (which already has its own tooltip) and the evidence-graph relationship buttons.
+- **Component decision: reuse and adapt.** `components/ui/popover.tsx` already existed on main (shadcn/ui pattern, used by `/deals`). Kept its API and styling; changed its motion to sit behind `motion-safe:` (its `motion-reduce:animate-none` lost to the `data-[state]` animation classes, so the fade still ran under reduced motion), set 200 ms ease-out in / 150 ms ease-in out, and added 16 px collision padding. **No new dependency.** The `/deals` popovers get the same fixes.
+- **Verification (local dev server, headless Chrome):** crawled 33 routes and found 359 trust pills, none nested inside a link or another control. Enter opens the popover from the keyboard, tap opens it at 390 px, and Escape closes it and returns focus to the pill. Accessible name is "<label>. What this label means" (starts with the visible text). With reduced motion on, no animation runs. At 390 px the popover stays 16 px inside the screen. `npm test` 969/969, lint and typecheck pass.
+- **Motion and dismissal:** opens on click or tap, not hover, and stays open while it's read (moving the pointer away doesn't close it). Closes on an outside click, Escape or a second tap. Enter 200 ms ease-out, exit 150 ms ease-in, matching the header menus. Measured: an outside click removes it in ~140 ms.
+- **Not verified:** production build (the sandbox can't fetch Google Fonts), screen-reader announcement, 200% zoom.
+- **Rollback:** revert `components/chrome.tsx`, `components/ui/popover.tsx`, the two `explain={false}` call sites and this section. No data or dependency changes.
+
+## Incident lens bar · 2026-12-07
+
+- **Reuse:** the list's existing filter model (`readIncidentFilters`, `filterIncidents`, `incidentFilterUrl`, URL state with `pushState`), the theme's `primary` and `muted` tokens, and the `FilterGroup` button pattern (`aria-pressed`, 44px targets).
+- **Adapt:** a row of lens buttons above the filters, styled as an underlined tab row, each with its count; one line under it says what the lens covers by catalog domain or category name. Lenses come from `lib/data/incident-lenses.ts`, built on the server so the client never loads the catalog.
+- **New:** none beyond the `LensBar` function in `components/incident-feed.tsx`.
+- **States:** only lenses with at least one reviewed incident appear; "All incidents" is the default; an unknown `?lens=` falls back to All; Clear filters also clears the lens.
+- **Responsive / keyboard / motion:** the row wraps on phones (checked at 390px) and stays above the folded Filters button; buttons are focusable and toggle with Enter (checked); no motion.
+- Card ATT&CK line now shows reviewed brief techniques before falling back to `techniqueIds`.
+- Cards show the reviewed brief's two-sentence overview when one exists, otherwise the summary.
+
+## Header menu and section bar cleanup · 2026-12-07
+
+Status: implemented on `ui/header-menu-cleanup` (from `main`); not merged or deployed. Owner: repository maintainer.
+
+- User task: reach any page from the header on phone, laptop and desktop; know where you are on a long page. Destinations: `SiteHeader`, `SiteFooter`, `ProductSectionNav`.
+- Problems observed in the browser: on a 390px phone the brand line wrapped into a seven-line column beside the theme switch; the Research dropdown mixed nine research pages with three pages about the site and listed Incidents twice; the full menu only appeared from 1280px; the "On this page" chips were clipped on phones with no hint, and no chip showed the current section.
+- Reuse/adapt: same Radix NavigationMenu, Sheet, Accordion and `ThemeChoice`; no new component or dependency. A fourth group, "About this map" (Methodology, Sources, About), lives in the phone drawer and the desktop footer. Incidents stays a direct header link and leaves the Research dropdown. The full menu shows from 1024px; between 1024 and 1279px the theme switch moves to the footer and Search shows its icon. The phone header drops the "by … as of" line (still in the footer) and the theme switch moves into the drawer.
+- Section bar: a scroll listener marks the section being read with `aria-current="location"` (last section above the upper third of the screen, or the last one on screen at the page bottom); a CSS mask fades whichever edge has more chips. Without JavaScript it stays a plain anchor list.
+- Checks run: tsc, full vitest (1067, navigation test updated so every page stays reachable on desktop through dropdowns, the direct link or the footer), research-integrity, eslint. Browser (Chromium, `next dev`): header height 69px on a phone (was ~190px); no overflow at 390/768/1024/1280; every dropdown stays inside the 1024px viewport; current-section chip updates while scrolling on desktop and phone; no hydration warnings.
+- Remaining: Vercel preview, screen reader pass for `aria-current`.
+- Rollback: revert the commit; no data change.
+- Follow-up (same PR): regrouped into **Explore the market → Learn → Prepare a conversation → News**, plus "About this map" in the footer/drawer. "Research" was renamed "Learn" because it held concept pages; Incidents and Deals moved into "News" so recent events sit together (Incidents is now two clicks instead of one). Explore the market now runs broad to specific: Domains, Use cases, Categories A–Z, Products & vendors, Compare products. Learn runs basics to advanced, Evidence graph last. Standards page kicker changed from "Research" to "Learn". All four dropdowns stay inside the viewport at 1024 and 1280px.
+
+## Vendor profile navigation and motion · 2026-12-07
+
+Status: implemented on `ui/vendor-profile-navigation-motion`, stacked on PR #392; not merged or deployed. Owner: repository maintainer.
+
+- User task: scan a company profile, jump to the part you need, and see where you landed. Destination: `/vendors/[slug]`.
+- References read: [central UI reference audit](https://github.com/heyfunwhoa/technical-docs-platform/blob/309a75c/engineering/ui-reference-audit.md) and the portfolio [component source audit](https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/3279641/docs/design/component-source-audit.md) and [Design Lab motion rules](https://github.com/heyfunwhoa/byjoyaing-portfolio/blob/3279641/docs/design/design-lab.md#motion). Both say: reuse local Radix/shadcn first, CSS motion by default, motion only to explain a change.
+- Reuse: `ProductSectionNav` (already on product pages) for "On this page"; `ui/timeline` (shape-coded markers, no colour-only state) for "What changed"; `TRUST_TONES` for evidence count chips; `lucide-react` icons already installed; native `<details>`.
+- Adapt: CSS only. A landed section gets a 1.4s ring fade after a jump; the buyer-context body settles in over 180ms and its chevron turns. Under reduced motion the landed section gets a static outline and nothing moves.
+- New: no package, no new primitive family. Motion for React, AutoAnimate and Motion-Primitives were considered and not added; nothing on this page reorders or hands off layout, so CSS is enough.
+- Checks run: tsc, full vitest (1069), research-integrity, eslint, new `lib/vendor-profile-page.test.ts`. Browser (Chromium, `next dev`): no horizontal overflow at 390/768/1280px and at 640px with 2× scale (200% zoom approximation); keyboard Enter on a nav link moves focus to the section; Enter/Space toggles the disclosure; reduced motion gives no animation and a visible outline.
+- Remaining: Vercel preview review, real 200% browser zoom, screen reader pass.
+- Rollback: revert the commit; no data or schema change.

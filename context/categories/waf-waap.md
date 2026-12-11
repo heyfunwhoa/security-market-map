@@ -36,7 +36,7 @@ Inline controls in front of a web application and its APIs, including blocking a
 
 - Noname Security
 - Traceable
-- ClearVector
+- ZioSec
 
 ## What buyers do instead
 

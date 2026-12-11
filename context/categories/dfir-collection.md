@@ -40,7 +40,7 @@ Remotely collecting and preserving forensic evidence (disk and memory artifacts,
 
 ## Objections
 
-_None recorded._
+- "Anything you build becomes discoverable." — hypothesis
 
 ## Triggers
 

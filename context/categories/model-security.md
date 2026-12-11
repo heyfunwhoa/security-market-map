@@ -3,7 +3,7 @@ id: "model-security"
 type: "category"
 name: "Model and infrastructure security"
 layer: "core"
-vendors: 2
+vendors: 4
 ---
 
 # Model and infrastructure security
@@ -32,6 +32,8 @@ _None recorded._
 
 - Palo Alto Networks
 - HiddenLayer
+- Gray Swan
+- DeepKeep
 
 ## What buyers do instead
 

@@ -414,6 +414,8 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-nist-api-inventory-2026",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST SP 800-228 says the enterprise estate cannot be protected without an accurate API inventory, and that unknown incidents may occur at the API level.",
     subjectType: "category",
@@ -424,11 +426,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2025-06-27",
     confidence: "high",
     notes:
-      "Published 27 Jun 2025, with updates as of 13 Mar 2026 (the cited version). Written for cloud-native systems.",
+      "Published 27 Jun 2025, with updates as of 13 Mar 2026 (the cited version). Written for cloud-native systems. Checked 2026-12-09 against the upd1 PDF, Sec. 2.1.",
   },
   {
     ...base,
     id: "claim-nist-api-spec-2026",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST SP 800-228 recommends (REC-API-1) that every API have a specification describing the endpoints it exposes.",
     subjectType: "category",
@@ -439,11 +443,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2025-06-27",
     confidence: "high",
     notes:
-      "A recommendation, not a regulation.",
+      "A recommendation, not a regulation. Checked 2026-12-09 against the upd1 PDF, Sec. 3.1.1 (REC-API-1).",
   },
   {
     ...base,
     id: "claim-nist-phishing-resistant-aal2-2025",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST SP 800-63B-4 (Jul 2025) says verifiers shall offer at least one phishing-resistant authentication option at AAL2.",
     subjectType: "category",
@@ -454,11 +460,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2025-07-31",
     confidence: "high",
     notes:
-      "Normative for US federal systems, including services for members of the public; a reference baseline for consumer authentication, not a definition of CIAM products.",
+      "Normative for US federal systems, including services for members of the public; a reference baseline for consumer authentication, not a definition of CIAM products. Checked 2026-12-09 against the PDF, Sec. 2.2.2.",
   },
   {
     ...base,
     id: "claim-nist-syncable-authenticators-2025",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST SP 800-63B-4 (Jul 2025) recognizes syncable authenticators that manage authentication keys through a sync fabric like a cloud provider.",
     subjectType: "category",
@@ -469,11 +477,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2025-07-31",
     confidence: "high",
     notes:
-      "Syncable authenticators are not permitted at AAL3. The publication does not use the term passkey.",
+      "Syncable authenticators are not permitted at AAL3. The publication does not use the term passkey. Checked 2026-12-09 against the PDF, Sec. 3.1.6.1. Syncable authenticators are not allowed at AAL3 (Sec. 2.3.2).",
   },
   {
     ...base,
     id: "claim-nist-crypto-agility-2026",
+    verificationStatus: "needs_review",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST CSWP 39 defines crypto agility as the capabilities needed to replace and adapt cryptographic algorithms across protocols, applications, software, hardware, firmware and infrastructure while preserving security and ongoing operations.",
     subjectType: "category",
@@ -484,11 +494,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2025-12-19",
     confidence: "high",
     notes:
-      "A white paper, not a standard. Published 19 Dec 2025, with updates as of 29 Jun 2026 (the cited version).",
+      "A white paper, not a standard. Published 19 Dec 2025, with updates as of 29 Jun 2026 (the cited version). Checked 2026-12-09 against the publication page (first published 19 Dec 2025, updated 29 Jun 2026). Stays in review: the catalog reserves verified for standards, and this is filed as official docs.",
   },
   {
     ...base,
     id: "claim-nist-pqc-deprecation-2026",
+    verificationStatus: "needs_review",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST IR 8547 (Oct 2026) says NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow it under NIST standards and guidelines after 2035.",
     subjectType: "category",
@@ -499,11 +511,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2026-10-27",
     confidence: "high",
     notes:
-      "Applies to NIST standards and US federal use. The page also cites earlier federal deadlines set by executive order and OMB memorandum for the most sensitive systems; those are not adopted here.",
+      "Applies to NIST standards and US federal use. The page also cites earlier federal deadlines set by executive order and OMB memorandum for the most sensitive systems; those are not adopted here. Checked 2026-12-09 against the final PDF, Sec. 4 (report dated Oct 2026). Stays in review: the catalog reserves verified for standards, and this is filed as official docs.",
   },
   {
     ...base,
     id: "claim-nist-fips203-mlkem-2024",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST FIPS 203 (Aug 2024) specifies ML-KEM, a post-quantum key-encapsulation mechanism.",
     subjectType: "category",
@@ -514,11 +528,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2024-08-13",
     confidence: "high",
     notes:
-      "An algorithm standard, not a category definition.",
+      "An algorithm standard, not a category definition. Checked 2026-12-09 against the publication page (13 Aug 2024).",
   },
   {
     ...base,
     id: "claim-nist-800-53-updates-2025",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST's summary of SP 800-53 Release 5.2.0 (Aug 2025) says the revision focuses on the security and reliability of software updates and patches, in response to Executive Order 14306.",
     subjectType: "category",
@@ -529,11 +545,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2025-08-27",
     confidence: "high",
     notes:
-      "US federal control catalog; the change summary also adds SA-24, design for cyber resiliency.",
+      "US federal control catalog; the change summary also adds SA-24, design for cyber resiliency. Checked 2026-12-09 against the Release 5.2.0 changes summary (27 Aug 2025).",
   },
   {
     ...base,
     id: "claim-nist-ssdf-threat-modeling-2024",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST SP 800-218A (Jul 2024) includes task PW.1.1: use forms of risk modeling, such as threat modeling, attack modeling or attack surface mapping, to help assess the security risk for the software.",
     subjectType: "category",
@@ -544,11 +562,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2024-07-26",
     confidence: "high",
     notes:
-      "The profile is AI-focused, but PW.1.1 is inherited from the base SSDF. A Dec 2025 SSDF 1.2 draft keeps the task.",
+      "The profile is AI-focused, but PW.1.1 is inherited from the base SSDF. A Dec 2025 SSDF 1.2 draft keeps the task. Checked 2026-12-09 against the PDF task table, PW.1.1.",
   },
   {
     ...base,
     id: "claim-nist-model-weights-2024",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST SP 800-218A (Jul 2024) includes task PS.1.3: protect all model weights and configuration parameter data from unauthorized access and modification.",
     subjectType: "category",
@@ -559,12 +579,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2024-07-26",
     confidence: "high",
     notes:
-      "Voluntary profile.",
+      "Voluntary profile. Checked 2026-12-09 against the PDF task table, PS.1.3 (marked not part of SSDF 1.1).",
   },
   {
     ...base,
     id: "claim-nist-agent-hijacking-2025",
-    lastCheckedAt: "2026-12-02",
+    verificationStatus: "needs_review",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST AI 100-2 E2025 (Mar 2025) says that because agents can take actions using tools, attacks can let actors hijack agents to execute arbitrary code or exfiltrate data from the environment.",
     subjectType: "category",
@@ -575,11 +596,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2025-03-24",
     confidence: "high",
     notes:
-      "A taxonomy, not a requirement. A successor draft, SP 2400-102 E2026 (Nov 2026), is not used. The sentence is in the full PDF, section 3.5 Security of Agents, p. 54, not on the landing page; checked 2026-12-02. Stays in review: the catalog reserves verified for standards, and this is a NIST taxonomy filed as official docs.",
+      "A taxonomy, not a requirement. A successor draft, SP 2400-102 E2026 (Nov 2026), is not used. The sentence is in the full PDF, section 3.5 Security of Agents, p. 54, not on the landing page; checked 2026-12-02. Stays in review: the catalog reserves verified for standards, and this is a NIST taxonomy filed as official docs. Checked 2026-12-09 against the PDF, Sec. 3.5 Security of Agents. Stays in review: the catalog reserves verified for standards, and this is filed as official docs.",
   },
   {
     ...base,
     id: "claim-nist-ai600-1-genai-2024",
+    verificationStatus: "needs_review",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST AI 600-1 is a cross-sectoral profile of, and companion resource for, the AI Risk Management Framework for generative AI.",
     subjectType: "category",
@@ -590,11 +613,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "high",
     notes:
-      "Voluntary. The PDF cover is dated July 2024; the day is not recorded here.",
+      "Voluntary. The PDF cover is dated July 2024; the day is not recorded here. Checked 2026-12-09 against the PDF (Jul 2024). Stays in review: the catalog reserves verified for standards, and this is filed as official docs.",
   },
   {
     ...base,
     id: "claim-nist-agent-identity-concept-2026",
+    verificationStatus: "needs_review",
+    lastCheckedAt: "2026-12-09",
     statement:
       "NIST's announcement of an NCCoE draft concept paper on agent identity and authorization (5 Feb 2026) says realizing the benefits of AI agents requires understanding the risks of giving them access to data sets, tools and applications, and applying appropriate identification and authorization controls.",
     subjectType: "category",
@@ -605,7 +630,7 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2026-02-05",
     confidence: "medium",
     notes:
-      "Draft concept paper; the passage is from the CSRC announcement page. The paper itself is on a host this research could not reach.",
+      "Draft concept paper; the passage is from the CSRC announcement page. The paper itself is on a host this research could not reach. Checked 2026-12-09 against the CSRC announcement page (5 Feb 2026). A draft concept paper, not a standard. Stays in review: the catalog reserves verified for standards, and this is filed as official docs.",
   },
   {
     ...base,
@@ -790,6 +815,8 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-owasp-llm01-2026",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP GenAI LLM Top 10 2026 (Aug 2026) describes prompt injection as input, including retrieved content, tool output, media, intermediate reasoning or memory, that alters a model's behavior in ways the application developer did not intend.",
     subjectType: "category",
@@ -800,7 +827,7 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2026-08-04",
     confidence: "high",
     notes:
-      "Community consensus list. CC BY-SA 4.0.",
+      "Community consensus list. CC BY-SA 4.0. Checked 2026-12-09 against the LLM01 final/ description.",
   },
   {
     ...base,
@@ -839,6 +866,8 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-owasp-llm04-2026",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP GenAI LLM Top 10 2026 (Aug 2026) says LLM supply chains are susceptible to vulnerabilities affecting the integrity of training data, models, adapters, conversion pipelines and deployment platforms.",
     subjectType: "category",
@@ -849,11 +878,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2026-08-04",
     confidence: "high",
     notes:
-      "Community consensus list. CC BY-SA 4.0.",
+      "Community consensus list. CC BY-SA 4.0. Checked 2026-12-09 against the LLM04 final/ description.",
   },
   {
     ...base,
     id: "claim-owasp-llm05-2026",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP GenAI LLM Top 10 2026 (Aug 2026) says data poisoning occurs when pre-training, fine-tuning or embedding data is tampered with to introduce vulnerabilities, backdoors or biases.",
     subjectType: "category",
@@ -864,11 +895,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: "2026-08-04",
     confidence: "high",
     notes:
-      "Community consensus list. CC BY-SA 4.0.",
+      "Community consensus list. CC BY-SA 4.0. Checked 2026-12-09 against the LLM05 final/ description.",
   },
   {
     ...base,
     id: "claim-owasp-aisvs-agent-identity",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "OWASP AISVS 1.01 (2026) requires verifying that each agent instance has a unique cryptographic identity and authenticates as a first-class principal to downstream systems, with credentials rotated on a defined schedule.",
     subjectType: "category",
@@ -879,7 +912,7 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "high",
     notes:
-      "Level 2 and 3 requirements. The frontispiece gives only the year. CC BY-SA 4.0.",
+      "Level 2 and 3 requirements. The frontispiece gives only the year. CC BY-SA 4.0. Checked 2026-12-09 against C9.4: unique cryptographic identity is 9.4.1 (Level 2); scheduled credential rotation is 9.4.3 (Level 3).",
   },
   {
     ...base,
@@ -901,6 +934,8 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-owasp-aisvs-mcp",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "OWASP AISVS 1.01 (2026) has a chapter on secure discovery, authentication, authorization, transport and use of MCP-based tool and resource integrations.",
     subjectType: "category",
@@ -911,7 +946,7 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "high",
     notes:
-      "The frontispiece gives only the year.",
+      "The frontispiece gives only the year. Checked 2026-12-09 against the C10 chapter introduction.",
   },
   {
     ...base,
@@ -933,6 +968,8 @@ export const standardsClaims: Claim[] = [
   {
     ...base,
     id: "claim-owasp-asvs5-baseline",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "OWASP ASVS 5.0.0 (May 2025) defines security requirements for web applications and services, for teams that design, develop and maintain secure applications or evaluate their security.",
     subjectType: "category",
@@ -943,11 +980,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "high",
     notes:
-      "Covers web applications and services only.",
+      "Covers web applications and services only. Checked 2026-12-09 against 'What is the ASVS'.",
   },
   {
     ...base,
     id: "claim-owasp-k8s-workload-2025",
+    verificationStatus: "needs_review",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP Kubernetes Top 10 (2025) says workloads in a Kubernetes cluster do not have a strong security posture by default, which can let attackers compromise applications and spread to other workloads or the control plane.",
     subjectType: "category",
@@ -958,12 +997,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "medium",
     notes:
-      "The project says the 2025 list invites feedback and is not yet backed by data. Its license statement names CC BY-NC-SA 4.0 (non-commercial) inconsistently; rights review required.",
+      "The project says the 2025 list invites feedback and is not yet backed by data. Its license statement names CC BY-NC-SA 4.0 (non-commercial) inconsistently; rights review required. Checked 2026-12-09 against K01. Status held at needs review: rights question still open.",
   },
   {
     ...base,
     id: "claim-owasp-k8s-secrets-2025",
-    lastCheckedAt: "2026-12-02",
+    verificationStatus: "needs_review",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP Kubernetes Top 10 (2025) lists secrets management failures, saying applications in clusters need secrets such as API keys and database credentials that must be managed securely.",
     subjectType: "category",
@@ -974,11 +1014,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "medium",
     notes:
-      "The project says the 2025 list invites feedback and is not yet backed by data. Its license statement names CC BY-NC-SA 4.0 (non-commercial) inconsistently; rights review required. Wording checked 2026-12-02 and matches the K03 overview. Status held at needs review until the rights question is decided.",
+      "The project says the 2025 list invites feedback and is not yet backed by data. Its license statement names CC BY-NC-SA 4.0 (non-commercial) inconsistently; rights review required. Wording checked 2026-12-02 and matches the K03 overview. Status held at needs review until the rights question is decided. Checked 2026-12-09 against K03. Status held at needs review: rights question still open.",
   },
   {
     ...base,
     id: "claim-owasp-a03-supply-chain-2025",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP Top 10:2025 defines software supply chain failures as breakdowns or compromises in building, distributing or updating software, often caused by vulnerable or malicious third-party code, tools or dependencies.",
     subjectType: "category",
@@ -989,11 +1031,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "high",
     notes:
-      "An awareness document; OWASP notes few CVEs map to this category's CWEs. Exact release day not stated in the source.",
+      "An awareness document; OWASP notes few CVEs map to this category's CWEs. Exact release day not stated in the source. Checked 2026-12-09 against the A03:2025 description.",
   },
   {
     ...base,
     id: "claim-owasp-a03-components-2025",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP Top 10:2025 says applications are likely vulnerable if teams do not track the versions of all components, including nested (transitive) dependencies.",
     subjectType: "category",
@@ -1004,11 +1048,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "medium",
     notes:
-      "A list item, not a definition of SCA.",
+      "A list item, not a definition of SCA. Checked 2026-12-09 against the A03:2025 'how to tell if you are vulnerable' list.",
   },
   {
     ...base,
     id: "claim-owasp-a06-insecure-design-2025",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP Top 10:2025 says an insecure design cannot be fixed by a perfect implementation, because the needed security controls were never created.",
     subjectType: "category",
@@ -1019,11 +1065,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "medium",
     notes:
-      "Supports design-time review. OWASP separately notes industry improvement in threat modeling.",
+      "Supports design-time review. OWASP separately notes industry improvement in threat modeling. Checked 2026-12-09 against the A06:2025 description.",
   },
   {
     ...base,
     id: "claim-owasp-a02-misconfiguration-2025",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP Top 10:2025 defines security misconfiguration as a system, application or cloud service set up incorrectly from a security perspective, creating vulnerabilities.",
     subjectType: "category",
@@ -1034,11 +1082,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "medium",
     notes:
-      "Application-centric; it does not define CSPM as a product class.",
+      "Application-centric; it does not define CSPM as a product class. Checked 2026-12-09 against the A02:2025 description.",
   },
   {
     ...base,
     id: "claim-owasp-a09-logging-2025",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP Top 10:2025 says that without logging and monitoring attacks cannot be detected, and without alerting it is very difficult to respond quickly during an incident.",
     subjectType: "category",
@@ -1049,11 +1099,13 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "medium",
     notes:
-      "Written at application level.",
+      "Written at application level. Checked 2026-12-09 against the A09:2025 description.",
   },
   {
     ...base,
     id: "claim-owasp-appsec-program-2025",
+    verificationStatus: "verified",
+    lastCheckedAt: "2026-12-09",
     statement:
       "The OWASP Top 10:2025 recommends establishing focused policies and standards that give all development teams an application security baseline.",
     subjectType: "category",
@@ -1064,6 +1116,6 @@ export const standardsClaims: Claim[] = [
     publishedAt: null,
     confidence: "high",
     notes:
-      "The same page points to SAMM and DSOMM for maturity assessment.",
+      "The same page points to SAMM and DSOMM for maturity assessment. Checked 2026-12-09 against 'Establishing a modern application security program'.",
   },
 ];
