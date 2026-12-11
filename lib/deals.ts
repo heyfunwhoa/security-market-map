@@ -1,5 +1,6 @@
 import { catalog, sourceById, vendorById } from "./catalog";
 import type { CatalogEvent } from "./schema";
+import type { DealType, IntegrationStatus } from "./deal-candidates";
 import type { SearchHit } from "./search";
 
 /**
@@ -29,6 +30,10 @@ type DealSeed = {
   expectedClose?: string;
   /** Deal value exactly as a cited source states it. Omitted when no cited source states one. */
   value?: { amount: string; detail: string; sourceId: string };
+  /** Whole company, carve-out, acqui-hire, take-private or merger. Omitted until a reviewer sets it from the sources. */
+  dealType?: DealType;
+  /** After a close: whether the acquired product still stands alone, was renamed, folded in or retired. */
+  integration?: IntegrationStatus;
 };
 
 const DEAL_SEEDS: DealSeed[] = [
@@ -36,6 +41,16 @@ const DEAL_SEEDS: DealSeed[] = [
     id: "f5-zenity", acquirer: "F5", acquirerVendorId: "f5", target: "Zenity", targetVendorId: "zenity",
     announcedEventId: "evt-peer-f5-zenity-agreement", expectedClose: "F5 fiscal Q2 2027",
     value: { amount: "Approximately $700 million", detail: "Purchase consideration subject to customary adjustments, plus employee retention equity", sourceId: "src-peer-zenity-agreement" },
+  },
+  {
+    id: "proofpoint-varonis", acquirer: "Proofpoint", acquirerVendorId: "proofpoint", target: "Varonis", targetVendorId: "varonis",
+    announcedEventId: "evt-deal-proofpoint-varonis-agree", expectedClose: "First half of 2027", dealType: "take_private",
+    value: { amount: "About $6.3B", detail: "All cash; $49.75 per Varonis share", sourceId: "src-deal-proofpoint-varonis-8k" },
+  },
+  {
+    id: "securonix-opentext-smbc", acquirer: "Securonix", acquirerVendorId: "securonix", target: "OpenText SMB and consumer security business",
+    announcedEventId: "evt-deal-securonix-opentext-smbc-agree", expectedClose: "OpenText fiscal 2027", dealType: "carve_out",
+    value: { amount: "US$800M", detail: "Before adjustments; US$400M cash plus a roughly US$400M promissory note", sourceId: "src-deal-opentext-smbc-8k" },
   },
   { id: "crowdstrike-zscaler", acquirer: "CrowdStrike", acquirerVendorId: "crowdstrike", target: "Zscaler", targetVendorId: "zscaler", announcedEventId: "evt-zscaler-crowdstrike-agree", expectedClose: "2H of CrowdStrike FY2028", value: { amount: "About $43.9B", detail: "All-stock enterprise value; 1.135 CrowdStrike shares per Zscaler share", sourceId: "src-crowdstrike-zscaler-agree" } },
   { id: "panw-applied-compute", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Applied Compute", announcedEventId: "evt-panw-applied-compute-agree", expectedClose: "Palo Alto Networks fiscal Q3 2027", value: { amount: "$4.5B", detail: "All stock, subject to adjustments", sourceId: "src-panw-applied-compute" } },
@@ -52,11 +67,15 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "fortinet-virtue-ai", acquirer: "Fortinet", acquirerVendorId: "fortinet", target: "Virtue AI", targetVendorId: "virtue-ai", closedEventId: "evt-fortinet-virtue-close" },
   { id: "harvey-guardrails-ai", acquirer: "Harvey", target: "Guardrails AI", targetVendorId: "guardrails-ai", closedEventId: "evt-harvey-guardrails-close" },
   { id: "dragos-runzero", acquirer: "Dragos", acquirerVendorId: "dragos", target: "runZero", targetVendorId: "runzero", closedEventId: "evt-dragos-runzero-close" },
+  { id: "delinea-strongdm", acquirer: "Delinea", acquirerVendorId: "delinea", target: "StrongDM", targetVendorId: "strongdm", announcedEventId: "evt-delinea-strongdm-agree", closedEventId: "evt-delinea-acquires-strongdm", expectedClose: "Q1 2026" },
   { id: "okta-permiso", acquirer: "Okta", acquirerVendorId: "okta", target: "Permiso", targetVendorId: "permiso", announcedEventId: "evt-okta-permiso-intent", closedEventId: "evt-okta-permiso-close" },
   { id: "sailpoint-entro", acquirer: "SailPoint", acquirerVendorId: "sailpoint", target: "Entro", targetVendorId: "entro", announcedEventId: "evt-entro-intent", closedEventId: "evt-entro-close" },
   // Torq announced Jit as already acquired, so the one event is the close. Price undisclosed.
   { id: "torq-jit", acquirer: "Torq", acquirerVendorId: "torq", target: "Jit", targetVendorId: "jit", closedEventId: "evt-vf-torq-jit" },
   { id: "silverfort-fabrix", acquirer: "Silverfort", acquirerVendorId: "silverfort", target: "Fabrix Security", announcedEventId: "evt-vf-silverfort-fabrix", closeNotStated: true },
+  { id: "google-wiz", acquirer: "Google", acquirerVendorId: "google", target: "Wiz", targetVendorId: "wiz", announcedEventId: "evt-google-wiz-agree", closedEventId: "evt-google-wiz-close", value: { amount: "$32B, all cash", detail: "Subject to closing adjustments, per Google's announcement", sourceId: "src-google-wiz-agree" } },
+  { id: "sentinelone-observo", acquirer: "SentinelOne", acquirerVendorId: "sentinelone", target: "Observo AI", targetVendorId: "observo-ai", announcedEventId: "evt-sentinelone-observo-agree", closedEventId: "evt-sentinelone-observo-close", value: { amount: "$130.2M cash + Class A stock", detail: "Per SentinelOne's 10-Q", sourceId: "src-sentinelone-10q-observo" } },
+  { id: "akamai-layerx", acquirer: "Akamai", acquirerVendorId: "akamai", target: "LayerX", targetVendorId: "layerx", announcedEventId: "evt-akamai-layerx-agree", closedEventId: "evt-akamai-layerx-close", value: { amount: "About $205M", detail: "Agreement value stated in Akamai's completion release", sourceId: "src-akamai-layerx-close" } },
   { id: "panw-koi", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "Koi", announcedEventId: "evt-ae-koi-intent", closedEventId: "evt-ae-koi-close" },
   { id: "chkp-lakera", acquirer: "Check Point", target: "Lakera", targetVendorId: "lakera", announcedEventId: "evt-ae-chkp-lakera-agree", closedEventId: "evt-ae-chkp-lakera-close", value: { amount: "About $190M", detail: "Net cash consideration, per Check Point's Q4 2025 results", sourceId: "src-ae-chkp-q4-2025" } },
   { id: "chkp-cyata", acquirer: "Check Point", target: "Cyata", targetVendorId: "cyata", announcedEventId: "evt-ae-chkp-cyata", closeNotStated: true },
@@ -66,7 +85,18 @@ const DEAL_SEEDS: DealSeed[] = [
   { id: "menlo-votiro", acquirer: "Menlo Security", acquirerVendorId: "menlo-security", target: "Votiro", targetProductId: "votiro-cdr", announcedEventId: "evt-menlo-votiro", closeNotStated: true },
   { id: "panw-cyberark", acquirer: "Palo Alto Networks", acquirerVendorId: "palo-alto-networks", target: "CyberArk", announcedEventId: "evt-panw-agree", closedEventId: "evt-panw-close", value: { amount: "Per-share terms only", detail: "$45.00 cash plus 2.2005 Palo Alto Networks shares per CyberArk share; no total stated", sourceId: "src-panw-agree" } },
   { id: "twilio-stytch", acquirer: "Twilio", target: "Stytch", targetVendorId: "stytch", closedEventId: "event-ciam-stytch-acquisition" },
+  // Endor Labs announced Autonomous Plane as already acquired, so the one event is the close. Price undisclosed.
+  { id: "endor-autonomous-plane", acquirer: "Endor Labs", acquirerVendorId: "endor-labs", target: "Autonomous Plane", targetProductId: "endor-labs-platform", closedEventId: "evt-avp-endor-autonomous-plane" },
+  { id: "aikido-root", acquirer: "Aikido Security", acquirerVendorId: "aikido", target: "Root", announcedEventId: "evt-avp-aikido-root", closeNotStated: true },
+  // Snyk and Socket announced these as already acquired, so the one event is the close. Prices undisclosed.
+  { id: "snyk-invariant-labs", acquirer: "Snyk", acquirerVendorId: "snyk", target: "Invariant Labs", targetProductId: "snyk-invariant-mcp-scan", closedEventId: "evt-scp-snyk-invariant" },
+  { id: "socket-secure-annex", acquirer: "Socket", acquirerVendorId: "socket", target: "Secure Annex", targetProductId: "socket-platform", closedEventId: "evt-scp-socket-secure-annex" },
   { id: "ibm-hashicorp", acquirer: "IBM", acquirerVendorId: "ibm", target: "HashiCorp", targetVendorId: "hashicorp", closedEventId: "evt-ibm-hashicorp", value: { amount: "$6.4B", detail: "Enterprise value; $35 per share in cash", sourceId: "src-ibm-hashicorp" } },
+  { id: "accenture-dragos", acquirer: "Accenture", target: "Dragos (majority stake)", targetVendorId: "dragos", announcedEventId: "evt-accenture-dragos-agree", closedEventId: "evt-accenture-dragos-close", value: { amount: "About $4.175B combined", detail: "Combined enterprise value for the Dragos majority stake plus all of runZero and NetRise, subject to adjustments", sourceId: "src-accenture-dragos-agree" } },
+  { id: "mitsubishi-nozomi", acquirer: "Mitsubishi Electric", target: "Nozomi Networks", targetVendorId: "nozomi", announcedEventId: "evt-mitsubishi-nozomi-agree", closedEventId: "evt-mitsubishi-nozomi-close" },
+  { id: "servicenow-armis", acquirer: "ServiceNow", acquirerVendorId: "servicenow", target: "Armis", targetVendorId: "armis", announcedEventId: "evt-servicenow-armis-agree", closedEventId: "evt-servicenow-armis-close", value: { amount: "About $7.75B", detail: "All cash, funded with cash on hand and debt, per the completion release", sourceId: "src-servicenow-armis-close" } },
+  { id: "commvault-satori", acquirer: "Commvault", acquirerVendorId: "commvault", target: "Satori Cyber", targetVendorId: "satori", announcedEventId: "evt-commvault-satori-intent", closedEventId: "evt-commvault-satori-close", value: { amount: "About $28.3M", detail: "Preliminary cash purchase price for 100% of shares, per Commvault's 10-Q for the quarter ended 31 Dec 2025", sourceId: "src-commvault-10q-q3fy26" } },
+  { id: "harness-traceable", acquirer: "Harness", target: "Traceable", targetVendorId: "traceable", announcedEventId: "evt-harness-traceable-announce", closedEventId: "evt-harness-traceable-close" },
 ];
 
 export type DealParty = { name: string; href?: string; vendorId?: string };
@@ -91,6 +121,9 @@ export type Deal = {
   targetCategories: DealCategory[];
   /** Latest dated step, used for ordering. */
   sortDate: string;
+  dealType?: DealType;
+  /** Closed deals only. */
+  integration?: IntegrationStatus;
 };
 
 /** One sentence per status, for the on-page legend. */
@@ -169,6 +202,8 @@ export function buildDeals(seeds: DealSeed[] = DEAL_SEEDS): Deal[] {
         daysToClose: announced?.date && closed?.date ? daysBetween(announced.date, closed.date) : null,
         targetCategories: categoriesFor(seed.targetVendorId, seed.targetProductId),
         sortDate: closed?.date ?? announced?.date ?? "",
+        dealType: seed.dealType,
+        integration: closed ? seed.integration : undefined,
       };
     })
     .sort((a, b) => b.sortDate.localeCompare(a.sortDate));
