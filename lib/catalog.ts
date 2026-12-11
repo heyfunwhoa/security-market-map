@@ -414,6 +414,12 @@ import {
   aiSocMdrClaims,
 } from "./data/ai-soc-mdr-intake-batch-2026-12";
 import {
+  exposureMgmtIntakeVendors,
+  exposureMgmtIntakeProducts,
+  exposureMgmtIntakeSources,
+  exposureMgmtIntakeClaims,
+} from "./data/exposure-management-intake-2026-12-11";
+import {
   gapBatchVendors,
   gapBatchProducts,
   gapBatchSources,
@@ -588,6 +594,7 @@ function parseCatalog(): Catalog {
       ...endpointDirClaims,
       ...endpointDirProductClaims,
       ...aiSocMdrClaims,
+      ...exposureMgmtIntakeClaims,
       ...asvClaims,
       ...asxClaims,
       ...harbaAiClaims,
@@ -649,6 +656,7 @@ function parseCatalog(): Catalog {
           ...agentGapVendors,
           ...endpointDirVendors,
           ...aiSocMdrVendors,
+          ...exposureMgmtIntakeVendors,
           ...asvVendors,
           ...asxVendors,
           harbaAiVendor,
@@ -702,6 +710,7 @@ function parseCatalog(): Catalog {
         ...agentGapProducts,
         ...endpointDirProducts,
         ...aiSocMdrProducts,
+        ...exposureMgmtIntakeProducts,
         ...asvProducts,
         ...asxProducts,
         harbaPipelines,
@@ -834,6 +843,7 @@ function parseCatalog(): Catalog {
         ...agentGapSources,
         ...endpointDirSources,
         ...aiSocMdrSources,
+        ...exposureMgmtIntakeSources,
         ...asvSources,
         ...asxSources,
         ...harbaAiSources,
