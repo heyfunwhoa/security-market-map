@@ -90,7 +90,7 @@ describe("product research pages", () => {
     for (const [slug, productId, sourceIds] of cases) {
       const html = renderToStaticMarkup(await VendorPage({ params: Promise.resolve({ slug }) }));
       expect(html).toContain("Pricing signals");
-      expect(html).toContain('datetime="2026-12-09"');
+      expect(html).toContain('dateTime="2026-12-09"');
       for (const id of sourceIds) {
         const source = catalog.sources.find((row) => row.id === id);
         expect(source).toBeDefined();
