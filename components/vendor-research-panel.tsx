@@ -57,7 +57,7 @@ export function VendorResearchPanel({
       <h3 className="mt-6 text-lg">Supporting source</h3>
       {view.source ? (
         <p className="mt-2 text-sm leading-6">
-          <a className="font-medium text-primary hover:underline" href={view.source.url}>
+          <a data-atlas-citation className="font-medium text-primary hover:underline" href={view.source.url}>
             {view.source.title}
           </a>
           <span className="text-muted-foreground">

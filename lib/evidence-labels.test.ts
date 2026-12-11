@@ -28,14 +28,14 @@ describe("evidence badges", () => {
     expect(claimNeedsRecheck({ sourceId: "source:missing" }, catalog.sources, catalog.asOf)).toBe(false);
   });
 
-  it("groups the eight labels into three colour families plus a neutral Unknown, with Conflicting in red", () => {
+  it("groups the nine labels into three colour families plus a neutral Unknown, with Conflicting in red", () => {
     const hue: Record<string, string> = { Checked: "emerald", "Has a source": "sky", "Not settled": "amber", "No evidence": "stone" };
     for (const [label, family] of Object.entries(TRUST_FAMILIES) as [TrustLabel, string][]) {
       if (label === "Conflicting") continue; // deliberately red, checked below
       expect(TRUST_TONES[label], label).toContain(`${hue[family]}-`);
       for (const other of Object.values(hue).filter((name) => name !== hue[family])) expect(TRUST_TONES[label], label).not.toContain(`${other}-`);
     }
-    expect(new Set(Object.values(TRUST_TONES)).size).toBe(8);
+    expect(new Set(Object.values(TRUST_TONES)).size).toBe(9);
     expect(TRUST_FAMILIES.Conflicting).toBe("Not settled");
     expect(TRUST_TONES.Conflicting).toContain("rose-");
     expect(TRUST_TONES.Conflicting).not.toContain("amber-");

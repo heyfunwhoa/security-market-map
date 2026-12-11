@@ -79,6 +79,7 @@ export const socOccupations: { code: string; title: string }[] = [
   { code: "11-2032", title: "Public Relations Managers" },
   { code: "11-3021", title: "Computer and Information Systems Managers" },
   { code: "11-3031", title: "Financial Managers" },
+  { code: "11-3051", title: "Industrial Production Managers" },
   { code: "11-3061", title: "Purchasing Managers" },
   { code: "11-3121", title: "Human Resources Managers" },
   { code: "11-3131", title: "Training and Development Managers" },
@@ -86,6 +87,7 @@ export const socOccupations: { code: string; title: string }[] = [
   { code: "13-1023", title: "Purchasing Agents, Except Wholesale, Retail, and Farm Products" },
   { code: "13-1041", title: "Compliance Officers" },
   { code: "13-2011", title: "Accountants and Auditors" },
+  { code: "13-2053", title: "Insurance Underwriters" },
   { code: "13-2054", title: "Financial Risk Specialists" },
   { code: "15-1211", title: "Computer Systems Analysts" },
   { code: "15-1212", title: "Information Security Analysts" },
@@ -99,6 +101,8 @@ export const socOccupations: { code: string; title: string }[] = [
   { code: "15-2051", title: "Data Scientists" },
   { code: "23-1011", title: "Lawyers" },
   { code: "23-2011", title: "Paralegals and Legal Assistants" },
+  { code: "41-3021", title: "Insurance Sales Agents" },
+  { code: "41-4011", title: "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products" },
   { code: "43-4051", title: "Customer Service Representatives" },
 ];
 
@@ -182,6 +186,11 @@ export const seatCrosswalk: Record<string, SeatCrosswalk> = {
   "revenue-leader": { nice: [], soc: [p("11-2022")] },
   "marketing-leader": { nice: [], soc: [p("11-2021")] },
   communications: { nice: [], soc: [p("11-2032")] },
+  "coo-operations": { nice: [], soc: [p("11-1021"), pt("11-3051")] },
+  "external-auditor": { nice: [pt("OG-WRL-016")], soc: [p("13-2011")] },
+  "cyber-insurance": { nice: [], soc: [p("13-2053"), p("41-3021")] },
+  "breach-counsel": { nice: [p("OG-WRL-006")], soc: [p("23-1011")] },
+  "channel-partner": { nice: [], soc: [pt("41-4011")], note: "Partner-side seller; no SOC code for resellers specifically." },
   "chief-data-officer": { nice: [pt("IO-WRL-001"), pt("IO-WRL-003")], soc: [pt("15-2051"), pt("11-3021")], note: "No single SOC occupation for data leaders." },
   "hr-people": { nice: [pt("OG-WRL-003")], soc: [p("11-3121")] },
 };

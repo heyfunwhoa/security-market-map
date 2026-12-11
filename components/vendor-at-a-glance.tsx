@@ -64,7 +64,7 @@ export function VendorAtAGlance({
               <dd className="mt-1 text-sm leading-6 break-words">{fact.value}</dd>
               <dd className="text-xs text-muted-foreground">
                 {source ? (
-                  <a
+                  <a data-atlas-citation
                     href={source.url}
                     className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring sm:min-h-0"
                   >

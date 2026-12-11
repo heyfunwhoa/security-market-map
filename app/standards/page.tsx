@@ -65,7 +65,7 @@ export default function StandardsPage() {
               </li>;
             })}
           </ul>}
-          <p className="mt-3"><a href={source.canonicalUrl} className={textLink}>Read the {source.publisher} source</a></p>
+          <p className="mt-3"><a data-atlas-citation href={source.canonicalUrl} className={textLink}>Read the {source.publisher} source</a></p>
           <p className="text-muted-foreground"><Link href={`/sources?source=${source.id}`} className={textLink}>Source record</Link> · Retrieved {formatDate(source.retrievedAt)}</p>
           {links.length > 0 && <div className="mt-4 border-t border-border pt-3">
             <h3 className="font-semibold">Where it applies on the map</h3>

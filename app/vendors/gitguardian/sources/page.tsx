@@ -11,7 +11,7 @@ export default function Page() {
     <Link className="inline-flex min-h-11 items-center text-primary underline" href="/vendors/gitguardian#platform-coverage">GitGuardian company profile</Link>
     <h1 className="mt-3 text-3xl font-semibold">GitGuardian identity and credential inventory</h1>
     <p className="mt-3 max-w-3xl leading-7">Choose an integration to see which credentials, identities and permissions it inventories.</p>
-    <a className="inline-flex min-h-11 items-center text-primary underline" href="https://detector-coverage-atlas.vercel.app/connectors/compare#source-guides">Scanning source guides in Secret Scanning Atlas (reviewer access)</a>
+    <a className="inline-flex min-h-11 items-center text-primary underline" href="https://secrets.kristenaing.com/connectors/compare#source-guides">Scanning source guides in Secret Scanning Atlas (reviewer access)</a>
     <GitGuardianSourceDirectory rows={rows}/>
   </main>;
 }

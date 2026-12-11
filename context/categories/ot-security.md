@@ -3,7 +3,7 @@ id: "ot-security"
 type: "category"
 name: "OT and IoT security"
 layer: "core"
-vendors: 9
+vendors: 11
 ---
 
 # OT and IoT security
@@ -38,6 +38,8 @@ Visibility and detection for operational technology and unmanaged devices. This 
 - OPSWAT
 - Acalvio
 - RunSafe Security
+- Xage Security
+- runZero
 
 ## What buyers do instead
 
@@ -47,10 +49,12 @@ Visibility and detection for operational technology and unmanaged devices. This 
 ## Objections
 
 - "We can't risk downtime on the plant floor." — hypothesis
+- "We can't take downtime to install anything." — hypothesis
 
 ## Triggers
 
 - A plant network with no inventory
 - An insurer question
+- A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted.
 
 _Vendor positioning is vendor-reported unless a claim says otherwise. A shared category is not proof of direct competition._

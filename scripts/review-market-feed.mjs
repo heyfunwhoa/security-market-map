@@ -51,7 +51,7 @@ try {
       .sort((a, b) => b.overlap - a.overlap || a.record.id.localeCompare(b.record.id)).slice(0, 3).map((item) => item.record);
   }
 
-  if (feed.vendorId === "gitguardian") console.log("\nReview scan-operation changes in [Secret Scanning Atlas](https://detector-coverage-atlas.vercel.app/connectors/compare). Review packaging and identity inventory in the company profile.");
+  if (feed.vendorId === "gitguardian") console.log("\nReview scan-operation changes in [Secret Scanning Atlas](https://secrets.kristenaing.com/connectors/compare). Review packaging and identity inventory in the company profile.");
   for (const item of candidates) {
     // Feed text is external. Keep markup, mentions and line breaks out of headings.
     const title = item.title.replace(/\s+/g, " ").replace(/[&<>@]/g, (char) => `&#${char.charCodeAt(0)};`).replace(/([\\`*_{}[\]()#!|])/g, "\\$1");

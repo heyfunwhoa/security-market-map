@@ -1,3 +1,4 @@
+import { archivedCopyUrl } from "@/lib/source-archive";
 import Link from "next/link";
 import { ClaimList } from "@/components/claims";
 import { PageIntro, StatusPill } from "@/components/chrome";
@@ -80,13 +81,16 @@ export default async function SourcesPage({ searchParams }: { searchParams: Prom
               {filtered.slice(start, start + pageSize).map((source) => (
                 <tr key={source.id} className="border-t border-border align-top">
                   <td className="p-3">
-                    <a className="font-medium text-primary hover:underline [overflow-wrap:anywhere]" href={source.url}>
+                    <a data-atlas-citation className="font-medium text-primary hover:underline [overflow-wrap:anywhere]" href={source.url}>
                       {source.title}
                     </a>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {source.author ?? "Author not recorded"}
                       {source.publishedAt ? ` · published ${formatDate(source.publishedAt)}` : ""}
-                      {` · accessed ${formatDate(source.retrievedAt)}`}
+                      {` · accessed ${formatDate(source.retrievedAt)} · `}
+                      <a className="text-primary underline underline-offset-4" href={archivedCopyUrl(source.url, source.retrievedAt)}>
+                        archived copy<span className="sr-only"> of {source.title} (Internet Archive, nearest to the access date)</span>
+                      </a>
                     </p>
                     <p className="mt-1 text-muted-foreground [overflow-wrap:anywhere]">{source.excerpt}</p>
                     <p className="mt-2 text-xs text-muted-foreground sm:hidden">{sourceTypeLabel(source.sourceType)} · {source.volatility} volatility</p>
@@ -133,7 +137,7 @@ async function ResearchReview() {
         <ul className="mt-3 space-y-2 text-sm">
           {stale.map((source) => (
             <li key={source.id}>
-              <a className="text-primary underline underline-offset-4" href={source.url}>
+              <a data-atlas-citation className="text-primary underline underline-offset-4" href={source.url}>
                 {source.title}
               </a>{" "}
               <span className="text-muted-foreground">

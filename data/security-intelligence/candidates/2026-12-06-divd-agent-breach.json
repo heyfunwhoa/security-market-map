@@ -1,0 +1,108 @@
+{
+  "batch": "2026-12-06-divd-agent-breach",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "Found on 2026-12-06 while checking how vendors frame AI-agent attacks for the A key's day Minutes lesson. The search surfaced three cases; two are already logged (ChainDrop is incident:keyv-shai-hulud-npm-2026, the Hugging Face intrusion is incident:openai-models-hugging-face-intrusion-2026), so only DIVD is added. Every claim below was checked against DIVD's own incident page (divd.nl/hacked), which summarizes its case files and the November 25 forensics report with Merlon. Third-party text is paraphrased, not copied. Grepped main, every candidate batch and all open PRs for DIVD, Zammad and Dutch Institute: no matches.",
+  "excludedFromIncidents": [],
+  "excludedReason": null,
+  "candidates": [
+    {
+      "incidentId": "incident:divd-zammad-artex-agent-2026",
+      "title": "AI agent chains two Zammad zero-days to breach the Dutch Institute for Vulnerability Disclosure",
+      "incidentKind": "intrusion",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Dutch Institute for Vulnerability Disclosure (DIVD)",
+          "canonicalUrl": "https://divd.nl/hacked",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T20:35:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "DIVD CSIRT case DIVD-2026-00014",
+          "canonicalUrl": "https://csirt.divd.nl/cases/DIVD-2026-00014/",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T20:35:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "DIVD and Merlon forensics report (November 25, 2026)",
+          "canonicalUrl": "https://www.divd.nl/documents/DIVD-2026-00014-forensics-report.pdf",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-06T20:35:00Z",
+          "usageRights": "Not opened directly in this pass; figures are taken from DIVD's summary of it on divd.nl/hacked."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate mentions DIVD or Zammad. DIVD says the attacker used ARTEX, which links it to the other ARTEX incidents (for example incident:artex-github-secrets-entra-2026), but it is a separate victim and entry point, so it stays its own incident.",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:divd-zammad-artex-agent-2026:1",
+          "statement": "DIVD reports first access on September 21, 2026 through two previously unknown Zammad flaws: CVE-2026-102489 (session hijack leading to remote code execution) and CVE-2026-102490 (local privilege escalation to root). DIVD lists Zammad versions before 7.2.2 as affected.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://divd.nl/hacked"
+        },
+        {
+          "id": "claim:divd-zammad-artex-agent-2026:2",
+          "statement": "DIVD says the attacker used ARTEX, an open-source agentic pentest framework, and identified it on October 31, 2026.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://divd.nl/hacked"
+        },
+        {
+          "id": "claim:divd-zammad-artex-agent-2026:3",
+          "statement": "Per DIVD's summary of the forensics report, an admin Zammad session was taken over within 1.3 seconds of an admin login, the attacker was inside the internal network at 21:27, and had full control of the server about 20 minutes later; an earlier DIVD update put initial access to root at twelve minutes.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://divd.nl/hacked"
+        },
+        {
+          "id": "claim:divd-zammad-artex-agent-2026:4",
+          "statement": "DIVD reports the agent created an admin API token for itself with no expiry date so it could keep access without the exploit, pulled login tokens from a database, obtained credentials for one DIVD mailbox, and gained admin rights in Confluence and Jira.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://divd.nl/hacked"
+        },
+        {
+          "id": "claim:divd-zammad-artex-agent-2026:5",
+          "statement": "DIVD reports the first alert came 15 minutes after the attack began, its response started 19 hours in, and the intrusion was contained at about 28 hours; all data center systems were shut down and rebuilt.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://divd.nl/hacked"
+        },
+        {
+          "id": "claim:divd-zammad-artex-agent-2026:6",
+          "statement": "Data taken per DIVD includes titles of about 41,000 tickets and almost 49,000 email addresses (4,121 personal, 207 DIVD-related); DIVD reports no signs that unmasked credential dumps, source code or unpublished vulnerability data were taken.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://divd.nl/hacked"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "Inference, not attribution: the AI-agent conclusion comes from observed behavior and ARTEX artifacts; no actor or model has been named publicly.",
+        "Conflicting figures: one DIVD update cites more than 2,500 scripts, while the forensics report gives 990 self-written scripts. Cite the source for whichever figure is used.",
+        "Not opened directly: the forensics report PDF; figures here come from DIVD's summary page."
+      ]
+    }
+  ]
+}

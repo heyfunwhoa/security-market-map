@@ -122,18 +122,30 @@ describe("deals and acquisitions", () => {
   it("counts announcement-to-close days only when both dates are on record", () => {
     const byId = Object.fromEntries(deals.map((deal) => [deal.id, deal.daysToClose]));
     expect(byId["panw-cyberark"]).toBe(196);
+    expect(byId["akamai-layerx"]).toBe(49);
+    expect(byId["sentinelone-observo"]).toBe(14);
+    expect(byId["google-wiz"]).toBe(358);
     expect(byId["sailpoint-entro"]).toBe(14);
     expect(byId["ibm-hashicorp"]).toBeNull();
     expect(byId["crowdstrike-zscaler"]).toBeNull();
     expect(byId["panw-protect-ai"]).toBe(85);
     expect(byId["okta-permiso"]).toBe(27);
-    expect(medianDaysToClose(deals)).toEqual({ days: 56, count: 7 });
+    expect(byId["crowdstrike-sgnl"]).toBe(43);
+    expect(byId["a10-trojai"]).toBeNull();
+    expect(byId["chkp-lakera"]).toBe(36);
+    expect(byId["delinea-strongdm"]).toBe(49);
+    expect(byId["servicenow-armis"]).toBe(118);
+    expect(byId["mitsubishi-nozomi"]).toBe(141);
+    expect(byId["accenture-dragos"]).toBe(95);
+    expect(byId["commvault-satori"]).toBe(35);
+    expect(medianDaysToClose(deals)).toEqual({ days: 46, count: 20 });
+    expect(byId["harness-traceable"]).toBe(22);
     expect(medianDaysToClose([])).toBeNull();
   });
 
   it("shows a value only with the source that states it", () => {
     const valued = deals.filter((deal) => deal.value);
-    expect(valued.map((deal) => deal.id).sort()).toEqual(["crowdstrike-zscaler", "cyera-oasis", "f5-zenity", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark"]);
+    expect(valued.map((deal) => deal.id).sort()).toEqual(["a10-trojai", "accenture-dragos", "akamai-layerx", "chkp-lakera", "commvault-satori", "crowdstrike-pangea", "crowdstrike-sgnl", "crowdstrike-zscaler", "cyera-oasis", "f5-calypsoai", "f5-zenity", "google-wiz", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark", "proofpoint-varonis", "securonix-opentext-smbc", "sentinelone-observo", "servicenow-armis"]);
     for (const deal of valued) {
       expect(deal.value?.sourceUrl).toMatch(/^https:\/\//);
       const seed = DEAL_SEEDS.find((item) => item.id === deal.id)!;

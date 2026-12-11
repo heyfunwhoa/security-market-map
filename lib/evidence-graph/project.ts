@@ -76,6 +76,9 @@ function claimBasis(claim: Pick<Claim, "verificationStatus">): EvidenceBasis {
       return "independently_verified";
     case "vendor_published":
       return "vendor_reported";
+    case "analyst_published":
+      // One firm's public view: a cited source, not independent verification.
+      return "source_referenced";
     case "needs_review":
       return "needs_review";
     case "conflicting":

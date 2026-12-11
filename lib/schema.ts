@@ -19,6 +19,7 @@ export const sourceTypeSchema = z.enum([
 export const verificationStatusSchema = z.enum([
   "verified",
   "vendor_published",
+  "analyst_published",
   "needs_review",
   "conflicting",
   "superseded",
@@ -80,12 +81,13 @@ export const categoryGroupSchema = z.enum([
   "offensive",
   "platform",
   "observability",
+  "ai-models",
 ]);
 /**
  * Market family a domain belongs to. Cybersecurity is the original and default family. Other
  * families hold technology markets outside security; each one is added by a reviewed pilot (KRU-398).
  */
-export const domainFamilySchema = z.enum(["cybersecurity", "observability-reliability"]);
+export const domainFamilySchema = z.enum(["cybersecurity", "observability-reliability", "ai-models-inference"]);
 export const domainDepthSchema = z.enum(["evidenced", "mapped"]);
 export const eventKindSchema = z.enum([
   "acquisition",

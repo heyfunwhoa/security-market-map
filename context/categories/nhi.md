@@ -3,12 +3,12 @@ id: "nhi"
 type: "category"
 name: "NHI and workload identity"
 layer: "core"
-vendors: 52
+vendors: 55
 ---
 
 # NHI and workload identity
 
-Service accounts, service principals, CI jobs, apps, containers, APIs, and bots. The work is discovery, ownership, purpose, lifecycle, permissions, and decommissioning. A key is not the identity.
+Service accounts, service principals, CI jobs, apps, containers, APIs, and bots. The work is discovery, ownership, purpose, lifecycle, permissions, runtime credential usage and decommissioning. Identity lineage relates principals, grants, consumers and resources; observed usage differs from confirmed credential validity. A key is not the identity.
 
 **Buyer question:** Which machine identities exist, who owns them, and which ones should already be gone?
 
@@ -34,11 +34,12 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 
 ## Vendors (primary)
 
+- Akeyless: Secrets management and machine access platform. On 2 Dec 2026 Akeyless announced Identity & Secrets Intelligence (ISI) for discovering identities, secrets and certificates and prioritizing risk through policies and a security graph. Separate issuance, discovery and agent runtime products when evaluating the platform.
 - Entro Security: SailPoint said on 29 Jun 2026 that it completed the Entro acquisition and that Entro's solutions are available to SailPoint customers as standalone offerings while native integration continues. entro.security presents SailPoint Entro: discovery, a human owner, lifecycle language, a Slack DLP description, and NHIDR. The product page does not restate the close date. Customer quotations and credential counts are not adopted.
 - Astrix Security: NHI and agent-security vendor. The homepage describes an inventory of AI agents, MCP servers, and non-human identities, and says Astrix is now part of Cisco. Cisco's 29 Jun 2026 update says the acquisition is complete. New standalone licenses ended 30 Jun 2026. Owner assignment and decommissioning are not on the homepage. Cisco's capability list is not a checked product cell. As of 4 Dec 2026, astrix.security redirects to Cisco Identity Intelligence; capability claims reflect the 26 Oct 2026 homepage.
 - Oasis Security: NHI security vendor. The about page describes discovery, owners, and lifecycle. Cyera's 3 Sep 2026 release says the acquisition is complete and that Oasis will operate as Cyera Identity. A combined enforcement workflow is not verified.
 - Token Security: Token Security's homepage describes continuous discovery of AI agents and non-human identities, a human owner for each agent, and automatic decommissioning of orphaned identities. Which systems can be decommissioned is not listed. Customer quotations are not adopted.
-- Aembit: Aembit's non-human identity page describes policy-based, secretless, just-in-time access between workloads and resources. Its Credential Providers docs, checked 7 Dec 2026, name AWS, Azure and GCP workload identity federation and describe injecting a credential into the request after attestation. Inventory and decommissioning are not on those pages.
+- Aembit: Aembit's non-human identity page describes policy-based, secretless, just-in-time access between workloads and resources. Its Credential Providers docs, checked 7 Dec 2026, name AWS, Azure and GCP workload identity federation and describe injecting a credential into the request after attestation. The blended identity docs also describe evaluating user and agent attributes together and downstream gateway policies. Inventory and decommissioning are not established by these sources.
 - Clutch Security: Clutch's homepage describes continuous discovery of non-human identities across cloud, SaaS, and on-premises, and a graph it calls Identity Lineage. Lifecycle and threat response were not in the fetched text.
 - AppOmni: SaaS and AI security vendor. The homepage describes discovery of SaaS and AI in use, who has access, unsanctioned apps, and shadow agents, plus response actions such as revoking access. It does not describe an NHI owner or a decommission cell. Integration counts and customer quotations are not adopted.
 - Grip Security: SaaS and AI control vendor. The homepage says Grip builds an app inventory and links assets to identities. It does not describe an NHI owner or a decommission cell. Ratings, savings figures, and customer quotations are not adopted.
@@ -51,6 +52,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - TrustFour: SACR's 2024 NHI guide describes TrustFour as workload and machine zero trust, and the ecosystem graphic places it in microsegmentation. Neither claim is checked.
 - Hush Security: Identity platform for AI agents and non-human identities. The homepage leads with "IAM for AI agents" and groups the product into three layers: securing agents (discovery, an Agent Identity Provider and an access gateway), securing NHIs (runtime inventory, owners and lifecycle) and secretless access (verified workload identity and just-in-time credentials). The September 2025 launch led with replacing vault-managed static secrets; agent identity became the headline in 2026.
 - Linx Security: AI-native identity governance and security platform built on one Identity Graph for humans, NHIs and AI agents. Its solution pages name five lines: Modern IGA, Identity Security Posture Management, Just-in-Time Access, Identity Lifecycle Management, and Agentic Identity Governance (agent inventory, Shadow AI Detection, Autopilot drift monitoring and the Linx MCP Gateway). It says it can run alongside an existing IGA product.
+- Unosecur: Unified Identity Fabric for humans, NHIs and AI agents across multi-cloud, SaaS, IdPs and on-premises: inventory and access-path graph, activity monitoring with MITRE ATT&CK-aligned insights, least-privilege enforcement with access reviews and compliance mapping, and an MCP Gateway for MCP-connected agents.
 
 ## Vendors (adjacent)
 
@@ -66,7 +68,6 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Teleport
 - StrongDM
 - HashiCorp
-- Akeyless
 - Amazon Web Services
 - Google
 - GitGuardian
@@ -89,6 +90,8 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - ObserveID
 - Permiso Security
 - Reco
+- Oak
+- Ory
 
 ## What buyers do instead
 

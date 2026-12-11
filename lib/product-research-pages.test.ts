@@ -226,7 +226,6 @@ describe("product research pages", () => {
     expect(anchorIds(html).every((id) => html.includes(`id="${id}"`))).toBe(true);
     expect(unknownControlBoundaries("bay-platform", catalog.asOf)).toEqual([
       "Coverage for AI tools without hooks",
-      "Agent action audit trail",
     ]);
   });
 

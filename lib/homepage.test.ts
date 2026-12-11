@@ -23,7 +23,7 @@ describe("homepage", () => {
     const html = home();
     // Security domains are tiled on the home page; pilot families are reached from /domains (KRU-398).
     for (const domain of securityDomains) expect(html).toContain(`href="/domains/${domain.slug}"`);
-    expect(html.indexOf('id="market-domains"')).toBeLessThan(html.indexOf('id="questions-heading"'));
+    expect(html.indexOf('id="market-domains"')).toBeLessThan(html.indexOf('id="prep-heading"'));
     expect(html).toContain(`All ${catalog.useCases.length} use cases`);
     expect(html).not.toContain("Market areas");
     expect(html).not.toContain("Nine buyer views");
@@ -33,8 +33,8 @@ describe("homepage", () => {
   it("keeps every section capped so the page does not grow with the catalog", () => {
     const html = home();
     expect(html.match(/href="\/use-cases\/[^"#]+"/g)!.length).toBeLessThanOrEqual(9);
-    expect(html).toContain('id="checked-heading"');
-    expect(html).toContain('id="incidents-heading"');
+    expect(html).toContain('id="whats-new-heading"');
+    expect(html.match(/<li class="min-w-0 border-b border-border py-3 text-sm leading-6">/g)!.length).toBeLessThanOrEqual(9);
   });
 
   it("links the methodology once instead of repeating disclaimers", () => {
@@ -66,11 +66,27 @@ describe("attack path flow", () => {
     expect(html).toContain('aria-live="polite"');
   });
 
-  it("shows six domains on phones with a link to the rest, and every domain from tablet up", () => {
+  it("lays every domain out once in two lanes that meet at response", () => {
     const html = home();
-    // The home page tiles are the security domains; pilot families are listed on /domains (KRU-398).
-    expect(html.match(/class="hidden sm:block"/g)).toHaveLength(securityDomains.length - 6);
-    expect(html).toContain(`See all ${securityDomains.length} domains`);
+    const section = html.slice(html.indexOf('id="market-domains"'), html.indexOf('id="prep-heading"'));
+    for (const domain of securityDomains) expect(section.match(new RegExp(`href="/domains/${domain.slug}"`, "g"))).toHaveLength(1);
+    const order = ["lane-software", "stage-code", "stage-build", "stage-run", "lane-business", "stage-access", "stage-data", "stage-workforce", "stage-respond", "stage-across"].map((id) => section.indexOf(`id="${id}"`));
+    expect(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1]))).toBe(true);
+    expect(section).toContain("not an analyst classification");
+  });
+
+  it("renders both lanes open in server markup, with a phone summary naming their domains", () => {
+    const section = home().slice(home().indexOf('id="market-domains"'), home().indexOf('id="prep-heading"'));
+    expect(section.match(/<details open=""/g)).toHaveLength(2);
+    expect(section.match(/<summary/g)).toHaveLength(2);
+    expect(section).toContain("5 domains: Application security");
+    expect(section).toContain("3 domains: Identity");
+  });
+
+  it("follows the three jobs in order, with the claims summary after What's new", () => {
+    const html = home();
+    const order = ["market-domains", "prep-heading", "whats-new-heading", "evidence-heading"].map((id) => html.indexOf(`id="${id}"`));
+    expect(order.every((at, i) => at > 0 && (i === 0 || at > order[i - 1]))).toBe(true);
   });
 
   it("offers the three jobs, each pointing at existing pages", () => {

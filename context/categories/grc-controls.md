@@ -3,7 +3,7 @@ id: "grc-controls"
 type: "category"
 name: "Control evidence and risk"
 layer: "core"
-vendors: 12
+vendors: 13
 ---
 
 # Control evidence and risk
@@ -28,6 +28,7 @@ The risk register, control tests, and audit evidence. GRC platforms track whethe
 ## Vendors (primary)
 
 - ServiceNow: Workflow platform. Security incident response and GRC are modules buyers may or may not own. The ITSM ticket is not the control.
+- Panaseer: Continuous Controls Monitoring: discovers control gaps across cyber control domains, assigns them to control owners, maps evidence to frameworks for audit and compliance, and reports cyber risk to boards and regulators.
 
 ## Vendors (adjacent)
 
@@ -53,6 +54,7 @@ The risk register, control tests, and audit evidence. GRC platforms track whethe
 - "Security doesn't move revenue." — hypothesis
 - "The board needs a simple answer, not more detail." — hypothesis
 - "Audit won't accept a vendor's report as evidence." — hypothesis
+- "We can't rely on a tool's report without testing it." — hypothesis
 
 ## Triggers
 

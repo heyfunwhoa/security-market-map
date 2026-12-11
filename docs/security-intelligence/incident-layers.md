@@ -27,3 +27,7 @@ Every incident is read in three layers, in this order. A later layer can point a
 - **Persona lenses** read layer 3: a catalog persona's categories plus its reviewed role notes.
 
 The page shows the layers top to bottom in this order, so a reader always sees what is known before anyone's view of it.
+
+## Patterns (proposed)
+
+A pattern layer adds stated timelines and impacts (facts), plus vendor- and audience-neutral failure patterns and control candidates mapped to NIST CSF 2.0 and catalog categories (placement). Other repositories slice its export by their own personas. See [incident-patterns.md](incident-patterns.md) and the generated [themes](incident-pattern-themes.md).

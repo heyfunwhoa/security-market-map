@@ -1,4 +1,5 @@
-import { CopyTalkTrack } from "@/components/copy-talk-track";
+import { PageActions } from "@/components/page-actions";
+import { DomainProductTable } from "@/components/domain-product-table";
 import { CoverageLine } from "@/components/coverage-line";
 import { categoryCoverage } from "@/lib/research-coverage";
 import { industrySecurityDomains, industrySecurityPath } from "@/lib/data/industry-security";
@@ -7,7 +8,6 @@ import type { Category, Domain, Product } from "@/lib/schema";
 import { DomainSearchButton } from "@/components/search-panel";
 import { DomainBuyerGuide } from "@/components/domain-buyer-guide";
 import { domainBuyerGuides } from "@/lib/data/domain-buyer-guides";
-import { productDestination } from "@/lib/product-destination";
 import { SecOpsBuyerGuide } from "@/components/secops-buyer-guide";
 import { PageJourney } from "@/components/page-journey";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -19,7 +19,7 @@ import { CloudAppShortlist, DataSecurityShortlist } from "@/components/cloud-app
 import { domainStatusLabel } from "@/lib/domain-evidence";
 import { AnnotatedText } from "@/components/annotated-text";
 import { PageIntro } from "@/components/chrome";
-import { catalog, domainBySlug, sourceById, vendorById } from "@/lib/catalog";
+import { catalog, domainBySlug, sourceById } from "@/lib/catalog";
 import { claimsForDomain, claimsForGlossaryTerm, glossaryForDomain, questionsForDomain } from "@/lib/domain-study";
 import { aiIntersections, ecpZones, REVIEWED } from "@/lib/data/brief";
 import { subAreasForDomain } from "@/lib/data/domain-sub-areas";
@@ -48,7 +48,7 @@ function StandardDomainOverview({ domain, categories, products, claimCount, seen
         { href: "#study-question", title: "Understand the problem", description: "Read the buyer questions this domain answers." },
         { href: "#study-evidence", title: "Check the evidence", description: "Inspect attributed claims and what is still Unknown." },
       ]} back={{ href: "/domains", label: "Broaden to all domains" }} />
-      <div className="mt-3"><CopyTalkTrack label="Copy link to this page" copiedMessage="Link copied. Paste it to your SE or into call notes." /></div>
+      <PageActions kind="domain" href={`/domains/${domain.slug}`} name={domain.name} />
       <section className="mt-8" aria-labelledby="study-categories">
         <h2 id="study-categories" tabIndex={-1} className="scroll-mt-24 text-2xl focus-visible:outline-2 focus-visible:outline-ring">
           Categories
@@ -192,24 +192,7 @@ function StandardDomainOverview({ domain, categories, products, claimCount, seen
         {products.length === 0 ? (
           <p className="mt-3 text-sm">No product in the seed uses a category here as its primary placement.</p>
         ) : (
-          <details className="mt-3 rounded-xl border border-border bg-card p-3">
-            <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-ring">
-              Show all {products.length} products
-            </summary>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {products.map((product) => (
-              <li key={product.id}>
-                <Link
-                  href={productDestination(product, vendorById(product.vendorId)!.slug)}
-                  className="block rounded-lg border border-border px-3 py-2 text-sm hover:bg-muted"
-                >
-                  <span className="font-medium">{product.name}</span>
-                  <span className="mt-0.5 block text-muted-foreground">{product.positioning}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          </details>
+          <DomainProductTable products={products} categories={categories} />
         )}
       </section>
     </>
@@ -260,12 +243,12 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
             </Link>
           </h3>
           <p className="mt-2 text-sm leading-6">{term.definition}</p>
-              {term.sourceId && <a className="mt-2 inline-block text-sm text-primary underline underline-offset-4" href={sourceById(term.sourceId)?.canonicalUrl}>
+              {term.sourceId && <a data-atlas-citation className="mt-2 inline-block text-sm text-primary underline underline-offset-4" href={sourceById(term.sourceId)?.canonicalUrl}>
                 {sourceById(term.sourceId)?.title}
               </a>}
           {claimsForGlossaryTerm(term.id, catalog.claims).map((claim) => (
             <p key={claim.id} className="mt-3 text-sm leading-6">
-              <a href={claim.sourceUrl} className="text-primary underline underline-offset-4">
+              <a data-atlas-citation href={claim.sourceUrl} className="text-primary underline underline-offset-4">
                 {sourceById(claim.sourceId)?.title ?? "Source"}
               </a>
             </p>

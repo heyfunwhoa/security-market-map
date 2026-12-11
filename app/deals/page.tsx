@@ -76,7 +76,7 @@ function Step({ step }: { step: DealStep }) {
       <dt className="text-xs text-muted-foreground">{step.label} · {formatDate(step.date)}</dt>
       <dd className="mt-0.5">
         {step.summary}{" "}
-        {step.sourceUrl ? <a className={linkClass} href={step.sourceUrl}>Source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a> : null}
+        {step.sourceUrl ? <a data-atlas-citation className={linkClass} href={step.sourceUrl}>Source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a> : null}
       </dd>
     </div>
   );
@@ -115,13 +115,13 @@ function DealTrack({ deal, withSummaries }: { deal: Deal; withSummaries: boolean
           <p className="text-xs text-muted-foreground">
             <span className="font-medium text-foreground">{step.label}</span> · {formatDate(step.date)}
             {!withSummaries && step.sourceUrl ? (
-              <> · <a className={linkClass} href={step.sourceUrl}>Source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a></>
+              <> · <a data-atlas-citation className={linkClass} href={step.sourceUrl}>Source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a></>
             ) : null}
           </p>
           {withSummaries ? (
             <p className="mt-0.5">
               {step.summary}{" "}
-              {step.sourceUrl ? <a className={linkClass} href={step.sourceUrl}>Source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a> : null}
+              {step.sourceUrl ? <a data-atlas-citation className={linkClass} href={step.sourceUrl}>Source<SourceIcon /><span className="sr-only">: {step.sourceTitle}</span></a> : null}
             </p>
           ) : null}
         </li>
@@ -146,7 +146,7 @@ function DealValueLine({ deal, compact = false }: { deal: Deal; compact?: boolea
   return (
     <span>
       {compact ? null : <span className="text-muted-foreground">Value: </span>}
-      <a className={cn(linkClass, "font-medium")} href={deal.value.sourceUrl}>
+      <a data-atlas-citation className={cn(linkClass, "font-medium")} href={deal.value.sourceUrl}>
         {deal.value.amount}
         <SourceIcon />
         <span className="sr-only">, source: {deal.value.sourceTitle}</span>

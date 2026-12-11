@@ -168,4 +168,12 @@ export const titleCorpus: [title: string, expect: string | string[] | null][] = 
   ["Chief People Officer", "hr-people"],
   ["HR Business Partner", "hr-people"],
   ["Head of People", "hr-people"],
+  ["Chief Operating Officer", "coo-operations"],
+  ["Plant Manager", "coo-operations"],
+  ["Director of Manufacturing", "coo-operations"],
+  ["Qualified Security Assessor", "external-auditor"],
+  ["Cyber Underwriter", "cyber-insurance"],
+  ["Cyber Insurance Broker", "cyber-insurance"],
+  ["Breach Coach", "breach-counsel"],
+  ["Value-Added Reseller Account Manager", "channel-partner"],
 ];

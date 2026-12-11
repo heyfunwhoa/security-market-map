@@ -3,7 +3,7 @@ id: "mcp-security"
 type: "category"
 name: "MCP and tool security"
 layer: "core"
-vendors: 28
+vendors: 40
 ---
 
 # MCP and tool security
@@ -33,9 +33,14 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - Runlayer: Runlayer markets an MCP security platform: a gateway that controls which apps agents reach, threat detection on MCP requests, observability and permissions tied to the identity provider.
 - Ultra Security: Platform that sits between AI agents and the MCP servers and connectors they use to enforce real-time policy, govern access, log agent activity and detect anomalies. Founding team from Vanta and Secureframe.
 - Helmet Security: Washington, D.C. company that finds, monitors and controls connections between AI agents and software or data, centered on MCP servers, and can block noncompliant connections.
+- Pomerium: Identity-aware proxy that evaluates identity, context and policy on every request to private apps and services, now extended to AI agents: per-user permissions in shared ('multiplayer') agent sessions, blocking unauthorized tool calls and logging access decisions.
+- Obot: Open-source enterprise AI control plane and MCP gateway: one endpoint and OAuth setup across hosted MCP servers, SSO/OIDC and role-scoped access, policies on what agents can call, full logs of tool calls and LLM requests, and discovery of shadow agents, MCPs and skills. Cloud or self-hosted.
+- mcp.run: Turbo MCP: a self-hosted, standards-compliant MCP gateway and management platform with an admin-approved MCP server registry, OIDC integration, audited activity logs, DLP features and a kill switch that cuts agent access without blocking human access.
+- Lunar.dev: Enterprise MCP gateway and AI control plane: agent inventory, lineage from user to agent to model to MCP server to tool, an admin-vetted MCP catalog, a risk-evaluation sandbox, and intent-aware, time-bound access controls enforced at the gateway.
 
 ## Vendors (adjacent)
 
+- Snyk
 - Bay
 - Backslash Security
 - Knostic
@@ -47,6 +52,9 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - Zenity
 - Pillar Security
 - Straiker
+- Dash Security
+- Sun Security
+- Formal
 - Ovalix
 - Autonomous Security
 - Canyon Road
@@ -57,6 +65,10 @@ Discovery and control of Model Context Protocol servers and the tools an agent c
 - Agen.co
 - Akto
 - Unbound
+- aizome
+- Kong
+- TrojAI
+- WhiteMatter
 
 ## What buyers do instead
 

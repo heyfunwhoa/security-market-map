@@ -8,7 +8,7 @@ vendors: 67
 
 # Secrets detection and remediation
 
-Finding credentials in code, tickets, images, chat, and other places they should not be, then verifying whether they still work and getting them rotated. Detection does not issue the replacement credential.
+Finding credentials in code, tickets, images, chat and other locations, checking validity when supported, preventing exposure and routing rotation or revocation. A credential can be valid without observed runtime use. Detection is distinct from issuing the replacement credential.
 
 **Buyer question:** Where are live secrets exposed, and who has to revoke them?
 
@@ -37,7 +37,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - GitGuardian: GitGuardian helps security and engineering teams find exposed credentials across code, collaboration tools, registries and developer machines. It also monitors public leaks, inventories non-human identities and routes findings to the people who can remediate them.
 - GitHub: GitHub, part of Microsoft, offers secret scanning and push protection. Its enterprise public monitoring can link credentials found elsewhere on public GitHub to the company through membership or a verified email domain.
 - Gitleaks: Open-source secret scanner. Detection only in this map. Validity verification is not asserted.
-- Cycode: Application security platform often shortlisted for secrets detection and ASPM. Scanner behavior is unverified in this seed.
+- Cycode: AppSec platform combining application security testing, software supply-chain security and ASPM, now branded an Agentic Development Security Platform. ADLC Security (GA May 2026) discovers shadow AI, coding assistants and MCP servers, governs them with an AI bill of materials, and blocks secrets leaking into prompts; it now reaches developer workstations (package-install blocking, early access) and citizen developers (private preview). Maestro coordinates security agents to fix findings. Also known for secrets detection.
 - GitLab: Publisher or maintainer of GitLab Secret Detection. Research candidate; see product-level evidence and scope.
 - MongoDB: Publisher or maintainer of Kingfisher. Research candidate; see product-level evidence and scope.
 - Betterleaks: Open-source project maintained by the makers of Gitleaks (README: "maintained by the folks who made Gitleaks, including the original author"). Aikido Security sponsors development and uses the engine in its own platform; it is not the publisher. Reviewed 2026-11-18.

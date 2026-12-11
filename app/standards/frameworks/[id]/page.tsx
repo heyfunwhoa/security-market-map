@@ -4,6 +4,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
 import { catalog, sourceById } from "@/lib/catalog";
 import { segmentsForFramework } from "@/lib/compliance-frameworks";
+import { industries } from "@/lib/data/industries";
+import { industriesForFramework } from "@/lib/industries";
 import { complianceFrameworks, csfCategories } from "@/lib/data/compliance-frameworks";
 import { FRAMEWORK_KIND_LABEL, OBLIGATION_LABEL, SEAT_ROLE_LABEL } from "@/lib/framework-labels";
 import { seatById } from "@/lib/persona-graph";
@@ -30,6 +32,10 @@ export default async function FrameworkPage({ params }: { params: Promise<{ id: 
   const segments = segmentsForFramework(framework.id)
     .map((segmentId) => catalog.segmentOverlays.find((segment) => segment.id === segmentId))
     .filter((segment) => segment !== undefined);
+  const inIndustries = industriesForFramework(framework.id).flatMap((link) => {
+    const industry = industries.find((item) => item.id === link.industryId);
+    return industry ? [{ ...link, name: industry.name }] : [];
+  });
   const related = framework.relatedFrameworkIds
     .map((relatedId) => complianceFrameworks.find((item) => item.id === relatedId))
     .filter((item) => item !== undefined);
@@ -103,6 +109,22 @@ export default async function FrameworkPage({ params }: { params: Promise<{ id: 
         )}
       </section>
 
+      <section className="mt-10" aria-labelledby="industries">
+        <h2 id="industries" className="text-2xl">Industries</h2>
+        {inIndustries.length === 0 ? (
+          <p className="mt-2 text-sm text-muted-foreground">Not linked to an industry yet.</p>
+        ) : (
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+            {inIndustries.map((item) => (
+              <li key={item.industryId}>
+                <Link className="font-medium text-primary underline underline-offset-4" href={`/standards/industries#industry-${item.industryId}`}>{item.name}</Link>
+                {item.when ? <>: when {item.when.charAt(0).toLowerCase() + item.when.slice(1)}</> : <> (through its ICP segment)</>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       <section className="mt-10" aria-labelledby="controls">
         <h2 id="controls" className="text-2xl">Control areas (NIST CSF 2.0)</h2>
         <p className="mt-1 text-sm text-muted-foreground">Coarse, editorial mapping to CSF 2.0 Categories. For control-level crosswalks use NIST&rsquo;s informative references.</p>
@@ -157,7 +179,7 @@ export default async function FrameworkPage({ params }: { params: Promise<{ id: 
             const source = sourceById(sourceId);
             return source ? (
               <li key={sourceId}>
-                <a href={source.url} className={linkClass} rel="noreferrer">
+                <a data-atlas-citation href={source.url} className={linkClass} rel="noreferrer">
                   {source.title}
                 </a>
                 <span className="text-muted-foreground"> · {source.publisher}</span>

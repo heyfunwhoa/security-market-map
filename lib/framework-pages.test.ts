@@ -36,9 +36,11 @@ describe("framework and organization pages", () => {
     expect(html).toContain('href="/standards/frameworks/nydfs-500"');
   });
 
-  it("exports crosswalk and frameworks additively in persona model 1.3", () => {
+  it("exports crosswalk and frameworks additively (model 1.3+) and industries (1.4+)", () => {
     const model = personaModel();
-    expect(model.version).toMatch(/^1\.3\./);
+    expect(model.version).toMatch(/^1\.([3-9]|\d{2,})\./);
+    expect(model.industries.length).toBeGreaterThan(0);
+    expect(model.naicsSectors).toHaveLength(20);
     const ciso = model.seats.find((seat) => seat.id === "ciso");
     expect(ciso?.crosswalk.nice.map((link) => link.id)).toContain("OG-WRL-007");
     expect(ciso?.frameworks.some((link) => link.frameworkId === "glba-safeguards" && link.evidence === "sourced")).toBe(true);

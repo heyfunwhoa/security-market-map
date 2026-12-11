@@ -3,7 +3,7 @@ id: "cyber-risk-quantification"
 type: "category"
 name: "Cyber risk quantification"
 layer: "core"
-vendors: 1
+vendors: 3
 ---
 
 # Cyber risk quantification
@@ -27,11 +27,12 @@ Estimating cyber risk in financial terms, how often a loss could happen and how 
 
 ## Vendors (primary)
 
-_None recorded._
+- SAFE Security: Autonomous cyber risk management with SafeX, a workforce of 100+ AI agents: a CTEM AI Co-Worker that ties exposures to business context, validates exploitability and drives remediation, and a TPRM AI Co-Worker for vendor intake, signal correlation and risk prioritization.
 
 ## Vendors (adjacent)
 
 - BitSight
+- Panaseer
 
 ## What buyers do instead
 

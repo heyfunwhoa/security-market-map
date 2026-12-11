@@ -1,0 +1,172 @@
+{
+  "batch": "2026-12-09-glow-labs-agent-research",
+  "status": "candidate_only",
+  "publishable": false,
+  "framework": "docs/security-intelligence/incident-classification-framework.md",
+  "discoveryContext": "Found during the Glow vendor deep dive on 2026-12-09 (docs/market-research/glow-profile-2026-12.md). Both are Glow Labs research posts, loaded in full, with one independent write-up each loaded in full (Help Net Security for PixelLeak; Cloud Security Alliance for MCPhantom). Glow sells controls for both problems, so the primary source is a vendor with a commercial interest. Glow's SPARC page also lists public agent incidents (Replit/SaaStr, Amazon Kiro, PocketOS, DataTalks.Club, OpenClaw inbox deletion, Apiiro's Claude Code approval-file secrets, Lakera's npm settings-file finding, a Karakun force-push, OpenAI evaluation incidents); those were not loaded in full and are left as leads, not candidates.",
+  "excludedFromIncidents": [
+    "SPARC incident list entries (leads only; original reports not loaded in full in this pass)",
+    "News rewrites of PixelLeak and MCPhantom (The Register, Tom's Hardware, TechRadar, Bitdefender, eSecurity Planet, Threat Frontier, aidaily.si) that repeat Glow without new evidence"
+  ],
+  "excludedReason": "Leads or secondary coverage that adds no evidence beyond the sources cited.",
+  "candidates": [
+    {
+      "incidentId": "incident:pixelleak-agent-screenshots-public-github-2026",
+      "title": "PixelLeak: AI coding agents posted 13,000+ internal screenshots to public GitHub repos at 300+ organizations",
+      "incidentKind": "breach",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Glow Labs",
+          "canonicalUrl": "https://www.glow.io/blogs/how-ai-agents-exposed-developer-screenshots-from-leading-tech-companies",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-09T09:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "Help Net Security",
+          "canonicalUrl": "https://www.helpnetsecurity.com/2026/09/30/ai-coding-agents-github-screenshot-leak/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-09T09:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate batch mentions PixelLeak, gitshot or agent-posted screenshots (searched data/security-intelligence on 2026-12-09).",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:pixelleak-agent-screenshots-public-github-2026:1",
+          "statement": "Glow Labs reported finding more than 13,000 internal images published openly on GitHub by developers at more than 300 organizations, across 900+ repositories, including a large tech company, a frontier AI lab and a Fortune 500 travel company; it did not name them.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.glow.io/blogs/how-ai-agents-exposed-developer-screenshots-from-leading-tech-companies"
+        },
+        {
+          "id": "claim:pixelleak-agent-screenshots-public-github-2026:2",
+          "statement": "Glow Labs said the agents could not attach images to private pull requests from the command line, so they hosted screenshots in public repositories, and in 93% of cases those repositories sat under employees' personal accounts rather than the company's GitHub organization.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.glow.io/blogs/how-ai-agents-exposed-developer-screenshots-from-leading-tech-companies"
+        },
+        {
+          "id": "claim:pixelleak-agent-screenshots-public-github-2026:3",
+          "statement": "Glow Labs reported that exposed images included a utility company's billing records at a manufacturer with 100,000+ employees, and a financial services firm's treasury console; about a third of affected organizations had developers using the open-source gitshot tool.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.glow.io/blogs/how-ai-agents-exposed-developer-screenshots-from-leading-tech-companies"
+        },
+        {
+          "id": "claim:pixelleak-agent-screenshots-public-github-2026:4",
+          "statement": "Help Net Security reported the same figures and that Glow Labs began notifying affected organizations on 9 September 2026.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.helpnetsecurity.com/2026/09/30/ai-coding-agents-github-screenshot-leak/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "No affected organization has confirmed; Glow names none, and the independent coverage repeats Glow's figures.",
+        "Unknown: whether any exposed image was accessed by an unauthorized party before removal, and how many remain public.",
+        "Not an attacker-driven breach: the exposure was caused by agents' own workarounds. Reviewer should confirm 'breach' is the right kind under the framework.",
+        "Commercial interest: Glow sells runtime controls that it says prevent this."
+      ]
+    },
+    {
+      "incidentId": "incident:mcphantom-archived-mcp-servers-2026",
+      "title": "MCPhantom: coding agents install archived MCP reference servers with unpatched high-severity flaws",
+      "incidentKind": "supply_chain",
+      "reviewStatus": "candidate",
+      "discovery": [
+        {
+          "publisher": "Glow Labs",
+          "canonicalUrl": "https://www.glow.io/blogs/mcphantom-ai-coding-agents-are-installing-vulnerable-deprecated-mcp-servers-from-training-data",
+          "sourceRole": "primary",
+          "discoveredAt": "2026-12-09T09:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        },
+        {
+          "publisher": "Cloud Security Alliance",
+          "canonicalUrl": "https://labs.cloudsecurityalliance.org/research/csa-research-note-mcphantom-model-knowledge-supply-chain-mon/",
+          "sourceRole": "secondary",
+          "discoveredAt": "2026-12-09T09:00:00Z",
+          "usageRights": "Citation and short paraphrase only; check publisher terms before reuse."
+        }
+      ],
+      "dedupeCheck": "No seed incident or candidate batch mentions MCPhantom or the archived @modelcontextprotocol reference servers (searched data/security-intelligence on 2026-12-09).",
+      "veris": {
+        "schemaVersion": null,
+        "actor": null,
+        "action": null,
+        "asset": null,
+        "attribute": null,
+        "sourceClaimIds": []
+      },
+      "claims": [
+        {
+          "id": "claim:mcphantom-archived-mcp-servers-2026:1",
+          "statement": "Glow Labs reported that in 98% of reviewed sessions where an agent set up a deprecated MCP server, the agent supplied the package name itself from training data; the pattern appeared in Claude Code, Cursor, Codex CLI, Claude Cowork and Claude chat with Anthropic, OpenAI and xAI models.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.glow.io/blogs/mcphantom-ai-coding-agents-are-installing-vulnerable-deprecated-mcp-servers-from-training-data"
+        },
+        {
+          "id": "claim:mcphantom-archived-mcp-servers-2026:2",
+          "statement": "Glow Labs reported four high-severity vulnerabilities across the archived reference servers, including a remote code execution flaw in the Puppeteer server reachable through prompt injection; maintainers said no fix will come from the archive.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.glow.io/blogs/mcphantom-ai-coding-agents-are-installing-vulnerable-deprecated-mcp-servers-from-training-data"
+        },
+        {
+          "id": "claim:mcphantom-archived-mcp-servers-2026:3",
+          "statement": "Glow Labs counted about 17.35 million npm downloads of 12 archived servers since 10 July 2025 and said it had not seen the vulnerabilities exploited.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://www.glow.io/blogs/mcphantom-ai-coding-agents-are-installing-vulnerable-deprecated-mcp-servers-from-training-data"
+        },
+        {
+          "id": "claim:mcphantom-archived-mcp-servers-2026:4",
+          "statement": "The Cloud Security Alliance note says the 98% figure covers only sessions where a deprecated install occurred, not a general error rate, that Glow has not disclosed how many sessions it reviewed, and that npm download counts include automated and repeated fetches.",
+          "epistemicStatus": "reported",
+          "sourceUrl": "https://labs.cloudsecurityalliance.org/research/csa-research-note-mcphantom-model-knowledge-supply-chain-mon/"
+        }
+      ],
+      "attackMappings": [
+        {
+          "domain": "enterprise-attack",
+          "attackId": null,
+          "stixId": null,
+          "attackDatasetVersion": null,
+          "mappingStatus": "not_evaluated",
+          "evidenceStatus": "unknown",
+          "rationale": null,
+          "sourceClaimIds": [],
+          "reviewer": null,
+          "reviewedAt": null
+        }
+      ],
+      "defensiveMappings": [],
+      "weaknessMappings": [],
+      "unresolvedQuestions": [
+        "No exploitation reported: this is an exposure finding, not a compromise. Reviewer should decide whether it belongs in the incident feed or as a weakness note.",
+        "The Glow post gives no CVE IDs for the four flaws; Glow says it reported them to Anthropic's CNA in October 2026.",
+        "Sources differ on scope: Glow says 13 of 20 reference servers were archived; CSA says the archive repository lists 14.",
+        "Commercial interest: Glow sells inventory and blocking for these servers."
+      ]
+    }
+  ]
+}

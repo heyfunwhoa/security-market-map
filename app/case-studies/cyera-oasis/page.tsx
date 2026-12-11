@@ -1,3 +1,4 @@
+import { claimFirm } from "@/lib/claim-firm";
 import Link from "next/link";
 import { PageIntro, StatusPill } from "@/components/chrome";
 import { RecheckBadge } from "@/components/recheck-badge";
@@ -61,7 +62,7 @@ export default function CyeraOasisPage() {
           {claims.map((claim) => (
             <li key={claim.id} className="rounded-xl border border-border p-4">
               <div className="flex flex-wrap items-center gap-2">
-                <SourceBadge claim={claim} />
+                <SourceBadge claim={claim} by={claimFirm(claim)} />
                 {claimNeedsRecheck(claim, catalog.sources, catalog.asOf) ? <RecheckBadge asOf={catalog.asOf} /> : null}
                 <span className="text-xs text-muted-foreground">Checked {formatDate(claim.lastCheckedAt)}</span>
               </div>
@@ -76,7 +77,7 @@ export default function CyeraOasisPage() {
         <ul className="mt-3 space-y-3 text-sm leading-6">
           {sources.map((source) => (
             <li key={source.id}>
-              <a className="text-primary underline underline-offset-4" href={source.url}>
+              <a data-atlas-citation className="text-primary underline underline-offset-4" href={source.url}>
                 {source.title}
               </a>
               <p className="text-muted-foreground">
