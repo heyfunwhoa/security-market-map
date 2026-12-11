@@ -11,6 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { SearchCommand } from "@/components/search-panel";
 import { KristenAingMark, StackAtlasMark } from "@/components/brand-mark";
 import { ThemeChoice } from "@/components/theme-choice";
+import { SomethingOff } from "@/components/something-off";
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
@@ -20,13 +21,25 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
  * Every page keeps its address; only the grouping and order changed.
  */
 const NAV_GROUPS = [
+  // Menu order follows the site's three jobs: understand the map, prep for a call, stay current. Learn and About support them.
   // Broad to specific: area, buyer problem, category, products, then the evidence side by side.
-  { title: "Explore the market", links: [
+  { title: "Map", links: [
     { href: "/domains", label: "Explore domains", description: "Start with broad security areas and their categories." },
     { href: "/use-cases", label: "Use cases", description: "Browse the problems buyers are evaluating." },
     { href: "/categories", label: "Categories A–Z", description: "Find a category by name or acronym and see its domains." },
     { href: "/landscape", label: "Products & vendors", description: "Filter vendors and products, inspect details, and build a shortlist." },
     { href: "/compare", label: "Compare products", description: "Compare product evidence side by side for a specific use case." },
+  ] },
+  { title: "Prep", links: [
+    { href: "/prep", label: "Prep for a call", description: "Pick who you're meeting: their questions, pains, what to ask and pushback." },
+    { href: "/personas", label: "Buyer seats", description: "Who buys, uses, approves, and blocks, with pains and titles." },
+    { href: "/territory", label: "Territory planning", description: "Organize account and territory research." },
+    { href: "/budget", label: "Budget worksheet", description: "Work through price signals and budget assumptions." },
+    { href: "/saved", label: "Saved", description: "Pages you saved in this browser for your next call." },
+  ] },
+  { title: "What's new", links: [
+    { href: "/incidents", label: "Incidents", description: "Reviewed, sourced security incidents with talk tracks." },
+    { href: "/deals", label: "Deals & acquisitions", description: "Announced and closed security M&A, with sources." },
   ] },
   // Basics first, then how pieces fit, then outside frameworks; the graph last because it assumes the rest.
   { title: "Learn", links: [
@@ -38,18 +51,7 @@ const NAV_GROUPS = [
     { href: "/frameworks", label: "Analyst frameworks", description: "Explore emerging frameworks from security market research." },
     { href: "/evidence-graph", label: "Evidence graph", description: "Inspect sourced identity, secrets, and non-human identity relationships." },
   ] },
-  { title: "Prepare a conversation", links: [
-    { href: "/prep", label: "Prep for a call", description: "Pick who you're meeting: their questions, pains, what to ask and pushback." },
-    { href: "/personas", label: "Buyer seats", description: "Who buys, uses, approves, and blocks, with pains and titles." },
-    { href: "/territory", label: "Territory planning", description: "Organize account and territory research." },
-    { href: "/budget", label: "Budget worksheet", description: "Work through price signals and budget assumptions." },
-    { href: "/saved", label: "Saved", description: "Pages you saved in this browser for your next call." },
-  ] },
-  { title: "News", links: [
-    { href: "/incidents", label: "Incidents", description: "Reviewed, sourced security incidents with talk tracks." },
-    { href: "/deals", label: "Deals & acquisitions", description: "Announced and closed security M&A, with sources." },
-  ] },
-  { title: "About this map", links: [
+  { title: "About", links: [
     { href: "/methodology", label: "Methodology", description: "How evidence, status labels, and Unknown work on this map." },
     { href: "/sources", label: "Sources & references", description: "Inspect the references behind the research." },
     { href: "/about", label: "About", description: "Who maintains the map and what it is for." },
@@ -57,13 +59,13 @@ const NAV_GROUPS = [
 ];
 
 /**
- * Desktop header: one dropdown per group. Incidents and Deals share "News", so what just happened is in one
- * place. "About this map" pages explain the site rather than the market, so they sit in the footer on desktop
+ * Desktop header: one dropdown per group. Incidents and Deals share "What's new", so what just happened is in one
+ * place. "About" pages explain the site rather than the market, so they sit in the footer on desktop
  * and in the drawer on smaller screens. Groups with more than four pages lay out in two columns.
  * HEADER_DIRECT_HREFS lists pages to show as plain header links instead; it is empty for now.
  */
 const HEADER_DIRECT_HREFS: string[] = [];
-const FOOTER_GROUP = "About this map";
+const FOOTER_GROUP = "About";
 export const DESKTOP_DROPDOWNS = NAV_GROUPS.filter((group) => group.title !== FOOTER_GROUP).map((group) => ({
   ...group,
   links: group.links.filter((link) => !HEADER_DIRECT_HREFS.includes(link.href)),
@@ -133,7 +135,7 @@ export function SiteHeader({ asOf, profileComparisons }: { asOf: string; profile
             <SheetContent showCloseButton={false} className="data-[side=right]:w-full data-[side=right]:sm:max-w-lg overflow-y-auto overscroll-contain motion-reduce:animate-none motion-reduce:transition-none">
               <SheetHeader className="border-b border-border p-5">
                 <div className="flex items-center justify-between gap-3"><SheetTitle className="text-xl">Explore the map</SheetTitle><SheetClose className={`${navLinkClass} border border-border`}>Close</SheetClose></div>
-                <SheetDescription>Explore the market, learn the concepts, prepare a conversation, or catch up on news.</SheetDescription>
+                <SheetDescription>Browse the map, prep for a call, see what&apos;s new, or learn the concepts.</SheetDescription>
               </SheetHeader>
               <nav aria-label="All pages" className="space-y-6 px-5 pb-6">
                 <div className="flex items-center justify-between gap-3">
@@ -167,30 +169,45 @@ export function SiteHeader({ asOf, profileComparisons }: { asOf: string; profile
 }
 
 export function SiteFooter({ asOf }: { asOf: string }) {
+  const linkClass = "inline-flex min-h-11 items-center rounded-sm underline underline-offset-4 hover:text-foreground";
   return (
     <footer data-site-chrome className="mt-16 border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <p>
-          <span className="font-medium text-foreground">stack atlas</span>: the security and engineering world, mapped with sources.
-          Independent research notes. Not an official Gartner, Forrester, IDC, SACR, or vendor classification,
-          and not a ranking. Formerly the Security Market Map.
-        </p>
-        <p className="flex flex-wrap gap-x-4 gap-y-1">
-          {FOOTER_LINKS.map((link) => <Link key={link.href} href={link.href} className="underline underline-offset-4 hover:text-foreground">{link.label}</Link>)}
-          <span>As of {formatDate(asOf)}</span>
-          <a href="https://www.kristenaing.com" className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-foreground">
-            <KristenAingMark size={16} />by Kristen Aing
-          </a>
-        </p>
-        <div className="flex items-center gap-3 xl:hidden">
-          <span>Theme</span>
-          <ThemeChoice />
+      <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-muted-foreground">
+        <div className="grid gap-4 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <p className="font-heading text-lg font-medium text-foreground">stack atlas</p>
+            <p className="mt-1 leading-6">Independent research on security and engineering tools.</p>
+            <p className="mt-2 max-w-prose text-xs leading-5">
+              Formerly the Security Market Map. The atlas does not rank products or represent
+              official classifications from Gartner, Forrester, IDC, SACR, or vendors.
+            </p>
+          </div>
+          <div>
+            <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5">
+              {FOOTER_LINKS.map((link) => (
+                <Link key={link.href} href={link.href} className={linkClass}>{link.label}</Link>
+              ))}
+              <Link href="/privacy" className={linkClass}>Privacy</Link>
+              <SomethingOff label="Give feedback" defaultKind="feedback" />
+            </nav>
+            <p className="flex flex-wrap items-center gap-x-2">
+              <span>Related atlas</span>
+              <a href="https://secrets.kristenaing.com/" className={linkClass}>Secret Scanning Atlas</a>
+            </p>
+          </div>
         </div>
-        <p className="sm:basis-full">
-          Also in the atlas family:{" "}
-          <a href="https://secrets.kristenaing.com/" className="underline underline-offset-4 hover:text-foreground">Secret Scanning Atlas</a>{" "}
-          (secrets detectors compared).
-        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border pt-3">
+          <div className="flex flex-wrap items-center gap-x-4">
+            <a href="https://www.kristenaing.com" className={cn(linkClass, "gap-1.5")}>
+              <KristenAingMark size={16} />by Kristen Aing
+            </a>
+            <time dateTime={asOf} className="text-xs">As of {formatDate(asOf)}</time>
+          </div>
+          <div className="flex items-center gap-3 xl:hidden">
+            <span>Theme</span>
+            <ThemeChoice />
+          </div>
+        </div>
       </div>
     </footer>
   );

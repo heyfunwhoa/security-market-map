@@ -3,7 +3,7 @@ id: "endpoint-control"
 type: "category"
 name: "Endpoint control and prevention"
 layer: "core"
-vendors: 22
+vendors: 23
 ---
 
 # Endpoint control and prevention
@@ -43,6 +43,7 @@ Controls aimed at what a device is doing above the file and the process: develop
 - Backslash Security
 - Knostic
 - Pluto Security
+- Sun Security
 - Autonomous Security
 - Canyon Road
 - PointGuard AI

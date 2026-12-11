@@ -1840,7 +1840,7 @@ export const ecosystemCategories: Category[] = [
     budgetSource: "AI platform or AI security. Hypothesis; verify with the buyer.",
     triggers: ["Several teams calling different model providers", "Sensitive data showing up in prompts", "Model spend with no owner"],
     outcomes: ["One known path for model traffic", "Prompt and response policy applied consistently"],
-    adjacentCategoryIds: ["mcp-security", "ai-application-security", "ai-data-security", "api-security"],
+    adjacentCategoryIds: ["mcp-security", "ai-application-security", "ai-data-security", "api-security", "foundation-model-apis", "cloud-model-platforms", "inference-platforms"],
     exampleWorkflow:
       "An internal app sends a prompt containing a customer's account number. The gateway redacts it before the model sees it and logs the event. A developer calling the model directly bypasses this.",
     flow: {

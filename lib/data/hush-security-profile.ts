@@ -33,7 +33,7 @@ export const hushVendors: Vendor[] = [
     openQuestions: [
       "Agent identity is the current headline. Is it also the paid entry point, or do deals still start from NHI discovery or secretless access?",
       "Which agent platforms and gateways can enforce an approval or deny on a tool call today, beyond Hush's own gateway?",
-      "Hush documents 26 access connectors. For each, what long-lived credential stays upstream, how long do issued credentials last and how fast does revocation take effect?",
+      "For the dynamic database and SaaS connectors, how long do issued credentials last, and how fast does revocation take effect? Hush's pages say only that it revokes them when access is no longer required.",
       "The Series A release names Akamai as a strategic investor but no lead. Who led the round?",
     ],
     facts: [
@@ -175,6 +175,16 @@ const seeds: SourceSeed[] = [
       "GA of Hush AIdP: agent registration and lifecycle, scoped just-in-time access, delegated workflows across hops, and enforcement and audit on calls to MCP servers, APIs and enterprise resources.",
   },
   {
+    id: "src-hush-wag-blog",
+    title: "Building on WAG: From Agent Identity to Enterprise Control",
+    url: "https://www.hush.security/blog/building-on-wag-from-agent-identity-to-enterprise-control/",
+    sourceType: "vendor_marketing",
+    publishedAt: "2026-12-10",
+    retrievedAt: "2026-12-10",
+    excerpt:
+      "Hush CTO blog: Hush is adding WAG support, both accepting WAG credentials as one more way to prove an agent's identity and issuing them for agents customers run themselves. Positions Hush AIdP and the Hush Identity Gateway as the layer for acting on behalf of a person, delegation chains, per-call policy and one audit trail.",
+  },
+  {
     id: "src-hush-agents-page",
     title: "Hush for AI Agents",
     url: "https://www.hush.security/hush-for-ai-agents/",
@@ -304,6 +314,56 @@ const seeds: SourceSeed[] = [
     retrievedAt: CONNECTIONS_CHECK,
     excerpt:
       "Hush uses a privileged database user to create and remove database users on demand, scoped by a privilege and matched to the workload by attestation criteria; credentials are delivered as an environment variable or volume mount.",
+  },
+  {
+    id: "src-hush-docs-remediation-wiki",
+    title: "Remediation Wiki — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/remediation-wiki/remediation-wiki-overview",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-09",
+    excerpt:
+      "Each article maps to an issue type Hush detects and gives step-by-step remediation guidance. The SendGrid article has the user create a new key, update configuration, deploy, revoke the exposed key in SendGrid and scrub Git history.",
+  },
+  {
+    id: "src-hush-docs-access-connector-pages",
+    title: "Access connector pages (all 26) — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/access/access-overview",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "All 26 pages under /docs/access/connectors/, reached from the Access section of the docs navigation and linked per row in the research profile. Each page states the credential Hush needs to configure the connector, what it issues to workloads and how access is revoked.",
+  },
+  {
+    id: "src-hush-docs-aws-access-key",
+    title: "AWS Access Key Connector — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/access/connectors/aws-access-key-connector",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Hush creates an IAM user in the customer's AWS account and generates an access key for it on demand; the credentials are long-lived and are deleted when access is no longer needed.",
+  },
+  {
+    id: "src-hush-docs-aws-federation",
+    title: "AWS Federation Connector — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/access/connectors/aws-federation-connector",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Hush signs a short-lived token with a private key belonging to the deployment and mounts it into the workload; tokens are typically refreshed every hour and the AWS credentials are valid for 12 hours.",
+  },
+  {
+    id: "src-hush-docs-openai-connector",
+    title: "OpenAI Connector — Hush documentation",
+    url: "https://docs.hush.security/knowledgebase/docs/access/connectors/openai-connector",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: CONNECTIONS_CHECK,
+    excerpt:
+      "Hush uses an Admin Key, created with all permissions, to create and manage project-scoped service accounts and API keys on demand, and revokes them when access is no longer required.",
   },
   {
     id: "src-hush-swimlane",
@@ -457,6 +517,18 @@ const claimSeeds: ClaimSeed[] = [
     checkedAt: PROFILE_CHECK,
     notes:
       "Release wording checked in full on 2026-12-03; reloaded 2026-12-08. The news index lists 30 Nov 2026 and the dateline reads 1/12/2026. Supported agent and resource combinations are not listed.",
+  },
+  {
+    id: "claim-hush-wag-planned",
+    subjectType: "product",
+    sourceId: "src-hush-wag-blog",
+    capabilityId: null,
+    statement:
+      "Hush says it is adding support for the Workload Authorization Grant (WAG), both accepting WAG credentials alongside the workload identities it already supports and issuing them for agents customers run outside an agent platform.",
+    confidence: "low",
+    checkedAt: "2026-12-10",
+    notes:
+      "Planned, not shipped: the blog says \"is adding\". Vendor blog read 2026-12-10. WAG itself is an individual IETF draft (see claim-ietf-wag); the blog's line that it is up for working group adoption isn't reflected on datatracker, which shows no stream.",
   },
   {
     id: "claim-hush-agent-inventory",
@@ -709,6 +781,66 @@ const claimSeeds: ClaimSeed[] = [
     checkedAt: CONNECTIONS_CHECK,
     notes:
       "A long-lived privileged credential stays with Hush upstream. Credential lifetime and revocation timing are not stated on the page.",
+  },
+  {
+    id: "claim-hush-remediation-wiki",
+    subjectType: "product",
+    sourceId: "src-hush-docs-remediation-wiki",
+    capabilityId: "cap-secret-remediation",
+    statement:
+      "Hush's Remediation Wiki maps articles to the issue types Hush detects and gives step-by-step remediation guidance; the SendGrid example has the user create a new key, update configuration, deploy, revoke the exposed key in SendGrid and remove it from Git history.",
+    confidence: "medium",
+    checkedAt: "2026-12-09",
+    notes:
+      "Remediation method: guides. Read the overview and the SendGrid article only. Separately, Hush's access connectors can replace some credentials with just-in-time access; that is the optional replace step, not remediation.",
+  },
+  {
+    id: "claim-hush-upstream-credentials",
+    subjectType: "product",
+    sourceId: "src-hush-docs-access-connector-pages",
+    capabilityId: null,
+    statement:
+      "Across Hush's 26 access connector pages, three connectors (AWS, Azure and GCP federation) hold no long-lived upstream secret, five can use federation, IRSA or a managed identity or else a stored key, and 18 require a long-lived administrative credential stored with Hush, such as a database root user or a SaaS admin API key.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "Editorial count from the 26 pages, linked per row in the research profile. Lifetimes for the dynamic database and SaaS credentials are not stated; the pages say Hush revokes them when access is no longer required.",
+  },
+  {
+    id: "claim-hush-aws-access-key-long-lived",
+    subjectType: "product",
+    sourceId: "src-hush-docs-aws-access-key",
+    capabilityId: null,
+    statement:
+      "Hush's AWS Access Key connector documentation says Hush creates an IAM user and access key on demand, that the issued credentials are long-lived, and that Hush deletes them when access is no longer needed.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "One of two connectors that issue long-lived credentials; the GCP Service Account connector issues JSON keys rotated weekly. Hush also needs AWS credentials allowed to manage IAM users.",
+  },
+  {
+    id: "claim-hush-aws-federation",
+    subjectType: "product",
+    sourceId: "src-hush-docs-aws-federation",
+    capabilityId: "cap-workload-federation",
+    statement:
+      "Hush's AWS Federation connector documentation says Hush signs a short-lived token with a deployment private key and mounts it into the workload, which exchanges it with AWS for credentials valid for 12 hours, with the token typically refreshed every hour.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "No long-lived upstream secret is stored with Hush for this hop. Azure and GCP federation connectors follow the same pattern.",
+  },
+  {
+    id: "claim-hush-openai-admin-key",
+    subjectType: "product",
+    sourceId: "src-hush-docs-openai-connector",
+    capabilityId: null,
+    statement:
+      "Hush's OpenAI connector documentation requires an Admin Key created with all permissions, which Hush uses to create project-scoped service accounts and API keys on demand and to revoke them when access is no longer required.",
+    confidence: "medium",
+    checkedAt: CONNECTIONS_CHECK,
+    notes:
+      "Example of the 18 connectors that keep a long-lived administrative credential with Hush. Issued key lifetime is not stated.",
   },
   {
     id: "claim-hush-trust",
