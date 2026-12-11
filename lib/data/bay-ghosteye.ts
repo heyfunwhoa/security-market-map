@@ -7,9 +7,9 @@ import type { CatalogEvent, Claim, Product, Source, Vendor } from "../schema";
 const CHECKED = "2026-11-23";
 // Monthly source recheck of the Bay sources (src-bay-*); claims citing them carry this lastCheckedAt.
 const BAY_RECHECKED = "2026-12-01";
-// Bay's own product pages, read in full on this date for the use-case deep dive
-// (docs/market-research/bay-use-cases-2026-12.md). Claims citing them override lastCheckedAt.
+// Bay's own product pages, read in full on this date. Claims citing them override lastCheckedAt.
 const BAY_SITE_CHECKED = "2026-12-08";
+const BAY_FUNDING_CHECKED = "2026-12-10";
 
 export const bayGhosteyeVendors: Vendor[] = [
   {
@@ -19,13 +19,12 @@ export const bayGhosteyeVendors: Vendor[] = [
     formerNames: [],
     website: "https://www.bay.io/",
     positioning:
-      "Bay AI Inc., Tel Aviv. Checks each action an AI agent tries to take before it runs, on laptops, cloud workloads and SaaS, under one policy set. Founded early 2026 by Unit 8200 veterans; launched 10 Nov 2026 with about $50M raised.",
+      "Bay AI Inc., Tel Aviv. Checks each action an AI agent tries to take before it runs, on laptops, cloud workloads and SaaS, under one policy set. Founded early 2026 by Unit 8200 veterans. At its 10 Nov 2026 launch, Bay disclosed $50M in total funding across a $13M seed and a $37M Series A.",
     primaryCategoryIds: ["agentic-runtime"],
     adjacentCategoryIds: ["endpoint-security", "mcp-security", "ai-governance"],
     identityScopes: ["agent"],
     verificationStatus: "research_candidate",
     openQuestions: [
-      "Funding split differs by source: $37M Series A plus a $13M seed (SiliconANGLE, Ynet) versus a $50M Series A (GovInfoSecurity).",
       "Founding date differs by source: January 2026 versus about nine months before the 10 Nov 2026 launch.",
       "Bay publishes platform and runtime pages, and its AWS Marketplace listing (checked 2026-12-08) names Windows, macOS and Linux. Which agent versions, operating systems and hook events support each action, and what does the buyer license?",
       "The <1% false-positive and millisecond-verdict figures are vendor claims, not tested.",
@@ -90,6 +89,18 @@ export const bayGhosteyeProducts: Product[] = [
 ];
 
 export const bayGhosteyeSources: Source[] = [
+  {
+    id: "src-bay-funding-announcement",
+    title: "Bay announces $50M in total funding at launch",
+    url: "https://www.bay.io/blog/bay-emerges-from-stealth-with-50m-after-fortune-100-companies-used-its-platform-to-triple-autonomous-ai-agent-use-2",
+    canonicalUrl: "https://www.bay.io/blog/bay-emerges-from-stealth-with-50m-after-fortune-100-companies-used-its-platform-to-triple-autonomous-ai-agent-use-2",
+    publisher: "Bay",
+    sourceType: "press_release",
+    publishedAt: "2026-11-10",
+    retrievedAt: BAY_FUNDING_CHECKED,
+    volatility: "stable",
+    excerpt: "Bay disclosed its earlier $13M seed alongside its $37M Series A. The announcement identifies the lead investors for each round and the Series A participants.",
+  },
   {
     id: "src-bay-siliconangle-launch",
     title: "SiliconANGLE — AI security startup Bay launches with $50M to vet agent actions before they run",
@@ -282,7 +293,7 @@ function claim(
   subjectId: string,
   source: Source,
   notes: string,
-  opts: { confidence?: Claim["confidence"]; conflictsWith?: string[] } = {},
+  opts: { confidence?: Claim["confidence"] } = {},
 ): Claim {
   return {
     id,
@@ -301,7 +312,7 @@ function claim(
     confidence: opts.confidence ?? "medium",
     verificationStatus: source.sourceType === "news" || source.sourceType === "review" ? "needs_review" : "vendor_published",
     lastCheckedAt: source.id.startsWith("src-bay-") ? BAY_RECHECKED : source.retrievedAt,
-    conflictsWith: opts.conflictsWith ?? [],
+    conflictsWith: [],
     notes,
   };
 }
@@ -318,24 +329,30 @@ export const bayGhosteyeClaims: Claim[] = [
     s["src-bay-siliconangle-launch"],
     "Founder backgrounds as reported at launch; Ynet gives matching backgrounds.",
   ),
-  claim(
-    "claim-bay-funding-split",
-    "Bay has raised about $50M: a $37M Series A led by Battery Ventures with Micron Ventures, plus a $13M seed co-led by YL Ventures and Striker Venture Partners.",
-    "vendor",
-    "bay-security",
-    s["src-bay-siliconangle-launch"],
-    "Ynet reports the same split.",
-    { conflictsWith: ["claim-bay-funding-ismg"] },
-  ),
-  claim(
-    "claim-bay-funding-ismg",
-    "GovInfoSecurity reports Bay's round as a $50M Series A led by Battery Ventures, after a $13M seed.",
-    "vendor",
-    "bay-security",
-    s["src-bay-ismg"],
-    "Conflicts with the $37M Series A figure in SiliconANGLE and Ynet. Treat the total as about $50M and the split as unconfirmed.",
-    { conflictsWith: ["claim-bay-funding-split"] },
-  ),
+  {
+    ...claim(
+      "claim-bay-funding-split",
+      "On 10 Nov 2026, Bay disclosed $50M in total funding. YL Ventures and Striker Venture Partners co-led its $13M seed. Battery Ventures led its $37M Series A, with participation from Micron Ventures, M12 and Assaf Rappaport.",
+      "vendor",
+      "bay-security",
+      s["src-bay-funding-announcement"],
+      "The announcement disclosed the earlier seed without giving its closing date.",
+      { confidence: "high" },
+    ),
+    lastCheckedAt: BAY_FUNDING_CHECKED,
+  },
+  {
+    ...claim(
+      "claim-bay-funding-ismg",
+      "GovInfoSecurity described the $50M as a Series A following an earlier seed round.",
+      "vendor",
+      "bay-security",
+      s["src-bay-ismg"],
+      "Bay's announcement identifies $50M as the cumulative total. See claim-bay-funding-split for the round amounts and investors.",
+    ),
+    verificationStatus: "superseded",
+    lastCheckedAt: BAY_FUNDING_CHECKED,
+  },
   claim(
     "claim-bay-team-angels",
     "Bay has about 35 employees, mostly in Israel, and angel investors including Wiz CEO Assaf Rappaport and Cisco CPO Jeetu Patel.",
@@ -538,7 +555,7 @@ export const bayGhosteyeEvents: CatalogEvent[] = [
     vendorId: "bay-security",
     date: "2026-11-10",
     kind: "launch",
-    title: "Bay launches from stealth with about $50M",
+    title: "Bay launches from stealth with $50M raised across seed and Series A",
     summary: "Bay came out of stealth with the Wave, Bay Enforcer and Lighthouse components and named customers including Micron and Wix. The platform was available to buy at launch.",
     sourceId: "src-bay-siliconangle-launch",
   },

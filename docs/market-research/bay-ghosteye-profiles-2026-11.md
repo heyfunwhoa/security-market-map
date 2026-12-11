@@ -27,6 +27,8 @@ AI agents now run on employee laptops (coding agents, desktop assistants) as wel
 
 #### Funding timeline
 
+Bay disclosed both rounds in its [10 November 2026 announcement](https://www.bay.io/blog/bay-emerges-from-stealth-with-50m-after-fortune-100-companies-used-its-platform-to-triple-autonomous-ai-agent-use-2). Round amounts and investor roles checked on 10 December 2026.
+
 | Date                                     | Round                                       | Amount | Lead                                     | Other investors named                                                         | Total after | Source     |
 | ---------------------------------------- | ------------------------------------------- | ------ | ---------------------------------------- | ----------------------------------------------------------------------------- | ----------- | ---------- |
 | 2026, before launch (date not disclosed) | Seed                                        | $13M   | YL Ventures and Striker Venture Partners | None named                                                                    | $13M        | [BF1]      |
@@ -45,16 +47,16 @@ Funding sources: BF1 [Bay press release on Business Wire, 10 Nov 2026](https://w
 
 | Investor                                                          | Who they are                                                 | Role in this company    |
 | ----------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------- |
-| [Battery Ventures](investors.md#battery-ventures)                 | Multi-stage VC; also backs Hush                              | Series A lead           |
-| [YL Ventures](investors.md#yl-ventures)                           | Cybersecurity seed fund with a CISO network; also backs Hush | Seed co-lead            |
-| [Striker Venture Partners](investors.md#striker-venture-partners) | Seed fund for AI and cybersecurity, Israel focus             | Seed co-lead            |
-| [M12](investors.md#m12)                                           | Microsoft's venture fund                                     | Series A                |
-| [Micron Ventures](investors.md#micron-ventures)                   | Micron's venture arm; Micron is also a named customer        | Series A                |
-| [Assaf Rappaport](investors.md#individual-investors)              | CEO of Wiz                                                   | Series A (angel)        |
-| [Jeetu Patel](investors.md#individual-investors)                  | Cisco Chief Product Officer                                  | Angel, round not stated |
-| [Manoj Apte](investors.md#individual-investors)                   | Former Zscaler CSO                                           | Angel, round not stated |
+| Battery Ventures                 | Multi-stage VC                              | Series A lead           |
+| YL Ventures                           | Cybersecurity seed fund with a CISO network | Seed co-lead            |
+| Striker Venture Partners | Seed fund for AI and cybersecurity, Israel focus             | Seed co-lead            |
+| M12                                           | Microsoft's venture fund                                     | Series A                |
+| Micron Ventures                   | Micron's venture arm; Micron is also a named customer        | Series A                |
+| Assaf Rappaport              | CEO of Wiz                                                   | Series A (angel)        |
+| Jeetu Patel                  | Cisco Chief Product Officer                                  | Angel, round not stated |
+| Manoj Apte                   | Former Zscaler CSO                                           | Angel, round not stated |
 
-Full entries, cross-company patterns and sources: [investor overview](investors.md).
+Full entries, cross-company patterns and sources: investor overview.
 
 </details>
 
@@ -70,7 +72,7 @@ Also reported: agentless install through existing MDM or EDR in under five minut
 
 ### Use cases and pricing
 
-Ten use cases, each with trigger, buyer, output and pilot check, plus AWS Marketplace list pricing and rough deal math: [Bay use cases and pricing deep dive](bay-use-cases-2026-12.md) (2026-12-08).
+Ten use cases, each with trigger, buyer, output and pilot check, plus AWS Marketplace list pricing and rough deal math: the [Bay product page](https://stack.kristenaing.com/products/bay-platform) (checked 2026-12-08).
 
 ### Placement
 
@@ -97,7 +99,7 @@ For incumbents, M&A, funding and an ICP hypothesis around Bay, see [AI agent sec
 
 ### Unknowns
 
-- No public docs or supported-agent list found; docs.bay.io requires a Bay sign-in (checked 2026-12-08). List pricing is now public on [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-2sqtxuxrvfows); see the [deep dive](bay-use-cases-2026-12.md#pricing-what-it-costs-at-list). SACR's ECP report (22 Jul 2026) says Bay covers Windows, Mac, Linux, cloud endpoints and containers through an ephemeral collector over existing EDR/MDM, and that collector-only deployments run in detection mode. That is analyst-restated vendor information, not tested (see [deployment models](agentic-endpoint-deployment-models-2026-11.md)).
+- No public docs or supported-agent list found; docs.bay.io requires a Bay sign-in (checked 2026-12-08). List pricing is now public on [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-2sqtxuxrvfows); the [Bay product page](https://stack.kristenaing.com/products/bay-platform) lists it. SACR's ECP report (22 Jul 2026) says Bay covers Windows, Mac, Linux, cloud endpoints and containers through an ephemeral collector over existing EDR/MDM, and that collector-only deployments run in detection mode. That is analyst-restated vendor information, not tested (see [deployment models](agentic-endpoint-deployment-models-2026-11.md)).
 - Speed and false-positive figures are vendor claims.
 - Founding month conflicts across sources. The funding split is settled by the Business Wire release.
 
