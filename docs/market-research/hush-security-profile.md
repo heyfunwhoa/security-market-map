@@ -40,11 +40,11 @@ Hush Security is the company. Its platform combines machine identity discovery a
 
 | Investor                                                | Who they are                                                | Role in this company               |
 | ------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------- |
-| [Battery Ventures](investors.md#battery-ventures)       | Multi-stage VC; also leads Bay's Series A                   | Seed co-lead; Series A             |
-| [YL Ventures](investors.md#yl-ventures)                 | Cybersecurity seed fund with a CISO network; also backs Bay | Seed co-lead; Series A             |
-| [Akamai Technologies](investors.md#akamai-technologies) | CDN, cloud and security company                             | Series A strategic investor (2026) |
+| Battery Ventures       | Multi-stage VC                   | Seed co-lead; Series A             |
+| YL Ventures                 | Cybersecurity seed fund with a CISO network | Seed co-lead; Series A             |
+| Akamai Technologies | CDN, cloud and security company                             | Series A strategic investor (2026) |
 
-Full entries, cross-company patterns and sources: [investor overview](investors.md).
+Full entries, cross-company patterns and sources: investor overview.
 
 </details>
 

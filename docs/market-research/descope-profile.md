@@ -43,17 +43,17 @@ It is **not** a workforce identity provider for employee sign-in [E: Descope des
 
 | Investor                                                                            | Who they are                         | Role in this company                                             |
 | ----------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------------------------- |
-| [Lightspeed Venture Partners](investors.md#lightspeed-venture-partners)             | Multi-stage VC                       | Seed co-lead (2023); extension (2025)                            |
-| [Notable Capital (formerly GGV)](investors.md#notable-capital-formerly-ggv-capital) | Multi-stage VC                       | Seed co-lead as GGV (2023); extension lead per Lightspeed (2025) |
-| [Dell Technologies Capital](investors.md#dell-technologies-capital)                 | Dell's venture arm                   | Seed; extension                                                  |
-| [Unusual Ventures](investors.md#unusual-ventures)                                   | Early-stage VC                       | Seed; extension                                                  |
-| [Cerca Partners](investors.md#cerca-partners)                                       | Co-investment fund, Israeli startups | Seed; extension                                                  |
-| [Triventures](investors.md#triventures)                                             | Early-stage fund, US/Israel/Canada   | Extension (2025)                                                 |
-| [Silicon Valley CISO Investments](investors.md#silicon-valley-ciso-investments)     | CISO angel syndicate                 | Seed                                                             |
-| [Tech Aviv and J Ventures](investors.md#tech-aviv-and-j-ventures)                   | Named seed participants              | Seed                                                             |
-| [George Kurtz](investors.md#individual-investors)                                   | CEO of CrowdStrike                   | Seed (angel)                                                     |
+| Lightspeed Venture Partners             | Multi-stage VC                       | Seed co-lead (2023); extension (2025)                            |
+| Notable Capital (formerly GGV) | Multi-stage VC                       | Seed co-lead as GGV (2023); extension lead per Lightspeed (2025) |
+| Dell Technologies Capital                 | Dell's venture arm                   | Seed; extension                                                  |
+| Unusual Ventures                                   | Early-stage VC                       | Seed; extension                                                  |
+| Cerca Partners                                       | Co-investment fund, Israeli startups | Seed; extension                                                  |
+| Triventures                                             | Early-stage fund, US/Israel/Canada   | Extension (2025)                                                 |
+| Silicon Valley CISO Investments     | CISO angel syndicate                 | Seed                                                             |
+| Tech Aviv and J Ventures                   | Named seed participants              | Seed                                                             |
+| George Kurtz                                   | CEO of CrowdStrike                   | Seed (angel)                                                     |
 
-Full entries, cross-company patterns and sources: [investor overview](investors.md).
+Full entries, cross-company patterns and sources: investor overview.
 
 </details>
 
