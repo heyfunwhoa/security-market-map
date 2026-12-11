@@ -61,7 +61,7 @@ export const hushProducts: Product[] = [
     identityScopes: ["nhi", "agent"],
     availability: "generally_available",
     availabilityNote:
-      "Unified Access Management Platform GA announced 24 Feb 2026; Agent Identity Provider GA announced 30 Nov 2026. Discovery uses API integrations plus a Kubernetes or eBPF sensor; September 2026 release notes add a Kubernetes on-premises gateway option and list MDM endpoint discovery as beta. A Free Forever plan is published; its caps are stated in different units on different pages (apps, identities, policies, protected agents). Enterprise pricing not published.",
+      "Unified Access Management Platform GA announced 24 Feb 2026; Agent Identity Provider GA announced 30 Nov 2026. Discovery uses API integrations plus a Kubernetes or eBPF sensor; September 2026 release notes add a Kubernetes on-premises gateway option and list MDM endpoint discovery as beta. A Free Forever plan is published; its caps are stated in different units on different pages (apps, identities, policies, protected agents). The AWS Marketplace Starter Pack has a published annual package price; the enterprise licensing formula and included capacity remain undisclosed.",
     officialUrl: "https://www.hush.security/",
     useCaseIds: ["uc-nhi", "uc-agent", "uc-wim"],
   },
