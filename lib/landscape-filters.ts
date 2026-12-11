@@ -1,17 +1,66 @@
 import type { LandscapeEdge, LandscapeRow } from "@/components/landscape-browser";
 import { frameworkTopics } from "./data/persona-frameworks";
 
-export type CompanySearchEntry = { slug: string; name: string; formerNames: string[] };
+/** `domains` holds registrable hostnames from the vendor's recorded website, without `www.`. */
+export type CompanySearchEntry = { slug: string; name: string; formerNames: string[]; domains?: string[] };
+
+/** Hostname of a recorded website, lowercased and without a leading `www.`; null if it isn't a URL. */
+export function websiteDomain(website: string): string | null {
+  try {
+    const host = new URL(website).hostname.toLowerCase().replace(/^www\./, "");
+    return host.includes(".") ? host : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Search entries for the landscape. A website domain is searchable only when exactly one vendor
+ * records it, so shared hosts (github.com, press-release or news sites) never match many companies.
+ */
+export function companySearchEntries(
+  vendors: { slug: string; name: string; formerNames: string[]; website: string }[],
+): CompanySearchEntry[] {
+  const owners = new Map<string, number>();
+  const domainOf = new Map(vendors.map((vendor) => [vendor.slug, websiteDomain(vendor.website)]));
+  for (const domain of domainOf.values()) if (domain) owners.set(domain, (owners.get(domain) ?? 0) + 1);
+  return vendors
+    .map(({ slug, name, formerNames }) => {
+      const domain = domainOf.get(slug);
+      return { slug, name, formerNames, domains: domain && owners.get(domain) === 1 ? [domain] : [] };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * Hostname for a search that looks like a web address (no spaces and a dot), such as
+ * `intezer.com`, `https://www.intezer.com/pricing` or `docs.sondera.ai`. Anything else returns null.
+ */
+export function queryHostname(query: string): string | null {
+  const raw = query.trim().toLowerCase();
+  if (!raw || /\s/.test(raw) || !raw.includes(".")) return null;
+  const withScheme = /^[a-z][a-z0-9+.-]*:\/\//.test(raw) ? raw : `https://${raw}`;
+  const host = websiteDomain(withScheme);
+  return host && /^[a-z0-9.-]+$/.test(host) && !host.startsWith(".") && !host.endsWith(".") ? host : null;
+}
+
+/** Exact domain or a subdomain of it. `sondera.ai` matches `docs.sondera.ai`, never `notsondera.ai`. */
+function hostMatches(host: string, domain: string) {
+  return host === domain || host.endsWith(`.${domain}`);
+}
 
 export function searchLandscape(
   rows: LandscapeRow[], companies: CompanySearchEntry[], query: string, restrictCompanies: boolean,
 ) {
   const term = query.trim().toLowerCase();
   if (!term) return { products: rows, companies: [] };
+  const host = queryHostname(term);
   const eligible = restrictCompanies ? new Set(rows.map((row) => row.vendorSlug)) : null;
   const matches = companies.filter((company) =>
-    (!eligible || eligible.has(company.slug)) &&
-    [company.name, ...company.formerNames].some((name) => name.toLowerCase().includes(term)),
+    (!eligible || eligible.has(company.slug)) && (
+      [company.name, ...company.formerNames].some((name) => name.toLowerCase().includes(term)) ||
+      (host !== null && (company.domains ?? []).some((domain) => hostMatches(host, domain)))
+    ),
   );
   const matchingSlugs = new Set(matches.map((company) => company.slug));
   const products = rows.filter((row) =>

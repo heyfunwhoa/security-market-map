@@ -228,7 +228,11 @@ export function LandscapeBrowser({
         {visible.length} of {rows.length} products · A to Z{query.trim() && ` · ${companyMatches.length} matching ${companyMatches.length === 1 ? "company" : "companies"}`}
       </p>
       {visible.length === 0 && <div className="mt-2 text-sm">
-        <p>{companyMatches.length ? "Open the company profile above for its recorded research." : "No products match this search and its filters."}</p>
+        <p>{companyMatches.length
+          ? "Open the company profile above for its recorded research."
+          : emptyAction === "broaden"
+            ? "Your filters are hiding a match for this search."
+            : "No products match this search and its filters."}</p>
         {emptyAction === "broaden" && <button type="button" onClick={() => navigate(initialLandscapeFilters, query)} className="mr-4 min-h-11 text-primary underline">Search all categories</button>}
         <button type="button" onClick={reset} className="min-h-11 text-primary underline">Clear search and filters</button>
         {emptyAction === "suggest" && <MissingCompanyIntake />}

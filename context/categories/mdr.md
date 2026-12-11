@@ -28,10 +28,10 @@ A provider watches alerts and responds under a contract. The technology may be t
 
 ## Vendors (primary)
 
-- Arctic Wolf: Managed detection and response vendor. The contract is the product. No detection content is checked here.
+- Arctic Wolf: Managed detection and response on its Aurora platform, with Security Teams Arctic Wolf says protect customers 24x7. The contract is the product; detection content is not checked here.
 - Expel: Managed detection vendor often brought in beside an existing EDR or SIEM. Not assumed to replace that tool.
-- Red Canary: Managed detection vendor on MDR shortlists. Capabilities unverified.
-- Secureworks: Managed detection and security-services incumbent. Confirm whether the conversation is MDR or consulting.
+- Red Canary: Managed detection vendor; part of Zscaler since 1 Aug 2025 and branded Red Canary, a Zscaler company. Detection capabilities not sourced here.
+- Secureworks: Managed detection and security-services incumbent; acquired by Sophos on 3 Feb 2025. Confirm whether the conversation is MDR or consulting.
 - Daylight: AI-run managed detection and response: AI agents tailored to each customer handle routine monitoring, triage and investigation, with security engineers overseeing decisions. Extends MDR coverage to AI systems such as agents, MCP servers and LLM activity rather than selling a separate agent-control product.
 - TENEX.AI: TENEX.AI sells managed detection and response run by AI agents with named human analysts, delivered inside the customer's own Google Cloud SecOps or Microsoft Sentinel. It also sells SIEM engineering and a co-managed tier where the customer keeps the case queue.
 - Huntress: Managed EDR, identity threat detection, SIEM and awareness training for SMBs and the MSPs that serve them.

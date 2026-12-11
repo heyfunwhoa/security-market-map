@@ -3,7 +3,7 @@ import { categoryCoverage, coverageLabel, vendorCoverage } from "@/lib/research-
 
 describe("coverage line", () => {
   it("marks a vendor with no cited claims as not yet researched", () => {
-    expect(coverageLabel(vendorCoverage("saviynt"), "vendor")).toBe("Not yet researched");
+    expect(coverageLabel(vendorCoverage("oracle"), "vendor")).toBe("Not yet researched");
   });
   it("marks a category with no products and no claims as not yet researched", () => {
     // Every catalog category has coverage as of 2026-12-09, so check the label with an empty count.

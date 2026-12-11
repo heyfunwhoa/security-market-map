@@ -5,6 +5,7 @@ import { AnchorHeading } from "@/components/anchor-heading";
 import { SourceBadge } from "@/components/source-badge";
 import { StatusPill } from "@/components/chrome";
 import { ProductEvidenceExplorer } from "@/components/product-evidence-explorer";
+import { MarketplaceAvailability } from "@/components/marketplace-availability";
 import { catalog, claimsForSubject } from "@/lib/catalog";
 import { claimNeedsRecheck } from "@/lib/coverage";
 import { resolveProfileSteps } from "@/lib/product-profile";
@@ -320,6 +321,14 @@ export function ProductProfile({
               <li key={price.id}>
                 <StatusPill status={price.signalType} /> {price.statement}{" "}
                 <span className="text-muted-foreground">{price.caveats}</span>
+                <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                  {sourceUrl(price.sourceId) ? (
+                    <a href={sourceUrl(price.sourceId)} className={LINK} aria-label={`Open pricing source: ${price.statement}`}>
+                      {catalog.sources.find((source) => source.id === price.sourceId)?.title ?? "Pricing source"}
+                    </a>
+                  ) : null}
+                  <span>Checked <time dateTime={price.asOf}>{price.asOf}</time></span>
+                </div>
               </li>
             ))}
           </ul>
@@ -328,6 +337,7 @@ export function ProductProfile({
             No sourced pricing recorded.
           </p>
         )}
+        <MarketplaceAvailability productId={product.id} />
       </section>
 
       <section aria-labelledby="investigate" className="mt-9">

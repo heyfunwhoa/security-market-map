@@ -80,7 +80,7 @@ describe("deals and acquisitions", () => {
 
   it("finds a vendor's deals whether it is buying or being bought", () => {
     expect(dealsForVendor("crowdstrike").map((deal) => deal.id)).toEqual(expect.arrayContaining(["crowdstrike-zscaler", "crowdstrike-fiddler"]));
-    expect(dealsForVendor("zscaler").map((deal) => deal.id)).toEqual(["crowdstrike-zscaler"]);
+    expect(dealsForVendor("zscaler").map((deal) => deal.id).sort()).toEqual(["crowdstrike-zscaler", "zscaler-red-canary"]);
     expect(dealsForVendor("no-such-vendor")).toEqual([]);
   });
 
@@ -94,7 +94,7 @@ describe("deals and acquisitions", () => {
     expect(hits).toHaveLength(deals.length);
     for (const hit of hits) expect(hit.href).toMatch(/^\/deals#deal-/);
     const found = searchHits("Zscaler", hits);
-    expect(found[0]?.title).toBe("CrowdStrike → Zscaler (announced, not closed)");
+    expect(found.map((hit) => hit.title)).toContain("CrowdStrike → Zscaler (announced, not closed)");
     expect(groupSearchHits(searchHits("acquisition", hits)).map((group) => group.label)).toContain("Deals and acquisitions");
   });
 
@@ -133,18 +133,19 @@ describe("deals and acquisitions", () => {
     expect(byId["crowdstrike-sgnl"]).toBe(43);
     expect(byId["a10-trojai"]).toBeNull();
     expect(byId["chkp-lakera"]).toBe(36);
+    expect(byId["delinea-strongdm"]).toBe(49);
     expect(byId["servicenow-armis"]).toBe(118);
     expect(byId["mitsubishi-nozomi"]).toBe(141);
     expect(byId["accenture-dragos"]).toBe(95);
     expect(byId["commvault-satori"]).toBe(35);
-    expect(medianDaysToClose(deals)).toEqual({ days: 43, count: 19 });
+    expect(medianDaysToClose(deals)).toEqual({ days: 46, count: 20 });
     expect(byId["harness-traceable"]).toBe(22);
     expect(medianDaysToClose([])).toBeNull();
   });
 
   it("shows a value only with the source that states it", () => {
     const valued = deals.filter((deal) => deal.value);
-    expect(valued.map((deal) => deal.id).sort()).toEqual(["a10-trojai", "accenture-dragos", "akamai-layerx", "chkp-lakera", "commvault-satori", "crowdstrike-pangea", "crowdstrike-sgnl", "crowdstrike-zscaler", "cyera-oasis", "f5-calypsoai", "f5-zenity", "google-wiz", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark", "proofpoint-varonis", "securonix-opentext-smbc", "sentinelone-observo", "servicenow-armis"]);
+    expect(valued.map((deal) => deal.id).sort()).toEqual(["a10-trojai", "accenture-dragos", "akamai-layerx", "chkp-lakera", "commvault-satori", "crowdstrike-pangea", "crowdstrike-sgnl", "crowdstrike-zscaler", "cyera-oasis", "f5-calypsoai", "f5-zenity", "google-wiz", "ibm-hashicorp", "panw-applied-compute", "panw-cyberark", "proofpoint-varonis", "securonix-opentext-smbc", "sentinelone-observo", "servicenow-armis", "sophos-secureworks"]);
     for (const deal of valued) {
       expect(deal.value?.sourceUrl).toMatch(/^https:\/\//);
       const seed = DEAL_SEEDS.find((item) => item.id === deal.id)!;

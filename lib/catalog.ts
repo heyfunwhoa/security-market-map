@@ -1,3 +1,4 @@
+import { marketplaceListings } from "./data/marketplace-listings";
 import { apiAiControlProducts, apiAiControlSources, apiAiControlClaims } from "./data/api-ai-controls-2026-12";
 import { endpointDlpEvidence } from "./data/endpoint-dlp-evidence";
 import { industryProductEvidence } from "./data/industry-product-evidence";
@@ -59,6 +60,7 @@ import {
   vendorSeatTargetingSchema,
   useCaseSeatsSchema,
   pricingSignalSchema,
+  marketplaceListingSchema,
   productSchema,
   relationshipSchema,
   scenarioSchema,
@@ -85,6 +87,7 @@ import {
   type VendorSeatTargeting,
   type UseCaseSeats,
   type PricingSignal,
+  type MarketplaceListing,
   type Product,
   type Relationship,
   type Scenario,
@@ -296,6 +299,16 @@ import {
   mcpSecurityClaims,
 } from "./data/mcp-security-scanners";
 import {
+  iamMdrNdrSources,
+  iamMdrNdrClaims,
+  iamMdrNdrEvents,
+} from "./data/iga-mdr-ndr-enrichment-2026-12";
+import {
+  identityEnrichmentSources,
+  identityEnrichmentClaims,
+  identityEnrichmentEvents,
+} from "./data/identity-profile-enrichment-2026-12";
+import {
   legionVendors,
   legionProducts,
   legionSources,
@@ -504,6 +517,7 @@ export type Catalog = {
   relationships: Relationship[];
   stories: CustomerStory[];
   pricing: PricingSignal[];
+  marketplaceListings: MarketplaceListing[];
   events: CatalogEvent[];
   glossary: GlossaryTerm[];
   scenarios: Scenario[];
@@ -533,6 +547,8 @@ function parseCatalog(): Catalog {
       ...runtimeHumanClaims,
       ...mcpSecurityClaims,
       ...agentSecurityClaims,
+      ...iamMdrNdrClaims,
+      ...identityEnrichmentClaims,
       ...legionClaims,
       ...otRecoveryClaims,
       ...apiSecurityClaims,
@@ -762,6 +778,8 @@ function parseCatalog(): Catalog {
         ...runtimeHumanSources,
         ...mcpSecuritySources,
         ...agentSecuritySources,
+        ...iamMdrNdrSources,
+        ...identityEnrichmentSources,
         ...legionSources,
         ...otRecoverySources,
         ...apiSecuritySources,
@@ -838,6 +856,7 @@ function parseCatalog(): Catalog {
     pricing: z
       .array(pricingSignalSchema)
       .parse([...pricingSignals, ...ciamPricing, ...secopsPricing, ...pricingStorySignals]),
+    marketplaceListings: z.array(marketplaceListingSchema).parse(marketplaceListings),
     events: z
       .array(eventSchema)
       .parse([
@@ -859,6 +878,8 @@ function parseCatalog(): Catalog {
         ...sacrAcquiredEvents,
         ...sacrFigureCheckEvents,
         ...obsIastShadowEvents,
+        ...iamMdrNdrEvents,
+        ...identityEnrichmentEvents,
         ...legionEvents,
         ...otRecoveryEvents,
         ...apiSecurityEvents,
@@ -1126,6 +1147,14 @@ export function catalogProblems(catalog: Catalog): string[] {
       problems.push(`Price ${price.id} product missing`);
     if (!sourceIds.has(price.sourceId))
       problems.push(`Price ${price.id} source missing`);
+  }
+  const listingKeys = new Set<string>();
+  for (const listing of catalog.marketplaceListings) {
+    if (!productIds.has(listing.productId))
+      problems.push(`Marketplace listing ${listing.id} product missing`);
+    const key = `${listing.productId}:${listing.marketplace}`;
+    if (listingKeys.has(key)) problems.push(`Marketplace listing ${listing.id} duplicates ${key}`);
+    listingKeys.add(key);
   }
   for (const term of catalog.glossary) {
     if (term.categoryId && !categoryIds.has(term.categoryId)) {
