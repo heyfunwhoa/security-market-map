@@ -35,21 +35,24 @@ AI agents now run on employee laptops (coding agents, desktop assistants) as wel
 - **Speed:** Calcalist reports the company was founded in 2026 and raised $50M in about nine months [BF3]. The exact founding month still conflicts across sources.
 - **Strategic angle [H]:** Micron is both a Series A participant and a customer named at launch; M12 ties to Microsoft. Treat these as relationships to verify, not proof of distribution.
 - **Shared investors [E]:** Battery Ventures and YL Ventures back both Bay and Hush Security. They address different layers: Bay controls agent actions at runtime; Hush handles agent and NHI identity and access [H].
+- **Other individual investors [E]:** Ynetnews also names Cisco Chief Product Officer Jeetu Patel and former Zscaler CSO Manoj Apte as individual investors [BF4]. It does not say which round. Bay's release names only Assaf Rappaport.
 - **Valuation:** not disclosed.
 
-Funding sources: BF1 [Bay press release on Business Wire, 10 Nov 2026](https://www.businesswire.com/news/home/20261110782760/en/Bay-Emerges-From-Stealth-With-%2450M-After-Fortune-100-Companies-Used-Its-Platform-to-Triple-Autonomous-AI-Agent-Use); BF2 [SecurityWeek, 10 Nov 2026](https://www.securityweek.com/bay-raises-50-million-to-control-what-enterprise-ai-agents-can-do/); BF3 [Calcalist, 10 Nov 2026](https://www.calcalistech.com/ctechnews/article/bjx11v5x0gx).
+Funding sources: BF1 [Bay press release on Business Wire, 10 Nov 2026](https://www.businesswire.com/news/home/20261110782760/en/Bay-Emerges-From-Stealth-With-%2450M-After-Fortune-100-Companies-Used-Its-Platform-to-Triple-Autonomous-AI-Agent-Use); BF2 [SecurityWeek, 10 Nov 2026](https://www.securityweek.com/bay-raises-50-million-to-control-what-enterprise-ai-agents-can-do/); BF3 [Calcalist, 10 Nov 2026](https://www.calcalistech.com/ctechnews/article/bjx11v5x0gx); BF4 [Ynetnews, 11 Nov 2026](https://ynetnews.com/business/article/hy100j0g0ml), checked 2026-12-09.
 
 <details>
-<summary><strong>Investors at a glance (6)</strong>: open for who they are and what they did here</summary>
+<summary><strong>Investors at a glance (8)</strong>: open for who they are and what they did here</summary>
 
-| Investor                                                          | Who they are                                                 | Role in this company |
-| ----------------------------------------------------------------- | ------------------------------------------------------------ | -------------------- |
-| [Battery Ventures](investors.md#battery-ventures)                 | Multi-stage VC; also backs Hush                              | Series A lead        |
-| [YL Ventures](investors.md#yl-ventures)                           | Cybersecurity seed fund with a CISO network; also backs Hush | Seed co-lead         |
-| [Striker Venture Partners](investors.md#striker-venture-partners) | Seed fund for AI and cybersecurity, Israel focus             | Seed co-lead         |
-| [M12](investors.md#m12)                                           | Microsoft's venture fund                                     | Series A             |
-| [Micron Ventures](investors.md#micron-ventures)                   | Micron's venture arm; Micron is also a named customer        | Series A             |
-| [Assaf Rappaport](investors.md#individual-investors)              | CEO of Wiz                                                   | Series A (angel)     |
+| Investor                                                          | Who they are                                                 | Role in this company    |
+| ----------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------- |
+| [Battery Ventures](investors.md#battery-ventures)                 | Multi-stage VC; also backs Hush                              | Series A lead           |
+| [YL Ventures](investors.md#yl-ventures)                           | Cybersecurity seed fund with a CISO network; also backs Hush | Seed co-lead            |
+| [Striker Venture Partners](investors.md#striker-venture-partners) | Seed fund for AI and cybersecurity, Israel focus             | Seed co-lead            |
+| [M12](investors.md#m12)                                           | Microsoft's venture fund                                     | Series A                |
+| [Micron Ventures](investors.md#micron-ventures)                   | Micron's venture arm; Micron is also a named customer        | Series A                |
+| [Assaf Rappaport](investors.md#individual-investors)              | CEO of Wiz                                                   | Series A (angel)        |
+| [Jeetu Patel](investors.md#individual-investors)                  | Cisco Chief Product Officer                                  | Angel, round not stated |
+| [Manoj Apte](investors.md#individual-investors)                   | Former Zscaler CSO                                           | Angel, round not stated |
 
 Full entries, cross-company patterns and sources: [investor overview](investors.md).
 
@@ -79,12 +82,12 @@ For how Bay's MDM/EDR rollout and native-hook enforcement compare with other age
 
 **Editorial hypothesis, December 3, 2026.** Start with the CISO’s AI security budget in Security Engineering. When a CIO or CTO already funds an AI adoption program and security approval is holding up expansion, that program is the strongest alternative. Engineering can own the rollout, security can set policy, and a third team can hold the funds. Bay’s launch release names customers and quotes Micron’s venture team on adoption. The release does not identify a customer budget line or signing authority. [Bay launch release](https://www.bay.io/blog/bay-emerges-from-stealth-with-50m-after-fortune-100-companies-used-its-platform-to-triple-autonomous-ai-agent-use-2) · [Atlas budget guide](cio-ciso-budget-agenda.md)
 
-| Trigger | Possible budget and buying team | Alternative use of the money |
-| --- | --- | --- |
-| Engineering wants to expand a coding-agent pilot. | Developer productivity or enterprise AI rollout. The developer platform lead sponsors adoption and AppSec or Security Engineering sets approval criteria. | Use native coding-tool controls or keep the pilot small. [Endpoint](https://www.bay.io/platform/ai-endpoint-security) |
-| Security finds unmanaged agents on employee devices. | Endpoint security or Security Engineering. The endpoint lead can run the evaluation. | Extend the existing endpoint security contract with an agent security module. [Endpoint alternatives](ai-agent-security-peers-2026-12.md) |
-| An unattended agent is moving into a cloud workspace. | AI platform or cloud security. The platform owner needs the task to finish and security needs an enforceable approval policy. | Build approval steps into the existing agent workflow. [Cloud workspaces](https://www.bay.io/platform/cloud-workspaces) |
-| Employees use personal AI accounts with company data. | Browser security or data protection. Enterprise IT and Security Engineering are potential joint sponsors. | Extend browser policies or existing data-loss prevention controls. [Browser](https://www.bay.io/platform/browser) |
+| Trigger                                               | Possible budget and buying team                                                                                                                           | Alternative use of the money                                                                                                              |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Engineering wants to expand a coding-agent pilot.     | Developer productivity or enterprise AI rollout. The developer platform lead sponsors adoption and AppSec or Security Engineering sets approval criteria. | Use native coding-tool controls or keep the pilot small. [Endpoint](https://www.bay.io/platform/ai-endpoint-security)                     |
+| Security finds unmanaged agents on employee devices.  | Endpoint security or Security Engineering. The endpoint lead can run the evaluation.                                                                      | Extend the existing endpoint security contract with an agent security module. [Endpoint alternatives](ai-agent-security-peers-2026-12.md) |
+| An unattended agent is moving into a cloud workspace. | AI platform or cloud security. The platform owner needs the task to finish and security needs an enforceable approval policy.                             | Build approval steps into the existing agent workflow. [Cloud workspaces](https://www.bay.io/platform/cloud-workspaces)                   |
+| Employees use personal AI accounts with company data. | Browser security or data protection. Enterprise IT and Security Engineering are potential joint sponsors.                                                 | Extend browser policies or existing data-loss prevention controls. [Browser](https://www.bay.io/platform/browser)                         |
 
 **Qualification question.** Which approved project would pay for the move from pilot to production, who signs the purchase, and what would that team buy or do if it passed on Bay?
 
