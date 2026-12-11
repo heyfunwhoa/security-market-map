@@ -3,7 +3,7 @@ id: "shadow-ai-discovery"
 type: "category"
 name: "Shadow AI and AI usage discovery"
 layer: "core"
-vendors: 11
+vendors: 16
 ---
 
 # Shadow AI and AI usage discovery
@@ -33,6 +33,11 @@ Finding the AI tools, accounts, browser extensions and agents employees use, san
 
 - Glow
 - Ciphero
+- Sun Security
+- Mint Security
+- JumpCloud
+- Cato Networks
+- LayerX
 - Formal
 - Aurascape
 - Aona AI

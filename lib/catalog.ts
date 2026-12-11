@@ -287,6 +287,7 @@ import {
   obsIastShadowClaims,
   obsIastShadowEvents,
 } from "./data/observability-iast-shadow-ai-batch-2026-12";
+import { dealPromotionSources, dealPromotionEvents } from "./data/deal-promotions-2026-12";
 import {
   mcpSecurityVendors,
   mcpSecurityProducts,
@@ -370,6 +371,7 @@ import {
   endpointDirClaims,
   endpointDirProductClaims,
 } from "./data/agentic-endpoint-directory-batch-2026-12";
+import { sacrSubstackSources, sacrCandidateVendors, sacrCandidateVendorSources, sacrReportVendors, sacrReportVendorSources, sacrAcquiredVendors, sacrAcquiredProducts, sacrAcquiredEvents, sacrAcquiredSources, sacrFigureCheckEvents, sacrFigureCheckSources } from "./data/sacr-substack-2026-12";
 import {
   aiSocMdrVendors,
   aiSocMdrProducts,
@@ -568,6 +570,9 @@ function parseCatalog(): Catalog {
           ...aiAgentMarketVendors,
           dashVendor,
           ...agentStartupVendors,
+          ...sacrCandidateVendors,
+          ...sacrReportVendors,
+          ...sacrAcquiredVendors,
           ...formalVendors,
           ...anthropicVendors,
           ...aiModelsVendors,
@@ -629,6 +634,7 @@ function parseCatalog(): Catalog {
         ...hushProducts,
         ...sacrIdentityGapProducts,
         ...sacrRemainingProducts,
+        ...sacrAcquiredProducts,
         ...apiAiControlProducts,
         ...obsIastShadowProducts,
         ...ciamAnalystProducts,
@@ -723,6 +729,11 @@ function parseCatalog(): Catalog {
         ...standardsSources,
         ...agentIdentityStandardsSources,
         ...emailSecuritySources,
+        ...sacrSubstackSources,
+        ...sacrCandidateVendorSources,
+        ...sacrReportVendorSources,
+        ...sacrAcquiredSources,
+        ...sacrFigureCheckSources,
         ...secopsWorkflowEvidence.sources,
         ...secopsProfileSources,
         ...aiAgentMarketSources,
@@ -747,6 +758,7 @@ function parseCatalog(): Catalog {
         ...sacrRemainingSources,
         ...apiAiControlSources,
         ...obsIastShadowSources,
+        ...dealPromotionSources,
         ...ciamAnalystSources,
       ]),
     claims: parsedClaims,
@@ -780,7 +792,10 @@ function parseCatalog(): Catalog {
         ...hushEvents,
         ...sacrIdentityGapEvents,
         ...sacrRemainingEvents,
+        ...sacrAcquiredEvents,
+        ...sacrFigureCheckEvents,
         ...obsIastShadowEvents,
+        ...dealPromotionEvents,
       ]),
     glossary: z.array(glossaryTermSchema).parse(glossary),
     scenarios: z.array(scenarioSchema).parse(scenarios),

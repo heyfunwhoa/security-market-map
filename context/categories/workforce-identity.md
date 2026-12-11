@@ -3,7 +3,7 @@ id: "workforce-identity"
 type: "category"
 name: "Workforce identity"
 layer: "core"
-vendors: 29
+vendors: 30
 ---
 
 # Workforce identity
@@ -58,6 +58,7 @@ From 4 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Persona
 - Strata Identity
 - NewCore
+- JumpCloud
 - Iru
 - ObserveID
 - Ory

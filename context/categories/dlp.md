@@ -3,7 +3,7 @@ id: "dlp"
 type: "category"
 name: "Data loss prevention"
 layer: "core"
-vendors: 31
+vendors: 33
 ---
 
 # Data loss prevention
@@ -68,6 +68,8 @@ From 3 vendors' own pages, mapped to seats editorially. Vendor audience, not pro
 - Harmonic Security
 - Material Security
 - Sublime Security
+- Cato Networks
+- LayerX
 - MagicMirror Security
 - 1stProtect.ai
 
