@@ -236,3 +236,32 @@ Record publication date separately from report edition and retrieval date. Searc
 - Evidence: public-sector association survey.
 - Limit: Public-sector population; not a private-enterprise budget benchmark.
 - Observed / last checked: 2026-11-06. Human review pending; next review 2026-12-04.
+
+## December 4, 2026 review additions
+
+S01–S25 retain their November observation dates. The following are candidate editorial additions, not application source records. Owner: Market Map maintainer; human review pending; next review 2027-01-01 or source correction. Observed and source-content checked 2026-12-04 by Codex through public web page inspection. Rights: proprietary publisher content; short paraphrases and links only; redistribution permission not established (`unknown_review_required`, rights URL null). No paid reports or graphics accessed or reproduced. Confidence is moderate for attributed findings, not independent validation. Adoption status: proposed.
+
+### S26: Enterprise AI funding and SG&A trade-offs
+
+- Original / publisher: [Gartner, November 30 release](https://www.gartner.com/en/newsroom/press-releases/2026-11-30-gartner-says-enterprises-risk-undermining).
+- Published: 2026-11-30. Fieldwork: August 2026 as stated in this release.
+- Sample: 150 finance executives at organizations with at least $250M annual revenue; geography Unknown.
+- Claim BUD-20261204-01 (`research_result`): 54% plan to fund 2027 AI spending increases through SG&A headcount/cost reductions; 46% plan incremental operating/capital funding. Support: opening survey paragraph and paragraph following Figure 1.
+- Evidence: primary analyst survey release; claim-supported, partially_verified (public summary inspected; underlying data/report not inspected). Plans, not realized reductions, cash savings or a security-team staffing forecast. Do not infer funding routes are mutually exclusive from percentages summing to 100.
+- Caveat: S27 also uses n=150 but reports a different collection window. Same panel/overlap is Unknown; do not pool respondents. Evidence artifact: this source note and December review.
+
+### S27: CFO capital-allocation plans
+
+- Original / publisher: [Gartner, November 11 release](https://www.gartner.com/en/newsroom/press-releases/2026-11-11-gartner-says-cfos-plan-bigger-investments-in-m-and-a-and-capital-projects-to-drive-growth-in-2027).
+- Published: 2026-11-11. Fieldwork: 2026-08-17 through 2026-09-17.
+- Sample: 150 CFOs/senior finance leaders at organizations with at least $250M revenue; geography Unknown.
+- Claim BUD-20261204-02 (`research_result`): 69% expect capital expenditure to increase in 2027. Support: survey-method paragraph preceding Figure 1.
+- Evidence: primary analyst public survey release; claim-supported, partially_verified. Enterprise capital plans are not approved CIO/CISO budgets or cybersecurity allocations. No observed capital outlay established. Evidence artifact: this source note and December review.
+
+### S28: Sponsored resilience commentary, not a new survey
+
+- Original / publisher: [CIO, Rethinking resilience in a dynamic digital world](https://www.cio.com/article/4252166/rethinking-resilience-in-a-dynamic-digital-world.html).
+- Published: 2026-11-24. Observed: 2026-12-04.
+- Claim BUD-20261204-03 (`fact`): page identifies itself as a PwC-sponsored BrandPost and uses the 2027 Global Digital Trust Insights survey. Support: sponsorship label and opening paragraphs.
+- Evidence: direct inspection supports page classification; secondary sponsored survey interpretation. Not independent corroboration or a new spending observation. Uses S18's earlier survey vintage (3,934 executives; 71 countries/territories, carried forward from baseline, not newly verified here); article subgroup denominators Unknown.
+- Verification: partially_verified; classification supported, underlying survey not independently validated. Evidence artifact: this note and December review.
