@@ -4,9 +4,9 @@
 
 **Method:** every `incidentId` in a candidate batch that is not in `incidents.seed.json` is listed. Its status comes from the latest review record that names it. "Not reviewed" means no review record mentions the ID.
 
-**Totals:** 17 pending: 3 parked, 10 held for a primary source, 0 likely duplicates, 4 not reviewed.
+**Totals:** 20 pending: 3 parked, 10 held for a primary source, 0 likely duplicates, 7 not reviewed.
 
-## Not reviewed yet (4)
+## Not reviewed yet (7)
 
 | Incident ID                                                | Batch                                                                                                                                                                 |
 | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -14,6 +14,9 @@
 | `incident:amazon-q-vscode-extension-malicious-code-2025`   | [2026-12-10-agent-story-evidence](../../data/security-intelligence/candidates/2026-12-10-agent-story-evidence.json)                                                   |
 | `incident:hugging-face-spaces-secrets-access-2024`         | [2026-12-10-agent-story-evidence](../../data/security-intelligence/candidates/2026-12-10-agent-story-evidence.json)                                                   |
 | `incident:replit-agent-deleted-saastr-database-2025`       | [2026-12-10-agent-story-evidence](../../data/security-intelligence/candidates/2026-12-10-agent-story-evidence.json) (primary source needed)                           |
+| `incident:sysdig-scarleteel-terraform-state-aws-2023`      | [2026-12-11-state-files-and-backups](../../data/security-intelligence/candidates/2026-12-11-state-files-and-backups.json)                                             |
+| `incident:ey-sql-server-backup-exposed-azure-2025`         | [2026-12-11-state-files-and-backups](../../data/security-intelligence/candidates/2026-12-11-state-files-and-backups.json)                                             |
+| `incident:apisec-elasticsearch-exposed-credentials-2025`   | [2026-12-11-state-files-and-backups](../../data/security-intelligence/candidates/2026-12-11-state-files-and-backups.json)                                             |
 
 ## Held: needs a primary source (10)
 
