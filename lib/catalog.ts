@@ -347,6 +347,7 @@ import {
   formalClaims,
   formalProductClaims,
 } from "./data/formal-2026-12";
+import { anthropicClaims, anthropicProducts, anthropicVendors } from "./data/anthropic-2026-12";
 import {
   agentGapVendors,
   agentGapProducts,
@@ -508,6 +509,7 @@ function parseCatalog(): Catalog {
       ...formalClaims,
       ...agentStartupProductClaims,
       ...formalProductClaims,
+      ...anthropicClaims,
       ...agentGapClaims,
       ...agentGapProductClaims,
       ...endpointDirClaims,
@@ -557,6 +559,7 @@ function parseCatalog(): Catalog {
           dashVendor,
           ...agentStartupVendors,
           ...formalVendors,
+          ...anthropicVendors,
           ...agentGapVendors,
           ...endpointDirVendors,
           ...aiSocMdrVendors,
@@ -602,6 +605,7 @@ function parseCatalog(): Catalog {
         dashProduct,
         ...agentStartupProducts,
         ...formalProducts,
+        ...anthropicProducts,
         ...agentGapProducts,
         ...endpointDirProducts,
         ...aiSocMdrProducts,

@@ -20,6 +20,8 @@ type SourceSeed = {
   publishedAt: string | null;
   volatility: Source["volatility"];
   excerpt: string;
+  /** Set when a source was added after the main check date. */
+  retrievedAt?: string;
 };
 
 const seeds: SourceSeed[] = [
@@ -437,6 +439,31 @@ const seeds: SourceSeed[] = [
       "WIMSE working group draft proposing best practices for AI agent authentication and authorization using WIMSE and the OAuth 2.0 family, without defining new protocols; replaces draft-klrc-aiagent-auth.",
   },
   {
+    id: "src-ietf-wag-02",
+    title: "IETF draft-carleton-workload-authz-grant-02, Workload Authorization Grant (WAG)",
+    url: "https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/",
+    publisher: "IETF",
+    author: "P. Carleton (Anthropic), N. Steele (OpenAI), A. Parecki (Okta), A. Schwenkschuster (Defakto Security) and B. Campbell (Ping Identity)",
+    sourceType: "official_docs",
+    publishedAt: "2026-11-02",
+    volatility: "fast",
+    retrievedAt: "2026-12-10",
+    excerpt:
+      "Individual Internet-Draft (informational; no stream, not endorsed by the IETF). Defines the Workload Authorization Grant (WAG), by which a workload hosted on a platform, with an AI agent as the motivating case, obtains access tokens from a third party's OAuth authorization server without a per-workload provisioning step. Covers workloads acting on their own behalf; access on behalf of a user is out of scope.",
+  },
+  {
+    id: "src-anthropic-wag-2026-12-08",
+    title: "Anthropic — Workload Authorization Grant: an open standard for secure agent access",
+    url: "https://claude.com/resources/articles/workload-authorization-grant",
+    publisher: "Anthropic",
+    sourceType: "press_release",
+    publishedAt: "2026-12-08",
+    volatility: "fast",
+    retrievedAt: "2026-12-10",
+    excerpt:
+      "WAG is co-authored by Anthropic and supported in Claude Tag (public beta) and Claude Managed Agents (private beta). Each agent gets its own short-lived credential from its platform and trades it for an access token. Per Anthropic, Datadog and PostHog support WAG in their MCP servers, Defakto supports it and Okta is building support.",
+  },
+  {
     id: "src-ietf-rfc8693",
     title: "RFC 8693, OAuth 2.0 Token Exchange",
     url: "https://www.rfc-editor.org/rfc/rfc8693",
@@ -618,7 +645,7 @@ export const agentIdentityStandardsSources: Source[] = seeds.map((s) => ({
   ...(s.author ? { author: s.author } : {}),
   sourceType: s.sourceType,
   publishedAt: s.publishedAt,
-  retrievedAt: CHECKED,
+  retrievedAt: s.retrievedAt ?? CHECKED,
   volatility: s.volatility,
   excerpt: s.excerpt,
 }));
@@ -937,6 +964,22 @@ const claimSeeds: ClaimSeed[] = [
     "WG document -01 (2 Nov 2026), informational, work in progress. Authors are from Defakto, AWS, Zscaler, Ping Identity, OpenAI and Okta.",
   ],
   [
+    "claim-ietf-wag",
+    "agent-identity",
+    "src-ietf-wag-02",
+    "medium",
+    "The Workload Authorization Grant (WAG) draft lets a workload hosted on a platform, such as an AI agent, get access tokens from a third party's OAuth authorization server without an administrator provisioning each workload; the server trusts the platform's Workload Identity Provider once.",
+    "Individual Internet-Draft -02 (2 Nov 2026), informational; datatracker shows no stream and says it is not endorsed by the IETF, so it is not a working group document. Covers agents acting on their own behalf only; acting for a user is left to other mechanisms. Read on datatracker 2026-12-10.",
+  ],
+  [
+    "claim-anthropic-wag-beta",
+    "agent-identity",
+    "src-anthropic-wag-2026-12-08",
+    "medium",
+    "Anthropic supports WAG in Claude Tag (public beta) and Claude Managed Agents (private beta), and says Datadog and PostHog accept WAG in their MCP servers, Defakto supports it and Okta is building support.",
+    "Vendor announcement, 8 Dec 2026, read 2026-12-10. The Datadog, PostHog, Defakto and Okta statements are Anthropic's, not those vendors' own docs; Datadog's MCP docs didn't mention WAG when searched 2026-12-10.",
+  ],
+  [
     "claim-ietf-rfc8693",
     "wim",
     "src-ietf-rfc8693",
@@ -1064,6 +1107,12 @@ const sourceById = Object.fromEntries(
   [...agentIdentityStandardsSources, ...practiceSources].map((s) => [s.id, s]),
 );
 
+// Claims added after the main check date.
+const LATER_CHECKS: Record<string, string> = {
+  "claim-ietf-wag": "2026-12-10",
+  "claim-anthropic-wag-beta": "2026-12-10",
+};
+
 export const agentIdentityStandardsClaims: Claim[] = claimSeeds.map(
   ([id, categoryId, sourceId, confidence, statement, notes]) => {
     const source = sourceById[sourceId];
@@ -1078,12 +1127,12 @@ export const agentIdentityStandardsClaims: Claim[] = claimSeeds.map(
       sourceUrl: source.url,
       sourceType: source.sourceType,
       publishedAt: source.publishedAt,
-      observedAt: CHECKED,
+      observedAt: LATER_CHECKS[id] ?? CHECKED,
       effectiveFrom: null,
       effectiveTo: null,
       confidence,
       verificationStatus: "needs_review",
-      lastCheckedAt: CHECKED,
+      lastCheckedAt: LATER_CHECKS[id] ?? CHECKED,
       conflictsWith: [],
       notes: `${notes} ${DOC}`,
     };

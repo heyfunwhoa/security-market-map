@@ -69,6 +69,7 @@ These are the specifications agent-identity products are built on. They are prot
 | ----------------------------------------------------- | ------------------------------------------------ | ----------------- |
 | IETF WIMSE architecture, section 3.4.11 on AI agents  | Internet-Draft -09, Nov 2026                     | agent identity    |
 | IETF WIMSE AI Identity Management System (AIMS)       | WG draft -01, Nov 2026                           | agent identity    |
+| Workload Authorization Grant (WAG)                    | Individual draft -02, Nov 2026 (added Dec 10)    | agent identity    |
 | RFC 8693 OAuth 2.0 Token Exchange                     | RFC, Jan 2020                                    | workload identity |
 | OAuth Transaction Tokens                              | Draft -11; WG consensus; IESG milestone Dec 2026 | workload identity |
 | MCP authorization spec                                | Spec revision 2026-07-28                         | MCP security      |
@@ -79,6 +80,7 @@ These are the specifications agent-identity products are built on. They are prot
 - **Registry entries:** `ietf-wimse`, `oauth-token-exchange`, `oauth-transaction-tokens`, `mcp-authorization`, `spiffe`, `a2a-protocol`.
 - **No registry entry:** the OpenID paper, which is a whitepaper rather than a specification.
 - **A2A:** only the introduction and version were read.
+- **WAG (added 2026-12-10):** an individual draft, not a working group document. Claims only, no registry entry yet. A second claim records Anthropic's 8 Dec 2026 beta announcement; its statements about Datadog, PostHog, Defakto and Okta are Anthropic's. Hush's planned WAG support is a claim on the Hush profile.
 - **SPIFFE issuers:** the claim records the issuers SPIFFE lists. Being on or off that list is not a capability finding about any vendor.
 
 ## Notes on status
