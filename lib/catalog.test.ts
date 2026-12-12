@@ -1062,11 +1062,15 @@ describe("comparison", () => {
     );
   });
 
-  it("surfaces the seeded naming conflict", () => {
+  it("surfaces seeded conflicts and not the resolved Idira pair", () => {
     const conflicts = conflictingClaims(catalog.claims);
     const ids = conflicts.map((claim) => claim.id);
-    expect(ids).toContain("claim-idira-standalone");
-    expect(ids).toContain("claim-idira-rebrand");
+    expect(ids).toContain("claim-ae-knostic-agents");
+    expect(ids).toContain("claim-ae-knostic-deploy-2026-12");
+    // The Feb 2026 standalone commitment and the Nov 2026 Idira transition FAQ were
+    // rechecked on 12 Dec 2026 and describe one sequence, not a conflict.
+    expect(ids).not.toContain("claim-idira-standalone");
+    expect(ids).not.toContain("claim-idira-rebrand");
   });
 });
 
