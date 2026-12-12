@@ -747,7 +747,7 @@ export const sources: Source[] = [
   "publisher": "Rubrik",
   "sourceType": "customer_story",
   "publishedAt": null,
-  "retrievedAt": "2026-11-22",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
   "excerpt": "Rubrik describes its DSPM offering as formerly Laminar in a vendor-published customer story."
 },
@@ -2062,7 +2062,7 @@ export const sources: Source[] = [
     publisher: "Rubrik",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Rubrik describes immutable backups and recovery of data sets across cloud, on-premises, and SaaS. Identity recovery is a separate sentence.",

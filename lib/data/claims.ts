@@ -863,7 +863,7 @@ export const claims: Claim[] = [
   "effectiveTo": null,
   "confidence": "medium",
   "verificationStatus": "vendor_published",
-  "lastCheckedAt": "2026-11-22",
+  "lastCheckedAt": "2026-12-12",
   "conflictsWith": [],
   "notes": "Product/category positioning only. Not independent testing, feature parity, pricing, corporate-ownership verification or a direct-competitor assertion. Validate edition, connector coverage and availability."
 },
@@ -3387,7 +3387,7 @@ export const claims: Claim[] = [
   effectiveTo: null,
   confidence: "medium",
   verificationStatus: "vendor_published",
-  lastCheckedAt: "2026-10-26",
+  lastCheckedAt: "2026-12-12",
   conflictsWith: [],
   notes:
     "Coverage words are not a test. Identity recovery, non-human identity monitoring, and AI-agent inventory are separate sentences and are not identity, NHI, or agent cells. Time, speed, and survey figures, and customer quotations, were not adopted. A tested restore is not described.",

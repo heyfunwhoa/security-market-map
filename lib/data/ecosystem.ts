@@ -3578,7 +3578,7 @@ export const ecosystemVendors: Vendor[] = [
     formerNames: [],
     website: "https://www.rubrik.com/",
     positioning:
-      "Homepage retrieved 26 Oct 2026 says the platform keeps immutable backups and can recover data sets across cloud, on-premises, and SaaS. Identity recovery and agent inventory on that page are not identity or agent cells. Rubrik describes its DSPM offering as formerly Laminar in a vendor-published customer story. Vendor-reported DSPM scope reviewed 2026-10-13.",
+      "Homepage rechecked 12 Dec 2026 says the platform keeps immutable backups and can recover data sets across cloud, on-premises, and SaaS. Identity recovery and agent inventory on that page are not identity or agent cells. Rubrik describes its DSPM offering as formerly Laminar in a vendor-published customer story. Vendor-reported DSPM scope reviewed 2026-12-12.",
     primaryCategoryIds: ["cyber-recovery"],
     adjacentCategoryIds: ["siem", "grc-controls", "dspm", "err"],
     identityScopes: ["not_an_identity_control"],

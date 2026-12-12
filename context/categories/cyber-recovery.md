@@ -26,7 +26,7 @@ Backup and recovery built for a ransomware event: immutable copies and a tested 
 
 ## Vendors (primary)
 
-- Rubrik: Homepage retrieved 26 Oct 2026 says the platform keeps immutable backups and can recover data sets across cloud, on-premises, and SaaS. Identity recovery and agent inventory on that page are not identity or agent cells. Rubrik describes its DSPM offering as formerly Laminar in a vendor-published customer story. Vendor-reported DSPM scope reviewed 2026-10-13.
+- Rubrik: Homepage rechecked 12 Dec 2026 says the platform keeps immutable backups and can recover data sets across cloud, on-premises, and SaaS. Identity recovery and agent inventory on that page are not identity or agent cells. Rubrik describes its DSPM offering as formerly Laminar in a vendor-published customer story. Vendor-reported DSPM scope reviewed 2026-12-12.
 - Veeam: Homepage retrieved 26 Oct 2026 says the platform keeps immutable copies and can restore cloud, Kubernetes, SaaS, on-premises, and identity workloads. Identity workloads are a restore target. DSPM on that page classifies data across the hybrid estate and does not name a store. Recovery budget, not an identity or SIEM product.
 - Cohesity: Backup and cyber-recovery vendor beside Rubrik and Veeam. Not a GRC suite.
 - Commvault: Data-protection incumbent on cyber-recovery shortlists. Compare restore, not audit evidence.
