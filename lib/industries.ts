@@ -1,6 +1,6 @@
 import { catalog } from "./catalog";
 import { complianceFrameworks, resolveFramework } from "./data/compliance-frameworks";
-import { cisaSectors, industries, naicsSectors, type IndustryReference } from "./data/industries";
+import { cisaSectors, industries, naicsCodeTitles, naicsSectors, type IndustryReference } from "./data/industries";
 
 const SECTOR_RANGES: Record<string, string[]> = { "31-33": ["31", "32", "33"], "44-45": ["44", "45"], "48-49": ["48", "49"] };
 
@@ -119,6 +119,12 @@ export function renderIndustries(): string {
   }
   lines.push("", "## Notes", "");
   for (const industry of industries) lines.push(`- **${industry.name}.** ${industry.note}`);
+  lines.push("", "## NAICS 2022 codes used below the sector level", "", "Titles copied from the Census 2-6 digit 2022 code file, checked 2026-12-11.", "", "| Code | Official title | Industry |", "|---|---|---|");
+  for (const industry of industries) {
+    for (const code of industry.naicsCodes.filter((item) => naicsCodeTitles[item])) {
+      lines.push(`| ${code} | ${naicsCodeTitles[code]} | ${industry.name} |`);
+    }
+  }
   lines.push("", "## NAICS 2022 sectors", "", "| Code | Sector | Industries here |", "|---|---|---|");
   for (const sector of naicsSectors) {
     const here = industries.filter((industry) => industry.naicsCodes.some((code) => naicsSectorFor(code) === sector.code)).map((industry) => industry.name);

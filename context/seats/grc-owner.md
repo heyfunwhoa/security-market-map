@@ -56,7 +56,7 @@ Own evidence and outside questions — audits, third parties, customer trust que
 - An EU financial entity works through DORA ICT risk-management requirements. — sourced ([Hannes Snellman](https://digitalhorizon.hannessnellman.com/?p=5896))
 - An audit flags access reviews, privileged access, or evidence gaps. — hypothesis
 - The company needs its first SOC 2 or ISO 27001 to close enterprise deals. — hypothesis
-- Security questionnaires start blocking or slowing enterprise deals. — hypothesis
+- Security questionnaires start blocking or slowing enterprise deals. — sourced ([Vanta](https://vanta.com/resources/security-communication-report))
 
 ## Not a fit when
 

@@ -16,7 +16,7 @@ The mapping from seats to codes is editorial, not NIST's or BLS's. "Partial" mea
 | Seat | NICE work roles | SOC occupations | Frameworks carried | Note |
 |---|---|---|---|---|
 | `ceo-founder` CEO / founder | — | 11-1011 Chief Executives | CMMC (accountable) |  |
-| `board-audit-committee` Board / audit or risk committee | — | — | NIST CSF 2.0 (consulted); SEC cyber rules (accountable); NYDFS Part 500 (accountable); DORA (accountable, sourced); NIS2 (accountable, sourced); OSFI B-13 (consulted) | Directors are a governance body, not an SOC occupation. |
+| `board-audit-committee` Board / audit or risk committee | — | — | NIST CSF 2.0 (consulted); SEC cyber rules (accountable, sourced); NYDFS Part 500 (accountable); DORA (accountable, sourced); NIS2 (accountable, sourced); OSFI B-13 (consulted) | Directors are a governance body, not an SOC occupation. |
 | `head-of-product` Head of Product / Chief Product Officer | — | — | EU CRA (accountable); FDA 524B (accountable); UK PSTI (accountable) | SOC has no product manager occupation; left unmapped rather than guessed. |
 | `internal-audit` Internal audit / Chief Audit Executive | OG-WRL-016 Technology Program Auditing | 13-2011 Accountants and Auditors | ISO 27001 (evidence); GLBA Safeguards Rule (evidence); CCPA cybersecurity audits (evidence); SOX 404 (responsible) |  |
 | `enterprise-risk` Enterprise risk / Chief Risk Officer | — | 13-2054 Financial Risk Specialists (partial); 11-1021 General and Operations Managers (partial) | NIST CSF 2.0 (consulted); NIST AI RMF (consulted); OWASP AIVSS (consulted); ISO 23894 (responsible); OSFI B-13 (consulted) | SOC has no chief risk officer occupation; 13-2054 covers financial risk analysts. |

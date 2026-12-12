@@ -52,7 +52,7 @@ Engineering strategy and delivery; co-sponsors platform and developer-security b
 ## Buying triggers
 
 - The company needs its first SOC 2 or ISO 27001 to close enterprise deals. — hypothesis
-- Security questionnaires start blocking or slowing enterprise deals. — hypothesis
+- Security questionnaires start blocking or slowing enterprise deals. — sourced ([Vanta](https://vanta.com/resources/security-communication-report))
 - An enterprise prospect asks for SSO, SCIM provisioning or audit logs before signing. — hypothesis
 - The company hires its first AppSec or product security engineer. — hypothesis
 - Teams start deploying AI agents or MCP servers with access to internal systems. — hypothesis
