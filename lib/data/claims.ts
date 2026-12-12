@@ -2079,7 +2079,7 @@ export const claims: Claim[] = [
   claim({
     id: "claim-owasp-nhi-top10",
     statement:
-      "OWASP's Non-Human Identities Top 10 for 2025 names improper offboarding, secret leakage, vulnerable third-party NHIs, insecure authentication, overprivileged NHIs, insecure cloud deployment configurations, long-lived secrets, environment isolation, NHI reuse, and human use of an NHI. The list ranks risks. It does not rank vendors.",
+      "OWASP's Non-Human Identities Top 10 for 2025 names improper offboarding, secret leakage, vulnerable third-party NHIs, insecure authentication, overprivileged NHIs, insecure cloud deployment configurations, long-lived secrets, environment isolation, NHI reuse, and human use of an NHI, numbered NHI1 to NHI10.",
     subjectType: "category",
     subjectId: "nhi",
     capabilityId: null,
@@ -2093,9 +2093,9 @@ export const claims: Claim[] = [
     effectiveTo: null,
     confidence: "high",
     verificationStatus: "verified",
-    lastCheckedAt: "2026-09-24",
+    lastCheckedAt: "2026-12-12",
     conflictsWith: [],
-    notes: "Risk framework for the connections page. Not a capability claim about any product.",
+    notes: "Risk framework for the connections page. Not a capability claim about any product. Date from the project's release notes (https://owasp.org/www-project-non-human-identities-top-10/2025/release-notes/): \"2024-Dec-24: The OWASP NHI Top 10 2025 Project is live!\"",
   }),
   claim({
     id: "claim-cyera-acquiring-oasis",

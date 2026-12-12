@@ -162,7 +162,7 @@ export const exposedMachineCredentials: BuyerJourney = {
         "Unclear ownership multiplies both risks. If nobody can name the issuer administrator or the workload owner, the finding waits in a queue while the credential remains valid.",
       ],
       sources: [
-        { sourceId: "src-owasp-nhi-2025", supports: "OWASP lists ten machine-identity risks for 2025, including secret leakage and long-lived secrets. The project ranks risks, not products." },
+        { sourceId: "src-owasp-nhi-2025", supports: "OWASP lists ten machine-identity risks for 2025, numbered NHI1 to NHI10, including secret leakage and long-lived secrets." },
         { sourceId: "src-nist-sp800-61r3", supports: "Incident response is part of cybersecurity risk management: preparing for incidents and improving detection, response and recovery." },
       ],
       unknowns: [
@@ -181,11 +181,11 @@ export const exposedMachineCredentials: BuyerJourney = {
       ],
       sources: [
         { sourceId: "src-fw-nist-csf-2", supports: "NIST CSF 2.0 defines the Core Functions and Categories used as the shared control vocabulary here." },
-        { sourceId: "src-owasp-nhi-2025", supports: "The OWASP NHI Top 10 (2025) is a voluntary risk list for machine identities." },
+        { sourceId: "src-owasp-nhi-2025", supports: "The OWASP NHI Top 10 (2025) is a list of ten risks for machine identities." },
         { sourceId: "src-pci-dss-summary-v321-v40", supports: "PCI DSS v4.0 added 8.6.1–8.6.3 for system and application accounts and 7.2.5–7.2.5.1 for their access privileges, as best practices until 31 March 2025." },
         { sourceId: "src-pci-dss-4-0-1-announcement", supports: "v4.0.1 added or deleted no requirements and kept the 31 March 2025 effective date." },
-        { sourceId: "src-aicpa-tsc-2017-rev-2022", supports: "SOC 2 uses the AICPA Trust Services Criteria to evaluate controls over security, availability, processing integrity, confidentiality or privacy." },
-        { sourceId: "src-aicpa-tsc-2027-exposure-drafts", supports: "Revised 2027 Trust Services Criteria were proposed for public comment in November 2026." },
+        { sourceId: "src-aicpa-tsc-2017-rev-2022", supports: "The AICPA Trust Services Criteria are control criteria for evaluating and reporting on controls over security, availability, processing integrity, confidentiality or privacy." },
+        { sourceId: "src-aicpa-tsc-2027-exposure-drafts", supports: "The Trust Services Criteria are used in SOC 2 examinations. Revised 2027 criteria were proposed for public comment in November 2026." },
         { sourceId: "src-fw-iso-27001-2022", supports: "ISO/IEC 27001:2022 (edition 3, with Amendment 1:2024) sets requirements for an information security management system." },
       ],
       unknowns: [
@@ -254,7 +254,7 @@ export const exposedMachineCredentials: BuyerJourney = {
         "Product lists on the linked pages are unranked candidates. Visiting them does not register interest with anyone.",
       ],
       sources: [
-        { sourceId: "src-owasp-nhi-2025", supports: "Machine-identity risks span leakage, ownership, privilege and lifetime, which different control types address." },
+        { sourceId: "src-owasp-nhi-2025", supports: "OWASP's machine-identity risks include secret leakage, overprivileged identities, long-lived secrets and improper offboarding." },
       ],
       unknowns: ["Whether a tool you already own has an unused capability that covers a gap. Check with its administrator."],
     },

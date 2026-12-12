@@ -1389,10 +1389,10 @@ export const sources: Source[] = [
     publisher: "OWASP",
     sourceType: "standard",
     publishedAt: "2024-12-24",
-    retrievedAt: "2026-09-24",
+    retrievedAt: "2026-12-12",
     volatility: "moderate",
     excerpt:
-      "OWASP lists ten NHI risks for 2025, from improper offboarding and secret leakage through human use of an NHI. The project ranks risks. It does not rank products.",
+      "OWASP lists ten NHI risks for 2025, numbered NHI1 to NHI10, from improper offboarding and secret leakage through human use of an NHI.",
   },
   {
     id: "src-sacr-nhi-2024",
