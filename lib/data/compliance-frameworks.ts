@@ -90,6 +90,18 @@ const RETRIEVED = "2026-12-06";
 /** Sources added for frameworks that had no citation in the catalog yet. Each was opened on RETRIEVED. */
 export const complianceFrameworkSources: Source[] = [
   {
+    id: "src-fw-sec-item-106",
+    title: "17 CFR 229.106, Item 106 Cybersecurity (eCFR)",
+    url: "https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.100/section-229.106",
+    canonicalUrl: "https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.100/section-229.106",
+    publisher: "U.S. Government Publishing Office (eCFR)",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-11",
+    volatility: "stable",
+    excerpt: "229.106(c)(1): describe the board of directors' oversight of risks from cybersecurity threats and identify any board committee responsible. 229.106(c)(2): describe management's role, including which management positions or committees are responsible and their expertise.",
+  },
+  {
     id: "src-fw-sox-404",
     title: "15 U.S.C. 7262, Management assessment of internal controls (Sarbanes-Oxley Act Section 404)",
     url: "https://uscode.house.gov/us/usc/t15/s7262/",
@@ -556,14 +568,14 @@ export const complianceFrameworks: ComplianceFramework[] = [
     seats: [
       h("legal-counsel", "responsible", "Materiality and filings"),
       h("ciso", "responsible"),
-      h("board-audit-committee", "accountable", "Item 106 describes board oversight"),
+      s("board-audit-committee", "accountable", ["src-fw-sec-item-106"], "Item 106(c)(1): disclose board oversight and the committee responsible"),
       h("communications", "consulted"),
       h("cfo", "consulted"),
     ],
     csfCategoryIds: ["GV.OV", "GV.RR", "RS.CO"],
     categoryIds: ["grc-controls", "dfir-collection"],
     relatedFrameworkIds: [],
-    sourceIds: ["src-seg-sec-cyber-rule"],
+    sourceIds: ["src-seg-sec-cyber-rule", "src-fw-sec-item-106"],
   },
   // ── Industry regulation ─────────────────────────────────────────
   {

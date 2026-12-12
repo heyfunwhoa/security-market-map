@@ -4,7 +4,7 @@ import IndustriesPage from "../app/standards/industries/page";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
-import { cisaSectors, industries, naicsSectors } from "./data/industries";
+import { cisaSectors, industries, naicsCodeTitles, naicsSectors } from "./data/industries";
 import { industrySecurity } from "./data/industry-security";
 import { complianceFrameworks } from "./data/compliance-frameworks";
 import { frameworksForIndustry, industriesForFramework, industryForNaics, naicsSectorFor, renderIndustries, seatsForIndustry } from "./industries";
@@ -35,6 +35,15 @@ describe("industry reference layer", () => {
       for (const id of industry.segmentIds) expect(segments.has(id), `${industry.id} ${id}`).toBe(true);
       if (industry.practiceId) expect(practice.has(industry.practiceId), industry.id).toBe(true);
       for (const id of industry.sourceIds) expect(sources.has(id), `${industry.id} ${id}`).toBe(true);
+    }
+  });
+
+  it("has an official Census title for every NAICS code below the sector level", () => {
+    for (const industry of industries) {
+      for (const code of industry.naicsCodes) {
+        if (naicsSectors.some((sector) => sector.code === code)) continue;
+        expect(naicsCodeTitles[code], `${industry.id} ${code}`).toBeTruthy();
+      }
     }
   });
 

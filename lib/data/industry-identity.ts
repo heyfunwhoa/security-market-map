@@ -224,7 +224,7 @@ export const industryIdentitySources: Source[] = [
     publishedAt: null,
     retrievedAt: "2026-12-09",
     volatility: "stable",
-    excerpt: "Official NAICS manual and code search. NAICS 2022 is the current version; NAICS 2027 is scheduled for the Census NAICS site in January 2027.",
+    excerpt: "Official NAICS manual and code search. NAICS 2022 is the current version; NAICS 2027 is scheduled for the Census NAICS site in January 2027. Every code used in the industry layer was checked against the Census 2-6 digit 2022 code file (https://www.census.gov/naics/2022NAICS/2-6%20digit_2022_Codes.xlsx) on 2026-12-11.",
   },
   {
     id: "src-ref-bls-naics-sectors",

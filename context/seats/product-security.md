@@ -46,7 +46,7 @@ Make the product customers buy trustworthy: threat modeling, design review, secu
 
 ## Buying triggers
 
-- Security questionnaires start blocking or slowing enterprise deals. — hypothesis
+- Security questionnaires start blocking or slowing enterprise deals. — sourced ([Vanta](https://vanta.com/resources/security-communication-report))
 - The company hires its first AppSec or product security engineer. — hypothesis
 
 ## Not a fit when
