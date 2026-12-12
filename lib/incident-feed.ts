@@ -286,6 +286,11 @@ export type FeedIncident = {
   exposureNote: string | null;
   /** Reviewed short brief, if any. */
   brief: PublishedBrief | null;
+  /**
+   * How the attacker worked: method pattern IDs from reviewed, verified pattern entries
+   * (lib/incident-patterns.ts). Added on the server; empty until the owner reviews entries.
+   */
+  methods?: string[];
 };
 
 export type IncidentFilters = {
@@ -297,6 +302,8 @@ export type IncidentFilters = {
   industry: string;
   secret: string;
   location: string;
+  /** A method pattern ID, such as ai_agent_attacker, or "all". */
+  method: string;
 };
 
 export const NO_INCIDENT_FILTERS: IncidentFilters = {
@@ -307,6 +314,7 @@ export const NO_INCIDENT_FILTERS: IncidentFilters = {
   industry: "all",
   secret: "all",
   location: "all",
+  method: "all",
 };
 
 /** A link is publishable only when a named reviewer approved it and it cites the incident's own sources. */
@@ -442,7 +450,8 @@ export function filterIncidents(
       (filters.category === "all" || item.categoryLinks.some((link) => link.categoryId === filters.category)) &&
       (filters.industry === "all" || item.industries.includes(filters.industry)) &&
       (filters.secret === "all" || item.secretTypes.includes(filters.secret)) &&
-      (filters.location === "all" || item.exposureLocations.includes(filters.location)),
+      (filters.location === "all" || item.exposureLocations.includes(filters.location)) &&
+      (filters.method === "all" || (item.methods ?? []).includes(filters.method)),
   );
 }
 
@@ -458,6 +467,7 @@ export function readIncidentFilters(
   const industry = params.get("industry") ?? "all";
   const secret = params.get("secret") ?? "all";
   const location = params.get("location") ?? "all";
+  const method = params.get("method") ?? "all";
   return {
     lens: lenses.some((option) => option.id === lens) ? lens : "all",
     kind: kind in INCIDENT_KIND_LABELS ? kind : "all",
@@ -466,6 +476,7 @@ export function readIncidentFilters(
     industry: feed.some((item) => item.industries.includes(industry)) ? industry : "all",
     secret: feed.some((item) => item.secretTypes.includes(secret)) ? secret : "all",
     location: feed.some((item) => item.exposureLocations.includes(location)) ? location : "all",
+    method: feed.some((item) => (item.methods ?? []).includes(method)) ? method : "all",
   };
 }
 
@@ -478,6 +489,7 @@ export function incidentFilterUrl(filters: IncidentFilters): string {
   if (filters.industry !== "all") params.set("industry", filters.industry);
   if (filters.secret !== "all") params.set("secret", filters.secret);
   if (filters.location !== "all") params.set("location", filters.location);
+  if (filters.method !== "all") params.set("method", filters.method);
   const query = params.toString();
   return query ? `/incidents?${query}` : "/incidents";
 }

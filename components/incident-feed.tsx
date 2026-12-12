@@ -130,6 +130,7 @@ export function IncidentFeed({
   lenses = [],
   categories,
   vendorsByCategory = {},
+  methodLabels = {},
 }: {
   feed: FeedIncident[];
   /** Lenses with at least one reviewed incident, built on the server. */
@@ -138,6 +139,8 @@ export function IncidentFeed({
   categories: { id: string; label: string }[];
   /** Primary vendors per category, shown for call prep when a category is selected. */
   vendorsByCategory?: Record<string, CategoryVendors>;
+  /** Labels for the method patterns present in the feed ("how the attacker worked"). */
+  methodLabels?: Record<string, string>;
 }) {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const panelId = useId();
@@ -163,7 +166,10 @@ export function IncidentFeed({
   const locations = [...new Set(feed.flatMap((item) => item.exposureLocations))]
     .map((id) => ({ id, label: exposureLocationLabel(id) }))
     .sort((a, b) => a.label.localeCompare(b.label));
-  const activeCount = [filters.kind, filters.ecosystem, filters.category, filters.industry, filters.secret, filters.location].filter(
+  const methods = [...new Set(feed.flatMap((item) => item.methods ?? []))]
+    .map((id) => ({ id, label: methodLabels[id] ?? id }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+  const activeCount = [filters.kind, filters.ecosystem, filters.category, filters.industry, filters.secret, filters.location, filters.method].filter(
     (value) => value !== "all",
   ).length;
   const active = activeCount > 0 || filters.lens !== "all";
@@ -216,6 +222,14 @@ export function IncidentFeed({
             value={filters.secret}
             options={secretTypes}
             onChange={(secret) => navigate({ ...filters, secret })}
+          />
+        )}
+        {methods.length > 0 && (
+          <FilterGroup
+            legend="How the attacker worked"
+            value={filters.method}
+            options={methods}
+            onChange={(method) => navigate({ ...filters, method })}
           />
         )}
         {locations.length > 0 && (

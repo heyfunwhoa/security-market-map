@@ -17,7 +17,8 @@ import {
 
 const all = entries as IncidentPatternEntry[];
 const vocab = vocabulary as unknown as Vocabulary;
-const first = all[0];
+// A still-proposed entry, so the fixture keeps working as entries get approved.
+const first = all.find((e) => e.status === "proposed")!;
 
 describe("pattern review", () => {
   it("queues only proposed entries", () => {
