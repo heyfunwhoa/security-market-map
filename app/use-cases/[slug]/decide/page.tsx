@@ -143,7 +143,7 @@ function StepBody({ step, journey }: { step: JourneyStep; journey: BuyerJourney 
       );
     case "roles":
       return (
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 overflow-x-auto focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Who does what when a machine credential is exposed (scrollable table)">
           <table className="w-full min-w-[36rem] text-left text-sm">
             <caption className="sr-only">Who does what when a machine credential is exposed</caption>
             <thead><tr className="border-b border-border"><th scope="col" className="py-2 pr-3">Role</th><th scope="col" className="py-2 pr-3">Responsibility</th><th scope="col" className="py-2">Decides</th></tr></thead>
