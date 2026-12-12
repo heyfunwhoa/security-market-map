@@ -2687,7 +2687,7 @@ export const claims: Claim[] = [
   }),
   {
   "id": "claim-avepoint-dspm-20261013",
-  "statement": "AvePoint markets DSPM through its Confidence Platform, with sensitive-data discovery, access governance and remediation.",
+  "statement": "AvePoint markets DSPM together with identity and access management on a single platform, with automated discovery of sensitive data, least-privilege access governance and automated remediation across multi-cloud environments.",
   "subjectType": "vendor",
   "subjectId": "avepoint",
   "capabilityId": null,

@@ -4937,7 +4937,7 @@ export const ecosystemVendors: Vendor[] = [
   "name": "AvePoint",
   "formerNames": [],
   "website": "https://www.avepoint.com/",
-  "positioning": "AvePoint markets DSPM through its Confidence Platform, with sensitive-data discovery, access governance and remediation.",
+  "positioning": "AvePoint markets DSPM together with identity and access management on a single platform, with automated discovery of sensitive data, least-privilege access governance and automated remediation across multi-cloud environments.",
   "primaryCategoryIds": [
     "dspm"
   ],

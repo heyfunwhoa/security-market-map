@@ -40,7 +40,7 @@ Discovery and classification of sensitive data in the stores a product can see, 
 - Theom: Data security candidate. Ownership and current product name were not re-checked.
 - Normalyze: DSPM candidate. No data-store coverage is checked.
 - Eureka: Data security candidate. Do not treat the company name as proof of classification or blocking.
-- AvePoint: AvePoint markets DSPM through its Confidence Platform, with sensitive-data discovery, access governance and remediation.
+- AvePoint: AvePoint markets DSPM together with identity and access management on a single platform, with automated discovery of sensitive data, least-privilege access governance and automated remediation across multi-cloud environments.
 - Arexdata: Arexdata markets DSPM combining data discovery, classification, audit trails and data access governance.
 - TrustLogix: TrustLogix markets TrustDSPM for data-access visibility, excessive-permission analysis and remediation recommendations.
 - Lightbeam: Lightbeam markets DSPM using its Data Identity Graph for sensitive-data discovery, contextual risk assessment and remediation.

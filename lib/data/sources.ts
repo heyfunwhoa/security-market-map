@@ -1685,9 +1685,9 @@ export const sources: Source[] = [
   "publisher": "AvePoint",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-22",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
-  "excerpt": "AvePoint markets DSPM through its Confidence Platform, with sensitive-data discovery, access governance and remediation."
+  "excerpt": "AvePoint markets DSPM together with identity and access management on a single platform, with automated discovery of sensitive data, least-privilege access governance and automated remediation across multi-cloud environments."
 },
   {
   "id": "src-arexdata-dspm-20261013",
