@@ -296,7 +296,7 @@ OSFI Guideline B-13: Technology and Cyber Risk Management. Office of the Superin
 - **Product categories:** `grc-controls`, `cyber-recovery`
 - **ICP segments:** —
 - **Related:** `dora`, `nydfs-500`
-- **Sources:** [Office of the Superintendent of Financial Institutions (Canada)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management)
+- **Sources:** [Office of the Superintendent of Financial Institutions (Canada)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management), [Office of the Superintendent of Financial Institutions (Canada)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-releases-final-guideline-b-13-technology-cyber-risk-management-letter-2022)
 
 ### FCC CPNI rules — `fcc-cpni`
 
