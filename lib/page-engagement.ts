@@ -7,7 +7,8 @@ export function isReaderPage(pathname: string) {
   return pathname !== "/review" && !pathname.startsWith("/review/");
 }
 
-export function pageOnlyEvent(event: BeforeSendEvent): BeforeSendEvent | null {
+/** Used for both page views and Speed Insights vitals: reader pages only, without query or hash. */
+export function pageOnlyEvent<T extends Pick<BeforeSendEvent, "url">>(event: T): T | null {
   const url = new URL(event.url, window.location.origin);
   if (!isReaderPage(url.pathname)) return null;
   return { ...event, url: url.origin + url.pathname };
