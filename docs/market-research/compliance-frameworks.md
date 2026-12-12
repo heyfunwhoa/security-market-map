@@ -415,7 +415,7 @@ Texas Risk and Authorization Management Program (TX-RAMP). Texas Department of I
 - **Product categories:** `grc-controls`
 - **ICP segments:** —
 - **Related:** `fedramp`, `iso-27001`
-- **Sources:** [Texas Department of Information Resources](https://dir.texas.gov/information-security/texas-risk-and-authorization-management-program-tx-ramp)
+- **Sources:** [Texas Department of Information Resources](https://dir.texas.gov/sites/default/files/2026-02/TX-RAMP%20Program%20Manual%204.0.pdf)
 
 ## Certifiable standards (6)
 
