@@ -598,40 +598,29 @@
       "incidentId": "incident:doordash-ai-tools-user-data-2026",
       "title": "DoorDash: attackers using automated AI tools reached user contact information",
       "disclosedOn": "2026-12-03",
-      "status": "proposed",
+      "status": "reviewed",
       "patternIds": [
         "exploited_vulnerability",
         "ai_agent_attacker",
         "customer_data"
       ],
       "controlIds": [
-        "least_privilege_scopes",
-        "monitor_credential_use",
         "restrict_exposed_services",
-        "scan_and_revoke_leaked_secrets",
-        "short_lived_credentials"
+        "least_privilege_scopes"
       ],
       "csfCategoryIds": [
-        "DE.AE",
-        "DE.CM",
         "ID.AM",
         "PR.AA",
-        "PR.IR",
-        "RS.MI"
+        "PR.IR"
       ],
       "categoryIds": [
         "agent-identity",
         "ciem",
-        "cloud-detection",
         "ctem",
         "external-attack-surface",
         "it-vulnerability-management",
-        "itdr",
         "nhi",
-        "secrets-detection",
-        "secrets-management",
-        "sspm",
-        "wim"
+        "sspm"
       ],
       "timeline": [
         {
@@ -646,11 +635,11 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
-      "shareable": false,
+      "shareable": true,
       "verification": {
         "status": "verified",
         "verifiedAt": "2026-12-10",
-        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; Kristen Aing accepted this check on approval, 2026-12-12",
         "confidence": "high",
         "method": "Read DoorDash's notice and checked the AI-tools statement, data affected, data not affected and response.",
         "limitations": "The notice gives no date beyond November and no entry-point detail beyond 'the vulnerability'."
@@ -799,7 +788,7 @@
       "incidentId": "incident:perplexity-autonomous-ai-credential-hunt-2026",
       "title": "Autonomous AI agent probed Perplexity for cloud credentials and breached two other companies in a hunt for Amazon Bedrock access",
       "disclosedOn": "2026-12-02",
-      "status": "proposed",
+      "status": "reviewed",
       "patternIds": [
         "exposed_credential_found",
         "ai_agent_attacker",
@@ -843,11 +832,11 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
-      "shareable": false,
+      "shareable": true,
       "verification": {
         "status": "verified",
         "verifiedAt": "2026-12-10",
-        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; Kristen Aing accepted this check on approval, 2026-12-12",
         "confidence": "high",
         "method": "Read Perplexity's post and checked the late-October to early-November campaign, blocked probes, the Bedrock objective and the two other companies.",
         "limitations": "Perplexity's own agent platform flagged the probing. The deleted-Git-history credential was at 'Company A', not Perplexity."
@@ -924,7 +913,7 @@
       "incidentId": "incident:cyberstrikeai-isp-linux-intrusion-2026",
       "title": "AI-assisted intrusion at an internet service provider linked to a CyberStrikeAI console",
       "disclosedOn": "2026-12-01",
-      "status": "proposed",
+      "status": "reviewed",
       "patternIds": [
         "exploited_vulnerability",
         "ai_agent_attacker",
@@ -968,11 +957,11 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
-      "shareable": false,
+      "shareable": true,
       "verification": {
         "status": "verified",
         "verifiedAt": "2026-12-10",
-        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; Kristen Aing accepted this check on approval, 2026-12-12",
         "confidence": "high",
         "method": "Read Microsoft Threat Intelligence's post (1 December 2026) and checked the entry, timing, CyberStrikeAI link and the autonomy caveat.",
         "limitations": "Microsoft maps initial access to exploiting a public-facing application. Seven more intrusions share patterns."
@@ -996,7 +985,7 @@
       "incidentId": "incident:ai-agents-payment-processor-card-theft-2026",
       "title": "SOCRadar: exposed attacker server indicates AI agents breached three payment processors and took card data",
       "disclosedOn": "2026-11-30",
-      "status": "proposed",
+      "status": "reviewed",
       "patternIds": [
         "ai_agent_attacker",
         "payment_card_data"
@@ -1038,11 +1027,11 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
-      "shareable": false,
+      "shareable": true,
       "verification": {
         "status": "verified",
         "verifiedAt": "2026-12-10",
-        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; Kristen Aing accepted this check on approval, 2026-12-12",
         "confidence": "moderate",
         "method": "Read SOCRadar's post (30 November 2026) and checked the dates, tools, counts and confidence statement.",
         "limitations": "Dates bound the Strix assessments, not necessarily the card theft. 737,793 card numbers passed structural validation; 184,965 had CVVs."
@@ -1679,7 +1668,7 @@
       "incidentId": "incident:cl-sta-1238-cairn-ai-intrusions-2026",
       "title": "AI-driven intrusion campaign using a forked Cairn pentest framework",
       "disclosedOn": "2026-11-12",
-      "status": "proposed",
+      "status": "reviewed",
       "patternIds": [
         "exploited_vulnerability",
         "exposed_service_or_default_credentials",
@@ -1736,11 +1725,11 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
-      "shareable": false,
+      "shareable": true,
       "verification": {
         "status": "verified",
         "verifiedAt": "2026-12-10",
-        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; Kristen Aing accepted this check on approval, 2026-12-12",
         "confidence": "high",
         "method": "Read Unit 42's post and checked dates, counts, models, outcomes and the vulnerability types.",
         "limitations": "Unit 42 says the AI raised volume and coverage, not complexity; the weaknesses exploited were known."
@@ -1830,7 +1819,7 @@
       "incidentId": "incident:barracuda-unretired-vendor-key-2026",
       "title": "Barracuda: unretired cloud key held by a breached AI vendor opens a 44-hour secrets chain",
       "disclosedOn": "2026-11-10",
-      "status": "proposed",
+      "status": "reviewed",
       "patternIds": [
         "third_party_held_access",
         "credential_not_retired",
@@ -1894,11 +1883,11 @@
         "daysToContain": 3,
         "exposureToUseDays": null
       },
-      "shareable": false,
+      "shareable": true,
       "verification": {
         "status": "verified",
         "verifiedAt": "2026-12-10",
-        "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; owner review pending",
+        "verifiedBy": "Claude (agent): read the primary source through a fetch tool and checked each claim; Kristen Aing accepted this check on approval, 2026-12-12",
         "confidence": "high",
         "method": "Read Barracuda's full post (11 November 2026) and checked the key, the AI vendor, the October compromise, dates, account count, build-log step, detection, backdoor removal and customer instruction.",
         "limitations": "The post calls it 44 hours; its timestamps (1 Nov 04:33 to 2 Nov 23:31 UTC) span about 43. 'Contained' is the backdoor container's removal on the evening of 4 November, Pacific time; credential rotation followed. An earlier note here said the post doesn't call the vendor an AI company; it does ('a company working in AI'), and that note is withdrawn."
@@ -1922,7 +1911,7 @@
       "incidentId": "incident:artex-github-secrets-entra-2026",
       "title": "Agentic ARTEX campaign harvests secrets from public GitHub to break into Entra ID and Azure tenants",
       "disclosedOn": "2026-11-05",
-      "status": "proposed",
+      "status": "reviewed",
       "patternIds": [
         "exposed_credential_found",
         "ai_agent_attacker",
@@ -1961,11 +1950,11 @@
         "daysToContain": null,
         "exposureToUseDays": null
       },
-      "shareable": false,
+      "shareable": true,
       "verification": {
         "status": "verified",
         "verifiedAt": "2026-12-10",
-        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; owner review pending",
+        "verifiedBy": "Claude (agent): read the full primary source and checked each claim; Kristen Aing accepted this check on approval, 2026-12-12",
         "confidence": "high",
         "method": "Read Microsoft Threat Intelligence's post (5 November 2026) and checked the GitHub searches from August 2026, service principal sign-ins from 28 October, the credential-returning operations and the five-minute case.",
         "limitations": "The five-minute path from GitHub scanning to Key Vault exfiltration is 'at least one case'. The Cybersecurity Dive source was not reread."
