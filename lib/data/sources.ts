@@ -1958,7 +1958,7 @@ export const sources: Source[] = [
     publisher: "Rapid7",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Rapid7's homepage names MDR, exposure management, attack surface management, SIEM, cloud security, vulnerability management, and threat intelligence as separate offers.",

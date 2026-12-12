@@ -5325,7 +5325,7 @@ export const ecosystemRelationships: Relationship[] = [
     type: "direct_competitor",
     useCaseId: "uc-finding-route",
     rationale:
-      "Vulnerability-management shortlist. On 26 Oct 2026 Rapid7 lists vulnerability management, SIEM, and MDR as separate offers, and neither Rapid7 nor Tenable says missing patches. Confirm which offer is in the room. The edge is a shortlist, not parity.",
+      "Vulnerability-management shortlist. On 12 Dec 2026 Rapid7 lists vulnerability management, SIEM, and MDR as separate offers, and neither Rapid7 nor Tenable says missing patches. Confirm which offer is in the room. The edge is a shortlist, not parity.",
     sourceId: "src-rapid7-home",
   },
   {

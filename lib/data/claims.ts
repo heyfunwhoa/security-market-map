@@ -3211,7 +3211,7 @@ export const claims: Claim[] = [
   effectiveTo: null,
   confidence: "medium",
   verificationStatus: "vendor_published",
-  lastCheckedAt: "2026-10-26",
+  lastCheckedAt: "2026-12-12",
   conflictsWith: [],
   notes:
     "Vulnerability management is described as prioritizing remediation and does not say missing patches. Cloud security is risk monitoring, not a misconfiguration cell. SIEM is cloud-first detection and response, not a detection-content catalog. Analyst leader lines and customer stories were not adopted.",
