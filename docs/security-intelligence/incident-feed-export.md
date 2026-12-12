@@ -1,6 +1,15 @@
 # Incident feed export for the owner's other tools
 
-`data/security-intelligence/exports/incident-feed.v1.json` is the reviewed incident feed in one file, for this owner's other tools to read: Account Signal Engine, call prep and outreach. It is committed, so another repo can read it from GitHub without running this app. Regenerate it with `npm run export:feed`. A test fails if the file falls out of sync with the source data.
+`data/security-intelligence/exports/incident-feed.v1.json` is the reviewed incident feed in one file, for this owner's other tools to read: Account Signal Engine, call prep and outreach. It is committed, so another repo can read it from GitHub without running this app.
+
+## Where to read it
+
+| URL | What | For |
+| --- | --- | --- |
+| `https://stack.kristenaing.com/incidents.json` | This export, served by the site (open CORS, rebuilt on every deploy) | Your own tools and anyone building on the feed. Prefer this over reading the file from GitHub. |
+| `https://stack.kristenaing.com/incidents/feed.xml` | RSS 2.0: the newest 50 reviewed incidents, with title, summary, source publishers and a link. No talk tracks or category links | Feed readers, Slack (`/feed subscribe`), email digests, n8n |
+
+Both are built from the same join as `/incidents`, so they carry the same gates listed below. Regenerate it with `npm run export:feed`. A test fails if the file falls out of sync with the source data.
 
 It is built from the same join the site's `/incidents` page uses (`lib/incident-feed.ts`), so it has the same gates:
 
