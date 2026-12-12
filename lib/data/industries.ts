@@ -36,6 +36,40 @@ export const naicsSectors: NaicsSector[] = [
   { code: "92", title: "Public Administration" },
 ];
 
+/**
+ * Official NAICS 2022 titles for every code below the sector level used in `industries`,
+ * copied from the Census 2-6 digit 2022 code file (checked 2026-12-11). Sector titles are in
+ * `naicsSectors`.
+ */
+export const naicsCodeTitles: Record<string, string> = {
+  "521": "Monetary Authorities-Central Bank",
+  "522": "Credit Intermediation and Related Activities",
+  "523": "Securities, Commodity Contracts, and Other Financial Investments and Related Activities",
+  "525": "Funds, Trusts, and Other Financial Vehicles",
+  "524": "Insurance Carriers and Related Activities",
+  "621": "Ambulatory Health Care Services",
+  "622": "Hospitals",
+  "623": "Nursing and Residential Care Facilities",
+  "3254": "Pharmaceutical and Medicine Manufacturing",
+  "339112": "Surgical and Medical Instrument Manufacturing",
+  "5417": "Scientific Research and Development Services",
+  "3364": "Aerospace Product and Parts Manufacturing",
+  "336992": "Military Armored Vehicle, Tank, and Tank Component Manufacturing",
+  "211": "Oil and Gas Extraction",
+  "2211": "Electric Power Generation, Transmission and Distribution",
+  "2212": "Natural Gas Distribution",
+  "486": "Pipeline Transportation",
+  "2213": "Water, Sewage and Other Systems",
+  "5132": "Software Publishers",
+  "518": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",
+  "5415": "Computer Systems Design and Related Services",
+  "517": "Telecommunications",
+  "6113": "Colleges, Universities, and Professional Schools",
+  "5411": "Legal Services",
+  "5412": "Accounting, Tax Preparation, Bookkeeping, and Payroll Services",
+  "5416": "Management, Scientific, and Technical Consulting Services",
+};
+
 export type CisaSector = { id: string; name: string };
 
 /** CISA's 16 critical infrastructure sectors, named as on cisa.gov. */
@@ -171,7 +205,7 @@ export const industries: IndustryReference[] = [
   {
     id: "defense-aerospace",
     name: "Defense and aerospace contractors",
-    naicsCodes: ["3364", "336992", "541715"],
+    naicsCodes: ["3364", "336992"],
     cisaSectorIds: ["defense-industrial-base"],
     frameworkLinks: [
       { frameworkId: "nist-800-171", when: "Holds controlled unclassified information" },

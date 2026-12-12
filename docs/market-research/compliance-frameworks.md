@@ -31,12 +31,12 @@ SEC cybersecurity disclosure rules (Form 8-K Item 1.05, Regulation S-K Item 106)
 
 - **Obligation:** Mandatory if in scope
 - **Applies to:** SEC registrants: incident disclosure within four business days of a materiality determination, plus annual risk management and governance disclosure.
-- **Who carries it:** Legal / general counsel (responsible: Materiality and filings); CISO / VP of security (responsible); Board / audit or risk committee (accountable: Item 106 describes board oversight); Communications / PR lead (consulted); CFO / finance (consulted)
+- **Who carries it:** Legal / general counsel (responsible: Materiality and filings); CISO / VP of security (responsible); Board / audit or risk committee (accountable, sourced: Item 106(c)(1): disclose board oversight and the committee responsible); Communications / PR lead (consulted); CFO / finance (consulted)
 - **CSF 2.0 Categories:** GV.OV, GV.RR, RS.CO
 - **Product categories:** `grc-controls`, `dfir-collection`
 - **ICP segments:** `us-public-company`
 - **Related:** —
-- **Sources:** [K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023)
+- **Sources:** [K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023), [U.S. Government Publishing Office (eCFR)](https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.100/section-229.106)
 
 ### HIPAA Security Rule — `hipaa-security`
 

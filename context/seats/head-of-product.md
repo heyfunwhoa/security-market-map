@@ -43,7 +43,7 @@ _None recorded._
 
 ## Buying triggers
 
-- Security questionnaires start blocking or slowing enterprise deals. — hypothesis
+- Security questionnaires start blocking or slowing enterprise deals. — sourced ([Vanta](https://vanta.com/resources/security-communication-report))
 - An enterprise prospect asks for SSO, SCIM provisioning or audit logs before signing. — hypothesis
 - Account takeover or sign-up fraud against customers rises sharply. — hypothesis
 - A large funding round sets expectations for enterprise readiness. — hypothesis

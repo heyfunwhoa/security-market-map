@@ -13,7 +13,7 @@ To place an account: take its NAICS code and match the longest prefix below (`in
 | Healthcare providers | 621, 622, 623 | Healthcare and Public Health | Healthcare (HIPAA) | HIPAA Security Rule | — |
 | Pharma, biotech and medical devices | 3254, 339112, 5417 | Healthcare and Public Health, Critical Manufacturing | Life sciences and pharma (FDA 21 CFR Part 11) | 21 CFR Part 11 | — |
 | Manufacturing | 31-33 | Critical Manufacturing, Chemical, Food and Agriculture | Manufacturing and industrial operations (OT) | ISA/IEC 62443 | — |
-| Defense and aerospace contractors | 3364, 336992, 541715 | Defense Industrial Base | Defense industrial base (CMMC) | CMMC | — |
+| Defense and aerospace contractors | 3364, 336992 | Defense Industrial Base | Defense industrial base (CMMC) | CMMC | — |
 | Energy and utilities | 211, 2211, 2212, 486 | Energy, Nuclear Reactors, Materials, and Waste | Energy and utilities (NERC CIP) | NERC CIP, ISA/IEC 62443 | — |
 | Water and wastewater | 2213 | Water and Wastewater Systems | Water and wastewater utilities (AWIA Section 1433) | AWIA 1433 | — |
 | Retail and e-commerce | 44-45 | Commercial Facilities | Retail and e-commerce (PCI DSS) | PCI DSS | — |
@@ -108,6 +108,39 @@ Not every company in an industry is in scope. These links name the condition; it
 - **State and local government.** Procurement cycles and cooperative contracts; CJIS applies wherever criminal justice data flows.
 - **Legal and professional services.** Hold client data under contract and privilege; client audits drive security. No ICP segment yet: the ABA site was offline on 2026-12-10, so Model Rule 1.6(c) is not yet verified.
 
+## NAICS 2022 codes used below the sector level
+
+Titles copied from the Census 2-6 digit 2022 code file, checked 2026-12-11.
+
+| Code | Official title | Industry |
+|---|---|---|
+| 521 | Monetary Authorities-Central Bank | Banking, lending and capital markets |
+| 522 | Credit Intermediation and Related Activities | Banking, lending and capital markets |
+| 523 | Securities, Commodity Contracts, and Other Financial Investments and Related Activities | Banking, lending and capital markets |
+| 525 | Funds, Trusts, and Other Financial Vehicles | Banking, lending and capital markets |
+| 524 | Insurance Carriers and Related Activities | Insurance |
+| 621 | Ambulatory Health Care Services | Healthcare providers |
+| 622 | Hospitals | Healthcare providers |
+| 623 | Nursing and Residential Care Facilities | Healthcare providers |
+| 3254 | Pharmaceutical and Medicine Manufacturing | Pharma, biotech and medical devices |
+| 339112 | Surgical and Medical Instrument Manufacturing | Pharma, biotech and medical devices |
+| 5417 | Scientific Research and Development Services | Pharma, biotech and medical devices |
+| 3364 | Aerospace Product and Parts Manufacturing | Defense and aerospace contractors |
+| 336992 | Military Armored Vehicle, Tank, and Tank Component Manufacturing | Defense and aerospace contractors |
+| 211 | Oil and Gas Extraction | Energy and utilities |
+| 2211 | Electric Power Generation, Transmission and Distribution | Energy and utilities |
+| 2212 | Natural Gas Distribution | Energy and utilities |
+| 486 | Pipeline Transportation | Energy and utilities |
+| 2213 | Water, Sewage and Other Systems | Water and wastewater |
+| 5132 | Software Publishers | Software and SaaS |
+| 518 | Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services | Software and SaaS |
+| 5415 | Computer Systems Design and Related Services | Software and SaaS |
+| 517 | Telecommunications | Telecommunications |
+| 6113 | Colleges, Universities, and Professional Schools | Higher education |
+| 5411 | Legal Services | Legal and professional services |
+| 5412 | Accounting, Tax Preparation, Bookkeeping, and Payroll Services | Legal and professional services |
+| 5416 | Management, Scientific, and Technical Consulting Services | Legal and professional services |
+
 ## NAICS 2022 sectors
 
 | Code | Sector | Industries here |
@@ -123,7 +156,7 @@ Not every company in an industry is in scope. These links name the condition; it
 | 51 | Information | Software and SaaS, Telecommunications |
 | 52 | Finance and Insurance | Banking, lending and capital markets, Insurance |
 | 53 | Real Estate and Rental and Leasing | — |
-| 54 | Professional, Scientific, and Technical Services | Pharma, biotech and medical devices, Defense and aerospace contractors, Software and SaaS, Legal and professional services |
+| 54 | Professional, Scientific, and Technical Services | Pharma, biotech and medical devices, Software and SaaS, Legal and professional services |
 | 55 | Management of Companies and Enterprises | — |
 | 56 | Administrative and Support and Waste Management and Remediation Services | — |
 | 61 | Educational Services | Higher education |
