@@ -25,7 +25,7 @@ _None recorded._
 
 ## Pains
 
-- Bulk senders to Gmail must run SPF, DKIM and DMARC or risk delivery problems — sourced ([Google](https://support.google.com/a/answer/81126))
+- Bulk senders to Gmail must run SPF, DKIM and DMARC or risk delivery problems — sourced ([Google](https://support.google.com/mail/answer/81126))
 - Attackers impersonate the brand to phish customers — hypothesis
 - Marketing tools and website scripts are added without security review — hypothesis
 

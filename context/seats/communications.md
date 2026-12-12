@@ -26,7 +26,7 @@ _None recorded._
 
 ## Pains
 
-- Public companies must disclose a material cyber incident within four business days of deciding it is material — sourced ([K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
+- Public companies must disclose a material cyber incident within four business days of deciding it is material — sourced ([K&L Gates](https://www.klgates.com/thought-leadership/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
 - Communications learns about an incident late and drafts without facts — hypothesis
 - Executive deepfakes and impersonation spread before the company can respond — hypothesis
 

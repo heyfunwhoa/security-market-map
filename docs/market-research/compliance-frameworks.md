@@ -36,7 +36,7 @@ SEC cybersecurity disclosure rules (Form 8-K Item 1.05, Regulation S-K Item 106)
 - **Product categories:** `grc-controls`, `dfir-collection`
 - **ICP segments:** `us-public-company`
 - **Related:** —
-- **Sources:** [K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023), [U.S. Government Publishing Office (eCFR)](https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.100/section-229.106)
+- **Sources:** [K&L Gates](https://www.klgates.com/thought-leadership/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023), [U.S. Government Publishing Office (eCFR)](https://www.ecfr.gov/current/title-17/chapter-II/part-229/subpart-229.100/section-229.106)
 
 ### HIPAA Security Rule — `hipaa-security`
 
@@ -88,7 +88,7 @@ NERC Critical Infrastructure Protection standards. NERC (FERC-approved); North A
 - **Product categories:** `ot-security`, `pam`, `iga`
 - **ICP segments:** `energy-utilities`
 - **Related:** `isa-iec-62443`
-- **Sources:** [NERC](https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-003-9.pdf), [North American Electric Reliability Corporation](https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-005-7.pdf)
+- **Sources:** [NERC](https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-003-9.pdf), [North American Electric Reliability Corporation](https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-005-7.pdf)
 
 ### DORA — `dora`
 
@@ -101,7 +101,7 @@ Digital Operational Resilience Act (Regulation (EU) 2022/2554). European Union; 
 - **Product categories:** `grc-controls`, `third-party-risk`, `cyber-recovery`
 - **ICP segments:** `financial-services-eu`
 - **Related:** `nis2`
-- **Sources:** [Hannes Snellman](https://digitalhorizon.hannessnellman.com/?p=5896), [European Commission (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1774)
+- **Sources:** [Hannes Snellman](https://digitalhorizon.hannessnellman.com/cybersecurity-strategy/digital-operational-resilience-act-dora/chapter-ii-ict-risk-management-art-5-16/), [European Commission (EUR-Lex)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1774)
 
 ### NIS2 — `nis2`
 
@@ -376,7 +376,7 @@ FBI CJIS Security Policy. FBI Criminal Justice Information Services Division; U.
 - **Product categories:** `workforce-identity`
 - **ICP segments:** `state-local-government-cjis`
 - **Related:** —
-- **Sources:** [National Institute of Standards and Technology](https://www.nist.gov/node/1897086)
+- **Sources:** [National Institute of Standards and Technology](https://www.nist.gov/news-events/news/2025/09/final-publication-available-nist-ir-8523-multi-factor-authentication)
 
 ### TSA security directives — `tsa-security-directives`
 
@@ -878,7 +878,7 @@ OWASP Non-Human Identities Top 10. OWASP Foundation; International; 2025.
 - **Product categories:** `secrets-management`, `secrets-detection`
 - **ICP segments:** —
 - **Related:** `owasp-top-10`
-- **Sources:** [OWASP](https://owasp.org/www-project-non-human-identities-top-10/2025/table-of-contents/)
+- **Sources:** [OWASP](https://owasp.github.io/www-project-non-human-identities-top-10/2025/table-of-contents/)
 
 ### OWASP GenAI Top 10 — `owasp-genai-top-10`
 
@@ -891,7 +891,7 @@ OWASP GenAI Security Project Top 10 lists (LLM Applications and Agentic Applicat
 - **Product categories:** `ai-red-teaming`, `model-security`
 - **ICP segments:** —
 - **Related:** `owasp-top-10`, `nist-ai-rmf`
-- **Sources:** [OWASP GenAI Security Project](https://genai.owasp.org/announcement/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/), [OWASP](https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/2026/final/LLM01_PromptInjection.md)
+- **Sources:** [OWASP GenAI Security Project](https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/), [OWASP](https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/2026/final/LLM01_PromptInjection.md)
 
 ### OWASP ASVS — `owasp-asvs`
 
@@ -956,7 +956,7 @@ OWASP GenAI Security Project Agent Control Standard. OWASP GenAI Security Projec
 - **Product categories:** `agentic-runtime`, `agent-observability`
 - **ICP segments:** —
 - **Related:** `owasp-genai-top-10`
-- **Sources:** [OWASP](https://owaspacs.org/docs/acs/)
+- **Sources:** [OWASP](https://owasp-genai-acs.org/docs/acs/)
 
 ### OWASP AI Exchange — `owasp-ai-exchange`
 

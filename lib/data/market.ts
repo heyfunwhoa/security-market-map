@@ -1692,7 +1692,7 @@ export const products: Product[] = [
     identityScopes: ["nhi"],
     availability: "generally_available",
     availabilityNote: "Public repositories are covered automatically. Private coverage needs GitHub Secret Protection.",
-    officialUrl: "https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning",
+    officialUrl: "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning",
     useCaseIds: ["uc-detect"],
   }),
   product({
@@ -1817,7 +1817,7 @@ export const products: Product[] = [
     identityScopes: ["human"],
     availability: "unknown",
     availabilityNote: "Product name is intentionally generic until the order form is read.",
-    officialUrl: "https://www.crowdstrike.com/",
+    officialUrl: "https://www.crowdstrike.com/en-us/",
     useCaseIds: ["uc-itdr"],
   }),
   product({
