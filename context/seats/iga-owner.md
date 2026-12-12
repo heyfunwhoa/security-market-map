@@ -26,7 +26,7 @@ Run joiner/mover/leaver, access requests, and certifications.
 
 ## Pains
 
-- Leavers keep working access after their last day — sourced ([Efficiently Connected](https://www.efficientlyconnected.com/?p=9885))
+- Leavers keep working access after their last day — sourced ([Efficiently Connected](https://www.efficientlyconnected.com/employee-offboarding-security-access-risk/))
 - Access reviews get rubber-stamped — hypothesis
 - Leavers keep access because HR and IT records disagree — hypothesis
 

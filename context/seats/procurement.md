@@ -45,7 +45,7 @@ _None recorded._
 
 ## Buying triggers
 
-- An EU financial entity works through DORA ICT risk-management requirements. — sourced ([Hannes Snellman](https://digitalhorizon.hannessnellman.com/?p=5896))
+- An EU financial entity works through DORA ICT risk-management requirements. — sourced ([Hannes Snellman](https://digitalhorizon.hannessnellman.com/cybersecurity-strategy/digital-operational-resilience-act-dora/chapter-ii-ict-risk-management-art-5-16/))
 - An incumbent tool in the category comes up for renewal. — hypothesis
 
 ## Not a fit when

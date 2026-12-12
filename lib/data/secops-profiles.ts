@@ -147,7 +147,7 @@ export const secopsProfiles = {
       caveat: "The page doesn't describe containment or remediation steps. Check which response actions your workflows would take and which run with or without AI.",
     },
     pricing: {
-      url: "https://explained.tines.com/en/articles/9620399-understanding-tines-pricing-and-packaging",
+      url: "https://explained.tines.com/en/articles/9620399-understanding-tines-stories-pricing-and-packaging",
       section: "Understanding Tines pricing and packaging",
       statement: "Tines offers a free Community Edition for learning and proofs of concept, plus paid Business and Enterprise editions, both also available self-hosted. Its terms say some features, including AI credits, may carry usage-based charges.",
       caveat: "Community Edition limits builders, workflows and daily events. Size the paid tier on production workflow volume and AI usage.",

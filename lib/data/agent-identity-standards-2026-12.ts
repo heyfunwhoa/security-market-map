@@ -64,7 +64,7 @@ const seeds: SourceSeed[] = [
   {
     id: "src-owasp-acs",
     title: "OWASP GenAI Security Project Agent Control Standard (ACS)",
-    url: "https://owaspacs.org/docs/acs/",
+    url: "https://owasp-genai-acs.org/docs/acs/",
     publisher: "OWASP",
     author: "OWASP GenAI Security Project",
     sourceType: "official_docs",
