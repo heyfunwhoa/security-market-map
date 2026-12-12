@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { catalog } from "./catalog";
-import { emptyAnswers, journeyProblems, suggestDecision, worksheetCsv, worksheetMarkdown, type WorksheetAnswers } from "./buyer-journey";
+import { CSV_BOM, emptyAnswers, journeyProblems, localDate, suggestDecision, worksheetCsv, worksheetMarkdown, type WorksheetAnswers } from "./buyer-journey";
 import { buyerJourneys, exposedMachineCredentials as journey, journeyForUseCase } from "./data/buyer-journeys";
 
 const ROOT = join(__dirname, "..");
@@ -122,6 +122,33 @@ describe("worksheet export", () => {
     expect(markdown).toContain("**Decision:** Improve the existing process");
     expect(markdown).toContain("**Owner:** Platform lead");
     expect(markdown).toContain("not a vendor assessment or a compliance determination");
+  });
+
+  it("neutralises cells that a spreadsheet would run as a formula", () => {
+    const answers = { ...emptyAnswers(journey), coverage: { status: "partly" as const, notes: "=HYPERLINK(\"x\")" }, routing: { status: "met" as const, notes: "@SUM(1)" } };
+    const csv = worksheetCsv(journey, answers, { decisionId: "", rationale: "+1", owner: "-owner", reviewDate: "" });
+    expect(csv).toContain(`"'=HYPERLINK(""x"")"`);
+    expect(csv).toContain(",'@SUM(1)");
+    expect(csv).toContain(",'+1");
+    expect(csv).toContain(",'-owner");
+  });
+
+  it("writes UTF-8 with a byte order mark, CRLF rows and the preparation date", () => {
+    const csv = worksheetCsv(journey, emptyAnswers(journey), { decisionId: "", rationale: "", owner: "", reviewDate: "" }, "2026-12-12");
+    expect(csv.startsWith(CSV_BOM)).toBe(true);
+    expect(csv.slice(1).split("\r\n")[0]).toBe("id,stage,kind,criterion,evidence_to_request,status,notes");
+    expect(csv).toContain("prepared-on,,,Prepared on,,,2026-12-12\r\n");
+  });
+
+  it("dates exports in the reader's local time zone", () => {
+    expect(localDate(new Date(2026, 11, 12, 23, 30))).toBe("2026-12-12");
+  });
+
+  it("keeps unverified framework requirement wording visibly open", () => {
+    for (const item of journey.frameworks) expect(typeof item.requirementTextVerified, item.frameworkId).toBe("boolean");
+    const page = readFileSync(join(ROOT, "app", "use-cases", "[slug]", "decide", "page.tsx"), "utf8");
+    expect(page).toContain("Requirement wording not yet verified against the current text.");
+    expect(journey.status).toMatch(/not re-opened/);
   });
 
   it("keeps the worksheet local: no network, storage or form submission", () => {

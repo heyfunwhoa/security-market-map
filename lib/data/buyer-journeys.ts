@@ -43,6 +43,11 @@ export type FrameworkApplicability = {
   relevance: string;
   csfCategoryIds: string[];
   caution: string;
+  /**
+   * Whether the requirement-level wording in `relevance` (section or control numbers) has been checked
+   * against the publisher's current text. Shown on the page; false keeps the claim visibly open.
+   */
+  requirementTextVerified: boolean;
 };
 
 export type ControlObjective = { id: string; objective: string; proof: string; csfCategoryIds: string[] };
@@ -123,7 +128,7 @@ export const exposedMachineCredentials: BuyerJourney = {
   audience: "Security, platform, identity and GRC leads deciding whether their current process is enough before talking to any vendor.",
   scenario:
     "Fictional scenario: a deployment credential appears in a CI/CD job log. The development team sees the scanner finding. The identity administrator controls the issuer, and the platform team runs the workload that uses the credential. Nobody yet knows whether the credential still works, what it can access, whether other copies exist, or whether the workload would pick up a replacement. Never use a live credential to practice this.",
-  status: "Draft for review. The steps are the map’s editorial interpretation of the cited sources. Source, technical, UX and owner review are pending.",
+  status: "Draft for review. The steps are the map’s editorial interpretation of the cited sources. Primary sources were not re-opened for this draft: the review on 2026-12-12 could not reach the publishers’ sites. Source, technical, UX and owner review are pending.",
   editorialDate: "2026-12-11",
   reviewTrigger: "Review by June 11, 2027, or sooner if a cited source publishes a new version.",
   worksheetPath: "/worksheets/exposed-machine-credentials.csv",
@@ -158,7 +163,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       ],
       sources: [
         { sourceId: "src-owasp-nhi-2025", supports: "OWASP lists ten machine-identity risks for 2025, including secret leakage and long-lived secrets. The project ranks risks, not products." },
-        { sourceId: "src-nist-sp800-61r3", supports: "Incident response is part of cybersecurity risk management, covering preparation, detection, response and recovery." },
+        { sourceId: "src-nist-sp800-61r3", supports: "Incident response is part of cybersecurity risk management: preparing for incidents and improving detection, response and recovery." },
       ],
       unknowns: [
         "Whether an exposed credential was used. That depends on what your logs cover for the exposure window.",
@@ -180,7 +185,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       ],
       unknowns: [
         "Which frameworks are in scope for your organization. This guide cannot determine that.",
-        "Requirement-level wording was not re-checked for this draft. Verify against the current text before relying on it.",
+        "Requirement-level wording (section and control numbers) was not checked against the publishers’ current text for this draft. Each card says so. Verify before relying on it.",
       ],
       links: [{ label: "Compliance framework registry", href: "/standards/frameworks" }],
     },
@@ -203,7 +208,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       title: "Architecture and technical workflow",
       answer: "Follow the credential through five systems: where it is issued, where it is stored, where it is used, where it leaked, and where its use is logged.",
       detail: [
-        "The issuer (a cloud IAM service, SaaS admin console, database or certificate authority) is the only place that can make an exposed credential stop working. Deleting the leaked copy does not.",
+        "The issuer (a cloud IAM service, SaaS admin console, database or certificate authority) is usually the only place that can make an exposed credential stop working. Deleting the leaked copy does not. Some credentials, such as signed tokens, cannot be revoked one by one and stay valid until they expire or their signing key is rotated.",
         "A secrets manager may store and deliver the credential, and some can rotate it for supported targets. A new version in the vault does not prove the issuer retired the old one.",
         "Workloads that consume the credential must pick up the replacement. Batch jobs, scheduled tasks and other environments are easy to miss.",
         "Where a workload can use short-lived, federated identity instead of a stored secret, there is no long-lived value to leak. This is a design change, not an incident step.",
@@ -227,9 +232,12 @@ export const exposedMachineCredentials: BuyerJourney = {
         "Budget for the gap may sit with AppSec, identity, platform or a machine-identity program. Ask; it is often undecided.",
       ],
       sources: [
-        { sourceId: "src-nist-sp800-61r3", supports: "Incident response involves defined roles and responsibilities across the organization." },
+        { sourceId: "src-nist-sp800-61r3", supports: "The recommendations are organized by the CSF 2.0 Functions, from governance through recovery, rather than by the incident team’s steps alone." },
       ],
-      unknowns: ["Who in your organization is accountable for machine identities that have no recorded owner."],
+      unknowns: [
+        "The role split above is the map’s editorial model, not a quotation from the source. Your organization may divide these duties differently.",
+        "Who in your organization is accountable for machine identities that have no recorded owner.",
+      ],
     },
     {
       id: "approaches",
@@ -255,7 +263,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       ],
       sources: [
         { sourceId: "src-owasp-secrets-cheat-sheet", supports: "Rotation and revocation are distinct lifecycle activities." },
-        { sourceId: "src-nist-sp800-61r3", supports: "Response covers containment and recovery, followed by lessons learned." },
+        { sourceId: "src-nist-sp800-61r3", supports: "Response and recovery are part of one risk-management cycle that also feeds improvement." },
       ],
       unknowns: [
         "Whether your issuers record revocation in a way you can export as evidence.",
@@ -309,6 +317,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       relevance: "PR.AA covers managing identities and credentials for users and services. DE.CM, RS.MI and RC.RP cover monitoring, containment and recovery.",
       csfCategoryIds: ["PR.AA", "DE.CM", "RS.MI", "RC.RP"],
       caution: "Outcome-based, not a checklist. Using it does not certify anything.",
+      requirementTextVerified: false,
     },
     {
       frameworkId: "owasp-nhi-top-10",
@@ -316,6 +325,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       relevance: "Names secret leakage, improper offboarding, overprivileged and long-lived secrets among ten machine-identity risks.",
       csfCategoryIds: ["PR.AA", "ID.AM"],
       caution: "A risk awareness list, not a control standard or audit criterion.",
+      requirementTextVerified: false,
     },
     {
       frameworkId: "pci-dss",
@@ -323,6 +333,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       relevance: "Requirement 8 covers identification and authentication, including accounts used by systems and applications.",
       csfCategoryIds: ["PR.AA", "PR.DS"],
       caution: "Confirm your assessment scope and the exact sub-requirements with your assessor.",
+      requirementTextVerified: false,
     },
     {
       frameworkId: "soc-2",
@@ -330,6 +341,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       relevance: "Logical access and incident response criteria are commonly tested. Your auditor’s control descriptions define what evidence is expected.",
       csfCategoryIds: ["PR.AA", "RS.MA"],
       caution: "An attestation on your described controls. It does not prescribe tools.",
+      requirementTextVerified: false,
     },
     {
       frameworkId: "iso-27001",
@@ -337,6 +349,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       relevance: "Annex A includes controls on authentication information and access rights that apply to machine credentials.",
       csfCategoryIds: ["PR.AA", "GV.PO"],
       caution: "The standard is copyrighted. Check the licensed text and your Statement of Applicability.",
+      requirementTextVerified: false,
     },
     {
       frameworkId: "nist-800-53",
@@ -344,6 +357,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       relevance: "Authenticator management (IA-5) and account management (AC-2) apply to machine credentials, alongside incident response controls.",
       csfCategoryIds: ["PR.AA", "RS.MA"],
       caution: "Applicable controls depend on your baseline and tailoring.",
+      requirementTextVerified: false,
     },
   ],
   controls: [

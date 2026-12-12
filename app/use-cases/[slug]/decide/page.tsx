@@ -108,6 +108,7 @@ function StepBody({ step, journey }: { step: JourneyStep; journey: BuyerJourney 
                 <p className="text-xs text-muted-foreground">{framework.issuer}{framework.version ? ` · ${framework.version}` : ""} · {OBLIGATION_LABEL[framework.obligation]}</p>
                 <p className="mt-2"><span className="font-medium">May apply if: </span>{item.appliesIf}</p>
                 <p className="mt-1"><span className="font-medium">What it touches: </span>{item.relevance}</p>
+                {!item.requirementTextVerified && <p className="mt-1 text-xs font-medium">Requirement wording not yet verified against the current text.</p>}
                 <p className="mt-1 text-muted-foreground"><span className="font-medium text-foreground">Caution: </span>{item.caution}</p>
                 <div className="mt-2"><Csf ids={item.csfCategoryIds} /></div>
               </li>

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
-  CRITERION_STATUSES, emptyAnswers, suggestDecision, worksheetCsv, worksheetMarkdown,
+  CRITERION_STATUSES, emptyAnswers, localDate, suggestDecision, worksheetCsv, worksheetMarkdown,
   type CriterionStatus, type WorksheetAnswers, type WorksheetDecision,
 } from "@/lib/buyer-journey";
 import type { BuyerJourney, DecisionId } from "@/lib/data/buyer-journeys";
@@ -21,7 +21,8 @@ function download(name: string, type: string, body: string) {
   link.href = url;
   link.download = name;
   link.click();
-  URL.revokeObjectURL(url);
+  // Revoking in the same tick can cancel the download in some browsers.
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function BuyerWorksheet({ journey, categoryNames }: { journey: BuyerJourney; categoryNames: Record<string, { name: string; slug: string }> }) {
@@ -34,7 +35,6 @@ export function BuyerWorksheet({ journey, categoryNames }: { journey: BuyerJourn
 
   const update = (criterionId: string, change: Partial<WorksheetAnswers[string]>) =>
     setAnswers((current) => ({ ...current, [criterionId]: { ...current[criterionId], ...change } }));
-  const today = () => new Date().toISOString().slice(0, 10);
 
   return (
     <div className="space-y-8">
@@ -151,10 +151,10 @@ export function BuyerWorksheet({ journey, categoryNames }: { journey: BuyerJourn
         <h3 id={`${id}-export`} className="text-lg font-semibold">Download your worksheet</h3>
         <p className="mt-1 text-sm text-muted-foreground">Files are built in this browser. Nothing you entered is sent or saved; closing the page clears it.</p>
         <div className="mt-3 flex flex-wrap gap-3">
-          <Button type="button" size="lg" className="min-h-11" onClick={() => download(`${journey.id}-worksheet.md`, "text/markdown;charset=utf-8", worksheetMarkdown(journey, answers, decision, today()))}>
+          <Button type="button" size="lg" className="min-h-11" onClick={() => download(`${journey.id}-worksheet.md`, "text/markdown;charset=utf-8", worksheetMarkdown(journey, answers, decision, localDate()))}>
             Download Markdown
           </Button>
-          <Button type="button" size="lg" variant="outline" className="min-h-11" onClick={() => download(`${journey.id}-worksheet.csv`, "text/csv;charset=utf-8", worksheetCsv(journey, answers, decision))}>
+          <Button type="button" size="lg" variant="outline" className="min-h-11" onClick={() => download(`${journey.id}-worksheet.csv`, "text/csv;charset=utf-8", worksheetCsv(journey, answers, decision, localDate()))}>
             Download CSV
           </Button>
           <a href={journey.worksheetPath} download className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4">Blank worksheet (CSV)</a>

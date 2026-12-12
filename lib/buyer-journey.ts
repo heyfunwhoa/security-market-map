@@ -51,6 +51,12 @@ export function journeyProblems(journey: BuyerJourney): string[] {
   return problems;
 }
 
+/** Today's date in the reader's own time zone, as YYYY-MM-DD. */
+export function localDate(now: Date = new Date()): string {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
 export function emptyAnswers(journey: BuyerJourney): WorksheetAnswers {
   return Object.fromEntries(journey.criteria.map((criterion) => [criterion.id, { status: "not-assessed", notes: "" }]));
 }
@@ -78,14 +84,22 @@ export function suggestDecision(journey: BuyerJourney, answers: WorksheetAnswers
   return { decisionId: "evaluate-category", reason: `The remaining ${gaps.length === 1 ? "gap is a capability" : `${gaps.length} gaps are capabilities`} your process cannot supply on its own.`, categoryIds };
 }
 
+/**
+ * Quotes a CSV cell. A cell that starts with =, +, -, @, tab or carriage return is prefixed with an apostrophe
+ * so spreadsheet software shows it as text instead of running it as a formula (OWASP CSV injection guidance).
+ */
 function csvCell(value: string) {
-  return /[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
+
+/** Byte order mark so spreadsheet software reads the file as UTF-8 (the criteria use typographic apostrophes). */
+export const CSV_BOM = "\uFEFF";
 
 const csvRow = (cells: string[]) => cells.map(csvCell).join(",");
 
-/** CSV worksheet. Without answers it is the blank worksheet served from public/worksheets. */
-export function worksheetCsv(journey: BuyerJourney, answers?: WorksheetAnswers, decision?: WorksheetDecision): string {
+/** CSV worksheet (UTF-8 with BOM, CRLF rows per RFC 4180). Without answers it is the blank worksheet served from public/worksheets. */
+export function worksheetCsv(journey: BuyerJourney, answers?: WorksheetAnswers, decision?: WorksheetDecision, preparedOn?: string): string {
   const stageLabel = new Map(journey.lifecycle.map((stage) => [stage.id, stage.label]));
   const rows = [csvRow(["id", "stage", "kind", "criterion", "evidence_to_request", "status", "notes"])];
   for (const criterion of journey.criteria) {
@@ -97,7 +111,8 @@ export function worksheetCsv(journey: BuyerJourney, answers?: WorksheetAnswers, 
   rows.push(csvRow(["decision", "", "", "Decision", journey.decisions.map((item) => item.label).join(" | "), decisionLabel, decision?.rationale ?? ""]));
   rows.push(csvRow(["decision-owner", "", "", "Decision owner", "", "", decision?.owner ?? ""]));
   rows.push(csvRow(["review-date", "", "", "Revisit by", "", "", decision?.reviewDate ?? ""]));
-  return rows.join("\n") + "\n";
+  rows.push(csvRow(["prepared-on", "", "", "Prepared on", "", "", preparedOn ?? ""]));
+  return CSV_BOM + rows.join("\r\n") + "\r\n";
 }
 
 const mdCell = (value: string) => value.replace(/\r?\n/g, " ").replace(/\|/g, "\\|").trim() || "—";
