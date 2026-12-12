@@ -235,15 +235,15 @@ export const complianceFrameworkSources: Source[] = [
   },
   {
     id: "src-fw-nist-ai-rmf",
-    title: "NIST AI Risk Management Framework",
+    title: "NIST — SI Risk Management Framework (AI RMF 1.0; draft SI RMF 2.0)",
     url: "https://www.nist.gov/itl/ai-risk-management-framework",
     canonicalUrl: "https://www.nist.gov/itl/ai-risk-management-framework",
     publisher: "National Institute of Standards and Technology",
     sourceType: "standard",
     publishedAt: "2023-01-26",
-    retrievedAt: RETRIEVED,
+    retrievedAt: "2026-12-12",
     volatility: "moderate",
-    excerpt: "AI RMF 1.0 was released January 26, 2023, with a companion playbook and roadmap, to help organizations manage risks of AI systems and promote trustworthy AI.",
+    excerpt: "NIST published the voluntary AI RMF 1.0 in early 2023 with a companion playbook and roadmap. The page, retitled SI Risk Management Framework, says NIST released the draft Super Intelligence Risk Management Framework (SI RMF) 2.0 on December 9, 2026 as the first update to the 2023 AI RMF, with public comments due February 8, 2027.",
   },
   {
     id: "src-fw-iso-42001-2023",
