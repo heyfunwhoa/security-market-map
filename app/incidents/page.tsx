@@ -6,6 +6,7 @@ import { IncidentFeed, type CategoryVendors } from "@/components/incident-feed";
 import { catalog, vendorById } from "@/lib/catalog";
 import { incidentFeed } from "@/lib/incident-feed";
 import { lensOptions } from "@/lib/incident-lenses";
+import { patternLabel, shareableMethodsByIncident } from "@/lib/incident-patterns";
 
 export const metadata = {
   title: "Incidents",
@@ -26,6 +27,12 @@ export default function IncidentsPage() {
     .filter((category) => linkedCategoryIds.has(category.id))
     .map((category) => ({ id: category.id, label: category.name }));
   const lenses = lensOptions(incidentFeed);
+  // "How the attacker worked" comes only from reviewed, verified pattern entries.
+  const methodsByIncident = shareableMethodsByIncident();
+  const feed = incidentFeed.map((item) => ({ ...item, methods: methodsByIncident.get(item.incident.id) ?? [] }));
+  const methodLabels = Object.fromEntries(
+    [...new Set(feed.flatMap((item) => item.methods))].map((id) => [id, patternLabel(id)]),
+  );
   const vendorsByCategory: Record<string, CategoryVendors> = {};
   for (const category of catalog.categories.filter((item) => linkedCategoryIds.has(item.id))) {
     const vendorIds = [
@@ -63,7 +70,13 @@ export default function IncidentsPage() {
       </p>
       {/* The fallback is the full, unfiltered list so the first paint and no-JS readers get every card. */}
       <Suspense fallback={<div className="mt-8"><IncidentCardList items={incidentFeed} /></div>}>
-        <IncidentFeed feed={incidentFeed} lenses={lenses} categories={categories} vendorsByCategory={vendorsByCategory} />
+        <IncidentFeed
+          feed={feed}
+          lenses={lenses}
+          categories={categories}
+          vendorsByCategory={vendorsByCategory}
+          methodLabels={methodLabels}
+        />
       </Suspense>
     </main>
   );
