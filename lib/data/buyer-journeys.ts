@@ -128,7 +128,7 @@ export const exposedMachineCredentials: BuyerJourney = {
   audience: "Security, platform, identity and GRC leads deciding whether their current process is enough before talking to any vendor.",
   scenario:
     "Fictional scenario: a deployment credential appears in a CI/CD job log. The development team sees the scanner finding. The identity administrator controls the issuer, and the platform team runs the workload that uses the credential. Nobody yet knows whether the credential still works, what it can access, whether other copies exist, or whether the workload would pick up a replacement. Never use a live credential to practice this.",
-  status: "Draft for review. The steps are the map’s editorial interpretation of the cited sources. Primary sources were not re-opened for this draft: the review on 2026-12-12 could not reach the publishers’ sites. Source, technical, UX and owner review are pending.",
+  status: "Draft for review. The steps are the map’s editorial interpretation of the cited sources. On 2026-12-12 the cited NIST, OWASP and SPIFFE sources were re-opened and checked. The PCI DSS, SOC 2 and ISO/IEC 27001 texts were not: they are licensed or could not be reached. Technical, UX and owner review are pending.",
   editorialDate: "2026-12-11",
   reviewTrigger: "Review by June 11, 2027, or sooner if a cited source publishes a new version.",
   worksheetPath: "/worksheets/exposed-machine-credentials.csv",
@@ -143,7 +143,7 @@ export const exposedMachineCredentials: BuyerJourney = {
         "Detection, issuance, storage and workload health usually belong to different teams and different systems. The gap a scanner leaves is often a handoff between teams rather than a missing feature.",
       ],
       sources: [
-        { sourceId: "src-owasp-secrets-cheat-sheet", supports: "Secrets have a lifecycle (creation, rotation, revocation, expiry) that extends beyond finding an exposed value." },
+        { sourceId: "src-owasp-secrets-cheat-sheet", supports: "Secrets have a lifecycle (creation, distribution, rotation, revocation, expiration) that extends beyond finding an exposed value." },
         { sourceId: "src-owasp-nhi", supports: "Secret leakage is one of several machine-identity risks, alongside improper offboarding, overprivilege and long-lived secrets." },
       ],
       unknowns: [
@@ -185,7 +185,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       ],
       unknowns: [
         "Which frameworks are in scope for your organization. This guide cannot determine that.",
-        "Requirement-level wording (section and control numbers) was not checked against the publishers’ current text for this draft. Each card says so. Verify before relying on it.",
+        "Requirement wording for PCI DSS, SOC 2 and ISO/IEC 27001 was not checked against the current text, which is licensed or could not be reached. Those cards say so. Verify with your assessor before relying on them.",
       ],
       links: [{ label: "Compliance framework registry", href: "/standards/frameworks" }],
     },
@@ -198,7 +198,7 @@ export const exposedMachineCredentials: BuyerJourney = {
         "The CSF 2.0 Categories next to each objective show where it usually sits in a control library. They are editorial links.",
       ],
       sources: [
-        { sourceId: "src-fw-nist-csf-2", supports: "CSF 2.0 Categories such as PR.AA (identity management, authentication and access control), DE.CM (continuous monitoring), RS.MI (incident mitigation) and RC.RP (recovery plan execution)." },
+        { sourceId: "src-fw-nist-csf-2", supports: "CSF 2.0 Categories such as PR.AA (identity management, authentication and access control), DE.CM (continuous monitoring), RS.MI (incident mitigation) and RC.RP (incident recovery plan execution)." },
         { sourceId: "src-owasp-secrets-cheat-sheet", supports: "Lifecycle practices including rotation and revocation of secrets." },
       ],
       unknowns: ["Whether your current control library already states these objectives, and who owns each one."],
@@ -214,8 +214,8 @@ export const exposedMachineCredentials: BuyerJourney = {
         "Where a workload can use short-lived, federated identity instead of a stored secret, there is no long-lived value to leak. This is a design change, not an incident step.",
       ],
       sources: [
-        { sourceId: "src-owasp-secrets-cheat-sheet", supports: "Guidance on storing, delivering, rotating and revoking secrets." },
-        { sourceId: "src-wim-spiffe-overview", supports: "SPIFFE defines short-lived cryptographic identity documents for software, an alternative to static shared secrets." },
+        { sourceId: "src-owasp-secrets-cheat-sheet", supports: "Guidance on storing, delivering, rotating and revoking secrets. A time limit set in a secrets manager expires only the vault’s lease unless the target service enforces it or the manager revokes the credential." },
+        { sourceId: "src-wim-spiffe-overview", supports: "SPIFFE defines short-lived cryptographic identity documents (SVIDs) that workloads can use to authenticate instead of a password or API key." },
       ],
       unknowns: [
         "Whether you have an inventory that links each credential to its issuer and its consumers.",
@@ -232,7 +232,7 @@ export const exposedMachineCredentials: BuyerJourney = {
         "Budget for the gap may sit with AppSec, identity, platform or a machine-identity program. Ask; it is often undecided.",
       ],
       sources: [
-        { sourceId: "src-nist-sp800-61r3", supports: "The recommendations are organized by the CSF 2.0 Functions, from governance through recovery, rather than by the incident team’s steps alone." },
+        { sourceId: "src-nist-sp800-61r3", supports: "Incident response depends on many internal and external parties, not only the incident response team. Roles differ between organizations and between incidents." },
       ],
       unknowns: [
         "The role split above is the map’s editorial model, not a quotation from the source. Your organization may divide these duties differently.",
@@ -263,7 +263,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       ],
       sources: [
         { sourceId: "src-owasp-secrets-cheat-sheet", supports: "Rotation and revocation are distinct lifecycle activities." },
-        { sourceId: "src-nist-sp800-61r3", supports: "Response and recovery are part of one risk-management cycle that also feeds improvement." },
+        { sourceId: "src-nist-sp800-61r3", supports: "Detect, Respond and Recover are the incident response itself. Lessons learned from every activity feed continuous improvement." },
       ],
       unknowns: [
         "Whether your issuers record revocation in a way you can export as evidence.",
@@ -314,18 +314,18 @@ export const exposedMachineCredentials: BuyerJourney = {
     {
       frameworkId: "nist-csf-2",
       appliesIf: "Your organization uses CSF 2.0 as its control vocabulary or reports to leadership against it. It is voluntary.",
-      relevance: "PR.AA covers managing identities and credentials for users and services. DE.CM, RS.MI and RC.RP cover monitoring, containment and recovery.",
+      relevance: "PR.AA-01 says identities and credentials for authorized users, services and hardware are managed. DE.CM, RS.MI and RC.RP cover continuous monitoring, incident mitigation and incident recovery plan execution.",
       csfCategoryIds: ["PR.AA", "DE.CM", "RS.MI", "RC.RP"],
       caution: "Outcome-based, not a checklist. Using it does not certify anything.",
-      requirementTextVerified: false,
+      requirementTextVerified: true,
     },
     {
       frameworkId: "owasp-nhi-top-10",
       appliesIf: "You want a machine-identity risk list to structure your review. It is voluntary guidance.",
-      relevance: "Names secret leakage, improper offboarding, overprivileged and long-lived secrets among ten machine-identity risks.",
+      relevance: "Names secret leakage, improper offboarding, overprivileged machine identities and long-lived secrets among ten machine-identity risks.",
       csfCategoryIds: ["PR.AA", "ID.AM"],
       caution: "A risk awareness list, not a control standard or audit criterion.",
-      requirementTextVerified: false,
+      requirementTextVerified: true,
     },
     {
       frameworkId: "pci-dss",
@@ -354,10 +354,10 @@ export const exposedMachineCredentials: BuyerJourney = {
     {
       frameworkId: "nist-800-53",
       appliesIf: "You operate federal systems or a program built on SP 800-53 baselines, such as FedRAMP.",
-      relevance: "Authenticator management (IA-5) and account management (AC-2) apply to machine credentials, alongside incident response controls.",
+      relevance: "IA-5 (Authenticator Management) covers authenticators issued to services and devices, and procedures for compromised and revoked authenticators. AC-2 (Account Management) lists service accounts among account types. Incident response controls also apply.",
       csfCategoryIds: ["PR.AA", "RS.MA"],
-      caution: "Applicable controls depend on your baseline and tailoring.",
-      requirementTextVerified: false,
+      caution: "Checked against Rev. 5.2.0. Applicable controls depend on your baseline and tailoring.",
+      requirementTextVerified: true,
     },
   ],
   controls: [

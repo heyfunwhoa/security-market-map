@@ -148,7 +148,10 @@ describe("worksheet export", () => {
     for (const item of journey.frameworks) expect(typeof item.requirementTextVerified, item.frameworkId).toBe("boolean");
     const page = readFileSync(join(ROOT, "app", "use-cases", "[slug]", "decide", "page.tsx"), "utf8");
     expect(page).toContain("Requirement wording not yet verified against the current text.");
-    expect(journey.status).toMatch(/not re-opened/);
+    const verified = Object.fromEntries(journey.frameworks.map((item) => [item.frameworkId, item.requirementTextVerified]));
+    // Licensed or unreachable texts stay open until someone checks them against the current text.
+    expect(verified).toMatchObject({ "pci-dss": false, "soc-2": false, "iso-27001": false });
+    expect(journey.status).toMatch(/PCI DSS, SOC 2 and ISO\/IEC 27001 texts were not/);
   });
 
   it("keeps the worksheet local: no network, storage or form submission", () => {
