@@ -48,14 +48,14 @@ export const ciamB2bProducts: Product[] = [
     positioning: "Enterprise SSO and SCIM for B2B apps. Each customer organization's IT admin configures connections in an admin portal, shared as a link or embedded in the app.",
     deployment: ["saas"],
     availabilityNote: "Plan requirements for the admin portal were not checked.",
-    officialUrl: "https://docs.scalekit.com/guides/admin-portal/",
+    officialUrl: "https://docs.scalekit.com/authenticate/sso/admin-portal/",
   }),
   product({
     id: "fusionauth-platform", slug: "fusionauth-platform", vendorId: "fusionauth", name: "FusionAuth",
     positioning: "Customer identity with tenant-scoped identity providers. Its Tenant Manager app lets a customer's admins manage users and SSO for their own tenant only.",
     deployment: ["saas", "self_hosted"],
     availabilityNote: "Tenant Manager needs an Enterprise plan; its SSO view arrived in version 1.65.0. Hosting options were not checked on a loaded page.",
-    officialUrl: "https://fusionauth.io/docs/lifecycle/manage-users/tenant-manager",
+    officialUrl: "https://fusionauth.io/docs/users/tenant-manager",
   }),
   product({
     id: "zitadel-platform", slug: "zitadel-platform", vendorId: "zitadel", name: "ZITADEL",

@@ -32,7 +32,7 @@ Improve defensible security outcomes within budget and governance; set risk appe
 - Budget growth has slowed while scope keeps growing — sourced ([IANS Research](https://www.iansresearch.com/resources/press-releases/detail/ians-research-and-artico-search-release-security-budget-benchmark-report))
 - Credential abuse and edge-device exploitation keep leading breach entry points — sourced ([Verizon](https://www.verizongov.com/resources/reports/2025-dbir-executive-summary.pdf))
 - Personal liability and disclosure exposure after a material incident — sourced ([Splunk](https://www.splunk.com/en_us/form/ciso-report.html); [Proofpoint](https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-2025-voice-ciso-report))
-- Scope keeps growing faster than team and budget; about half say it is no longer manageable — sourced ([IANS Research](https://www.iansresearch.com/resources/press-releases/detail/2026-report-finds-executive-level-ciso-titles-more-prevalent-than-ever); [Socket](https://socket.dev/blog/survey-finds-over-half-of-cisos-manage-10-security-areas))
+- Scope keeps growing faster than team and budget; about half say it is no longer manageable — sourced ([IANS Research](https://www.ians.com/press/2026-report-finds-executive-level-ciso-titles-more-prevalent-than-ever); [Socket](https://socket.dev/blog/survey-finds-over-half-of-cisos-manage-10-security-areas))
 - Must prove business impact and ROI to get spend approved — practitioner published ([Socket](https://socket.dev/blog/survey-finds-over-half-of-cisos-manage-10-security-areas))
 
 ## Objections
@@ -57,9 +57,9 @@ Improve defensible security outcomes within budget and governance; set risk appe
 
 - A live credential is found in a public repo, ticket, or chat. — sourced ([NDSS Symposium (Meli, McNiece, Reaves; NC State University)](https://www.ndss-symposium.org/wp-content/uploads/2019/02/ndss2019_04B-3_Meli_paper.pdf))
 - A breach or near-miss starts with stolen or abused credentials. — sourced ([Verizon](https://www.verizongov.com/resources/reports/2025-dbir-executive-summary.pdf))
-- The company becomes subject to SEC cybersecurity disclosure rules or files its first annual disclosure. — sourced ([K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
+- The company becomes subject to SEC cybersecurity disclosure rules or files its first annual disclosure. — sourced ([K&L Gates](https://www.klgates.com/thought-leadership/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
 - A New York-regulated financial firm prepares its annual NYDFS Part 500 certification. — sourced ([Mondaq](https://www.mondaq.com/unitedstates/security/1396442/ydfs-finalizes-amendments-to-cybersecurity-regulations))
-- An EU financial entity works through DORA ICT risk-management requirements. — sourced ([Hannes Snellman](https://digitalhorizon.hannessnellman.com/?p=5896))
+- An EU financial entity works through DORA ICT risk-management requirements. — sourced ([Hannes Snellman](https://digitalhorizon.hannessnellman.com/cybersecurity-strategy/digital-operational-resilience-act-dora/chapter-ii-ict-risk-management-art-5-16/))
 - An audit flags access reviews, privileged access, or evidence gaps. — hypothesis
 - Account takeover or sign-up fraud against customers rises sharply. — hypothesis
 - A new CISO or head of security joins. — hypothesis

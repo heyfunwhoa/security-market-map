@@ -35,7 +35,7 @@ Controls for models, AI apps, agents, and AI data paths, including approved acti
 
 ## Pains
 
-- The AI risk taxonomy changes every year — sourced ([OWASP GenAI Security Project](https://genai.owasp.org/announcement/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/))
+- The AI risk taxonomy changes every year — sourced ([OWASP GenAI Security Project](https://genai.owasp.org/2026/09/01/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/))
 - Agents use credentials nobody inventoried — hypothesis
 
 ## Objections

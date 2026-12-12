@@ -40,7 +40,7 @@ One coherent identity story across workforce, privilege, cloud entitlements, and
 
 - Stolen and abused credentials remain a leading way in — sourced ([Verizon](https://www.verizongov.com/resources/reports/2025-dbir-executive-summary.pdf))
 - Third-party access widens exposure beyond the identity team's view — sourced ([Verizon](https://www.verizongov.com/resources/reports/2025-dbir-executive-summary.pdf))
-- Service accounts and keys stay active after the service or owner they served is gone — sourced ([OWASP](https://owasp.org/www-project-non-human-identities-top-10/2025/top-10-2025/))
+- Service accounts and keys stay active after the service or owner they served is gone — sourced ([OWASP](https://owasp.github.io/www-project-non-human-identities-top-10/2025/top-10-2025/))
 
 ## Objections
 

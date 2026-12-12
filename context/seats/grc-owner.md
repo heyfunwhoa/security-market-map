@@ -53,7 +53,7 @@ Own evidence and outside questions — audits, third parties, customer trust que
 ## Buying triggers
 
 - A New York-regulated financial firm prepares its annual NYDFS Part 500 certification. — sourced ([Mondaq](https://www.mondaq.com/unitedstates/security/1396442/ydfs-finalizes-amendments-to-cybersecurity-regulations))
-- An EU financial entity works through DORA ICT risk-management requirements. — sourced ([Hannes Snellman](https://digitalhorizon.hannessnellman.com/?p=5896))
+- An EU financial entity works through DORA ICT risk-management requirements. — sourced ([Hannes Snellman](https://digitalhorizon.hannessnellman.com/cybersecurity-strategy/digital-operational-resilience-act-dora/chapter-ii-ict-risk-management-art-5-16/))
 - An audit flags access reviews, privileged access, or evidence gaps. — hypothesis
 - The company needs its first SOC 2 or ISO 27001 to close enterprise deals. — hypothesis
 - Security questionnaires start blocking or slowing enterprise deals. — sourced ([Vanta](https://vanta.com/resources/security-communication-report))

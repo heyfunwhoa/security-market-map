@@ -27,7 +27,7 @@ export const verificationSources: Source[] = [
     excerpt: "Torq announced it acquired Jit.io for an undisclosed price. Founded in 2021, Jit bundled SAST, SCA, IaC, secrets, container scanning and SBOM generation for developers, then reoriented around an AI Context Graph that Torq plans to fold into its AI SOC Platform. Cites PitchBook for $46.7M raised." }), retrievedAt: "2026-12-09" },
   vm("src-vf-airlock-agentic", "Airlock Digital", "Agentic AI usage control", "https://www.airlockdigital.com/agentic-ai-usage-control",
     "Agentic Control uses the Airlock Enforcement Agent to evaluate an AI agent's proposed commands before execution and steer the agent with the policy decision."),
-  pr("src-vf-airlock-launch", "Airlock Digital", "Airlock Digital launches Agentic Control", "https://www.airlockdigital.com/press-release-airlock-digital-launches-agentic-control", null,
+  pr("src-vf-airlock-launch", "Airlock Digital", "Airlock Digital launches Agentic Control", "https://www.airlockdigital.com/press-releases/airlock-digital-launches-agentic-control", null,
     "Launch release; available to customers with v7.1 for Codex and Claude; previewed at Black Hat USA 2026."),
   vm("src-vf-a16y-about", "Autonomous Security", "About", "https://a16y.ai/about", "New York company that began as MCPTotal in early 2025."),
   vm("src-vf-a16y-rename", "Autonomous Security", "From MCPTotal to Autonomous Security", "https://a16y.ai/blog/from-mcptotal-to-autonomous-security-a-name-for-the-ai-era",

@@ -230,7 +230,7 @@ export const agentStartupSources: Source[] = [
   src({
     id: "src-as-newcore-globes",
     title: "Globes — Israeli workforce identity co NewCore raises $66m",
-    url: "https://en.globes.co.il/en/article-1001545972",
+    url: "https://en.globes.co.il/en/article-israeli-workforce-identity-co-newcore-raises-66m-1001545972",
     publisher: "Globes",
     sourceType: "news",
     publishedAt: "2026-06-15",

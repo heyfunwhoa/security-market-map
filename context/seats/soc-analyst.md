@@ -29,7 +29,7 @@ Tier-1 triage: decide whether an alert is justified and when to escalate.
 
 ## Pains
 
-- Alert fatigue from noisy, low-context alerts — practitioner published ([Stamus Networks](https://www.stamus-networks.com/blog/what-the-2025-sans-detection-response-survey-reveals-false-positives-alert-fatigue-are-worsening))
+- Alert fatigue from noisy, low-context alerts — practitioner published ([Stamus Networks](https://go.stamus-networks.com/blog/what-the-2025-sans-detection-response-survey-reveals-false-positives-alert-fatigue-are-worsening))
 - Burnout and limited career path — sourced ([SANS Institute](https://www.elastic.co/pdf/sans-soc-survey-2025.pdf))
 
 ## Objections
