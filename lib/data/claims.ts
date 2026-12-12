@@ -3321,7 +3321,7 @@ export const claims: Claim[] = [
   effectiveTo: null,
   confidence: "medium",
   verificationStatus: "vendor_published",
-  lastCheckedAt: "2026-10-26",
+  lastCheckedAt: "2026-12-12",
   conflictsWith: [],
   notes:
     "Next-gen antivirus is a separate bullet about protecting endpoints. That prevention sentence is not this detection cell. Identity Protection and Next-Gen SIEM are module names, not cells. Falcon Complete names a managed detection service and is not this cell. Prices, analyst leader lines, and quotations were not adopted.",

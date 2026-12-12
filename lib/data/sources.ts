@@ -2023,7 +2023,7 @@ export const sources: Source[] = [
     publisher: "CrowdStrike",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Falcon endpoint detection and response detects and prioritizes malicious activity. Next-gen antivirus is a separate protection bullet. Identity Protection is a module name.",
