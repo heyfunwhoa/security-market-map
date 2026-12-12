@@ -3189,7 +3189,7 @@ export const claims: Claim[] = [
   effectiveTo: null,
   confidence: "medium",
   verificationStatus: "vendor_published",
-  lastCheckedAt: "2026-10-26",
+  lastCheckedAt: "2026-12-12",
   conflictsWith: [],
   notes:
     "The word every on that page is not a coverage test. Timing claims, industry-first language, and volume figures were not adopted. The page does not describe a missing-patch test.",

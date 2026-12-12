@@ -1946,7 +1946,7 @@ export const sources: Source[] = [
     publisher: "Qualys",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt: "Qualys InstaScan matches disclosed CVEs against a live inventory. The homepage does not describe a missing-patch test.",
   },
