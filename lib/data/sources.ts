@@ -675,7 +675,7 @@ export const sources: Source[] = [
   "publisher": "Cyera",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-21",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
   "excerpt": "Cyera markets DSPM for data discovery, classification and data-risk visibility."
 },
@@ -759,7 +759,7 @@ export const sources: Source[] = [
   "publisher": "Tenable",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-22",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
   "excerpt": "Tenable markets integrated DSPM within Tenable One Cloud Exposure."
 },
@@ -1501,7 +1501,7 @@ export const sources: Source[] = [
     author: "Cyera",
     sourceType: "press_release",
     publishedAt: "2026-09-03",
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Cyera says the acquisition closed on 3 Sep 2026, states a value of $1 billion, and says Oasis will operate as Cyera Identity. The figure and the product name are the company's statement, not a reviewed workflow.",
@@ -1514,7 +1514,7 @@ export const sources: Source[] = [
     publisher: "Cyera",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Cyera Identity page describes non-human identity inventory, owners, lifecycle through existing vaults, and secret finding in code, collaboration tools, and tickets. It says the product does not replace the vault.",
@@ -1528,7 +1528,7 @@ export const sources: Source[] = [
     author: "Edith Mendez and Guy Gertner",
     sourceType: "vendor_marketing",
     publishedAt: "2026-09-30",
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "A 30 Sep 2026 Cyera post says existing Oasis customers continue on the Oasis platform with no deployment change, and that integration into Cyera's platform was still underway.",
@@ -1933,7 +1933,7 @@ export const sources: Source[] = [
     publisher: "Tenable",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Tenable's vulnerability management sentence is continuous asset discovery and risk-based prioritization. Cloud exposure names misconfigurations, entitlements, and vulnerabilities together.",

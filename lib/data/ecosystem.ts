@@ -3100,7 +3100,7 @@ export const ecosystemVendors: Vendor[] = [
     formerNames: [],
     website: "https://www.tenable.com/",
     positioning:
-      "IT vulnerability management vendor. Some products reach cloud and web apps. Do not treat the company name as SCA, CSPM, and VM at once. Tenable markets integrated DSPM within Tenable One Cloud Exposure. Vendor-reported DSPM scope reviewed 2026-10-13. On 26 Oct 2026 the homepage describes vulnerability management as asset discovery and exploit prioritization, and does not say missing patches. The cloud exposure sentence names misconfigurations, entitlements, and vulnerabilities together.",
+      "IT vulnerability management vendor. Some products reach cloud and web apps. Do not treat the company name as SCA, CSPM, and VM at once. Tenable markets integrated DSPM within Tenable One Cloud Exposure. Vendor-reported DSPM scope reviewed 2026-12-12. On 12 Dec 2026 the homepage describes vulnerability management as asset discovery and exploit prioritization, and that description does not say missing patches; the homepage menu separately lists a Tenable Patch Management product. The cloud exposure sentence names misconfigurations, entitlements, and vulnerabilities together.",
     primaryCategoryIds: ["it-vulnerability-management"],
     adjacentCategoryIds: ["cspm", "dast", "cloud-vulnerability", "dspm"],
     identityScopes: ["not_an_identity_control"],
@@ -3224,7 +3224,7 @@ export const ecosystemVendors: Vendor[] = [
     name: "Cyera",
     formerNames: [],
     website: "https://www.cyera.com/",
-    positioning: "Data security posture vendor. Company pages say Cyera completed the Oasis acquisition on 3 Sep 2026 and that the Oasis platform will operate as Cyera Identity. A 30 Sep 2026 post says existing Oasis customers stay on the Oasis platform while integration continues. Cyera Identity is a separate product. No joint data-and-identity enforcement claim is checked. Cyera markets DSPM for data discovery, classification and data-risk visibility. Vendor-reported DSPM scope reviewed 2026-10-13.",
+    positioning: "Data security posture vendor. Company pages say Cyera completed the Oasis acquisition on 3 Sep 2026 and that the Oasis platform will operate as Cyera Identity. A 30 Sep 2026 post says existing Oasis customers stay on the Oasis platform while integration continues. Cyera Identity is a separate product. No joint data-and-identity enforcement claim is checked. Cyera markets DSPM for data discovery, classification and data-risk visibility. Vendor-reported DSPM scope reviewed 2026-12-12.",
     primaryCategoryIds: ["dspm"],
     adjacentCategoryIds: ["ciem", "privacy-governance", "nhi", "agentic-runtime", "ai-data-security", "data-access-governance"],
     identityScopes: ["not_an_identity_control"],
