@@ -101,6 +101,31 @@ type SeedSource = { id: string; publisher: string; url: string };
 export const vocabulary = vocabularySeed as Vocabulary;
 export const allPatternEntries = patternsSeed as IncidentPatternEntry[];
 
+/**
+ * Method patterns ("how the attacker worked", such as an attacker using an AI agent) per incident,
+ * from shareable entries only: reviewed by the owner and verified against the source. Feeds the
+ * public incident filter, which stays hidden until at least one entry is shareable.
+ */
+export function shareableMethodsByIncident(
+  entries: readonly IncidentPatternEntry[] = allPatternEntries,
+  vocab: Vocabulary = vocabulary,
+): Map<string, string[]> {
+  const methodIds = new Set(vocab.patterns.filter((p) => p.axis === "method").map((p) => p.id));
+  const byIncident = new Map<string, string[]>();
+  for (const entry of entries) {
+    if (!isShareable(entry)) continue;
+    const methods = entry.patternIds.filter((id) => methodIds.has(id));
+    if (!methods.length) continue;
+    byIncident.set(entry.incidentId, [...new Set([...(byIncident.get(entry.incidentId) ?? []), ...methods])]);
+  }
+  return byIncident;
+}
+
+/** Plain label for a pattern ID. */
+export function patternLabel(id: string, vocab: Vocabulary = vocabulary): string {
+  return vocab.patterns.find((p) => p.id === id)?.label ?? id.replaceAll("_", " ");
+}
+
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const VERIFICATION_STATUSES: readonly Verification["status"][] = [
   "unverified",

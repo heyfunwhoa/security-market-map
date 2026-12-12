@@ -13,7 +13,9 @@ import {
   entryProblems,
   incidentMap,
   isShareable,
+  patternLabel,
   renderThemesDoc,
+  shareableMethodsByIncident,
   sourceMap,
   vocabulary,
 } from "@/lib/incident-patterns";
@@ -260,5 +262,32 @@ describe("pattern themes", () => {
     const rendered = `${JSON.stringify(buildPatternExport(), null, 2)}\n`;
     if (process.env.UPDATE_PATTERN_THEMES) writeFileSync(EXPORT, rendered);
     expect(readFileSync(EXPORT, "utf8")).toBe(rendered);
+  });
+});
+
+describe("shareableMethodsByIncident (incident page filter)", () => {
+  const base = allPatternEntries.find((e) => e.patternIds.includes("ai_agent_attacker"))!;
+
+  it("leaves proposed or unverified entries out of the public filter", () => {
+    expect(shareableMethodsByIncident([{ ...base, status: "proposed" }]).size).toBe(0);
+    expect(
+      shareableMethodsByIncident([
+        { ...base, status: "reviewed", reviewedBy: "Kristen Aing", reviewedOn: "2026-12-12", verification: { ...base.verification, status: "unverified" } },
+      ]).size,
+    ).toBe(0);
+  });
+
+  it("keeps only method-axis patterns from reviewed, verified entries", () => {
+    const reviewed = { ...base, status: "reviewed" as const, reviewedBy: "Kristen Aing", reviewedOn: "2026-12-12" };
+    const methods = shareableMethodsByIncident([reviewed]).get(base.incidentId)!;
+    expect(methods).toContain("ai_agent_attacker");
+    const methodIds = new Set(vocabulary.patterns.filter((p) => p.axis === "method").map((p) => p.id));
+    for (const id of methods) expect(methodIds.has(id)).toBe(true);
+  });
+
+  it("matches today's data: only shareable entries count", () => {
+    const shareable = allPatternEntries.filter((e) => isShareable(e)).map((e) => e.incidentId);
+    for (const id of shareableMethodsByIncident().keys()) expect(shareable).toContain(id);
+    expect(patternLabel("ai_agent_attacker")).toBe("An attacker used an AI agent");
   });
 });

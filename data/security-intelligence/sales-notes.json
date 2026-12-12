@@ -1890,5 +1890,218 @@
     "draftedBy": "agent-draft",
     "reviewedBy": null,
     "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:doordash-ai-tools-user-data-2026",
+    "status": "draft",
+    "headline": "Attackers using automated AI tools reached DoorDash user contact details.",
+    "discoveryQuestion": "If automated tools probed your customer-facing systems today, how fast would you see it?",
+    "avoid": "Don't say how they got in or how many users. DoorDash hasn't said.",
+    "sellerCaveat": "DoorDash names no vulnerability and no user count.",
+    "roleNotes": [
+      {
+        "roleId": "appsec",
+        "note": "DoorDash patched the affected systems but hasn't described the flaw."
+      },
+      {
+        "roleId": "ciso",
+        "note": "DoorDash says it's expanding its own use of AI to find and fix vulnerabilities."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:doordash-nov-2026-security-incident"
+    ],
+    "draftedOn": "2026-12-12",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:m365-device-code-phishing-rogue-devices-2026",
+    "status": "draft",
+    "headline": "A phished sign-in code let attackers register their own device at 305 organizations using Microsoft 365.",
+    "discoveryQuestion": "Who can register a device in your Entra ID, and is device code sign-in blocked?",
+    "avoid": "Don't say MFA failed. The user approved the code.",
+    "sellerCaveat": "A password reset doesn't remove access; the rogue device has to be deleted.",
+    "roleNotes": [
+      {
+        "roleId": "cloud-sec",
+        "note": "The rogue device's token can pass Conditional Access rules that require a registered device."
+      },
+      {
+        "roleId": "ciso",
+        "note": "Huntress counted 468 rogue devices across 305 organizations in November."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:huntress-device-code-phishing-m365-2026"
+    ],
+    "draftedOn": "2026-12-12",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:lifestance-vendor-data-access-2026",
+    "status": "draft",
+    "headline": "A vendor's incident exposed LifeStance data held on the vendor's own systems.",
+    "discoveryQuestion": "Which vendors hold copies of your customer data, and would you hear first if one were breached?",
+    "avoid": "Don't name the vendor or a record count. LifeStance's release gives neither.",
+    "sellerCaveat": "LifeStance says its own operations weren't affected.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "Data you share with a vendor is your exposure even when your systems are fine."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:lifestance-cybersecurity-incident-statement-2026"
+    ],
+    "draftedOn": "2026-12-12",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:softwareok-tampered-installers-2026",
+    "status": "draft",
+    "headline": "Official installers for two SoftwareOK tools quietly added a remote access trojan.",
+    "discoveryQuestion": "Do you check desktop tools from small vendors before they hit your update shares?",
+    "avoid": "Don't say SoftwareOK confirmed it or that data was stolen. Microsoft says neither.",
+    "sellerCaveat": "How the vendor's channel was altered isn't published.",
+    "roleNotes": [
+      {
+        "roleId": "platform",
+        "note": "Reinstalling the tool doesn't remove the trojan or its scheduled task."
+      },
+      {
+        "roleId": "ciso",
+        "note": "The real app still ran, so users had no reason to notice."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:microsoft-softwareok-attack-chain-2026"
+    ],
+    "draftedOn": "2026-12-12",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:cyberstrikeai-isp-linux-intrusion-2026",
+    "status": "draft",
+    "headline": "An AI-assisted attacker took database credentials from an app's config and reached other servers in minutes.",
+    "discoveryQuestion": "What credentials sit in your app config files, and what could they reach?",
+    "avoid": "Don't call it a fully autonomous attack. Microsoft says the evidence doesn't show that.",
+    "sellerCaveat": "Microsoft doesn't name the entry flaw in the PHP app.",
+    "roleNotes": [
+      {
+        "roleId": "appsec",
+        "note": "Database credentials came from app config and were reused to reach another host."
+      },
+      {
+        "roleId": "platform",
+        "note": "Shells were on three more servers within 13 minutes."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:microsoft-cyberstrikeai-linux-intrusion-2026"
+    ],
+    "draftedOn": "2026-12-12",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:ai-agents-payment-processor-card-theft-2026",
+    "status": "draft",
+    "headline": "An attacker's AI agents tested 26 payment and affiliate providers for about $3 each, using leaked keys and web flaws.",
+    "discoveryQuestion": "Are any of your API or merchant keys sitting in a public repo or SDK sample?",
+    "avoid": "Don't say the cards were live. SOCRadar didn't check them.",
+    "sellerCaveat": "SOCRadar has medium confidence, based only on the attacker's server.",
+    "roleNotes": [
+      {
+        "roleId": "appsec",
+        "note": "Leaked merchant keys in public repos and samples were one way in."
+      },
+      {
+        "roleId": "ciso",
+        "note": "Cheap automated testing means smaller companies get probed too."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:socradar-ai-agents-payment-processors-2026"
+    ],
+    "draftedOn": "2026-12-12",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:trojanpony-fake-agent-skills-2026",
+    "status": "draft",
+    "headline": "Fake coding-agent skills installed a stealer, then a stolen GitHub token spread it to 20 more repos.",
+    "discoveryQuestion": "Who checks the agent skills and plugins your developers install?",
+    "avoid": "Don't say CI secrets were taken. AIR says the attacker tried but doesn't confirm it.",
+    "sellerCaveat": "AIR notes several public scanners passed the bad skill.",
+    "roleNotes": [
+      {
+        "roleId": "appsec",
+        "note": "Skills worked like the originals, so only their contents gave them away."
+      },
+      {
+        "roleId": "platform",
+        "note": "A workflow was added to send CI secrets to Telegram."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:air-trojanpony-2026"
+    ],
+    "draftedOn": "2026-12-12",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:openrouter-inference-provider-prompt-leaks-2026",
+    "status": "draft",
+    "headline": "OpenRouter dropped three AI inference providers after researchers reported compromised data or broken data policies.",
+    "discoveryQuestion": "Do you know which providers actually process your AI prompts, and how would you check?",
+    "avoid": "Don't say OpenRouter was breached or name the three. It says it wasn't and doesn't name them.",
+    "sellerCaveat": "Details came from researchers' canary tests, not a breach report.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "A zero data retention label is a promise; OpenRouter now tests for it."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:openrouter-inference-provider-data-incidents-2026"
+    ],
+    "draftedOn": "2026-12-12",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
+  },
+  {
+    "incidentId": "incident:cleverbridge-payment-card-data-2026",
+    "status": "draft",
+    "headline": "A third party copied personal and some card data from Cleverbridge's e-commerce platform.",
+    "discoveryQuestion": "Who runs checkout for you, and what customer data do they keep?",
+    "avoid": "Don't say how they got in. Cleverbridge hasn't said.",
+    "sellerCaveat": "Cleverbridge calls the card data a small amount; CVVs only in a minority of cases.",
+    "roleNotes": [
+      {
+        "roleId": "ciso",
+        "note": "Individual buyers are being notified, not only the businesses that use Cleverbridge."
+      }
+    ],
+    "basedOnSourceIds": [
+      "source:cleverbridge-incident-update-2026"
+    ],
+    "draftedOn": "2026-12-12",
+    "draftedBy": "agent-draft",
+    "reviewedBy": null,
+    "reviewedOn": null
   }
 ]

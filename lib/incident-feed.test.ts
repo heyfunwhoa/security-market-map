@@ -412,3 +412,15 @@ describe("incident briefs", () => {
     }
   });
 });
+
+describe("method filter", () => {
+  it("filters by how the attacker worked and round-trips through the URL", () => {
+    const [a, b] = incidentFeed;
+    const feed = [{ ...a, methods: ["ai_agent_attacker"] }, { ...b, methods: [] }];
+    const filters = readIncidentFilters(new URLSearchParams("method=ai_agent_attacker"), feed);
+    expect(filters.method).toBe("ai_agent_attacker");
+    expect(filterIncidents(feed, filters).map((i) => i.slug)).toEqual([a.slug]);
+    expect(incidentFilterUrl(filters)).toBe("/incidents?method=ai_agent_attacker");
+    expect(readIncidentFilters(new URLSearchParams("method=made_up"), feed).method).toBe("all");
+  });
+});
