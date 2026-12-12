@@ -93,7 +93,7 @@
   --ring: oklch(0.331 0.045 228.8);
   --chart-1: oklch(0.331 0.045 228.8);
   --chart-2: oklch(0.586 0.135 54.1);
-  --chart-3: oklch(0.532 0.094 161.7);
+  --chart-3: #286e50;
   --chart-4: oklch(0.606 0.116 82.2);
   --chart-5: oklch(0.606 0.019 67.5);
   --sidebar: oklch(0.980 0.009 84.6);
@@ -107,9 +107,9 @@
   --brand-harbor: oklch(0.331 0.045 228.8);
   --brand-copper: oklch(0.586 0.135 54.1);
   --brand-copper-text: oklch(0.510 0.120 52.8);
-  --brand-verified: oklch(0.532 0.094 161.7);
-  /* Text on light surfaces: darker than --brand-verified so small labels meet 4.5:1. */
-  --brand-verified-text: oklch(0.470 0.094 161.7);
+  /* Family status green (brand guide, Atlas family): 5.3:1 on the page, 5.0:1 on its soft fill. */
+  --brand-verified: #286e50;
+  --brand-verified-text: #286e50;
   --brand-bronze: oklch(0.526 0.072 57.7);
   --brand-signal: oklch(0.806 0.136 84.9);
   --brand-harbor-soft: oklch(0.921 0.014 226.6);
@@ -230,6 +230,17 @@
     font-family: var(--font-heading);
     font-weight: 500;
     letter-spacing: -0.02em;
+  }
+  /* Family icon rule (kristenaing.com brand guide, Icon vocabulary): Lucide at a 1.8 stroke. */
+  svg.lucide {
+    stroke-width: 1.8;
+  }
+  /* Links inside running text are underlined: no atlas accent reaches 3:1 against body text,
+     so color alone can't mark a link (WCAG 1.4.1). Utilities such as no-underline still win. */
+  :is(p, dd, blockquote) > a:not([data-slot="button"]) {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 }
 

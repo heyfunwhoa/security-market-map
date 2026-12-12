@@ -2,7 +2,7 @@
 
 **The security and engineering world, mapped with sources.**
 
-[Explore stack atlas](https://security-market-map.vercel.app/) · formerly the Security Market Map
+[Explore stack atlas](https://stack.kristenaing.com/) · formerly the Security Market Map
 
 I’m Kristen Aing. I’ve spent my career selling enterprise cybersecurity and building go-to-market systems. When two products sound alike, I want to know which part of the buyer’s problem each one solves. I built this map to connect security and engineering categories, buyer roles and products to the public sources behind their claims.
 
@@ -12,9 +12,9 @@ Disclosure: my enterprise sales work includes a secrets detection vendor. stack 
 
 | What do you want to know? | Where to start |
 | --- | --- |
-| What does this security category do, and who owns the problem? | [Browse domains](https://security-market-map.vercel.app/domains), then open a category to see its purpose, buyers and adjacent categories. |
-| Where does a product fit? | [Search the landscape](https://security-market-map.vercel.app/landscape) by product or company. Follow its profile to see its positioning and related categories. |
-| What evidence supports a buying decision? | [Compare products](https://security-market-map.vercel.app/compare) for one use case. Open the cited sources and note which questions are still marked **Unknown**. |
+| What does this security category do, and who owns the problem? | [Browse domains](https://stack.kristenaing.com/domains), then open a category to see its purpose, buyers and adjacent categories. |
+| Where does a product fit? | [Search the landscape](https://stack.kristenaing.com/landscape) by product or company. Follow its profile to see its positioning and related categories. |
+| What evidence supports a buying decision? | [Compare products](https://stack.kristenaing.com/compare) for one use case. Open the cited sources and note which questions are still marked **Unknown**. |
 
 ### A question I’d take into discovery
 
@@ -24,20 +24,20 @@ A scanner finding tells me where someone saw the credential. To understand the r
 
 ## How to read the evidence
 
-Identity and secrets have the deepest coverage. Across the wider map, a category or vendor profile can help you decide what to investigate even when capability evidence is sparse. The [live map](https://security-market-map.vercel.app/) displays current catalog counts. The [dated category audit](docs/market-research/category-audit-2026-11-06.md) records coverage and gaps at the time of review.
+Identity and secrets have the deepest coverage. Across the wider map, a category or vendor profile can help you decide what to investigate even when capability evidence is sparse. The [live map](https://stack.kristenaing.com/) displays current catalog counts. The [dated category audit](docs/market-research/category-audit-2026-11-06.md) records coverage and gaps at the time of review.
 
 - **Vendor-published** means the statement comes from the vendor. Open the source to see exactly what it promises and when it was reviewed.
 - **Conflicting** means sources disagree. Both accounts stay visible.
 - **Unknown** means the map has insufficient evidence to answer that question. Use it as a follow-up in an evaluation.
 
-The map is an independent educational project. Category membership describes where a product fits. Use the [methodology](https://security-market-map.vercel.app/methodology) and [source ledger](https://security-market-map.vercel.app/sources) to interpret individual claims.
+The map is an independent educational project. Category membership describes where a product fits. Use the [methodology](https://stack.kristenaing.com/methodology) and [source ledger](https://stack.kristenaing.com/sources) to interpret individual claims.
 
 ## Go deeper
 
 - **Learn a market.** The [industry and category guide](docs/market-research/industry-category-foundation.md) explains domains, workflows and category boundaries. The [security persona guide](docs/market-research/security-org-personas.md) explains who owns the work.
 - **Prepare a buyer conversation.** Explore the research on [security operations and managed providers](docs/market-research/secops-mssp-economics-2026-11-06.md), [email fraud response](docs/market-research/agentic-email-security-2026-11-05.md), or [secrets detection](docs/market-research/secrets-detection-sweep-2026-10-13.md). Each guide gives its sources and review status.
 - **Understand executive priorities.** The [CIO/CISO budget guide](docs/market-research/cio-ciso-budget-agenda.md) connects business outcomes to projects and funding, with [source notes](docs/market-research/cio-ciso-budget-sources.md), a [trend tracker](docs/market-research/cio-ciso-budget-tracker.csv) and [three worked decision briefs](docs/product/decision-briefs/README.md). It separates forecasts, survey results and hypotheses.
-- **Learn by following a scenario.** The [coding-agent walkthrough](https://security-market-map.vercel.app/attack-path) follows one credential from discovery to attempted data export, showing where different controls could intervene.
+- **Learn by following a scenario.** The [coding-agent walkthrough](https://stack.kristenaing.com/attack-path) follows one credential from discovery to attempted data export, showing where different controls could intervene.
 - **Contribute a correction.** Follow the [contribution guide](CONTRIBUTING.md) and [research playbook](docs/market-research/competitive-intelligence-playbook.md). Published records live in the [typed catalog](lib/data/). A person reviews proposed findings before adding them to the catalog.
 
 ## Run locally
