@@ -25,7 +25,7 @@ _None recorded._
 ## Pains
 
 - Sign-in friction costs conversion; passkeys succeed more often and sign in faster than traditional MFA — sourced ([FIDO Alliance](https://fidoalliance.org/passkey-index-2026/))
-- Data security concerns hold product teams back from getting more out of AI — sourced ([Atlassian](https://www.atlassian.com/blog/announcements/state-of-product-2026))
+- Data security concerns hold product teams back from getting more out of AI — sourced ([Atlassian](https://www.atlassian.com/blog/company-news/state-of-product-2026))
 - Enterprise deals stall when security requirements surface late — sourced ([Vanta](https://vanta.com/resources/security-communication-report))
 - Enterprise customers ask for SSO, SCIM and audit logs before they will buy — hypothesis
 - Shipping AI agents that act for users without a clear way to scope or revoke their access — hypothesis
