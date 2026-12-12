@@ -435,7 +435,7 @@ export const expandedSources: Source[] = [
     "publisher": "Forcepoint",
     "sourceType": "official_docs",
     "publishedAt": null,
-    "retrievedAt": "2026-11-22",
+    "retrievedAt": "2026-12-11",
     "volatility": "fast",
     "excerpt": "Forcepoint documents DSPM for sensitive-data discovery, classification and risk assessment."
   },

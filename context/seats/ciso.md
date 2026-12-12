@@ -29,7 +29,7 @@ Improve defensible security outcomes within budget and governance; set risk appe
 
 ## Pains
 
-- Budget growth has slowed while scope keeps growing — sourced ([IANS Research](https://www.iansresearch.com/resources/press-releases/detail/ians-research-and-artico-search-release-security-budget-benchmark-report))
+- Budget growth has slowed while scope keeps growing — sourced ([IANS Research](https://www.ians.com/press/ians-research-and-artico-search-release-security-budget-benchmark-report))
 - Credential abuse and edge-device exploitation keep leading breach entry points — sourced ([Verizon](https://www.verizongov.com/resources/reports/2025-dbir-executive-summary.pdf))
 - Personal liability and disclosure exposure after a material incident — sourced ([Splunk](https://www.splunk.com/en_us/form/ciso-report.html); [Proofpoint](https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-2025-voice-ciso-report))
 - Scope keeps growing faster than team and budget; about half say it is no longer manageable — sourced ([IANS Research](https://www.ians.com/press/2026-report-finds-executive-level-ciso-titles-more-prevalent-than-ever); [Socket](https://socket.dev/blog/survey-finds-over-half-of-cisos-manage-10-security-areas))

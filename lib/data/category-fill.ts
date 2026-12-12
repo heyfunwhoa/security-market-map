@@ -2104,7 +2104,7 @@ export const categoryFillSources: Source[] = [
     "publisher": "OPSWAT",
     "sourceType": "vendor_marketing",
     "publishedAt": null,
-    "retrievedAt": "2026-11-23",
+    "retrievedAt": "2026-12-11",
     "volatility": "moderate",
     "excerpt": "OPSWAT says Deep CDR disarms and regenerates each file so only sanitized, usable content reaches the user, and lists 200+ supported file types."
   },
@@ -2188,7 +2188,7 @@ export const categoryFillSources: Source[] = [
     "publisher": "Tenzir",
     "sourceType": "official_docs",
     "publishedAt": null,
-    "retrievedAt": "2026-11-09",
+    "retrievedAt": "2026-12-11",
     "volatility": "fast",
     "excerpt": "Tenzir documents its product as the data pipeline engine for security teams, with pipelines that collect, parse, shape, map to OCSF, enrich, detect, store, search and route telemetry."
   },

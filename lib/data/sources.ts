@@ -183,9 +183,9 @@ export const sources: Source[] = [
     publisher: "Descope",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-12-03",
+    retrievedAt: "2026-12-11",
     volatility: "fast",
-    excerpt: "Free $0, Pro $249 and Growth $799 per month; Enterprise by quote. Included: 7,500 / 10,000 / 25,000 MAUs, 10 / 35 / 100 tenants and up to 3 / 5 / 10 SSO connections. The comparison table marks SCIM included in every tier; the plan cards list it only under Growth.",
+    excerpt: "Free ($0), Pro ($249) and Growth ($799) per month; Enterprise by quote. Included: 7,500 / 10,000 / 25,000 MAUs, 10 / 35 / 100 tenants and up to 3 / 5 / 10 SSO connections. The comparison table marks SCIM included in every tier; the plan cards list it only under Growth.",
   },
   {
     id: "src-descope-aih-3",
