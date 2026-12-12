@@ -749,7 +749,7 @@ export const claims: Claim[] = [
 },
 {
   "id": "claim-dspm-expansion-bigid-20261013",
-  "statement": "BigID markets DSPM alongside data discovery, classification and AI data security.",
+  "statement": "BigID markets DSPM and AI security posture management (AI SPM), discovering and classifying sensitive data across cloud, SaaS and on-prem, with posture checks that also cover the AI models and agents reaching that data.",
   "subjectType": "vendor",
   "subjectId": "bigid",
   "capabilityId": null,
@@ -769,7 +769,7 @@ export const claims: Claim[] = [
 },
 {
   "id": "claim-dspm-expansion-varonis-20261013",
-  "statement": "Varonis markets DSPM with data discovery, access intelligence and automated risk remediation.",
+  "statement": "Varonis markets DSPM within its data security platform, with data discovery, permissions analysis and automated remediation.",
   "subjectType": "vendor",
   "subjectId": "varonis",
   "capabilityId": null,

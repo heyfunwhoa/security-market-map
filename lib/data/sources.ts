@@ -687,9 +687,9 @@ export const sources: Source[] = [
   "publisher": "BigID",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-21",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
-  "excerpt": "BigID markets DSPM alongside data discovery, classification and AI data security."
+  "excerpt": "BigID markets DSPM and AI security posture management (AI SPM), discovering and classifying sensitive data across cloud, SaaS and on-prem, with posture checks that also cover the AI models and agents reaching that data."
 },
 {
   "id": "src-dspm-expansion-varonis-20261013",
@@ -699,9 +699,9 @@ export const sources: Source[] = [
   "publisher": "Varonis",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-21",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
-  "excerpt": "Varonis markets DSPM with data discovery, access intelligence and automated risk remediation."
+  "excerpt": "Varonis markets DSPM within its data security platform, with data discovery, permissions analysis and automated remediation."
 },
 {
   "id": "src-dspm-expansion-sentra-20261013",
@@ -711,9 +711,9 @@ export const sources: Source[] = [
   "publisher": "Sentra",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-21",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
-  "excerpt": "Sentra markets a data security platform spanning DSPM and AI data readiness."
+  "excerpt": "Sentra markets its Agentic Data Security Platform for data discovery, data hygiene, identity and access, Shadow AI DLP, automated remediation and continuous compliance; the page's call to action reads \"Get Agentic DSPM\"."
 },
 {
   "id": "src-dspm-expansion-securiti-20261013",
