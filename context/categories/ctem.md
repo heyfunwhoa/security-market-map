@@ -3,7 +3,7 @@ id: "ctem"
 type: "category"
 name: "Continuous threat exposure management"
 layer: "adjacent"
-vendors: 14
+vendors: 16
 ---
 
 # Continuous threat exposure management
@@ -36,6 +36,8 @@ _None recorded._
 - Nucleus Security
 - Horizon3.ai
 - Dux
+- Cogent Security
+- Averlon
 - Zafran
 - Nagomi Security
 - Seemplicity

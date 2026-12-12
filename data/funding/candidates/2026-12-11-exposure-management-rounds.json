@@ -1,0 +1,288 @@
+{
+  "batch": "2026-12-11-exposure-management-rounds",
+  "status": "candidate_only",
+  "publishable": false,
+  "discoveryContext": "Found while researching agentic exposure management vendors on 2026-12-11 (Dux and its peers). Older rounds outside Fireround's 2026 coverage are included because they are the latest announced rounds for vendors now in the catalog. Each row follows the company's own announcement. A recruiter's mention of an upcoming Dux Series A is not recorded: it has not been announced.",
+  "rerouted": [],
+  "candidates": [
+    {
+      "id": "dux-2025-12-seed",
+      "company": {
+        "name": "Dux",
+        "domain": "dux.io",
+        "vendorId": "dux"
+      },
+      "whatTheyDo": "Agentic exposure management: AI agents work out which vulnerabilities are exploitable and suggest mitigations or route remediation.",
+      "stage": "seed",
+      "stageAsWritten": "seed round",
+      "amount": {
+        "asWritten": "$9 million",
+        "usdMillions": 9
+      },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": null,
+      "announcedOn": "2025-12-16",
+      "leadInvestors": [
+        "Redpoint",
+        "TLV Partners",
+        "Maple Capital"
+      ],
+      "otherInvestors": [],
+      "certainty": "announced",
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20251216193951/en/Dux-Launches-from-Stealth-With-%249M-Seed-Round-to-Bring-Agentic-Exposure-Management-to-Modern-Cyber-Defense",
+          "publisher": "Dux (Business Wire)",
+          "role": "primary",
+          "published": "2025-12-16",
+          "checkedAt": "2026-12-11"
+        },
+        {
+          "url": "https://www.securityweek.com/dux-emerges-from-stealth-mode-with-9-million-in-funding/",
+          "publisher": "SecurityWeek",
+          "role": "coverage",
+          "published": null,
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "corrections": [],
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "The release names security executives from CrowdStrike, Okta and Armis as participants, not the companies; otherInvestors left empty.",
+        "A Series A is rumored by a recruiter but unannounced; add it only once the company announces it."
+      ]
+    },
+    {
+      "id": "cogent-security-2026-02-series-a",
+      "company": {
+        "name": "Cogent Security",
+        "domain": "cogent.com",
+        "vendorId": "cogent-security"
+      },
+      "whatTheyDo": "AI agents for enterprise vulnerability remediation.",
+      "stage": "series_a",
+      "stageAsWritten": "Series A",
+      "amount": {
+        "asWritten": "$42M",
+        "usdMillions": 42
+      },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": "$53M",
+      "announcedOn": "2026-02-18",
+      "leadInvestors": [
+        "Bain Capital Ventures"
+      ],
+      "otherInvestors": [
+        "Greylock Partners",
+        "Definition"
+      ],
+      "certainty": "announced",
+      "sources": [
+        {
+          "url": "https://cogent.com/blog/cogent-security-raises-42m-series-a",
+          "publisher": "Cogent Security",
+          "role": "primary",
+          "published": "2026-02-18",
+          "checkedAt": "2026-12-11"
+        },
+        {
+          "url": "https://siliconangle.com/2026/02/18/cogent-security-raises-42m-scale-ai-agents-enterprise-vulnerability-remediation/",
+          "publisher": "SiliconANGLE",
+          "role": "coverage",
+          "published": "2026-02-18",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "corrections": [
+        "SiliconANGLE names the lead as Bain Capital LP; the company names Bain Capital Ventures.",
+        "Coverage disagrees on headquarters (San Francisco vs Austin) and founding year (2024 vs 2025); the company post states neither."
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": []
+    },
+    {
+      "id": "zafran-2025-12-series-c",
+      "company": {
+        "name": "Zafran",
+        "domain": "zafran.io",
+        "vendorId": "zafran"
+      },
+      "whatTheyDo": "Threat exposure management: correlates scanner findings with existing security controls and drives mitigation and remediation.",
+      "stage": "series_c",
+      "stageAsWritten": "Series C",
+      "amount": {
+        "asWritten": "$60M",
+        "usdMillions": 60
+      },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": "$130M",
+      "announcedOn": "2025-12-02",
+      "leadInvestors": [
+        "Menlo Ventures"
+      ],
+      "otherInvestors": [
+        "Sequoia Capital",
+        "Cyberstarts",
+        "PSP Growth",
+        "Vintage Investment Partners",
+        "Knollwood Investment"
+      ],
+      "certainty": "announced",
+      "sources": [
+        {
+          "url": "https://www.zafran.io/resources/zafran-triples-arr-in-60m-round-to-reinvent-exposure-management-with-agentic-ai",
+          "publisher": "Zafran",
+          "role": "primary",
+          "published": "2025-12-02",
+          "checkedAt": "2026-12-11"
+        },
+        {
+          "url": "https://www.securityweek.com/zafran-security-raises-60-million-in-series-c-funding/",
+          "publisher": "SecurityWeek",
+          "role": "coverage",
+          "published": "2025-12-02",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "corrections": [
+        "One SecurityWeek version calls Zafran Belgian and refers to a $60M Series B; both conflict with the company's releases."
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "Valuation said to have doubled; no figure disclosed."
+      ]
+    },
+    {
+      "id": "zafran-2026-07-strategic-cisco",
+      "company": {
+        "name": "Zafran",
+        "domain": "zafran.io",
+        "vendorId": "zafran"
+      },
+      "whatTheyDo": "Threat exposure management: correlates scanner findings with existing security controls and drives mitigation and remediation.",
+      "stage": "strategic",
+      "stageAsWritten": "strategic investment",
+      "amount": {
+        "asWritten": null,
+        "usdMillions": null
+      },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": null,
+      "announcedOn": "2026-07-22",
+      "leadInvestors": [
+        "Cisco Investments"
+      ],
+      "otherInvestors": [],
+      "certainty": "announced",
+      "sources": [
+        {
+          "url": "https://www.zafran.io/resources/zafran-announces-strategic-investment-from-cisco-investments",
+          "publisher": "Zafran",
+          "role": "primary",
+          "published": "2026-07-22",
+          "checkedAt": "2026-12-11"
+        },
+        {
+          "url": "https://www.calcalistech.com/ctechnews/article/a6lm0ykz3",
+          "publisher": "Calcalist",
+          "role": "coverage",
+          "published": "2026-07-22",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "corrections": [],
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "Amount undisclosed; the company says it extends $130M total, Calcalist expects more than $140M.",
+        "Amex Ventures' earlier strategic investment is referenced by the company but its announcement was not read; not recorded."
+      ]
+    },
+    {
+      "id": "cogent-security-2025-07-seed",
+      "company": {
+        "name": "Cogent Security",
+        "domain": "cogent.com",
+        "vendorId": "cogent-security"
+      },
+      "whatTheyDo": "AI agents for enterprise vulnerability remediation.",
+      "stage": "seed",
+      "stageAsWritten": null,
+      "amount": {
+        "asWritten": "$11 million",
+        "usdMillions": 11
+      },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": null,
+      "announcedOn": "2025-07-14",
+      "leadInvestors": [
+        "Greylock Partners"
+      ],
+      "otherInvestors": [
+        "Lockstep"
+      ],
+      "certainty": "announced",
+      "sources": [
+        {
+          "url": "https://www.businesswire.com/news/home/20250714138382/en",
+          "publisher": "Cogent Security (Business Wire)",
+          "role": "primary",
+          "published": "2025-07-14",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "corrections": [],
+      "reviewStatus": "candidate",
+      "openQuestions": [
+        "The release does not call the round a seed; later coverage and the Series A announcement do."
+      ]
+    },
+    {
+      "id": "nagomi-2024-04-series-a",
+      "company": {
+        "name": "Nagomi Security",
+        "domain": "nagomisecurity.com",
+        "vendorId": "nagomi"
+      },
+      "whatTheyDo": "Exposure management built on the effectiveness of a company's existing security controls.",
+      "stage": "series_a",
+      "stageAsWritten": "Series A",
+      "amount": {
+        "asWritten": "$23M",
+        "usdMillions": 23
+      },
+      "valuationAsWritten": null,
+      "totalRaisedAsWritten": "$30 million",
+      "announcedOn": "2024-04-24",
+      "leadInvestors": [
+        "TCV"
+      ],
+      "otherInvestors": [
+        "CrowdStrike Falcon Fund",
+        "Okta Ventures",
+        "Team8"
+      ],
+      "certainty": "announced",
+      "sources": [
+        {
+          "url": "https://team8.vc/?p=1054710",
+          "publisher": "Team8",
+          "role": "primary",
+          "published": "2024-04-24",
+          "checkedAt": "2026-12-11"
+        },
+        {
+          "url": "https://www.securityweek.com/nagomi-security-emerges-from-stealth-with-30-million-in-funding/",
+          "publisher": "SecurityWeek",
+          "role": "coverage",
+          "published": "2024-04-24",
+          "checkedAt": "2026-12-11"
+        }
+      ],
+      "corrections": [
+        "The company release announces $30 million in total; Team8 splits it into a $7M seed it led and a $23M Series A led by TCV."
+      ],
+      "reviewStatus": "candidate",
+      "openQuestions": []
+    }
+  ]
+}
