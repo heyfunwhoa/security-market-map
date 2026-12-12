@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { seatById } from "@/lib/persona-graph";
-import { categoryBySlug, catalog } from "@/lib/catalog";
+import { seatById, seats as allSeats } from "@/lib/persona-graph";
+import { categoryBySlug } from "@/lib/catalog";
 import { incidentFeed } from "@/lib/incident-feed";
 import { openDeals } from "@/lib/deals";
 
@@ -47,7 +47,7 @@ export function HomeJobs() {
           </ul>
           <p className="mt-auto flex flex-wrap gap-x-4 pt-3 text-sm font-medium">
             <Link href="/personas" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
-              All {catalog.personas.length} buyer roles
+              All {allSeats().length} buyer seats
             </Link>
             <a href="#prep-heading" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">
               Or start from the buyer&apos;s problem <span aria-hidden="true">↓</span>

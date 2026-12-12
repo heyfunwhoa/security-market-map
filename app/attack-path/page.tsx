@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format";
 import Link from "next/link";
 import { AttackPath } from "@/components/attack-path";
 import { ControlTimingLanes } from "@/components/control-timing-lanes";
@@ -16,7 +17,7 @@ export default function AttackPathPage() {
         lede="Each step names a control that could observe or intervene. Seeing an action, recommending a response, and stopping it before completion are different. Evidence stays unknown unless a primary page has been cited."
       />
       <p className="mt-4 text-sm text-muted-foreground">
-        Reviewed {REVIEWED}. Chain: secrets detection, non-human identity, a vault or PAM broker, agent
+        Reviewed {formatDate(REVIEWED)}. Chain: secrets detection, non-human identity, a vault or PAM broker, agent
         runtime, then data security.{" "}
         <Link href="/control-map" className="text-primary underline underline-offset-4">
           Control map

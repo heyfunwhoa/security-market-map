@@ -180,7 +180,7 @@ function StandardDomainOverview({ domain, categories, products, claimCount, seen
               </article>
             ))}
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">Reviewed {REVIEWED}. Not an analyst or vendor classification.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Reviewed {formatDate(REVIEWED)}. Not an analyst or vendor classification.</p>
         </section>
       ) : null}
       <section className="mt-8" aria-labelledby="study-products">
@@ -347,7 +347,7 @@ export default async function DomainPage({ params }: { params: Promise<{ slug: s
       </section>
       {domain.id === "ai" ? (
         <section className="mt-6">
-          <p className="text-sm text-muted-foreground">Reviewed {REVIEWED}. That label is not a review of the 3 Sep 2026 and 22 Jul 2026 sentences in the charter. Those sentences are not Gartner categories, and they are not capability cells.</p>
+          <p className="text-sm text-muted-foreground">Page reviewed {formatDate(REVIEWED)}. The charter sentences from the 3 Sep 2026 and 22 Jul 2026 reports were checked separately. They are not Gartner categories or capability cells.</p>
           <div className="mt-4 overflow-x-auto rounded-xl border border-border">
             <table className="w-full min-w-[36rem] text-left text-sm">
               <thead className="bg-muted/60">

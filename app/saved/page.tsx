@@ -12,7 +12,7 @@ export default function SavedPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
       <PageIntro
-        kicker="Prepare"
+        kicker="Prep"
         title="Saved"
         lede="Pages you saved for your next call. The list stays in this browser only: no account, nothing sent anywhere. A private window or another device starts empty."
       />

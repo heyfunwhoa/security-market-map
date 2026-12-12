@@ -34,6 +34,18 @@ export const PRESENCE_LABEL = {
   external: "Usually outsourced",
 } as const;
 
+/** Reader-facing names for persona clusters, so ids like "lead-govern" don't show as "Lead govern". */
+export const CLUSTER_LABEL: Record<string, string> = {
+  "lead-govern": "Lead and govern",
+  "detect-respond": "Detect and respond",
+  "engineering-ai": "Engineering and AI",
+  "service-provider": "Service provider",
+};
+
+export function clusterLabel(cluster: string): string {
+  return CLUSTER_LABEL[cluster] ?? humanize(cluster);
+}
+
 export function humanize(value: string): string {
   return value.replace(/-/g, " ").replace(/^\w/, (letter) => letter.toUpperCase());
 }

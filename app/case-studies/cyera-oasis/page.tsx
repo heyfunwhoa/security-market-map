@@ -31,7 +31,7 @@ export default function CyeraOasisPage() {
         title="Data context and non-human identity context"
         lede="Cyera and Oasis say those two contexts should govern what an agent can see and do. The deal status below is separated from any claim that a shipping product already enforces both together."
       />
-      <p className="mt-4 text-sm text-muted-foreground">Reviewed {REVIEWED}. {caseStudy.status}</p>
+      <p className="mt-4 text-sm text-muted-foreground">Reviewed {formatDate(REVIEWED)}. {caseStudy.status}</p>
       <section className="mt-8 grid gap-3 md:grid-cols-2">
         <article className="rounded-xl border border-border p-4 text-sm leading-6">
           <h2 className="text-xl">Strategic rationale</h2>

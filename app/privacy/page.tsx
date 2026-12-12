@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
-      <PageIntro kicker="Stack Atlas" title="Privacy" lede="I use cookieless Vercel Web Analytics to understand which research people use and where to improve it." />
+      <PageIntro kicker="stack atlas" title="Privacy" lede="I use cookieless Vercel Web Analytics to understand which research people use and where to improve it." />
       <div className="mt-8 space-y-6 text-sm leading-6">
         <section><h2 className="mb-2 text-xl">Reading and search</h2>
           <p>I count page views, visits that reach 30 or 60 seconds of visible time, and clicks on marked source links. Analytics page URLs omit query strings and fragments. Search events include the number of results and the type of result selected. Search text stays out of those events.</p>
