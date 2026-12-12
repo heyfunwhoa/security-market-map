@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
@@ -19,7 +20,7 @@ export default function GapsPage() {
       <PageIntro
         kicker="Research gaps"
         title="What the map doesn't know yet"
-        lede={`Computed from the typed data as of ${catalog.asOf}. Nothing here is fixed automatically; each gap is a research or review task.`}
+        lede={`Computed from the typed data as of ${formatDate(catalog.asOf)}. Nothing here is fixed automatically; each gap is a research or review task.`}
       />
       <p className="mt-4 text-sm">
         {gaps.length} gaps. Machine-readable at <code>/api/gaps</code>; the full graph is at <code>/api/evidence-graph?slice=market-map</code>.

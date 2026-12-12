@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format";
 import { Fragment } from "react";
 import { PageActions } from "@/components/page-actions";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
 import { catalog } from "@/lib/catalog";
 import { seatById, seatContext, seats } from "@/lib/persona-graph";
-import { EVIDENCE_LABEL, FUNCTION_LABEL, PRESENCE_LABEL, SIZE_LABEL, humanize } from "@/lib/persona-labels";
+import { EVIDENCE_LABEL, FUNCTION_LABEL, PRESENCE_LABEL, SIZE_LABEL, clusterLabel, humanize } from "@/lib/persona-labels";
 import { typicalTitles } from "@/lib/title-match";
 import { frameworksForSeat } from "@/lib/compliance-frameworks";
 import { niceWorkRoles, seatCrosswalk, socOccupations } from "@/lib/data/role-crosswalk";
@@ -87,7 +88,7 @@ export default async function PersonaPage({ params }: { params: Promise<{ id: st
         ]}
         current={seat.name}
       />
-      <PageIntro kicker={`${FUNCTION_LABEL[profile.function]} · ${humanize(profile.cluster)}`} title={seat.name} lede={profile.job} />
+      <PageIntro kicker={`${FUNCTION_LABEL[profile.function]} · ${clusterLabel(profile.cluster)}`} title={seat.name} lede={profile.job} />
       <PageActions kind="persona" href={`/personas/${seat.id}`} name={seat.name} />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
@@ -347,7 +348,7 @@ export default async function PersonaPage({ params }: { params: Promise<{ id: st
             </div>
           ) : null}
           <p className="text-muted-foreground">
-            Profile evidence: {EVIDENCE_LABEL[profile.evidence]}. Reviewed {profile.lastReviewedAt}.
+            Profile evidence: {EVIDENCE_LABEL[profile.evidence]}. Reviewed {formatDate(profile.lastReviewedAt)}.
           </p>
         </aside>
       </div>

@@ -153,7 +153,7 @@ export const agentStartupSources: Source[] = [
     publishedAt: "2026-07-30",
     volatility: "moderate",
     excerpt:
-      "Series B brings Onyx's total raised to $153M; funds go to training proprietary models and go-to-market. Onyx launched in Mar 2026 with $40M.",
+      "Series B brings Onyx's total raised to $153M; funds go to training proprietary models and go-to-market. The article links SecurityWeek's 13 Mar 2026 launch report, which gives the $40 million launch round.",
   }),
   src({
     id: "src-as-tenet-securityweek",
@@ -230,7 +230,7 @@ export const agentStartupSources: Source[] = [
   src({
     id: "src-as-newcore-globes",
     title: "Globes — Israeli workforce identity co NewCore raises $66m",
-    url: "https://en.globes.co.il/en/article-1001545972",
+    url: "https://en.globes.co.il/en/article-israeli-workforce-identity-co-newcore-raises-66m-1001545972",
     publisher: "Globes",
     sourceType: "news",
     publishedAt: "2026-06-15",
@@ -286,13 +286,17 @@ export const agentStartupClaims: Claim[] = [
     "Company press release.",
     "high",
   ),
-  claim(
-    "claim-as-onyx-total",
-    "Onyx Security's total funding reached $153M with the Series B, four months after launching in Mar 2026 with $40M.",
-    "onyx-security",
-    s["src-as-onyx-securityweek"],
-    "News coverage.",
-  ),
+  {
+    ...claim(
+      "claim-as-onyx-total",
+      "Onyx Security's total funding reached $153M with the Series B, four months after launching in Mar 2026 with $40M.",
+      "onyx-security",
+      s["src-as-onyx-securityweek"],
+      "News coverage of company-announced figures. Both checked 2026-12-11: $153M in SecurityWeek's 30 Jul 2026 article, $40M in its linked 13 Mar 2026 launch report.",
+    ),
+    verificationStatus: "vendor_published",
+    lastCheckedAt: "2026-12-11",
+  },
   claim(
     "claim-as-onyx-control-plane",
     "Onyx describes its platform as a secure AI control plane giving security, governance and infrastructure teams unified control over AI agents.",

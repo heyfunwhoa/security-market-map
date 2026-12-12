@@ -22,8 +22,8 @@ _None recorded._
 
 ## Pains
 
-- Personal accountability for cyber oversight in regulated sectors — sourced ([Springlex](https://www.springlex.eu/en/packages/nis2/nis2-directive/article-20/); [Hannes Snellman](https://digitalhorizon.hannessnellman.com/?p=5896))
-- Cyber oversight is formally assigned to a named board committee and disclosed — sourced ([RSM US](https://rsmus.com/insights/services/risk-fraud-cybersecurity/analysis-sec-item-disclosures.html); [K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
+- Personal accountability for cyber oversight in regulated sectors — sourced ([Springlex](https://www.springlex.eu/en/packages/nis2/nis2-directive/article-20/); [Hannes Snellman](https://digitalhorizon.hannessnellman.com/cybersecurity-strategy/digital-operational-resilience-act-dora/chapter-ii-ict-risk-management-art-5-16/))
+- Cyber oversight is formally assigned to a named board committee and disclosed — sourced ([RSM US](https://www.rsmus.com/insights/services/risk-fraud-cybersecurity/analysis-sec-item-disclosures); [K&L Gates](https://www.klgates.com/thought-leadership/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
 - Hard to judge security posture from management reports — hypothesis
 
 ## Objections
@@ -38,7 +38,7 @@ _None recorded._
 
 ## Buying triggers
 
-- The company becomes subject to SEC cybersecurity disclosure rules or files its first annual disclosure. — sourced ([K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
+- The company becomes subject to SEC cybersecurity disclosure rules or files its first annual disclosure. — sourced ([K&L Gates](https://www.klgates.com/thought-leadership/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
 - The annual risk register or risk appetite review, or a cyber insurance renewal, puts cyber or AI risk in front of the board. — hypothesis
 - A ransomware attack hits the company or a close peer, and restores or OT operations are disrupted. — sourced ([SecurityBrief](https://securitybrief.co.uk/story/uk-firms-face-rising-ransomware-costs-but-recover-faster); [Dragos](https://dragos.com/blog/dragos-2026-ot-cybersecurity-year-in-review))
 

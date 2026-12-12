@@ -101,7 +101,7 @@ describe("incident feed", () => {
     expect(text).toContain("Example Agency");
     expect(text).toContain("2025-01-02");
     expect(text).toContain("https://example.org/alert");
-    expect(text).toContain("Draft");
+    expect(text.startsWith("Draft, not editorially reviewed: ")).toBe(true);
     expect(text).not.toContain("Caveat:");
     expect(text.endsWith(`\nMore: https://stack.kristenaing.com/incidents/${item.slug}`)).toBe(true);
     expect(talkTrackText({ ...item, salesNote: null })).toBeNull();

@@ -1,6 +1,6 @@
 /**
  * One trust-label system for the whole map. Every status that says how far to trust a
- * statement maps to one of eight labels. Colour on a pill means trust and nothing else;
+ * statement maps to one of nine labels. Colour on a pill means trust and nothing else;
  * source types, availability and taxonomy pills are neutral.
  */
 export type TrustLabel =
@@ -38,9 +38,9 @@ export const TRUST_LABELS: Record<string, TrustLabel> = {
 };
 
 /**
- * Three colour families so a reader can scan trust at a glance: green means checked,
- * blue means it has a source that nobody has checked, amber means it is not settled.
- * Unknown stays neutral and dashed because it is the absence of evidence, not a grade.
+ * Four families so a reader can scan trust at a glance: green means checked, blue means
+ * it has a source that nobody has checked, amber (red for Conflicting) means it is not
+ * settled. Unknown stays neutral and dashed because it is the absence of evidence, not a grade.
  * Labels inside a family differ by fill and border, and always by their words.
  */
 export type TrustFamily = "Checked" | "Has a source" | "Not settled" | "No evidence";

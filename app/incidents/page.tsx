@@ -7,7 +7,18 @@ import { catalog, vendorById } from "@/lib/catalog";
 import { incidentFeed } from "@/lib/incident-feed";
 import { lensOptions } from "@/lib/incident-lenses";
 
-export const metadata = { title: "Incidents" };
+export const metadata = {
+  title: "Incidents",
+  alternates: {
+    types: {
+      "application/rss+xml": [{ url: "/incidents/feed.xml", title: "stack atlas: security incidents" }],
+      "application/json": [{ url: "/incidents.json", title: "stack atlas incident feed (JSON)" }],
+    },
+  },
+};
+
+const feedLinkClass =
+  "inline-flex min-h-11 items-center rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export default function IncidentsPage() {
   const linkedCategoryIds = new Set(incidentFeed.flatMap((item) => item.categoryLinks.map((link) => link.categoryId)));
@@ -39,8 +50,17 @@ export default function IncidentsPage() {
       <PageIntro
         kicker="Security incidents"
         title="Incidents"
-        lede="Publicly reported incidents that passed editorial review. Each one cites its sources, and gaps stay labelled as unknown. Candidate incidents still under review are not shown."
+        lede="Publicly reported incidents that passed editorial review. Each one cites its sources, and gaps stay labeled Unknown. Candidate incidents still under review are not shown."
       />
+      <p className="mt-3 flex flex-wrap items-center gap-x-5 text-sm">
+        <span className="text-muted-foreground">Follow new incidents:</span>
+        <a href="/incidents/feed.xml" className={feedLinkClass}>
+          RSS feed
+        </a>
+        <a href="/incidents.json" className={feedLinkClass}>
+          JSON
+        </a>
+      </p>
       {/* The fallback is the full, unfiltered list so the first paint and no-JS readers get every card. */}
       <Suspense fallback={<div className="mt-8"><IncidentCardList items={incidentFeed} /></div>}>
         <IncidentFeed feed={incidentFeed} lenses={lenses} categories={categories} vendorsByCategory={vendorsByCategory} />

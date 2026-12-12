@@ -128,7 +128,7 @@ export const expandedProducts: Product[] = [
     ],
     "availability": "unknown",
     "availabilityNote": "Validate connectors, deployment and enforcement scope; the fetched English URL serves Spanish content.",
-    "officialUrl": "https://www.arexdata.com/en/",
+    "officialUrl": "https://arexdata.com/en/home/",
     "useCaseIds": []
   },
   {
@@ -370,8 +370,8 @@ export const expandedSources: Source[] = [
   {
     "id": "src-expanded-arexdata-dspm",
     "title": "Arexdata DSPM — official scope",
-    "url": "https://www.arexdata.com/en/",
-    "canonicalUrl": "https://www.arexdata.com/en/",
+    "url": "https://arexdata.com/en/home/",
+    "canonicalUrl": "https://arexdata.com/en/home/",
     "publisher": "Arexdata",
     "sourceType": "vendor_marketing",
     "publishedAt": null,
@@ -435,7 +435,7 @@ export const expandedSources: Source[] = [
     "publisher": "Forcepoint",
     "sourceType": "official_docs",
     "publishedAt": null,
-    "retrievedAt": "2026-11-22",
+    "retrievedAt": "2026-12-11",
     "volatility": "fast",
     "excerpt": "Forcepoint documents DSPM for sensitive-data discovery, classification and risk assessment."
   },
@@ -522,7 +522,7 @@ export const expandedClaims: Claim[] = [
     "capabilityId": null,
     "polarity": "asserts",
     "sourceId": "src-expanded-arexdata-dspm",
-    "sourceUrl": "https://www.arexdata.com/en/",
+    "sourceUrl": "https://arexdata.com/en/home/",
     "sourceType": "vendor_marketing",
     "publishedAt": null,
     "observedAt": "2026-10-13",

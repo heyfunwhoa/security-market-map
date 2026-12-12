@@ -3,7 +3,7 @@ import { catalog } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
 import { vendorShareCard } from "@/lib/vendor-share";
 
-export const alt = "A company profile on stack atlas: where it sits in the market and how its claims are labelled.";
+export const alt = "A company profile on stack atlas: where it sits in the market and how its claims are labeled.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

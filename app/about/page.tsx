@@ -46,7 +46,9 @@ export default function AboutPage() {
           <a href="https://github.com/heyfunwhoa/security-market-map" className="text-primary underline underline-offset-4">
             GitHub
           </a>
-          . Corrections and new sources go through the contribution guide there.
+          . To flag a mistake, use{" "}
+          <Link href="/methodology#corrections" className="text-primary underline underline-offset-4">Something off?</Link>
+          {" "}or Give feedback at the bottom of any page. New sources go through the contribution guide on GitHub.
         </p>
       </section>
 

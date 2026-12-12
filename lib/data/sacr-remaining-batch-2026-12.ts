@@ -124,7 +124,7 @@ export const sacrRemainingVendors: Vendor[] = [
     id: "ory",
     slug: "ory",
     name: "Ory",
-    website: "https://www.ory.sh/",
+    website: "https://www.ory.com/",
     positioning:
       "API-first, open-source-rooted identity and access management for customers, business customers and AI agents: Customer Identity (CIAM), B2B Identity, and AI Agent Identity, deployable as open source, a supported enterprise build (OEL) or the managed Ory Network.",
     primaryCategoryIds: ["ciam", "agent-identity"],
@@ -393,7 +393,7 @@ export const sacrRemainingVendors: Vendor[] = [
     id: "seemplicity",
     slug: "seemplicity",
     name: "Seemplicity",
-    website: "https://seemplicity.io/",
+    website: "https://seemplicity.ai/",
     positioning:
       "AI Exposure Response (AER): validates whether an exposure is real, removes the imminent threat and drives remediation, sitting downstream of exposure management to handle prioritization, ownership and fixes.",
     primaryCategoryIds: ["it-vulnerability-management"],
@@ -407,7 +407,7 @@ export const sacrRemainingVendors: Vendor[] = [
     id: "panaseer",
     slug: "panaseer",
     name: "Panaseer",
-    website: "https://panaseer.com/",
+    website: "https://panaseer.ai/",
     positioning:
       "Continuous Controls Monitoring: discovers control gaps across cyber control domains, assigns them to control owners, maps evidence to frameworks for audit and compliance, and reports cyber risk to boards and regulators.",
     primaryCategoryIds: ["grc-controls"],
@@ -586,7 +586,7 @@ export const sacrRemainingProducts: Product[] = [
     deployment: ["open_source", "self_hosted", "saas"],
     availabilityNote:
       "Open source, Ory Enterprise License (OEL) builds for on-prem or air-gapped use, or the managed Ory Network.",
-    officialUrl: "https://www.ory.sh/",
+    officialUrl: "https://www.ory.com/",
     useCaseIds: ["uc-ciam"],
   }),
   product({
@@ -602,7 +602,7 @@ export const sacrRemainingProducts: Product[] = [
     deployment: ["open_source", "self_hosted", "saas"],
     availabilityNote:
       "Same deployment options as other Ory components. Agent Security lifecycle capabilities beyond IAM were not checked.",
-    officialUrl: "https://www.ory.sh/",
+    officialUrl: "https://www.ory.com/",
     useCaseIds: ["uc-agent"],
   }),
   product({
@@ -850,7 +850,7 @@ export const sacrRemainingProducts: Product[] = [
     adjacentCategoryIds: ["ctem"],
     identityScopes: NOT_ID,
     availabilityNote: "Pricing not published.",
-    officialUrl: "https://seemplicity.io/",
+    officialUrl: "https://seemplicity.ai/",
   }),
   product({
     id: "panaseer-ccm",
@@ -863,7 +863,7 @@ export const sacrRemainingProducts: Product[] = [
     adjacentCategoryIds: ["security-asset-management"],
     identityScopes: NOT_ID,
     availabilityNote: "Pricing not published.",
-    officialUrl: "https://panaseer.com/",
+    officialUrl: "https://panaseer.ai/",
   }),
   product({
     id: "cymulate-platform",
@@ -1078,7 +1078,7 @@ const seeds: SourceSeed[] = [
   {
     id: "src-rem-ory-home",
     title: "Ory Agent Security and IAM",
-    url: "https://www.ory.sh/",
+    url: "https://www.ory.com/",
     publisher: "Ory",
     sourceType: "vendor_marketing",
     publishedAt: null,
@@ -1138,7 +1138,7 @@ const seeds: SourceSeed[] = [
   {
     id: "src-rem-runlayer-anysource",
     title: "anysource.com (serves Runlayer)",
-    url: "https://www.anysource.com/",
+    url: "https://www.runlayer.com/",
     publisher: "Runlayer",
     sourceType: "vendor_marketing",
     publishedAt: null,
@@ -1314,7 +1314,7 @@ const seeds: SourceSeed[] = [
   {
     id: "src-rem-seemplicity-home",
     title: "Autonomous Exposure Remediation | Seemplicity",
-    url: "https://seemplicity.io/",
+    url: "https://seemplicity.ai/",
     publisher: "Seemplicity",
     sourceType: "vendor_marketing",
     publishedAt: null,
@@ -1324,7 +1324,7 @@ const seeds: SourceSeed[] = [
   {
     id: "src-rem-panaseer-home",
     title: "Continuous Controls Monitoring | Panaseer",
-    url: "https://panaseer.com/",
+    url: "https://panaseer.ai/",
     publisher: "Panaseer",
     sourceType: "vendor_marketing",
     publishedAt: null,
@@ -1390,12 +1390,12 @@ const seeds: SourceSeed[] = [
     sourceType: "official_docs",
     publishedAt: "2026-11-06",
     excerpt:
-      "On 15 Jun 2026 A10 completed the acquisition of TrojAI for $34.1 million in cash and $5.0 million in stock (the June-quarter 10-Q had stated $34.7 million in cash).",
+      "On 15 Jun 2026 A10 completed the acquisition of TrojAI for $34.1 million in cash and $5.0 million in stock (the June-quarter 10-Q had stated a cash figure $0.6 million higher).",
   },
   {
     id: "src-rem-cs-falcon-guardian",
     title: "Falcon Guardian: AIDR & AI Agent Security | CrowdStrike",
-    url: "https://www.crowdstrike.com/en-us/platform/falcon-aidr-ai-detection-and-response/",
+    url: "https://www.crowdstrike.com/en-us/platform/falcon-guardian-aidr/",
     publisher: "CrowdStrike",
     sourceType: "vendor_marketing",
     publishedAt: null,
