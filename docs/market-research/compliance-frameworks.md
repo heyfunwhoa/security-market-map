@@ -510,7 +510,7 @@ SOC 2 examination (AICPA Trust Services Criteria). AICPA; United States (used gl
 - **Product categories:** `grc-controls`, `customer-trust`
 - **ICP segments:** —
 - **Related:** `iso-27001`
-- **Sources:** [AICPA & CIMA](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2)
+- **Sources:** [AICPA & CIMA](https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services)
 
 ### Swift CSCF — `swift-cscf`
 
