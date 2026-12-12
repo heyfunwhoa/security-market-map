@@ -49,8 +49,8 @@ export const industryIdentitySources: Source[] = [
   {
     id: "src-reg-nerc-cip-004-7",
     title: "NERC CIP-004-7, Cyber Security: Personnel & Training",
-    url: "https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-004-7.pdf",
-    canonicalUrl: "https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-004-7.pdf",
+    url: "https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-004-7.pdf",
+    canonicalUrl: "https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-004-7.pdf",
     publisher: "North American Electric Reliability Corporation",
     sourceType: "standard",
     publishedAt: null,
@@ -62,8 +62,8 @@ export const industryIdentitySources: Source[] = [
   {
     id: "src-reg-nerc-cip-005-7",
     title: "NERC CIP-005-7, Cyber Security: Electronic Security Perimeter(s)",
-    url: "https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-005-7.pdf",
-    canonicalUrl: "https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-005-7.pdf",
+    url: "https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-005-7.pdf",
+    canonicalUrl: "https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-005-7.pdf",
     publisher: "North American Electric Reliability Corporation",
     sourceType: "standard",
     publishedAt: null,
@@ -74,8 +74,8 @@ export const industryIdentitySources: Source[] = [
   {
     id: "src-reg-nerc-cip-007-6",
     title: "NERC CIP-007-6, Cyber Security: System Security Management",
-    url: "https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-007-6.pdf",
-    canonicalUrl: "https://www.nerc.com/pa/Stand/Reliability%20Standards/CIP-007-6.pdf",
+    url: "https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-007-6.pdf",
+    canonicalUrl: "https://www.nerc.com/globalassets/standards/reliability-standards/cip/cip-007-6.pdf",
     publisher: "North American Electric Reliability Corporation",
     sourceType: "standard",
     publishedAt: null,
@@ -165,8 +165,8 @@ export const industryIdentitySources: Source[] = [
   {
     id: "src-reg-nist-ir-8523-cjis-mfa",
     title: "NIST IR 8523, Multi-Factor Authentication for Criminal Justice Information Systems (final publication notice)",
-    url: "https://www.nist.gov/node/1897086",
-    canonicalUrl: "https://www.nist.gov/node/1897086",
+    url: "https://www.nist.gov/news-events/news/2025/09/final-publication-available-nist-ir-8523-multi-factor-authentication",
+    canonicalUrl: "https://www.nist.gov/news-events/news/2025/09/final-publication-available-nist-ir-8523-multi-factor-authentication",
     publisher: "National Institute of Standards and Technology",
     sourceType: "official_docs",
     publishedAt: "2025-09-03",

@@ -31,7 +31,7 @@ Write, test, and maintain detection content; close telemetry gaps; own tuning.
 ## Pains
 
 - Teams fund detection engineering before they can staff it — sourced ([SANS Institute](https://sans.org/white-papers/2025-sans-detection-engineering-survey-evolving-practices-modern-security-operations))
-- False positives are the top detection challenge — practitioner published ([Stamus Networks](https://www.stamus-networks.com/blog/what-the-2025-sans-detection-response-survey-reveals-false-positives-alert-fatigue-are-worsening))
+- False positives are the top detection challenge — practitioner published ([Stamus Networks](https://go.stamus-networks.com/blog/what-the-2025-sans-detection-response-survey-reveals-false-positives-alert-fatigue-are-worsening))
 - Missing telemetry for new environments — hypothesis
 
 ## Objections

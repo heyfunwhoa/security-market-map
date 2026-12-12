@@ -380,8 +380,8 @@ export const emailSecuritySources: Source[] = [
   {
     id: "src-strongestlayer-price-20261105",
     title: "StrongestLayer custom mailbox pricing",
-    url: "https://www.strongestlayer.com/get-pricing",
-    canonicalUrl: "https://www.strongestlayer.com/get-pricing",
+    url: "https://www.strongestlayer.com/pricing",
+    canonicalUrl: "https://www.strongestlayer.com/pricing",
     publisher: "StrongestLayer",
     sourceType: "vendor_marketing",
     publishedAt: null,

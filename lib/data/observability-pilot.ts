@@ -128,7 +128,7 @@ export const observabilityProducts: Product[] = [
     identityScopes: [],
     availability: "unknown",
     availabilityNote: "The cited documentation describes the feature and says it is a seat-based SKU. Edition and region are not stated and remain Unknown.",
-    officialUrl: "https://docs.datadoghq.com/service_management/incident_management/",
+    officialUrl: "https://docs.datadoghq.com/incident_response/incident_management/",
     useCaseIds: [],
   },
 ];
@@ -163,8 +163,8 @@ export const observabilitySources: Source[] = [
   {
     id: "src-datadog-incident-management-docs",
     title: "Incident Management",
-    url: "https://docs.datadoghq.com/service_management/incident_management/",
-    canonicalUrl: "https://docs.datadoghq.com/service_management/incident_management/",
+    url: "https://docs.datadoghq.com/incident_response/incident_management/",
+    canonicalUrl: "https://docs.datadoghq.com/incident_response/incident_management/",
     publisher: "Datadog",
     sourceType: "official_docs",
     publishedAt: null,

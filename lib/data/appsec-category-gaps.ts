@@ -73,7 +73,7 @@ export const appsecGapProducts: Product[] = [
     identityScopes: ["not_an_identity_control"],
     availability: "generally_available",
     availabilityNote: "Documented product. Edition limits were not checked.",
-    officialUrl: "https://docs.snyk.io/scan-with-snyk/snyk-iac",
+    officialUrl: "https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-iac",
     useCaseIds: [],
   },
   {
@@ -141,8 +141,8 @@ export const appsecGapSources: Source[] = [
   {
     id: "src-appsec-snyk-iac-docs",
     title: "Snyk docs — Snyk IaC",
-    url: "https://docs.snyk.io/scan-with-snyk/snyk-iac",
-    canonicalUrl: "https://docs.snyk.io/scan-with-snyk/snyk-iac",
+    url: "https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-iac",
+    canonicalUrl: "https://docs.snyk.io/scan-fix-and-prevent/scan-with-snyk/snyk-iac",
     publisher: "Snyk",
     sourceType: "official_docs",
     publishedAt: null,
@@ -179,8 +179,8 @@ export const appsecGapSources: Source[] = [
   {
     id: "src-appsec-azure-hiddenlayer",
     title: "Microsoft Tech Community — HiddenLayer Model Scanner helps developers assess the security of open models",
-    url: "https://techcommunity.microsoft.com/t5/ai-ai-platform-blog/hiddenlayer-model-scanner-helps-developers-assess-the-security/ba-p/4140576",
-    canonicalUrl: "https://techcommunity.microsoft.com/t5/ai-ai-platform-blog/hiddenlayer-model-scanner-helps-developers-assess-the-security/ba-p/4140576",
+    url: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/hiddenlayer-model-scanner-helps-developers-assess-the-security-of-open-models-in/4140576",
+    canonicalUrl: "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/hiddenlayer-model-scanner-helps-developers-assess-the-security-of-open-models-in/4140576",
     publisher: "Microsoft",
     sourceType: "vendor_marketing",
     publishedAt: null,

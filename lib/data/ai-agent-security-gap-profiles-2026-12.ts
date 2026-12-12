@@ -296,7 +296,7 @@ export const agentGapSources: Source[] = [
   src({
     id: "src-gp-silverfort-copilot",
     title: "Silverfort — Integrates AI agent identity control for Microsoft Copilot Studio",
-    url: "https://www.silverfort.com/?p=16756",
+    url: "https://www.silverfort.com/press-news/silverfort-integrates-ai-agent-identity-control-for-microsoft-copilot-studio/",
     publisher: "Silverfort",
     sourceType: "press_release",
     publishedAt: "2026-06-08",

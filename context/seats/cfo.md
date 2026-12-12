@@ -28,7 +28,7 @@ _None recorded._
 ## Pains
 
 - Security spend rising without clear ROI — practitioner published ([Socket](https://socket.dev/blog/survey-finds-over-half-of-cisos-manage-10-security-areas))
-- Security budgets are mostly flat; under half grew in 2026 — sourced ([TechTarget](https://www.techtarget.com/cybersecurity/news/366650512/Cyber-budgets-flatline-as-CISOs-shift-new-spending-to-AI))
+- Security budgets are mostly flat; under half grew in 2026 — sourced ([TechTarget](https://www.techtarget.com/news/Cyber-budgets-flatline-as-CISOs-shift-new-spending-to-AI/836123/))
 - Budget pressure on security teams has leveled off but not reversed — sourced ([ISC2](https://www.isc2.org/Insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study))
 
 ## Objections

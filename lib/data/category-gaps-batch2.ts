@@ -123,7 +123,7 @@ export const gapBatch2Products: Product[] = [
     identityScopes: ["human"],
     availability: "generally_available",
     availabilityNote: "Built on Talon Cyber Security, acquired by Palo Alto Networks in 2023. Renamed from Prisma Access Browser to Prisma Browser; rename date not confirmed.",
-    officialUrl: "https://www.paloaltonetworks.com/sase/prisma-access-browser",
+    officialUrl: "https://www.paloaltonetworks.com/sase/prisma-browser",
     useCaseIds: [],
   },
   {
@@ -232,8 +232,8 @@ export const gapBatch2Sources: Source[] = [
   {
     id: "src-gap2-prisma-browser",
     title: "Palo Alto Networks — Prisma Browser",
-    url: "https://www.paloaltonetworks.com/sase/prisma-access-browser",
-    canonicalUrl: "https://www.paloaltonetworks.com/sase/prisma-access-browser",
+    url: "https://www.paloaltonetworks.com/sase/prisma-browser",
+    canonicalUrl: "https://www.paloaltonetworks.com/sase/prisma-browser",
     publisher: "Palo Alto Networks",
     sourceType: "vendor_marketing",
     publishedAt: null,
@@ -340,8 +340,8 @@ export const gapBatch2Sources: Source[] = [
   {
     id: "src-gap2-tenzai-seed",
     title: "Tenzai — Tenzai raises $75 million in record seed round",
-    url: "https://www.newswire.com/news/tenzai-raises-75-million-in-record-seed-round-to-build-an-ai-hacker-that",
-    canonicalUrl: "https://www.newswire.com/news/tenzai-raises-75-million-in-record-seed-round-to-build-an-ai-hacker-that",
+    url: "https://www.newswire.com/newsroom/en/computers-technology-and-internet/tenzai-raises-75-million-in-record-seed-round-to-build-an-ai-hacker-tha-1098240",
+    canonicalUrl: "https://www.newswire.com/newsroom/en/computers-technology-and-internet/tenzai-raises-75-million-in-record-seed-round-to-build-an-ai-hacker-tha-1098240",
     publisher: "Tenzai",
     sourceType: "press_release",
     publishedAt: "2025-11-11",
@@ -352,8 +352,8 @@ export const gapBatch2Sources: Source[] = [
   {
     id: "src-gap2-tenzai-greylock",
     title: "Greylock — Introducing Tenzai: Autonomous AI Hackers",
-    url: "https://greylock.com/portfolio-news/introducing-tenzai-autonomous-ai-hackers/",
-    canonicalUrl: "https://greylock.com/portfolio-news/introducing-tenzai-autonomous-ai-hackers/",
+    url: "https://greylock.com/blog/introducing-tenzai-autonomous-ai-hackers/",
+    canonicalUrl: "https://greylock.com/blog/introducing-tenzai-autonomous-ai-hackers/",
     publisher: "Greylock",
     sourceType: "news",
     publishedAt: "2025-11-11",
