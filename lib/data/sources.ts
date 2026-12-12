@@ -1063,7 +1063,7 @@ export const sources: Source[] = [
     publisher: "Palo Alto Networks",
     sourceType: "press_release",
     publishedAt: "2026-02-11",
-    retrievedAt: "2026-09-23",
+    retrievedAt: "2026-12-12",
     volatility: "moderate",
     excerpt:
       "11 Feb 2026 close. The release says CyberArk identity security solutions would continue as a standalone platform.",
@@ -1076,7 +1076,7 @@ export const sources: Source[] = [
     publisher: "Palo Alto Networks",
     sourceType: "press_release",
     publishedAt: "2026-05-12",
-    retrievedAt: "2026-11-22",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "12 May 2026 introduction of Idira as an identity security platform for human, machine, and agentic identities.",
@@ -1086,13 +1086,13 @@ export const sources: Source[] = [
     title: "CyberArk is now Idira FAQ",
     url: "https://live.paloaltonetworks.com/t5/idira-success-blogs/cyberark-is-now-idira-frequently-asked-questions/ba-p/1430244",
     canonicalUrl: "https://live.paloaltonetworks.com/t5/idira-success-blogs/cyberark-is-now-idira-frequently-asked-questions/ba-p/1430244",
-    publisher: "CyberArk community",
+    publisher: "Palo Alto Networks LIVEcommunity",
     sourceType: "official_docs",
-    publishedAt: null,
-    retrievedAt: "2026-11-22",
+    publishedAt: "2026-11-06",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
-      "FAQ saying brand changes toward Idira begin 31 May 2026 and that the platform name becomes Idira in a phased rollout.",
+      "LIVEcommunity FAQ posted 6 Nov 2026 saying that beginning 16 Nov 2026 Idira customers transition to new platforms, resources, and services across Support, Learning, Community, and more.",
   },
   {
     id: "src-vault-databases",

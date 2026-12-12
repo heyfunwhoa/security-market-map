@@ -28,7 +28,7 @@ Privileged elevation, just-in-time access, session controls, credential custody,
 ## Vendors (primary)
 
 - ManageEngine: Mid-market Active Directory administration and privileged access products. Confirm which SKU is installed before comparing it to an enterprise IGA suite.
-- Palo Alto Networks: Closed the CyberArk acquisition on 11 Feb 2026 and introduced Idira on 12 May 2026. Brand changes toward Idira began 31 May 2026. Prisma Cloud remains a cloud-security product. Do not merge Idira, secrets, and CNAPP into one capability row. Palo Alto Networks markets Cortex DSPM for cloud and AI data exposure. Vendor-reported DSPM scope reviewed 2026-12-12.
+- Palo Alto Networks: Closed the CyberArk acquisition on 11 Feb 2026 and introduced Idira on 12 May 2026. Idira customers began moving to Palo Alto Networks support, learning, and community services on 16 Nov 2026. Prisma Cloud remains a cloud-security product. Do not merge Idira, secrets, and CNAPP into one capability row. Palo Alto Networks markets Cortex DSPM for cloud and AI data exposure. Vendor-reported DSPM scope reviewed 2026-12-12.
 - BeyondTrust: Privileged access vendor. Session and vault capabilities are commonly why buyers shortlist them. This seed does not check those capabilities without a cited page.
 - Delinea: PAM vendor known for Secret Server and privileged access. Confirm whether the deal is vaulting, session control, or both.
 - Teleport: Infrastructure access platform. Buyers associate it with certificate-based access to infrastructure. Capability cells are unknown here.
