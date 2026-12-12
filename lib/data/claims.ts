@@ -2158,7 +2158,7 @@ export const claims: Claim[] = [
     verificationStatus: "vendor_published",
     lastCheckedAt: "2026-12-12",
     conflictsWith: [],
-    notes: "Re-checked 26 Oct 2026. The $1 billion figure and the growth sentence in the release are the company's statements, not independently checked. Company valuation and customer names in the boilerplate are not adopted. A 30 Sep 2026 post says existing Oasis customers stay on the Oasis platform.",
+    notes: "Re-checked 12 Dec 2026. The $1 billion figure and the growth sentence in the release are the company's statements, not independently checked. Company valuation and customer names in the boilerplate are not adopted. A 30 Sep 2026 post says existing Oasis customers stay on the Oasis platform.",
   }),
   claim({
     id: "claim-cyera-oasis-customers",
