@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format";
 import Link from "next/link";
 import { PageIntro } from "@/components/chrome";
 import { controlDepths, REVIEWED, runtimeLayers } from "@/lib/data/brief";
@@ -21,7 +22,7 @@ export default function ControlMapPage() {
         title="Seeing an action is not the same as stopping it"
         lede="Use the six dimensions on any category. A product can be strong at inventory and still be unable to block the call in front of you."
       />
-      <p className="mt-4 text-sm text-muted-foreground">Reviewed {REVIEWED}.</p>
+      <p className="mt-4 text-sm text-muted-foreground">Reviewed {formatDate(REVIEWED)}.</p>
       <div className="mt-6 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-ring" tabIndex={0} role="region" aria-label="Six control dimensions (scrollable table)">
         <table className="w-full min-w-[36rem] text-left text-sm">
           <thead className="bg-muted/60">

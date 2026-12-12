@@ -39,7 +39,7 @@ export default function IncidentsPage() {
       <PageIntro
         kicker="Security incidents"
         title="Incidents"
-        lede="Publicly reported incidents that passed editorial review. Each one cites its sources, and gaps stay labelled as unknown. Candidate incidents still under review are not shown."
+        lede="Publicly reported incidents that passed editorial review. Each one cites its sources, and gaps stay labeled Unknown. Candidate incidents still under review are not shown."
       />
       {/* The fallback is the full, unfiltered list so the first paint and no-JS readers get every card. */}
       <Suspense fallback={<div className="mt-8"><IncidentCardList items={incidentFeed} /></div>}>

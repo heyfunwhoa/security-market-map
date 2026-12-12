@@ -42,8 +42,24 @@ export default async function LearnPage({
       <PageIntro
         kicker="Learn"
         title="The words a cybersecurity analyst needs before the logo slide"
-        lede="Explore the glossary, investigate suspicious AWS workload access in the Cedar Ridge scenario, or walk through two calls about a leaked key and standing administrator access."
+        lede="A short AWS security course, the Cedar Ridge investigation, a glossary, and two practice calls about a leaked key and standing administrator access."
       />
+
+      <nav aria-label="On this page" className="mt-6">
+        <ul className="flex flex-wrap gap-x-5 text-sm">
+          {[
+            { href: "#aws-foundations-course", label: "AWS course" },
+            { href: "#cedar-ridge-entry", label: "Cedar Ridge" },
+            { href: "#glossary-heading", label: "Glossary" },
+            { href: "#distinctions", label: "Easy to confuse" },
+            { href: "#scenarios", label: "Two calls" },
+          ].map((item) => (
+            <li key={item.href}>
+              <a href={item.href} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {scenario !== cedarRidgeId && <AwsFoundationsCourse />}
 

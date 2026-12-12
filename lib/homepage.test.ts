@@ -46,7 +46,7 @@ describe("homepage", () => {
 
   it("keeps a link to the glossary instead of the full distinctions", () => {
     const html = home();
-    expect(html).toContain('href="/learn"');
+    expect(html).toContain('href="/learn#glossary-heading"');
     expect(html).not.toContain('id="distinctions"');
   });
 

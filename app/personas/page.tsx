@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageIntro } from "@/components/chrome";
 import { seats } from "@/lib/persona-graph";
-import { FUNCTION_LABEL, FUNCTION_ORDER, humanize } from "@/lib/persona-labels";
+import { FUNCTION_LABEL, FUNCTION_ORDER, clusterLabel } from "@/lib/persona-labels";
 import { acronymGlossary } from "@/lib/data/titles";
 
 export const metadata = { title: "Buyer seats" };
@@ -42,7 +42,7 @@ export default function PersonasPage() {
                       >
                         <span className="font-medium">{seat.name}</span>
                         {acronyms.length > 0 ? <span className="text-muted-foreground"> · {acronyms.slice(0, 3).join(", ")}</span> : null}
-                        <span className="mt-1 block text-muted-foreground">{humanize(seat.profile.cluster)}</span>
+                        <span className="mt-1 block text-muted-foreground">{clusterLabel(seat.profile.cluster)}</span>
                         <span className="mt-1 block">{seat.profile.pains[0]?.pain}</span>
                       </Link>
                     </li>

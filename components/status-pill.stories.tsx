@@ -42,7 +42,7 @@ export const AllStatuses: Story = {
   ),
 };
 
-/** The eight trust labels after narrowing. Colour means trust; every other pill is neutral. */
+/** The nine trust labels after narrowing. Colour means trust; every other pill is neutral. */
 export const TrustLabels: Story = {
   name: "Trust labels (legend)",
   render: () => (
