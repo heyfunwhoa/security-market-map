@@ -1082,6 +1082,32 @@ export const sources: Source[] = [
       "12 May 2026 introduction of Idira as an identity security platform for human, machine, and agentic identities.",
   },
   {
+    id: "src-panw-cortex-cloud-launch",
+    title: "Palo Alto Networks introduces Cortex Cloud",
+    url: "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security",
+    canonicalUrl: "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security",
+    publisher: "Palo Alto Networks",
+    sourceType: "press_release",
+    publishedAt: "2025-02-13",
+    retrievedAt: "2026-12-12",
+    volatility: "moderate",
+    excerpt:
+      "13 Feb 2025 release introducing Cortex Cloud as the next version of Prisma Cloud, merged with Cortex CDR on the Cortex platform. It says existing Prisma Cloud customers will experience a seamless upgrade to Cortex Cloud.",
+  },
+  {
+    id: "src-cortex-cloud-upgrade-guide",
+    title: "Upgrade from Prisma Cloud to Cortex Cloud",
+    url: "https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/upgrade-from-prisma-cloud-to-cortex-cloud",
+    canonicalUrl: "https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/upgrade-from-prisma-cloud-to-cortex-cloud",
+    publisher: "Palo Alto Networks (Cortex Documentation Portal)",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-12",
+    volatility: "fast",
+    excerpt:
+      "Upgrade guide telling customers to move from Prisma Cloud to Cortex Cloud at their own pace: link tenants, copy supported configurations, then migrate CLI workflows.",
+  },
+  {
     id: "src-idira-faq",
     title: "CyberArk is now Idira FAQ",
     url: "https://live.paloaltonetworks.com/t5/idira-success-blogs/cyberark-is-now-idira-frequently-asked-questions/ba-p/1430244",

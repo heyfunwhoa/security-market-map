@@ -5172,7 +5172,7 @@ export const ecosystemProducts: Product[] = [
     slug: "palo-alto-cortex",
     vendorId: "palo-alto-networks",
     name: "Palo Alto Cortex",
-    positioning: "Detection and network-security platform. Not Idira and not Prisma Cloud.",
+    positioning: "Detection and network-security platform. Not Idira. Cortex Cloud, the next version of Prisma Cloud, runs on this platform.",
     primaryCategoryIds: ["xdr", "network-edge"],
     adjacentCategoryIds: ["ndr", "endpoint-security"],
     deployment: ["unknown"],
