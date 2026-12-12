@@ -943,7 +943,7 @@ export const claims: Claim[] = [
   "effectiveTo": null,
   "confidence": "medium",
   "verificationStatus": "vendor_published",
-  "lastCheckedAt": "2026-11-22",
+  "lastCheckedAt": "2026-12-12",
   "conflictsWith": [],
   "notes": "Product/category positioning only. Not independent testing, feature parity, pricing, corporate-ownership verification or a direct-competitor assertion. Validate edition, connector coverage and availability."
 },

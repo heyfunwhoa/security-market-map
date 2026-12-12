@@ -795,7 +795,7 @@ export const sources: Source[] = [
   "publisher": "Palo Alto Networks Cortex",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-22",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
   "excerpt": "Palo Alto Networks markets Cortex DSPM for cloud and AI data exposure."
 },
