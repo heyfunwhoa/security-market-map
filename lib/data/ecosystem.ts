@@ -5148,7 +5148,7 @@ export const ecosystemProducts: Product[] = [
     identityScopes: ["not_an_identity_control"],
     availability: "unknown",
     availabilityNote: unknown,
-    officialUrl: "https://www.crowdstrike.com/",
+    officialUrl: "https://www.crowdstrike.com/en-us/",
     useCaseIds: ["uc-developer-endpoint"],
   }),
   product({

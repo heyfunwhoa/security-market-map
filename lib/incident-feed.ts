@@ -489,11 +489,11 @@ export function talkTrackText(item: FeedIncident): string | null {
   const cited = item.sources
     .filter((source) => note.basedOnSourceIds.includes(source.id))
     .map((source) => `${source.publisher}, ${source.publishedOn ?? "date not stated"}, ${source.url}`);
-  const draft = note.status === "draft" ? " (Draft, not editorially reviewed)" : "";
+  const draft = note.status === "draft" ? "Draft, not editorially reviewed: " : "";
   const caveat = note.sellerCaveat ? `\nCaveat: ${note.sellerCaveat}` : "";
   // Link back to this site so a pasted talk track (Slack, notes) is self-contained.
   const more = `\nMore: ${SITE_URL}/incidents/${item.slug}`;
-  return `${note.headline} Ask: ${note.discoveryQuestion}${caveat}\nSource: ${cited.join("; ")}${draft}${more}`;
+  return `${draft}${note.headline} Ask: ${note.discoveryQuestion}${caveat}\nSource: ${cited.join("; ")}${more}`;
 }
 
 /** Call-prep block: each incident's title and disclosure date with its sourced talk track. */
@@ -552,4 +552,25 @@ export function incidentSearchHits(domainsForCategories?: (ids: string[]) => str
     title: item.incident.title,
     text: `${item.incident.summary} ${item.incident.affectedEcosystems.map(ecosystemLabel).join(" ")} ${INCIDENT_KIND_LABELS[item.incident.kind]} ${item.industries.map(industryLabel).join(" ")} ${item.secretTypes.map(secretTypeLabel).join(" ")} ${item.exposureLocations.map(exposureLocationLabel).join(" ")} ${item.incident.techniqueIds.join(" ")}`,
   }));
+}
+
+/** A piece of an incident note: plain text, or a reference to another incident in the feed. */
+export type NotePart = { text: string } | { slug: string; title: string };
+
+/**
+ * Split a note on `incident:<id>` references so pages can link them by title instead of
+ * showing the raw id. Ids that are not in the feed stay as plain text.
+ */
+export function incidentNoteParts(note: string): NotePart[] {
+  const parts: NotePart[] = [];
+  let last = 0;
+  for (const match of note.matchAll(/incident:[a-z0-9-]+/g)) {
+    const other = incidentFeed.find((entry) => entry.incident.id === match[0]);
+    if (!other) continue;
+    if (match.index > last) parts.push({ text: note.slice(last, match.index) });
+    parts.push({ slug: other.slug, title: other.incident.title });
+    last = match.index + match[0].length;
+  }
+  if (last < note.length) parts.push({ text: note.slice(last) });
+  return parts;
 }

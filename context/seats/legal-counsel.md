@@ -26,7 +26,7 @@ _None recorded._
 
 ## Pains
 
-- Short incident disclosure windows for public companies — sourced ([K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
+- Short incident disclosure windows for public companies — sourced ([K&L Gates](https://www.klgates.com/thought-leadership/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
 - Data processing terms vary by vendor and region — hypothesis
 
 ## Objections
@@ -45,7 +45,7 @@ _None recorded._
 
 ## Buying triggers
 
-- The company becomes subject to SEC cybersecurity disclosure rules or files its first annual disclosure. — sourced ([K&L Gates](https://www.klgates.com/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
+- The company becomes subject to SEC cybersecurity disclosure rules or files its first annual disclosure. — sourced ([K&L Gates](https://www.klgates.com/thought-leadership/SEC-Adopts-Final-Rules-for-Cybersecurity-Disclosures-8-7-2023))
 
 ## Not a fit when
 

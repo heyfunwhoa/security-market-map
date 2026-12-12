@@ -498,7 +498,7 @@ export const endpointDirSources: Source[] = [
   src({
     id: "src-ed-daylight-siliconangle",
     title: "SiliconANGLE — Daylight raises $80M",
-    url: "https://siliconangle.com/?p=853760",
+    url: "https://siliconangle.com/2026/11/10/ai-driven-managed-security-startup-daylight-raises-80m-on-40-fold-revenue-growth/",
     publisher: "SiliconANGLE",
     sourceType: "news",
     publishedAt: null,

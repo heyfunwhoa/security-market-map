@@ -107,7 +107,7 @@ export const publicMonitoringProducts: Product[] = [
     primaryCategoryIds: ["threat-intelligence"], adjacentCategoryIds: ["itdr"], useCaseIds: [],
     deployment: ["unknown"], identityScopes: ["human"], availability: "unknown",
     availabilityNote: "The cited page describes organization-linked alerts. Confirm lookback, retention and covered sources.",
-    officialUrl: "https://www.slcyber.io/threat",
+    officialUrl: "https://www.slcyber.io/searchlight-threat",
   }, {
     id: "aws-iam-access-analyzer-s3", slug: "aws-iam-access-analyzer-s3", vendorId: "amazon-web-services", name: "AWS IAM Access Analyzer for S3",
     positioning: "Cloud teams can review which S3 general purpose buckets grant public or cross-account access and which permissions allow it.",
@@ -232,7 +232,7 @@ export const publicMonitoringProducts: Product[] = [
     positioning: "Expander shows whether Xpanse discovered an asset or the customer supplied it, and which observed data matched the starting identifier.", primaryCategoryIds: ["external-attack-surface"], adjacentCategoryIds: [],
     useCaseIds: [], deployment: ["unknown"],
     identityScopes: ["not_an_identity_control"], availability: "unknown",
-    availabilityNote: "The guide excludes attribution evidence for services and websites. A platform or subsidiary owner still needs to confirm responsibility.", officialUrl: "https://docs-cortex.paloaltonetworks.com/r/Cortex-XPANSE/2/Cortex-Xpanse-Expander-User-Guide/Asset-Attribution",
+    availabilityNote: "The guide excludes attribution evidence for services and websites. A platform or subsidiary owner still needs to confirm responsibility.", officialUrl: "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/inventory/asset-attribution",
   },
   {
     id: "salt-connect", slug: "salt-connect", vendorId: "salt-security", name: "Salt Connect",
@@ -344,7 +344,7 @@ const evidence: ProductEvidence[] = [
   }, {
     key: "searchlight-credentials", productId: "searchlight-threat", publisher: "Searchlight Cyber", title: "Searchlight Threat",
     checkedAt: "2026-11-26",
-    url: "https://www.slcyber.io/threat", type: "vendor_marketing", section: "Organization-linked activity and credential alerts",
+    url: "https://www.slcyber.io/searchlight-threat", type: "vendor_marketing", section: "Organization-linked activity and credential alerts",
     statement: "Searchlight says it connects credentials circulating on external sources to an organization and surfaces alerts with context for an analyst.",
     caveat: "The cited material leaves current password validity, successful account use and identity-provider remediation unconfirmed.",
   }, {
@@ -378,7 +378,7 @@ const evidence: ProductEvidence[] = [
   },
   {
     key: "github-availability", productId: "github-secret-scanning", publisher: "GitHub", title: "Public monitoring for enterprises generally available",
-    url: "https://github.blog/changelog/2026-10-28-public-monitoring-for-enterprises-generally-available/", type: "official_docs", publishedAt: "2026-10-28", section: "Release announcement and eligibility",
+    url: "https://blog.github.com/changelog/2026-10-28-public-monitoring-for-enterprises-generally-available/", type: "official_docs", publishedAt: "2026-10-28", section: "Release announcement and eligibility",
     statement: "GitHub announced general availability on October 28, 2026 and says public monitoring is included with GitHub Secret Protection at no additional charge.",
     caveat: "The linked product documentation specifies GitHub Enterprise Cloud with Secret Protection or GitHub Advanced Security enabled.",
   },
@@ -539,7 +539,7 @@ const evidence: ProductEvidence[] = [
   },
   {
     key: "xpanse-attribution", productId: "palo-alto-xpanse", publisher: "Palo Alto Networks", title: "Asset Attribution",
-    url: "https://docs-cortex.paloaltonetworks.com/r/Cortex-XPANSE/2/Cortex-Xpanse-Expander-User-Guide/Asset-Attribution", type: "official_docs",
+    url: "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/inventory/asset-attribution", type: "official_docs",
     section: "Attribution evidence and origin",
     statement: "Expander shows whether Xpanse discovered an asset or the customer supplied it, and which observed data matched the starting identifier.",
     caveat: "The guide excludes attribution evidence for services and websites. A platform or subsidiary owner still needs to confirm responsibility.",

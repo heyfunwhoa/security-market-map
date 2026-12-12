@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { StatusPill } from "@/components/chrome";
 import { CopyTalkTrack } from "@/components/copy-talk-track";
+import { SomethingOff } from "@/components/something-off";
 import { catalog } from "@/lib/catalog";
 import { formatDate } from "@/lib/format";
 import {
@@ -15,6 +16,7 @@ import {
   secretTypeLabel,
   incidentFeed,
   incidentFilterUrl,
+  incidentNoteParts,
   NO_INCIDENT_FILTERS,
   sourceTypeLabel,
   talkTrackText,
@@ -46,10 +48,18 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
   const related = relatedIncidentsFor(incident.id);
   const hasRelated = related.followsFrom.length + related.ledTo.length + related.groups.length > 0;
   const noteSources = salesNote ? sources.filter((source) => salesNote.basedOnSourceIds.includes(source.id)) : [];
+  const rights = new Set(sources.map((source) => source.rightsNote ?? ""));
+  const sharedRights = sources.length > 1 && rights.size === 1 ? [...rights][0] || null : null;
+  const notStated = [
+    incident.affectedEcosystems.length ? null : "Ecosystems",
+    item.industries.length ? null : "Industry",
+    item.secretTypes.length ? null : "Secret type",
+    item.exposureLocations.length ? null : "Where it was exposed",
+  ].filter((label): label is string => label !== null);
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10">
-      <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/incidents", label: "Incidents" }]} current={incident.title} />
+      <Breadcrumbs parents={[{ href: "/", label: "Home" }, { href: "/incidents", label: "Incidents" }]} current="Incident" />
       <header className="max-w-3xl">
         <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">{INCIDENT_KIND_LABELS[incident.kind]}</p>
         <h1 className="mt-2 text-3xl tracking-tight text-balance sm:text-4xl">{incident.title}</h1>
@@ -57,8 +67,12 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
           <StatusPill status={incident.reviewStatus} />
           <StatusPill status={incident.epistemicStatus} />
           <span>Disclosed {formatDate(incident.disclosedOn)}</span>
-          <span aria-hidden="true">·</span>
-          <span>Occurred: {incident.occurredOn ? formatDate(incident.occurredOn) : "not stated"}</span>
+          {incident.occurredOn && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>Occurred {formatDate(incident.occurredOn)}</span>
+            </>
+          )}
           <span aria-hidden="true">·</span>
           <span>Last reviewed {formatDate(incident.lastReviewedOn)}</span>
         </div>
@@ -154,7 +168,17 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
             <h2 id="unknowns" className="text-lg font-semibold">What is not known</h2>
             {incident.uncertaintyNotes.length ? (
               <ul className="mt-2 list-disc space-y-1 pl-6 leading-7">
-                {incident.uncertaintyNotes.map((note) => <li key={note}>{note}</li>)}
+                {incident.uncertaintyNotes.map((note) => (
+                  <li key={note}>
+                    {incidentNoteParts(note).map((part, index) =>
+                      "slug" in part ? (
+                        <Link key={index} href={`/incidents/${part.slug}`} className={linkClass}>{part.title}</Link>
+                      ) : (
+                        <span key={index}>{part.text}</span>
+                      ),
+                    )}
+                  </li>
+                ))}
               </ul>
             ) : (
               <p className="mt-2 text-sm text-muted-foreground">No open questions recorded. That does not mean the record is complete.</p>
@@ -163,6 +187,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
 
           <section aria-labelledby="sources">
             <h2 id="sources" className="text-lg font-semibold">Sources ({sources.length})</h2>
+            {sharedRights && <p className="mt-1 text-sm text-muted-foreground">Rights: {sharedRights}</p>}
             <ul className="mt-3 space-y-3">
               {sources.map((source) => (
                 <li key={source.id} className="rounded-lg border border-border p-4 text-sm">
@@ -170,9 +195,10 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
                     {source.publisher} <span className="font-normal text-muted-foreground">· {sourceTypeLabel(source.type)}</span>
                   </p>
                   <p className="mt-1 text-muted-foreground">
-                    Published {formatDate(source.publishedOn)} · Reviewed {formatDate(source.lastReviewedOn)}
+                    {source.publishedOn ? `Published ${formatDate(source.publishedOn)}` : "Publish date not given"} · Reviewed{" "}
+                    {formatDate(source.lastReviewedOn)}
                   </p>
-                  {source.rightsNote && <p className="mt-1 text-muted-foreground">Rights: {source.rightsNote}</p>}
+                  {!sharedRights && source.rightsNote && <p className="mt-1 text-muted-foreground">Rights: {source.rightsNote}</p>}
                   <a data-atlas-citation href={source.url} className={`mt-2 inline-block break-all ${linkClass}`} rel="noreferrer">
                     Open source<span className="sr-only"> from {source.publisher} (external site)</span> ↗
                   </a>
@@ -183,8 +209,8 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
 
           <section aria-labelledby="classification">
             <h2 id="classification" className="text-lg font-semibold">Classification</h2>
-            <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
-              <div>
+            <dl className="mt-3 grid grid-cols-2 gap-3 text-sm lg:grid-cols-3">
+              <div className="col-span-2 lg:col-span-1">
                 <dt className="text-muted-foreground">MITRE ATT&CK</dt>
                 <dd className="mt-1">
                   {item.brief?.attack.length ? (
@@ -205,7 +231,7 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
                         </li>
                       ))}
                       <li className="text-muted-foreground">
-                        {item.brief.attackVersion}
+                        MITRE ATT&CK {item.brief.attackVersion}
                       </li>
                     </ul>
                   ) : incident.techniqueIds.length ? (
@@ -217,35 +243,39 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
               </div>
               {item.brief && (
                 <>
-                  <div>
+                  <div className="col-span-2 lg:col-span-1">
                     <dt className="text-muted-foreground">How they got in</dt>
                     <dd className="mt-1">{item.brief.entry}</dd>
                   </div>
-                  <div>
+                  <div className="col-span-2 lg:col-span-1">
                     <dt className="text-muted-foreground">What was taken</dt>
                     <dd className="mt-1">
                       {item.brief.taken}
                       {item.brief.notTaken && <span className="text-muted-foreground"> · Not taken: {item.brief.notTaken}</span>}
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-muted-foreground">Secret involved</dt>
-                    <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.secretInvolved]}</dd>
-                  </div>
+                  {!(item.brief.secretInvolved === "yes" && item.secretTypes.length > 0) && (
+                    <div>
+                      <dt className="text-muted-foreground">Secret involved</dt>
+                      <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.secretInvolved]}</dd>
+                    </div>
+                  )}
                   <div>
                     <dt className="text-muted-foreground">Attacker used AI</dt>
                     <dd className="mt-1">{SECRET_INVOLVED_LABELS[item.brief.attackerUsedAi]}</dd>
                   </div>
                 </>
               )}
-              <div>
-                <dt className="text-muted-foreground">Ecosystems</dt>
-                <dd className="mt-1">{incident.affectedEcosystems.map(ecosystemLabel).join(", ") || "Not stated"}</dd>
-              </div>
-              <div>
+              {incident.affectedEcosystems.length > 0 && (
+                <div>
+                  <dt className="text-muted-foreground">Ecosystems</dt>
+                  <dd className="mt-1">{incident.affectedEcosystems.map(ecosystemLabel).join(", ")}</dd>
+                </div>
+              )}
+              {item.industries.length > 0 && <div>
                 <dt className="text-muted-foreground">Industry</dt>
                 <dd className="mt-1">
-                  {item.industries.length ? (
+                  {(
                     item.industries.map((industry, index) => (
                       <span key={industry}>
                         {index > 0 && ", "}
@@ -257,11 +287,9 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
                         </Link>
                       </span>
                     ))
-                  ) : (
-                    "Not stated"
                   )}
                 </dd>
-              </div>
+              </div>}
               <FilterLinks
                 label="Secret type"
                 ids={item.secretTypes}
@@ -274,10 +302,18 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
                 labelFor={exposureLocationLabel}
                 hrefFor={(location) => incidentFilterUrl({ ...NO_INCIDENT_FILTERS, location })}
               />
-              <div>
-                <dt className="text-muted-foreground">Packages</dt>
-                <dd className="mt-1">{incident.packageIds.length ? incident.packageIds.join(", ") : "None linked"}</dd>
-              </div>
+              {incident.packageIds.length > 0 && (
+                <div>
+                  <dt className="text-muted-foreground">Packages</dt>
+                  <dd className="mt-1">{incident.packageIds.join(", ")}</dd>
+                </div>
+              )}
+              {notStated.length > 0 && (
+                <div className="col-span-2 lg:col-span-3">
+                  <dt className="text-muted-foreground">Not stated by the sources</dt>
+                  <dd className="mt-1">{notStated.join(", ")}</dd>
+                </div>
+              )}
             </dl>
             <p className="mt-3 text-sm text-muted-foreground">
               {item.exposureNote && <>Secret details: {item.exposureNote} </>}
@@ -287,9 +323,9 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
             </p>
           </section>
 
-          <section aria-labelledby="related-incidents">
+          {hasRelated && <section aria-labelledby="related-incidents">
             <h2 id="related-incidents" className="text-lg font-semibold">Related incidents</h2>
-            {hasRelated ? (
+            {(
               <ul className="mt-3 space-y-3">
                 {related.followsFrom.map(({ item: other, relation }) => (
                   <li key={relation.id} className="rounded-lg border border-border p-4 text-sm">
@@ -333,12 +369,8 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="mt-2 text-sm text-muted-foreground">
-                No reviewed links to other incidents yet. Shared ecosystems or timing alone are not treated as a link.
-              </p>
             )}
-          </section>
+          </section>}
 
           <section aria-labelledby="market-categories">
             <h2 id="market-categories" className="text-lg font-semibold">Related market categories</h2>
@@ -370,14 +402,29 @@ export default async function IncidentPage({ params }: { params: Promise<{ slug:
         </div>
       </div>
 
-      <nav aria-label="Back to incidents" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-4 text-sm">
-        <Link href="/incidents" className={linkClass}>← All incidents</Link>
-        {incident.affectedEcosystems.map((ecosystem) => (
-          <Link key={ecosystem} href={incidentFilterUrl({ ...NO_INCIDENT_FILTERS, ecosystem })} className={linkClass}>
-            ← More {ecosystemLabel(ecosystem)} incidents
-          </Link>
-        ))}
-      </nav>
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border pt-4 text-sm">
+        <nav aria-label="Back to incidents" className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <Link href="/incidents" className={`inline-flex min-h-11 items-center ${linkClass}`}>← All incidents</Link>
+          {incident.affectedEcosystems.length > 0 && (
+            <>
+              <span className="text-muted-foreground">More in:</span>
+              <ul className="flex flex-wrap gap-2">
+                {incident.affectedEcosystems.map((ecosystem) => (
+                  <li key={ecosystem}>
+                    <Link
+                      href={incidentFilterUrl({ ...NO_INCIDENT_FILTERS, ecosystem })}
+                      className="inline-flex min-h-11 items-center rounded-full border border-border px-3 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      {ecosystemLabel(ecosystem)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </nav>
+        <SomethingOff label="Something off with this incident?" record={incident.id} />
+      </div>
     </main>
   );
 }
@@ -393,20 +440,19 @@ function FilterLinks({
   labelFor: (id: string) => string;
   hrefFor: (id: string) => string;
 }) {
+  if (ids.length === 0) return null;
   return (
     <div>
       <dt className="text-muted-foreground">{label}</dt>
       <dd className="mt-1">
-        {ids.length
-          ? ids.map((id, index) => (
+        {ids.map((id, index) => (
               <span key={id}>
                 {index > 0 && ", "}
                 <Link href={hrefFor(id)} className="rounded-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
                   {labelFor(id)}
                 </Link>
               </span>
-            ))
-          : "Not stated"}
+            ))}
       </dd>
     </div>
   );

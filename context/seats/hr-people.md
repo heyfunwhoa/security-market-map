@@ -26,7 +26,7 @@ _None recorded._
 
 ## Pains
 
-- Offboarding has no clear owner, so former staff keep access — sourced ([Efficiently Connected](https://www.efficientlyconnected.com/?p=9885))
+- Offboarding has no clear owner, so former staff keep access — sourced ([Efficiently Connected](https://www.efficientlyconnected.com/employee-offboarding-security-access-risk/))
 - Access changes lag HR events — hypothesis
 - People-risk cases need fairness and privacy — hypothesis
 
