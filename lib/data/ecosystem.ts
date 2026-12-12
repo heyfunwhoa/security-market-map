@@ -5217,7 +5217,7 @@ export const ecosystemRelationships: Relationship[] = [
     type: "direct_competitor",
     useCaseId: "uc-finding-route",
     rationale:
-      "Both are IT vulnerability-management candidates. On 26 Oct 2026 Qualys matches CVEs to an inventory, and Tenable describes asset discovery and exploit prioritization. Neither page says missing patches, so the vulnerability-findings cell stays empty. The edge is a shortlist, not parity.",
+      "Both are IT vulnerability-management candidates. On 26 Oct 2026 Qualys matches CVEs to an inventory, and Tenable describes asset discovery and exploit prioritization. Neither page says missing patches, so the vulnerability-findings cell stays empty. On 12 Dec 2026 the Tenable homepage menu separately lists a Tenable Patch Management product; it has not been reviewed and does not change this edge. The edge is a shortlist, not parity.",
     sourceId: "src-tenable-home",
   },
   {
