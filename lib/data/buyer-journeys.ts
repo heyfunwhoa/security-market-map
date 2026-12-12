@@ -332,7 +332,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       appliesIf: "The credential can reach systems that store, process or transmit payment card data, or affect their security.",
       relevance: "Requirement 8 covers identification and authentication, including accounts used by systems and applications.",
       csfCategoryIds: ["PR.AA", "PR.DS"],
-      caution: "Confirm your assessment scope and the exact sub-requirements with your assessor.",
+      caution: "Access to the standard is licensed: PCI SSC releases it only under its licence agreement, so its text was not checked here. Confirm your assessment scope and the exact sub-requirements with your assessor.",
       requirementTextVerified: false,
     },
     {
@@ -340,7 +340,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       appliesIf: "You provide a service whose customers rely on a SOC 2 report, and the credential reaches in-scope systems.",
       relevance: "Logical access and incident response criteria are commonly tested. Your auditor’s control descriptions define what evidence is expected.",
       csfCategoryIds: ["PR.AA", "RS.MA"],
-      caution: "An attestation on your described controls. It does not prescribe tools.",
+      caution: "AICPA sells its SOC 2 guide, and the criteria text could not be opened for this review. An attestation on your described controls; it does not prescribe tools.",
       requirementTextVerified: false,
     },
     {
@@ -348,7 +348,7 @@ export const exposedMachineCredentials: BuyerJourney = {
       appliesIf: "You maintain or are pursuing an ISO/IEC 27001 certified ISMS that covers the affected systems.",
       relevance: "Annex A includes controls on authentication information and access rights that apply to machine credentials.",
       csfCategoryIds: ["PR.AA", "GV.PO"],
-      caution: "The standard is copyrighted. Check the licensed text and your Statement of Applicability.",
+      caution: "ISO/IEC 27001 is a paid, copyrighted standard, so its text was not checked here. Check your purchased copy and your Statement of Applicability.",
       requirementTextVerified: false,
     },
     {
