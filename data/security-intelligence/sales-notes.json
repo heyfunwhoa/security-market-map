@@ -1901,11 +1901,11 @@
     "roleNotes": [
       {
         "roleId": "appsec",
-        "note": "The access was patched, but the flaw isn't described; assume ordinary bugs found faster."
+        "note": "DoorDash patched the affected systems but hasn't described the flaw."
       },
       {
         "roleId": "ciso",
-        "note": "AI tooling makes old gaps cheaper to find, not new gaps."
+        "note": "DoorDash says it's expanding its own use of AI to find and fix vulnerabilities."
       }
     ],
     "basedOnSourceIds": [
@@ -1919,7 +1919,7 @@
   {
     "incidentId": "incident:m365-device-code-phishing-rogue-devices-2026",
     "status": "draft",
-    "headline": "A phished sign-in code let attackers register their own device in 305 Microsoft 365 tenants.",
+    "headline": "A phished sign-in code let attackers register their own device at 305 organizations using Microsoft 365.",
     "discoveryQuestion": "Who can register a device in your Entra ID, and is device code sign-in blocked?",
     "avoid": "Don't say MFA failed. The user approved the code.",
     "sellerCaveat": "A password reset doesn't remove access; the rogue device has to be deleted.",
@@ -1990,7 +1990,7 @@
   {
     "incidentId": "incident:cyberstrikeai-isp-linux-intrusion-2026",
     "status": "draft",
-    "headline": "An AI-assisted attacker pulled database passwords from an app's config and reached other servers in minutes.",
+    "headline": "An AI-assisted attacker took database credentials from an app's config and reached other servers in minutes.",
     "discoveryQuestion": "What credentials sit in your app config files, and what could they reach?",
     "avoid": "Don't call it a fully autonomous attack. Microsoft says the evidence doesn't show that.",
     "sellerCaveat": "Microsoft doesn't name the entry flaw in the PHP app.",
@@ -2015,7 +2015,7 @@
   {
     "incidentId": "incident:ai-agents-payment-processor-card-theft-2026",
     "status": "draft",
-    "headline": "An attacker's AI agents tested 26 payment providers for about $3 each, using leaked keys and old flaws.",
+    "headline": "An attacker's AI agents tested 26 payment and affiliate providers for about $3 each, using leaked keys and web flaws.",
     "discoveryQuestion": "Are any of your API or merchant keys sitting in a public repo or SDK sample?",
     "avoid": "Don't say the cards were live. SOCRadar didn't check them.",
     "sellerCaveat": "SOCRadar has medium confidence, based only on the attacker's server.",
@@ -2065,7 +2065,7 @@
   {
     "incidentId": "incident:openrouter-inference-provider-prompt-leaks-2026",
     "status": "draft",
-    "headline": "OpenRouter dropped three AI inference providers after tests showed data handled outside their stated policies.",
+    "headline": "OpenRouter dropped three AI inference providers after researchers reported compromised data or broken data policies.",
     "discoveryQuestion": "Do you know which providers actually process your AI prompts, and how would you check?",
     "avoid": "Don't say OpenRouter was breached or name the three. It says it wasn't and doesn't name them.",
     "sellerCaveat": "Details came from researchers' canary tests, not a breach report.",
@@ -2086,14 +2086,14 @@
   {
     "incidentId": "incident:cleverbridge-payment-card-data-2026",
     "status": "draft",
-    "headline": "Someone copied personal and some card data from Cleverbridge, which runs checkout for software sellers.",
+    "headline": "A third party copied personal and some card data from Cleverbridge's e-commerce platform.",
     "discoveryQuestion": "Who runs checkout for you, and what customer data do they keep?",
     "avoid": "Don't say how they got in. Cleverbridge hasn't said.",
     "sellerCaveat": "Cleverbridge calls the card data a small amount; CVVs only in a minority of cases.",
     "roleNotes": [
       {
         "roleId": "ciso",
-        "note": "Customers of the software sellers were notified, not just the sellers."
+        "note": "Individual buyers are being notified, not only the businesses that use Cleverbridge."
       }
     ],
     "basedOnSourceIds": [
