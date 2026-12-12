@@ -3343,10 +3343,10 @@ export const claims: Claim[] = [
   effectiveTo: null,
   confidence: "medium",
   verificationStatus: "vendor_published",
-  lastCheckedAt: "2026-10-26",
+  lastCheckedAt: "2026-12-12",
   conflictsWith: [],
   notes:
-    "The detection sentence is not limited to the endpoint, so it does not fill an endpoint-detection cell, and it does not fill an identity-threat cell. Analyst leader lines, ratings, and quotations were not adopted. The page names SaaS, on-premises, hybrid, and air-gapped deployment without saying which SKU uses which.",
+    "The detection sentence is not limited to the endpoint, so it does not fill an endpoint-detection cell, and it does not fill an identity-threat cell. On 12 Dec 2026 the endpoint and identity section also says it detects and disrupts identity-based attacks in real time; that vendor bullet is not adopted here and would need its own reviewed claim. Analyst leader lines, ratings, and quotations were not adopted. The page names SaaS, on-premises, hybrid, and air-gapped deployment without saying which SKU uses which.",
 },
 {
   id: "claim-splunk-telemetry",

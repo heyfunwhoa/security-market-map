@@ -2036,7 +2036,7 @@ export const sources: Source[] = [
     publisher: "SentinelOne",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "SentinelOne describes endpoint and identity protection in one agent, and a separate sentence says the platform detects, contains, and responds to threats.",
