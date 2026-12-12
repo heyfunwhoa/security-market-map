@@ -307,7 +307,7 @@ export const sacrIdentityGapProducts: Product[] = [
     vendorId: "permiso",
     name: "Permiso Protect and Defend",
     positioning:
-      "Posture and detection on the Universal Identity Graph. Protect: inventory and exposure risk, threat-driven exposure analysis from 1,500+ P0 Labs detection signals, identity attack paths, MFA gaps, key and password age, excess privileges and zombie accounts. Defend: ITDR for account takeover, data theft and insider risk across IdPs, IaaS, PaaS and SaaS (for example AWS, Azure, GCP, GitHub, Slack, Salesforce, Snowflake), with multi-plane alerts and watchlists.",
+      "Posture and detection on the Universal Identity Graph. Protect: inventory and exposure risk, threat-driven exposure analysis from 1,500+ P0 Labs detection signals, identity attack paths, MFA gaps, key and password age, excess privileges and zombie accounts. Defend: ITDR for account takeover, data theft and insider risk across IdPs, IaaS, PaaS and SaaS (for example AWS, Azure, GCP, GitHub, Slack, Salesforce, Snowflake), with watchlists.",
     primaryCategoryIds: ["itdr"],
     adjacentCategoryIds: ["nhi", "ciem"],
     deployment: ["saas"],
@@ -410,6 +410,7 @@ type SourceSeed = {
   publisher: string;
   sourceType: Source["sourceType"];
   publishedAt: string | null;
+  retrievedAt?: string;
   excerpt: string;
 };
 
@@ -581,7 +582,8 @@ const seeds: SourceSeed[] = [
     sourceType: "vendor_marketing",
     publishedAt: null,
     excerpt:
-      "ITDR for account takeover, data theft and insider risk across IdPs, IaaS, PaaS and SaaS such as AWS, Azure, GCP, GitHub, Slack, Salesforce and Snowflake; multi-plane alerts; watchlists.",
+      "Permiso markets ITDR for human and non-human identities, detecting account takeover, data theft and insider risk (with watchlists) across identity providers, IaaS, PaaS and SaaS environments such as AWS, Azure, GCP, GitHub, Slack, Salesforce and Snowflake.",
+    retrievedAt: "2026-12-12",
   },
   {
     id: "src-sacr-gap-permiso-ai",
@@ -634,7 +636,7 @@ export const sacrIdentityGapSources: Source[] = seeds.map((seed) => ({
   publisher: seed.publisher,
   sourceType: seed.sourceType,
   publishedAt: seed.publishedAt,
-  retrievedAt: CHECKED,
+  retrievedAt: seed.retrievedAt ?? CHECKED,
   volatility: seed.sourceType === "press_release" ? "stable" : "fast",
   excerpt: seed.excerpt,
 }));

@@ -3100,7 +3100,7 @@ export const ecosystemVendors: Vendor[] = [
     formerNames: [],
     website: "https://www.tenable.com/",
     positioning:
-      "IT vulnerability management vendor. Some products reach cloud and web apps. Do not treat the company name as SCA, CSPM, and VM at once. Tenable markets integrated DSPM within Tenable One Cloud Exposure. Vendor-reported DSPM scope reviewed 2026-10-13. On 26 Oct 2026 the homepage describes vulnerability management as asset discovery and exploit prioritization, and does not say missing patches. The cloud exposure sentence names misconfigurations, entitlements, and vulnerabilities together.",
+      "IT vulnerability management vendor. Some products reach cloud and web apps. Do not treat the company name as SCA, CSPM, and VM at once. Tenable markets integrated DSPM within Tenable One Cloud Exposure. Vendor-reported DSPM scope reviewed 2026-12-12. On 12 Dec 2026 the homepage describes vulnerability management as asset discovery and exploit prioritization, and that description does not say missing patches; the homepage menu separately lists a Tenable Patch Management product. The cloud exposure sentence names misconfigurations, entitlements, and vulnerabilities together.",
     primaryCategoryIds: ["it-vulnerability-management"],
     adjacentCategoryIds: ["cspm", "dast", "cloud-vulnerability", "dspm"],
     identityScopes: ["not_an_identity_control"],
@@ -3224,7 +3224,7 @@ export const ecosystemVendors: Vendor[] = [
     name: "Cyera",
     formerNames: [],
     website: "https://www.cyera.com/",
-    positioning: "Data security posture vendor. Company pages say Cyera completed the Oasis acquisition on 3 Sep 2026 and that the Oasis platform will operate as Cyera Identity. A 30 Sep 2026 post says existing Oasis customers stay on the Oasis platform while integration continues. Cyera Identity is a separate product. No joint data-and-identity enforcement claim is checked. Cyera markets DSPM for data discovery, classification and data-risk visibility. Vendor-reported DSPM scope reviewed 2026-10-13.",
+    positioning: "Data security posture vendor. Company pages say Cyera completed the Oasis acquisition on 3 Sep 2026 and that the Oasis platform will operate as Cyera Identity. A 30 Sep 2026 post says existing Oasis customers stay on the Oasis platform while integration continues. Cyera Identity is a separate product. No joint data-and-identity enforcement claim is checked. Cyera markets DSPM for data discovery, classification and data-risk visibility. Vendor-reported DSPM scope reviewed 2026-12-12.",
     primaryCategoryIds: ["dspm"],
     adjacentCategoryIds: ["ciem", "privacy-governance", "nhi", "agentic-runtime", "ai-data-security", "data-access-governance"],
     identityScopes: ["not_an_identity_control"],
@@ -3240,7 +3240,7 @@ export const ecosystemVendors: Vendor[] = [
     name: "Varonis",
     formerNames: [],
     website: "https://www.varonis.com/",
-    positioning: "Varonis markets DSPM with data discovery, access intelligence and automated risk remediation. Vendor-reported positioning reviewed 2026-10-13; feature depth and effectiveness remain untested.",
+    positioning: "Varonis markets DSPM within its data security platform, with data discovery, permissions analysis and automated remediation. Vendor-reported positioning reviewed 2026-12-12; feature depth and effectiveness remain untested.",
     primaryCategoryIds: ["dspm"],
     adjacentCategoryIds: ["iga", "dlp", "data-access-governance"],
     identityScopes: ["human"],
@@ -3564,7 +3564,7 @@ export const ecosystemVendors: Vendor[] = [
     name: "BigID",
     formerNames: [],
     website: "https://bigid.com/",
-    positioning: "BigID markets DSPM alongside data discovery, classification and AI data security. Vendor-reported positioning reviewed 2026-10-13; feature depth and effectiveness remain untested.",
+    positioning: "BigID markets DSPM and AI security posture management (AI SPM), discovering and classifying sensitive data across cloud, SaaS and on-prem, with posture checks that also cover the AI models and agents reaching that data. Vendor-reported positioning reviewed 2026-12-12; feature depth and effectiveness remain untested.",
     primaryCategoryIds: ["dspm"],
     adjacentCategoryIds: ["privacy-governance", "dlp", "data-access-governance"],
     identityScopes: ["not_an_identity_control"],
@@ -3578,7 +3578,7 @@ export const ecosystemVendors: Vendor[] = [
     formerNames: [],
     website: "https://www.rubrik.com/",
     positioning:
-      "Homepage retrieved 26 Oct 2026 says the platform keeps immutable backups and can recover data sets across cloud, on-premises, and SaaS. Identity recovery and agent inventory on that page are not identity or agent cells. Rubrik describes its DSPM offering as formerly Laminar in a vendor-published customer story. Vendor-reported DSPM scope reviewed 2026-10-13.",
+      "Homepage rechecked 12 Dec 2026 says the platform keeps immutable backups and can recover data sets across cloud, on-premises, and SaaS. Identity recovery and agent inventory on that page are not identity or agent cells. Rubrik describes its DSPM offering as formerly Laminar in a vendor-published customer story. Vendor-reported DSPM scope reviewed 2026-12-12.",
     primaryCategoryIds: ["cyber-recovery"],
     adjacentCategoryIds: ["siem", "grc-controls", "dspm", "err"],
     identityScopes: ["not_an_identity_control"],
@@ -4716,7 +4716,7 @@ export const ecosystemVendors: Vendor[] = [
     name: "Sentra",
     formerNames: [],
     website: "https://www.sentra.io/",
-    positioning: "Sentra markets a data security platform spanning DSPM and AI data readiness. Vendor-reported positioning reviewed 2026-10-13; feature depth and effectiveness remain untested.",
+    positioning: "Sentra markets its Agentic Data Security Platform for data discovery, data hygiene, identity and access, Shadow AI DLP, automated remediation and continuous compliance; the page's call to action reads \"Get Agentic DSPM\". Vendor-reported positioning reviewed 2026-12-12; feature depth and effectiveness remain untested.",
     primaryCategoryIds: ["dspm"],
     adjacentCategoryIds: ["data-access-governance", "ai-data-security"],
     identityScopes: ["not_an_identity_control"],
@@ -4937,7 +4937,7 @@ export const ecosystemVendors: Vendor[] = [
   "name": "AvePoint",
   "formerNames": [],
   "website": "https://www.avepoint.com/",
-  "positioning": "AvePoint markets DSPM through its Confidence Platform, with sensitive-data discovery, access governance and remediation.",
+  "positioning": "AvePoint markets DSPM together with identity and access management on a single platform, with automated discovery of sensitive data, least-privilege access governance and automated remediation across multi-cloud environments.",
   "primaryCategoryIds": [
     "dspm"
   ],
@@ -5172,7 +5172,7 @@ export const ecosystemProducts: Product[] = [
     slug: "palo-alto-cortex",
     vendorId: "palo-alto-networks",
     name: "Palo Alto Cortex",
-    positioning: "Detection and network-security platform. Not Idira and not Prisma Cloud.",
+    positioning: "Detection and network-security platform. Not Idira. Cortex Cloud, the next version of Prisma Cloud, runs on this platform.",
     primaryCategoryIds: ["xdr", "network-edge"],
     adjacentCategoryIds: ["ndr", "endpoint-security"],
     deployment: ["unknown"],
@@ -5217,7 +5217,7 @@ export const ecosystemRelationships: Relationship[] = [
     type: "direct_competitor",
     useCaseId: "uc-finding-route",
     rationale:
-      "Both are IT vulnerability-management candidates. On 26 Oct 2026 Qualys matches CVEs to an inventory, and Tenable describes asset discovery and exploit prioritization. Neither page says missing patches, so the vulnerability-findings cell stays empty. The edge is a shortlist, not parity.",
+      "Both are IT vulnerability-management candidates. On 12 Dec 2026 Qualys matches CVEs to an inventory, and Tenable describes asset discovery and exploit prioritization. Neither page says missing patches, so the vulnerability-findings cell stays empty. The Tenable homepage menu separately lists a Tenable Patch Management product, and the Qualys homepage menu lists TruRisk Eliminate under Risk Remediation; neither has been reviewed and neither changes this edge. The edge is a shortlist, not parity.",
     sourceId: "src-tenable-home",
   },
   {
@@ -5325,7 +5325,7 @@ export const ecosystemRelationships: Relationship[] = [
     type: "direct_competitor",
     useCaseId: "uc-finding-route",
     rationale:
-      "Vulnerability-management shortlist. On 26 Oct 2026 Rapid7 lists vulnerability management, SIEM, and MDR as separate offers, and neither Rapid7 nor Tenable says missing patches. Confirm which offer is in the room. The edge is a shortlist, not parity.",
+      "Vulnerability-management shortlist. On 12 Dec 2026 Rapid7 lists vulnerability management, SIEM, and MDR as separate offers, and neither Rapid7 nor Tenable says missing patches. Confirm which offer is in the room. The edge is a shortlist, not parity.",
     sourceId: "src-rapid7-home",
   },
   {

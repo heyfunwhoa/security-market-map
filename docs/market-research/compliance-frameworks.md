@@ -296,7 +296,7 @@ OSFI Guideline B-13: Technology and Cyber Risk Management. Office of the Superin
 - **Product categories:** `grc-controls`, `cyber-recovery`
 - **ICP segments:** —
 - **Related:** `dora`, `nydfs-500`
-- **Sources:** [Office of the Superintendent of Financial Institutions (Canada)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management)
+- **Sources:** [Office of the Superintendent of Financial Institutions (Canada)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/technology-cyber-risk-management), [Office of the Superintendent of Financial Institutions (Canada)](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-releases-final-guideline-b-13-technology-cyber-risk-management-letter-2022)
 
 ### FCC CPNI rules — `fcc-cpni`
 
@@ -415,7 +415,7 @@ Texas Risk and Authorization Management Program (TX-RAMP). Texas Department of I
 - **Product categories:** `grc-controls`
 - **ICP segments:** —
 - **Related:** `fedramp`, `iso-27001`
-- **Sources:** [Texas Department of Information Resources](https://dir.texas.gov/information-security/texas-risk-and-authorization-management-program-tx-ramp)
+- **Sources:** [Texas Department of Information Resources](https://dir.texas.gov/sites/default/files/2026-02/TX-RAMP%20Program%20Manual%204.0.pdf)
 
 ## Certifiable standards (6)
 
@@ -510,7 +510,7 @@ SOC 2 examination (AICPA Trust Services Criteria). AICPA; United States (used gl
 - **Product categories:** `grc-controls`, `customer-trust`
 - **ICP segments:** —
 - **Related:** `iso-27001`
-- **Sources:** [AICPA & CIMA](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2)
+- **Sources:** [AICPA & CIMA](https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services)
 
 ### Swift CSCF — `swift-cscf`
 

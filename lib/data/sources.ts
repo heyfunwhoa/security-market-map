@@ -675,7 +675,7 @@ export const sources: Source[] = [
   "publisher": "Cyera",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-21",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
   "excerpt": "Cyera markets DSPM for data discovery, classification and data-risk visibility."
 },
@@ -687,9 +687,9 @@ export const sources: Source[] = [
   "publisher": "BigID",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-21",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
-  "excerpt": "BigID markets DSPM alongside data discovery, classification and AI data security."
+  "excerpt": "BigID markets DSPM and AI security posture management (AI SPM), discovering and classifying sensitive data across cloud, SaaS and on-prem, with posture checks that also cover the AI models and agents reaching that data."
 },
 {
   "id": "src-dspm-expansion-varonis-20261013",
@@ -699,9 +699,9 @@ export const sources: Source[] = [
   "publisher": "Varonis",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-21",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
-  "excerpt": "Varonis markets DSPM with data discovery, access intelligence and automated risk remediation."
+  "excerpt": "Varonis markets DSPM within its data security platform, with data discovery, permissions analysis and automated remediation."
 },
 {
   "id": "src-dspm-expansion-sentra-20261013",
@@ -711,9 +711,9 @@ export const sources: Source[] = [
   "publisher": "Sentra",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-21",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
-  "excerpt": "Sentra markets a data security platform spanning DSPM and AI data readiness."
+  "excerpt": "Sentra markets its Agentic Data Security Platform for data discovery, data hygiene, identity and access, Shadow AI DLP, automated remediation and continuous compliance; the page's call to action reads \"Get Agentic DSPM\"."
 },
 {
   "id": "src-dspm-expansion-securiti-20261013",
@@ -747,7 +747,7 @@ export const sources: Source[] = [
   "publisher": "Rubrik",
   "sourceType": "customer_story",
   "publishedAt": null,
-  "retrievedAt": "2026-11-22",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
   "excerpt": "Rubrik describes its DSPM offering as formerly Laminar in a vendor-published customer story."
 },
@@ -759,7 +759,7 @@ export const sources: Source[] = [
   "publisher": "Tenable",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-22",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
   "excerpt": "Tenable markets integrated DSPM within Tenable One Cloud Exposure."
 },
@@ -795,7 +795,7 @@ export const sources: Source[] = [
   "publisher": "Palo Alto Networks Cortex",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-22",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
   "excerpt": "Palo Alto Networks markets Cortex DSPM for cloud and AI data exposure."
 },
@@ -1063,7 +1063,7 @@ export const sources: Source[] = [
     publisher: "Palo Alto Networks",
     sourceType: "press_release",
     publishedAt: "2026-02-11",
-    retrievedAt: "2026-09-23",
+    retrievedAt: "2026-12-12",
     volatility: "moderate",
     excerpt:
       "11 Feb 2026 close. The release says CyberArk identity security solutions would continue as a standalone platform.",
@@ -1076,23 +1076,49 @@ export const sources: Source[] = [
     publisher: "Palo Alto Networks",
     sourceType: "press_release",
     publishedAt: "2026-05-12",
-    retrievedAt: "2026-11-22",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "12 May 2026 introduction of Idira as an identity security platform for human, machine, and agentic identities.",
+  },
+  {
+    id: "src-panw-cortex-cloud-launch",
+    title: "Palo Alto Networks introduces Cortex Cloud",
+    url: "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security",
+    canonicalUrl: "https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security",
+    publisher: "Palo Alto Networks",
+    sourceType: "press_release",
+    publishedAt: "2025-02-13",
+    retrievedAt: "2026-12-12",
+    volatility: "moderate",
+    excerpt:
+      "13 Feb 2025 release introducing Cortex Cloud as the next version of Prisma Cloud, merged with Cortex CDR on the Cortex platform. It says existing Prisma Cloud customers will experience a seamless upgrade to Cortex Cloud.",
+  },
+  {
+    id: "src-cortex-cloud-upgrade-guide",
+    title: "Upgrade from Prisma Cloud to Cortex Cloud",
+    url: "https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/upgrade-from-prisma-cloud-to-cortex-cloud",
+    canonicalUrl: "https://cortex-docs.paloaltonetworks.com/cortex-cloud-posture-management/onboard-and-configure/deployment-steps-and-checklist/upgrade-from-prisma-cloud-to-cortex-cloud",
+    publisher: "Palo Alto Networks (Cortex Documentation Portal)",
+    sourceType: "official_docs",
+    publishedAt: null,
+    retrievedAt: "2026-12-12",
+    volatility: "fast",
+    excerpt:
+      "Upgrade guide telling customers to move from Prisma Cloud to Cortex Cloud at their own pace: link tenants, copy supported configurations, then migrate CLI workflows.",
   },
   {
     id: "src-idira-faq",
     title: "CyberArk is now Idira FAQ",
     url: "https://live.paloaltonetworks.com/t5/idira-success-blogs/cyberark-is-now-idira-frequently-asked-questions/ba-p/1430244",
     canonicalUrl: "https://live.paloaltonetworks.com/t5/idira-success-blogs/cyberark-is-now-idira-frequently-asked-questions/ba-p/1430244",
-    publisher: "CyberArk community",
+    publisher: "Palo Alto Networks LIVEcommunity",
     sourceType: "official_docs",
-    publishedAt: null,
-    retrievedAt: "2026-11-22",
+    publishedAt: "2026-11-06",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
-      "FAQ saying brand changes toward Idira begin 31 May 2026 and that the platform name becomes Idira in a phased rollout.",
+      "LIVEcommunity FAQ posted 6 Nov 2026 saying that beginning 16 Nov 2026 Idira customers transition to new platforms, resources, and services across Support, Learning, Community, and more.",
   },
   {
     id: "src-vault-databases",
@@ -1389,10 +1415,10 @@ export const sources: Source[] = [
     publisher: "OWASP",
     sourceType: "standard",
     publishedAt: "2024-12-24",
-    retrievedAt: "2026-09-24",
+    retrievedAt: "2026-12-12",
     volatility: "moderate",
     excerpt:
-      "OWASP lists ten NHI risks for 2025, from improper offboarding and secret leakage through human use of an NHI. The project ranks risks. It does not rank products.",
+      "OWASP lists ten NHI risks for 2025, numbered NHI1 to NHI10, from improper offboarding and secret leakage through human use of an NHI.",
   },
   {
     id: "src-sacr-nhi-2024",
@@ -1501,7 +1527,7 @@ export const sources: Source[] = [
     author: "Cyera",
     sourceType: "press_release",
     publishedAt: "2026-09-03",
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Cyera says the acquisition closed on 3 Sep 2026, states a value of $1 billion, and says Oasis will operate as Cyera Identity. The figure and the product name are the company's statement, not a reviewed workflow.",
@@ -1514,7 +1540,7 @@ export const sources: Source[] = [
     publisher: "Cyera",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Cyera Identity page describes non-human identity inventory, owners, lifecycle through existing vaults, and secret finding in code, collaboration tools, and tickets. It says the product does not replace the vault.",
@@ -1528,7 +1554,7 @@ export const sources: Source[] = [
     author: "Edith Mendez and Guy Gertner",
     sourceType: "vendor_marketing",
     publishedAt: "2026-09-30",
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "A 30 Sep 2026 Cyera post says existing Oasis customers continue on the Oasis platform with no deployment change, and that integration into Cyera's platform was still underway.",
@@ -1685,9 +1711,9 @@ export const sources: Source[] = [
   "publisher": "AvePoint",
   "sourceType": "vendor_marketing",
   "publishedAt": null,
-  "retrievedAt": "2026-11-22",
+  "retrievedAt": "2026-12-12",
   "volatility": "fast",
-  "excerpt": "AvePoint markets DSPM through its Confidence Platform, with sensitive-data discovery, access governance and remediation."
+  "excerpt": "AvePoint markets DSPM together with identity and access management on a single platform, with automated discovery of sensitive data, least-privilege access governance and automated remediation across multi-cloud environments."
 },
   {
   "id": "src-arexdata-dspm-20261013",
@@ -1933,7 +1959,7 @@ export const sources: Source[] = [
     publisher: "Tenable",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Tenable's vulnerability management sentence is continuous asset discovery and risk-based prioritization. Cloud exposure names misconfigurations, entitlements, and vulnerabilities together.",
@@ -1946,7 +1972,7 @@ export const sources: Source[] = [
     publisher: "Qualys",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt: "Qualys InstaScan matches disclosed CVEs against a live inventory. The homepage does not describe a missing-patch test.",
   },
@@ -1958,7 +1984,7 @@ export const sources: Source[] = [
     publisher: "Rapid7",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Rapid7's homepage names MDR, exposure management, attack surface management, SIEM, cloud security, vulnerability management, and threat intelligence as separate offers.",
@@ -2023,7 +2049,7 @@ export const sources: Source[] = [
     publisher: "CrowdStrike",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Falcon endpoint detection and response detects and prioritizes malicious activity. Next-gen antivirus is a separate protection bullet. Identity Protection is a module name.",
@@ -2036,7 +2062,7 @@ export const sources: Source[] = [
     publisher: "SentinelOne",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "SentinelOne describes endpoint and identity protection in one agent, and a separate sentence says the platform detects, contains, and responds to threats.",
@@ -2062,7 +2088,7 @@ export const sources: Source[] = [
     publisher: "Rubrik",
     sourceType: "vendor_marketing",
     publishedAt: null,
-    retrievedAt: "2026-10-26",
+    retrievedAt: "2026-12-12",
     volatility: "fast",
     excerpt:
       "Rubrik describes immutable backups and recovery of data sets across cloud, on-premises, and SaaS. Identity recovery is a separate sentence.",

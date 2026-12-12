@@ -383,7 +383,7 @@ describe("identity, secrets, and NHI projection", () => {
     const owasp = identitySecretsNhiGraph.edges.find((edge) => edge.catalogRecordId === "claim-owasp-nhi-top10" && edge.predicate === "about");
     expect(owasp?.evidenceBasis).toBe("independently_verified");
     expect(owasp?.assertsProductCapability).toBe(false);
-    expect(owasp?.lastCheckedAt).toBe("2026-09-24");
+    expect(owasp?.lastCheckedAt).toBe("2026-12-12");
 
     const gap = identitySecretsNhiGraph.edges.find((edge) => edge.catalogRecordId === "claim-sailpoint-nhi-gap");
     expect(gap?.evidenceBasis).toBe("needs_review");

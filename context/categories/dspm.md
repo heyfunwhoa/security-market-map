@@ -29,18 +29,18 @@ Discovery and classification of sensitive data in the stores a product can see, 
 ## Vendors (primary)
 
 - Metomic: Metomic describes its SaaS DSPM foundation and expansion into AI-agent data security. Vendor-reported; reviewed 2026-10-13.
-- Cyera: Data security posture vendor. Company pages say Cyera completed the Oasis acquisition on 3 Sep 2026 and that the Oasis platform will operate as Cyera Identity. A 30 Sep 2026 post says existing Oasis customers stay on the Oasis platform while integration continues. Cyera Identity is a separate product. No joint data-and-identity enforcement claim is checked. Cyera markets DSPM for data discovery, classification and data-risk visibility. Vendor-reported DSPM scope reviewed 2026-10-13.
-- Varonis: Varonis markets DSPM with data discovery, access intelligence and automated risk remediation. Vendor-reported positioning reviewed 2026-10-13; feature depth and effectiveness remain untested.
-- BigID: BigID markets DSPM alongside data discovery, classification and AI data security. Vendor-reported positioning reviewed 2026-10-13; feature depth and effectiveness remain untested.
+- Cyera: Data security posture vendor. Company pages say Cyera completed the Oasis acquisition on 3 Sep 2026 and that the Oasis platform will operate as Cyera Identity. A 30 Sep 2026 post says existing Oasis customers stay on the Oasis platform while integration continues. Cyera Identity is a separate product. No joint data-and-identity enforcement claim is checked. Cyera markets DSPM for data discovery, classification and data-risk visibility. Vendor-reported DSPM scope reviewed 2026-12-12.
+- Varonis: Varonis markets DSPM within its data security platform, with data discovery, permissions analysis and automated remediation. Vendor-reported positioning reviewed 2026-12-12; feature depth and effectiveness remain untested.
+- BigID: BigID markets DSPM and AI security posture management (AI SPM), discovering and classifying sensitive data across cloud, SaaS and on-prem, with posture checks that also cover the AI models and agents reaching that data. Vendor-reported positioning reviewed 2026-12-12; feature depth and effectiveness remain untested.
 - Teleskope: Teleskope describes contextual sensitive-data classification, a continuously updated data map, and visibility into identities with access. Vendor-reported positioning reviewed 2026-10-13; scope and effectiveness are not independently tested.
 - Concentric AI: Concentric AI markets DSPM with semantic discovery of structured and unstructured data, access-aware risk assessment, and remediation. Vendor-reported positioning reviewed 2026-10-13; scope and effectiveness are not independently tested.
-- Sentra: Sentra markets a data security platform spanning DSPM and AI data readiness. Vendor-reported positioning reviewed 2026-10-13; feature depth and effectiveness remain untested.
+- Sentra: Sentra markets its Agentic Data Security Platform for data discovery, data hygiene, identity and access, Shadow AI DLP, automated remediation and continuous compliance; the page's call to action reads "Get Agentic DSPM". Vendor-reported positioning reviewed 2026-12-12; feature depth and effectiveness remain untested.
 - Securiti: Securiti markets a data security posture management solution. Vendor-reported positioning reviewed 2026-10-13; feature depth and effectiveness remain untested.
 - Symmetry Systems: Symmetry Systems markets DataGuard with data security posture management. Vendor-reported positioning reviewed 2026-10-13; feature depth and effectiveness remain untested.
 - Theom: Data security candidate. Ownership and current product name were not re-checked.
 - Normalyze: DSPM candidate. No data-store coverage is checked.
 - Eureka: Data security candidate. Do not treat the company name as proof of classification or blocking.
-- AvePoint: AvePoint markets DSPM through its Confidence Platform, with sensitive-data discovery, access governance and remediation.
+- AvePoint: AvePoint markets DSPM together with identity and access management on a single platform, with automated discovery of sensitive data, least-privilege access governance and automated remediation across multi-cloud environments.
 - Arexdata: Arexdata markets DSPM combining data discovery, classification, audit trails and data access governance.
 - TrustLogix: TrustLogix markets TrustDSPM for data-access visibility, excessive-permission analysis and remediation recommendations.
 - Lightbeam: Lightbeam markets DSPM using its Data Identity Graph for sensitive-data discovery, contextual risk assessment and remediation.

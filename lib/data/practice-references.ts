@@ -101,9 +101,10 @@ export const practiceSources = [
   officialSource("src-pci-dss-4-0-1", "PCI DSS v4.0.1, Requirements and Testing Procedures",
     "https://www.pcisecuritystandards.org/document_library/?class=pcidss&doc=pci_dss", "PCI Security Standards Council",
     "Requirement 6 covers secure systems and software. Section 6.5.1 addresses changes to production systems in assessment scope."),
-  officialSource("src-nist-sp800-61r3", "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+  { ...officialSource("src-nist-sp800-61r3", "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
     "https://csrc.nist.gov/pubs/sp/800/61/r3/final", "NIST",
     "A CSF 2.0 Community Profile for preparing for incidents and improving detection, response and recovery. Published April 2025; supersedes Rev. 2 (2012)."),
+    publishedAt: "2025-04-03", retrievedAt: "2026-12-12" },
 ];
 
 type PracticeReference = {

@@ -16,6 +16,8 @@ import { PublicSecretMonitoring } from "@/components/public-secret-monitoring";
 import { EndpointGlossary } from "@/components/endpoint-glossary";
 import { ExternalExposureGuides } from "@/components/external-exposure-guides";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { BuyerJourneyEntry } from "@/components/buyer-journey-entry";
+import { buyerJourneys } from "@/lib/data/buyer-journeys";
 import { SECRETS_COMPARISON_URL, DEVELOPER_ENDPOINT_COMPARISON_URL } from "@/lib/comparison-selection";
 import { AcademyLinks } from "@/components/academy-links";
 import Link from "next/link";
@@ -108,6 +110,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         <span className="font-semibold">Buyer question. </span>
         {category.buyerQuestion}
       </p>
+      {buyerJourneys.filter((journey) => journey.categoryId === category.id).map((journey) => {
+        const useCase = catalog.useCases.find((item) => item.id === journey.useCaseId);
+        return useCase ? <BuyerJourneyEntry key={journey.id} journey={journey} href={`/use-cases/${useCase.slug}/decide`} /> : null;
+      })}
       <ProductSectionNav sections={pageSections} />
       {noSourcedClaims ? (
         <section aria-labelledby="category-empty" className="mt-6 grid overflow-hidden rounded-xl border border-dashed border-stone-500 md:grid-cols-2">
