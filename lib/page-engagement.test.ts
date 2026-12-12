@@ -24,6 +24,8 @@ it("counts visible time once per milestone, pausing in background and starting o
   try {
     assert.equal(pageOnlyEvent({ type: "event", url: tab.location.href })?.url, "https://example.org/a");
     assert.equal(pageOnlyEvent({ type: "pageview", url: "/review/log?record=1" }), null);
+    assert.deepEqual(pageOnlyEvent({ type: "vital", url: "/vendors?q=private", route: "/vendors" }), { type: "vital", url: "https://example.org/vendors", route: "/vendors" });
+    assert.equal(pageOnlyEvent({ type: "vital", url: "/review/log" }), null);
     const leaveA = visit("/a");
     mock.timers.tick(70_000);
     visibility("visible");

@@ -2,6 +2,7 @@
 
 import { track } from "@vercel/analytics";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { isReaderPage, observePageEngagement, pageOnlyEvent } from "@/lib/page-engagement";
@@ -32,5 +33,10 @@ export function PageAnalytics() {
     };
   }, []);
 
-  return <Analytics beforeSend={pageOnlyEvent} />;
+  return (
+    <>
+      <Analytics beforeSend={pageOnlyEvent} />
+      <SpeedInsights beforeSend={pageOnlyEvent} />
+    </>
+  );
 }
