@@ -157,6 +157,8 @@ A useful review ends with an explicit decision for **each potential consumer**:
 - **Account Signal Engine sales workflow:** require corroborating account-specific context before treating competitor activity as an outreach signal.
 - **GTM Revenue OS:** only propose scenario assumptions, never overwrite business actuals or silently change simulated outputs.
 - **Builder Academy:** propose a sanitized educational update if the concept is stable and generalizable.
+- **Security incident feed:** if the research names a real, sourced incident, propose it as a candidate batch in `data/security-intelligence/candidates/` under the [intake runbook](../security-intelligence/intake-runbook.md), never straight into the seed file.
+- **Secret Scanning Atlas:** route detector, scanning-source and connector changes there as a proposal; stack atlas keeps the company summary and packaging.
 - **No update:** document it. This is often the right result for promotional, duplicate, stale or low-materiality posts.
 
 Use the accepted [Research Evidence Boundary ADR](https://github.com/heyfunwhoa/technical-docs-platform/blob/main/architecture/ADR-001-research-evidence-boundary.md) for current cross-repository ownership. The proposed Research Intelligence Lifecycle path was not present on main when checked 2026-10-13 and is not an adopted dependency. Use [Contributing research](../../CONTRIBUTING.md) for the submission checklist and publication stages.

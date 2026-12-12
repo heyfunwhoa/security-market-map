@@ -86,5 +86,21 @@
     "url": "https://www.ox.security/feed/",
     "format": "rss",
     "note": "The feed lists only the newest post, so weekly runs can miss posts in busy weeks. Watched anyway as the only official feed OX publishes."
+  },
+  {
+    "id": "hush-security-blog",
+    "vendorId": "hush-security",
+    "label": "Hush Security blog",
+    "url": "https://www.hush.security/feed/",
+    "format": "rss",
+    "note": "NHI and agent access vendor. Launches and standards posts (such as its WAG post) appear here alongside how-to guides. About ten posts from 2026-12-01 to 2026-12-10, and the feed lists only the newest ten, so a busy week could drop items between weekly runs. Checked 2026-12-11."
+  },
+  {
+    "id": "openai-news",
+    "vendorId": "openai",
+    "label": "OpenAI News",
+    "url": "https://openai.com/news/rss.xml",
+    "format": "rss",
+    "note": "All OpenAI news: product, research, company and policy posts. High volume (39 posts from 2026-11-20 to 2026-12-10) and mostly not security; most items will be dismissed. Large feed (about 4 MB, full history). Checked 2026-12-11."
   }
 ]
