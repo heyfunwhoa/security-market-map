@@ -235,7 +235,7 @@ const PILL_LABELS: Record<string, string> = {
   complement: "Complement",
   partial_overlap: "Partial overlap",
   adjacent_budget: "Adjacent budget",
-  seed_reviewed: "Seed reviewed",
+  seed_reviewed: "Editor reviewed",
   approved: "Reviewed",
   reported: "Reported",
   observed: "Observed",

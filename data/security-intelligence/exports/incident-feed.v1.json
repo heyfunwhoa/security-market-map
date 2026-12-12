@@ -1057,7 +1057,7 @@
         "ai_agents"
       ],
       "uncertaintyNotes": [
-        "Downstream of incident:fireworks-ai-eval-secrets-2026; kept as a separate customer-impact record by owner decision.",
+        "Follows from incident:fireworks-ai-eval-secrets-2026; this record covers the impact on Notion customers.",
         "disclosedOn uses the advisory's 11 November key revocation, its earliest dated customer action captured; the advisory's first publication date was not confirmed.",
         "The advisory dates the third-party key report 12 November in one place and 13 November in another.",
         "No ATT&CK technique is asserted until a separate sourced mapping review."
@@ -1511,7 +1511,7 @@
         "ai_agents"
       ],
       "uncertaintyNotes": [
-        "A campaign with unnamed victims; recorded as an incident by owner decision.",
+        "A campaign with unnamed victims.",
         "Microsoft does not attribute this activity to Storm-0940 or any named actor."
       ],
       "lastReviewedOn": "2026-11-21",
@@ -1944,7 +1944,7 @@
         "ai_agents"
       ],
       "uncertaintyNotes": [
-        "No confirmed victims; a standalone malicious package, recorded as an incident by owner decision.",
+        "No confirmed victims; a standalone malicious package.",
         "Socket ties it to the Miasma family descended from the public Shai-Hulud toolkit.",
         "No ATT&CK technique is asserted until a separate sourced mapping review."
       ],
@@ -2340,7 +2340,7 @@
         "ai_agents"
       ],
       "uncertaintyNotes": [
-        "Downstream of incident:fireworks-ai-eval-secrets-2026; kept separate by owner decision.",
+        "Follows from incident:fireworks-ai-eval-secrets-2026; this record covers the impact on Cursor.",
         "Fewer than 0.01% of customers had API credentials exposed; at most 5,000 users could have received the tampered builds.",
         "Not a vulnerability in Anthropic's product or Open VSX, per Cursor.",
         "No ATT&CK technique is asserted until a separate sourced mapping review.",
@@ -4559,7 +4559,7 @@
         "ci_cd"
       ],
       "uncertaintyNotes": [
-        "Related to incident:cisa-shai-hulud-2025 (the September 2025 wave). Kept separate by owner decision on 2026-11-17.",
+        "Related to incident:cisa-shai-hulud-2025 (the September 2025 wave); this record covers the later wave.",
         "Counts differ by source and over time: Aikido 492 packages and about 26,300 exfiltration repositories; Check Point Research (25 November 2025, analysis, not the first report) 621 packages, 487 GitHub organizations and 14,206 leaked secrets of which 2,485 were valid; Unit 42 described about 350 unique users behind the repositories. Each figure stays with its source.",
         "Check Point dates the wave to 21 to 23 November 2025, which conflicts with Aikido's first detection on 24 November; Aikido's timeline is used.",
         "Timings differ slightly among the affected maintainers: Aikido first detected AsyncAPI packages at 03:16 UTC on 24 November, AsyncAPI logs malicious versions pushed at 03:58 UTC, and Postman dates the initial AsyncAPI compromise to 23 November 16:03 PT (24 November 00:03 UTC). Each time stays with its source.",
