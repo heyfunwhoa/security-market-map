@@ -1390,7 +1390,7 @@ const seeds: SourceSeed[] = [
     sourceType: "official_docs",
     publishedAt: "2026-11-06",
     excerpt:
-      "On 15 Jun 2026 A10 completed the acquisition of TrojAI for $34.1 million in cash and $5.0 million in stock (the June-quarter 10-Q had stated $34.7 million in cash).",
+      "On 15 Jun 2026 A10 completed the acquisition of TrojAI for $34.1 million in cash and $5.0 million in stock (the June-quarter 10-Q had stated a cash figure $0.6 million higher).",
   },
   {
     id: "src-rem-cs-falcon-guardian",

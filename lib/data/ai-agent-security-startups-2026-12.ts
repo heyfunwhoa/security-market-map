@@ -153,7 +153,7 @@ export const agentStartupSources: Source[] = [
     publishedAt: "2026-07-30",
     volatility: "moderate",
     excerpt:
-      "Series B brings Onyx's total raised to $153M; funds go to training proprietary models and go-to-market. Onyx launched in Mar 2026 with $40M.",
+      "Series B brings Onyx's total raised to $153M; funds go to training proprietary models and go-to-market. The article links SecurityWeek's 13 Mar 2026 launch report, which gives the $40 million launch round.",
   }),
   src({
     id: "src-as-tenet-securityweek",
